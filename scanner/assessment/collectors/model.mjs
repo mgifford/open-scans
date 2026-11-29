@@ -790,7 +790,9 @@ export function buildCollectorArtifact({
       pagesRequested: capture?.pagesRequested ?? 0,
       pagesCaptured: capture?.pagesCaptured ?? 0,
       pagesFailed: capture?.pagesFailed ?? 0,
-      caps: capture?.caps ?? DEFAULT_CAPS,
+      // Snapshot, don't keep a reference to a frozen caps object. The artifact
+      // is walked and rewritten by the redaction pass before it is written.
+      caps: { ...(capture?.caps ?? DEFAULT_CAPS) },
       reason: capture?.reason ?? null
     },
     signalCatalogue: SIGNAL_CATALOGUE.map((signal) => ({ ...signal })),

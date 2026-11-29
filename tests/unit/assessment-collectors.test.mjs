@@ -22,6 +22,7 @@ import {
   truncate,
   validateCollectorArtifact
 } from "../../scanner/assessment/collectors/model.mjs";
+import { redactStringsDeep } from "../../scanner/redact-secrets.mjs";
 import {
   maybeRunAssistedCollectors,
   resolveScanArgs,
@@ -422,6 +423,19 @@ test("aria-labelledby resolves an image alternative and concatenates references"
   ]);
   assert.equal(resolveAccessibleName({ graph, nodeId: "link", kind: "link" }).value, "Company logo");
   assert.equal(resolveAccessibleName({ graph, nodeId: "multi", kind: "link" }).value, "Part one Part two");
+});
+
+test("a collector artifact snapshots frozen caps and can be redacted", () => {
+  const caps = resolveCaps();
+  assert.equal(Object.isFrozen(caps), true);
+  const artifact = artifactFromPages(
+    [buildPageInventory(rawPage(), { reportId: REPORT_ASSOCIATION.reportId, caps })],
+    { caps }
+  );
+  assert.notEqual(artifact.capture.caps, caps, "the artifact must not keep a frozen caps reference");
+  assert.equal(Object.isFrozen(artifact.capture.caps), false);
+  assert.doesNotThrow(() => redactStringsDeep(artifact, { changed: 0 }));
+  assert.equal(artifact.capture.caps.maxPages, 25);
 });
 
 test("per-kind caps truncate and every truncation is recorded", () => {

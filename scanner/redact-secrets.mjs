@@ -132,14 +132,18 @@ export function redactStringsDeep(value, stats) {
 
   if (Array.isArray(value)) {
     for (let i = 0; i < value.length; i += 1) {
-      value[i] = redactStringsDeep(value[i], stats);
+      const redacted = redactStringsDeep(value[i], stats);
+      // Write only when a string actually changed. This keeps the in-place
+      // walk safe for frozen configuration objects that contain no secrets.
+      if (redacted !== value[i]) value[i] = redacted;
     }
     return value;
   }
 
   if (value && typeof value === "object") {
     for (const key of Object.keys(value)) {
-      value[key] = redactStringsDeep(value[key], stats);
+      const redacted = redactStringsDeep(value[key], stats);
+      if (redacted !== value[key]) value[key] = redacted;
     }
   }
 
