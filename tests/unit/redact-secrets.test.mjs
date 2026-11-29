@@ -126,6 +126,16 @@ test("redactStringsDeep redacts nested strings across objects and arrays", () =>
   assert.equal(data.results[0].failures[0].html, out.results[0].failures[0].html, "mutates in place");
 });
 
+test("redactStringsDeep does not throw on frozen objects with no secrets", () => {
+  const frozen = Object.freeze({
+    capture: Object.freeze({
+      caps: Object.freeze({ maxPages: 25, maxItemsPerKindPerPage: 300 }),
+      status: "complete"
+    })
+  });
+  assert.doesNotThrow(() => redactStringsDeep(frozen, { changed: 0 }));
+});
+
 test("redactStringsDeep leaves clean structures untouched", () => {
   const data = { a: ["hello", { b: "world" }], c: 42 };
   const stats = { changed: 0 };
