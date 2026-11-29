@@ -272,6 +272,17 @@ runs and peak memory remain unmeasured.
 Limitations recorded: no real production assisted issue has run yet; 25-page runs,
 JS-heavy pages, peak memory and Firefox remain unmeasured.
 
+### November 2026: first assisted production retry
+
+| Work | Contribution |
+|---|---|
+| Redaction crash | The first real assisted scan held a frozen caps object in the artifact and the in-place redaction pass wrote every property back; the pass now writes only changed strings, and `buildCollectorArtifact` snapshots caps |
+| Report push | Discovered that required status checks block `GITHUB_TOKEN` report pushes (`GH006`); the required check was removed, force-push and deletion protection remain, and the handoff records the safe re-enable path |
+| Verification | Lint; 1133 local tests (1128 pass, 0 fail, 5 environment skips); regression tests for frozen-object redaction and frozen-caps artifacts |
+
+Limitations recorded: issue #446 still needs a rerun after the fix; the 25-page
+measurement, JS-heavy pages, peak memory and Firefox remain unmeasured.
+
 ## Accountability and verification
 
 AI-generated content must be treated as proposed work rather than authoritative evidence.
