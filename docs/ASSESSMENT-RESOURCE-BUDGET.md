@@ -173,7 +173,7 @@ pre-fix run and is kept for history.
 
 | Measure | Target | Measured | Result |
 | :--- | :--- | :--- | :--- |
-| Added wall-clock, 6 pages | ≤ 5% of the reference scan | 13,544 ms = 5.8% pre-fix; post-fix 14.5–16.7 s = 6.2–7.2% | **Accepted** as the 13.5 s nominal budget (absolute, not a percentage; 2026-11-27) |
+| Added wall-clock, 6 pages | **5 s per captured page** (30 s for six pages; the 5% target is historical) | Fixture: 13,544 ms = 5.8% pre-fix, 14.5–16.7 s = 6.2–7.2% post-fix (2.25–2.78 s/page). Production: **29,025 ms = 12.4%** (4.84 s/page) | **Accepted** as **5 s per captured page** on 2026-11-30; the 13.5 s fixture (2.25 s/page) is retained |
 | `assessment-collectors.json` | ≤ 4 MB at 25 pages / 3,000 items | 1.95 MB at 6 pages / 1,253 items / 349 signals | Met for this fixture; 25 pages unmeasured |
 | Added report HTML | ≤ 2 MB raw | 1,528,111 bytes (1,081,055 → 2,609,166) | Met |
 | Browser processes | 1 at a time | 1 | Met |
@@ -191,18 +191,43 @@ always gets its own node. After the fix the artifact is 1.95 MB (the names are p
 and carries 349 signals. The false empty-name signals are gone; the remaining signals
 are the image-alt, generic-link, new-window and aria-label cases.
 
-### Decision (2026-11-27)
+### Production run (2026-11-30)
 
-The maintainer accepted **13.5 seconds as the nominal budget for the six-page reference
-scan**. The 5% figure was the design's initial target; the accepted figure is absolute,
-not a percentage. This is recorded as a deliberate decision, not a quiet adjustment of
-the threshold.
+The first real assisted `SCAN:` issue (#446) ran the six reference pages through the
+actual workflow on Chromium. The collector pass reported:
 
-Because the measured range at the default 2-second settle was 14.5–16.7 s after the fix
-(14.3–18.1 s before it), treat 13.5 s as the nominal budget and 14.5–16.7 s as the
-observed range; the difference is network variance, not collector work. The decision
-unblocks the budget gate for Phase 3c; 3c still needs a human review of the rendered 3b
-text.
+| Measure | Value |
+| :--- | ---: |
+| Capture status | complete, 6/6 pages |
+| `capture.durationMs` | **29,025 ms total (4,838 ms/page)** |
+| Items | 1,249 |
+| Signals | 349 |
+| Artifact | 1,946,309 bytes |
+| Report HTML | 2,352,332 bytes |
+| Empty accessible names / `link-name-empty` signals | 0 / 0 |
+
+The 29 s is **not** the 13.5 s fixture number. The engines used adaptive page-load delays
+of 3.7–6.3 s per page, and the collector honours them so the captured DOM matches what
+the engines saw. Against the 233,572 ms reference scan, 29,025 ms is **12.4%**, not 5.8%.
+On 2026-11-30 the maintainer updated the accepted nominal budget to **5 s per captured
+page** (30 s for the six-page reference), with 4,838 ms/page the first production
+measurement. The 13.5 s six-page fixture is 2.25 s/page and is retained as history, not a
+production ceiling. The 25-page target remains unmeasured.
+
+### Decision (2026-11-27, updated 2026-11-30)
+
+On 2026-11-27 the maintainer accepted **13.5 seconds for the six-page fixture** based on a
+fixed 2-second settle. That was a whole-scan figure, not a per-page budget: 2.25 s/page.
+The first production assisted run on 2026-11-30 took **29,025 ms for six pages**, or
+**4,838 ms/page**, because the engines' adaptive page-load delays (3.7–6.3 s) are honoured.
+On that date the accepted nominal budget was updated to **5 seconds per captured page**
+(30 s for the six-page reference). The 13.5 s figure is retained only as fixture history.
+The 5% target remains historical.
+
+The production figure is one run, not a distribution. Quote 5 s/page (about 30 s for six
+pages) when asking a human to opt in. The 25-page target remains unmeasured and needs its
+own measurement before the 15% target can be claimed; do not extrapolate 5 s/page into a
+25-page claim.
 
 ### Settle-delay remeasurement (2026-11-27)
 
@@ -234,8 +259,10 @@ Re-measure on a JS-heavy fixture before changing the default. The 2-second delay
 
 ### Why the 5% target was missed
 
-The cost is dominated by one navigation plus the 2-second settle per page: roughly 12 of
-every 14.5–16.7 seconds. The design deliberately uses the same settle delay as the engines so the
+The fixture cost is dominated by one navigation plus the 2-second settle per page:
+roughly 12 of every 14.5–16.7 seconds, or about 2.25 s/page. Production adds the engines'
+adaptive waits, which is why the real pass averaged 4.84 s/page (29 s for six pages). The
+design deliberately uses the same settle delay as the engines so the
 captured DOM is the DOM the engines saw. Shortening it would change what the inventory is,
 not just how long it takes.
 
@@ -255,7 +282,8 @@ does not help a 6-page run where every page is already inside the cap.
 - JS-heavy pages where the settle delay matters more (or less).
 - Peak memory, and Chromium or Firefox.
 - The second report render: `report.html` is rewritten after collection so the inventory
-  is included. The render itself is about 30 ms at this size and is not in the 13.5 s.
+  is included. The render itself is about 30 ms at this size and is not in the 29 s
+  production or 13.5 s fixture figures.
 
 ---
 
