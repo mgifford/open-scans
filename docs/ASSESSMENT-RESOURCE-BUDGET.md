@@ -191,6 +191,28 @@ always gets its own node. After the fix the artifact is 1.95 MB (the names are p
 and carries 349 signals. The false empty-name signals are gone; the remaining signals
 are the image-alt, generic-link, new-window and aria-label cases.
 
+### Production run (2026-11-30)
+
+The first real assisted `SCAN:` issue (#446) ran the six reference pages through the
+actual workflow on Chromium. The collector pass reported:
+
+| Measure | Value |
+| :--- | ---: |
+| Capture status | complete, 6/6 pages |
+| `capture.durationMs` | **29,025 ms** |
+| Items | 1,249 |
+| Signals | 349 |
+| Artifact | 1,946,309 bytes |
+| Report HTML | 2,352,332 bytes |
+| Empty accessible names / `link-name-empty` signals | 0 / 0 |
+
+The 29 s is **not** the 13.5 s fixture number. The engines used adaptive page-load delays
+of 3.7–6.3 s per page, and the collector honours them so the captured DOM matches what
+the engines saw. Against the 233,572 ms reference scan, 29,025 ms is **12.4%**, not 5.8%.
+The accepted 13.5 s is a nominal budget for the fixed-2-second fixture, not a production
+ceiling; the issue template now says 15–30 s for six pages. The 25-page target remains
+unmeasured, and the decision should be revisited before assisted scans are used at scale.
+
 ### Decision (2026-11-27)
 
 The maintainer accepted **13.5 seconds as the nominal budget for the six-page reference
@@ -199,10 +221,10 @@ not a percentage. This is recorded as a deliberate decision, not a quiet adjustm
 the threshold.
 
 Because the measured range at the default 2-second settle was 14.5–16.7 s after the fix
-(14.3–18.1 s before it), treat 13.5 s as the nominal budget and 14.5–16.7 s as the
-observed range; the difference is network variance, not collector work. The decision
-unblocks the budget gate for Phase 3c; 3c still needs a human review of the rendered 3b
-text.
+(14.3–18.1 s before it), treat 13.5 s as the nominal fixture budget. The real workflow
+uses the engines' adaptive page-load delays (3.7–6.3 s on the reference pages), and its
+first assisted pass took 29 s; quote 15–30 s for six pages, not 13.5 s, when asking a
+human to opt in. Phase 3c is now implemented and verified; the 25-page target remains.
 
 ### Settle-delay remeasurement (2026-11-27)
 

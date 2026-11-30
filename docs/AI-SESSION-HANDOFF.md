@@ -1,10 +1,10 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-11-30
-**Open Scans checkpoint:** `faa04c77` on `main` (PRs #439–#445 merged); Phase 3a–3c are
-merged. The first real assisted run exposed two blockers; the code fix is in PR #447.
-Branch protection no longer requires status checks on `main` (see below); force pushes and
-deletions stay disabled
+**Open Scans checkpoint:** `73be7198` on `main` (PRs #439–#447 merged); Phase 3a–3c are
+merged and one real six-page assisted run has succeeded. The 25-page measurement is still
+open and Phase 2 is not started. Branch protection no longer requires status checks on
+`main` (see below); force pushes and deletions stay disabled
 **Unmet requirements:** `docs/ASSESSMENT-ARCHITECTURE.md` §11. This handoff records what
 was verified, not the full requirement set.
 **Firefox Energy Scanner main:** `34a1f65` (same-viewport DOM gate and honest ancestor reporting)
@@ -15,7 +15,38 @@ schemas or tests.
 
 ---
 
-### 2026-11-30: first real assisted scan exposed two blockers
+### 2026-11-30 (later): the real assisted run succeeded
+
+Issue #446 was edited to retrigger a fresh scan on the fixed `main` (`946a658e`). Run
+`46325982037` completed in 5m12s and closed the issue. Published report:
+https://mgifford.github.io/open-scans/reports/issues/issue-446/2026-11-30T00-00-59-702Z/report.html
+
+The production path is now verified end to end:
+
+- `[assisted] requested by the issue field` and the collector captured **6/6 pages**,
+  Chromium, status `complete`.
+- `assessment-collectors.json` and `assessment-coverage.json` are both present beside the
+  report; the report re-render and the `report.md` line are present.
+- **1,249 items, 349 signals, 1,946,309 bytes**. The item count differs slightly from the
+  fixture's 1,253 because the live pages changed (activity headings 45 vs 46, contributions
+  links 179 vs 182); signals stayed at 349.
+- **0 blank accessible names**, **0 `link-name-empty` signals**, 1,249 inventory rows in
+  the report. `activity.html` still hits the 300-link cap.
+- The artifact's `capture.durationMs` is **29,025 ms**, not 13.5 s. The engines used
+  adaptive page-load delays of 3.7–6.3 s per page and the collector honours them for DOM
+  comparability. The 13.5 s nominal budget is a fixed-2-second fixture number, not a
+  production guarantee. The issue-template cost note now says about 15–30 s for six pages
+  depending on those delays.
+- The report push succeeded after the required status check was removed; force pushes and
+  deletions remain disabled on `main`.
+
+**Next safe step:** measure 25 pages with the same production path, then start Phase 2
+sample collection. The default-scan control is covered by the gate tests rather than a
+second live issue.
+
+---
+
+### 2026-11-30: first attempt exposed two blockers
 
 The first real 3c request is issue #446: the six reference URLs, the assisted checkbox
 checked, Chromium, desktop 1280×800 and both colour schemes. The Scan Request run
@@ -58,10 +89,8 @@ The automated scan itself succeeded. Two separate faults:
 - A local `runAssistedCapture` with `redact: redactStringsDeep` on a real page capture no
   longer throws.
 
-**Next safe step**
-
-Merge #447, rerun issue #446, and verify the published report, inventory and
-`assessment-collectors.json`. Then measure 25 pages before starting Phase 2.
+**Resolved 2026-11-30 (later):** #447 merged as `946a658e`; issue #446 was retriggered
+and succeeded. See the entry above.
 
 ---
 
@@ -82,9 +111,10 @@ without changing the default scan.
 - The issue event is the workflow input, so the issue-triggered, queued and scheduled
   scan paths all honour it without a workflow-specific flag.
 - The issue template states the cost before opt-in: one extra browser pass per page,
-  about 13.5 s nominal (14.5–16.7 s observed) and about 1.95 MB for six pages, top
-  document only, no interaction or scrolling, caps can truncate; not a finding, score or
-  conformance result. Unchecked means no collector browser.
+  about 15–30 s for six pages depending on the engine page-load delays (the production
+  reference run took 29 s) and about 1.95 MB, top document only, no interaction or
+  scrolling, caps can truncate; not a finding, score or conformance result. Unchecked
+  means no collector browser.
 
 **Verified 2026-11-27**
 
@@ -1054,6 +1084,11 @@ Playwright Firefox install can hang. Rerun before calling it a regression.
 38. **A failed report commit leaves the issue open and publishes nothing.** The scan job
     can succeed and still fail at the push step. Check the last step, not just the scan
     step, before saying a scan was published; rerun the issue after fixing the push path.
+39. **A fixture budget is not a production budget.** The six-page 13.5 s figure came from
+    a fixed 2-second settle. In the real workflow the engines pass adaptive page-load
+    delays (3.7–6.3 s on the reference pages), and the collector honours them for DOM
+    comparability; the real assisted pass took 29 s. Quote the production range when
+    asking a human to opt in, and do not treat the fixture number as a ceiling.
 
 ---
 

@@ -283,6 +283,18 @@ JS-heavy pages, peak memory and Firefox remain unmeasured.
 Limitations recorded: issue #446 still needs a rerun after the fix; the 25-page
 measurement, JS-heavy pages, peak memory and Firefox remain unmeasured.
 
+### November 2026: first real assisted production run
+
+| Work | Contribution |
+|---|---|
+| Run | Issue #446 (six reference URLs, assisted checkbox, Chromium) completed and closed; the report, `assessment-coverage.json` and `assessment-collectors.json` are published together |
+| Result | 6/6 pages, 1,249 items, 349 signals, 1.95 MB artifact, 0 blank accessible names, 0 false `link-name-empty` signals |
+| Cost correction | The assisted pass took 29 s because the engines' adaptive page-load delays (3.7–6.3 s per page) were honoured; the 13.5 s figure is the fixed-2-second fixture budget, not a production ceiling. The issue-template cost note now says 15–30 s |
+| Fixes found by the run | Frozen-caps redaction crash (PR #447) and report-push blocking by required status checks (removed; force/deletion protection remains) |
+
+Limitations recorded: the 25-page measurement, JS-heavy pages, peak memory and Firefox
+remain unmeasured; Phase 2 is not started.
+
 ## Accountability and verification
 
 AI-generated content must be treated as proposed work rather than authoritative evidence.

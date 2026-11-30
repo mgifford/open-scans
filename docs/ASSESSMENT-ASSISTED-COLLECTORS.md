@@ -5,9 +5,11 @@ validator and tests; PR #438). Phase 3b is implemented and merged (report invent
 record prefill and `collectorItemId` link; PR #441). On 2026-11-27 the maintainer accepted
 **13.5 s for the six-page reference scan** as the nominal assisted budget (14.5–16.7 s
 observed after the name-graph fix); this supersedes the original 5% target. Phase 3c is
-implemented behind an explicit issue opt-in: an issue-template checkbox, an `ASSISTED`
+implemented behind an explicit issue opt-in: an issue-template checkbox, an `ASSISTED:`
 title keyword or `Assisted: yes` in the body, with the cost note in the template. The
-default scan is unchanged. The 25-page targets are unmeasured. Phase 1 is
+first real assisted issue (#446) completed and published its report and sidecar on
+2026-11-30; the assisted pass took 29 s because the engines' adaptive page-load delays
+were honoured. The default scan is unchanged. The 25-page targets are unmeasured. Phase 1 is
 merged as `6d8fbdc9` (PR #437). Unmet requirements are tracked in
 [`ASSESSMENT-ARCHITECTURE.md`](ASSESSMENT-ARCHITECTURE.md) §11.
 
@@ -111,9 +113,10 @@ also opts in with the `ASSISTED:` keyword in the issue title (for example
 returns `assisted` on the scan request; the scan workflow needs no extra flag because the
 event body is parsed by `run-scan`.
 
-The template states the measured cost before the box is ticked: one extra browser pass per
-captured page, about 13.5 s nominal (14.5–16.7 s observed) and about 1.95 MB for six pages,
-top document only, no interaction or scrolling, caps can truncate. The inventory is not a
+The template states the cost before the box is ticked: one extra browser pass per captured
+page, about 15–30 s for six pages depending on the engine page-load delays (the production
+reference run took 29 s) and about 1.95 MB, top document only, no interaction or scrolling,
+caps can truncate. The inventory is not a
 finding, a score or a conformance result. The default scan launches no collector browser.
 
 ---
@@ -523,7 +526,7 @@ judgement-bearing logic into the extractor where only the fixture run can see it
 | :--- | :--- | :--- |
 | 3a | collector module, `a11y-assisted-collectors/1`, `--assisted`/`OPEN_SCANS_ASSISTED` gate, standalone validation script, unit and fixture tests | **Implemented** in PR #438. Artifact validates; the default scan is proven not to call the capture; caps, truncation, names, signals and item-id stability are tested. The fixture run passed in WebKit on 2026-11-26. |
 | 3b | report inventory section, record prefill, optional `collectorItemId`, `report.md` line, no-JS checks | **Implemented and merged** (PR #441); name-graph fix on 2026-11-27. The six-page budget was accepted at 13.5 s nominal (14.5–16.7 s observed after the fix); the 25-page targets are unmeasured. |
-| 3c | workflow opt-in: issue-template checkbox, `ASSISTED:` title keyword or `Assisted: yes`, parsed `request.assisted`, cost note in the issue template | **Implemented** behind explicit opt-in; the default scan is unchanged. A real production assisted run and the 25-page measurement remain open. |
+| 3c | workflow opt-in: issue-template checkbox, `ASSISTED:` title keyword or `Assisted: yes`, parsed `request.assisted`, cost note in the issue template | **Implemented and verified** by issue #446 on 2026-11-30: 6/6 pages, 1,249 items, 349 signals, 1.95 MB, 29 s with adaptive delays, sidecar and report published, issue closed. The 25-page measurement remains open. |
 
 3c was deliberately last. The issue field is the workflow input: `parse-issue.mjs`
 returns `assisted` and `run-scan.mjs` honours it, so the workflow does not need a separate
@@ -588,5 +591,5 @@ Do not switch the default scan to assisted. A real production assisted scan and 
 | `--assisted` gate | Implemented (3a) | gate tests plus the no-capture test for the default scan |
 | Report inventory section | Implemented (3b) | `tests/unit/assessment-inventory.test.mjs`; `npm run validate:assessment-inventory -- --browser=webkit` (prefill, save and axe) |
 | `collectorItemId` record link | Implemented (3b) | unit tests for valid, malformed and absent ids; saved record inspected in WebKit |
-| Workflow opt-in | Implemented (3c) | `parse-issue.test.mjs` covers checkbox, `ASSISTED` title and `Assisted: yes`; `run-scan` source test checks `request.assisted` |
+| Workflow opt-in | Implemented and verified (3c) | `parse-issue.test.mjs` covers checkbox, `ASSISTED:` title and `Assisted: yes`; `run-scan` source test checks `request.assisted`; issue #446 published the report and sidecar |
 | Measured overhead | Measured and accepted (3b) | 6 pages: 13.5 s nominal (14.5–16.7 s observed after the name fix); artifact 1.95 MB; 349 signals; report +1.53 MB. One page truncated at the 300-link cap |
