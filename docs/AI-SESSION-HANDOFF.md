@@ -1,10 +1,11 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-11-30
-**Open Scans checkpoint:** `73be7198` on `main` (PRs #439–#447 merged); Phase 3a–3c are
-merged and one real six-page assisted run has succeeded. The 25-page measurement is still
-open and Phase 2 is not started. Branch protection no longer requires status checks on
-`main` (see below); force pushes and deletions stay disabled
+**Open Scans checkpoint:** `4754732a` on `main` (PRs #439–#448 merged); Phase 3a–3c are
+merged and one real six-page assisted run has succeeded. The 2-hour scan policy and
+100-URL cap are in PR #449. The 25-page assisted measurement is still open and Phase 2 is
+not started. Branch protection no longer requires status checks on `main` (see below);
+force pushes and deletions stay disabled
 **Unmet requirements:** `docs/ASSESSMENT-ARCHITECTURE.md` §11. This handoff records what
 was verified, not the full requirement set.
 **Firefox Energy Scanner main:** `34a1f65` (same-viewport DOM gate and honest ancestor reporting)
@@ -12,6 +13,62 @@ was verified, not the full requirement set.
 This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests.
+
+---
+
+### 2026-11-30 (later): 2-hour scan ceiling and 100-URL cap
+
+Branch `feat/scan-timeout-policy`, PR #449. The previous limits were inconsistent: the
+scanner defaulted to 60 minutes, `TIMEOUT-CONFIG.md` said 50 minutes, and no scan workflow
+set a job timeout (GitHub's default is six hours). There was also no hard URL cap; the
+500-URL submission limit could create a report far beyond GitHub's 100 MB file limit.
+
+**Policy now encoded**
+
+- `TOTAL_SCAN_TIMEOUT_MS` defaults to **7,200,000 (2h)**.
+- `TOTAL_SCAN_TIMEOUT_BUFFER_MS` defaults to **900,000 (15min)**. The scanner stops
+  starting new URLs at **1h45**; a URL already in progress finishes. The last URL, the
+  assisted collector, report generation and commit fit inside the remaining time.
+- `MAX_URLS_PER_SCAN` defaults to **100**. The issue form still accepts up to 500 URLs;
+  the scanner scans the first 100 and records `skippedDueToPageCap`. This keeps
+  `report.json` below GitHub's 100 MB per-file limit and limits repo/Pages growth.
+- `scan-request.yml` sets `timeout-minutes: 120` and the three scan workflows set the
+  timeout/buffer/cap env. Queue workflows may process several issues; each scan is capped
+  at 2h, while the job remains under GitHub's 6h maximum.
+- `scanner/scan-policy.mjs` centralises parsing and clamping; `applyScanUrlCap()` selects
+  the targets and records the shortfall.
+- The report, `report.md` and issue comments state both skip reasons
+  (`skippedDueToTimeout`, `skippedDueToPageCap`).
+- `TIMEOUT-CONFIG.md` was rewritten; the issue template states the 2h/1h45/100-URL limits.
+
+**Why 100 URLs, not 500**
+
+The six-page reference report is about 13 MB across all artifacts (about 2 MB/page total,
+about 0.7 MB/page for `report.json`). A 100-URL cap keeps individual files well below
+GitHub's 100 MB limit and caps the repository/Pages growth per scan. The cap is
+configurable; do not raise it without measuring the target site's report size.
+
+**Verified 2026-11-30 (local, fresh checkout, Node 24)**
+
+- `npm run lint`: exit 0.
+- Full suite: **1139 tests, 1134 pass, 0 fail, 5 skipped**. The four Playwright tests skip
+  because the local Chromium cache lacks build 1248; CI installs it. Sa11y is the fifth.
+- `tests/unit/scan-policy.test.mjs`: 6 pass, covering defaults, env overrides, clamping,
+  buffer safety and the URL cap.
+
+**Not verified**
+
+- No 100-URL or 2-hour production scan has run. The code path is covered by policy tests
+  and source wiring, not a real long scan.
+- The report-size estimate is extrapolated from the six-page reference; a 50–100-page
+  scan must measure it before the cap is treated as safe.
+- Queue workflows can still span multiple 2-hour scans inside GitHub's 6-hour job limit.
+
+**Next safe step**
+
+Start with a **20–50-page** scan, confirm the report size and that the scan stops cleanly
+at the cap/timeout, then try 100 pages. Do not start with 500. After that, the 25-page
+assisted measurement and Phase 2 sample collection remain.
 
 ---
 
@@ -893,10 +950,10 @@ remove that objection.
 
 ### Open Scans
 
-Last full run (2026-11-30, branch `fix/collector-redaction-caps`):
+Last full run (2026-11-30, branch `feat/scan-timeout-policy`, Node 24):
 
 ```text
-1133 tests, 1128 pass, 0 fail, 5 skipped
+1139 tests, 1134 pass, 0 fail, 5 skipped
 ```
 
 The five skips are four Playwright tests (local Chromium 1248 is missing; the cache has
@@ -1092,6 +1149,10 @@ Playwright Firefox install can hang. Rerun before calling it a regression.
     the reference pages), and the collector honours them for DOM comparability; the real
     assisted pass took 29 s (4.84 s/page). Quote the per-page figure (5 s/page nominal)
     when asking a human to opt in, and do not treat the fixture total as a ceiling.
+40. **A wall-clock cap alone does not protect GitHub.** The six-page report is about 13 MB.
+    At 500 URLs the report can exceed GitHub's 100 MB per-file limit before a 2-hour
+    timeout fires. Keep a hard URL/report-size cap (100 URLs now) and test report size on
+    a 20–50-page scan before raising it.
 
 ---
 
