@@ -480,6 +480,10 @@ cap.
 | Added report HTML | ≤ 2 MB raw | embed a bounded subset with an explicit notice |
 | Browser processes | 1 at a time | sequential capture only |
 
+The six-page 5% row is the original design target. The accepted nominal budget is
+**5 s per captured page** (30 s for six pages), updated 2026-11-30; see the decision
+below.
+
 Exit behaviour: the scan exit code stays `0` when collectors fail, because the
 automated evidence is still valid. The failure is loud instead: stderr prints
 `⚠️ assisted collectors did not run: <reason>`, `capture.status` is `not-run` or
