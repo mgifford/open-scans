@@ -225,7 +225,7 @@ URLs (Sa11y + axe, WebKit):
 | Assisted capture | 98/100 pages (2 duplicate final URLs), 1,011,044 ms (16.9 min) |
 | Items / signals | 4,000 / 335 |
 | Artifact | 5,317,784 bytes (5.1 MB) |
-| Report directory | 27 MB; `report.json` 7.3 MB |
+| Report directory | 27.8 MB full / **20.6 MB compact**; `report.json` 7.3 MB full |
 | Assisted share of scan | **36.3%** |
 
 The 20 MB artifact target is met. The 25% wall-clock target is **missed** at 36.3%; the

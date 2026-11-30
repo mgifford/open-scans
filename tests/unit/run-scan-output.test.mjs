@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { writeFileSync, mkdirSync, rmSync, existsSync, readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -74,18 +75,19 @@ test("run-scan.mjs outputs valid JSON to stdout", () => {
       assert.match(readFileSync(join(outputDir, "patterns.csv"), "utf8"), /"category"/);
       assert.match(readFileSync(join(outputDir, "report.md"), "utf8"), /Pattern and Container Inventory/);
       assert.match(readFileSync(join(outputDir, "report.html"), "utf8"), /Pattern and container inventory/);
-      assert.ok(existsSync(join(outputDir, "accessibility-context.json")), "accessibility-context.json should be generated");
-      assert.ok(existsSync(join(outputDir, "accessibility-context.csv")), "accessibility-context.csv should be generated");
-      const context = JSON.parse(readFileSync(join(outputDir, "accessibility-context.json"), "utf8"));
-      assert.equal(context.schema, "a11y-accessibility-context/1");
-      assert.ok(Array.isArray(context.observations));
-      if (context.observations.length > 0) {
-        assert.ok(["css", "xpath", "html", "none", "unknown"].includes(context.observations[0].selectorType));
-      }
+      assert.equal(existsSync(join(outputDir, "accessibility-context.json")), false, "compact profile should omit the full context JSON");
+      assert.equal(existsSync(join(outputDir, "accessibility-context.csv")), false, "compact profile should omit the full context CSV");
+      assert.ok(existsSync(join(outputDir, "observations.json")), "observations.json should be generated");
+      assert.ok(existsSync(join(outputDir, "dom-snapshots.json.gz")), "compact profile should keep compressed DOM snapshots");
       const report = JSON.parse(readFileSync(join(outputDir, "report.json"), "utf8"));
-      assert.equal(report.accessibilityContext?.summary?.ownershipEstablished, false);
-      assert.equal(report.patternInventory?.schema, "a11y-pattern-inventory/1");
-      assert.ok(Array.isArray(report.patternInventory.patterns));
+      assert.equal(report.reportProfile, "compact");
+      assert.equal(report.accessibilityContext, undefined);
+      assert.equal(report.patternInventory, undefined);
+      assert.equal(report.changeTracking, undefined);
+      assert.equal(report.domSnapshots?.artifact, "dom-snapshots.json.gz");
+      assert.ok(report.results.every((result) => result.axe?.renderedHtml === undefined));
+      const domSnapshots = JSON.parse(gunzipSync(readFileSync(join(outputDir, "dom-snapshots.json.gz"))).toString("utf8"));
+      assert.equal(typeof domSnapshots, "object");
     }
 
     // Verify progress messages are in stderr, not stdout

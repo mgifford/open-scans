@@ -588,6 +588,8 @@ test("resolveScanArgs keeps positional arguments and gates on flag or environmen
     outputDir: "out",
     assisted: false,
     assistedSource: null,
+    fullEvidence: false,
+    fullEvidenceSource: null,
     warnings: []
   });
   assert.equal(resolveScanArgs(["event.json", "out", "--assisted"], {}).assisted, true);
@@ -596,6 +598,11 @@ test("resolveScanArgs keeps positional arguments and gates on flag or environmen
   assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_ASSISTED: "true" }).assistedSource, "env");
   assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_ASSISTED: "0" }).assisted, false);
   assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_ASSISTED: "no" }).assisted, false);
+  assert.equal(resolveScanArgs(["event.json", "out", "--full-evidence"], {}).fullEvidence, true);
+  assert.equal(resolveScanArgs(["event.json", "out", "--full-evidence"], {}).fullEvidenceSource, "flag");
+  assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_FULL_EVIDENCE: "1" }).fullEvidence, true);
+  assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_FULL_EVIDENCE: "true" }).fullEvidenceSource, "env");
+  assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_FULL_EVIDENCE: "0" }).fullEvidence, false);
 
   const withUnknown = resolveScanArgs(["--unknown", "event.json"], {});
   assert.equal(withUnknown.issueEventPath, "event.json");

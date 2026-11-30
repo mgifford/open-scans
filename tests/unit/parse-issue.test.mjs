@@ -1250,6 +1250,86 @@ test("parseScanIssue reads Assisted: yes from a hand-written body", () => {
   assert.equal(result.assisted, true);
 });
 
+// ── FULL EVIDENCE / compact-by-default opt-in ──────────────────────────────
+
+test("parseScanIssue defaults full evidence to false", () => {
+  const result = parseScanIssue({
+    issue: {
+      number: 410,
+      html_url: "https://github.com/example/repo/issues/410",
+      title: "SCAN: Default compact scan",
+      created_at: "2026-11-30T00:00:00Z",
+      user: { login: "octocat" },
+      body: "# URLs\nhttps://example.com"
+    }
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.fullEvidence, false);
+  assert.equal(result.value.fullEvidence, false);
+});
+
+test("parseScanIssue detects the FULL-EVIDENCE title keyword and strips it", () => {
+  const result = parseScanIssue({
+    issue: {
+      number: 411,
+      html_url: "https://github.com/example/repo/issues/411",
+      title: "SCAN: FULL-EVIDENCE: Homepage",
+      created_at: "2026-11-30T00:00:00Z",
+      user: { login: "octocat" },
+      body: "# URLs\nhttps://example.com"
+    }
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.fullEvidence, true);
+  assert.equal(result.value.fullEvidence, true);
+  assert.equal(result.value.scanTitle, "Homepage");
+});
+
+test("parseScanIssue reads a checked full-evidence checkbox", () => {
+  const result = parseScanIssue({
+    issue: {
+      number: 412,
+      html_url: "https://github.com/example/repo/issues/412",
+      title: "SCAN: Full evidence checkbox",
+      created_at: "2026-11-30T00:00:00Z",
+      user: { login: "octocat" },
+      body: "# URLs\nhttps://example.com\n\n### Full evidence\n- [X] Save the full evidence profile for this scan"
+    }
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.fullEvidence, true);
+  assert.equal(result.value.fullEvidence, true);
+});
+
+test("parseScanIssue ignores an unchecked full-evidence checkbox", () => {
+  const result = parseScanIssue({
+    issue: {
+      number: 413,
+      html_url: "https://github.com/example/repo/issues/413",
+      title: "SCAN: Compact scan",
+      created_at: "2026-11-30T00:00:00Z",
+      user: { login: "octocat" },
+      body: "# URLs\nhttps://example.com\n\n### Full evidence\n- [ ] Save the full evidence profile for this scan"
+    }
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.fullEvidence, false);
+});
+
+test("validateScanRequest rejects a non-boolean fullEvidence value", () => {
+  const result = validateScanRequest({
+    requestId: "123-abc",
+    issueNumber: 1,
+    issueUrl: "https://github.com/example/repo/issues/1",
+    submittedBy: "octocat",
+    submittedAt: "2026-03-27T00:00:00Z",
+    requestedUrls: ["https://example.com"],
+    fullEvidence: "yes"
+  });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((error) => error.includes("fullEvidence must be a boolean")));
+});
+
 // ── validateScanRequest ────────────────────────────────────────────────────
 
 test("validateScanRequest rejects a non-boolean assisted value", () => {

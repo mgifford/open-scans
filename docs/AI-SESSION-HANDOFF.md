@@ -1,10 +1,11 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-11-30
-**Open Scans checkpoint:** `31391090` on `main` (PRs #439–#453 merged); Phase 3a–3c are
+**Open Scans checkpoint:** `8b1eb902` on `main` (PRs #439–#454 merged); Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
-assisted rerun. The collector cap is 100 pages. Archive stage 1 (read-only planning) is in
-PR #454. Phase 2 is not started. Branch protection no longer requires status checks on `main` (see below);
+assisted rerun. The collector cap is 100 pages. Archive stage 1 is merged; the compact
+report profile is in PR #455 with full evidence as an explicit opt-in. Phase 2 is not
+started. Branch protection no longer requires status checks on `main` (see below);
 force pushes and deletions stay disabled
 **Unmet requirements:** `docs/ASSESSMENT-ARCHITECTURE.md` §11. This handoff records what
 was verified, not the full requirement set.
@@ -13,6 +14,53 @@ was verified, not the full requirement set.
 This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests.
+
+---
+
+### 2026-11-30 (compact report profile): 25.9% smaller default
+
+Branch `feat/compact-report-profile`, PR #455.
+
+**Default is compact**
+
+- The 100-page assisted report measured **27.84 MB → 20.62 MB (25.9% saved)**.
+- `report.html` is still generated from the full in-memory summary **before** the JSON is
+  compacted, so the static no-JS report is unchanged.
+- Compact `report.json` removes inline `axe.renderedHtml`, the full
+  `accessibility-context.json/csv`, and the `patternInventory`/`changeTracking` JSON.
+- The rendered DOM is kept compressed in **`dom-snapshots.json.gz`** (467 KB for the
+  100-page report); observations, XPaths, failed engine evidence, passed-rule IDs/counts,
+  coverage, `report.html`, `patterns.csv` and collectors remain.
+- No report data is deleted by the profile change.
+
+**Full evidence is opt-in**
+
+- Issue form **Full evidence (large)** checkbox, `FULL-EVIDENCE:` title keyword,
+  `Full evidence: yes`, `--full-evidence`, or `OPEN_SCANS_FULL_EVIDENCE=1`.
+- Full keeps inline rendered HTML, context JSON/CSV, pattern/change JSON; no DOM sidecar.
+- Full logs remain in the GitHub Actions run; a durable log archive is not implemented.
+- See [`REPORT-PROFILES.md`](REPORT-PROFILES.md).
+
+**Verified**
+
+- Compact default end-to-end on the example fixture: no context files, observations and
+  DOM gzip present, no inline `renderedHtml`.
+- Full profile exercised manually with both `--full-evidence` and the issue checkbox:
+  context files, inline HTML, pattern/change retained.
+- Unit tests cover compact/full immutability, gzip round-trip, parser opt-in and scan args.
+- Test baseline after the full suite: **1152 tests, 1147 pass, 0 fail, 5 skipped**.
+
+**Not verified**
+
+- No 100-page production scan has yet used the compact profile; the measurement is a copy
+  of the existing report.
+- Full scanner logs are still only in the Actions run; no durable log archive.
+- Hybrid JS rendering of the large tables is not implemented.
+
+**Next safe step**
+
+Merge #455, run a small issue-driven scan in both profiles, then measure a 100-page compact
+scan. Archive stage 2 (release upload, index, deletion gate) remains separate.
 
 ---
 
@@ -43,7 +91,7 @@ remove duplicate final URLs from the issue or split the list.
 
 ### 2026-11-30 (archive stage 1): read-only retention planner
 
-Branch `feat/report-archive-plan`, PR #454.
+Branch `feat/report-archive-plan`, PR #454 (merged as `8b1eb902`).
 
 **Current footprint**
 

@@ -125,3 +125,18 @@ body:
       options:
         - label: Capture the assisted inventory for manual review
           required: false
+
+  - type: checkboxes
+    id: full_evidence
+    attributes:
+      label: Full evidence (large)
+      description: |
+        Optional and not the default. Keeps the rendered DOM inline in
+        `report.json`, the full `accessibility-context.json/csv`, pattern and
+        change-tracking JSON, and the larger evidence files. This makes the
+        report much larger (roughly 27 MB for a 100-page scan instead of about
+        21 MB). Leave unchecked for the compact report. Full logs remain in the
+        GitHub Actions run.
+      options:
+        - label: Save the full evidence profile for this scan
+          required: false
