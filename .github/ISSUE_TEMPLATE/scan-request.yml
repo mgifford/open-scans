@@ -12,6 +12,8 @@ body:
 
         > **Tip:** You can also use the [web form](https://mgifford.github.io/open-scans/) to pre-fill this template automatically.
 
+        > **Scan limits:** a scan stops starting new URLs after 1 hour 45 minutes (2-hour ceiling with a 15-minute report buffer) or at 100 URLs, whichever comes first. Any remaining URLs are reported as skipped.
+
         > **Optional assisted inventory:** tick the checkbox at the end, or add `ASSISTED:` to the title / `Assisted: yes` to the body. Leave it off for the default scan.
 
   - type: textarea
@@ -20,7 +22,9 @@ body:
       label: URLs
       description: >
         Enter one URL per line. Only public `https://` or `http://` URLs are accepted
-        (no localhost, private IPs, or non-web documents). Maximum 500 URLs.
+        (no localhost, private IPs, or non-web documents). Up to 500 URLs may be
+        submitted, but the scanner scans at most 100 per run. Split larger lists into
+        separate issues.
       placeholder: |
         https://www.example.gov/
         https://www.example.gov/about

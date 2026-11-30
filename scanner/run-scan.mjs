@@ -11,6 +11,7 @@ import { formatAlfaRule } from "./alfa-rule-metadata.mjs";
 import { parseAlfaEarl } from "./alfa-earl.mjs";
 import { getRuleMetadata, ROLES, SEVERITY, formatWcagFromTags, wcagScUrl } from "./rule-metadata.mjs";
 import { generateInteractiveHtml } from "./interactive-report.mjs";
+import { applyScanUrlCap, resolveScanPolicy } from "./scan-policy.mjs";
 import { collectActConsensusOverlaps, SUPPORTED_ENGINES, getEngineVersionInfo, computeActOutcomes, getActRuleConsistency } from "./act-mapping.mjs";
 import { crawlSiteForUrls } from "./crawl-urls.mjs";
 import { generateRemediationSuggestions, formatRemediationMarkdown } from "./ai-remediation.mjs";
@@ -93,6 +94,10 @@ const ERR_ABORTED_THRESHOLD = parseInt(process.env.ERR_ABORTED_THRESHOLD || "5",
 // Configurable via LARGE_SCAN_URL_WARNING_THRESHOLD env var. Default is 150.
 const LARGE_SCAN_URL_WARNING_THRESHOLD = parseInt(process.env.LARGE_SCAN_URL_WARNING_THRESHOLD || "150", 10);
 
+// Scan-wide limits. The wall-clock limit and URL cap are separate from the
+// per-engine timeouts; see scanner/scan-policy.mjs.
+const SCAN_POLICY = resolveScanPolicy(process.env);
+
 // Timeout configuration (in milliseconds)
 // These can be adjusted via environment variables for flexibility
 const TIMEOUTS = {
@@ -102,8 +107,9 @@ const TIMEOUTS = {
   // Maximum time for a single URL scan including fetch and all audits (default: 60s)
   PER_URL_TIMEOUT: parseInt(process.env.PER_URL_TIMEOUT_MS || "60000", 10),
 
-  // Maximum total time for the entire scan (default: 50 minutes to stay under 1 hour)
-  TOTAL_SCAN_TIMEOUT: parseInt(process.env.TOTAL_SCAN_TIMEOUT_MS || "3600000", 10),
+  // Maximum total time for the entire scan. The scanner stops starting new
+  // URLs earlier by SCAN_POLICY.timeoutBufferMs.
+  TOTAL_SCAN_TIMEOUT: SCAN_POLICY.totalScanTimeoutMs,
 
   // ALFA CLI page load timeout (default: 30s)
   ALFA_PAGE_TIMEOUT: parseInt(process.env.ALFA_PAGE_TIMEOUT_MS || "30000", 10),
@@ -2528,6 +2534,9 @@ export function toMarkdownReport(summary, axeVersion = "4.11") {
   // Add scanned count if different from accepted
   if (summary.scannedCount !== undefined && summary.scannedCount !== summary.acceptedCount) {
     lines.push(`- **URLs scanned: ${summary.scannedCount}**`);
+    if (summary.skippedDueToPageCap > 0) {
+      lines.push(`- ⚠️ **${summary.skippedDueToPageCap} accepted URLs were not scanned because the ${summary.scanUrlCap ?? "configured"}-URL scan cap was reached**`);
+    }
     if (summary.skippedDueToTimeout > 0) {
       lines.push(`- ⚠️ **${summary.skippedDueToTimeout} URLs skipped due to timeout**`);
     }
@@ -3810,6 +3819,12 @@ async function main() {
 
   const validation = validateTargets(request.requestedUrls);
   const acceptedTargets = validation.accepted;
+  const { targets: scanTargets, skippedDueToPageCap } = applyScanUrlCap(acceptedTargets, SCAN_POLICY.maxUrls);
+
+  if (skippedDueToPageCap > 0) {
+    console.warn(`WARNING: URL cap reached. ${acceptedTargets.length} URLs were accepted; only the first ${SCAN_POLICY.maxUrls} will be scanned.`);
+    console.warn(`Tip: Split larger URL lists into separate scan issues; the cap protects report size and GitHub limits.`);
+  }
 
   if (acceptedTargets.length > LARGE_SCAN_URL_WARNING_THRESHOLD) {
     console.warn(`WARNING: Large scan (${acceptedTargets.length} URLs exceeds the recommended ${LARGE_SCAN_URL_WARNING_THRESHOLD}-URL guideline).`);
@@ -3822,14 +3837,16 @@ async function main() {
   let consecutiveErrAbortedCount = 0;
   const recentPageNavigationMs = [];
 
-  for (const target of acceptedTargets) {
+  for (const target of scanTargets) {
     const elapsedTime = Date.now() - scanStartTime;
 
-    // Check if we're approaching the total scan timeout
-    // Leave a buffer for report generation (5 minutes)
-    if (elapsedTime > TIMEOUTS.TOTAL_SCAN_TIMEOUT - 300000) {
-      console.error(`Approaching total scan timeout limit (${TIMEOUTS.TOTAL_SCAN_TIMEOUT / 60000} minutes). Stopping scan.`);
-      skippedDueToTimeout = acceptedTargets.length - results.length;
+    // Stop before starting another URL when the remaining wall clock is inside
+    // the report/write buffer. This is the point where new pages stop being
+    // scanned; a URL already in progress is allowed to finish.
+    const scanBudgetMs = SCAN_POLICY.totalScanTimeoutMs - SCAN_POLICY.timeoutBufferMs;
+    if (elapsedTime > scanBudgetMs) {
+      console.error(`Approaching total scan timeout limit (${SCAN_POLICY.totalScanTimeoutMs / 60000} minutes; ${SCAN_POLICY.timeoutBufferMs / 60000} minute buffer). Stopping scan.`);
+      skippedDueToTimeout = scanTargets.length - results.length;
       break;
     }
 
@@ -3851,7 +3868,7 @@ async function main() {
     }
 
     // Log progress to help with debugging (stderr to not interfere with JSON output)
-    const progress = `[${results.length}/${acceptedTargets.length}]`;
+    const progress = `[${results.length}/${scanTargets.length}]`;
     if (result.error) {
       console.error(`${progress} Error scanning ${target.submittedUrl}: ${result.error}`);
     } else {
@@ -4124,7 +4141,9 @@ async function main() {
     totalSubmitted: request.requestedUrls.length,
     acceptedCount: acceptedTargets.length,
     scannedCount: results.length,
+    scanUrlCap: SCAN_POLICY.maxUrls,
     skippedDueToTimeout,
+    skippedDueToPageCap,
     skippedDueToErrAborted,
     rejectedCount: validation.rejected.length,
     rejected: validation.rejected,
@@ -4218,12 +4237,17 @@ async function main() {
   }
 
   // Log warning if scan was incomplete
+  if (skippedDueToPageCap > 0) {
+    console.warn(`WARNING: URL cap. ${skippedDueToPageCap} accepted URLs were not scanned because the scan cap is ${SCAN_POLICY.maxUrls}.`);
+    console.warn(`Tip: Split the list into smaller scan issues; the cap protects report size and GitHub limits.`);
+  }
+
   if (skippedDueToTimeout > 0) {
     console.warn(`WARNING: Scan incomplete. ${skippedDueToTimeout} URLs were skipped due to timeout.`);
-    console.warn(`\nTip: For large URL lists (${acceptedTargets.length} URLs), consider splitting into smaller batches:`);
-    console.warn(`  - Option 1: Create multiple scan issues with 100-150 URLs each`);
+    console.warn(`\nTip: For large URL lists (${scanTargets.length} scanned candidates), consider splitting into smaller batches:`);
+    console.warn(`  - Option 1: Create multiple scan issues with fewer URLs`);
     console.warn(`  - Option 2: Increase timeout via TOTAL_SCAN_TIMEOUT_MS environment variable in workflow`);
-    console.warn(`  - Option 3: The scanned URLs (${results.length}/${acceptedTargets.length}) are included in this report`);
+    console.warn(`  - Option 3: The scanned URLs (${results.length}/${scanTargets.length}) are included in this report`);
   }
 
   if (skippedDueToErrAborted > 0) {
@@ -4232,7 +4256,7 @@ async function main() {
   }
 
   console.error(`Total scan time: ${(totalElapsedTime / 1000).toFixed(1)}s`);
-  console.error(`Successfully scanned: ${results.length}/${acceptedTargets.length} URLs`);
+  console.error(`Successfully scanned: ${results.length}/${scanTargets.length} URLs${skippedDueToPageCap > 0 ? ` (${skippedDueToPageCap} accepted URLs skipped by the ${SCAN_POLICY.maxUrls}-URL cap)` : ""}`);
 
   const summaryPath = join(outputDir, "report.json");
   const observationsPath = join(outputDir, "observations.json");
@@ -4463,7 +4487,9 @@ async function main() {
     scanTitle: summary.scanTitle,
     acceptedCount: summary.acceptedCount,
     scannedCount: summary.scannedCount,
+    scanUrlCap: summary.scanUrlCap,
     skippedDueToTimeout: summary.skippedDueToTimeout,
+    skippedDueToPageCap: summary.skippedDueToPageCap,
     skippedDueToErrAborted: summary.skippedDueToErrAborted,
     rejectedCount: summary.rejectedCount,
     scanContext,
