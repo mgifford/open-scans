@@ -1,0 +1,855 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2026-11-30T01:39:57.831Z",
+  "issueNumber": 450,
+  "scanTitle": "https://www.gdhf.digital/",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 148,
+    "repeatedObservations": 0,
+    "correlatedObservations": 0,
+    "singleEngineObservations": 20,
+    "insufficientEvidenceObservations": 128,
+    "notComparableObservations": 0,
+    "correlatedIssues": 0,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 0,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 20,
+    "relatedFindings": 0,
+    "targetDisagreements": 3
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 148,
+    "rawObservations": 148,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [],
+  "singles": [
+    {
+      "url": "https://www.gdhf.digital/startup/winners",
+      "family": "act:09o5cg",
+      "familyLabel": "ACT 09o5cg",
+      "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[3]/div[1]/span[2]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "09o5cg"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "065595b1c223ab422a00978b5ecf5d4247e1230b2b8840288481d4e5c600873e"
+      ],
+      "observations": [
+        {
+          "observationId": "065595b1c223ab422a00978b5ecf5d4247e1230b2b8840288481d4e5c600873e",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".su-prize--3 > .su-prize__top > .su-prize__num[aria-hidden=\"true\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/axe/failures/5"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/logistics",
+      "family": "act:09o5cg",
+      "familyLabel": "ACT 09o5cg",
+      "targetId": "dom:v1:5a504c866908aefae5634e902b7e890a9111442f872b8ee847704ce4a8d4e068:/html[1]/body[1]/main[1]/section[6]/div[1]/div[1]/div[2]/a[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "09o5cg"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "06cd7da59459fe2b2f683f6bb2c9e77846789ddee2166908b1ac53ec869609c6"
+      ],
+      "observations": [
+        {
+          "observationId": "06cd7da59459fe2b2f683f6bb2c9e77846789ddee2166908b1ac53ec869609c6",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".map-link",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/3"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/programme",
+      "family": "act:09o5cg",
+      "familyLabel": "ACT 09o5cg",
+      "targetId": "dom:v1:9900f8ad83745a76a2c84a5a500e8e5eae760bb6c2d2168bacd87b8d0316432e:/html[1]/body[1]/main[1]/section[6]/div[1]/div[1]/div[1]/ul[1]/li[7]/small[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "09o5cg"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "14c2192f1c37eb94b6b7d55c3b1b7a60c1a7dd13d37551799d6dbf9b3ee19f95"
+      ],
+      "observations": [
+        {
+          "observationId": "14c2192f1c37eb94b6b7d55c3b1b7a60c1a7dd13d37551799d6dbf9b3ee19f95",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".is-social > small",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/axe/failures/9"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/sponsor-exhibit",
+      "family": "act:09o5cg",
+      "familyLabel": "ACT 09o5cg",
+      "targetId": "dom:v1:9177583da2d09087ef3d0c7a45cfb6a915db3a6fca10f041d5e7da2ab2abc1f4:/html[1]/body[1]/main[1]/section[2]/div[1]/div[3]/a[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "09o5cg"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "20cf301f344febc6e7e54db9ee65e89b5235dd4e6dffa6dc31da9a13606242fd"
+      ],
+      "observations": [
+        {
+          "observationId": "20cf301f344febc6e7e54db9ee65e89b5235dd4e6dffa6dc31da9a13606242fd",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".btn-prospectus",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/14/axe/failures/2"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/startup/winners",
+      "family": "act:09o5cg",
+      "familyLabel": "ACT 09o5cg",
+      "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[1]/div[1]/span[2]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "09o5cg"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "35d8e6bce8c40d1ab4a540fd24a1bce26e4e38e11e406bc3efe2720546628cc5"
+      ],
+      "observations": [
+        {
+          "observationId": "35d8e6bce8c40d1ab4a540fd24a1bce26e4e38e11e406bc3efe2720546628cc5",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".su-prize--1 > .su-prize__top > .su-prize__num[aria-hidden=\"true\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/startup/winners",
+      "family": "act:09o5cg",
+      "familyLabel": "ACT 09o5cg",
+      "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[2]/div[1]/span[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "09o5cg"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3fd1201d6a41e7df4406a5bfb4234f375180d2606708cae06b86e87a046ac639"
+      ],
+      "observations": [
+        {
+          "observationId": "3fd1201d6a41e7df4406a5bfb4234f375180d2606708cae06b86e87a046ac639",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".su-prize--2 > .su-prize__top > .su-prize__rank",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/startup",
+      "family": "act:09o5cg",
+      "familyLabel": "ACT 09o5cg",
+      "targetId": "dom:v1:56bf670405c9641884f029cecd9e2a3a941f87c685b3b15ee57c98b1e7da9ca0:/html[1]/body[1]/main[1]/section[3]/div[1]/div[1]/article[1]/span[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "09o5cg"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "42636e8f319fc77bfe357d36dccb1d770b53f055e937ab9148c19ec95635bd45"
+      ],
+      "observations": [
+        {
+          "observationId": "42636e8f319fc77bfe357d36dccb1d770b53f055e937ab9148c19ec95635bd45",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".su-prize__num",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/startup/winners",
+      "family": "act:09o5cg",
+      "familyLabel": "ACT 09o5cg",
+      "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[3]/div[1]/span[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "09o5cg"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "5280ef43d7fc526323e0cb07c48ad8e6fedeee71299c86c4c27fcf7128685d05"
+      ],
+      "observations": [
+        {
+          "observationId": "5280ef43d7fc526323e0cb07c48ad8e6fedeee71299c86c4c27fcf7128685d05",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".su-prize--3 > .su-prize__top > .su-prize__rank",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/axe/failures/4"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/startup/winners",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[2]/a[1]/span[1]",
+      "engines": [
+        "accesslint"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "59cc51e947577e6571bb788b36766e249fe6fa7f8ff08203851bd46e773c7777"
+      ],
+      "observations": [
+        {
+          "observationId": "59cc51e947577e6571bb788b36766e249fe6fa7f8ff08203851bd46e773c7777",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "distinguishable/color-contrast",
+          "nativeLocator": "a[href=\"https://voiceup.co.th/\"] > span",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/accesslint/failures/2"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/abstracts2026",
+      "family": "act:09o5cg",
+      "familyLabel": "ACT 09o5cg",
+      "targetId": "dom:v1:92bd0fad4821afb0ad6ac28845736e31128fed102eabed57bfcd90fe564a8c8b:/html[1]/body[1]/main[1]/section[4]/div[1]/div[3]/p[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "09o5cg"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "5d600a38bcbbc7fd5bb343fde4ef1fa8153f95f12930338d9efc3045529da0a8"
+      ],
+      "observations": [
+        {
+          "observationId": "5d600a38bcbbc7fd5bb343fde4ef1fa8153f95f12930338d9efc3045529da0a8",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".session-note",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/speakers-2026",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:9d9e48412d8f272c2da3840f144cfa74e0ecd32aacd49023c47025e1eac307f5:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6234f4741a9e46317e0a9bf67f0b7ffabdbe8b5f4d68fb23e6ed1390847230c0"
+      ],
+      "observations": [
+        {
+          "observationId": "6234f4741a9e46317e0a9bf67f0b7ffabdbe8b5f4d68fb23e6ed1390847230c0",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/13/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/speakers-2026",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:9d9e48412d8f272c2da3840f144cfa74e0ecd32aacd49023c47025e1eac307f5:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7061caefd5c69e2d090940ece3d7b9246a75e378d8471a9acd73daf7293e154a"
+      ],
+      "observations": [
+        {
+          "observationId": "7061caefd5c69e2d090940ece3d7b9246a75e378d8471a9acd73daf7293e154a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/13/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/logistics.html",
+      "family": "act:09o5cg",
+      "familyLabel": "ACT 09o5cg",
+      "targetId": "dom:v1:5a504c866908aefae5634e902b7e890a9111442f872b8ee847704ce4a8d4e068:/html[1]/body[1]/main[1]/section[6]/div[1]/div[1]/div[2]/a[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "09o5cg"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "746e11236bd03632f3e6c9f5d3633f2771b3c3078b72b7bd6645b361eeeb12dc"
+      ],
+      "observations": [
+        {
+          "observationId": "746e11236bd03632f3e6c9f5d3633f2771b3c3078b72b7bd6645b361eeeb12dc",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".map-link",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/19/axe/failures/3"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/sponsor-exhibit",
+      "family": "act:09o5cg",
+      "familyLabel": "ACT 09o5cg",
+      "targetId": "dom:v1:9177583da2d09087ef3d0c7a45cfb6a915db3a6fca10f041d5e7da2ab2abc1f4:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/p[2]/a[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "09o5cg"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "784c24bcfb82fca42fe22a833477320e4ecf52e32ec8626bb3d0c0e5e824367c"
+      ],
+      "observations": [
+        {
+          "observationId": "784c24bcfb82fca42fe22a833477320e4ecf52e32ec8626bb3d0c0e5e824367c",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".lead-link",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/14/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/startup/winners",
+      "family": "act:09o5cg",
+      "familyLabel": "ACT 09o5cg",
+      "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[2]/p[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "09o5cg"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "847e9fe878ffe527237f0ef162219d252f90cbfcbab3b0dc10e77bdd552c4f90"
+      ],
+      "observations": [
+        {
+          "observationId": "847e9fe878ffe527237f0ef162219d252f90cbfcbab3b0dc10e77bdd552c4f90",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".su-prize--2 > .fw-award",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/axe/failures/3"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/sponsor-exhibit",
+      "family": "act:09o5cg",
+      "familyLabel": "ACT 09o5cg",
+      "targetId": "dom:v1:9177583da2d09087ef3d0c7a45cfb6a915db3a6fca10f041d5e7da2ab2abc1f4:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/p[2]/strong[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "09o5cg"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8ca9bf3e3783983596a43919a5cc1878d811cf4ed6b406403060705600d767f6"
+      ],
+      "observations": [
+        {
+          "observationId": "8ca9bf3e3783983596a43919a5cc1878d811cf4ed6b406403060705600d767f6",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".hl-teal",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/14/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/startup/winners",
+      "family": "act:09o5cg",
+      "familyLabel": "ACT 09o5cg",
+      "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[3]/p[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "09o5cg"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "9f4e2b02368b6eef60fa0e374142f259bf2308e7df7d4b518a1223783237af71"
+      ],
+      "observations": [
+        {
+          "observationId": "9f4e2b02368b6eef60fa0e374142f259bf2308e7df7d4b518a1223783237af71",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".su-prize--3 > .fw-award",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/axe/failures/6"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/startup/winners",
+      "family": "act:09o5cg",
+      "familyLabel": "ACT 09o5cg",
+      "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[2]/div[1]/span[2]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "09o5cg"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "9f4e7ecea3c337215c4683250aabd5228a76bdbd6457e9e4fc501d981a6c150c"
+      ],
+      "observations": [
+        {
+          "observationId": "9f4e7ecea3c337215c4683250aabd5228a76bdbd6457e9e4fc501d981a6c150c",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".su-prize--2 > .su-prize__top > .su-prize__num[aria-hidden=\"true\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/axe/failures/2"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/program-2025",
+      "family": "act:09o5cg",
+      "familyLabel": "ACT 09o5cg",
+      "targetId": "dom:v1:654e7e1e7848c101bbae0626587cb7762a3447650cfa0361399c70a61802351a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[3]/div[2]/h3[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "09o5cg"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b78f5db12cfaccdd1c9ddf6cd7273b4cc674c68c1864c839532bc6c4fe9ed7aa"
+      ],
+      "observations": [
+        {
+          "observationId": "b78f5db12cfaccdd1c9ddf6cd7273b4cc674c68c1864c839532bc6c4fe9ed7aa",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".sessions > h3",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.gdhf.digital/startup/winners",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[3]/a[1]/span[1]",
+      "engines": [
+        "accesslint"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c4ddf6d4d63d979efe0f0bc6255f0954d96eae88d6f5d0cc92bbf8fd5a903948"
+      ],
+      "observations": [
+        {
+          "observationId": "c4ddf6d4d63d979efe0f0bc6255f0954d96eae88d6f5d0cc92bbf8fd5a903948",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "distinguishable/color-contrast",
+          "nativeLocator": "a[href=\"https://megawiz.co.th/\"] > span",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/accesslint/failures/7"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    }
+  ],
+  "related": [],
+  "disagreements": [
+    {
+      "classification": "target-disagreement",
+      "url": "https://www.gdhf.digital/startup/winners",
+      "family": "act:09o5cg",
+      "targets": [
+        {
+          "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[1]/div[1]/span[2]",
+          "observationIds": [
+            "35d8e6bce8c40d1ab4a540fd24a1bce26e4e38e11e406bc3efe2720546628cc5"
+          ]
+        },
+        {
+          "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[2]/div[1]/span[1]",
+          "observationIds": [
+            "3fd1201d6a41e7df4406a5bfb4234f375180d2606708cae06b86e87a046ac639"
+          ]
+        },
+        {
+          "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[2]/div[1]/span[2]",
+          "observationIds": [
+            "9f4e7ecea3c337215c4683250aabd5228a76bdbd6457e9e4fc501d981a6c150c"
+          ]
+        },
+        {
+          "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[2]/p[1]",
+          "observationIds": [
+            "847e9fe878ffe527237f0ef162219d252f90cbfcbab3b0dc10e77bdd552c4f90"
+          ]
+        },
+        {
+          "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[3]/div[1]/span[1]",
+          "observationIds": [
+            "5280ef43d7fc526323e0cb07c48ad8e6fedeee71299c86c4c27fcf7128685d05"
+          ]
+        },
+        {
+          "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[3]/div[1]/span[2]",
+          "observationIds": [
+            "065595b1c223ab422a00978b5ecf5d4247e1230b2b8840288481d4e5c600873e"
+          ]
+        },
+        {
+          "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[3]/p[1]",
+          "observationIds": [
+            "9f4e2b02368b6eef60fa0e374142f259bf2308e7df7d4b518a1223783237af71"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://www.gdhf.digital/sponsor-exhibit",
+      "family": "act:09o5cg",
+      "targets": [
+        {
+          "targetId": "dom:v1:9177583da2d09087ef3d0c7a45cfb6a915db3a6fca10f041d5e7da2ab2abc1f4:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/p[2]/a[1]",
+          "observationIds": [
+            "784c24bcfb82fca42fe22a833477320e4ecf52e32ec8626bb3d0c0e5e824367c"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9177583da2d09087ef3d0c7a45cfb6a915db3a6fca10f041d5e7da2ab2abc1f4:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/p[2]/strong[1]",
+          "observationIds": [
+            "8ca9bf3e3783983596a43919a5cc1878d811cf4ed6b406403060705600d767f6"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9177583da2d09087ef3d0c7a45cfb6a915db3a6fca10f041d5e7da2ab2abc1f4:/html[1]/body[1]/main[1]/section[2]/div[1]/div[3]/a[1]",
+          "observationIds": [
+            "20cf301f344febc6e7e54db9ee65e89b5235dd4e6dffa6dc31da9a13606242fd"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://www.gdhf.digital/startup/winners",
+      "family": "act:afw4f7",
+      "targets": [
+        {
+          "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[2]/a[1]/span[1]",
+          "observationIds": [
+            "59cc51e947577e6571bb788b36766e249fe6fa7f8ff08203851bd46e773c7777"
+          ]
+        },
+        {
+          "targetId": "dom:v1:8d4c34e0d4728d63fdce734282f371c232ecbd0fc208028c2d446669737a745a:/html[1]/body[1]/main[1]/section[2]/div[1]/div[1]/article[3]/a[1]/span[1]",
+          "observationIds": [
+            "c4ddf6d4d63d979efe0f0bc6255f0954d96eae88d6f5d0cc92bbf8fd5a903948"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    }
+  ],
+  "notComparable": []
+}

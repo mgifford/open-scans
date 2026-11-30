@@ -1,0 +1,42 @@
+{
+  "error": "Insufficient history",
+  "message": "At least 2 scans are required for trend analysis",
+  "latestTotals": {
+    "alfa": 0,
+    "axe": 75,
+    "equalAccess": 0,
+    "qualweb": 0,
+    "accesslint": 73,
+    "combined": 148,
+    "scannedAt": "2026-11-30T01:39:57.680Z",
+    "scannedCount": 20
+  },
+  "latestSystemicPatterns": [
+    {
+      "ruleId": "axe:color-contrast",
+      "pageCount": 10,
+      "pages": [
+        "https://www.gdhf.digital/",
+        "https://www.gdhf.digital/abstracts2026",
+        "https://www.gdhf.digital/logistics",
+        "https://www.gdhf.digital/program-2025",
+        "https://www.gdhf.digital/programme",
+        "https://www.gdhf.digital/registration",
+        "https://www.gdhf.digital/sponsor-exhibit",
+        "https://www.gdhf.digital/startup",
+        "https://www.gdhf.digital/startup/winners",
+        "https://www.gdhf.digital/logistics.html"
+      ]
+    },
+    {
+      "ruleId": "axe:heading-order",
+      "pageCount": 4,
+      "pages": [
+        "https://www.gdhf.digital/registration",
+        "https://www.gdhf.digital/speakers",
+        "https://www.gdhf.digital/sponsor-exhibit",
+        "https://www.gdhf.digital/news/moph-co-host"
+      ]
+    }
+  ]
+}
