@@ -303,7 +303,7 @@ remain unmeasured; Phase 2 is not started.
 | Workflows | `scan-request` has a 120-minute job timeout; all three scan workflows set the timeout, buffer and cap |
 | Reporting | `report.md`, the report summary and issue comments state timeout and URL-cap skips; the issue template documents the limits |
 | Rationale | The six-page report is about 13 MB; a 100-URL cap keeps individual files below GitHub's 100 MB limit and limits Pages/repo growth |
-| Verification | 1139 tests (1134 pass, 0 fail, 5 environment skips), including 6 scan-policy tests |
+| Verification | 1140 tests (1135 pass, 0 fail, 5 environment skips), including 6 scan-policy tests |
 
 Limitations recorded: no 100-URL or 2-hour production scan yet; the report-size estimate
 is extrapolated from the six-page reference. A 20–50-page scan should run before the cap
@@ -320,6 +320,20 @@ is treated as safe.
 
 Limitations recorded: the 2-hour cutoff is unexercised; a complete assisted inventory on a
 100-page scan needs split scans or a raised collector cap; Phase 2 samples remain missing.
+
+### November 2026: collector cap raised to 100 pages
+
+| Work | Contribution |
+|---|---|
+| Cap | Collector `maxPages` raised from 25 to **100** (hard 100); `maxItemsTotal` from 3,000 to **12,000** (hard 20,000); per-kind remains 300/500 |
+| Budget | Artifact target **20 MB at 100 pages / 12,000 items**; accepted assisted cost **5–10 s/page** (5 s Chromium, up to 10 s WebKit) |
+| Issue template | Assisted inventory now states 5–10 s/page, up to 100 pages and 13–20 MB, and remains opt-in |
+| Robustness | A URL timeout no longer crashes the per-engine totals loop; missing engines contribute zero |
+| Verification | 1140 tests, 1135 pass, 0 fail, 5 skipped; cap unit tests cover 100/12,000 defaults and clamps |
+
+Limitations recorded: no full 100-page assisted production run yet; the 20 MB and
+25% wall-clock targets are estimates. The 2026-11-30 100-page scan was assisted-cap
+partial at 25/100 because the cap was still 25.
 
 ## Accountability and verification
 

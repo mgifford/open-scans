@@ -1,10 +1,10 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-11-30
-**Open Scans checkpoint:** `5a4169ab` on `main` (PRs #439–#449 merged); Phase 3a–3c are
+**Open Scans checkpoint:** `4a5454d9` on `main` (PRs #439–#452 merged); Phase 3a–3c are
 merged. One real six-page assisted run, a 20-page scan and a 100-page scan have succeeded;
-the 2-hour ceiling and 100-URL cap are deployed. The 25-page assisted measurement is still
-open and Phase 2 is not started. Branch protection no longer requires status checks on `main` (see below);
+the 2-hour ceiling and 100-URL scan cap are deployed. The collector cap is now 100 pages
+in PR #453. The 100-page assisted measurement is still open and Phase 2 is not started. Branch protection no longer requires status checks on `main` (see below);
 force pushes and deletions stay disabled
 **Unmet requirements:** `docs/ASSESSMENT-ARCHITECTURE.md` §11. This handoff records what
 was verified, not the full requirement set.
@@ -13,6 +13,49 @@ was verified, not the full requirement set.
 This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests.
+
+---
+
+### 2026-11-30 (collector cap): 100 pages, 12,000 items, 20 MB
+
+Branch `feat/collector-100-page-cap`, PR #453. The collector default was 25 pages and
+3,000 items, so the 100-page scan inventoried only 25 pages. Raising `maxPages` alone
+would not have helped: at ~103 items/page the 3,000-item cap stops at about 29 pages.
+
+**Decision**
+
+- `maxPages` default and hard maximum: **100** (aligned with the scan's 100-URL cap).
+- `maxItemsTotal` default **12,000**, hard **20,000**; per-kind remains 300/500.
+- Artifact target: **20 MB at 100 pages / 12,000 items**; report HTML target remains 2 MB
+  of added inventory, to be measured on a real 100-page assisted run.
+- Accepted nominal assisted cost: **5–10 s per captured page** (5 s Chromium, up to 10 s
+  WebKit); the issue template says 5–10 s and up to 100 pages.
+- 25-page targets are superseded. A 200-page collector cap was rejected: the scan cap is
+  100, a 200-page scan plus the assisted pass would exceed the 2-hour job, and the
+  report/artifact footprint would grow beyond the current GitHub budget.
+
+**Verified 2026-11-30**
+
+- Cap tests, including the 100/12,000 defaults and hard clamps.
+- Full suite: **1140 tests, 1135 pass, 0 fail, 5 skipped**; lint exit 0. The run also
+  exposed and fixed a pre-existing crash: a URL that timed out had no engine objects,
+  and the per-engine totals loop dereferenced them. It now treats missing engines as
+  zero, so one timed-out URL cannot abort the whole scan.
+- The 100-page scan itself (before this cap change) completed with 100/100 URLs and no
+  timeout or URL-cap skip.
+
+**Not verified**
+
+- A full 100-page assisted run has not happened yet. The 100-page scan's collector was
+  partial at 25 pages; it produced 3.3 MB and took 4.3 min.
+- The 20 MB artifact target and the 25% wall-clock target at 100 pages are estimates.
+- The Pages/repo growth of a full 100-page assisted report is unmeasured.
+
+**Next safe step**
+
+Merge #453, then rerun issue #451 (or an equivalent 100-page `SCAN:` issue) with the
+assisted checkbox and verify: 100/100 pages captured, artifact at or below 20 MB, report
+size, and no blank-name regression. If the artifact exceeds 20 MB, lower the cap to 50.
 
 ---
 
@@ -47,16 +90,15 @@ Two real scans exercised the new limits.
 
 - 100 URLs / 1h10m / 56 MB is within GitHub's per-file and job limits. The 100-URL cap is
   working but conservative; 100 pages did not approach the 2-hour ceiling.
-- The assisted inventory is only 25/100 on a 100-page scan. Split scans to 25 pages if a
-  complete inventory is needed, or raise the collector cap after its own budget test.
+- The assisted inventory was only 25/100 on this 100-page scan because the cap was 25.
+  The cap is now 100; a full 100-page assisted rerun is pending.
 - A production >100-URL run is still needed to see `skippedDueToPageCap` in a real report;
   the unit tests cover the selection logic.
 
 **Next safe step**
 
-Decide whether a 100-page assisted scan should inventory 100 pages (raise collector
-`maxPages` after measuring) or stay at 25 and require split scans. Then the 25-page
-assisted measurement and Phase 2 samples.
+The cap decision is in the entry above: 100 pages / 12,000 items / 20 MB artifact. Rerun a
+100-page assisted scan, then the Phase 2 samples.
 
 ---
 
@@ -95,7 +137,7 @@ configurable; do not raise it without measuring the target site's report size.
 **Verified 2026-11-30 (local, fresh checkout, Node 24)**
 
 - `npm run lint`: exit 0.
-- Full suite: **1139 tests, 1134 pass, 0 fail, 5 skipped**. The four Playwright tests skip
+- Full suite: **1140 tests, 1135 pass, 0 fail, 5 skipped**. The four Playwright tests skip
   because the local Chromium cache lacks build 1248; CI installs it. Sa11y is the fifth.
 - `tests/unit/scan-policy.test.mjs`: 6 pass, covering defaults, env overrides, clamping,
   buffer safety and the URL cap.
@@ -997,7 +1039,7 @@ remove that objection.
 Last full run (2026-11-30, branch `feat/scan-timeout-policy`, Node 24):
 
 ```text
-1139 tests, 1134 pass, 0 fail, 5 skipped
+1140 tests, 1135 pass, 0 fail, 5 skipped
 ```
 
 The five skips are four Playwright tests (local Chromium 1248 is missing; the cache has
