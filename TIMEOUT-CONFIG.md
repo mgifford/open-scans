@@ -67,9 +67,11 @@ report size.
 | Record a Goose reference, assisted | 6 | 29 s assisted pass | 13 MB | 4.4 MB |
 
 Report size is site-dependent. The 100-page scan stayed well below the 100 MB per-file
-limit and finished in 1h10m, under the 2-hour ceiling. Its assisted inventory was partial:
-25 of 100 pages, because the collector's default page cap is 25. Split a scan if a complete
-inventory is required, or raise the collector cap after measuring its own budget.
+limit and finished in 1h10m, under the 2-hour ceiling. Its 2026-11-30 assisted inventory
+was partial at 25 of 100 pages because the collector cap was then 25. The cap is now
+**100 pages** with a **12,000-item** total and a **20 MB** artifact target; a full
+100-page assisted run is still to be measured. The earlier 25-page assisted capture used
+3.3 MB, so the 100-page artifact should be checked before the 20 MB target is confirmed.
 
 ## Customizing limits
 

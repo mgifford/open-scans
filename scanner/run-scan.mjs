@@ -3997,59 +3997,66 @@ async function main() {
   let reducedTransparencyUrlCount = 0;
 
   for (const result of results) {
-    alfaTotals.passed += result.alfa.counts.passed;
-    alfaTotals.failed += result.alfa.counts.failed;
-    alfaTotals.uniqueFailed += result.alfa.uniqueFailedCount ?? result.alfa.counts.failed;
-    alfaTotals.duplicates += result.alfa.duplicateFailedCount ?? 0;
-    alfaTotals.cantTell += result.alfa.counts.cantTell;
-    alfaTotals.inapplicable += result.alfa.counts.inapplicable;
+    // A URL that times out has no engine objects. Treat missing engines as
+    // zero totals rather than crashing the whole scan after one failed URL.
+    const alfa = result.alfa?.counts ?? {};
+    alfaTotals.passed += alfa.passed ?? 0;
+    alfaTotals.failed += alfa.failed ?? 0;
+    alfaTotals.uniqueFailed += result.alfa?.uniqueFailedCount ?? alfa.failed ?? 0;
+    alfaTotals.duplicates += result.alfa?.duplicateFailedCount ?? 0;
+    alfaTotals.cantTell += alfa.cantTell ?? 0;
+    alfaTotals.inapplicable += alfa.inapplicable ?? 0;
 
-    axeTotals.passed += result.axe.counts.passed;
-    axeTotals.failed += result.axe.counts.failed;
-    axeTotals.uniqueFailed += result.axe.uniqueFailedCount ?? result.axe.counts.failed;
-    axeTotals.duplicates += result.axe.duplicateFailedCount ?? 0;
-    axeTotals.cantTell += result.axe.counts.cantTell;
-    axeTotals.inapplicable += result.axe.counts.inapplicable;
+    const axe = result.axe?.counts ?? {};
+    axeTotals.passed += axe.passed ?? 0;
+    axeTotals.failed += axe.failed ?? 0;
+    axeTotals.uniqueFailed += result.axe?.uniqueFailedCount ?? axe.failed ?? 0;
+    axeTotals.duplicates += result.axe?.duplicateFailedCount ?? 0;
+    axeTotals.cantTell += axe.cantTell ?? 0;
+    axeTotals.inapplicable += axe.inapplicable ?? 0;
 
     // Track URLs with dark mode support
-    if (result.axe.darkModeScanned) {
+    if (result.axe?.darkModeScanned) {
       darkModeUrlCount++;
     }
     // Track URLs supporting other accessibility media queries
-    if (result.axe.mediaQuerySupport?.reducedMotion) {
+    if (result.axe?.mediaQuerySupport?.reducedMotion) {
       reducedMotionUrlCount++;
     }
-    if (result.axe.mediaQuerySupport?.highContrast) {
+    if (result.axe?.mediaQuerySupport?.highContrast) {
       highContrastUrlCount++;
     }
-    if (result.axe.mediaQuerySupport?.forcedColors) {
+    if (result.axe?.mediaQuerySupport?.forcedColors) {
       forcedColorsUrlCount++;
     }
-    if (result.axe.mediaQuerySupport?.reducedTransparency) {
+    if (result.axe?.mediaQuerySupport?.reducedTransparency) {
       reducedTransparencyUrlCount++;
     }
 
-    equalAccessTotals.passed += result.equalAccess.counts.passed;
-    equalAccessTotals.failed += result.equalAccess.counts.failed;
-    equalAccessTotals.uniqueFailed += result.equalAccess.uniqueFailedCount ?? result.equalAccess.counts.failed;
-    equalAccessTotals.duplicates += result.equalAccess.duplicateFailedCount ?? 0;
-    equalAccessTotals.cantTell += result.equalAccess.counts.cantTell;
-    equalAccessTotals.inapplicable += result.equalAccess.counts.inapplicable;
+    const equalAccess = result.equalAccess?.counts ?? {};
+    equalAccessTotals.passed += equalAccess.passed ?? 0;
+    equalAccessTotals.failed += equalAccess.failed ?? 0;
+    equalAccessTotals.uniqueFailed += result.equalAccess?.uniqueFailedCount ?? equalAccess.failed ?? 0;
+    equalAccessTotals.duplicates += result.equalAccess?.duplicateFailedCount ?? 0;
+    equalAccessTotals.cantTell += equalAccess.cantTell ?? 0;
+    equalAccessTotals.inapplicable += equalAccess.inapplicable ?? 0;
 
-    accesslintTotals.passed += result.accesslint.counts.passed;
-    accesslintTotals.failed += result.accesslint.counts.failed;
-    accesslintTotals.uniqueFailed += result.accesslint.uniqueFailedCount ?? result.accesslint.counts.failed;
-    accesslintTotals.duplicates += result.accesslint.duplicateFailedCount ?? 0;
-    accesslintTotals.cantTell += result.accesslint.counts.cantTell;
-    accesslintTotals.inapplicable += result.accesslint.counts.inapplicable;
+    const accesslint = result.accesslint?.counts ?? {};
+    accesslintTotals.passed += accesslint.passed ?? 0;
+    accesslintTotals.failed += accesslint.failed ?? 0;
+    accesslintTotals.uniqueFailed += result.accesslint?.uniqueFailedCount ?? accesslint.failed ?? 0;
+    accesslintTotals.duplicates += result.accesslint?.duplicateFailedCount ?? 0;
+    accesslintTotals.cantTell += accesslint.cantTell ?? 0;
+    accesslintTotals.inapplicable += accesslint.inapplicable ?? 0;
 
-    sa11yTotals.passed += result.sa11y.counts.passed;
-    sa11yTotals.failed += result.sa11y.counts.failed;
-    sa11yTotals.uniqueFailed += result.sa11y.uniqueFailedCount ?? result.sa11y.counts.failed;
-    sa11yTotals.duplicates += result.sa11y.duplicateFailedCount ?? 0;
-    sa11yTotals.cantTell += result.sa11y.counts.cantTell;
-    sa11yTotals.inapplicable += result.sa11y.counts.inapplicable;
-    sa11yTotals.warnings += result.sa11y.counts.warnings ?? 0;
+    const sa11y = result.sa11y?.counts ?? {};
+    sa11yTotals.passed += sa11y.passed ?? 0;
+    sa11yTotals.failed += sa11y.failed ?? 0;
+    sa11yTotals.uniqueFailed += result.sa11y?.uniqueFailedCount ?? sa11y.failed ?? 0;
+    sa11yTotals.duplicates += result.sa11y?.duplicateFailedCount ?? 0;
+    sa11yTotals.cantTell += sa11y.cantTell ?? 0;
+    sa11yTotals.inapplicable += sa11y.inapplicable ?? 0;
+    sa11yTotals.warnings += sa11y.warnings ?? 0;
 
     qualwebTotals.passed += result.qualweb?.counts?.passed ?? 0;
     qualwebTotals.failed += result.qualweb?.counts?.failed ?? 0;
