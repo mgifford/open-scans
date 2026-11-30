@@ -214,6 +214,24 @@ page** (30 s for the six-page reference), with 4,838 ms/page the first productio
 measurement. The 13.5 s six-page fixture is 2.25 s/page and is retained as history, not a
 production ceiling. The 100-page assisted target remains unmeasured.
 
+### Full 100-page assisted run (2026-11-30)
+
+After the collector cap was raised to 100 pages, issue #451 was rerun on the same 100
+URLs (Sa11y + axe, WebKit):
+
+| Measure | Value |
+| :--- | ---: |
+| Scan | 100/100 URLs, 2,789,386 ms (46.5 min) |
+| Assisted capture | 98/100 pages (2 duplicate final URLs), 1,011,044 ms (16.9 min) |
+| Items / signals | 4,000 / 335 |
+| Artifact | 5,317,784 bytes (5.1 MB) |
+| Report directory | 27 MB; `report.json` 7.3 MB |
+| Assisted share of scan | **36.3%** |
+
+The 20 MB artifact target is met. The 25% wall-clock target is **missed** at 36.3%; the
+total job still fits the 2-hour limit. Accept 36% at 100 pages or lower the collector cap
+to 50. A 100/100 collection needs the duplicate final URLs removed from the issue.
+
 ### Decision (2026-11-27, updated 2026-11-30)
 
 On 2026-11-27 the maintainer accepted **13.5 seconds for the six-page fixture** based on a

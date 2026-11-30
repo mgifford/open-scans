@@ -321,6 +321,19 @@ is treated as safe.
 Limitations recorded: the 2-hour cutoff is unexercised; a complete assisted inventory on a
 100-page scan needs split scans or a raised collector cap; Phase 2 samples remain missing.
 
+### November 2026: full 100-page assisted rerun
+
+| Work | Contribution |
+|---|---|
+| Run | Issue #451 reopened after the 100-page cap change; workflow succeeded in 1h05m35s |
+| Scan | 100/100 URLs, 46.5 min scan; no timeout or URL-cap skip |
+| Collector | 98/100 pages captured (2 duplicate final URLs), 4,000 items, 335 signals, 5.1 MB artifact; 16.9 min assisted pass; no name-graph or blank-name regression |
+| Report | 27 MB total, 7.3 MB report.json, 6.1 MB report.html |
+| Budget | Artifact target (20 MB) met; 25% wall-clock target missed at 36.3%; the 2-hour job still fits |
+
+Limitations recorded: the 100/100 collection needs duplicate final URLs removed; the
+wall-clock target needs accept-or-lower-cap decision; Phase 2 samples remain missing.
+
 ### November 2026: collector cap raised to 100 pages
 
 | Work | Contribution |
@@ -331,9 +344,22 @@ Limitations recorded: the 2-hour cutoff is unexercised; a complete assisted inve
 | Robustness | A URL timeout no longer crashes the per-engine totals loop; missing engines contribute zero |
 | Verification | 1140 tests, 1135 pass, 0 fail, 5 skipped; cap unit tests cover 100/12,000 defaults and clamps |
 
-Limitations recorded: no full 100-page assisted production run yet; the 20 MB and
-25% wall-clock targets are estimates. The 2026-11-30 100-page scan was assisted-cap
-partial at 25/100 because the cap was still 25.
+Limitations recorded: the full 100-page assisted run is now done (98/100 pages, 5.1 MB,
+36.3% wall-clock; see the entry above). The 20 MB artifact target was met; the 25%
+wall-clock target was missed and needs an accept-or-lower-cap decision. The earlier
+2026-11-30 100-page scan was assisted-cap partial at 25/100 because the cap was still 25.
+
+### November 2026: report retention stage 1
+
+| Work | Contribution |
+|---|---|
+| Footprint | `reports/` 4.05 GB / 431 directories; keeping the newest 5 per issue leaves 308 live and 123 candidates / 1.27 GB |
+| Planner | `scanner/report-archive.mjs` selects old timestamp directories while protecting the newest 5 per issue; `scripts/archive-old-reports.mjs` is read-only, with optional local `.tar.gz` and SHA-256 manifest |
+| Policy | `docs/REPORT-RETENTION.md`: 60-day cutoff, keep 5, release-asset archive, manifest, deletion gate, trend/index constraints, GitHub-history caveat |
+| Verification | 1144 tests, 1139 pass, 0 fail, 5 skipped; 4 archive-selection tests |
+
+Limitations recorded: no report uploaded or deleted; no archive index or release assets;
+history rewrite and Pages-from-Actions migration are not implemented.
 
 ## Accountability and verification
 

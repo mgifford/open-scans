@@ -476,8 +476,8 @@ cap.
 | Measure | Target | Action if missed |
 | :--- | :--- | :--- |
 | Added wall-clock, 6 pages | ≤ 5% of the reference scan (historical) | reduce the default page cap; do not raise the threshold quietly |
-| Added wall-clock, 100 pages | ≤ 25% of the scan; measure and record | lower the page cap; do not raise the threshold quietly |
-| `assessment-collectors.json` | ≤ 20 MB at 100 pages / 12,000 items | lower caps; state the truncation |
+| Added wall-clock, 100 pages | ≤ 25% of the scan; measured 36.3% — **missed** | accept the higher share or lower the page cap to 50 |
+| `assessment-collectors.json` | ≤ 20 MB at 100 pages / 12,000 items; measured 5.1 MB | lower caps; state the truncation |
 | Added report HTML | ≤ 2 MB raw | embed a bounded subset with an explicit notice |
 | Browser processes | 1 at a time | sequential capture only |
 
@@ -497,8 +497,10 @@ scan, and a green local check must not hide a missing inventory.
 
 **Cap decision, 2026-11-30.** The collector default was raised from 25 to **100 pages**
 with a **12,000-item** total cap (hard 20,000). This aligns with the scan's 100-URL cap
-and the observed ~103 items/page. The artifact target is **20 MB at 100 pages**; the
-100-page assisted production run is still to be measured. A 200-page collector cap was
+and the observed ~103 items/page. The artifact target is **20 MB at 100 pages**. The
+first full 100-page assisted run captured 98/100 pages (2 duplicate final URLs) with a
+5.1 MB artifact and a 16.9 min pass (36.3% of the scan), so the artifact target is met
+but the 25% wall-clock target is missed; accept 36% or lower the cap to 50. A 200-page collector cap was
 rejected: the scan cap is 100, a 200-page scan would exceed the 2-hour job with the
 assisted pass, and the report/artifact footprint would grow beyond the current GitHub
 budget.

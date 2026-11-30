@@ -1,10 +1,10 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-11-30
-**Open Scans checkpoint:** `4a5454d9` on `main` (PRs #439–#452 merged); Phase 3a–3c are
-merged. One real six-page assisted run, a 20-page scan and a 100-page scan have succeeded;
-the 2-hour ceiling and 100-URL scan cap are deployed. The collector cap is now 100 pages
-in PR #453. The 100-page assisted measurement is still open and Phase 2 is not started. Branch protection no longer requires status checks on `main` (see below);
+**Open Scans checkpoint:** `31391090` on `main` (PRs #439–#453 merged); Phase 3a–3c are
+merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
+assisted rerun. The collector cap is 100 pages. Archive stage 1 (read-only planning) is in
+PR #454. Phase 2 is not started. Branch protection no longer requires status checks on `main` (see below);
 force pushes and deletions stay disabled
 **Unmet requirements:** `docs/ASSESSMENT-ARCHITECTURE.md` §11. This handoff records what
 was verified, not the full requirement set.
@@ -13,6 +13,77 @@ was verified, not the full requirement set.
 This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests.
+
+---
+
+### 2026-11-30 (full 100-page assisted rerun): 98/100 pages
+
+Issue #451 was reopened after the collector cap change. Run `46361058574` succeeded in
+**1h05m35s**:
+
+- Scan: 100/100 URLs, 2,789,386 ms (46.5 min); no timeout or URL-cap skip.
+- Collector: **98/100 pages captured**, status `partial`. Reason: **2 page(s) resolved to a
+  final URL already captured**. This is the duplicate-final-URL rule, not the cap.
+- Assisted pass: **1,011,044 ms (16.9 min)**, about 10.3 s/page on WebKit.
+- Artifact: **5,317,784 bytes (5.1 MB)**, well under the 20 MB target; 4,000 items, 335
+  signals, 12,000-item cap not reached.
+- 121 blank accessible names, but **0 items with text and a blank name**; 1 genuine
+  `link-name-empty`; no `nameGraphCapped` pages.
+- Report: 27 MB total, `report.json` 7.3 MB, `report.html` 6.1 MB; 4,000 inventory rows.
+  `report.md` says "Assisted inventory: 98 of 100 pages captured".
+- The 1h45 cutoff and 2-hour ceiling were not reached.
+- The assistant pass was **16.9 min / 46.5 min scan = 36.3%**, so the proposed **25%
+  wall-clock target is missed**. The total job still fits 2 hours. The decision is to
+  accept 36% or lower the collector cap to 50.
+
+The 100-page cap and 20 MB artifact target are validated. To get 100/100 collected pages,
+remove duplicate final URLs from the issue or split the list.
+
+---
+
+### 2026-11-30 (archive stage 1): read-only retention planner
+
+Branch `feat/report-archive-plan`, PR #454.
+
+**Current footprint**
+
+- `reports/` 4.05 GB, 431 report directories; older than 60 days: 369 directories /
+  2.92 GB.
+- Keeping the newest 5 per issue (needed by `analyse-trends`) leaves 308 live and only
+  **123 candidates / 1.27 GB** to archive.
+- Git repository is about 263 MB compressed; deleting files does not shrink history.
+
+**Added**
+
+- `scanner/report-archive.mjs`: timestamp parsing, directory sizes, selection of reports
+  older than the cutoff while protecting the newest 5 per issue.
+- `scripts/archive-old-reports.mjs`: read-only plan; optional `--zip-out` creates local
+  `.tar.gz` files plus a SHA-256 `archive-manifest.json`; no upload, delete or rewrite.
+- `docs/REPORT-RETENTION.md`: retention rule, release-asset archive, manifest, deletion
+  gate, trend/index constraints, GitHub-history caveat, long-term Pages-artifact option.
+- `tests/unit/report-archive.test.mjs`: 4 pass; full suite **1144 tests, 1139 pass,
+  0 fail, 5 skipped**.
+
+**Commands**
+
+```bash
+node scripts/archive-old-reports.mjs --json-out=.tmp/archive-plan.json
+node scripts/archive-old-reports.mjs --zip-out=.tmp/report-archive --limit=3
+```
+
+**Not done**
+
+- No report has been uploaded, deleted or archived permanently.
+- No archive index or release assets yet.
+- The plan must be reviewed; a small `--limit` archive should be uploaded and verified
+  before any deletion.
+- Long-term Pages-from-Actions migration is still a design option, not implemented.
+
+**Next safe step**
+
+Review the 123-candidate plan, upload a small archive to GitHub Releases, verify its
+SHA-256, then build `reports/archive-index.json` and the deletion gate. Do not delete
+anything in this change.
 
 ---
 
@@ -37,25 +108,26 @@ would not have helped: at ~103 items/page the 3,000-item cap stops at about 29 p
 **Verified 2026-11-30**
 
 - Cap tests, including the 100/12,000 defaults and hard clamps.
-- Full suite: **1140 tests, 1135 pass, 0 fail, 5 skipped**; lint exit 0. The run also
+- Full suite: **1144 tests, 1139 pass, 0 fail, 5 skipped**; lint exit 0. The run also
   exposed and fixed a pre-existing crash: a URL that timed out had no engine objects,
   and the per-engine totals loop dereferenced them. It now treats missing engines as
   zero, so one timed-out URL cannot abort the whole scan.
 - The 100-page scan itself (before this cap change) completed with 100/100 URLs and no
   timeout or URL-cap skip.
 
-**Not verified**
+**Verified after merge (2026-11-30)**
 
-- A full 100-page assisted run has not happened yet. The 100-page scan's collector was
-  partial at 25 pages; it produced 3.3 MB and took 4.3 min.
-- The 20 MB artifact target and the 25% wall-clock target at 100 pages are estimates.
-- The Pages/repo growth of a full 100-page assisted report is unmeasured.
+- A full 100-page assisted run completed: **98/100 pages** (2 duplicate final URLs),
+  4,000 items, **5.1 MB artifact** (20 MB target met), 16.9 min assisted pass.
+- The 12,000-item cap was not reached; no name-graph or blank-name regression.
+- The 100-page assisted report is 27 MB total.
+- The **25% wall-clock target is missed** at 36.3%; the 2-hour job still fits.
 
-**Next safe step**
+**Open decision**
 
-Merge #453, then rerun issue #451 (or an equivalent 100-page `SCAN:` issue) with the
-assisted checkbox and verify: 100/100 pages captured, artifact at or below 20 MB, report
-size, and no blank-name regression. If the artifact exceeds 20 MB, lower the cap to 50.
+- Accept 36% at 100 pages, or lower the collector cap to 50.
+- A true 100/100 collected run needs the duplicate final URLs removed from the issue.
+- The Pages/repo growth is now measured at 27 MB for this site.
 
 ---
 
@@ -1039,7 +1111,7 @@ remove that objection.
 Last full run (2026-11-30, branch `feat/scan-timeout-policy`, Node 24):
 
 ```text
-1140 tests, 1135 pass, 0 fail, 5 skipped
+1144 tests, 1139 pass, 0 fail, 5 skipped
 ```
 
 The five skips are four Playwright tests (local Chromium 1248 is missing; the cache has
