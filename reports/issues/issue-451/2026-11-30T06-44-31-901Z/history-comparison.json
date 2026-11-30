@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "history-comparison/1",
+  "generatedAt": "2026-11-30T06:27:40.126Z",
+  "previous": {
+    "generatedAt": "2026-11-30T02:35:34.477Z",
+    "issueNumber": 451,
+    "scanTitle": "https://openehr.org/",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 4491,
+      "repeatedObservations": 41,
+      "correlatedObservations": 4,
+      "singleEngineObservations": 1407,
+      "insufficientEvidenceObservations": 3039,
+      "notComparableObservations": 0,
+      "correlatedIssues": 2,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 2,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 1407,
+      "relatedFindings": 0,
+      "targetDisagreements": 96
+    }
+  },
+  "current": {
+    "generatedAt": "2026-11-30T06:27:40.058Z",
+    "issueNumber": 451,
+    "scanTitle": "https://openehr.org/",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 1878,
+      "repeatedObservations": 4,
+      "correlatedObservations": 0,
+      "singleEngineObservations": 357,
+      "insufficientEvidenceObservations": 1517,
+      "notComparableObservations": 0,
+      "correlatedIssues": 0,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 0,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 357,
+      "relatedFindings": 0,
+      "targetDisagreements": 16
+    }
+  },
+  "comparable": true,
+  "comparisonId": "414c1eb2eb1bfe5d71c56bc4a8f463ffc1f97b5f0f0bd46df0b77d65caba7a94",
+  "metadataDifferences": [],
+  "counts": {
+    "previousIssues": 2,
+    "currentIssues": 0,
+    "persisting": 0,
+    "changed": 0,
+    "new": 0,
+    "notObserved": 2
+  },
+  "reconciliation": {
+    "currentAccountedFor": 0,
+    "currentIssues": 0,
+    "previousAccountedFor": 2,
+    "previousIssues": 2,
+    "complete": true
+  },
+  "changes": {
+    "persisting": [],
+    "changed": [],
+    "new": [],
+    "notObserved": [
+      {
+        "correlatedIssueId": "277914a3df99c4f3ac692febc511038b249e4ba4247a47dd40f457e555530d64",
+        "url": "https://openehr.org/ehrcon24-collabrathon-winners-datahub-maastricht/",
+        "family": "act:ffd0e9",
+        "targetId": "dom:v1:44acdb224ea85781930d1478361e35ac9502a47bb95a16c5e45764ee434d8371:/html[1]/body[1]/div[1]/main[1]/div[2]/div[1]/h3[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "c7047662033443c9f57ed1e64ed73394d8e025f277749797083b514f8f35b1d6",
+        "url": "https://openehr.org/ehrcon26/",
+        "family": "act:cae760",
+        "targetId": "dom:v1:34616b42f1f026716888fec2a396e86891df1764c72a1004b7e128451325ad78:/html[1]/body[1]/div[1]/main[1]/div[2]/div[11]/iframe[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      }
+    ]
+  },
+  "attribution": []
+}
