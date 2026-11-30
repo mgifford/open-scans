@@ -63,7 +63,8 @@ report size.
 | Scan | URLs | Scan time | Report directory | `report.json` |
 | :--- | ---: | ---: | ---: | ---: |
 | gdhf.digital, axe + AccessLint, Chromium | 20 | 9.5 min | 3.5 MB | 2.0 MB |
-| openehr.org, Sa11y + axe, WebKit, assisted | 100 | 52.4 min | 56 MB | 25 MB |
+| openehr.org, Sa11y + axe, WebKit, assisted (cap 25) | 100 | 52.4 min | 56 MB | 25 MB |
+| openehr.org, Sa11y + axe, WebKit, assisted (cap 100) | 100 | 46.5 min | 27 MB | 7.3 MB |
 | Record a Goose reference, assisted | 6 | 29 s assisted pass | 13 MB | 4.4 MB |
 
 Report size is site-dependent. The 100-page scan stayed well below the 100 MB per-file
