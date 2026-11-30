@@ -1,10 +1,10 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-11-30
-**Open Scans checkpoint:** `4754732a` on `main` (PRs #439–#448 merged); Phase 3a–3c are
-merged and one real six-page assisted run has succeeded. The 2-hour scan policy and
-100-URL cap are in PR #449. The 25-page assisted measurement is still open and Phase 2 is
-not started. Branch protection no longer requires status checks on `main` (see below);
+**Open Scans checkpoint:** `5a4169ab` on `main` (PRs #439–#449 merged); Phase 3a–3c are
+merged. One real six-page assisted run, a 20-page scan and a 100-page scan have succeeded;
+the 2-hour ceiling and 100-URL cap are deployed. The 25-page assisted measurement is still
+open and Phase 2 is not started. Branch protection no longer requires status checks on `main` (see below);
 force pushes and deletions stay disabled
 **Unmet requirements:** `docs/ASSESSMENT-ARCHITECTURE.md` §11. This handoff records what
 was verified, not the full requirement set.
@@ -13,6 +13,50 @@ was verified, not the full requirement set.
 This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests.
+
+---
+
+### 2026-11-30 (results): 20-page and 100-page production scans
+
+Two real scans exercised the new limits.
+
+**Issue #450 (20 pages, gdhf.digital)**
+
+- 20/20 scanned, no timeout and no URL-cap skip.
+- Scan time 569,838 ms (9.5 min); whole workflow 12m47s.
+- Report directory **3.5 MB**; `report.json` **2.0 MB**, `report.html` **540 KB**.
+- Engines axe + AccessLint, Chromium.
+
+**Issue #451 (100 pages, openehr.org, Sa11y + axe, assisted)**
+
+- 100/100 scanned, no timeout and no URL-cap skip; the scan hit the 100-URL cap exactly.
+- Scan time **3,146,762 ms (52.4 min)**; whole workflow **1h10m25s**. The 1h45 cutoff was
+  not reached, so the 2-hour ceiling is not the binding limit at 100 pages.
+- Report directory **56 MB**; `report.json` **25 MB**, `report.html` **6.0 MB**,
+  `observations.json` 9.4 MB, `accessibility-context.json` 6.1 MB.
+- Assisted collector: **partial, 25 of 100 pages** (the default `maxPages` cap is 25),
+  2,573 items, 217 signals, 3.3 MB artifact. 2 `link-name-empty` signals; 72 empty-alt
+  images and two whitespace-only headings, all genuine. No `nameGraphCapped` pages and no
+  item with text but a blank name.
+- Assisted pass took 257,792 ms (4.3 min; about 10.3 s/page on WebKit), well above the
+  5 s/page nominal; browser and site variability matter.
+- `report.md` says "Assisted inventory: 25 of 100 pages captured"; the full report and
+  sidecar are published. The Pages deployment was still running at this checkpoint.
+
+**Conclusions**
+
+- 100 URLs / 1h10m / 56 MB is within GitHub's per-file and job limits. The 100-URL cap is
+  working but conservative; 100 pages did not approach the 2-hour ceiling.
+- The assisted inventory is only 25/100 on a 100-page scan. Split scans to 25 pages if a
+  complete inventory is needed, or raise the collector cap after its own budget test.
+- A production >100-URL run is still needed to see `skippedDueToPageCap` in a real report;
+  the unit tests cover the selection logic.
+
+**Next safe step**
+
+Decide whether a 100-page assisted scan should inventory 100 pages (raise collector
+`maxPages` after measuring) or stay at 25 and require split scans. Then the 25-page
+assisted measurement and Phase 2 samples.
 
 ---
 
@@ -58,10 +102,10 @@ configurable; do not raise it without measuring the target site's report size.
 
 **Not verified**
 
-- No 100-URL or 2-hour production scan has run. The code path is covered by policy tests
-  and source wiring, not a real long scan.
-- The report-size estimate is extrapolated from the six-page reference; a 50–100-page
-  scan must measure it before the cap is treated as safe.
+- The 2-hour cutoff was not reached: the 100-page scan took 1h10m (see the results entry
+  above), so the 1h45 stop path is still unexercised in production.
+- A >100-URL run is still needed to see `skippedDueToPageCap` in a real report; unit tests
+  cover the selection logic.
 - Queue workflows can still span multiple 2-hour scans inside GitHub's 6-hour job limit.
 
 **Next safe step**

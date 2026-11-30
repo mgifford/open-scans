@@ -58,6 +58,19 @@ by the cap. Split larger lists into separate issues.
 The cap is intentionally configurable. Do not raise it without measuring the resulting
 report size.
 
+### Measured examples (2026-11-30)
+
+| Scan | URLs | Scan time | Report directory | `report.json` |
+| :--- | ---: | ---: | ---: | ---: |
+| gdhf.digital, axe + AccessLint, Chromium | 20 | 9.5 min | 3.5 MB | 2.0 MB |
+| openehr.org, Sa11y + axe, WebKit, assisted | 100 | 52.4 min | 56 MB | 25 MB |
+| Record a Goose reference, assisted | 6 | 29 s assisted pass | 13 MB | 4.4 MB |
+
+Report size is site-dependent. The 100-page scan stayed well below the 100 MB per-file
+limit and finished in 1h10m, under the 2-hour ceiling. Its assisted inventory was partial:
+25 of 100 pages, because the collector's default page cap is 25. Split a scan if a complete
+inventory is required, or raise the collector cap after measuring its own budget.
+
 ## Customizing limits
 
 Set these in the scan workflow's `env` block (or the shell for a local run):
