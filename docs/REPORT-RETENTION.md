@@ -63,7 +63,9 @@ A live directory may be removed only after:
 5. a reviewer has checked a dry-run plan.
 
 The stage-1 tool has no delete or upload path at all. Those are deliberate stage-2
-operations.
+operations. New scans use the compact report profile by default; see
+[`REPORT-PROFILES.md`](REPORT-PROFILES.md). Full evidence is an explicit opt-in and should
+be archived rather than committed to `main`.
 
 ## Trend and index constraints
 

@@ -361,6 +361,21 @@ wall-clock target was missed and needs an accept-or-lower-cap decision. The earl
 Limitations recorded: no report uploaded or deleted; no archive index or release assets;
 history rewrite and Pages-from-Actions migration are not implemented.
 
+### November 2026: compact report profile
+
+| Work | Contribution |
+|---|---|
+| Default | Compact `report.json` removes inline rendered HTML, full accessibility-context JSON/CSV and pattern/change JSON; static `report.html` is generated before compaction |
+| Size | 100-page assisted report measured 27.84 MB → 20.62 MB (**25.9% saved**); rendered DOM kept compressed in `dom-snapshots.json.gz` (467 KB) |
+| Evidence | Observations, XPaths, failed engine evidence, passed-rule IDs/counts, coverage, collectors and CSV artifacts remain |
+| Opt-in | Full evidence via issue checkbox, `FULL-EVIDENCE:` title, `Full evidence: yes`, `--full-evidence` or `OPEN_SCANS_FULL_EVIDENCE=1` |
+| Docs | `docs/REPORT-PROFILES.md` and retention-policy cross-link |
+| Verification | 1152 tests, 1147 pass, 0 fail, 5 skipped; compact and full profile unit tests, parser/scan-arg tests, compact end-to-end fixture |
+
+Limitations recorded: no 100-page production scan has used compact yet; issue-driven
+full-evidence path is untested end-to-end; full scanner logs remain in Actions, not a
+durable archive; hybrid JS rendering is not implemented.
+
 ## Accountability and verification
 
 AI-generated content must be treated as proposed work rather than authoritative evidence.
