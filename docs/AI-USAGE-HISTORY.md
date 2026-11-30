@@ -309,6 +309,18 @@ Limitations recorded: no 100-URL or 2-hour production scan yet; the report-size 
 is extrapolated from the six-page reference. A 20–50-page scan should run before the cap
 is treated as safe.
 
+### November 2026: 20-page and 100-page scan verification
+
+| Work | Contribution |
+|---|---|
+| 20-page scan | Issue #450: 20/20 URLs, 9.5 min scan / 12m47s workflow, 3.5 MB report (2.0 MB report.json), no timeout or URL-cap skip |
+| 100-page scan | Issue #451: 100/100 URLs, 52.4 min scan / 1h10m25s workflow, 56 MB report (25 MB report.json), no timeout or URL-cap skip; 1h45 cutoff not reached |
+| Assisted on 100 pages | Collector was partial: 25/100 pages by the default `maxPages` cap, 2,573 items, 217 signals, 3.3 MB; no name-graph cap and no text-bearing item with a blank name |
+| Limits | The 2-hour/100-URL policy is live; the 100 cap is safe at 100 pages, and a >100-URL run is still needed to see `skippedDueToPageCap` in production |
+
+Limitations recorded: the 2-hour cutoff is unexercised; a complete assisted inventory on a
+100-page scan needs split scans or a raised collector cap; Phase 2 samples remain missing.
+
 ## Accountability and verification
 
 AI-generated content must be treated as proposed work rather than authoritative evidence.
