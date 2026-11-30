@@ -173,7 +173,7 @@ pre-fix run and is kept for history.
 
 | Measure | Target | Measured | Result |
 | :--- | :--- | :--- | :--- |
-| Added wall-clock, 6 pages | ≤ 5% of the reference scan | Fixture: 13,544 ms = 5.8% pre-fix, 14.5–16.7 s = 6.2–7.2% post-fix (2.25–2.78 s/page). Production: **29,025 ms = 12.4%** (4.84 s/page) | **Accepted** as **5 s per captured page** (30 s for six pages) on 2026-11-30; the 13.5 s fixture (2.25 s/page) is retained |
+| Added wall-clock, 6 pages | **5 s per captured page** (30 s for six pages; the 5% target is historical) | Fixture: 13,544 ms = 5.8% pre-fix, 14.5–16.7 s = 6.2–7.2% post-fix (2.25–2.78 s/page). Production: **29,025 ms = 12.4%** (4.84 s/page) | **Accepted** as **5 s per captured page** on 2026-11-30; the 13.5 s fixture (2.25 s/page) is retained |
 | `assessment-collectors.json` | ≤ 4 MB at 25 pages / 3,000 items | 1.95 MB at 6 pages / 1,253 items / 349 signals | Met for this fixture; 25 pages unmeasured |
 | Added report HTML | ≤ 2 MB raw | 1,528,111 bytes (1,081,055 → 2,609,166) | Met |
 | Browser processes | 1 at a time | 1 | Met |
