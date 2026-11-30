@@ -266,7 +266,7 @@ runs and peak memory remain unmeasured.
 |---|---|
 | Opt-in | Issue-template checkbox, `ASSISTED:` title keyword and `Assisted: yes` body line parse to `request.assisted`; a colon is required for the title keyword so an ordinary title does not opt in |
 | Gate | `run-scan` reads the parsed request alongside the CLI flag and environment variable; the default scan stays unchanged and launches no collector browser |
-| Cost note | The issue template states the measured six-page cost (13.5 s nominal, 14.5–16.7 s observed, about 1.95 MB), the top-document and no-interaction limits, and that the inventory is not a finding or conformance result |
+| Cost note | The issue template states 5 s per captured page (about 30 s for six pages; the production reference run measured 4.8 s/page) and about 1.95 MB, the top-document and no-interaction limits, and that the inventory is not a finding or conformance result |
 | Verification | Lint, 1131 tests (1130 pass), 4/4 BDD scenarios, and 83 parse-issue tests covering the checkbox, title keyword, body line, default false, no-colon false positive and non-boolean validation |
 
 Limitations recorded: no real production assisted issue has run yet; 25-page runs,
@@ -289,7 +289,7 @@ measurement, JS-heavy pages, peak memory and Firefox remain unmeasured.
 |---|---|
 | Run | Issue #446 (six reference URLs, assisted checkbox, Chromium) completed and closed; the report, `assessment-coverage.json` and `assessment-collectors.json` are published together |
 | Result | 6/6 pages, 1,249 items, 349 signals, 1.95 MB artifact, 0 blank accessible names, 0 false `link-name-empty` signals |
-| Cost correction | The assisted pass took 29 s because the engines' adaptive page-load delays (3.7–6.3 s per page) were honoured; the 13.5 s figure is the fixed-2-second fixture budget, not a production ceiling. The issue-template cost note now says 15–30 s |
+| Cost correction | The assisted pass took 29,025 ms for six pages (4,838 ms/page) because the engines' adaptive page-load delays (3.7–6.3 s per page) were honoured. The 13.5 s figure was a whole-scan fixture (2.25 s/page), not a per-page budget. The accepted nominal budget was updated to 5 s per captured page (30 s for six pages); the issue-template cost note now says that |
 | Fixes found by the run | Frozen-caps redaction crash (PR #447) and report-push blocking by required status checks (removed; force/deletion protection remains) |
 
 Limitations recorded: the 25-page measurement, JS-heavy pages, peak memory and Firefox
