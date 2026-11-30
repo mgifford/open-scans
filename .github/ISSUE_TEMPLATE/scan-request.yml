@@ -115,13 +115,13 @@ body:
       label: Assisted element inventory
       description: |
         Optional. Adds one extra browser pass per captured page and publishes
-        `assessment-collectors.json` beside the report. Expect about 5 seconds per
-        captured page (about 30 seconds for six pages; the production reference run
-        measured 4.8 seconds/page) and about 1.95 MB for six pages. Page-load delays vary
-        by site. It captures headings, images and links for a human to review, top
-        document only, without interaction or scrolling, and can be truncated by caps. It
-        is not a finding, a score or a WCAG conformance result. Leave unchecked for the
-        default scan, which launches no collector browser.
+        `assessment-collectors.json` beside the report. Expect about 5–10 seconds per
+        captured page depending on the browser and site; the assisted inventory covers
+        up to 100 pages and can produce 13–20 MB at that size. Page-load delays vary.
+        It captures headings, images and links for a human to review, top document only,
+        without interaction or scrolling, and can be truncated by caps. It is not a
+        finding, a score or a WCAG conformance result. Leave unchecked for the default
+        scan, which launches no collector browser.
       options:
         - label: Capture the assisted inventory for manual review
           required: false

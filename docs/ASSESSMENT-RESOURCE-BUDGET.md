@@ -174,7 +174,7 @@ pre-fix run and is kept for history.
 | Measure | Target | Measured | Result |
 | :--- | :--- | :--- | :--- |
 | Added wall-clock, 6 pages | **5 s per captured page** (30 s for six pages; the 5% target is historical) | Fixture: 13,544 ms = 5.8% pre-fix, 14.5–16.7 s = 6.2–7.2% post-fix (2.25–2.78 s/page). Production: **29,025 ms = 12.4%** (4.84 s/page) | **Accepted** as **5 s per captured page** on 2026-11-30; the 13.5 s fixture (2.25 s/page) is retained |
-| `assessment-collectors.json` | ≤ 4 MB at 25 pages / 3,000 items | 1.95 MB at 6 pages / 1,253 items / 349 signals | Met for this fixture; 25 pages unmeasured |
+| `assessment-collectors.json` | ≤ 20 MB at 100 pages / 12,000 items | 1.95 MB at 6 pages / 1,253 items / 349 signals; 3.3 MB at 25 captured pages | Met for these fixtures; 100 pages unmeasured |
 | Added report HTML | ≤ 2 MB raw | 1,528,111 bytes (1,081,055 → 2,609,166) | Met |
 | Browser processes | 1 at a time | 1 | Met |
 
@@ -212,7 +212,7 @@ the engines saw. Against the 233,572 ms reference scan, 29,025 ms is **12.4%**, 
 On 2026-11-30 the maintainer updated the accepted nominal budget to **5 s per captured
 page** (30 s for the six-page reference), with 4,838 ms/page the first production
 measurement. The 13.5 s six-page fixture is 2.25 s/page and is retained as history, not a
-production ceiling. The 25-page target remains unmeasured.
+production ceiling. The 100-page assisted target remains unmeasured.
 
 ### Decision (2026-11-27, updated 2026-11-30)
 
@@ -225,9 +225,9 @@ On that date the accepted nominal budget was updated to **5 seconds per captured
 The 5% target remains historical.
 
 The production figure is one run, not a distribution. Quote 5 s/page (about 30 s for six
-pages) when asking a human to opt in. The 25-page target remains unmeasured and needs its
-own measurement before the 15% target can be claimed; do not extrapolate 5 s/page into a
-25-page claim.
+pages) when asking a human to opt in. The 100-page assisted target remains unmeasured and
+needs its own measurement before the 20 MB / 25% targets can be claimed; do not
+extrapolate 5 s/page into a 100-page claim.
 
 ### Settle-delay remeasurement (2026-11-27)
 
@@ -274,11 +274,12 @@ does not help a 6-page run where every page is already inside the cap.
 1. **Shorten the assisted settle delay.** Measured: no inventory change on this fixture,
    about 1–3 s saved. Not taken; re-measure on JS-heavy pages first.
 2. **Capture an explicit subset of pages.** No guidance was given and no subset selection
-   is implemented. It remains an option for 25-page runs, not a current behaviour.
+   is implemented. It remains an option for 100-page runs, not a current behaviour.
 
 ### What this does not measure
 
-- A 25-page run, where the 4 MB artifact target and the 15% wall-clock target apply.
+- A 100-page assisted run, where the 20 MB artifact target and the 25% wall-clock target
+  apply.
 - JS-heavy pages where the settle delay matters more (or less).
 - Peak memory, and Chromium or Firefox.
 - The second report render: `report.html` is rewritten after collection so the inventory

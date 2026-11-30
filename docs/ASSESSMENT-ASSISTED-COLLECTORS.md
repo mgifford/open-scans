@@ -10,7 +10,8 @@ implemented behind an explicit issue opt-in: an issue-template checkbox, an `ASS
 title keyword or `Assisted: yes` in the body, with the cost note in the template. The
 first real assisted issue (#446) completed and published its report and sidecar on
 2026-11-30; the assisted pass took 29 s because the engines' adaptive page-load delays
-were honoured. The default scan is unchanged. The 25-page targets are unmeasured. Phase 1 is
+were honoured. The default scan is unchanged. The 100-page assisted targets are
+unmeasured. Phase 1 is
 merged as `6d8fbdc9` (PR #437). Unmet requirements are tracked in
 [`ASSESSMENT-ARCHITECTURE.md`](ASSESSMENT-ARCHITECTURE.md) §11.
 
@@ -173,9 +174,9 @@ and lazy-loading behaviour predictable and makes the artifact reproducible.
 
 | Cap | Default | Hard maximum | On exceeding |
 | :--- | ---: | ---: | :--- |
-| Pages captured | 25 | 100 | remaining pages recorded as `not-captured`, run marked `partial` |
+| Pages captured | 100 | 100 | remaining pages recorded as `not-captured`, run marked `partial` |
 | Items per kind per page | 300 | 500 | `truncated.<kind> = true`, captured count recorded |
-| Items total | 3,000 | 5,000 | run marked `partial`, per-page flags set |
+| Items total | 12,000 | 20,000 | run marked `partial`, per-page flags set |
 | HTML snippet | 300 characters | 500 | truncated on a code-point boundary |
 | Text and name | 200 characters | 400 | truncated; `length` keeps the original length |
 | Referenced-name nodes | 200 | 200 | page `nameGraphCapped = true`; some names may be incomplete |
@@ -226,7 +227,7 @@ modified.
     "pagesRequested": 6,
     "pagesCaptured": 6,
     "pagesFailed": 0,
-    "caps": { "maxPages": 25, "maxItemsPerKindPerPage": 300, "maxItemsTotal": 3000 },
+    "caps": { "maxPages": 100, "maxItemsPerKindPerPage": 300, "maxItemsTotal": 12000 },
     "reason": null
   },
   "signalCatalogue": [
@@ -474,15 +475,16 @@ cap.
 
 | Measure | Target | Action if missed |
 | :--- | :--- | :--- |
-| Added wall-clock, 6 pages | ≤ 5% of the reference scan | reduce the default page cap; do not raise the threshold quietly |
-| Added wall-clock, 25 pages | ≤ 15% | require an explicit page list for `--assisted` |
-| `assessment-collectors.json` | ≤ 4 MB at 25 pages / 3,000 items | lower caps; state the truncation |
+| Added wall-clock, 6 pages | ≤ 5% of the reference scan (historical) | reduce the default page cap; do not raise the threshold quietly |
+| Added wall-clock, 100 pages | ≤ 25% of the scan; measure and record | lower the page cap; do not raise the threshold quietly |
+| `assessment-collectors.json` | ≤ 20 MB at 100 pages / 12,000 items | lower caps; state the truncation |
 | Added report HTML | ≤ 2 MB raw | embed a bounded subset with an explicit notice |
 | Browser processes | 1 at a time | sequential capture only |
 
 The six-page 5% row is the original design target. The accepted nominal budget is
-**5 s per captured page** (30 s for six pages), updated 2026-11-30; see the decision
-below.
+**5–10 s per captured page** (5 s on Chromium, up to 10 s on WebKit) with a **100-page**
+collector cap. The 100-page assisted budget and artifact size still need a production
+measurement; see the decision below.
 
 Exit behaviour: the scan exit code stays `0` when collectors fail, because the
 automated evidence is still valid. The failure is loud instead: stderr prints
@@ -493,13 +495,21 @@ on the same condition, so local verification cannot pass silently.
 The reason for that split: a failed collector must not unpublish a valid automated
 scan, and a green local check must not hide a missing inventory.
 
+**Cap decision, 2026-11-30.** The collector default was raised from 25 to **100 pages**
+with a **12,000-item** total cap (hard 20,000). This aligns with the scan's 100-URL cap
+and the observed ~103 items/page. The artifact target is **20 MB at 100 pages**; the
+100-page assisted production run is still to be measured. A 200-page collector cap was
+rejected: the scan cap is 100, a 200-page scan would exceed the 2-hour job with the
+assisted pass, and the report/artifact footprint would grow beyond the current GitHub
+budget.
+
 **Budget decision, updated 2026-11-30.** The six-page 5% target was not met. The first
 production assisted run measured 29,025 ms for six pages (4,838 ms/page) because adaptive
-page-load delays are honoured. The accepted nominal budget is **5 s per captured page**
-(30 s for six pages). The earlier 13.5 s six-page figure was a whole-scan fixture
-measurement (2.25 s/page), not a per-page budget. Details are in
-[`ASSESSMENT-RESOURCE-BUDGET.md`](ASSESSMENT-RESOURCE-BUDGET.md) §9. The 25-page targets
-are unchanged and unmeasured.
+page-load delays are honoured. The accepted nominal budget is **5–10 s per captured page**
+(5 s Chromium, up to 10 s WebKit; 30–60 s for six pages). The earlier 13.5 s six-page
+figure was a whole-scan fixture measurement (2.25 s/page), not a per-page budget. Details
+are in [`ASSESSMENT-RESOURCE-BUDGET.md`](ASSESSMENT-RESOURCE-BUDGET.md) §9. The 25-page
+targets are superseded by the 100-page cap; the 100-page assisted run is unmeasured.
 
 ---
 
@@ -532,15 +542,15 @@ judgement-bearing logic into the extractor where only the fixture run can see it
 | Step | Scope | Status |
 | :--- | :--- | :--- |
 | 3a | collector module, `a11y-assisted-collectors/1`, `--assisted`/`OPEN_SCANS_ASSISTED` gate, standalone validation script, unit and fixture tests | **Implemented** in PR #438. Artifact validates; the default scan is proven not to call the capture; caps, truncation, names, signals and item-id stability are tested. The fixture run passed in WebKit on 2026-11-26. |
-| 3b | report inventory section, record prefill, optional `collectorItemId`, `report.md` line, no-JS checks | **Implemented and merged** (PR #441); name-graph fix on 2026-11-27. The budget is 5 s per captured page (30 s for six pages; production measured 4.8 s/page); the 13.5 s fixture is history; the 25-page targets are unmeasured. |
-| 3c | workflow opt-in: issue-template checkbox, `ASSISTED:` title keyword or `Assisted: yes`, parsed `request.assisted`, cost note in the issue template | **Implemented and verified** by issue #446 on 2026-11-30: 6/6 pages, 1,249 items, 349 signals, 1.95 MB, 29 s with adaptive delays, sidecar and report published, issue closed. The 25-page measurement remains open. |
+| 3b | report inventory section, record prefill, optional `collectorItemId`, `report.md` line, no-JS checks | **Implemented and merged** (PR #441); name-graph fix on 2026-11-27. The budget is 5–10 s per captured page and the cap is 100 pages; the 100-page assisted artifact/report targets are unmeasured. |
+| 3c | workflow opt-in: issue-template checkbox, `ASSISTED:` title keyword or `Assisted: yes`, parsed `request.assisted`, cost note in the issue template | **Implemented and verified** by issue #446 on 2026-11-30: 6/6 pages, 1,249 items, 349 signals, 1.95 MB, 29 s with adaptive delays, sidecar and report published, issue closed. The 100-page assisted measurement remains open. |
 
 3c was deliberately last. The issue field is the workflow input: `parse-issue.mjs`
 returns `assisted` and `run-scan.mjs` honours it, so the workflow does not need a separate
 flag. That keeps the opt-in visible in the issue a human reads.
 
 Do not switch the default scan to assisted. A real production assisted scan and the
-25-page measurement are still outstanding.
+100-page assisted measurement is still outstanding.
 
 ---
 

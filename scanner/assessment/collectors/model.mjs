@@ -34,9 +34,11 @@ export const NAME_SOURCES = Object.freeze([
 ]);
 
 export const DEFAULT_CAPS = Object.freeze({
-  maxPages: 25,
+  // Aligned with the scan's 100-URL cap. A 100-page assisted inventory is
+  // about 10,000 items; the 25-page default was too small for large scans.
+  maxPages: 100,
   maxItemsPerKindPerPage: 300,
-  maxItemsTotal: 3000,
+  maxItemsTotal: 12000,
   maxSnippetChars: 300,
   maxNameChars: 200
 });
@@ -44,7 +46,7 @@ export const DEFAULT_CAPS = Object.freeze({
 export const HARD_CAPS = Object.freeze({
   maxPages: 100,
   maxItemsPerKindPerPage: 500,
-  maxItemsTotal: 5000,
+  maxItemsTotal: 20000,
   maxSnippetChars: 500,
   maxNameChars: 400
 });

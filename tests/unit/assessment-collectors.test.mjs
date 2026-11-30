@@ -10,6 +10,7 @@ import {
   COLLECTOR_LIMITATIONS,
   COLLECTOR_SCHEMA,
   DEFAULT_CAPS,
+  HARD_CAPS,
   SIGNAL_CATALOGUE,
   buildCollectorArtifact,
   buildItemId,
@@ -435,7 +436,16 @@ test("a collector artifact snapshots frozen caps and can be redacted", () => {
   assert.notEqual(artifact.capture.caps, caps, "the artifact must not keep a frozen caps reference");
   assert.equal(Object.isFrozen(artifact.capture.caps), false);
   assert.doesNotThrow(() => redactStringsDeep(artifact, { changed: 0 }));
-  assert.equal(artifact.capture.caps.maxPages, 25);
+  assert.equal(artifact.capture.caps.maxPages, 100);
+});
+
+test("the default collector caps cover a 100-page assisted scan", () => {
+  assert.equal(DEFAULT_CAPS.maxPages, 100);
+  assert.equal(DEFAULT_CAPS.maxItemsTotal, 12000);
+  assert.equal(HARD_CAPS.maxPages, 100);
+  assert.equal(HARD_CAPS.maxItemsTotal, 20000);
+  assert.equal(resolveCaps({ maxPages: 999, maxItemsTotal: 99999 }).maxPages, 100);
+  assert.equal(resolveCaps({ maxPages: 999, maxItemsTotal: 99999 }).maxItemsTotal, 20000);
 });
 
 test("per-kind caps truncate and every truncation is recorded", () => {
