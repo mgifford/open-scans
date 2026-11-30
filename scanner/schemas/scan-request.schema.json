@@ -65,6 +65,10 @@
       "type": "boolean",
       "description": "Explicit opt-in for the assisted element inventory. Absent or false keeps the default scan."
     },
+    "fullEvidence": {
+      "type": "boolean",
+      "description": "Explicit opt-in for the large full-evidence report profile. Absent or false uses the compact profile."
+    },
     "viewport": {
       "type": "object",
       "properties": {

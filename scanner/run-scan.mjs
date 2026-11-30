@@ -33,6 +33,7 @@ import { buildPatternInventory, patternInventoryToCsv } from "./pattern-inventor
 import { buildAccessibilityContext, accessibilityContextToCsv } from "./accessibility-context.mjs";
 import { runSa11yAudit } from "./sa11y.mjs";
 import { resolvePlaywrightExecutable } from "./playwright-executable.mjs";
+import { buildReportProfile, serializeDomSnapshots } from "./report-profile.mjs";
 
 const alfaCliPath = fileURLToPath(new URL("../node_modules/@siteimprove/alfa-cli/bin/alfa.js", import.meta.url));
 const accessLintIifePath = fileURLToPath(new URL("../node_modules/@accesslint/core/dist/index.iife.js", import.meta.url));
@@ -3744,8 +3745,12 @@ async function main() {
   const issueEventPath = scanArgs.issueEventPath;
   const outputDir = scanArgs.outputDir;
   let assistedRequested = scanArgs.assisted;
+  let fullEvidence = scanArgs.fullEvidence === true;
+  if (fullEvidence) {
+    console.error(`[report] full evidence profile (${scanArgs.fullEvidenceSource ?? "requested"}); compact is the default`);
+  }
   if (!issueEventPath) {
-    console.error("Usage: node scanner/run-scan.mjs <issue-event-json-file> [output-dir] [--assisted]");
+    console.error("Usage: node scanner/run-scan.mjs <issue-event-json-file> [output-dir] [--assisted] [--full-evidence]");
     process.exit(1);
   }
 
@@ -3768,6 +3773,10 @@ async function main() {
   if (!assistedRequested && request.assisted === true) {
     assistedRequested = true;
     console.error("[assisted] requested by the issue field or ASSISTED title keyword");
+  }
+  if (!fullEvidence && request.fullEvidence === true) {
+    fullEvidence = true;
+    console.error("[report] full evidence requested by the issue field");
   }
   const engines = request.engines || ["all"];
   // axe always runs; ensure it's reflected in the engines list for reporting
@@ -4397,8 +4406,12 @@ async function main() {
   writeFileSync(patternsCsvPath, patternInventoryToCsv(patternInventory), "utf8");
   const contextRedaction = { changed: 0 };
   redactStringsDeep(accessibilityContext, contextRedaction);
-  writeFileSync(accessibilityContextPath, JSON.stringify(accessibilityContext, null, 2) + "\n", "utf8");
-  writeFileSync(accessibilityContextCsvPath, accessibilityContextToCsv(accessibilityContext), "utf8");
+  if (fullEvidence) {
+    writeFileSync(accessibilityContextPath, JSON.stringify(accessibilityContext, null, 2) + "\n", "utf8");
+    writeFileSync(accessibilityContextCsvPath, accessibilityContextToCsv(accessibilityContext), "utf8");
+  } else {
+    console.error("[report] compact profile: full accessibility-context.json/csv omitted (use --full-evidence)");
+  }
   writeFileSync(overlapJsonPath, JSON.stringify(overlapReport, null, 2) + "\n", "utf8");
   writeFileSync(overlapMarkdownPath, overlapMarkdownContent, "utf8");
 
@@ -4488,6 +4501,15 @@ async function main() {
     }
   }
 
+  const profile = buildReportProfile(summary, { fullEvidence });
+  if (profile.domSnapshots) {
+    const domSnapshotsPath = join(outputDir, "dom-snapshots.json.gz");
+    writeFileSync(domSnapshotsPath, serializeDomSnapshots(profile.domSnapshots));
+    console.error(`[report] compact profile: ${profile.summary.domSnapshots.pages} DOM snapshot(s) → ${domSnapshotsPath}`);
+  }
+  writeFileSync(summaryPath, JSON.stringify(profile.summary, null, 2) + "\n", "utf8");
+  console.error(`[report] wrote ${profile.profile} report.json`);
+
   console.log(JSON.stringify({
     skipped: false,
     issueNumber: summary.issueNumber,
@@ -4515,6 +4537,8 @@ async function main() {
     reducedTransparencyUrlCount,
     discoveredUrls,
     summaryPath,
+    reportProfile: profile.profile,
+    domSnapshotsPath: profile.domSnapshots ? join(outputDir, "dom-snapshots.json.gz") : null,
     markdownPath,
     htmlPath,
     csvPath,

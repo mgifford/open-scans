@@ -36,11 +36,14 @@ export function resolveScanArgs(argv = process.argv.slice(2), env = process.env)
   const positional = [];
   const warnings = [];
   let assistedFlag = false;
+  let fullEvidenceFlag = false;
 
   for (const raw of argv ?? []) {
     const value = String(raw);
     if (value === "--assisted") {
       assistedFlag = true;
+    } else if (value === "--full-evidence") {
+      fullEvidenceFlag = true;
     } else if (value.startsWith("--")) {
       warnings.push(`Unknown flag ignored: ${value}`);
     } else {
@@ -50,12 +53,16 @@ export function resolveScanArgs(argv = process.argv.slice(2), env = process.env)
 
   const envValue = String(env?.OPEN_SCANS_ASSISTED ?? "").trim().toLowerCase();
   const assistedEnv = TRUTHY.has(envValue);
+  const fullEvidenceEnvValue = String(env?.OPEN_SCANS_FULL_EVIDENCE ?? "").trim().toLowerCase();
+  const fullEvidenceEnv = TRUTHY.has(fullEvidenceEnvValue);
 
   return {
     issueEventPath: positional[0] ?? null,
     outputDir: positional[1] ?? ".scan-output",
     assisted: assistedFlag || assistedEnv,
     assistedSource: assistedFlag ? "flag" : assistedEnv ? "env" : null,
+    fullEvidence: fullEvidenceFlag || fullEvidenceEnv,
+    fullEvidenceSource: fullEvidenceFlag ? "flag" : fullEvidenceEnv ? "env" : null,
     warnings
   };
 }
