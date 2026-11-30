@@ -295,6 +295,20 @@ measurement, JS-heavy pages, peak memory and Firefox remain unmeasured.
 Limitations recorded: the 25-page measurement, JS-heavy pages, peak memory and Firefox
 remain unmeasured; Phase 2 is not started.
 
+### November 2026: two-hour scan policy and URL cap
+
+| Work | Contribution |
+|---|---|
+| Limits | `scan-policy.mjs` centralises a 2-hour scan ceiling, a 15-minute write/report buffer and a 100-URL hard cap; the scanner stops starting new URLs at 1h45 and records `skippedDueToPageCap` |
+| Workflows | `scan-request` has a 120-minute job timeout; all three scan workflows set the timeout, buffer and cap |
+| Reporting | `report.md`, the report summary and issue comments state timeout and URL-cap skips; the issue template documents the limits |
+| Rationale | The six-page report is about 13 MB; a 100-URL cap keeps individual files below GitHub's 100 MB limit and limits Pages/repo growth |
+| Verification | 1139 tests (1134 pass, 0 fail, 5 environment skips), including 6 scan-policy tests |
+
+Limitations recorded: no 100-URL or 2-hour production scan yet; the report-size estimate
+is extrapolated from the six-page reference. A 20–50-page scan should run before the cap
+is treated as safe.
+
 ## Accountability and verification
 
 AI-generated content must be treated as proposed work rather than authoritative evidence.

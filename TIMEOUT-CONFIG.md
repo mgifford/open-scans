@@ -1,220 +1,164 @@
 # Timeout Configuration
 
-This document describes the timeout settings available in the alfa-scan scanner to prevent workflows from exceeding GitHub Actions time limits.
+This document describes the timeout and page limits in the scanner. They exist so a
+GitHub Actions scan cannot run indefinitely, cannot be killed before it writes its report,
+and cannot produce a report that GitHub will reject.
 
 ## Overview
 
-The scanner implements multiple layers of timeout protection:
+The scanner has four layers of protection:
 
-1. **Per-URL timeouts** - Prevent individual problematic pages from blocking the entire scan
-2. **Overall scan timeout** - Ensure the entire scan completes within the desired time frame
-3. **Component-specific timeouts** - Fine-grained control over different phases of the scan
+1. **Per-URL timeouts** stop one slow page from blocking the scan.
+2. **A total scan timeout** stops starting new URLs with enough time left to write and
+   publish the report.
+3. **A hard URL cap** keeps a single report within GitHub's file and Pages limits.
+4. **Workflow job timeouts** are a final backstop below GitHub's six-hour maximum.
 
-## Default Timeout Values
-
-All timeouts are configured in milliseconds:
+## Default limits
 
 | Setting | Default | Description |
-|---------|---------|-------------|
-| `FETCH_TIMEOUT_MS` | 30000 (30s) | Maximum time for initial HTTP fetch of a page |
-| `PER_URL_TIMEOUT_MS` | 120000 (2min) | Maximum total time per URL (fetch + ALFA + axe) |
-| `TOTAL_SCAN_TIMEOUT_MS` | 3000000 (50min) | Maximum total scan time (leaves buffer for report generation) |
-| `ALFA_PAGE_TIMEOUT_MS` | 30000 (30s) | ALFA CLI page load timeout |
-| `ALFA_COMMAND_TIMEOUT_MS` | 180000 (3min) | ALFA command execution timeout |
-| `PLAYWRIGHT_NAV_TIMEOUT_MS` | 30000 (30s) | Playwright page navigation timeout |
-| `PLAYWRIGHT_LAUNCH_TIMEOUT_MS` | 30000 (30s) | Playwright browser launch timeout |
-| `NETWORK_IDLE_TIMEOUT_MS` | 10000 (10s) | Maximum time to wait for network idle after page load (best-effort; scan proceeds on timeout) |
+| :--- | ---: | :--- |
+| `FETCH_TIMEOUT_MS` | 30,000 (30s) | Initial HTTP fetch |
+| `PER_URL_TIMEOUT_MS` | 60,000 (1min) | Total time for one URL, including audits |
+| `TOTAL_SCAN_TIMEOUT_MS` | 7,200,000 (2h) | Hard scan ceiling |
+| `TOTAL_SCAN_TIMEOUT_BUFFER_MS` | 900,000 (15min) | Stop starting new URLs this early; leave time for the last URL, report generation and commit |
+| `MAX_URLS_PER_SCAN` | 100 | Hard cap on URLs scanned in one run; 500 URLs may be submitted, but the scan stops at 100 |
+| `ALFA_PAGE_TIMEOUT_MS` | 30,000 (30s) | ALFA page load |
+| `ALFA_COMMAND_TIMEOUT_MS` | 180,000 (3min) | ALFA command execution |
+| `PLAYWRIGHT_NAV_TIMEOUT_MS` | 30,000 (30s) | Playwright navigation |
+| `PLAYWRIGHT_LAUNCH_TIMEOUT_MS` | 30,000 (30s) | Browser launch |
+| `NETWORK_IDLE_TIMEOUT_MS` | 10,000 (10s) | Best-effort network-idle wait; never blocks the scan |
 
-## Why These Defaults?
+## Why these defaults
 
-- **50-minute total timeout**: Allows completion within 1 hour GitHub Actions limit with buffer for report generation
-- **2-minute per-URL timeout**: Accommodates slow-loading pages while preventing indefinite hangs
-- **30-second fetch timeout**: Reasonable time for initial HTTP response
-- **Component timeouts**: Match the per-URL timeout budget, allowing graceful failure of individual components
+### Two hours, with a 15-minute reserve
 
-## Customizing Timeouts
+GitHub Actions permits jobs up to six hours. Open Scans deliberately caps a scan at two
+hours, and `scan-request.yml` sets a **120-minute job timeout** for the single-issue path.
+The scanner stops starting new URLs at **1h45** (`TOTAL_SCAN_TIMEOUT_MS` minus the
+15-minute buffer), so the last URL, the assisted collector, report generation, the redaction
+pass and the commit can finish inside the job.
 
-### Option 1: Environment Variables in Workflows
+The two-hour figure is the scan's wall-clock ceiling, not a promise that every scan runs
+that long. A scan that reaches 1h45 stops, records the skipped URLs and publishes the
+partial report.
 
-Edit `.github/workflows/scan-request.yml` or `.github/workflows/scan-issue-queue.yml`:
+### 100 URLs per scan
+
+A six-page report from the reference site is about 13 MB across `report.json`,
+`report.html`, observations, context and collector artifacts. That is roughly 2 MB per
+page in total and about 0.7 MB per page for `report.json` alone.
+
+GitHub rejects individual files over 100 MB and imposes size limits on Pages and the
+repository. A 100-URL cap keeps `report.json` well below the file limit and limits how
+much a single scan can add to the repository. The issue form still accepts up to 500
+submitted URLs, but the scanner scans only the first 100 and records the rest as skipped
+by the cap. Split larger lists into separate issues.
+
+The cap is intentionally configurable. Do not raise it without measuring the resulting
+report size.
+
+## Customizing limits
+
+Set these in the scan workflow's `env` block (or the shell for a local run):
 
 ```yaml
-- name: Run issue scan
-  run: |
-    mkdir -p .scan-output
-    node scanner/run-scan.mjs .tmp/issue-event.json .scan-output > .scan-output/meta.json
-  env:
-    FETCH_TIMEOUT_MS: "20000"           # 20s for initial HTTP fetch
-    PER_URL_TIMEOUT_MS: "90000"         # 1.5min per URL total
-    TOTAL_SCAN_TIMEOUT_MS: "2400000"    # 40min total scan time
-    ALFA_PAGE_TIMEOUT_MS: "20000"       # 20s ALFA page load
-    ALFA_COMMAND_TIMEOUT_MS: "120000"   # 2min ALFA command execution
-    PLAYWRIGHT_NAV_TIMEOUT_MS: "20000"  # 20s Playwright navigation
-    PLAYWRIGHT_LAUNCH_TIMEOUT_MS: "20000" # 20s Playwright browser launch
-    NETWORK_IDLE_TIMEOUT_MS: "5000"     # 5s network idle wait (best-effort)
+env:
+  TOTAL_SCAN_TIMEOUT_MS: "7200000"        # 2h scan ceiling
+  TOTAL_SCAN_TIMEOUT_BUFFER_MS: "900000"  # stop new URLs at 1h45
+  MAX_URLS_PER_SCAN: "100"                # hard URL cap
+  FETCH_TIMEOUT_MS: "30000"
+  PER_URL_TIMEOUT_MS: "60000"
+  ALFA_PAGE_TIMEOUT_MS: "30000"
+  ALFA_COMMAND_TIMEOUT_MS: "180000"
+  PLAYWRIGHT_NAV_TIMEOUT_MS: "30000"
+  PLAYWRIGHT_LAUNCH_TIMEOUT_MS: "30000"
+  NETWORK_IDLE_TIMEOUT_MS: "10000"
 ```
 
-### Option 2: System Environment Variables
+`scan-request.yml`, `scan-issue-queue.yml` and `scheduled-scan-queue.yml` all set the
+two-hour scan ceiling, the 15-minute buffer and the 100-URL cap. The queue workflows scan
+multiple issues in one job; each scan is capped at two hours, while the job itself remains
+under GitHub's six-hour maximum.
 
-For local testing or custom deployments:
+## Behaviour
 
-```bash
-export FETCH_TIMEOUT_MS=20000
-export PER_URL_TIMEOUT_MS=90000
-export TOTAL_SCAN_TIMEOUT_MS=2400000
-node scanner/run-scan.mjs issue-event.json .scan-output
+### Total scan cutoff
+
+Before starting each URL, the scanner checks:
+
+```text
+elapsed > TOTAL_SCAN_TIMEOUT_MS - TOTAL_SCAN_TIMEOUT_BUFFER_MS
 ```
 
-## Timeout Behavior
+If true, it starts no new URL. A URL already in progress is allowed to finish. The scan
+records `skippedDueToTimeout`, includes everything scanned so far, and reports:
 
-### Per-URL Timeout
+```text
+Approaching total scan timeout limit (120 minutes; 15 minute buffer). Stopping scan.
+WARNING: Scan incomplete. N URLs were skipped due to timeout.
+```
 
-When a URL scan exceeds `PER_URL_TIMEOUT_MS`:
-- The scan for that URL is aborted
-- An error is recorded in the report
-- The scanner continues with the next URL
-- Results include error message: "URL scan exceeded Xs timeout"
+The Markdown report and issue comment include the skipped count.
 
-### Total Scan Timeout
+### URL cap
 
-When the total scan time approaches `TOTAL_SCAN_TIMEOUT_MS`:
-- Scanning stops before the limit (leaves 5-minute buffer)
-- All scanned URLs up to that point are included in the report
-- Skipped URLs are counted and reported
-- Report includes warning: "X URLs skipped due to timeout"
-- Browser resources are cleaned up to prevent errors
-- Helpful tips are shown for splitting large URL lists
+After validation, the scanner scans at most `MAX_URLS_PER_SCAN` accepted URLs. If the
+accepted list is longer, the remainder is recorded as `skippedDueToPageCap`; the report
+and issue comment say the per-scan URL cap was reached. The accepted count stays visible,
+so a partial report is not mistaken for a complete one.
 
-**Note:** After implementing proper cleanup (v0.2+), the scanner explicitly closes all browser instances from the Equal Access Checker to prevent "No usable sandbox" errors that occurred in earlier versions.
+### Per-URL timeout
 
-### Component Timeout Cascade
+When one URL exceeds `PER_URL_TIMEOUT_MS`:
 
-Timeouts cascade from most specific to most general:
+- that URL is aborted;
+- an error is recorded for it;
+- the scan continues with the next URL.
 
-1. Fetch timeout (30s) → aborts HTTP request
-2. ALFA page timeout (30s) → aborts ALFA page load
-3. ALFA command timeout (3min) → kills ALFA process
-4. Playwright navigation timeout (30s) → aborts page navigation
-5. Network idle timeout (10s) → best-effort wait for JS-rendered content (never blocks scan)
-6. Per-URL timeout (2min) → aborts entire URL scan
-7. Total scan timeout (50min) → stops scanning additional URLs
+### Component cascade
+
+1. Fetch timeout aborts the request.
+2. ALFA page timeout aborts the page load.
+3. ALFA command timeout kills the process.
+4. Playwright navigation timeout aborts navigation.
+5. Network-idle timeout is best-effort and never blocks the scan.
+6. Per-URL timeout aborts the whole URL scan.
+7. Total scan timeout stops new URLs.
+8. Workflow job timeout is the final backstop.
 
 ## Recommendations
 
-### For Large Scans (100+ URLs)
+- Keep scans at **50–100 URLs**. Split larger lists into separate issues.
+- Do not raise `MAX_URLS_PER_SCAN` without measuring the report size on the target site.
+- If reports are still too large, lower the cap rather than raising the timeout.
+- Use a smaller `PER_URL_TIMEOUT_MS` for very large lists; keep the two-hour ceiling.
+- For slow sites, increase the per-URL timeout, not the total cap.
 
-Consider reducing per-URL timeout to scan more URLs within the time limit:
+## Monitoring
 
-```yaml
-env:
-  PER_URL_TIMEOUT_MS: "60000"     # 1min per URL
-  TOTAL_SCAN_TIMEOUT_MS: "2700000" # 45min total
-```
+Useful log lines:
 
-### For Complex Sites
-
-Increase per-URL timeout for sites with heavy JavaScript:
-
-```yaml
-env:
-  PER_URL_TIMEOUT_MS: "180000"    # 3min per URL
-  PLAYWRIGHT_NAV_TIMEOUT_MS: "60000" # 1min page navigation
-```
-
-### For Quick Validation
-
-Reduce timeouts for faster feedback on smaller scans:
-
-```yaml
-env:
-  FETCH_TIMEOUT_MS: "15000"       # 15s fetch
-  PER_URL_TIMEOUT_MS: "60000"     # 1min per URL
-  TOTAL_SCAN_TIMEOUT_MS: "1200000" # 20min total
-```
-
-## Monitoring Timeout Issues
-
-### In Workflow Output
-
-The scanner logs progress during execution:
-
-```
+```text
 [1/100] Scanned https://example.com in 1234ms
-[2/100] Error scanning https://slow-site.com: URL scan exceeded 120s timeout
-...
-Approaching total scan timeout limit (50 minutes). Stopping scan.
+Approaching total scan timeout limit (120 minutes; 15 minute buffer). Stopping scan.
 WARNING: Scan incomplete. 25 URLs were skipped due to timeout.
-Total scan time: 49.8min
-Successfully scanned: 75/100 URLs
+WARNING: URL cap. 40 accepted URLs were not scanned because the scan cap is 100.
+Successfully scanned: 100/100 candidates
 ```
 
-### In Reports
-
-Reports include timeout information:
-
-- Scan duration in minutes
-- Count of scanned vs. accepted URLs
-- Warning banner if URLs were skipped
-- Per-URL error messages for timeouts
-
-### In GitHub Comments
-
-Workflow comments on issues include:
-
-```
-Scan complete for **Your Site**.
-
-- Accepted URLs: 100
-- Scanned URLs: 75
-- ⚠️ **25 URLs skipped due to timeout** (scan exceeded time limit)
-- Rejected URLs: 0
-```
+The report includes scan duration, accepted/scanned counts, and both skip reasons. The issue
+comment includes the same warning.
 
 ## Troubleshooting
 
-### Scan Consistently Timing Out
+**A scan stops at 1h45:** that is the intended cutoff. The last URL plus report/commit needs
+the 15-minute buffer. Split the list or accept the partial report.
 
-1. **Reduce URL count**: Split large scans into multiple smaller issues (100-150 URLs recommended)
-2. **Increase timeouts**: Adjust environment variables (but stay under 1 hour total)
-3. **Identify slow pages**: Check reports for consistently timing out URLs
-4. **Remove problematic URLs**: Exclude sites that consistently fail
+**More than 100 URLs were accepted but only 100 scanned:** the URL cap. Split the list.
 
-### Browser Launch Errors After Timeout
+**The report is too large to push:** lower `MAX_URLS_PER_SCAN`; do not raise the timeout.
+GitHub rejects individual files over 100 MB and has Pages/repository size limits.
 
-If you see "No usable sandbox" or "Failed to launch browser" errors:
-
-1. **Root cause**: Browser instances from Equal Access Checker weren't cleaned up
-2. **Fix applied**: Scanner now explicitly closes browser pool after scan completes
-3. **When it happens**: After scan timeout or completion, before process exit
-4. **Resolution**: Upgrade to latest scanner version with cleanup logic
-
-The scanner now automatically cleans up the Equal Access Checker browser pool at the end of every scan to prevent these errors.
-
-### Workflow Exceeds 6 Hours (GitHub Maximum)
-
-This should not happen with proper timeout configuration. If it does:
-
-1. Check that `TOTAL_SCAN_TIMEOUT_MS` is set correctly
-2. Verify timeouts are being applied (check workflow logs)
-3. Report as a bug - the timeout mechanism may need adjustment
-
-### URLs Timing Out Unnecessarily
-
-If valid URLs are timing out:
-
-1. Increase `PER_URL_TIMEOUT_MS` for complex sites
-2. Increase `PLAYWRIGHT_NAV_TIMEOUT_MS` for slow-loading pages
-3. Check network connectivity from GitHub Actions runner
-4. Verify the site is actually accessible and not blocking automation
-
-## Implementation Details
-
-The timeout mechanism uses multiple strategies:
-
-1. **AbortController** for fetch API calls
-2. **Promise.race()** for per-URL timeout enforcement
-3. **setTimeout with SIGTERM** for subprocess timeouts
-4. **Elapsed time checking** for total scan timeout
-5. **Early termination** to preserve partial results
-
-This layered approach ensures graceful failure at any level while maximizing the number of successfully scanned URLs.
+**A single page hangs:** check `PER_URL_TIMEOUT_MS` and the component timeouts. A page that
+exceeds the per-URL timeout is recorded and the scan continues.

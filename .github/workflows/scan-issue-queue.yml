@@ -23,6 +23,13 @@ concurrency:
 jobs:
   process-scan-queue:
     runs-on: ubuntu-latest
+    # Each scan is capped at 2h wall clock with a 15-minute write/report buffer
+    # and 100 URLs. This job may process several issues; its own lifetime is
+    # bounded by GitHub's 6-hour maximum, not by one scan's 2-hour ceiling.
+    env:
+      TOTAL_SCAN_TIMEOUT_MS: "7200000"
+      TOTAL_SCAN_TIMEOUT_BUFFER_MS: "900000"
+      MAX_URLS_PER_SCAN: "100"
 
     steps:
       - name: Checkout repository
@@ -61,7 +68,9 @@ jobs:
       # Timeout configuration (optional, defaults shown):
       # - FETCH_TIMEOUT_MS: Maximum time for initial HTTP fetch (default: 30000ms = 30s)
       # - PER_URL_TIMEOUT_MS: Maximum time per URL including fetch and all audits (default: 60000ms = 60s)
-      # - TOTAL_SCAN_TIMEOUT_MS: Maximum total scan time (default: 3000000ms = 50min)
+      # - TOTAL_SCAN_TIMEOUT_MS: Maximum total scan time (default: 7200000ms = 2h)
+      # - TOTAL_SCAN_TIMEOUT_BUFFER_MS: Stop starting new URLs this early (default: 900000ms = 15min)
+      # - MAX_URLS_PER_SCAN: Hard URL cap (default: 100)
       # - ALFA_PAGE_TIMEOUT_MS: ALFA CLI page load timeout (default: 30000ms = 30s)
       # - ALFA_COMMAND_TIMEOUT_MS: ALFA command execution timeout (default: 180000ms = 3min)
       # - PLAYWRIGHT_NAV_TIMEOUT_MS: Playwright page navigation timeout (default: 30000ms = 30s)
@@ -402,6 +411,9 @@ jobs:
                 ];
                 
                 // Add warning if some URLs were skipped
+                if (meta.skippedDueToPageCap && meta.skippedDueToPageCap > 0) {
+                  body.push(`- ⚠️ **${meta.skippedDueToPageCap} accepted URLs were not scanned** (the per-scan URL cap was reached)`);
+                }
                 if (meta.skippedDueToTimeout && meta.skippedDueToTimeout > 0) {
                   body.push(`- ⚠️ **${meta.skippedDueToTimeout} URLs skipped due to timeout** (scan exceeded time limit)`);
                 }

@@ -17,6 +17,13 @@ permissions:
 jobs:
   scan-timed-issues:
     runs-on: ubuntu-latest
+    # Each scan is capped at 2h wall clock with a 15-minute write/report buffer
+    # and 100 URLs. This job may process several due issues; its own lifetime is
+    # bounded by GitHub's 6-hour maximum, not by one scan's 2-hour ceiling.
+    env:
+      TOTAL_SCAN_TIMEOUT_MS: "7200000"
+      TOTAL_SCAN_TIMEOUT_BUFFER_MS: "900000"
+      MAX_URLS_PER_SCAN: "100"
 
     steps:
       - name: Checkout repository
