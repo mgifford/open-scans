@@ -283,8 +283,13 @@ jobs:
                 fs.copyFileSync(`${scanOutputDir}/report.html`, htmlPath);
                 fs.copyFileSync(`${scanOutputDir}/report.csv`, csvPath);
                 fs.copyFileSync(`${scanOutputDir}/patterns.csv`, `${reportDir}/patterns.csv`);
-                fs.copyFileSync(`${scanOutputDir}/accessibility-context.json`, `${reportDir}/accessibility-context.json`);
-                fs.copyFileSync(`${scanOutputDir}/accessibility-context.csv`, `${reportDir}/accessibility-context.csv`);
+                if (fs.existsSync(`${scanOutputDir}/accessibility-context.json`)) {
+                  fs.copyFileSync(`${scanOutputDir}/accessibility-context.json`, `${reportDir}/accessibility-context.json`);
+                  fs.copyFileSync(`${scanOutputDir}/accessibility-context.csv`, `${reportDir}/accessibility-context.csv`);
+                }
+                if (fs.existsSync(`${scanOutputDir}/dom-snapshots.json.gz`)) {
+                  fs.copyFileSync(`${scanOutputDir}/dom-snapshots.json.gz`, `${reportDir}/dom-snapshots.json.gz`);
+                }
                 fs.copyFileSync(`${scanOutputDir}/observations.json`, `${reportDir}/observations.json`);
                 fs.copyFileSync(`${scanOutputDir}/correlation.json`, `${reportDir}/correlation.json`);
                 fs.copyFileSync(`${scanOutputDir}/act-coverage.json`, `${reportDir}/act-coverage.json`);
@@ -433,10 +438,14 @@ jobs:
                   `CSV (Pages): ${csvPagesUrl}`,
                   `CSV Fallback (GitHub): ${csvBlobUrl}`,
                   `Patterns CSV (Pages): ${patternsCsvPagesUrl}`,
-                  `Patterns CSV Fallback (GitHub): ${patternsCsvBlobUrl}`,
-                  `Accessibility context (Pages): ${accessibilityContextPagesUrl}`,
-                  `Accessibility context fallback (GitHub): ${accessibilityContextBlobUrl}`
+                  `Patterns CSV Fallback (GitHub): ${patternsCsvBlobUrl}`
                 );
+                if (fs.existsSync(accessibilityContextPath)) {
+                  body.push(
+                    `Accessibility context (Pages): ${accessibilityContextPagesUrl}`,
+                    `Accessibility context fallback (GitHub): ${accessibilityContextBlobUrl}`
+                  );
+                }
                 
                 const commentBody = body.join("\n");
 
