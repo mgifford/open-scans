@@ -226,8 +226,13 @@ jobs:
             copyFileSync('.scan-output/report.html', htmlPath);
             copyFileSync('.scan-output/report.csv', csvPath);
             copyFileSync('.scan-output/patterns.csv', `${reportDir}/patterns.csv`);
-            copyFileSync('.scan-output/accessibility-context.json', `${reportDir}/accessibility-context.json`);
-            copyFileSync('.scan-output/accessibility-context.csv', `${reportDir}/accessibility-context.csv`);
+            if (existsSync('.scan-output/accessibility-context.json')) {
+              copyFileSync('.scan-output/accessibility-context.json', `${reportDir}/accessibility-context.json`);
+              copyFileSync('.scan-output/accessibility-context.csv', `${reportDir}/accessibility-context.csv`);
+            }
+            if (existsSync('.scan-output/dom-snapshots.json.gz')) {
+              copyFileSync('.scan-output/dom-snapshots.json.gz', `${reportDir}/dom-snapshots.json.gz`);
+            }
             copyFileSync('.scan-output/report-overlap.json', overlapJsonPath);
             copyFileSync('.scan-output/report-overlap.md', overlapMarkdownPath);
             copyFileSync('.scan-output/observations.json', `${reportDir}/observations.json`);
@@ -266,7 +271,7 @@ jobs:
               htmlPath,
               csvPath,
               patternsCsvPath: `${reportDir}/patterns.csv`,
-              accessibilityContextPath: `${reportDir}/accessibility-context.json`,
+              accessibilityContextPath: existsSync(`${reportDir}/accessibility-context.json`) ? `${reportDir}/accessibility-context.json` : null,
               overlapMarkdownPath,
               scannedAt: meta.scannedAt || new Date().toISOString()
             }) + '\n', 'utf8');
@@ -374,7 +379,7 @@ jobs:
                 `Latest report (Pages, Markdown): ${pagesMdUrl}`,
                 `Latest CSV (Pages): ${pagesCsvUrl}`,
                 `Latest patterns CSV (Pages): ${pagesPatternsCsvUrl}`,
-                `Latest accessibility context (Pages): ${pagesAccessibilityContextUrl}`,
+                ...(item.accessibilityContextPath ? [`Latest accessibility context (Pages): ${pagesAccessibilityContextUrl}`] : []),
                 `Scanner overlap report (Pages): ${pagesOverlapUrl}`,
                 `Fallback (GitHub): ${ghMdUrl}`,
                 `Overlap fallback (GitHub): ${ghOverlapUrl}`,

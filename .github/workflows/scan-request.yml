@@ -154,8 +154,13 @@ jobs:
           cp .scan-output/report.html "${{ steps.meta.outputs.html_path }}"
           cp .scan-output/report.csv "${{ steps.meta.outputs.csv_path }}"
           cp .scan-output/patterns.csv "${{ steps.meta.outputs.patterns_csv_path }}"
-          cp .scan-output/accessibility-context.json "${{ steps.meta.outputs.accessibility_context_path }}"
-          cp .scan-output/accessibility-context.csv "${{ steps.meta.outputs.report_dir }}/accessibility-context.csv"
+          if [ -f .scan-output/accessibility-context.json ]; then
+            cp .scan-output/accessibility-context.json "${{ steps.meta.outputs.accessibility_context_path }}"
+            cp .scan-output/accessibility-context.csv "${{ steps.meta.outputs.report_dir }}/accessibility-context.csv"
+          fi
+          if [ -f .scan-output/dom-snapshots.json.gz ]; then
+            cp .scan-output/dom-snapshots.json.gz "${{ steps.meta.outputs.report_dir }}/dom-snapshots.json.gz"
+          fi
           cp .scan-output/report-overlap.json "${{ steps.meta.outputs.overlap_json_path }}"
           cp .scan-output/report-overlap.md "${{ steps.meta.outputs.overlap_markdown_path }}"
           cp .scan-output/observations.json "${{ steps.meta.outputs.report_dir }}/observations.json"
@@ -267,6 +272,7 @@ jobs:
         uses: actions/github-script@v8
         with:
           script: |
+            const fs = require('node:fs');
             const issueNumber = context.payload.issue.number;
             const owner = context.repo.owner;
             const repo = context.repo.repo;
@@ -327,9 +333,15 @@ jobs:
               `CSV (Pages): ${csvPagesUrl}`,
               `CSV Fallback (GitHub): ${csvBlobUrl}`,
               `Patterns CSV (Pages): ${patternsCsvPagesUrl}`,
-              `Patterns CSV Fallback (GitHub): ${patternsCsvBlobUrl}`,
-              `Accessibility context (Pages): ${accessibilityContextPagesUrl}`,
-              `Accessibility context fallback (GitHub): ${accessibilityContextBlobUrl}`,
+              `Patterns CSV Fallback (GitHub): ${patternsCsvBlobUrl}`
+            );
+            if (fs.existsSync(accessibilityContextPath)) {
+              body.push(
+                `Accessibility context (Pages): ${accessibilityContextPagesUrl}`,
+                `Accessibility context fallback (GitHub): ${accessibilityContextBlobUrl}`
+              );
+            }
+            body.push(
               `Scanner Overlap (Pages): ${overlapPagesUrl}`,
               `Scanner Overlap Fallback (GitHub): ${overlapBlobUrl}`
             );
