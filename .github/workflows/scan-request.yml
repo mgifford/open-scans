@@ -42,13 +42,38 @@ jobs:
           ${{ toJson(github.event) }}
           EOF
 
+      - name: Resolve requested browser
+        # ALFA always needs chromium (it drives its own Puppeteer browser,
+        # independent of the issue's Browser: directive), so chromium is
+        # installed unconditionally below. Firefox/webkit each add many apt
+        # packages and can exceed 10 minutes on a slow mirror, so only
+        # install one of them in addition when the issue actually asks for it.
+        id: browser
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
+
+          const title = String(process.env.ISSUE_TITLE || '');
+          const body = String(process.env.ISSUE_BODY || '');
+          const bodyMatch = body.match(/(?:^|\n)Browser:\s*(chromium|firefox|webkit|random)\s*$/im);
+          const titleMatch = title.match(/\bBROWSER:\s*(chromium|firefox|webkit|random)\b/i);
+          let browser = (bodyMatch?.[1] || titleMatch?.[1] || 'chromium').toLowerCase();
+          if (browser === 'random') {
+            browser = ['chromium', 'firefox', 'webkit'][Math.floor(Math.random() * 3)];
+          }
+
+          const extra = browser === 'chromium' ? '' : browser;
+          appendFileSync(process.env.GITHUB_OUTPUT, `extra=${extra}\n`, 'utf8');
+          NODE
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+
       - name: Install Chromium for Playwright tests
-        # Firefox and WebKit add many apt packages; a slow Ubuntu mirror can
-        # exceed 10 minutes. Keep the step bounded but allow for that.
         timeout-minutes: 20
         env:
           PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "120000"
-        run: npx playwright install --with-deps chromium firefox webkit
+        run: npx playwright install --with-deps chromium ${{ steps.browser.outputs.extra }}
 
       - name: Configure Puppeteer browser path for ALFA
         run: |
