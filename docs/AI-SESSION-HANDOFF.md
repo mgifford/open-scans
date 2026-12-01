@@ -20,7 +20,8 @@ schemas or tests.
 
 ### 2026-12-01 (wrap-up): compact profile + workflow repair
 
-**Current checkpoint:** `e79f3732`. No open PRs at wrap-up.
+**Current checkpoint:** `e79f3732`. The wrap-up documentation PR is the only open PR; no
+code PRs are open.
 
 - Compact profile merged as `c8bc07a8` (#455): **27.84 MB → 20.62 MB (25.9%)** on the
   100-page report; static `report.html` is generated before compaction; full evidence is
