@@ -1,11 +1,12 @@
 # AI session handoff and learnings
 
-**Last updated:** 2026-11-30
-**Open Scans checkpoint:** `8b1eb902` on `main` (PRs #439–#454 merged); Phase 3a–3c are
+**Last updated:** 2026-12-01
+**Open Scans checkpoint:** `e79f3732` on `main` (PRs #439–#458 merged); Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
-assisted rerun. The collector cap is 100 pages. Archive stage 1 is merged; the compact
-report profile is in PR #455 with full evidence as an explicit opt-in. Phase 2 is not
-started. Branch protection no longer requires status checks on `main` (see below);
+assisted rerun. The collector cap is 100 pages. Archive stage 1 and the compact report
+profile are merged; full evidence is an explicit opt-in. The workflow repair for compact
+artifacts is merged. Phase 2 is not started. Branch protection no longer requires status
+checks on `main` (see below);
 force pushes and deletions stay disabled
 **Unmet requirements:** `docs/ASSESSMENT-ARCHITECTURE.md` §11. This handoff records what
 was verified, not the full requirement set.
@@ -14,6 +15,41 @@ was verified, not the full requirement set.
 This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests.
+
+---
+
+### 2026-12-01 (wrap-up): compact profile + workflow repair
+
+**Current checkpoint:** `e79f3732`. No open PRs at wrap-up.
+
+- Compact profile merged as `c8bc07a8` (#455): **27.84 MB → 20.62 MB (25.9%)** on the
+  100-page report; static `report.html` is generated before compaction; full evidence is
+  opt-in (`Full evidence` checkbox, `FULL-EVIDENCE:`, `--full-evidence`,
+  `OPEN_SCANS_FULL_EVIDENCE=1`).
+- After that merge, scans #456 (DEPA) and #457 (Thailand) failed **after scanning**:
+  the workflows copied `accessibility-context.json/csv` unconditionally, but compact mode
+  omits them. No report was committed for either run.
+- Workflow repair merged as `e79f3732` (#458): conditional context copies, conditional
+  comment links, and `dom-snapshots.json.gz` copied when present.
+- Reruns: **#456 is in progress; #457 is queued** behind it by the `scan-repository`
+  concurrency group. They were started at 00:23 UTC on 2026-12-01. Watch those before
+  starting new scans.
+- Tests: **1152 tests, 1147 pass, 0 fail, 5 skipped**; `npm run lint` exit 0.
+- Lessons recorded in [`LESSONS-LEARNED.md`](LESSONS-LEARNED.md).
+
+**Not verified**
+
+- Outcome of the #456/#457 reruns (not finished at wrap-up).
+- A 100-page production scan using the compact profile; the 25.9% measurement is a copy
+  of the existing report.
+- Durable full scanner logs; logs remain in the Actions run.
+- Hybrid JS table rendering; not implemented.
+
+**Next safe step**
+
+Check #456 and #457 to completion; confirm reports committed and comments posted. Then run
+a 100-page compact production scan. Archive stage 2 (release upload, index, deletion gate)
+and Phase 2 samples remain.
 
 ---
 
@@ -59,8 +95,8 @@ Branch `feat/compact-report-profile`, PR #455.
 
 **Next safe step**
 
-Merge #455, run a small issue-driven scan in both profiles, then measure a 100-page compact
-scan. Archive stage 2 (release upload, index, deletion gate) remains separate.
+#455 is merged. Run a small issue-driven scan in both profiles, then measure a 100-page
+compact scan. Archive stage 2 (release upload, index, deletion gate) remains separate.
 
 ---
 

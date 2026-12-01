@@ -72,6 +72,13 @@ Request it with any of:
 Full scanner logs remain in the GitHub Actions run. A durable log archive is not part of
 this profile yet; see the retention policy for storing large artifacts outside `main`.
 
+## Publication contract
+
+The compact profile makes `accessibility-context.json/csv` optional. Workflows and comments
+must therefore copy and link them only when present, and must copy
+`dom-snapshots.json.gz` when present. This was missed when compact first merged and caused
+two scans to fail after scanning; see [`LESSONS-LEARNED.md`](LESSONS-LEARNED.md).
+
 ## Evidence boundaries
 
 - Compact does **not** remove failed evidence, observations, locators or coverage.
