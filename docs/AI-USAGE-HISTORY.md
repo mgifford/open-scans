@@ -376,6 +376,18 @@ Limitations recorded: no 100-page production scan has used compact yet; issue-dr
 full-evidence path is untested end-to-end; full scanner logs remain in Actions, not a
 durable archive; hybrid JS rendering is not implemented.
 
+### December 2026: compact profile workflow repair
+
+| Work | Contribution |
+|---|---|
+| Failure | Scans #456 (DEPA) and #457 (Thailand) completed scanning, then failed because all three workflows copied the now-optional `accessibility-context.json/csv` unconditionally |
+| Repair | #458 made context copies and comment links conditional and copied `dom-snapshots.json.gz` when present |
+| Lesson | An output profile is an interface; generation tests do not cover the publication path |
+| Verification | Workflow YAML parses; PR CI passed; test baseline 1152/1147/0/5 |
+| Follow-up | Reruns #456/#457 were in progress/queued at wrap-up; a workflow-contract smoke test is still needed |
+
+See [`LESSONS-LEARNED.md`](LESSONS-LEARNED.md).
+
 ## Accountability and verification
 
 AI-generated content must be treated as proposed work rather than authoritative evidence.
