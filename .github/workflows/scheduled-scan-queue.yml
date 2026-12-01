@@ -40,12 +40,12 @@ jobs:
         run: npm ci
 
       - name: Install Chromium for Playwright tests
-        # Firefox and WebKit add many apt packages; a slow Ubuntu mirror can
-        # exceed 10 minutes. Keep the step bounded but allow for that.
+        # ALFA always needs chromium; firefox/webkit are installed lazily,
+        # only for due issues that request one (see "Process due issue scans").
         timeout-minutes: 20
         env:
           PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "120000"
-        run: npx playwright install --with-deps chromium firefox webkit
+        run: npx playwright install --with-deps chromium
 
       - name: Configure Puppeteer browser path for ALFA
         run: |
@@ -196,6 +196,29 @@ jobs:
 
             writeFileSync('.tmp/issue-event.json', JSON.stringify(event), 'utf8');
           NODE
+
+            node --input-type=module <<'NODE'
+            import { readFileSync, writeFileSync } from 'node:fs';
+
+            const issue = JSON.parse(readFileSync('.tmp/issue-row.json', 'utf8'));
+            const title = String(issue.title || '');
+            const body = String(issue.body || '');
+            const bodyMatch = body.match(/(?:^|\n)Browser:\s*(chromium|firefox|webkit|random)\s*$/im);
+            const titleMatch = title.match(/\bBROWSER:\s*(chromium|firefox|webkit|random)\b/i);
+            let browser = (bodyMatch?.[1] || titleMatch?.[1] || 'chromium').toLowerCase();
+            if (browser === 'random') {
+              browser = ['chromium', 'firefox', 'webkit'][Math.floor(Math.random() * 3)];
+            }
+
+            writeFileSync('.tmp/requested-browser.txt', browser, 'utf8');
+          NODE
+
+            requested_browser="$(cat .tmp/requested-browser.txt)"
+            if ! grep -qx "$requested_browser" .tmp/installed-browsers.txt; then
+              echo "Installing Playwright browser '$requested_browser'..."
+              npx playwright install --with-deps "$requested_browser"
+              echo "$requested_browser" >> .tmp/installed-browsers.txt
+            fi
 
             rm -rf .scan-output
             mkdir -p .scan-output

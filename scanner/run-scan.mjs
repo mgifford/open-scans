@@ -1020,7 +1020,34 @@ export async function detectMediaQuerySupport(page) {
   return support;
 }
 
-export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = buildScanContext(), htmlSnapshot = null) {
+/**
+ * runAxeAudit, runAccessLintAudit and runReflowRiskAudit each need a
+ * Playwright browser for the same URL. By default every call launches and
+ * closes its own (unchanged behaviour); a caller running more than one of
+ * them for the same URL can pass `sharedBrowser` so they reuse a single
+ * browser process instead of starting Chromium three times. The caller that
+ * owns `sharedBrowser` is responsible for closing it — these functions never
+ * close a browser they did not launch themselves.
+ * @param {object} pw - the loaded playwright module
+ * @param {object} scanContext
+ * @param {import("playwright").Browser|null} [sharedBrowser]
+ * @returns {Promise<{browser: import("playwright").Browser, ownsBrowser: boolean}>}
+ */
+async function acquireBrowser(pw, scanContext, sharedBrowser) {
+  if (sharedBrowser) {
+    return { browser: sharedBrowser, ownsBrowser: false };
+  }
+  const browserType = getPlaywrightBrowserType(pw, scanContext.browser);
+  const localExecutable = resolvePlaywrightExecutable(scanContext.browser);
+  const browser = await browserType.launch({
+    headless: true,
+    timeout: TIMEOUTS.PLAYWRIGHT_LAUNCH_TIMEOUT,
+    ...(localExecutable ? { executablePath: localExecutable } : {})
+  });
+  return { browser, ownsBrowser: true };
+}
+
+export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = buildScanContext(), htmlSnapshot = null, sharedBrowser = null) {
   const base = createScannerBaseError(null);
   const timings = {
     navigationMs: 0,
@@ -1041,16 +1068,11 @@ export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = bui
       };
     }
 
-    // Launch browser with timeout
+    // Acquire a browser (shared or freshly launched) with timeout
     let browser;
+    let ownsBrowser;
     try {
-      const browserType = getPlaywrightBrowserType(pw, scanContext.browser);
-      const localExecutable = resolvePlaywrightExecutable(scanContext.browser);
-      browser = await browserType.launch({
-        headless: true,
-        timeout: TIMEOUTS.PLAYWRIGHT_LAUNCH_TIMEOUT,
-        ...(localExecutable ? { executablePath: localExecutable } : {})
-      });
+      ({ browser, ownsBrowser } = await acquireBrowser(pw, scanContext, sharedBrowser));
     } catch (error) {
       return {
         ...base,
@@ -1058,8 +1080,9 @@ export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = bui
       };
     }
 
+    let context;
     try {
-      const context = await browser.newContext({
+      context = await browser.newContext({
         viewport: scanContext.viewport,
         colorScheme: getRequestedColorScheme(scanContext)
       });
@@ -1189,7 +1212,10 @@ export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = bui
       // of its own — see runSemantica11yAudit below).
       const renderedHtml = await page.content().catch(() => null);
 
-      await browser.close();
+      await context.close();
+      if (ownsBrowser) {
+        await browser.close();
+      }
 
       return {
         executed: true,
@@ -1208,7 +1234,11 @@ export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = bui
         timings
       };
     } catch (error) {
-      await browser.close();
+      if (ownsBrowser) {
+        await browser.close();
+      } else {
+        await context.close().catch(() => {});
+      }
       throw error;
     }
   } catch (error) {
@@ -1223,7 +1253,7 @@ export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = bui
 // overflow. See scanner/reflow-risk.mjs for the check itself and
 // examples/BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md (mgifford/ACCESSIBILITY.md)
 // for why this is an indicator, not a conformance verdict.
-async function runReflowRiskAudit(url, scanContext = buildScanContext()) {
+export async function runReflowRiskAudit(url, scanContext = buildScanContext(), sharedBrowser = null) {
   const base = createReflowRiskBaseError(null);
 
   try {
@@ -1234,12 +1264,9 @@ async function runReflowRiskAudit(url, scanContext = buildScanContext()) {
     }
 
     let browser;
+    let ownsBrowser;
     try {
-      const browserType = getPlaywrightBrowserType(pw, scanContext.browser);
-      browser = await browserType.launch({
-        headless: true,
-        timeout: TIMEOUTS.PLAYWRIGHT_LAUNCH_TIMEOUT
-      });
+      ({ browser, ownsBrowser } = await acquireBrowser(pw, scanContext, sharedBrowser));
     } catch (error) {
       return {
         ...base,
@@ -1247,22 +1274,31 @@ async function runReflowRiskAudit(url, scanContext = buildScanContext()) {
       };
     }
 
+    // This check resizes the viewport to 320px, which would corrupt a page
+    // another engine is still using. A fresh context isolates that resize
+    // even when `browser` is shared, so only this context/page is closed
+    // below rather than the whole (possibly shared) browser.
+    let context;
     try {
-      const page = await browser.newPage();
+      context = await browser.newContext();
+      const page = await context.newPage();
       try {
         await page.goto(url, {
           waitUntil: "load",
           timeout: TIMEOUTS.BROWSER_NAV_TIMEOUT
         });
       } catch (error) {
-        await browser.close();
+        await context.close();
         return { ...base, error: error instanceof Error ? error.message : String(error) };
       }
 
       const check = await runReflowRisk(page, TIMEOUTS.BROWSER_NAV_TIMEOUT, {
         waitForNetworkIdleMs: TIMEOUTS.NETWORK_IDLE_TIMEOUT
       });
-      await browser.close();
+      await context.close();
+      if (ownsBrowser) {
+        await browser.close();
+      }
 
       if (!check) {
         return { ...base, error: "Reflow risk check did not return a result" };
@@ -1277,7 +1313,11 @@ async function runReflowRiskAudit(url, scanContext = buildScanContext()) {
         error: null
       };
     } catch (error) {
-      await browser.close();
+      if (ownsBrowser) {
+        await browser.close();
+      } else {
+        await context.close().catch(() => {});
+      }
       throw error;
     }
   } catch (error) {
@@ -1285,7 +1325,7 @@ async function runReflowRiskAudit(url, scanContext = buildScanContext()) {
   }
 }
 
-async function runAccessLintAudit(url, pageLoadDelayMs = 2000, scanContext = buildScanContext()) {
+export async function runAccessLintAudit(url, pageLoadDelayMs = 2000, scanContext = buildScanContext(), sharedBrowser = null) {
   const base = createScannerBaseError(null);
   const timings = {
     navigationMs: 0,
@@ -1305,12 +1345,9 @@ async function runAccessLintAudit(url, pageLoadDelayMs = 2000, scanContext = bui
     }
 
     let browser;
+    let ownsBrowser;
     try {
-      const browserType = getPlaywrightBrowserType(pw, scanContext.browser);
-      browser = await browserType.launch({
-        headless: true,
-        timeout: TIMEOUTS.PLAYWRIGHT_LAUNCH_TIMEOUT
-      });
+      ({ browser, ownsBrowser } = await acquireBrowser(pw, scanContext, sharedBrowser));
     } catch (error) {
       return {
         ...base,
@@ -1318,8 +1355,9 @@ async function runAccessLintAudit(url, pageLoadDelayMs = 2000, scanContext = bui
       };
     }
 
+    let context;
     try {
-      const context = await browser.newContext({
+      context = await browser.newContext({
         viewport: scanContext.viewport,
         colorScheme: getRequestedColorScheme(scanContext)
       });
@@ -1400,7 +1438,10 @@ async function runAccessLintAudit(url, pageLoadDelayMs = 2000, scanContext = bui
         timings.auditMs = Date.now() - auditStarted;
         timings.totalMs = Date.now() - started;
 
-      await browser.close();
+      await context.close();
+      if (ownsBrowser) {
+        await browser.close();
+      }
 
       return {
         executed: true,
@@ -1415,7 +1456,11 @@ async function runAccessLintAudit(url, pageLoadDelayMs = 2000, scanContext = bui
         timings
       };
     } catch (error) {
-      await browser.close();
+      if (ownsBrowser) {
+        await browser.close();
+      } else {
+        await context.close().catch(() => {});
+      }
       throw error;
     }
   } catch (error) {
@@ -1790,11 +1835,40 @@ async function scanOneUrl(target, engines = ["all"], pageLoadDelayMs = 2000, raw
         ? `Skipped (non-HTML content type: ${contentType.split(";")[0].trim()})`
         : null;
 
+      // axe, accesslint and reflow-risk are all plain Playwright audits of
+      // the same finalUrl. Launching Chromium is the expensive, redundant
+      // part (each would otherwise start its own browser process to render
+      // the identical page); share one browser process across them here.
+      // Each still opens its own context/page and navigates independently,
+      // so reflow-risk's destructive 320px viewport resize cannot leak into
+      // axe's or accesslint's results (see runReflowRiskAudit).
+      const needsSharedBrowser = !browserSkipReason &&
+        (scannersToRun.runAxe || scannersToRun.runAccesslint);
+      let sharedPlaywrightBrowser = null;
+      if (needsSharedBrowser) {
+        try {
+          const { playwright: pw } = await loadAxeDependencies();
+          if (pw) {
+            const browserType = getPlaywrightBrowserType(pw, scanContext.browser);
+            const localExecutable = resolvePlaywrightExecutable(scanContext.browser);
+            sharedPlaywrightBrowser = await browserType.launch({
+              headless: true,
+              timeout: TIMEOUTS.PLAYWRIGHT_LAUNCH_TIMEOUT,
+              ...(localExecutable ? { executablePath: localExecutable } : {})
+            });
+          }
+        } catch {
+          // Fall through with sharedPlaywrightBrowser = null; each audit
+          // below launches its own browser and reports its own error.
+          sharedPlaywrightBrowser = null;
+        }
+      }
+
       // Run only the selected scanners
       const axe = browserSkipReason
         ? createScannerBaseError(browserSkipReason)
         : scannersToRun.runAxe
-          ? await runAxeAudit(finalUrl, pageLoadDelayMs, scanContext)
+          ? await runAxeAudit(finalUrl, pageLoadDelayMs, scanContext, null, sharedPlaywrightBrowser)
           : createScannerBaseError("Skipped (not requested)");
       const alfa = scannersToRun.runAlfa
         ? await runAlfaAudit(finalUrl)
@@ -1807,7 +1881,7 @@ async function scanOneUrl(target, engines = ["all"], pageLoadDelayMs = 2000, raw
       const accesslint = browserSkipReason
         ? createScannerBaseError(browserSkipReason)
         : scannersToRun.runAccesslint
-          ? await runAccessLintAudit(finalUrl, pageLoadDelayMs, scanContext)
+          ? await runAccessLintAudit(finalUrl, pageLoadDelayMs, scanContext, sharedPlaywrightBrowser)
           : createScannerBaseError("Skipped (not requested)");
       const sa11y = browserSkipReason
         ? createScannerBaseError(browserSkipReason)
@@ -1823,7 +1897,11 @@ async function scanOneUrl(target, engines = ["all"], pageLoadDelayMs = 2000, raw
       // indicator, not an opt-in rule engine (see determineScannersToRun).
       const reflowRisk = browserSkipReason
         ? createReflowRiskBaseError(browserSkipReason)
-        : await runReflowRiskAudit(finalUrl, scanContext);
+        : await runReflowRiskAudit(finalUrl, scanContext, sharedPlaywrightBrowser);
+
+      if (sharedPlaywrightBrowser) {
+        await sharedPlaywrightBrowser.close().catch(() => {});
+      }
       // Semantica11y always runs for HTML content too — it reuses the HTML
       // axe already rendered, so it costs no extra browser launch.
       const semantica11y = browserSkipReason
