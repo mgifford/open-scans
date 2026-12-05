@@ -5,10 +5,18 @@ import { join } from 'node:path';
 import { generateTrendsHtml, loadAllTrends } from './generate-trends-html.mjs';
 import { buildScanContext, formatViewportSummary } from '../scan-context.js';
 
+function reportIndexData(data) {
+  const keys = [
+    'issueNumber', 'issueUrl', 'scanTitle', 'scannedAt', 'acceptedCount', 'scanContext',
+    'alfaTotals', 'axeTotals', 'equalAccessTotals', 'qualwebTotals', 'accesslintTotals', 'sa11yTotals'
+  ];
+  return Object.fromEntries(keys.filter(key => Object.hasOwn(data, key)).map(key => [key, data[key]]));
+}
+
 /**
  * Recursively find all report.json files in the reports directory
  * Reads from both reports/issues/ (issue-triggered scans) and
- * reports/pages/ (GitHub Pages automated scans).
+ * reports/pages/ (GitHub Pages automated scans), retaining only index data.
  * @param {string} reportsDir - Path to the reports directory
  * @returns {Array<{path: string, data: object}>} Array of report data with paths
  */
@@ -26,7 +34,7 @@ export function findAllReports(reportsDir) {
       for (const timestamp of timestamps) {
         const reportPath = join(issuePath, timestamp, 'report.json');
         try {
-          const data = JSON.parse(readFileSync(reportPath, 'utf8'));
+          const data = reportIndexData(JSON.parse(readFileSync(reportPath, 'utf8')));
           reports.push({
             path: `reports/issues/${issueDir}/${timestamp}`,
             data
@@ -47,7 +55,7 @@ export function findAllReports(reportsDir) {
     for (const timestamp of timestamps) {
       const reportPath = join(pagesDir, timestamp, 'report.json');
       try {
-        const data = JSON.parse(readFileSync(reportPath, 'utf8'));
+        const data = reportIndexData(JSON.parse(readFileSync(reportPath, 'utf8')));
         reports.push({
           path: `reports/pages/${timestamp}`,
           data
