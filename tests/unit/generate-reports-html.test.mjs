@@ -103,6 +103,42 @@ describe('generate-reports-html', () => {
         rmSync(tmp, { recursive: true });
       }
     });
+
+    it('retains only index fields without changing rows or statistics', () => {
+      const tmp = mkdtempSync(join(tmpdir(), 'reports-test-'));
+      try {
+        const data = {
+          issueNumber: 5, issueUrl: 'https://github.com/mgifford/open-scans/issues/5',
+          scanTitle: 'Issue scan', scannedAt: '2026-03-01T10:00:00.000Z',
+          acceptedCount: 2, scanContext: { browser: 'firefox' },
+          alfaTotals: { passed: 5, failed: 1, cantTell: 0 },
+          axeTotals: { passed: 3, failed: 2, cantTell: 1 },
+          equalAccessTotals: { failed: 3 }, qualwebTotals: { failed: 4 },
+          accesslintTotals: { failed: 5 }, sa11yTotals: { failed: 6 },
+          results: [{ findings: ['large scan evidence'] }]
+        };
+        for (const dir of [join(tmp, 'issues', 'issue-5', 'stamp'), join(tmp, 'pages', 'stamp')]) {
+          mkdirSync(dir, { recursive: true });
+          writeFileSync(join(dir, 'report.json'), JSON.stringify(data));
+        }
+
+        const reports = findAllReports(tmp);
+        assert.equal(reports.length, 2);
+        for (const report of reports) {
+          assert.equal(Object.hasOwn(report.data, 'results'), false);
+          const fullReport = { path: report.path, data };
+          assert.equal(generateTableRows([report]), generateTableRows([fullReport]));
+          assert.deepEqual(computeWeeklyStats([report]), computeWeeklyStats([fullReport]));
+          assert.equal(computeWeeklyStats([report])[0].violations, 21);
+          const { generatedAt: actualTime, ...actualStats } = computeStats([report]);
+          const { generatedAt: expectedTime, ...expectedStats } = computeStats([fullReport]);
+          assert.ok(actualTime && expectedTime);
+          assert.deepEqual(actualStats, expectedStats);
+        }
+      } finally {
+        rmSync(tmp, { recursive: true });
+      }
+    });
   });
 
   describe('sortReportsByTime', () => {
