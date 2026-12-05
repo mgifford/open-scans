@@ -1,0 +1,5036 @@
+{
+  "schema": "a11y-assessment-coverage/1",
+  "generatedAt": "2026-12-05T08:44:51.114Z",
+  "catalogue": {
+    "schema": "a11y-assessment-catalogue/1",
+    "catalogueVersion": "wcag-spine-2.2-2026-11-26",
+    "generated": "2026-11-26",
+    "wcagVersion": "2.2",
+    "axeVersion": "4.14",
+    "sourceUrl": "https://mgifford.github.io/wcag-spine/data/master_spine.json",
+    "sourceRepository": "https://github.com/mgifford/wcag-spine",
+    "contentSha256": "0fa9693eb0d3a8b97a7734f19e3ae0f6f07255486bbc79759d1d5bfbfab01bbf",
+    "bytes": 191706,
+    "vendoredAt": "2026-11-26T19:00:37.122Z",
+    "transitional": true
+  },
+  "report": {
+    "reportId": "open-scans/issue-68/2026-12-05T08:44:51.114Z",
+    "issueNumber": 68,
+    "issueUrl": "https://github.com/mgifford/open-scans/issues/68",
+    "scanTitle": "London DARKMODE",
+    "scannedAt": "2026-12-05T08:44:51.114Z",
+    "engines": [
+      "axe",
+      "accesslint"
+    ],
+    "pageCount": 100,
+    "submittedBy": "mgifford"
+  },
+  "conformanceTarget": {
+    "wcagVersion": "2.2",
+    "level": "AA",
+    "source": "default",
+    "note": "The conformance target frames which criteria are shown first. It is not a conformance claim: this report does not establish conformance at any level."
+  },
+  "manifest": {
+    "schema": "rule-execution-manifest/1",
+    "engines": {
+      "axe": {
+        "engine": "axe",
+        "label": "axe",
+        "status": "partial",
+        "pagesExecuted": 98,
+        "pagesFailed": 2,
+        "firstError": "Skipped (non-HTML content type: application/pdf)",
+        "ruleGranularity": "rule-outcomes",
+        "observedRules": [
+          "aria-allowed-attr",
+          "aria-allowed-role",
+          "aria-command-name",
+          "aria-conditional-attr",
+          "aria-deprecated-role",
+          "aria-dialog-name",
+          "aria-hidden-body",
+          "aria-hidden-focus",
+          "aria-prohibited-attr",
+          "aria-required-attr",
+          "aria-required-children",
+          "aria-roles",
+          "aria-text",
+          "aria-toggle-field-name",
+          "aria-valid-attr",
+          "aria-valid-attr-value",
+          "autocomplete-valid",
+          "avoid-inline-spacing",
+          "button-name",
+          "bypass",
+          "color-contrast",
+          "document-title",
+          "duplicate-id-aria",
+          "empty-heading",
+          "empty-table-header",
+          "form-field-multiple-labels",
+          "frame-tested",
+          "frame-title",
+          "frame-title-unique",
+          "heading-order",
+          "html-has-lang",
+          "html-lang-valid",
+          "image-alt",
+          "image-redundant-alt",
+          "input-button-name",
+          "label",
+          "label-content-name-mismatch",
+          "label-title-only",
+          "landmark-banner-is-top-level",
+          "landmark-contentinfo-is-top-level",
+          "landmark-main-is-top-level",
+          "landmark-no-duplicate-banner",
+          "landmark-no-duplicate-contentinfo",
+          "landmark-no-duplicate-main",
+          "landmark-one-main",
+          "landmark-unique",
+          "link-in-text-block",
+          "link-name",
+          "list",
+          "listitem",
+          "meta-refresh",
+          "meta-viewport",
+          "meta-viewport-large",
+          "nested-interactive",
+          "page-has-heading-one",
+          "presentation-role-conflict",
+          "region",
+          "scope-attr-valid",
+          "scrollable-region-focusable",
+          "select-name",
+          "skip-link",
+          "summary-name",
+          "svg-img-alt",
+          "tabindex",
+          "table-duplicate-name",
+          "td-headers-attr",
+          "th-has-data-cells",
+          "valid-lang"
+        ],
+        "rulesWithFailures": [
+          "aria-allowed-attr",
+          "aria-dialog-name",
+          "aria-prohibited-attr",
+          "button-name",
+          "color-contrast",
+          "empty-table-header",
+          "heading-order",
+          "image-alt",
+          "label-content-name-mismatch",
+          "landmark-one-main",
+          "landmark-unique",
+          "link-in-text-block",
+          "meta-refresh",
+          "meta-viewport",
+          "meta-viewport-large",
+          "region",
+          "svg-img-alt"
+        ],
+        "outcomeCounts": {
+          "passed": 76990,
+          "failed": 177,
+          "cantTell": 213,
+          "inapplicable": 6168
+        },
+        "limitations": []
+      },
+      "accesslint": {
+        "engine": "accesslint",
+        "label": "AccessLint",
+        "status": "partial",
+        "pagesExecuted": 69,
+        "pagesFailed": 31,
+        "firstError": "page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'script-src *.facebook.com *.fbcdn.net *.facebook.net 127.0.0.1:* 'nonce-NHR6gjAf' blob: 'self' connect.facebook.net 'wasm-unsafe-eval' https://accounts.google.com https://*.google-analytics.com *.goo",
+        "ruleGranularity": "failure-only",
+        "observedRules": [
+          "adaptable/empty-table-header",
+          "adaptable/list-children",
+          "distinguishable/color-contrast",
+          "distinguishable/line-height",
+          "distinguishable/link-in-text-block",
+          "distinguishable/meta-viewport",
+          "labels-and-names/duplicate-id-aria",
+          "labels-and-names/label-content-mismatch",
+          "landmarks/landmark-main",
+          "landmarks/landmark-unique",
+          "landmarks/region",
+          "navigable/heading-order",
+          "readable/valid-lang",
+          "text-alternatives/img-alt",
+          "text-alternatives/svg-img-alt"
+        ],
+        "rulesWithFailures": [
+          "adaptable/empty-table-header",
+          "adaptable/list-children",
+          "distinguishable/color-contrast",
+          "distinguishable/line-height",
+          "distinguishable/link-in-text-block",
+          "distinguishable/meta-viewport",
+          "labels-and-names/duplicate-id-aria",
+          "labels-and-names/label-content-mismatch",
+          "landmarks/landmark-main",
+          "landmarks/landmark-unique",
+          "landmarks/region",
+          "navigable/heading-order",
+          "readable/valid-lang",
+          "text-alternatives/img-alt",
+          "text-alternatives/svg-img-alt"
+        ],
+        "outcomeCounts": {
+          "passed": 6043,
+          "failed": 443,
+          "cantTell": 0,
+          "inapplicable": 0
+        },
+        "limitations": [
+          "AccessLint records rule identifiers for failures; the rules that passed are only available as a count, so a rule's execution is unknown unless it failed."
+        ]
+      }
+    },
+    "requestedEngines": [
+      "axe",
+      "accesslint"
+    ],
+    "executionUnknownNote": "Rules that do not appear in an engine's observed rules were not shown to have produced a result. That is not evidence that they were inapplicable.",
+    "frames": {
+      "note": "Frame and shadow-root coverage is bounded by each engine's own traversal. Findings inside frames may be attributed to the frame element in the top document.",
+      "limitation": "At least one axe finding carries a frame path."
+    },
+    "resources": {
+      "skippedDueToTimeout": 0,
+      "skippedDueToErrAborted": 0,
+      "note": "Every accepted page was scanned."
+    }
+  },
+  "counts": {
+    "criteriaTotal": 86,
+    "criteriaByLevel": {
+      "A": 31,
+      "AA": 24,
+      "AAA": 31
+    },
+    "withAutomatedRuleMapped": 48,
+    "withAutomatedRuleObserved": 22,
+    "observedWithoutViolation": 8,
+    "observedWithViolation": 14,
+    "noAutomatedRuleMapped": 38,
+    "withManualProcedure": 39,
+    "withRecordedHumanReview": 0,
+    "humanReviewNote": "This scan cannot contain human assessment records. Records created in a downloaded report are stored locally in that reader's browser or imported from JSON, and are not uploaded."
+  },
+  "automationLimitations": [
+    "axe failed on 2 page(s); its results are partial.",
+    "AccessLint failed on 31 page(s); its results are partial.",
+    "Frame and shadow-root coverage is bounded by each engine's own traversal. Findings inside frames may be attributed to the frame element in the top document.",
+    "Every accepted page was scanned."
+  ],
+  "limitations": [
+    "No count in this section is a percentage of accessibility. A mapped rule is not an evaluated criterion.",
+    "A criterion without automated findings has not been shown to conform.",
+    "Rules that never produced a result may have been inapplicable, unimplemented or missed; only a human can tell those apart.",
+    "Human assessment records are stored in the report reader's browser or imported JSON, not in this scan."
+  ],
+  "criteria": [
+    {
+      "id": "1.1.1",
+      "title": "Non-text Content",
+      "level": "A",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "23a2a8",
+            "3ea0c8",
+            "46ca7f",
+            "59796f",
+            "7d6734",
+            "8fc3b6",
+            "9eb3f6",
+            "a25f45",
+            "c3232f",
+            "c487ae",
+            "de46e4",
+            "e88epe",
+            "qt1vmo"
+          ],
+          "axe": [
+            "area-alt",
+            "aria-meter-name",
+            "aria-progressbar-name",
+            "image-alt",
+            "input-button-name",
+            "input-image-alt",
+            "object-alt",
+            "role-img-alt",
+            "svg-img-alt"
+          ],
+          "alfa": [
+            "SIA-R2",
+            "SIA-R25",
+            "SIA-R26",
+            "SIA-R3",
+            "SIA-R41"
+          ]
+        },
+        "observed": {
+          "axe": [
+            "image-alt",
+            "input-button-name",
+            "svg-img-alt"
+          ],
+          "alfa": [],
+          "act": [
+            "23a2a8",
+            "3ea0c8",
+            "7d6734",
+            "cae760",
+            "de46e4"
+          ]
+        },
+        "failed": [
+          {
+            "engine": "axe",
+            "ruleId": "image-alt"
+          },
+          {
+            "engine": "axe",
+            "ruleId": "svg-img-alt"
+          },
+          {
+            "engine": "act",
+            "ruleId": "23a2a8"
+          },
+          {
+            "engine": "act",
+            "ruleId": "7d6734"
+          },
+          {
+            "engine": "act",
+            "ruleId": "de46e4"
+          }
+        ],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-alt-text-quality"
+        ],
+        "roles": [
+          "Content Authoring",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Content Authoring",
+          "Front-End Development",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "IMG-001",
+          "IMG-002",
+          "IMG-003",
+          "IMG-004",
+          "IMG-005",
+          "IMG-006",
+          "IMG-007",
+          "IMG-008",
+          "IMG-009",
+          "IMG-010",
+          "IMG-011",
+          "IMG-012",
+          "IMG-013",
+          "IMG-014",
+          "IMG-015",
+          "IMG-016",
+          "IMG-017",
+          "IMG-018",
+          "CSS-001",
+          "CSS-002",
+          "CSS-003",
+          "CSS-004",
+          "SCT-001"
+        ],
+        "ttSteps": [
+          "7.A - Meaningful Image Name",
+          "7.B - Decorative Image",
+          "7.D - Captcha Alternative"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "WH",
+        "LH",
+        "LLCLA"
+      ],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "At least one mapped rule reported a violation within its own scope.",
+        "Related manual steps in the catalogue: 7.A - Meaningful Image Name, 7.B - Decorative Image, 7.D - Captcha Alternative."
+      ]
+    },
+    {
+      "id": "1.2.1",
+      "title": "Audio-only and Video-only (Prerecorded)",
+      "level": "A",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-only-and-video-only-prerecorded.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "1a02b0",
+            "c3232f",
+            "e7aa44",
+            "ee13b5",
+            "f51b46"
+          ],
+          "axe": [
+            "audio-caption"
+          ],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-media-captions"
+        ],
+        "roles": [
+          "Content Authoring",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Content Authoring",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "ANM-001",
+          "ANM-002",
+          "ANM-003",
+          "ANM-004",
+          "ANM-005",
+          "ANM-006"
+        ],
+        "ttSteps": [
+          "16.A - Audio Transcript Text"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "WH",
+        "LH",
+        "LLCLA"
+      ],
+      "gaps": [
+        "6 mapped rules produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 16.A - Audio Transcript Text."
+      ]
+    },
+    {
+      "id": "1.2.2",
+      "title": "Captions (Prerecorded)",
+      "level": "A",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "eac66b"
+          ],
+          "axe": [
+            "video-caption"
+          ],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-media-captions"
+        ],
+        "roles": [
+          "Content Authoring",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "ANM-007",
+          "ANM-008",
+          "ANM-009"
+        ],
+        "ttSteps": [
+          "17.A - Captions Equivalent"
+        ]
+      },
+      "functionalPerformance": [
+        "WH",
+        "LH",
+        "LLCLA"
+      ],
+      "gaps": [
+        "2 mapped rules produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 17.A - Captions Equivalent."
+      ]
+    },
+    {
+      "id": "1.2.3",
+      "title": "Audio Description or Media Alternative (Prerecorded)",
+      "level": "A",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-description-or-media-alternative-prerecorded.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "c5a4ea"
+          ],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-media-captions"
+        ],
+        "roles": [
+          "Content Authoring",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "ANM-010",
+          "ANM-011"
+        ],
+        "ttSteps": [
+          "1.2.3.A - Audio Description or Media Alternative"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LLCLA"
+      ],
+      "gaps": [
+        "1 mapped rule produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 1.2.3.A - Audio Description or Media Alternative."
+      ]
+    },
+    {
+      "id": "1.2.4",
+      "title": "Captions (Live)",
+      "level": "AA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/captions-live.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [
+          "manual-media-captions"
+        ],
+        "roles": [
+          "Content Authoring",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "ANM-012",
+          "ANM-013"
+        ],
+        "ttSteps": [
+          "17.C - Captions Live Equivalent"
+        ]
+      },
+      "functionalPerformance": [
+        "WH",
+        "LH",
+        "LLCLA"
+      ],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 17.C - Captions Live Equivalent."
+      ]
+    },
+    {
+      "id": "1.2.5",
+      "title": "Audio Description (Prerecorded)",
+      "level": "AA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "1ec09b",
+            "c5a4ea"
+          ],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-media-captions"
+        ],
+        "roles": [
+          "Content Authoring",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "ANM-014",
+          "ANM-015",
+          "ANM-016"
+        ],
+        "ttSteps": [
+          "17.B - Audio Description Equivalent"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LLCLA"
+      ],
+      "gaps": [
+        "2 mapped rules produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 17.B - Audio Description Equivalent."
+      ]
+    },
+    {
+      "id": "1.2.6",
+      "title": "Sign Language (Prerecorded)",
+      "level": "AAA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/sign-language-prerecorded.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "ANM-017"
+        ],
+        "ttSteps": [
+          "1.2.6.A - Sign Language Interpretation"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 1.2.6.A - Sign Language Interpretation."
+      ]
+    },
+    {
+      "id": "1.2.7",
+      "title": "Extended Audio Description (Prerecorded)",
+      "level": "AAA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/extended-audio-description-prerecorded.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "ANM-018"
+        ],
+        "ttSteps": [
+          "1.2.7.A - Extended Audio Description"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 1.2.7.A - Extended Audio Description."
+      ]
+    },
+    {
+      "id": "1.2.8",
+      "title": "Media Alternative (Prerecorded)",
+      "level": "AAA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/media-alternative-prerecorded.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "1a02b0",
+            "c5a4ea"
+          ],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "ANM-019",
+          "ANM-020"
+        ],
+        "ttSteps": [
+          "1.2.8.A - Full Media Alternative"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "2 mapped rules produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 1.2.8.A - Full Media Alternative."
+      ]
+    },
+    {
+      "id": "1.2.9",
+      "title": "Audio-only (Live)",
+      "level": "AAA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-only-live.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "ANM-021"
+        ],
+        "ttSteps": [
+          "1.2.9.A - Live Audio Alternative"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 1.2.9.A - Live Audio Alternative."
+      ]
+    },
+    {
+      "id": "1.3.1",
+      "title": "Info and Relationships",
+      "level": "A",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "1a02b0",
+            "307n5z",
+            "3e12e1",
+            "4e8ab6",
+            "5c01ea",
+            "5f99a7",
+            "674b10",
+            "6a7281",
+            "78fd32",
+            "7d6734",
+            "a25f45",
+            "b49b2e",
+            "bc4a75",
+            "d0f69e",
+            "d9e9d9",
+            "e086e5",
+            "eba20a",
+            "ee13b5",
+            "f51b46",
+            "ff89c9",
+            "kb1m8s"
+          ],
+          "axe": [
+            "aria-hidden-body",
+            "aria-required-children",
+            "aria-required-parent",
+            "definition-list",
+            "dlitem",
+            "label",
+            "landmark-one-main",
+            "list",
+            "listitem",
+            "p-as-heading",
+            "table-duplicate-name",
+            "table-fake-caption",
+            "td-has-header",
+            "td-headers-attr",
+            "th-has-data-cells"
+          ],
+          "alfa": [
+            "SIA-R1",
+            "SIA-R13",
+            "SIA-R16",
+            "SIA-R39",
+            "SIA-R4",
+            "SIA-R53",
+            "SIA-R7",
+            "SIA-R8"
+          ]
+        },
+        "observed": {
+          "axe": [
+            "aria-hidden-body",
+            "aria-required-children",
+            "label",
+            "landmark-one-main",
+            "list",
+            "listitem",
+            "table-duplicate-name",
+            "td-headers-attr",
+            "th-has-data-cells"
+          ],
+          "alfa": [],
+          "act": [
+            "5c01ea",
+            "78fd32",
+            "7d6734",
+            "e086e5"
+          ]
+        },
+        "failed": [
+          {
+            "engine": "axe",
+            "ruleId": "landmark-one-main"
+          },
+          {
+            "engine": "act",
+            "ruleId": "5c01ea"
+          },
+          {
+            "engine": "act",
+            "ruleId": "78fd32"
+          },
+          {
+            "engine": "act",
+            "ruleId": "7d6734"
+          }
+        ],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-heading-structure",
+          "manual-form-labels",
+          "manual-data-tables"
+        ],
+        "roles": [
+          "Content Authoring",
+          "Front-End Development",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Front-End Development",
+          "Content Authoring",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "SEM-001",
+          "SEM-002",
+          "SEM-003",
+          "SEM-004",
+          "SEM-005",
+          "SEM-006",
+          "SEM-007",
+          "SEM-008",
+          "SEM-009",
+          "SEM-010",
+          "SEM-011",
+          "SEM-012",
+          "SEM-013",
+          "SEM-014",
+          "SEM-015",
+          "SEM-016",
+          "FRM-001",
+          "FRM-002",
+          "FRM-003",
+          "FRM-004",
+          "FRM-005",
+          "FRM-006",
+          "FRM-007",
+          "FRM-008",
+          "FRM-009",
+          "FRM-010",
+          "CSS-005",
+          "NAV-001",
+          "TAB-001",
+          "TAB-002",
+          "TAB-003",
+          "TAB-004",
+          "TAB-005",
+          "TAB-006",
+          "TAB-007",
+          "TAB-008",
+          "TAB-009",
+          "TAB-010",
+          "TAB-011",
+          "TAB-012",
+          "TAB-013",
+          "TAB-014",
+          "TAB-015",
+          "SCT-002",
+          "SCT-003",
+          "SCT-004",
+          "SCT-005",
+          "SCT-006",
+          "SCT-007"
+        ],
+        "ttSteps": [
+          "10.B - Heading Determinable",
+          "10.C - Heading Level",
+          "10.D - List Type"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LLCLA"
+      ],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "At least one mapped rule reported a violation within its own scope.",
+        "Related manual steps in the catalogue: 10.B - Heading Determinable, 10.C - Heading Level, 10.D - List Type."
+      ]
+    },
+    {
+      "id": "1.3.2",
+      "title": "Meaningful Sequence",
+      "level": "A",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [
+          "manual-reading-order"
+        ],
+        "roles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "SEM-017",
+          "FRM-011",
+          "TAB-016",
+          "SCT-008",
+          "SCT-009"
+        ],
+        "ttSteps": [
+          "15.B - Content Order Meaning Css Position"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LLCLA"
+      ],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 15.B - Content Order Meaning Css Position."
+      ]
+    },
+    {
+      "id": "1.3.3",
+      "title": "Sensory Characteristics",
+      "level": "A",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "9bd38c"
+          ],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Content Authoring",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "CSS-006",
+          "CSS-007",
+          "NAV-002",
+          "SCT-010",
+          "SCT-011",
+          "SCT-012",
+          "SCT-013",
+          "SCT-014",
+          "SCT-015",
+          "SCT-016"
+        ],
+        "ttSteps": [
+          "13.B - Sensory Info"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "WH",
+        "LH",
+        "LLCLA"
+      ],
+      "gaps": [
+        "1 mapped rule produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 13.B - Sensory Info."
+      ]
+    },
+    {
+      "id": "1.3.4",
+      "title": "Orientation",
+      "level": "AA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/orientation.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "b33eff"
+          ],
+          "axe": [
+            "css-orientation-lock"
+          ],
+          "alfa": [
+            "SIA-R9"
+          ]
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "CSS-008"
+        ],
+        "ttSteps": [
+          "1.3.4.A - Orientation Lock Restriction"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "3 mapped rules produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 1.3.4.A - Orientation Lock Restriction."
+      ]
+    },
+    {
+      "id": "1.3.5",
+      "title": "Identify Input Purpose",
+      "level": "AA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "135hje",
+            "73f2c2"
+          ],
+          "axe": [
+            "autocomplete-valid"
+          ],
+          "alfa": [
+            "SIA-R10"
+          ]
+        },
+        "observed": {
+          "axe": [
+            "autocomplete-valid"
+          ],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "FRM-012",
+          "FRM-013"
+        ],
+        "ttSteps": [
+          "1.3.5.A - Autocomplete Attribute on Personal Data Fields"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "Related manual steps in the catalogue: 1.3.5.A - Autocomplete Attribute on Personal Data Fields."
+      ]
+    },
+    {
+      "id": "1.3.6",
+      "title": "Identify Purpose",
+      "level": "AAA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-purpose.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "FRM-014"
+        ],
+        "ttSteps": [
+          "1.3.6.A - Semantic Markup for UI Components"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 1.3.6.A - Semantic Markup for UI Components."
+      ]
+    },
+    {
+      "id": "1.4.1",
+      "title": "Use of Color",
+      "level": "A",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [
+            "link-in-text-block"
+          ],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [
+            "link-in-text-block"
+          ],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [
+          {
+            "engine": "axe",
+            "ruleId": "link-in-text-block"
+          }
+        ],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-colour-not-only"
+        ],
+        "roles": [
+          "UX Design",
+          "Front-End Development"
+        ],
+        "catalogueRoles": [
+          "Visual Design",
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "CSS-009",
+          "CSS-010",
+          "NAV-003",
+          "IMG-018"
+        ],
+        "ttSteps": [
+          "13.A - Color Meaning"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "WPC",
+        "LLCLA"
+      ],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "At least one mapped rule reported a violation within its own scope.",
+        "Related manual steps in the catalogue: 13.A - Color Meaning."
+      ]
+    },
+    {
+      "id": "1.4.2",
+      "title": "Audio Control",
+      "level": "A",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "80f0bf"
+          ],
+          "axe": [
+            "no-autoplay-audio"
+          ],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "ANM-022",
+          "ANM-023",
+          "ANM-024",
+          "ANM-025",
+          "ANM-026"
+        ],
+        "ttSteps": [
+          "2.A - Audio Control"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LH",
+        "LLCLA"
+      ],
+      "gaps": [
+        "2 mapped rules produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 2.A - Audio Control."
+      ]
+    },
+    {
+      "id": "1.4.3",
+      "title": "Contrast (Minimum)",
+      "level": "AA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "09o5cg",
+            "afw4f7"
+          ],
+          "axe": [
+            "color-contrast"
+          ],
+          "alfa": [
+            "SIA-R66",
+            "SIA-R69"
+          ]
+        },
+        "observed": {
+          "axe": [
+            "color-contrast"
+          ],
+          "alfa": [],
+          "act": [
+            "09o5cg",
+            "afw4f7"
+          ]
+        },
+        "failed": [
+          {
+            "engine": "axe",
+            "ruleId": "color-contrast"
+          },
+          {
+            "engine": "act",
+            "ruleId": "09o5cg"
+          },
+          {
+            "engine": "act",
+            "ruleId": "afw4f7"
+          }
+        ],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-colour-not-only"
+        ],
+        "roles": [
+          "UX Design",
+          "Front-End Development"
+        ],
+        "catalogueRoles": [
+          "Visual Design"
+        ],
+        "arrmTaskIds": [
+          "CSS-011",
+          "CSS-012"
+        ],
+        "ttSteps": [
+          "13.C - Contrast"
+        ]
+      },
+      "functionalPerformance": [
+        "LV",
+        "WPC"
+      ],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "At least one mapped rule reported a violation within its own scope.",
+        "Related manual steps in the catalogue: 13.C - Contrast."
+      ]
+    },
+    {
+      "id": "1.4.4",
+      "title": "Resize Text",
+      "level": "AA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "59br37",
+            "b4f0c3"
+          ],
+          "axe": [
+            "meta-viewport"
+          ],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [
+            "meta-viewport"
+          ],
+          "alfa": [],
+          "act": [
+            "b4f0c3"
+          ]
+        },
+        "failed": [
+          {
+            "engine": "axe",
+            "ruleId": "meta-viewport"
+          },
+          {
+            "engine": "act",
+            "ruleId": "b4f0c3"
+          }
+        ],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-zoom-reflow"
+        ],
+        "roles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Front-End Development",
+          "Visual Design"
+        ],
+        "arrmTaskIds": [
+          "CSS-013",
+          "CSS-014"
+        ],
+        "ttSteps": [
+          "18.A - Resize Text"
+        ]
+      },
+      "functionalPerformance": [
+        "LV"
+      ],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "At least one mapped rule reported a violation within its own scope.",
+        "Related manual steps in the catalogue: 18.A - Resize Text."
+      ]
+    },
+    {
+      "id": "1.4.5",
+      "title": "Images of Text",
+      "level": "AA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/images-of-text.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "0va7u6"
+          ],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Visual Design",
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "IMG-019",
+          "IMG-020",
+          "IMG-021",
+          "CSS-015",
+          "SCT-017",
+          "SCT-015"
+        ],
+        "ttSteps": [
+          "7.E - Image Of Text"
+        ]
+      },
+      "functionalPerformance": [
+        "LV",
+        "LLCLA"
+      ],
+      "gaps": [
+        "1 mapped rule produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 7.E - Image Of Text."
+      ]
+    },
+    {
+      "id": "1.4.6",
+      "title": "Contrast (Enhanced)",
+      "level": "AAA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "09o5cg",
+            "afw4f7"
+          ],
+          "axe": [
+            "color-contrast",
+            "color-contrast-enhanced"
+          ],
+          "alfa": [
+            "SIA-R66",
+            "SIA-R69"
+          ]
+        },
+        "observed": {
+          "axe": [
+            "color-contrast"
+          ],
+          "alfa": [],
+          "act": [
+            "09o5cg",
+            "afw4f7"
+          ]
+        },
+        "failed": [
+          {
+            "engine": "axe",
+            "ruleId": "color-contrast"
+          },
+          {
+            "engine": "act",
+            "ruleId": "09o5cg"
+          },
+          {
+            "engine": "act",
+            "ruleId": "afw4f7"
+          }
+        ],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Visual Design"
+        ],
+        "arrmTaskIds": [
+          "CSS-016",
+          "CSS-017"
+        ],
+        "ttSteps": [
+          "1.4.6.A - Text Contrast Ratio 7:1",
+          "1.4.6.B - Large Text Contrast Ratio 4.5:1"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "At least one mapped rule reported a violation within its own scope.",
+        "Related manual steps in the catalogue: 1.4.6.A - Text Contrast Ratio 7:1, 1.4.6.B - Large Text Contrast Ratio 4.5:1."
+      ]
+    },
+    {
+      "id": "1.4.7",
+      "title": "Low or No Background Audio",
+      "level": "AAA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/low-or-no-background-audio.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "ANM-027",
+          "ANM-028"
+        ],
+        "ttSteps": [
+          "1.4.7.A - Background Audio Level"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 1.4.7.A - Background Audio Level."
+      ]
+    },
+    {
+      "id": "1.4.8",
+      "title": "Visual Presentation",
+      "level": "AAA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Visual Design",
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "SCT-018",
+          "SCT-019",
+          "SCT-016",
+          "SCT-017"
+        ],
+        "ttSteps": [
+          "1.4.8.A - Text Block Formatting Controls"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 1.4.8.A - Text Block Formatting Controls."
+      ]
+    },
+    {
+      "id": "1.4.9",
+      "title": "Images of Text (No Exception)",
+      "level": "AAA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/images-of-text-no-exception.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "0va7u6"
+          ],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Visual Design"
+        ],
+        "arrmTaskIds": [
+          "IMG-022"
+        ],
+        "ttSteps": [
+          "1.4.9.A - Pure Images of Text"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "1 mapped rule produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 1.4.9.A - Pure Images of Text."
+      ]
+    },
+    {
+      "id": "1.4.10",
+      "title": "Reflow",
+      "level": "AA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "b4f0c3"
+          ],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": [
+            "b4f0c3"
+          ]
+        },
+        "failed": [
+          {
+            "engine": "act",
+            "ruleId": "b4f0c3"
+          }
+        ],
+        "engines": [],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-zoom-reflow"
+        ],
+        "roles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Front-End Development",
+          "Visual Design"
+        ],
+        "arrmTaskIds": [
+          "CSS-018",
+          "CSS-019"
+        ],
+        "ttSteps": [
+          "1.4.10.A - Content Reflow at 320px Width"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "At least one mapped rule reported a violation within its own scope.",
+        "Related manual steps in the catalogue: 1.4.10.A - Content Reflow at 320px Width."
+      ]
+    },
+    {
+      "id": "1.4.11",
+      "title": "Non-text Contrast",
+      "level": "AA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "4c31df"
+          ],
+          "axe": [
+            "non-text-color-contrast"
+          ],
+          "alfa": [
+            "SIA-R70"
+          ]
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-colour-not-only"
+        ],
+        "roles": [
+          "UX Design",
+          "Front-End Development"
+        ],
+        "catalogueRoles": [
+          "Visual Design"
+        ],
+        "arrmTaskIds": [
+          "CSS-020"
+        ],
+        "ttSteps": [
+          "1.4.11.A - UI Component Contrast 3:1",
+          "1.4.11.B - Graphical Object Contrast"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "3 mapped rules produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 1.4.11.A - UI Component Contrast 3:1, 1.4.11.B - Graphical Object Contrast."
+      ]
+    },
+    {
+      "id": "1.4.12",
+      "title": "Text Spacing",
+      "level": "AA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "24afc2",
+            "78fd32",
+            "9e45ec"
+          ],
+          "axe": [
+            "avoid-inline-spacing"
+          ],
+          "alfa": [
+            "SIA-R86"
+          ]
+        },
+        "observed": {
+          "axe": [
+            "avoid-inline-spacing"
+          ],
+          "alfa": [],
+          "act": [
+            "78fd32"
+          ]
+        },
+        "failed": [
+          {
+            "engine": "act",
+            "ruleId": "78fd32"
+          }
+        ],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-zoom-reflow"
+        ],
+        "roles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Front-End Development",
+          "Visual Design"
+        ],
+        "arrmTaskIds": [
+          "CSS-021"
+        ],
+        "ttSteps": [
+          "1.4.12.A - Text Spacing Override"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "At least one mapped rule reported a violation within its own scope.",
+        "Related manual steps in the catalogue: 1.4.12.A - Text Spacing Override."
+      ]
+    },
+    {
+      "id": "1.4.13",
+      "title": "Content on Hover or Focus",
+      "level": "AA",
+      "principle": "Perceivable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "INP-001",
+          "INP-002",
+          "INP-003"
+        ],
+        "ttSteps": [
+          "1.4.13.A - Hoverable Tooltip Dismissal",
+          "1.4.13.B - Tooltip Persistence"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 1.4.13.A - Hoverable Tooltip Dismissal, 1.4.13.B - Tooltip Persistence."
+      ]
+    },
+    {
+      "id": "2.1.1",
+      "title": "Keyboard",
+      "level": "A",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "0ssw9k",
+            "akn7bn"
+          ],
+          "axe": [
+            "frame-focusable-content",
+            "scrollable-region-focusable",
+            "server-side-image-map"
+          ],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [
+            "scrollable-region-focusable"
+          ],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-keyboard-access",
+          "manual-custom-widget"
+        ],
+        "roles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "INP-004",
+          "INP-005",
+          "INP-006",
+          "INP-007",
+          "INP-008",
+          "INP-009",
+          "INP-010",
+          "INP-011",
+          "ANM-029"
+        ],
+        "ttSteps": [
+          "4.A - Keyboard Access",
+          "4.B - No Keystroke Timing"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LM",
+        "LLCLA"
+      ],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "Related manual steps in the catalogue: 4.A - Keyboard Access, 4.B - No Keystroke Timing."
+      ]
+    },
+    {
+      "id": "2.1.2",
+      "title": "No Keyboard Trap",
+      "level": "A",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "80af7b"
+          ],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-dialog-focus"
+        ],
+        "roles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "INP-012"
+        ],
+        "ttSteps": [
+          "4.C - No Keyboard Trap"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LM"
+      ],
+      "gaps": [
+        "1 mapped rule produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 4.C - No Keyboard Trap."
+      ]
+    },
+    {
+      "id": "2.1.3",
+      "title": "Keyboard (No Exception)",
+      "level": "AAA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard-no-exception.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "0ssw9k",
+            "akn7bn"
+          ],
+          "axe": [
+            "scrollable-region-focusable"
+          ],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [
+            "scrollable-region-focusable"
+          ],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-keyboard-access"
+        ],
+        "roles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "INP-013"
+        ],
+        "ttSteps": [
+          "2.1.3.A - All Functionality via Keyboard"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "Related manual steps in the catalogue: 2.1.3.A - All Functionality via Keyboard."
+      ]
+    },
+    {
+      "id": "2.1.4",
+      "title": "Character Key Shortcuts",
+      "level": "A",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "ffbc54"
+          ],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "INP-014"
+        ],
+        "ttSteps": [
+          "2.1.4.A - Single Character Shortcut Override"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "1 mapped rule produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 2.1.4.A - Single Character Shortcut Override."
+      ]
+    },
+    {
+      "id": "2.2.1",
+      "title": "Timing Adjustable",
+      "level": "A",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "bc659a",
+            "bisz58"
+          ],
+          "axe": [
+            "meta-refresh"
+          ],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [
+            "meta-refresh"
+          ],
+          "alfa": [],
+          "act": [
+            "bc659a",
+            "bisz58"
+          ]
+        },
+        "failed": [
+          {
+            "engine": "axe",
+            "ruleId": "meta-refresh"
+          },
+          {
+            "engine": "act",
+            "ruleId": "bc659a"
+          },
+          {
+            "engine": "act",
+            "ruleId": "bisz58"
+          }
+        ],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "NAV-004",
+          "NAV-005"
+        ],
+        "ttSteps": [
+          "8.A - Timing Adjustable"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LM",
+        "LLCLA"
+      ],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "At least one mapped rule reported a violation within its own scope.",
+        "Related manual steps in the catalogue: 8.A - Timing Adjustable."
+      ]
+    },
+    {
+      "id": "2.2.2",
+      "title": "Pause, Stop, Hide",
+      "level": "A",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "efbfc7"
+          ],
+          "axe": [
+            "blink",
+            "marquee"
+          ],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-motion-timing"
+        ],
+        "roles": [
+          "UX Design",
+          "Front-End Development"
+        ],
+        "catalogueRoles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "NAV-006",
+          "ANM-030"
+        ],
+        "ttSteps": [
+          "2.B - Blinking Moving Scrolling",
+          "2.C - Auto Updating"
+        ]
+      },
+      "functionalPerformance": [
+        "LLCLA"
+      ],
+      "gaps": [
+        "3 mapped rules produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 2.B - Blinking Moving Scrolling, 2.C - Auto Updating."
+      ]
+    },
+    {
+      "id": "2.2.3",
+      "title": "No Timing",
+      "level": "AAA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-timing.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "UX Design",
+          "Business"
+        ],
+        "arrmTaskIds": [
+          "ANM-031"
+        ],
+        "ttSteps": [
+          "2.2.3.A - No Time Limits on Content"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 2.2.3.A - No Time Limits on Content."
+      ]
+    },
+    {
+      "id": "2.2.4",
+      "title": "Interruptions",
+      "level": "AAA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/interruptions.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "bc659a",
+            "bisz58"
+          ],
+          "axe": [
+            "meta-refresh-no-exceptions"
+          ],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": [
+            "bc659a",
+            "bisz58"
+          ]
+        },
+        "failed": [
+          {
+            "engine": "act",
+            "ruleId": "bc659a"
+          },
+          {
+            "engine": "act",
+            "ruleId": "bisz58"
+          }
+        ],
+        "engines": [],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "NAV-007"
+        ],
+        "ttSteps": [
+          "2.2.4.A - Interruption Control Mechanism"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "At least one mapped rule reported a violation within its own scope.",
+        "Related manual steps in the catalogue: 2.2.4.A - Interruption Control Mechanism."
+      ]
+    },
+    {
+      "id": "2.2.5",
+      "title": "Re-authenticating",
+      "level": "AAA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/re-authenticating.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Front-End Development",
+          "Business"
+        ],
+        "arrmTaskIds": [
+          "NAV-008"
+        ],
+        "ttSteps": [
+          "2.2.5.A - Data Preservation After Re-auth"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 2.2.5.A - Data Preservation After Re-auth."
+      ]
+    },
+    {
+      "id": "2.2.6",
+      "title": "Timeouts",
+      "level": "AAA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/timeouts.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "UX Design",
+          "Business"
+        ],
+        "arrmTaskIds": [
+          "ANM-032"
+        ],
+        "ttSteps": [
+          "2.2.6.A - Timeout Warning Display"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 2.2.6.A - Timeout Warning Display."
+      ]
+    },
+    {
+      "id": "2.3.1",
+      "title": "Three Flashes or Below Threshold",
+      "level": "A",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [
+          "manual-motion-timing"
+        ],
+        "roles": [
+          "UX Design",
+          "Front-End Development"
+        ],
+        "catalogueRoles": [
+          "Content Authoring",
+          "Visual Design"
+        ],
+        "arrmTaskIds": [
+          "ANM-033"
+        ],
+        "ttSteps": [
+          "3.A - Flashing"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 3.A - Flashing."
+      ]
+    },
+    {
+      "id": "2.3.2",
+      "title": "Three Flashes",
+      "level": "AAA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "ANM-034"
+        ],
+        "ttSteps": [
+          "2.3.2.A - No Three Flashes"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 2.3.2.A - No Three Flashes."
+      ]
+    },
+    {
+      "id": "2.3.3",
+      "title": "Animation from Interactions",
+      "level": "AAA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "ANM-035",
+          "ANM-036"
+        ],
+        "ttSteps": [
+          "2.3.3.A - Disable Non-Essential Animation"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 2.3.3.A - Disable Non-Essential Animation."
+      ]
+    },
+    {
+      "id": "2.4.1",
+      "title": "Bypass Blocks",
+      "level": "A",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "3e11da",
+            "cf77f2"
+          ],
+          "axe": [
+            "bypass"
+          ],
+          "alfa": [
+            "SIA-R87"
+          ]
+        },
+        "observed": {
+          "axe": [
+            "bypass"
+          ],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "SEM-018",
+          "NAV-009",
+          "NAV-010",
+          "NAV-011",
+          "NAV-012"
+        ],
+        "ttSteps": [
+          "9.A - Bypass Function"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LM",
+        "LLCLA"
+      ],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "Related manual steps in the catalogue: 9.A - Bypass Function."
+      ]
+    },
+    {
+      "id": "2.4.2",
+      "title": "Page Titled",
+      "level": "A",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "2779a5",
+            "c4a8a4"
+          ],
+          "axe": [
+            "document-title"
+          ],
+          "alfa": [
+            "SIA-R1"
+          ]
+        },
+        "observed": {
+          "axe": [
+            "document-title"
+          ],
+          "alfa": [],
+          "act": [
+            "2779a5",
+            "bf051a"
+          ]
+        },
+        "failed": [],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-page-title"
+        ],
+        "roles": [
+          "Content Authoring",
+          "Front-End Development"
+        ],
+        "catalogueRoles": [
+          "Content Authoring",
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "SEM-019",
+          "SEM-020"
+        ],
+        "ttSteps": [
+          "12.A - Page Title Defined",
+          "12.B - Page Title Purpose"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LM",
+        "LLCLA"
+      ],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "Related manual steps in the catalogue: 12.A - Page Title Defined, 12.B - Page Title Purpose."
+      ]
+    },
+    {
+      "id": "2.4.3",
+      "title": "Focus Order",
+      "level": "A",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [
+          "manual-dialog-focus"
+        ],
+        "roles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "SEM-021",
+          "INP-015",
+          "INP-016",
+          "FRM-015",
+          "NAV-013",
+          "NAV-014",
+          "NAV-015",
+          "NAV-016",
+          "NAV-017"
+        ],
+        "ttSteps": [
+          "4.F - Focus Order Meaning",
+          "4.G - Focus Order Reveal",
+          "4.H - Focus Order Return"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LM",
+        "LLCLA"
+      ],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 4.F - Focus Order Meaning, 4.G - Focus Order Reveal, 4.H - Focus Order Return."
+      ]
+    },
+    {
+      "id": "2.4.4",
+      "title": "Link Purpose (In Context)",
+      "level": "A",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "5effbb",
+            "c487ae",
+            "fd3a94"
+          ],
+          "axe": [
+            "area-alt",
+            "link-name"
+          ],
+          "alfa": [
+            "SIA-R10"
+          ]
+        },
+        "observed": {
+          "axe": [
+            "link-name"
+          ],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-link-purpose"
+        ],
+        "roles": [
+          "Content Authoring",
+          "Front-End Development"
+        ],
+        "catalogueRoles": [
+          "Content Authoring",
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "NAV-018",
+          "NAV-019"
+        ],
+        "ttSteps": [
+          "6.A - Link Purpose"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LM",
+        "LLCLA"
+      ],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "Related manual steps in the catalogue: 6.A - Link Purpose."
+      ]
+    },
+    {
+      "id": "2.4.5",
+      "title": "Multiple Ways",
+      "level": "AA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/multiple-ways.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "UX Design",
+          "Business"
+        ],
+        "arrmTaskIds": [
+          "NAV-020"
+        ],
+        "ttSteps": [
+          "19.A - Multiple Ways"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LM",
+        "LLCLA"
+      ],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 19.A - Multiple Ways."
+      ]
+    },
+    {
+      "id": "2.4.6",
+      "title": "Headings and Labels",
+      "level": "AA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "b49b2e",
+            "cc0f0a"
+          ],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-heading-structure"
+        ],
+        "roles": [
+          "Content Authoring",
+          "Front-End Development",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Content Authoring",
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "SEM-022",
+          "SEM-023",
+          "FRM-016",
+          "TAB-017"
+        ],
+        "ttSteps": [
+          "10.A - Heading Purpose"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LM",
+        "LLCLA"
+      ],
+      "gaps": [
+        "2 mapped rules produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 10.A - Heading Purpose."
+      ]
+    },
+    {
+      "id": "2.4.7",
+      "title": "Focus Visible",
+      "level": "AA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "oj04fd"
+          ],
+          "axe": [],
+          "alfa": [
+            "SIA-R65"
+          ]
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-focus-visible",
+          "manual-dialog-focus"
+        ],
+        "roles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Front-End Development",
+          "Visual Design"
+        ],
+        "arrmTaskIds": [
+          "INP-017",
+          "INP-018",
+          "CSS-022"
+        ],
+        "ttSteps": [
+          "4.D - Focus Visible"
+        ]
+      },
+      "functionalPerformance": [
+        "LV",
+        "LM",
+        "LLCLA"
+      ],
+      "gaps": [
+        "2 mapped rules produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 4.D - Focus Visible."
+      ]
+    },
+    {
+      "id": "2.4.8",
+      "title": "Location",
+      "level": "AAA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/location.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "UX Design",
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "NAV-021"
+        ],
+        "ttSteps": [
+          "2.4.8.A - User Location Indicator"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 2.4.8.A - User Location Indicator."
+      ]
+    },
+    {
+      "id": "2.4.9",
+      "title": "Link Purpose (Link Only)",
+      "level": "AAA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "5effbb",
+            "aizyf1",
+            "b20e66",
+            "c487ae",
+            "fd3a94"
+          ],
+          "axe": [
+            "identical-links-same-purpose"
+          ],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-link-purpose"
+        ],
+        "roles": [
+          "Content Authoring",
+          "Front-End Development"
+        ],
+        "catalogueRoles": [
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "NAV-022"
+        ],
+        "ttSteps": [
+          "2.4.9.A - Standalone Link Purpose"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "6 mapped rules produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 2.4.9.A - Standalone Link Purpose."
+      ]
+    },
+    {
+      "id": "2.4.10",
+      "title": "Section Headings",
+      "level": "AAA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/section-headings.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [
+          "manual-heading-structure"
+        ],
+        "roles": [
+          "Content Authoring",
+          "Front-End Development",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "NAV-023"
+        ],
+        "ttSteps": [
+          "2.4.10.A - Section Organization with Headings"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 2.4.10.A - Section Organization with Headings."
+      ]
+    },
+    {
+      "id": "2.4.11",
+      "title": "Focus Not Obscured (Minimum)",
+      "level": "AA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "04639e"
+          ],
+          "axe": [
+            "focus-not-obscured"
+          ],
+          "alfa": [
+            "SIA-R109"
+          ]
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-focus-visible"
+        ],
+        "roles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "UX Design",
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "CSS-023",
+          "DYN-001"
+        ],
+        "ttSteps": [
+          "2.4.11.A - Focus Visibility with Sticky Headers",
+          "2.4.11.B - Focus with Overlays"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "3 mapped rules produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 2.4.11.A - Focus Visibility with Sticky Headers, 2.4.11.B - Focus with Overlays."
+      ]
+    },
+    {
+      "id": "2.4.12",
+      "title": "Focus Not Obscured (Enhanced)",
+      "level": "AAA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-enhanced.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Visual Design",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "CSS-024",
+          "DYN-002"
+        ],
+        "ttSteps": [
+          "2.4.12.A - Total Focus Ring Visibility"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 2.4.12.A - Total Focus Ring Visibility."
+      ]
+    },
+    {
+      "id": "2.4.13",
+      "title": "Focus Appearance",
+      "level": "AAA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "674b10"
+          ],
+          "axe": [
+            "focus-appearance"
+          ],
+          "alfa": [
+            "SIA-R110"
+          ]
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Visual Design"
+        ],
+        "arrmTaskIds": [
+          "CSS-025",
+          "CSS-026"
+        ],
+        "ttSteps": [
+          "2.4.13.A - Contrast of Focus Indicator",
+          "2.4.13.B - Focus Indicator Area"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "3 mapped rules produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 2.4.13.A - Contrast of Focus Indicator, 2.4.13.B - Focus Indicator Area."
+      ]
+    },
+    {
+      "id": "2.5.1",
+      "title": "Pointer Gestures",
+      "level": "A",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "INP-019"
+        ],
+        "ttSteps": [
+          "2.5.1.A - Single Pointer Alternative for Multipoint Gestures"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 2.5.1.A - Single Pointer Alternative for Multipoint Gestures."
+      ]
+    },
+    {
+      "id": "2.5.2",
+      "title": "Pointer Cancellation",
+      "level": "A",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "INP-020"
+        ],
+        "ttSteps": [
+          "2.5.2.A - Pointer Event Up-Event Activation"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 2.5.2.A - Pointer Event Up-Event Activation."
+      ]
+    },
+    {
+      "id": "2.5.3",
+      "title": "Label in Name",
+      "level": "A",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "2ee8b8",
+            "e086e5"
+          ],
+          "axe": [
+            "label",
+            "label-content-name-mismatch"
+          ],
+          "alfa": [
+            "SIA-R14",
+            "SIA-R8"
+          ]
+        },
+        "observed": {
+          "axe": [
+            "label",
+            "label-content-name-mismatch"
+          ],
+          "alfa": [],
+          "act": [
+            "2ee8b8",
+            "e086e5"
+          ]
+        },
+        "failed": [
+          {
+            "engine": "axe",
+            "ruleId": "label-content-name-mismatch"
+          },
+          {
+            "engine": "act",
+            "ruleId": "2ee8b8"
+          }
+        ],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Front-End Development",
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "INP-021"
+        ],
+        "ttSteps": [
+          "2.5.3.A - Visible Label Included in Accessible Name"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "At least one mapped rule reported a violation within its own scope.",
+        "Related manual steps in the catalogue: 2.5.3.A - Visible Label Included in Accessible Name."
+      ]
+    },
+    {
+      "id": "2.5.4",
+      "title": "Motion Actuation",
+      "level": "A",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/motion-actuation.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "7677a9",
+            "c249d5"
+          ],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "INP-022",
+          "INP-023"
+        ],
+        "ttSteps": [
+          "2.5.4.A - Motion Alternative Mechanism"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "2 mapped rules produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 2.5.4.A - Motion Alternative Mechanism."
+      ]
+    },
+    {
+      "id": "2.5.5",
+      "title": "Target Size (Enhanced)",
+      "level": "AAA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Visual Design",
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "CSS-023",
+          "CSS-027"
+        ],
+        "ttSteps": [
+          "2.5.5.A - 44x44 CSS Pixel Target Size"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 2.5.5.A - 44x44 CSS Pixel Target Size."
+      ]
+    },
+    {
+      "id": "2.5.6",
+      "title": "Concurrent Input Mechanisms",
+      "level": "AAA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/concurrent-input-mechanisms.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "FRM-017"
+        ],
+        "ttSteps": [
+          "2.5.6.A - Input Method Non-Restriction"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 2.5.6.A - Input Method Non-Restriction."
+      ]
+    },
+    {
+      "id": "2.5.7",
+      "title": "Dragging Movements",
+      "level": "AA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [
+            "dragging-movements"
+          ],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "UX Design",
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "INP-024"
+        ],
+        "ttSteps": [
+          "2.5.7.A - Single Pointer Alternative for Dragging"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "1 mapped rule produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 2.5.7.A - Single Pointer Alternative for Dragging."
+      ]
+    },
+    {
+      "id": "2.5.8",
+      "title": "Target Size (Minimum)",
+      "level": "AA",
+      "principle": "Operable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "a25f45"
+          ],
+          "axe": [
+            "target-size"
+          ],
+          "alfa": [
+            "SIA-R101"
+          ]
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-target-size"
+        ],
+        "roles": [
+          "UX Design",
+          "Front-End Development"
+        ],
+        "catalogueRoles": [
+          "Visual Design"
+        ],
+        "arrmTaskIds": [
+          "INP-025",
+          "CSS-028",
+          "CSS-029",
+          "CSS-030"
+        ],
+        "ttSteps": [
+          "2.5.8.A - 24x24 CSS Pixel Verification"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "3 mapped rules produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 2.5.8.A - 24x24 CSS Pixel Verification."
+      ]
+    },
+    {
+      "id": "3.1.1",
+      "title": "Language of Page",
+      "level": "A",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "b5c3f8",
+            "bf051a",
+            "ucwvc8"
+          ],
+          "axe": [
+            "document-title",
+            "html-has-lang",
+            "html-lang-valid",
+            "html-xml-lang-mismatch"
+          ],
+          "alfa": [
+            "SIA-R1",
+            "SIA-R4",
+            "SIA-R5"
+          ]
+        },
+        "observed": {
+          "axe": [
+            "document-title",
+            "html-has-lang",
+            "html-lang-valid"
+          ],
+          "alfa": [],
+          "act": [
+            "2779a5",
+            "5b7ae0",
+            "b5c3f8",
+            "bf051a"
+          ]
+        },
+        "failed": [],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-language"
+        ],
+        "roles": [
+          "Front-End Development",
+          "Content Authoring"
+        ],
+        "catalogueRoles": [
+          "Front-End Development",
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "SCT-020",
+          "SCT-021",
+          "SCT-018",
+          "SCT-019"
+        ],
+        "ttSteps": [
+          "11.A - Page Language Defined"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "WH",
+        "LH",
+        "LLCLA"
+      ],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "Related manual steps in the catalogue: 11.A - Page Language Defined."
+      ]
+    },
+    {
+      "id": "3.1.2",
+      "title": "Language of Parts",
+      "level": "AA",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "de46e4",
+            "off6ek"
+          ],
+          "axe": [
+            "valid-lang"
+          ],
+          "alfa": [
+            "SIA-R7"
+          ]
+        },
+        "observed": {
+          "axe": [
+            "valid-lang"
+          ],
+          "alfa": [],
+          "act": [
+            "de46e4"
+          ]
+        },
+        "failed": [
+          {
+            "engine": "act",
+            "ruleId": "de46e4"
+          }
+        ],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-language"
+        ],
+        "roles": [
+          "Front-End Development",
+          "Content Authoring"
+        ],
+        "catalogueRoles": [
+          "Content Authoring",
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "SCT-022",
+          "SCT-020"
+        ],
+        "ttSteps": [
+          "11.B - Part Language Defined"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "WH",
+        "LH",
+        "LLCLA"
+      ],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "At least one mapped rule reported a violation within its own scope.",
+        "Related manual steps in the catalogue: 11.B - Part Language Defined."
+      ]
+    },
+    {
+      "id": "3.1.3",
+      "title": "Unusual Words",
+      "level": "AAA",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/unusual-words.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "SCT-023",
+          "SCT-024",
+          "SCT-021",
+          "SCT-022"
+        ],
+        "ttSteps": [
+          "3.1.3.A - Definitions for Unusual Words"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 3.1.3.A - Definitions for Unusual Words."
+      ]
+    },
+    {
+      "id": "3.1.4",
+      "title": "Abbreviations",
+      "level": "AAA",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/abbreviations.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "SCT-025",
+          "SCT-023"
+        ],
+        "ttSteps": [
+          "3.1.4.A - Abbreviation Expansion"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 3.1.4.A - Abbreviation Expansion."
+      ]
+    },
+    {
+      "id": "3.1.5",
+      "title": "Reading Level",
+      "level": "AAA",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "SCT-026",
+          "SCT-027",
+          "SCT-028",
+          "SCT-024"
+        ],
+        "ttSteps": [
+          "3.1.5.A - Lower Secondary Level Supplement"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 3.1.5.A - Lower Secondary Level Supplement."
+      ]
+    },
+    {
+      "id": "3.1.6",
+      "title": "Pronunciation",
+      "level": "AAA",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/pronunciation.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "SCT-029"
+        ],
+        "ttSteps": [
+          "3.1.6.A - Pronunciation Mechanism"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 3.1.6.A - Pronunciation Mechanism."
+      ]
+    },
+    {
+      "id": "3.2.1",
+      "title": "On Focus",
+      "level": "A",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/on-focus.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "FRM-018",
+          "NAV-024"
+        ],
+        "ttSteps": [
+          "4.E - On Focus"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LM",
+        "LLCLA"
+      ],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 4.E - On Focus."
+      ]
+    },
+    {
+      "id": "3.2.2",
+      "title": "On Input",
+      "level": "A",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/on-input.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "INP-024",
+          "FRM-019",
+          "FRM-020",
+          "NAV-025",
+          "INP-026"
+        ],
+        "ttSteps": [
+          "5.D - On Input"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LLCLA"
+      ],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 5.D - On Input."
+      ]
+    },
+    {
+      "id": "3.2.3",
+      "title": "Consistent Navigation",
+      "level": "AA",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "UX Design",
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "NAV-026"
+        ],
+        "ttSteps": [
+          "3.2.3.A - Navigation Consistency Across Pages"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LLCLA"
+      ],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 3.2.3.A - Navigation Consistency Across Pages."
+      ]
+    },
+    {
+      "id": "3.2.4",
+      "title": "Consistent Identification",
+      "level": "AA",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-identification.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "UX Design",
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "FRM-021",
+          "FRM-022",
+          "NAV-027",
+          "NAV-028",
+          "NAV-029"
+        ],
+        "ttSteps": [
+          "9.C - Consistent Identification"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LM",
+        "LLCLA"
+      ],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 9.C - Consistent Identification."
+      ]
+    },
+    {
+      "id": "3.2.5",
+      "title": "Change on Request",
+      "level": "AAA",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "bc659a",
+            "bisz58"
+          ],
+          "axe": [
+            "meta-refresh-no-exceptions"
+          ],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": [
+            "bc659a",
+            "bisz58"
+          ]
+        },
+        "failed": [
+          {
+            "engine": "act",
+            "ruleId": "bc659a"
+          },
+          {
+            "engine": "act",
+            "ruleId": "bisz58"
+          }
+        ],
+        "engines": [],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "UX Design",
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "NAV-030",
+          "NAV-031"
+        ],
+        "ttSteps": [
+          "3.2.5.A - Context Change on User Request Only"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "At least one mapped rule reported a violation within its own scope.",
+        "Related manual steps in the catalogue: 3.2.5.A - Context Change on User Request Only."
+      ]
+    },
+    {
+      "id": "3.2.6",
+      "title": "Consistent Help",
+      "level": "A",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-help.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "30b328"
+          ],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "Content Authoring",
+          "Business"
+        ],
+        "arrmTaskIds": [
+          "NAV-032"
+        ],
+        "ttSteps": [
+          "3.2.6.A - Relative Location of Help Mechanisms"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "1 mapped rule produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 3.2.6.A - Relative Location of Help Mechanisms."
+      ]
+    },
+    {
+      "id": "3.3.1",
+      "title": "Error Identification",
+      "level": "A",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "36b590"
+          ],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-error-recovery"
+        ],
+        "roles": [
+          "Front-End Development",
+          "Content Authoring",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "FRM-023",
+          "FRM-024"
+        ],
+        "ttSteps": [
+          "5.F - Error Identification"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "WPC",
+        "LLCLA"
+      ],
+      "gaps": [
+        "1 mapped rule produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 5.F - Error Identification."
+      ]
+    },
+    {
+      "id": "3.3.2",
+      "title": "Labels or Instructions",
+      "level": "A",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [
+            "form-field-multiple-labels"
+          ],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [
+            "form-field-multiple-labels"
+          ],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-form-labels"
+        ],
+        "roles": [
+          "Front-End Development",
+          "Content Authoring"
+        ],
+        "catalogueRoles": [
+          "Content Authoring",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "FRM-025",
+          "FRM-026",
+          "FRM-027",
+          "FRM-028",
+          "FRM-029",
+          "FRM-030",
+          "FRM-031",
+          "FRM-032",
+          "FRM-034"
+        ],
+        "ttSteps": [
+          "5.A - Label Provided"
+        ]
+      },
+      "functionalPerformance": [
+        "LV",
+        "LLCLA"
+      ],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "Related manual steps in the catalogue: 5.A - Label Provided."
+      ]
+    },
+    {
+      "id": "3.3.3",
+      "title": "Error Suggestion",
+      "level": "AA",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [
+          "manual-error-recovery"
+        ],
+        "roles": [
+          "Front-End Development",
+          "Content Authoring",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "UX Design",
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "FRM-033",
+          "FRM-034",
+          "FRM-035"
+        ],
+        "ttSteps": [
+          "5.G - Error Suggestion"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LM",
+        "LLCLA"
+      ],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 5.G - Error Suggestion."
+      ]
+    },
+    {
+      "id": "3.3.4",
+      "title": "Error Prevention (Legal, Financial, Data)",
+      "level": "AA",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [
+          "manual-error-recovery"
+        ],
+        "roles": [
+          "Front-End Development",
+          "Content Authoring",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "UX Design",
+          "Business"
+        ],
+        "arrmTaskIds": [
+          "FRM-036",
+          "FRM-037"
+        ],
+        "ttSteps": [
+          "5.H - Error Prevention"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "WPC",
+        "WH",
+        "LH",
+        "LM",
+        "LLCLA"
+      ],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 5.H - Error Prevention."
+      ]
+    },
+    {
+      "id": "3.3.5",
+      "title": "Help",
+      "level": "AAA",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/help.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "UX Design",
+          "Content Authoring"
+        ],
+        "arrmTaskIds": [
+          "FRM-038"
+        ],
+        "ttSteps": [
+          "3.3.5.A - Context-Sensitive Help Availability"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 3.3.5.A - Context-Sensitive Help Availability."
+      ]
+    },
+    {
+      "id": "3.3.6",
+      "title": "Error Prevention (All)",
+      "level": "AAA",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-all.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [],
+        "roles": [],
+        "catalogueRoles": [
+          "UX Design",
+          "Business"
+        ],
+        "arrmTaskIds": [
+          "FRM-039"
+        ],
+        "ttSteps": [
+          "3.3.6.A - Reversible or Confirmable All Submissions"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 3.3.6.A - Reversible or Confirmable All Submissions."
+      ]
+    },
+    {
+      "id": "3.3.7",
+      "title": "Redundant Entry",
+      "level": "A",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [
+            "no-redundant-entry"
+          ],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-error-recovery",
+          "manual-accessible-auth"
+        ],
+        "roles": [
+          "Front-End Development",
+          "Content Authoring",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "UX Design",
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "FRM-040"
+        ],
+        "ttSteps": [
+          "3.3.7.A - Form Data Persistence Check"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "1 mapped rule produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 3.3.7.A - Form Data Persistence Check."
+      ]
+    },
+    {
+      "id": "3.3.8",
+      "title": "Accessible Authentication (Minimum)",
+      "level": "AA",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [
+          "manual-accessible-auth"
+        ],
+        "roles": [
+          "UX Design",
+          "Front-End Development"
+        ],
+        "catalogueRoles": [
+          "Business",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "FRM-041"
+        ],
+        "ttSteps": [
+          "3.3.8.A - Cognitive Function Test Audit"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 3.3.8.A - Cognitive Function Test Audit."
+      ]
+    },
+    {
+      "id": "3.3.9",
+      "title": "Accessible Authentication (Enhanced)",
+      "level": "AAA",
+      "principle": "Understandable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-enhanced.html",
+      "automated": {
+        "potential": {
+          "act": [],
+          "axe": [],
+          "alfa": []
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "no-automated-rules"
+      },
+      "manual": {
+        "procedures": [
+          "manual-accessible-auth"
+        ],
+        "roles": [
+          "UX Design",
+          "Front-End Development"
+        ],
+        "catalogueRoles": [
+          "Business"
+        ],
+        "arrmTaskIds": [
+          "FRM-042"
+        ],
+        "ttSteps": [
+          "3.3.9.A - No-test Authentication Verification"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "No ACT, axe or ALFA rule in the catalogue is mapped to this criterion, so automated scanning does not exercise it.",
+        "Related manual steps in the catalogue: 3.3.9.A - No-test Authentication Verification."
+      ]
+    },
+    {
+      "id": "4.1.2",
+      "title": "Name, Role, Value",
+      "level": "A",
+      "principle": "Robust",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "07b338",
+            "1a02b0",
+            "2e1954",
+            "2t702h",
+            "307n5z",
+            "3e12e1",
+            "4b1c6c",
+            "4e8ab6",
+            "59796f",
+            "5c01ea",
+            "5f99a7",
+            "674b10",
+            "6a7281",
+            "6cfa84",
+            "97a4e1",
+            "c487ae",
+            "cae760",
+            "e086e5",
+            "eac66b",
+            "m6b1q3",
+            "rs8a50",
+            "sm249k"
+          ],
+          "axe": [
+            "area-alt",
+            "aria-allowed-attr",
+            "aria-braille-equivalent",
+            "aria-command-name",
+            "aria-conditional-attr",
+            "aria-deprecated-role",
+            "aria-hidden-body",
+            "aria-hidden-focus",
+            "aria-input-field-name",
+            "aria-meter-name",
+            "aria-progressbar-name",
+            "aria-prohibited-attr",
+            "aria-required-attr",
+            "aria-required-children",
+            "aria-required-parent",
+            "aria-roledescription",
+            "aria-roles",
+            "aria-tab-name",
+            "aria-toggle-field-name",
+            "aria-tooltip-name",
+            "aria-valid-attr",
+            "aria-valid-attr-value",
+            "button-name",
+            "duplicate-id-aria",
+            "frame-title",
+            "frame-title-unique",
+            "image-alt",
+            "input-button-name",
+            "input-image-alt",
+            "label",
+            "link-name",
+            "nested-interactive",
+            "select-name",
+            "summary-name"
+          ],
+          "alfa": [
+            "SIA-R11",
+            "SIA-R12",
+            "SIA-R13",
+            "SIA-R15",
+            "SIA-R17",
+            "SIA-R2",
+            "SIA-R20",
+            "SIA-R21",
+            "SIA-R22",
+            "SIA-R23",
+            "SIA-R24",
+            "SIA-R28",
+            "SIA-R29",
+            "SIA-R30",
+            "SIA-R31",
+            "SIA-R8",
+            "SIA-R90"
+          ]
+        },
+        "observed": {
+          "axe": [
+            "aria-allowed-attr",
+            "aria-command-name",
+            "aria-conditional-attr",
+            "aria-deprecated-role",
+            "aria-hidden-body",
+            "aria-hidden-focus",
+            "aria-prohibited-attr",
+            "aria-required-attr",
+            "aria-required-children",
+            "aria-roles",
+            "aria-toggle-field-name",
+            "aria-valid-attr",
+            "aria-valid-attr-value",
+            "button-name",
+            "duplicate-id-aria",
+            "frame-title",
+            "frame-title-unique",
+            "image-alt",
+            "input-button-name",
+            "label",
+            "link-name",
+            "nested-interactive",
+            "select-name",
+            "summary-name"
+          ],
+          "alfa": [],
+          "act": [
+            "3ea0c8",
+            "5c01ea",
+            "97a4e1",
+            "cae760",
+            "e086e5",
+            "m6b1q3"
+          ]
+        },
+        "failed": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-allowed-attr"
+          },
+          {
+            "engine": "axe",
+            "ruleId": "aria-prohibited-attr"
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name"
+          },
+          {
+            "engine": "axe",
+            "ruleId": "image-alt"
+          },
+          {
+            "engine": "act",
+            "ruleId": "5c01ea"
+          },
+          {
+            "engine": "act",
+            "ruleId": "97a4e1"
+          },
+          {
+            "engine": "act",
+            "ruleId": "m6b1q3"
+          }
+        ],
+        "engines": [
+          "axe"
+        ],
+        "state": "observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-form-labels",
+          "manual-custom-widget"
+        ],
+        "roles": [
+          "Front-End Development",
+          "Content Authoring",
+          "UX Design"
+        ],
+        "catalogueRoles": [
+          "Front-End Development"
+        ],
+        "arrmTaskIds": [
+          "SEM-028",
+          "SEM-029",
+          "ANM-037"
+        ],
+        "ttSteps": [
+          "5.E - Change Notify Form"
+        ]
+      },
+      "functionalPerformance": [
+        "WV",
+        "LV",
+        "LM",
+        "LLCLA"
+      ],
+      "gaps": [
+        "Only the specific conditions of the rules that ran were tested, not the whole criterion.",
+        "At least one mapped rule reported a violation within its own scope.",
+        "Related manual steps in the catalogue: 5.E - Change Notify Form."
+      ]
+    },
+    {
+      "id": "4.1.3",
+      "title": "Status Messages",
+      "level": "AA",
+      "principle": "Robust",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+      "automated": {
+        "potential": {
+          "act": [
+            "0sstp9"
+          ],
+          "axe": [
+            "status-messages"
+          ],
+          "alfa": [
+            "SIA-R90"
+          ]
+        },
+        "observed": {
+          "axe": [],
+          "alfa": [],
+          "act": []
+        },
+        "failed": [],
+        "engines": [],
+        "state": "not-observed"
+      },
+      "manual": {
+        "procedures": [
+          "manual-status-messages"
+        ],
+        "roles": [
+          "Front-End Development"
+        ],
+        "catalogueRoles": [
+          "Front-End Development",
+          "UX Design"
+        ],
+        "arrmTaskIds": [
+          "DYN-001",
+          "DYN-002",
+          "DYN-003",
+          "DYN-004"
+        ],
+        "ttSteps": [
+          "4.1.3.A - Status Message Role Assignment",
+          "4.1.3.B - Dynamic Content Announcements"
+        ]
+      },
+      "functionalPerformance": [],
+      "gaps": [
+        "3 mapped rules produced no applicable result in this scan. That is not evidence that the criterion is met, and it is not evidence that the rules were inapplicable.",
+        "Related manual steps in the catalogue: 4.1.3.A - Status Message Role Assignment, 4.1.3.B - Dynamic Content Announcements."
+      ]
+    }
+  ]
+}
