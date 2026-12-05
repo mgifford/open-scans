@@ -1,6 +1,6 @@
 # AI session handoff and learnings
 
-**Last updated:** 2026-12-01
+**Last updated:** 2026-12-05
 **Open Scans checkpoint:** `e79f3732` on `main` (PRs #439–#458 merged); Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
 assisted rerun. The collector cap is 100 pages. Archive stage 1 and the compact report
@@ -15,6 +15,20 @@ was verified, not the full requirement set.
 This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests.
+
+---
+
+### 2026-12-05: reports index memory
+
+- The scan-request job in Actions run 47371698736 exhausted the Node heap while
+  generating the reports index, after scanning completed. The fix retains only
+  index fields from each report, without changing the report files.
+- Verified: report-index tests passed (21 tests); `npm run lint` passed; the
+  generator produced an index for 459 reports with a 768 MB heap limit.
+- `npm test` had 860 passes, 33 failures and 4 skips in this checkout; dependencies
+  including `parse5` were not installed. CodeQL reported no analyzable changes.
+- Not yet verified: the repaired workflow in GitHub Actions. Next, run CI with
+  installed dependencies and confirm an issue-triggered scan publishes its index.
 
 ---
 
