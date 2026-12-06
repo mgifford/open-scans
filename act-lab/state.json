@@ -1,9 +1,9 @@
 {
   "schemaVersion": "act-lab-state/1",
-  "updatedAt": "2026-11-22T14:50:00.340Z",
+  "updatedAt": "2026-12-06T15:56:37.714Z",
   "cohort": {
     "cohortVersion": "act-lab-cohort/1",
-    "key": "7eabb4e78aa4f1fabff4452fb12bc3b66ac052767a80ca0a8c00db3136bdbced",
+    "key": "9e5a0d537ca90aacb00ae07013178d4cc6d60ebec74f826a84a21af8157fb00a",
     "components": {
       "cohortVersion": "act-lab-cohort/1",
       "fixtures": "e6d983026d1e0ef06db73cdebb2163b4f1dd0972a0be495c1cd781bb846c5d06",
@@ -15,7 +15,7 @@
         "sa11y": "5.1.0"
       },
       "actMapping": "5f3d19683b7fb20d5653738fc254f4aec17e542368256b8d3b3b04b09ed11d6f",
-      "actRegistry": "343b793506147eb125ae82abcecc5fd15e6ff416851b7375be616df0b3176036",
+      "actRegistry": "0f83b126fbae45ebbe5cccb15829b8ef0688f0c1416769fa2f6deb63b5293fa3",
       "actRules": "49051da603afa6d28b94ef3e758146dafcbe72bade7202a24636bab3ea4c0036",
       "browser": "chromium",
       "siteRoot": "https://mgifford.github.io/record-a-goose-sighting/",
@@ -25,19 +25,13 @@
     }
   },
   "trigger": [
-    "engine-versions-changed",
-    "act-mapping-changed",
     "act-registry-changed"
   ],
   "lastRun": {
-    "generatedAt": "2026-11-22T14:50:00.340Z",
+    "generatedAt": "2026-12-06T15:56:37.714Z",
     "counts": {
-      "notReported": 47,
-      "unmapped": 5,
-      "failed": 68,
-      "unsupported": 40,
-      "page-level-only": 15,
-      "target-unresolved": 10
+      "target-unresolved": 145,
+      "unsupported": 40
     },
     "report": "act-lab/latest-mobile-portrait.json"
   }
