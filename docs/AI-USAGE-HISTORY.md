@@ -388,6 +388,20 @@ durable archive; hybrid JS rendering is not implemented.
 
 See [`LESSONS-LEARNED.md`](LESSONS-LEARNED.md).
 
+### December 2026: remediation-first report Phase 1
+
+| Work | Contribution |
+|---|---|
+| Tool / model | DeepSeek Harness coding agent (`deepseek-flash` model) |
+| Contribution | Information-architecture audit; new provisional remediation priority model; overview, priority fixes, shared-fix hypotheses, beyond-AA and manual-priority views; reliability classification for challenge/error pages; before/after fixture and documentation |
+| Preservation | Native engine observations, correlation, ACT mappings, pattern inventory and assessment coverage remain in supporting evidence; old section anchors remain valid |
+| Verification | 197 report-related unit tests pass; issue #461 fixture rendered before/after; HTML/DOM/JS measurements recorded in `docs/REPORT-INFORMATION-ARCHITECTURE.md` |
+| Limitations | Browser, assistive-technology, forced-colours/print and task-based usability evaluation not performed; compact `report.json` lacks pattern/change data; cross-engine remediation grouping is Phase 2 |
+| PR | Pending at the time of this record |
+
+AI assistance proposed the redesign and implementation; maintainers remain responsible
+for review, accessibility verification and acceptance.
+
 ## Accountability and verification
 
 AI-generated content must be treated as proposed work rather than authoritative evidence.

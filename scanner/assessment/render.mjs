@@ -300,7 +300,7 @@ function renderCoverageRow(criterion, proceduresById) {
  * @param {object} coverage `a11y-assessment-coverage/1`
  * @param {{catalogue?: object}} [options]
  */
-export function renderAssessmentCoverage(coverage) {
+export function renderAssessmentCoverage(coverage, { headingLevel = "h2" } = {}) {
   if (!coverage?.criteria?.length) return "";
   const proceduresById = new Map(listProcedures().map((procedure) => [procedure.id, procedure]));
   const identity = coverage.catalogue ?? {};
@@ -320,12 +320,12 @@ export function renderAssessmentCoverage(coverage) {
   const categories = [...new Set(listProcedures().map((procedure) => procedure.category))].sort();
   const roles = [...new Set(listProcedures().flatMap((procedure) => procedure.roles))].sort();
   return `<section id="assessment-coverage" aria-labelledby="assessment-coverage-heading">
-      <h2 id="assessment-coverage-heading" class="section-heading" tabindex="-1">
+      <${headingLevel} id="assessment-coverage-heading" class="section-heading" tabindex="-1">
         Accessibility assessment coverage
         <a href="#assessment-coverage" class="anchor-link" aria-label="Link to Accessibility assessment coverage section">
           <span aria-hidden="true">#</span>
         </a>
-      </h2>
+      </${headingLevel}>
       <p class="assessment-intro">
         Automated rules evaluate defined conditions under specific circumstances. A rule mapped to a
         WCAG success criterion has not evaluated the whole criterion, and the absence of automated
@@ -764,7 +764,7 @@ function renderExperientialForm() {
  *
  * @param {{coverage: object, report: object}} options
  */
-export function renderAssessmentWorkspace({ coverage, report, pages = [], collectors = null }) {
+export function renderAssessmentWorkspace({ coverage, report, pages = [], collectors = null, headingLevel = "h2" }) {
   const essential = listProcedures({ pathway: "essential" });
   const comprehensive = listProcedures({ pathway: "comprehensive" });
   const comprehensiveOnly = comprehensive.filter((procedure) => !procedure.pathways.includes("essential"));
@@ -773,12 +773,12 @@ export function renderAssessmentWorkspace({ coverage, report, pages = [], collec
   const criteria = coverage?.criteria ?? [];
 
   return `<section id="manual-assessment" aria-labelledby="manual-assessment-heading">
-      <h2 id="manual-assessment-heading" class="section-heading" tabindex="-1">
+      <${headingLevel} id="manual-assessment-heading" class="section-heading" tabindex="-1">
         Manual assessment
         <a href="#manual-assessment" class="anchor-link" aria-label="Link to Manual assessment section">
           <span aria-hidden="true">#</span>
         </a>
-      </h2>
+      </${headingLevel}>
       <p class="assessment-intro">
         Manual assessment records are kept in this downloaded report, in your browser, or in a JSON
         file you export. Nothing is uploaded, and the automated evidence in this report is never

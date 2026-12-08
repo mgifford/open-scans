@@ -17,6 +17,21 @@ import {
 } from "./assessment/render.mjs";
 import { renderAssessmentRuntimeScript } from "./assessment/bundle.mjs";
 import { ASSESSMENT_SCHEMA_VERSION } from "./assessment/records.mjs";
+import { slugify } from "./slug.mjs";
+import {
+  buildRemediationGroups,
+  summarizeRemediationGroups,
+  selectPriorityGroups,
+  selectSharedFixGroups,
+  selectBeyondAaGroups
+} from "./remediation-priority.mjs";
+import {
+  renderOverviewHeader,
+  renderPriorityFixes,
+  renderSharedFixes,
+  renderBeyondAa,
+  renderManualPriorities
+} from "./remediation-view.mjs";
 
 /**
  * Escape a string for safe inclusion in HTML.
@@ -61,14 +76,6 @@ function formatWcagHtml(wcag) {
   }).join(", ");
   const levelBadge = level ? `<span class="badge badge-wcag badge-level-${level.toLowerCase()}">${level}</span>` : "";
   return `${scLinks} ${levelBadge}`;
-}
-
-/** Convert a string to a URL-safe slug for use as an HTML id */
-function slugify(text) {
-  return String(text ?? "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 }
 
 /** Format an ISO date string as YYYY-MM-DD for consistent display. */
@@ -366,7 +373,145 @@ function renderPatternInventorySection(inventory, esc) {
     </section>`;
 }
 
-export function generateInteractiveHtml(summary, remediationResult = null, trendData = null, correlationReport = null, collectors = null) {
+/**
+ * A page is "reliably assessed" only when the document loaded as HTML and no
+ * page-level error was recorded. This is deliberately conservative; it is not
+ * a conformance judgement.
+ */
+function isReliableResult(result) {
+  if (!result || typeof result !== "object") return false;
+  if (result.error) return false;
+  if (result.ok === false) return false;
+  const type = String(result.contentType || "").toLowerCase();
+  if (type && !type.includes("html") && !type.includes("xhtml")) return false;
+  return true;
+}
+
+/**
+ * Separate intended-content pages from pages that could not provide reliable
+ * evidence. A 429 + "Just a moment..." title is a strong anti-bot indicator;
+ * it is never enough on its own to call a site inaccessible. Findings from
+ * these pages stay in the native evidence but are excluded from priority
+ * counts and remediation backlog recommendations.
+ */
+function classifyReliability(results) {
+  const challenge = new Set();
+  const error = new Set();
+  const nonHtml = new Set();
+  for (const result of results ?? []) {
+    if (isReliableResult(result)) continue;
+    const urls = [result?.submittedUrl, result?.finalUrl].filter(Boolean);
+    const title = String(result?.pageTitle ?? "").toLowerCase();
+    const status = Number(result?.statusCode);
+    const challengeTitle = /just a moment|attention required|access denied|verify you are human|checking your browser|cloudflare/.test(title);
+    const challengeStatus = status === 403 || status === 429 || status === 503;
+    if (challengeTitle && challengeStatus) {
+      urls.forEach((url) => challenge.add(url));
+    } else if (status >= 400 || result?.error || result?.ok === false) {
+      urls.forEach((url) => error.add(url));
+    } else {
+      urls.forEach((url) => nonHtml.add(url));
+    }
+  }
+  const excluded = new Set([...challenge, ...error, ...nonHtml]);
+  return { challenge, error, nonHtml, excluded };
+}
+
+function getSiteOrigin(results) {
+  const first = (results ?? []).find((result) => result?.submittedUrl || result?.finalUrl);
+  const raw = first?.submittedUrl || first?.finalUrl;
+  if (!raw) return null;
+  try {
+    return `${new URL(raw).origin}/`;
+  } catch {
+    return raw;
+  }
+}
+
+const MANUAL_PRIORITY_CATEGORIES = Object.freeze([
+  {
+    id: "forms",
+    label: "Form controls",
+    pattern: /label|form|input|select|textarea|\bSIA-R8\b/i,
+    recommendation: "Accessible names, instructions, error identification and required-field cues.",
+    anchor: "#procedure-manual-form-labels-heading"
+  },
+  {
+    id: "aria",
+    label: "ARIA semantics",
+    pattern: /\baria-|\bSIA-R(?:18|20|42|68)\b/i,
+    recommendation: "Name, role, state and relationships; test the same component with a screen reader.",
+    anchor: "#procedure-manual-custom-widget-heading"
+  },
+  {
+    id: "widgets",
+    label: "Dialogs and custom widgets",
+    pattern: /dialog|listbox|combobox|menu|tab|widget|\brole=/i,
+    recommendation: "Focus management, Escape, keyboard navigation and state communication.",
+    anchor: "#procedure-manual-custom-widget-heading"
+  },
+  {
+    id: "navigation",
+    label: "Navigation, landmarks and links",
+    pattern: /link|navigation|landmark|region|skip|\bSIA-R(?:11|56|57|62|87)\b/i,
+    recommendation: "Keyboard interaction, focus order and link purpose in context.",
+    anchor: "#procedure-manual-keyboard-access-heading"
+  },
+  {
+    id: "images",
+    label: "Images and non-text content",
+    pattern: /image|alt|\bSIA-R2\b/i,
+    recommendation: "Whether text alternatives convey the right meaning, not just whether one exists.",
+    anchor: "#procedure-manual-alt-text-quality-heading"
+  },
+  {
+    id: "headings",
+    label: "Headings and page structure",
+    pattern: /heading|\bSIA-R(?:53|61|64|78)\b/i,
+    recommendation: "Heading structure, reading order and the page outline.",
+    anchor: "#procedure-manual-heading-structure-heading"
+  },
+  {
+    id: "responsive",
+    label: "Responsive layouts and targets",
+    pattern: /reflow|target|\bSIA-R111\b/i,
+    recommendation: "Reflow, zoom, text spacing and pointer target size.",
+    anchor: "#procedure-manual-zoom-reflow-heading"
+  },
+  {
+    id: "dynamic",
+    label: "Dynamic content",
+    pattern: /aria-live|status|alert|meta-refresh/i,
+    recommendation: "Status announcements, focus behavior and user control over updates.",
+    anchor: "#procedure-manual-status-messages-heading"
+  }
+]);
+
+function buildManualPriorities(groups, results) {
+  const reflowPages = (results ?? []).filter(
+    (result) => result?.reflowRisk?.executed && (result.reflowRisk.result === "failed" || result.reflowRisk.result === "potential")
+  ).length;
+
+  return MANUAL_PRIORITY_CATEGORIES.map((category) => {
+    const matched = groups.filter((group) => category.pattern.test(`${group.displayRuleId} ${group.rule} ${group.actionTitle}`));
+    const pages = matched.reduce((max, group) => {
+      const count = group.scope.distinctPageCount;
+      if (count === null) return max;
+      return max === null ? count : Math.max(max, count);
+    }, null);
+    const rules = [...new Set(matched.map((group) => group.displayRuleId))].slice(0, 3);
+    const pageCount = category.id === "responsive" && reflowPages > 0
+      ? (pages === null ? reflowPages : Math.max(pages, reflowPages))
+      : pages;
+    return {
+      ...category,
+      rules: category.id === "responsive" && rules.length === 0 && reflowPages > 0 ? ["Reflow risk"] : rules,
+      pages: pageCount
+    };
+  }).filter((category) => category.rules.length > 0);
+}
+
+export function generateInteractiveHtml(summary, remediationResult = null, trendData = null, correlationReport = null, collectors = null, options = {}) {
   const { enhanced, scanTitle, issueNumber, issueUrl, scannedAt, totalElapsedMs, totalSubmitted, acceptedCount, scannedCount, darkModeUrlCount, reducedMotionUrlCount, highContrastUrlCount, forcedColorsUrlCount, reducedTransparencyUrlCount, results } = summary;
   const scanContext = buildScanContext(summary.scanContext);
   const correlationSection = correlationReport ? renderCorrelationHtml(correlationReport) : "";
@@ -387,12 +532,13 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
       .filter(Boolean)
   )].slice(0, 200);
   const assessmentWorkspaceReport = { ...assessmentReport, pages: assessmentPages };
-  const assessmentCoverageSection = renderAssessmentCoverage(assessmentCoverage);
+  const assessmentCoverageSection = renderAssessmentCoverage(assessmentCoverage, { headingLevel: "h3" });
   const assessmentWorkspaceSection = renderAssessmentWorkspace({
     coverage: assessmentCoverage,
     report: assessmentWorkspaceReport,
     pages: assessmentPages,
-    collectors
+    collectors,
+    headingLevel: "h3"
   });
   const assessmentContextScript = renderAssessmentContextScript({
     report: assessmentWorkspaceReport,
@@ -400,31 +546,178 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     schemaVersion: ASSESSMENT_SCHEMA_VERSION
   });
   const assessmentRuntimeScript = renderAssessmentRuntimeScript();
-  // Only list sections that this report actually renders, so every link has
-  // a target. Evidence sections depend on the correlation artifacts.
-  const tocEntries = [
-    ["#section-summary", "Summary"],
-    ["#assessment-coverage", "Assessment coverage"],
+  const { consolidatedFailures, roleStats, severityStats } = enhanced;
+
+  // ── Remediation-first view model (Phase 1) ────────────────────────────────
+  // Groups are derived from the existing consolidated failures. They do not
+  // replace the native observations; the rule cards remain the evidence.
+  const resultList = Array.isArray(results) ? results : [];
+  const reliablePages = resultList.length > 0 ? resultList.filter(isReliableResult).length : null;
+  const notReliablePages = reliablePages === null ? null : resultList.length - reliablePages;
+  const reliability = classifyReliability(resultList);
+  const excludedPageUrls = reliability.excluded;
+
+  // Groups are derived from the existing consolidated failures. They do not
+  // replace the native observations; the rule cards remain the evidence.
+  // Findings on unreliable pages (challenge/error/non-HTML) are retained in
+  // the native evidence but excluded from the actionable remediation groups.
+  const remediationGroups = buildRemediationGroups(consolidatedFailures, { excludedPageUrls });
+  const actionableGroups = remediationGroups.filter((group) => !group.scope.excludedOnly);
+  const priorityCounts = summarizeRemediationGroups(actionableGroups);
+  const priorityFixLimit = Number.isInteger(options.priorityFixLimit) && options.priorityFixLimit > 0
+    ? options.priorityFixLimit
+    : 5;
+  const sharedFixLimit = Number.isInteger(options.sharedFixLimit) && options.sharedFixLimit > 0
+    ? options.sharedFixLimit
+    : 5;
+  const beyondAaLimit = Number.isInteger(options.beyondAaLimit) && options.beyondAaLimit > 0
+    ? options.beyondAaLimit
+    : 5;
+  const priorityFixGroups = selectPriorityGroups(actionableGroups, priorityFixLimit);
+  const sharedFixGroups = selectSharedFixGroups(actionableGroups, sharedFixLimit);
+  const beyondAaGroups = selectBeyondAaGroups(actionableGroups, beyondAaLimit);
+  const sharedFixCount = actionableGroups.filter(
+    (group) => group.scope.distinctPageCount !== null && group.scope.distinctPageCount >= 2
+  ).length;
+  const acceptedPages = Number.isFinite(acceptedCount)
+    ? acceptedCount
+    : (Number.isFinite(totalSubmitted) ? totalSubmitted : null);
+  const reliablePagesLabel = reliablePages === null
+    ? "Unavailable"
+    : `${reliablePages}${acceptedPages !== null ? ` of ${acceptedPages}` : ""}`;
+  const notReliableLabel = notReliablePages === null ? "Unknown" : String(notReliablePages);
+  const skippedTimeout = summary.skippedDueToTimeout ?? 0;
+  const skippedPageCap = summary.skippedDueToPageCap ?? 0;
+  const skippedAborted = summary.skippedDueToErrAborted ?? 0;
+  const siteUrl = getSiteOrigin(resultList);
+  const target = summary.assessmentCoverage?.conformanceTarget;
+  const targetLabel = target?.wcagVersion && target?.level
+    ? `WCAG ${target.wcagVersion} ${target.level} target`
+    : "WCAG 2.2 AA target";
+
+  const scanDate = new Date(scannedAt);
+  const dateValid = !Number.isNaN(scanDate.getTime());
+  const isoDate = dateValid ? scanDate.toISOString().slice(0, 10) : "";
+  const formattedDate = dateValid
+    ? scanDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+    : "Unknown date";
+
+  const trackedChanges = summary.changeTracking;
+  let changesSummary = "No comparable previous scan was available; change comparison is unavailable.";
+  if (trackedChanges) {
+    const parts = [];
+    if (trackedChanges.newCount > 0) {
+      parts.push(`${trackedChanges.newCount} newly detected finding${trackedChanges.newCount === 1 ? "" : "s"}`);
+    }
+    if (trackedChanges.notObservedCount > 0) {
+      parts.push(`${trackedChanges.notObservedCount} previously tracked finding${trackedChanges.notObservedCount === 1 ? "" : "s"} not observed`);
+    }
+    changesSummary = parts.length > 0
+      ? `${parts.join("; ")}. <a href="#changes">Review changes</a>. A newly detected finding is not necessarily a new problem.`
+      : `No tracked change was detected in the comparable scan. <a href="#changes">Review changes</a>.`;
+  }
+
+  const modeItems = [];
+  if ((darkModeUrlCount ?? 0) > 0) modeItems.push(`<span title="prefers-color-scheme: dark"><strong>🌙 Dark Mode:</strong> ${darkModeUrlCount} / ${scannedCount} URLs</span>`);
+  if ((reducedMotionUrlCount ?? 0) > 0) modeItems.push(`<span title="prefers-reduced-motion: reduce"><strong>⚡ Reduced Motion:</strong> ${reducedMotionUrlCount} / ${scannedCount} URLs</span>`);
+  if ((highContrastUrlCount ?? 0) > 0) modeItems.push(`<span title="prefers-contrast: more"><strong>🔍 High Contrast:</strong> ${highContrastUrlCount} / ${scannedCount} URLs</span>`);
+  if ((forcedColorsUrlCount ?? 0) > 0) modeItems.push(`<span title="forced-colors: active"><strong>🖥️ Forced Colors:</strong> ${forcedColorsUrlCount} / ${scannedCount} URLs</span>`);
+  if ((reducedTransparencyUrlCount ?? 0) > 0) modeItems.push(`<span title="prefers-reduced-transparency: reduce"><strong>🪟 Reduced Transparency:</strong> ${reducedTransparencyUrlCount} / ${scannedCount} URLs</span>`);
+  const modeSummaryHtml = modeItems.length > 0
+    ? `<div class="meta mode-summary">${modeItems.join("")}</div>`
+    : "";
+  const durationLabel = Number.isFinite(totalElapsedMs) ? `${(totalElapsedMs / 60000).toFixed(1)} minutes` : "Unknown";
+  const urlsLabel = `${acceptedCount ?? "?"} accepted / ${totalSubmitted ?? "?"} submitted`;
+  const scanDetailsHtml = `
+    ${renderScanContextSummary(scanContext)}
+    <span><strong>Duration:</strong> ${escapeHtml(durationLabel)}</span>
+    <span><strong>URLs:</strong> ${escapeHtml(urlsLabel)}</span>`;
+
+  const themeToggleHtml = `<button id="theme-toggle" aria-label="Switch to dark mode">
+        <svg aria-hidden="true" class="theme-icon sun-icon" viewBox="0 0 24 24" width="20" height="20">
+          <circle cx="12" cy="12" r="5" fill="currentColor"/>
+          <path fill="currentColor" d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <svg aria-hidden="true" class="theme-icon moon-icon" viewBox="0 0 24 24" width="20" height="20">
+          <path fill="currentColor" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+      </button>`;
+
+  const hasPatternInventory = Boolean(summary.patternInventory && Array.isArray(summary.patternInventory.patterns));
+  const hasWarnings = (summary.results ?? []).some((result) =>
+    Object.values(result ?? {}).some((scanner) => Array.isArray(scanner?.warnings) && scanner.warnings.length > 0)
+  );
+  const reportNavEntries = [
+    ["#priority-fixes", "Priority fixes"],
+    ["#shared-fixes", "Fix once, improve many pages"],
+    ["#issues", "All findings"],
+    ["#improvements", "Beyond AA"],
+    ["#changes", "Changes and progress"],
     ["#manual-assessment", "Manual assessment"],
+    ["#assessment-coverage", "Assessment coverage"],
+    ["#supporting-evidence", "Supporting evidence"],
     ...(correlationSection ? [["#multi-engine-evidence", "Multi-engine evidence"]] : []),
     ...(actCoverageSection ? [["#act-rule-coverage", "ACT rule coverage"]] : []),
-    ...((summary.results ?? []).some((result) => Object.values(result ?? {}).some((scanner) => Array.isArray(scanner?.warnings) && scanner.warnings.length > 0))
-      ? [["#engine-warnings", "Native warnings"]]
-      : []),
-    ["#section-issues", "Issues"],
-    ...(summary.patternInventory && Array.isArray(summary.patternInventory.patterns)
-      ? [["#section-patterns", "Pattern and container inventory"]]
-      : []),
-    ["#section-replication", "Replicate this scan"]
+    ...(hasWarnings ? [["#engine-warnings", "Native warnings"]] : []),
+    ...(hasPatternInventory ? [["#section-patterns", "Pattern inventory"]] : []),
+    ["#section-replication", "Reproduce this scan"],
+    ["#section-summary", "Assessment summary"]
   ];
-  const tocHtml = `
-    <nav class="toc" aria-labelledby="toc-heading">
-      <h2 id="toc-heading">On this page</h2>
-      <ul>
-        ${tocEntries.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("\n        ")}
-      </ul>
-    </nav>`;
-  const { consolidatedFailures, roleStats, severityStats } = enhanced;
+
+  const reliabilityParts = [];
+  if (reliability.challenge.size > 0) {
+    reliabilityParts.push(`${reliability.challenge.size} possible anti-bot challenge page${reliability.challenge.size === 1 ? "" : "s"} (HTTP 403/429/503 with a challenge title)`);
+  }
+  if (reliability.error.size > 0) {
+    reliabilityParts.push(`${reliability.error.size} error page${reliability.error.size === 1 ? "" : "s"}`);
+  }
+  if (reliability.nonHtml.size > 0) {
+    reliabilityParts.push(`${reliability.nonHtml.size} page${reliability.nonHtml.size === 1 ? "" : "s"} with non-HTML or unknown content`);
+  }
+  const reliabilityNoteHtml = reliabilityParts.length > 0
+    ? `<p class="reliability-note" role="note"><strong>Scan reliability:</strong> ${escapeHtml(reliabilityParts.join("; "))}. These pages are excluded from priority and shared-fix counts; their native observations remain in the supporting evidence.</p>`
+    : "";
+
+  const priorityMetricsAvailable = reliablePages === null
+    ? actionableGroups.length > 0
+    : reliablePages > 0 || actionableGroups.length > 0;
+  const overviewHeaderHtml = renderOverviewHeader({
+    scanTitle: scanTitle || `Issue #${issueNumber}`,
+    siteUrl,
+    issueUrl,
+    issueNumber,
+    isoDate,
+    formattedDate,
+    targetLabel,
+    reliablePages,
+    acceptedPages,
+    notReliablePages,
+    priorityP0: priorityMetricsAvailable ? priorityCounts.P0 : null,
+    priorityP1: priorityMetricsAvailable ? priorityCounts.P1 : null,
+    sharedFixCount: priorityMetricsAvailable ? sharedFixCount : null,
+    changesSummary,
+    reliabilityNoteHtml,
+    navEntries: reportNavEntries,
+    scanContextHtml: scanDetailsHtml,
+    modeSummaryHtml,
+    themeToggleHtml
+  }, escapeHtml);
+
+  const priorityFixesHtml = renderPriorityFixes(
+    priorityFixGroups,
+    { totalCount: actionableGroups.length, limit: priorityFixLimit },
+    escapeHtml
+  );
+  const sharedFixesHtml = renderSharedFixes(
+    sharedFixGroups,
+    { limit: sharedFixLimit, hasPatternInventory },
+    escapeHtml
+  );
+  const beyondAaHtml = renderBeyondAa(beyondAaGroups, { limit: beyondAaLimit }, escapeHtml);
+  const manualPrioritiesHtml = renderManualPriorities(
+    buildManualPriorities(actionableGroups, resultList),
+    escapeHtml
+  );
 
   const rolesList = Object.values(ROLES);
   const severitiesList = Object.values(SEVERITY);
@@ -1824,20 +2117,181 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     .change-list { list-style: disc; padding-left: 1.5rem; font-size: 0.85rem; margin: 0.5rem 0; }
     .change-list li { padding: 0.2rem 0; }
     @media print {
-      body::before {
-        content: "Please do not print this report. Use the interactive digital version for full details.";
-        display: block;
-        background: #fff3cd;
-        padding: 1rem;
-        border: 1px solid #ffeeba;
-        margin-bottom: 2rem;
-        font-weight: bold;
-        text-align: center;
-      }
       .nav, .filters, .nav-item, .priority-section, .filter-banner, #theme-toggle, .skip-link, .anchor-link { display: none; }
       details { border: none; }
       summary { background: none; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
       .container { box-shadow: none; max-width: none; width: 100%; padding: 0; }
+    }
+    /* ── Remediation-first report shell ── */
+    .report-header {
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .report-header-main { flex: 1; min-width: 0; }
+    .report-eyebrow {
+      margin: 0 0 0.35rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .report-header h1 {
+      color: var(--text);
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      margin: 0 0 0.35rem;
+    }
+    .report-site-url {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      overflow-wrap: anywhere;
+    }
+    .report-metadata {
+      color: var(--muted);
+      margin: 0 0 1rem;
+    }
+    .scan-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+      gap: 0.75rem;
+      margin: 0 0 1rem;
+    }
+    .scan-summary > div {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      background: var(--surface);
+    }
+    .scan-summary dt {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+    .scan-summary dd {
+      margin: 0;
+      color: var(--text);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .assessment-limitation {
+      border-inline-start: 4px solid var(--primary);
+      padding: 0.65rem 0.9rem;
+      margin: 0 0 0.85rem;
+      background: var(--surface);
+      border-radius: 0 6px 6px 0;
+    }
+    .changes-summary { margin: 0 0 1rem; }
+    .reliability-note {
+      border-inline-start: 4px solid var(--moderate);
+      padding: 0.65rem 0.9rem;
+      margin: 0 0 1rem;
+      background: var(--surface);
+      border-radius: 0 6px 6px 0;
+    }
+    .scan-details {
+      margin: 0 0 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      background: var(--container-bg);
+    }
+    .scan-details > summary { cursor: pointer; font-weight: 600; }
+    .scan-details .meta { margin-top: 0.75rem; }
+    .mode-summary { margin-top: 0.35rem; }
+
+    .remediation-workspace { margin: 2rem 0; }
+    .section-intro { max-width: 75ch; color: var(--muted); margin: 0 0 1rem; }
+    .empty-state {
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      background: var(--surface);
+    }
+    .priority-fix, .shared-fix, .improvement {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      margin: 0 0 1rem;
+      background: var(--container-bg);
+    }
+    .priority-fix-header h3, .shared-fix h3, .improvement h3 {
+      margin: 0.25rem 0 0.2rem;
+      font-size: 1.2rem;
+      line-height: 1.3;
+    }
+    .technical-title { color: var(--muted); margin: 0 0 0.6rem; font-size: 0.92rem; }
+    .priority-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin: 0; }
+    .priority-badge {
+      display: inline-block;
+      min-width: 2.4rem;
+      text-align: center;
+      padding: 0.1rem 0.45rem;
+      border: 1px solid currentColor;
+      border-radius: 4px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .priority-p0 { color: var(--critical); }
+    .priority-p1 { color: var(--serious); }
+    .priority-p2 { color: var(--moderate); }
+    .priority-p3 { color: var(--minor); }
+    .priority-label { font-weight: 700; }
+    .provisional-status {
+      color: var(--muted);
+      font-size: 0.82rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0 0.45rem;
+    }
+    .user-impact { margin: 0.35rem 0 0.75rem; }
+    .finding-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+      gap: 0.5rem 1rem;
+      margin: 0 0 0.75rem;
+    }
+    .finding-summary div { min-width: 0; }
+    .finding-summary dt { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+    .finding-summary dd { margin: 0.1rem 0 0; }
+    .priority-reasons { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.5rem; }
+    .fix-guidance { margin: 0.6rem 0 0.75rem; border-top: 1px solid var(--border); padding-top: 0.55rem; }
+    .fix-guidance > summary { cursor: pointer; font-weight: 600; }
+    .fix-guidance h4 { margin: 0.6rem 0 0.25rem; font-size: 1rem; }
+    .finding-actions { margin: 0.5rem 0 0; }
+    .priority-model { margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 0.75rem; }
+    .priority-model > summary { cursor: pointer; font-weight: 600; }
+    .data-note { color: var(--muted); font-size: 0.85rem; }
+    .improvement-meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.35rem; }
+    .scope-summary {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      background: var(--surface);
+      margin: 0 0 1rem;
+    }
+    .scope-summary p { margin: 0.2rem 0; }
+    .manual-priorities { margin: 1rem 0 1.5rem; }
+    .manual-priorities h3 { margin-bottom: 0.35rem; }
+    .manual-priorities table { width: 100%; border-collapse: collapse; }
+    .manual-priorities th, .manual-priorities td {
+      text-align: start;
+      vertical-align: top;
+      padding: 0.45rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .manual-priorities thead th { background: var(--surface); }
+    .supporting-evidence { margin-top: 2rem; }
+    @media (max-width: 40rem) {
+      .report-header { flex-direction: column-reverse; }
+      .scan-summary dd { font-size: 1.3rem; }
+    }
+    @media print {
+      .toc, .scan-details, .priority-model, .filters, #theme-toggle { display: none; }
+      .priority-fix, .shared-fix, .improvement { break-inside: avoid; }
     }
 ${ASSESSMENT_CSS}
   </style>
@@ -1845,55 +2299,87 @@ ${ASSESSMENT_CSS}
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <main class="container" id="main-content" tabindex="-1">
-    <header>
-      <div class="header-content">
-        <h1>Accessibility Scan Report</h1>
-        <div class="meta">
-          <span><strong>Title:</strong> ${escapeHtml(scanTitle || `Issue #${issueNumber}`)}</span>
-          <span><strong>Issue:</strong> <a href="${escapeHtml(issueUrl)}" target="_blank">#${escapeHtml(issueNumber)}</a></span>
-          <span><strong>Date:</strong> ${new Date(scannedAt).toLocaleString()}</span>
-          <span><strong>Duration:</strong> ${(totalElapsedMs / 60000).toFixed(1)}m</span>
-          <span><strong>URLs:</strong> ${acceptedCount} / ${totalSubmitted}</span>
-          <div class="scan-context-summary">
-            ${renderScanContextSummary(scanContext)}
-          </div>
-          ${scannedCount > 0 ? (() => {
-            const items = [];
-            if ((darkModeUrlCount ?? 0) > 0) items.push(`<span title="prefers-color-scheme: dark"><strong>🌙 Dark Mode:</strong> ${darkModeUrlCount} / ${scannedCount} URLs</span>`);
-            if ((reducedMotionUrlCount ?? 0) > 0) items.push(`<span title="prefers-reduced-motion: reduce"><strong>⚡ Reduced Motion:</strong> ${reducedMotionUrlCount} / ${scannedCount} URLs</span>`);
-            if ((highContrastUrlCount ?? 0) > 0) items.push(`<span title="prefers-contrast: more"><strong>🔍 High Contrast:</strong> ${highContrastUrlCount} / ${scannedCount} URLs</span>`);
-            if ((forcedColorsUrlCount ?? 0) > 0) items.push(`<span title="forced-colors: active"><strong>🖥️ Forced Colors:</strong> ${forcedColorsUrlCount} / ${scannedCount} URLs</span>`);
-            if ((reducedTransparencyUrlCount ?? 0) > 0) items.push(`<span title="prefers-reduced-transparency: reduce"><strong>🪟 Reduced Transparency:</strong> ${reducedTransparencyUrlCount} / ${scannedCount} URLs</span>`);
-            return items.join('');
-          })() : ''}
-        </div>
-      </div>
-      <!-- Theme toggle: placed after header content for correct tab order -->
-      <button id="theme-toggle" aria-label="Switch to dark mode">
-        <svg aria-hidden="true" class="theme-icon sun-icon" viewBox="0 0 24 24" width="20" height="20">
-          <circle cx="12" cy="12" r="5" fill="currentColor"/>
-          <path fill="currentColor" d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <svg aria-hidden="true" class="theme-icon moon-icon" viewBox="0 0 24 24" width="20" height="20">
-          <path fill="currentColor" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
-        </svg>
-      </button>
-    </header>
-    ${tocHtml}
+    ${overviewHeaderHtml}
 
     ${renderMissingAssessmentNotice()}
     ${renderAssessmentNoScript()}
 
-    ${trendSectionHtml}
+    ${priorityFixesHtml}
+    ${sharedFixesHtml}
 
-    ${changeTrackingHtml}
+    <section id="issues" aria-labelledby="section-issues">
+      <h2 id="section-issues" class="section-heading" tabindex="-1">
+        All findings
+        <a href="#section-issues" class="anchor-link" aria-label="Link to All findings section">
+          <span aria-hidden="true">#</span>
+        </a>
+      </h2>
+      <p class="section-intro">
+        Native findings remain grouped by the engine that reported them in this phase. Use the
+        priority fixes above to decide what to investigate first; the engine view is for locating
+        representative evidence. Cross-engine remediation grouping is the next phase.
+      </p>
+      ${reflowSectionHtml}
+      ${filterControlsHtml}
+      ${engineAccordionHtml}
+    </section>
 
-    ${renderReplicationBlock(scanContext)}
+    ${beyondAaHtml}
 
+    <section id="changes" aria-labelledby="changes-heading">
+      <h2 id="changes-heading" class="section-heading" tabindex="-1">
+        Changes and progress
+        <a href="#changes" class="anchor-link" aria-label="Link to Changes and progress section">
+          <span aria-hidden="true">#</span>
+        </a>
+      </h2>
+      <p class="section-intro">
+        A newly detected finding is not necessarily a new problem, and a finding that was not
+        observed is not necessarily fixed. Comparisons are only meaningful when the scan evidence,
+        engine versions and fingerprints are comparable.
+      </p>
+      <div class="scope-summary">
+        <p><strong>Pages reliably assessed:</strong> ${escapeHtml(reliablePagesLabel)}</p>
+        <p><strong>Pages not reliably assessed:</strong> ${escapeHtml(notReliableLabel)}</p>
+        <p><strong>Processed URLs:</strong> ${escapeHtml(String(scannedCount ?? "Unknown"))} of ${escapeHtml(String(acceptedCount ?? "Unknown"))} accepted</p>
+        <p><strong>Skipped:</strong> ${escapeHtml(String(skippedTimeout))} due to timeout, ${escapeHtml(String(skippedPageCap))} due to the URL cap, ${escapeHtml(String(skippedAborted))} due to aborted requests</p>
+      </div>
+      ${changeTrackingHtml}
+      ${trendSectionHtml}
+    </section>
+
+    <section id="human-assessment" aria-label="Human assessment">
+      <h2 id="human-assessment-heading" class="section-heading" tabindex="-1">
+        Human assessment
+        <a href="#human-assessment" class="anchor-link" aria-label="Link to Human assessment section">
+          <span aria-hidden="true">#</span>
+        </a>
+      </h2>
+      <p class="section-intro">
+        Automated coverage is not conformance coverage. Use the observed patterns below to choose
+        where to test first, then record what you verified. An available procedure is not evidence
+        that it was completed.
+      </p>
+      ${manualPrioritiesHtml}
+      ${assessmentCoverageSection}
+      ${assessmentWorkspaceSection}
+    </section>
+
+    <section id="supporting-evidence" aria-labelledby="supporting-evidence-heading">
+      <h2 id="supporting-evidence-heading" class="section-heading" tabindex="-1">
+        Supporting technical evidence
+        <a href="#supporting-evidence" class="anchor-link" aria-label="Link to Supporting technical evidence section">
+          <span aria-hidden="true">#</span>
+        </a>
+      </h2>
+      <p class="section-intro">
+        Native engine results, correlation, ACT mappings, pattern inventory, assessment methodology
+        and reproduction details are retained here. They are evidence, not conclusions.
+      </p>
     <section aria-labelledby="section-summary">
       <h2 id="section-summary" class="section-heading" tabindex="-1">
-        Summary
-        <a href="#section-summary" class="anchor-link" aria-label="Link to Summary section">
+        Assessment summary
+        <a href="#section-summary" class="anchor-link" aria-label="Link to Assessment summary section">
           <span aria-hidden="true">#</span>
         </a>
       </h2>
@@ -1963,36 +2449,15 @@ ${ASSESSMENT_CSS}
         </div>
       </div>
     </section>
-
-    ${assessmentCoverageSection}
-
-    ${correlationSection}
-    ${actCoverageSection}
-
-    ${patternInventoryHtml}
-
-    <section aria-labelledby="section-issues">
-      <h2 id="section-issues" class="section-heading" tabindex="-1">
-        Issues
-        <a href="#section-issues" class="anchor-link" aria-label="Link to Issues section">
-          <span aria-hidden="true">#</span>
-        </a>
-      </h2>
-
+      ${correlationSection}
+      ${actCoverageSection}
+      ${patternInventoryHtml}
       ${priorityTableHtml}
-
-      ${reflowSectionHtml}
-
-      ${filterControlsHtml}
-
-      ${engineAccordionHtml}
-
       ${engineWarningsHtml}
+      ${renderReplicationBlock(scanContext)}
+      ${remediationHtml}
     </section>
 
-    ${remediationHtml}
-
-    ${assessmentWorkspaceSection}
     ${assessmentContextScript}
 
     <footer>
@@ -2036,6 +2501,21 @@ ${ASSESSMENT_CSS}
     });
 
     applyTheme(currentTheme);
+
+    // Open collapsed rule/accordion details when a deep link targets them.
+    function openDetailsForHash(hash) {
+      const id = String(hash || "").replace(/^#/, "");
+      const target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      let details = target.closest("details");
+      while (details) {
+        details.open = true;
+        details = details.parentElement ? details.parentElement.closest("details") : null;
+      }
+      target.scrollIntoView({ block: "start" });
+    }
+    window.addEventListener("hashchange", () => openDetailsForHash(window.location.hash));
+    if (window.location.hash) openDetailsForHash(window.location.hash);
 
     // ── Filters / tabs ──
 
