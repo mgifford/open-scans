@@ -18,6 +18,7 @@ import { generateRemediationSuggestions, formatRemediationMarkdown } from "./ai-
 import { loadScanHistory, analyseTrends } from "./analyse-trends.mjs";
 import { runReflowRisk } from "./reflow-risk.mjs";
 import { runSemantica11yAudit, createSemantica11yBaseError } from "./semantica11y-audit.mjs";
+import { withTimeout } from "./with-timeout.mjs";
 import { computeA11yPatternFingerprint, computeA11yOccurrenceFingerprint } from "./fingerprint-core.mjs";
 import { redactStringsDeep } from "./redact-secrets.mjs";
 import { getEngineExecution, formatEngineExecution } from "./engine-execution.mjs";
@@ -4638,8 +4639,20 @@ async function main() {
     const checker = await loadEqualAccessChecker();
     if (checker?.close) {
       try {
-        await checker.close();
-        console.error("Successfully closed Equal Access Checker browser pool");
+        // The report and stdout meta are already written. A stuck browser
+        // pool must not hold the job until the workflow timeout, so bound the
+        // close and force a clean exit shortly afterwards if it never settles.
+        const configuredCleanupTimeout = Number.parseInt(process.env.SCANNER_CLEANUP_TIMEOUT_MS || "30000", 10);
+        const cleanupTimeoutMs = Number.isFinite(configuredCleanupTimeout) && configuredCleanupTimeout >= 0
+          ? configuredCleanupTimeout
+          : 30000;
+        const result = await withTimeout(checker.close(), cleanupTimeoutMs);
+        if (result.timedOut) {
+          console.error(`Warning: Equal Access Checker cleanup exceeded ${cleanupTimeoutMs / 1000}s; forcing exit.`);
+          setTimeout(() => process.exit(0), 1000).unref();
+        } else {
+          console.error("Successfully closed Equal Access Checker browser pool");
+        }
       } catch (closeError) {
         // Handle errors from the close() operation specifically
         const closeMsg = closeError instanceof Error ? closeError.message : String(closeError);

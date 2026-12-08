@@ -51,6 +51,23 @@ test("lazy browser installs are time-bounded", () => {
   );
 });
 
+test("the scheduled queue runs one time-bounded job per due issue", () => {
+  const workflow = readFileSync(new URL("../../.github/workflows/scheduled-scan-queue.yml", import.meta.url), "utf8");
+  assert.match(workflow, /issue_number:/, "manual dispatch must accept an issue number");
+  assert.match(workflow, /selectDueIssues/, "due-issue selection must use the tested module");
+  assert.match(workflow, /strategy:/, "due issues must run as a matrix");
+  assert.match(workflow, /matrix:\s*\n\s*issue: \$\{\{ fromJson\(needs\.prepare\.outputs\.matrix\) \}\}/);
+  assert.match(workflow, /max-parallel: 1/, "matrix jobs must not race their commits");
+  assert.match(workflow, /fail-fast: false/, "one failed issue must not skip the rest");
+  assert.match(workflow, /timeout-minutes: 150/, "each issue job needs its own ceiling");
+  assert.match(
+    workflow,
+    /timeout --signal=TERM --kill-after=30s 130m node scanner\/run-scan\.mjs/,
+    "the scan invocation needs a hard wrapper"
+  );
+});
+
+
 test("browser installs cannot hang the queue indefinitely", () => {
   const fs = readFileSync;
   const workflows = [

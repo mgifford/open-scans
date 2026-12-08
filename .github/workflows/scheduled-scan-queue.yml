@@ -1,6 +1,10 @@
 # This workflow scans ONLY issues with timed prefixes (WEEKLY:, MONTHLY:, QUARTERLY:, MONDAY:, etc.)
 # It runs daily at 00:15 UTC and can also be triggered manually.
 # Use this workflow for recurring scheduled scans, NOT for regular "SCAN:" issues.
+#
+# Each due issue runs in its own matrix job. That keeps one slow or hung scan
+# from cancelling the whole day's queue and bounds the job to 150 minutes
+# instead of relying on GitHub's 6-hour maximum.
 
 name: Scan Timed Issues (WEEKLY, MONTHLY, etc.)
 
@@ -8,22 +12,107 @@ on:
   schedule:
     - cron: "15 0 * * *"
   workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Run one timed issue now, even if it is not due today"
+        required: false
+        type: number
 
 permissions:
   contents: write
   issues: write
   models: read
 
+concurrency:
+  group: scheduled-scan-queue
+  cancel-in-progress: false
+
 jobs:
-  scan-timed-issues:
+  prepare:
+    name: Select due timed issues
     runs-on: ubuntu-latest
-    # Each scan is capped at 2h wall clock with a 15-minute write/report buffer
-    # and 100 URLs. This job may process several due issues; its own lifetime is
-    # bounded by GitHub's 6-hour maximum, not by one scan's 2-hour ceiling.
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      due_count: ${{ steps.due.outputs.due_count }}
+      matrix: ${{ steps.due.outputs.matrix }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Load open issues
+        run: |
+          mkdir -p .tmp
+          gh issue list --state open --limit 500 --json number,title,body,url,createdAt,author > .tmp/open-issues.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Select due timed issues
+        id: due
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+          import { selectDueIssues } from './scanner/select-due-issues.mjs';
+
+          const issues = JSON.parse(readFileSync('.tmp/open-issues.json', 'utf8'));
+          const manual = process.env.MANUAL_ISSUE_NUMBER ? Number(process.env.MANUAL_ISSUE_NUMBER) : null;
+          const due = selectDueIssues({ issues, now: new Date(), manualIssueNumber: manual });
+
+          writeFileSync('.tmp/due-issues.json', JSON.stringify(due, null, 2) + '\n', 'utf8');
+          writeFileSync('.tmp/due-issues.ndjson', due.map((item) => JSON.stringify(item)).join('\n') + (due.length ? '\n' : ''), 'utf8');
+
+          appendFileSync(process.env.GITHUB_OUTPUT, `due_count=${due.length}\n`, 'utf8');
+          appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${JSON.stringify(due)}\n`, 'utf8');
+
+          if (due.length === 0) {
+            console.log('[INFO] No timed issues are due today.');
+            console.log('');
+            console.log('This workflow only processes issues with timed prefixes:');
+            console.log('  - WEEKLY: (runs on the same day of the week the issue was created)');
+            console.log('  - MONTHLY: (runs on 1st of each month)');
+            console.log('  - QUARTERLY: (runs on Jan 1, Apr 1, Jul 1, Oct 1)');
+            console.log('  - MONDAY:, TUESDAY:, WEDNESDAY:, THURSDAY:, FRIDAY:, SATURDAY:, SUNDAY:');
+            console.log('');
+            console.log('To scan regular "SCAN:" issues, use the "Scan All Open SCAN Issues" workflow instead.');
+          } else {
+            console.log(`[SUCCESS] Found ${due.length} timed issue(s) due${manual ? ' (manual override)' : ''}:`);
+            for (const item of due) {
+              console.log(`  - Issue #${item.number}: ${item.title}`);
+            }
+          }
+          NODE
+        env:
+          MANUAL_ISSUE_NUMBER: ${{ github.event.inputs.issue_number || '' }}
+
+  scan:
+    name: Scan issue #${{ matrix.issue.number }}
+    needs: prepare
+    if: needs.prepare.outputs.due_count != '0'
+    runs-on: ubuntu-latest
+    # One scan is capped at 2h wall clock with a 15-minute write/report buffer.
+    # The job also includes setup and report generation; 150 minutes leaves
+    # room for those without reaching GitHub's 6-hour job ceiling.
+    timeout-minutes: 150
+    permissions:
+      contents: write
+      issues: write
+      models: read
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        issue: ${{ fromJson(needs.prepare.outputs.matrix) }}
     env:
       TOTAL_SCAN_TIMEOUT_MS: "7200000"
       TOTAL_SCAN_TIMEOUT_BUFFER_MS: "900000"
       MAX_URLS_PER_SCAN: "100"
+      ISSUE_JSON: ${{ toJson(matrix.issue) }}
 
     steps:
       - name: Checkout repository
@@ -41,7 +130,7 @@ jobs:
 
       - name: Install Chromium for Playwright tests
         # ALFA always needs chromium; firefox/webkit are installed lazily,
-        # only for due issues that request one (see "Process due issue scans").
+        # only for due issues that request one (see "Install requested browsers").
         timeout-minutes: 20
         env:
           PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "120000"
@@ -59,170 +148,66 @@ jobs:
       - name: Run Playwright accessibility unit tests
         run: npm run test:playwright
 
-      - name: Load open issues
+      - name: Persist issue event
         run: |
           mkdir -p .tmp
-          gh issue list --state open --limit 500 --json number,title,body,url,createdAt,author > .tmp/open-issues.json
-        env:
-          GH_TOKEN: ${{ github.token }}
-
-      - name: Select due timed issues
-        id: due
-        run: |
+          printf '%s' "$ISSUE_JSON" > .tmp/issue-row.json
           node --input-type=module <<'NODE'
-          import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+          import { readFileSync, writeFileSync } from 'node:fs';
 
-          const now = new Date();
-          const day = now.getUTCDay();
-          const date = now.getUTCDate();
-          const month = now.getUTCMonth();
-
-          const weekdayMatches = {
-            MONDAY: day === 1,
-            MONDAYS: day === 1,
-            TUESDAY: day === 2,
-            TUESDAYS: day === 2,
-            WEDNESDAY: day === 3,
-            WEDNESDAYS: day === 3,
-            THURSDAY: day === 4,
-            THURSDAYS: day === 4,
-            FRIDAY: day === 5,
-            FRIDAYS: day === 5,
-            SATURDAY: day === 6,
-            SATURDAYS: day === 6,
-            SUNDAY: day === 0,
-            SUNDAYS: day === 0
-          };
-
-          const isQuarterStartMonth = month === 0 || month === 3 || month === 6 || month === 9;
-
-          const isDueToday = (prefix, issue) => {
-            if (prefix === 'WEEKLY') {
-              // Run on the same day of the week the issue was originally created
-              const createdDay = new Date(issue.createdAt).getUTCDay();
-              return day === createdDay;
-            }
-            if (prefix === 'MONTHLY') {
-              return date === 1;
-            }
-            if (prefix === 'QUARTERLY') {
-              return date === 1 && isQuarterStartMonth;
-            }
-            if (prefix in weekdayMatches) {
-              return weekdayMatches[prefix];
-            }
-            return false;
-          };
-
-          const parsePrefix = (title) => {
-            const match = String(title || '').match(/^\s*#?\s*(WEEKLY|MONTHLY|QUARTERLY|MONDAYS?|TUESDAYS?|WEDNESDAYS?|THURSDAYS?|FRIDAYS?|SATURDAYS?|SUNDAYS?):/i);
-            return match ? match[1].toUpperCase() : null;
-          };
-
-          const openIssues = JSON.parse(readFileSync('.tmp/open-issues.json', 'utf8'));
-          const due = [];
-
-          for (const issue of openIssues) {
-            const prefix = parsePrefix(issue.title);
-            if (!prefix) {
-              continue;
-            }
-            if (!isDueToday(prefix, issue)) {
-              continue;
-            }
-            due.push({
+          const issue = JSON.parse(readFileSync('.tmp/issue-row.json', 'utf8'));
+          const event = {
+            issue: {
               number: issue.number,
+              html_url: issue.url,
               title: issue.title,
-              body: issue.body || '',
-              url: issue.url,
-              createdAt: issue.createdAt,
-              author: issue.author,
-              triggerType: prefix
-            });
-          }
-
-          writeFileSync('.tmp/due-issues.json', JSON.stringify(due, null, 2) + '\n', 'utf8');
-          writeFileSync('.tmp/due-issues.ndjson', due.map((item) => JSON.stringify(item)).join('\n') + (due.length ? '\n' : ''), 'utf8');
-
-          appendFileSync(process.env.GITHUB_OUTPUT, `due_count=${due.length}\n`, 'utf8');
-          
-          if (due.length === 0) {
-            console.log('[INFO] No timed issues are due today.');
-            console.log('');
-            console.log('This workflow only processes issues with timed prefixes:');
-            console.log('  - WEEKLY: (runs on the same day of the week the issue was created)');
-            console.log('  - MONTHLY: (runs on 1st of each month)');
-            console.log('  - QUARTERLY: (runs on Jan 1, Apr 1, Jul 1, Oct 1)');
-            console.log('  - MONDAY:, TUESDAY:, WEDNESDAY:, THURSDAY:, FRIDAY:, SATURDAY:, SUNDAY:');
-            console.log('');
-            console.log('To scan regular "SCAN:" issues, use the "Scan All Open SCAN Issues" workflow instead.');
-          } else {
-            console.log(`[SUCCESS] Found ${due.length} timed issue(s) due today:`);
-            for (const item of due) {
-              console.log(`  - Issue #${item.number}: ${item.title}`);
+              created_at: issue.createdAt,
+              user: {
+                login: issue.author?.login ?? 'unknown'
+              },
+              body: issue.body ?? ''
             }
-          }
+          };
+
+          writeFileSync('.tmp/issue-event.json', JSON.stringify(event), 'utf8');
           NODE
 
-      - name: Process due issue scans
-        if: ${{ steps.due.outputs.due_count != '0' }}
+      - name: Install requested browsers
         run: |
-          set -euo pipefail
-          : > .tmp/scheduled-results.ndjson
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          import { browsersToInstall } from './scanner/browser-install.mjs';
+
+          // Use the scanner's parser. The issue form stores the browser as a
+          // `### Browser` section, and "random" is resolved per scan, so a
+          // random request needs both non-Chromium browsers installed.
+          const event = JSON.parse(readFileSync('.tmp/issue-event.json', 'utf8'));
+          const issue = event.issue ?? {};
+          const browsers = browsersToInstall(issue.body ?? '', issue.title ?? '');
+          writeFileSync('.tmp/requested-browsers.txt', browsers.join('\n') + (browsers.length ? '\n' : ''), 'utf8');
+          NODE
 
           : > .tmp/installed-browsers.txt
           echo "chromium" >> .tmp/installed-browsers.txt
+          while IFS= read -r requested_browser; do
+            [ -z "$requested_browser" ] && continue
+            if ! grep -qx "$requested_browser" .tmp/installed-browsers.txt; then
+              echo "Installing Playwright browser '$requested_browser'..."
+              PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=120000 timeout 20m npx playwright install --with-deps "$requested_browser"
+              echo "$requested_browser" >> .tmp/installed-browsers.txt
+            fi
+          done < .tmp/requested-browsers.txt
 
-          while IFS= read -r issue_json; do
-            [ -z "$issue_json" ] && continue
-            printf '%s\n' "$issue_json" > .tmp/issue-row.json
+      - name: Run issue scan
+        run: |
+          mkdir -p .scan-output
+          # The scanner's own 2h budget stops starting new URLs; this wrapper
+          # also covers a post-scan cleanup hang.
+          timeout --signal=TERM --kill-after=30s 130m node scanner/run-scan.mjs .tmp/issue-event.json .scan-output > .scan-output/meta.json
 
-            node --input-type=module <<'NODE'
-            import { readFileSync, writeFileSync } from 'node:fs';
-
-            const issue = JSON.parse(readFileSync('.tmp/issue-row.json', 'utf8'));
-            const event = {
-              issue: {
-                number: issue.number,
-                html_url: issue.url,
-                title: issue.title,
-                created_at: issue.createdAt,
-                user: {
-                  login: issue.author?.login ?? 'unknown'
-                },
-                body: issue.body ?? ''
-              }
-            };
-
-            writeFileSync('.tmp/issue-event.json', JSON.stringify(event), 'utf8');
-          NODE
-
-            node --input-type=module <<'NODE'
-            import { readFileSync, writeFileSync } from 'node:fs';
-            import { browsersToInstall } from './scanner/browser-install.mjs';
-
-            // Use the scanner's parser. The issue form stores the browser as a
-            // `### Browser` section, and "random" is resolved per scan, so a
-            // random request needs both non-Chromium browsers installed.
-            const event = JSON.parse(readFileSync('.tmp/issue-event.json', 'utf8'));
-            const issue = event.issue ?? {};
-            const browsers = browsersToInstall(issue.body ?? '', issue.title ?? '');
-            writeFileSync('.tmp/requested-browsers.txt', browsers.join('\n') + (browsers.length ? '\n' : ''), 'utf8');
-          NODE
-
-            while IFS= read -r requested_browser; do
-              [ -z "$requested_browser" ] && continue
-              if ! grep -qx "$requested_browser" .tmp/installed-browsers.txt; then
-                echo "Installing Playwright browser '$requested_browser'..."
-                PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=120000 timeout 20m npx playwright install --with-deps "$requested_browser"
-                echo "$requested_browser" >> .tmp/installed-browsers.txt
-              fi
-            done < .tmp/requested-browsers.txt
-
-            rm -rf .scan-output
-            mkdir -p .scan-output
-            node scanner/run-scan.mjs .tmp/issue-event.json .scan-output > .scan-output/meta.json
-
+      - name: Persist report and trends
+        run: |
+          : > .tmp/scheduled-results.ndjson
           node --input-type=module <<'NODE'
             import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
             import { analyseTrends, loadScanHistory, saveTrendsJson } from './scanner/analyse-trends.mjs';
@@ -298,14 +283,11 @@ jobs:
               scannedAt: meta.scannedAt || new Date().toISOString()
             }) + '\n', 'utf8');
           NODE
-          done < .tmp/due-issues.ndjson
 
       - name: Regenerate reports.html
-        if: ${{ steps.due.outputs.due_count != '0' }}
         run: node scanner/generate-reports-html.mjs
 
       - name: Commit and push report artifacts
-        if: ${{ steps.due.outputs.due_count != '0' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -313,7 +295,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No report changes to commit."
           else
-            git commit -m "chore(scan): process scheduled issue queue"
+            git commit -m "chore(scan): scheduled scan for issue #${{ matrix.issue.number }}"
 
             PUSH_SUCCESS=false
             for attempt in 1 2 3; do
@@ -354,8 +336,7 @@ jobs:
             fi
           fi
 
-      - name: Comment latest run on each timed issue
-        if: ${{ steps.due.outputs.due_count != '0' }}
+      - name: Comment latest run
         uses: actions/github-script@v8
         with:
           script: |
@@ -389,13 +370,13 @@ jobs:
                 `- Rejected URLs: ${item.rejectedCount}`,
                 ''
               ];
-              
+
               // Add recommendation if only 1 URL was scanned
               if (item.acceptedCount === 1) {
                 commentLines.push(`💡 **Only 1 URL was scanned.** Open Scans works best with multiple URLs. To generate a list of related URLs for a more thorough accessibility scan, try the [Top Task Finder](https://mgifford.github.io/top-task-finder/). You can edit this issue to add more URLs and reopen it to trigger a new scan.`);
                 commentLines.push('');
               }
-              
+
               commentLines.push(
                 `Latest report (Pages, HTML): ${pagesHtmlUrl}`,
                 `Latest report (Pages, Markdown): ${pagesMdUrl}`,
@@ -408,7 +389,7 @@ jobs:
                 '',
                 '_Issue remains open for future scheduled scans._'
               );
-              
+
               const body = commentLines.join('\n');
 
               await github.rest.issues.createComment({

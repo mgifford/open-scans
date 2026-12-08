@@ -28,6 +28,7 @@ The scanner has four layers of protection:
 | `PLAYWRIGHT_NAV_TIMEOUT_MS` | 30,000 (30s) | Playwright navigation |
 | `PLAYWRIGHT_LAUNCH_TIMEOUT_MS` | 30,000 (30s) | Browser launch |
 | `NETWORK_IDLE_TIMEOUT_MS` | 10,000 (10s) | Best-effort network-idle wait; never blocks the scan |
+| `SCANNER_CLEANUP_TIMEOUT_MS` | 30,000 (30s) | Best-effort Equal Access browser-pool close; a stuck close forces process exit |
 
 ## Why these defaults
 
@@ -92,12 +93,14 @@ env:
   PLAYWRIGHT_NAV_TIMEOUT_MS: "30000"
   PLAYWRIGHT_LAUNCH_TIMEOUT_MS: "30000"
   NETWORK_IDLE_TIMEOUT_MS: "10000"
+  SCANNER_CLEANUP_TIMEOUT_MS: "30000"
 ```
 
 `scan-request.yml`, `scan-issue-queue.yml` and `scheduled-scan-queue.yml` all set the
-two-hour scan ceiling, the 15-minute buffer and the 100-URL cap. The queue workflows scan
-multiple issues in one job; each scan is capped at two hours, while the job itself remains
-under GitHub's six-hour maximum.
+two-hour scan ceiling, the 15-minute buffer and the 100-URL cap. `scan-issue-queue.yml`
+scans multiple issues in one job. `scheduled-scan-queue.yml` runs one matrix job per due
+issue, with a 150-minute job timeout and a 130-minute wrapper around the scanner so a
+post-scan cleanup hang cannot hold the job until GitHub's six-hour maximum.
 
 ## Behaviour
 
@@ -133,6 +136,13 @@ When one URL exceeds `PER_URL_TIMEOUT_MS`:
 - that URL is aborted;
 - an error is recorded for it;
 - the scan continues with the next URL.
+
+### Cleanup timeout
+
+After the report is written, the scanner closes the Equal Access Checker browser pool. That
+close is best-effort: it is bounded by `SCANNER_CLEANUP_TIMEOUT_MS` (30s), and if it still
+has not returned the process exits about a second later. The report and stdout summary are
+already written, so a stuck browser process cannot hold the Actions job.
 
 ### Component cascade
 
