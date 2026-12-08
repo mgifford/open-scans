@@ -39,11 +39,31 @@ schemas or tests.
   config YAML parses; a Jekyll `exclude` simulation excludes `report.json`
   and keeps `report.html`/`report.md`/`report.csv`. Full `npm test` was not run
   because this checkout has no `node_modules`; CI must run it.
-- Follow-up, not in this change: the scheduled queue still has only GitHub's
-  6-hour job cap and commits/comments after all due issues. The Dec 6 #401 run
-  was cancelled at 6h. Split the queue into per-issue jobs (or commit after
-  each issue) and bound the post-scan cleanup. The three issue-triggered runs
-  (one SCAN job plus two skipped PERF jobs) are expected.
+- Follow-up: the scheduled queue is split into per-issue matrix jobs on
+  `fix/scheduled-queue-matrix`; see the next section. The three issue-triggered
+  runs (one SCAN job plus two skipped PERF jobs) are expected and still
+  unaddressed; the duplicate Pages deployment paths also remain.
+
+---
+
+### 2026-12-08 (queue): per-issue scheduled scans
+
+- `scanner/select-due-issues.mjs` now owns the timed-prefix/day matching
+  (WEEKLY, MONTHLY, QUARTERLY and weekday prefixes) and supports a manual
+  `issue_number` override. `tests/unit/select-due-issues.test.mjs` covers the
+  due-day rules, the #401 SUNDAY case and the manual override.
+- `scheduled-scan-queue.yml` is split into a `prepare` job and a `scan` matrix
+  job: `max-parallel: 1`, `fail-fast: false`, `timeout-minutes: 150`, one
+  commit/comment per issue. A `workflow_dispatch.issue_number` input runs a
+  timed issue on demand, so #401 no longer needs to wait for a Sunday.
+- The scanner invocation is wrapped in `timeout --signal=TERM --kill-after=30s
+  130m`; `scanner/with-timeout.mjs` and `SCANNER_CLEANUP_TIMEOUT_MS` (30s) bound
+  the Equal Access browser-pool close and force an exit if it hangs.
+- Verified locally: 138 focused tests pass (11 new queue/timeout tests plus
+  the existing guards); the workflow YAML parses. Full `npm test` runs in CI
+  because this checkout has no `node_modules`.
+- Not addressed: the three issue-triggered workflow runs and the duplicate
+  Pages deployment paths. Those are separate UX/architecture changes.
 
 ---
 
