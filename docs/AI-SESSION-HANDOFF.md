@@ -19,6 +19,38 @@ schemas or tests.
 
 ---
 
+### 2026-12-08 (report redesign): remediation-first Phase 1
+
+- Branch `feat/remediation-first-report`; PR pending. The report default order is
+  now overview → priority fixes → shared fixes → all findings → beyond AA →
+  changes/progress → human assessment → supporting evidence.
+- New `scanner/remediation-priority.mjs` (model 1.0.0) separates native severity
+  from provisional P0–P3 remediation priority, shows reasons, supports unknown
+  values and keeps AAA/best-practice out of AA failure claims.
+- New `scanner/remediation-view.mjs` renders the overview, priority cards,
+  shared-fix hypotheses, beyond-AA opportunities and manual-testing priorities.
+  `scanner/slug.mjs` shares the anchor slug helper.
+- `interactive-report.mjs` classifies challenge/error/non-HTML pages, excludes
+  them from priority/shared counts while retaining native evidence, and keeps the
+  old section anchors. For issue #461: 50 processed, 35 reliable, 13 challenge,
+  2 error; 48 native groups, 45 actionable (P0 5, P1 9, P2 24, P3 7), 32 shared
+  candidates.
+- `docs/REPORT-INFORMATION-ARCHITECTURE.md` records the audit, mapping,
+  priority model, reliability rules, measurements and next phases. Before/after
+  fixtures are in `docs/report-redesign/`; reproduce with
+  `node scripts/render-report-fixture.mjs`.
+- Measurements: HTML 1,493,043 → 1,524,934 bytes (+2.14%); DOM elements
+  12,665 → 13,115 (+3.55%); inline JS 109,022 → 109,700 bytes (+0.62%);
+  single-run generation 86.7 → 36.5 ms (not a benchmark).
+- Verified: 197 report-related tests pass; assessment and index tests pass.
+  Browser/assistive-technology, axe-core on the fixture, forced-colours/print
+  and task-based usability evaluation were not performed.
+- Next safe step: review the Phase 1 PR, then Phase 2 cross-engine remediation
+  grouping (merge link-name/SIA-R11 and image-alt/SIA-R2 without double-counting
+  distinct targets) before adding Markdown issue exports.
+
+---
+
 ### 2026-12-08: Pages payload and browser install resolution
 
 - Run 47884506031 was the branch-based **Pages deploy**, not the scan: the

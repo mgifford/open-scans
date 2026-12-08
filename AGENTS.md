@@ -56,6 +56,40 @@ browser; it is not part of `npm test`.
 See [docs/ASSESSMENT-ARCHITECTURE.md](docs/ASSESSMENT-ARCHITECTURE.md) and
 [docs/MANUAL-ASSESSMENT.md](docs/MANUAL-ASSESSMENT.md).
 
+### Remediation-First Report Rules
+
+The default HTML report is a remediation tool, not a technical-assessment dump.
+When changing `scanner/interactive-report.mjs`, `scanner/remediation-view.mjs`,
+`scanner/remediation-priority.mjs` or the report sections:
+
+1. **Keep the reading order.** Overview → priority fixes → shared fixes → all
+   findings → beyond AA → changes/progress → human assessment → supporting
+   evidence. Supporting evidence must not move above the remediation views.
+2. **Keep evidence available.** Do not delete native engine observations,
+   correlation, ACT mappings, pattern inventory, assessment coverage or
+   reproduction details. Move them into supporting evidence instead.
+3. **Preserve anchors.** Keep `#section-summary`, `#section-issues`,
+   `#section-replication`, `#manual-assessment`, `#assessment-coverage`,
+   `#multi-engine-evidence`, `#act-rule-coverage`, `#section-patterns`,
+   `#change-tracking-heading` and `#trend-heading` working. Add new anchors
+   rather than renaming old ones.
+4. **Native severity is not remediation priority.** Priority lives in
+   `scanner/remediation-priority.mjs`, is versioned and provisional, and must
+   show its reasons. A human assessment may override it, with provenance.
+5. **No scores or conformance claims.** Do not add an accessibility score,
+   compliance percentage, or a claim that automated testing establishes WCAG
+   conformance. Keep unknown values unknown; do not turn them into zero.
+6. **Treat AAA honestly.** AAA and best-practice findings are improvements, not
+   AA failures.
+7. **Exclude unreliable pages from remediation counts.** Challenge/error/
+   non-HTML pages stay in the evidence but must not become priority or shared
+   fix items. Classification needs more than a page title.
+8. **Test the report.** Run the report-related tests and regenerate the
+   before/after fixture with `node scripts/render-report-fixture.mjs`. Record
+   report bytes, DOM element count, JavaScript bytes and generation time in
+   `docs/REPORT-INFORMATION-ARCHITECTURE.md`. Do not claim browser or
+   assistive-technology verification unless it was actually performed.
+
 ### Security Best Practices (Public Data)
 
 Even though this project scans public URLs and publishes public reports, treat all code and workflow changes with security hygiene:

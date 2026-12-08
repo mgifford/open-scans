@@ -1,0 +1,325 @@
+/**
+ * Remediation-first report views (Phase 1).
+ *
+ * These functions render semantic HTML from the existing report data. They do
+ * not run scans, calculate evidence coverage, or mutate findings. The caller
+ * passes already-derived groups and metrics; all scanned/rule text is escaped
+ * before it reaches the document.
+ */
+
+import { PRIORITY_LABELS, PRIORITY_MODEL_VERSION } from "./remediation-priority.mjs";
+
+function pageCountText(group) {
+  const count = group.scope.distinctPageCount;
+  if (count === null) return "Unknown";
+  return `${count} page${count === 1 ? "" : "s"}`;
+}
+
+function wcagText(group) {
+  if (!group.standards.wcag.length) return "No verified WCAG mapping";
+  return `WCAG 2.2 ${group.standards.wcag
+    .slice(0, 3)
+    .map((item) => `${item.criterion} (${item.level || "level unknown"})`)
+    .join(", ")}`;
+}
+
+function rolesText(group) {
+  return group.responsibilities.displayNames.length
+    ? group.responsibilities.displayNames.join(", ")
+    : "Not established";
+}
+
+function sharedText(group) {
+  return group.sharedFix.status === "potential"
+    ? "Potential shared fix"
+    : "Not established";
+}
+
+function priorityBadge(group, esc) {
+  const level = group.priority.level;
+  return `<span class="priority-badge priority-${esc(level.toLowerCase())}">${esc(level)}</span>
+    <span class="priority-label">${esc(PRIORITY_LABELS[level] || group.priority.label)}</span>
+    <span class="provisional-status">Provisional</span>`;
+}
+
+/**
+ * @param {object} overview
+ * @param {string} overview.scanTitle
+ * @param {string|null} overview.siteUrl
+ * @param {string|null} overview.issueUrl
+ * @param {string|number|null} overview.issueNumber
+ * @param {string} overview.isoDate
+ * @param {string} overview.formattedDate
+ * @param {string} overview.targetLabel
+ * @param {number|null} overview.reliablePages
+ * @param {number|null} overview.acceptedPages
+ * @param {number|null} overview.notReliablePages
+ * @param {number|null} overview.priorityP0
+ * @param {number|null} overview.priorityP1
+ * @param {number|null} overview.sharedFixCount
+ * @param {string} overview.changesSummary
+ * @param {string} overview.reliabilityNoteHtml
+ * @param {Array<[string,string]>} overview.navEntries
+ * @param {string} overview.scanContextHtml
+ * @param {string} overview.modeSummaryHtml
+ * @param {string} overview.themeToggleHtml
+ * @param {(value: any) => string} esc
+ */
+export function renderOverviewHeader(overview, esc) {
+  const reliable = overview.reliablePages === null
+    ? "Unavailable"
+    : `${overview.reliablePages}${overview.acceptedPages !== null ? ` of ${overview.acceptedPages}` : ""}`;
+  const notReliable = overview.notReliablePages === null ? "Unknown" : String(overview.notReliablePages);
+  const p0 = overview.priorityP0 === null ? "Unavailable" : String(overview.priorityP0);
+  const p1 = overview.priorityP1 === null ? "Unavailable" : String(overview.priorityP1);
+  const shared = overview.sharedFixCount === null ? "Unavailable" : String(overview.sharedFixCount);
+  const site = overview.siteUrl
+    ? `<p class="report-site-url"><a href="${esc(overview.siteUrl)}" target="_blank" rel="noopener noreferrer">${esc(overview.siteUrl)}</a></p>`
+    : "";
+  const issue = overview.issueUrl
+    ? `<a href="${esc(overview.issueUrl)}" target="_blank" rel="noopener noreferrer">#${esc(overview.issueNumber ?? "unknown")}</a>`
+    : "Unavailable";
+
+  return `<header class="report-header">
+    <div class="report-header-main">
+      <p class="report-eyebrow">Open Scans accessibility report</p>
+      <h1>Accessibility findings: ${esc(overview.scanTitle)}</h1>
+      ${site}
+      <p class="report-metadata">
+        Scan date: <time datetime="${esc(overview.isoDate)}">${esc(overview.formattedDate)}</time>
+        · ${esc(overview.targetLabel)}
+      </p>
+
+      <dl class="scan-summary">
+        <div>
+          <dt>Pages reliably assessed</dt>
+          <dd>${reliable}</dd>
+        </div>
+        <div>
+          <dt>Potential task blockers</dt>
+          <dd>${p0}</dd>
+        </div>
+        <div>
+          <dt>Significant barriers</dt>
+          <dd>${p1}</dd>
+        </div>
+        <div>
+          <dt>Potential shared fixes</dt>
+          <dd>${shared}</dd>
+        </div>
+      </dl>
+
+      <p class="assessment-limitation" role="note">
+        Automated findings alone cannot establish accessibility or WCAG conformance.
+        <a href="#assessment-coverage">Understand assessment coverage</a>.
+      </p>
+
+      <p class="changes-summary">${overview.changesSummary}</p>
+      ${overview.reliabilityNoteHtml}
+
+      <nav class="toc" aria-labelledby="toc-heading">
+        <h2 id="toc-heading">Report sections</h2>
+        <ul>
+          ${overview.navEntries.map(([href, label]) => `<li><a href="${esc(href)}">${esc(label)}</a></li>`).join("\n          ")}
+        </ul>
+      </nav>
+    </div>
+    ${overview.themeToggleHtml}
+  </header>
+
+  <details class="scan-details">
+    <summary>Scan details and context</summary>
+    <div class="meta">
+      <span><strong>Issue:</strong> ${issue}</span>
+      <span><strong>Scan date:</strong> ${esc(overview.formattedDate)}</span>
+      <span><strong>Pages not reliably assessed:</strong> ${esc(notReliable)}</span>
+      ${overview.scanContextHtml}
+    </div>
+    ${overview.modeSummaryHtml}
+  </details>`;
+}
+
+/**
+ * @param {object[]} groups Selected priority groups
+ * @param {{totalCount: number, limit: number}} options
+ * @param {(value: any) => string} esc
+ */
+export function renderPriorityFixes(groups, { totalCount = 0, limit = 5 } = {}, esc) {
+  if (!groups.length) {
+    return `<section id="priority-fixes" class="remediation-workspace" aria-labelledby="priority-fixes-heading">
+      <h2 id="priority-fixes-heading" class="section-heading" tabindex="-1">Start here: priority fixes</h2>
+      <p class="empty-state"><strong>No reliable automated findings were available for a priority list.</strong>
+      This is not evidence that the site is accessible. Review the assessment coverage and manual
+      testing guidance below before drawing conclusions.</p>
+    </section>`;
+  }
+
+  const items = groups.map((group) => {
+    const titleId = `priority-title-${group.id}`;
+    return `<article class="priority-fix" id="${esc(group.id)}" aria-labelledby="${esc(titleId)}">
+      <header class="priority-fix-header">
+        <p class="priority-line">${priorityBadge(group, esc)}</p>
+        <h3 id="${esc(titleId)}"><a href="#${esc(group.ruleAnchor)}">${esc(group.actionTitle)}</a></h3>
+        <p class="technical-title">${esc(group.technicalTitle)}</p>
+      </header>
+      <p class="user-impact">${esc(group.userImpact.description)}</p>
+      <dl class="finding-summary">
+        <div><dt>Affected pages</dt><dd>${esc(pageCountText(group))}</dd></div>
+        <div><dt>Primary responsibility</dt><dd>${esc(rolesText(group))}</dd></div>
+        <div><dt>Standard</dt><dd>${esc(wcagText(group))}</dd></div>
+        <div><dt>Shared fix</dt><dd>${esc(sharedText(group))}</dd></div>
+      </dl>
+      <p class="priority-reasons"><strong>Why this priority:</strong> ${esc(group.priority.reasons.join("; "))}.</p>
+      <details class="fix-guidance">
+        <summary>Recommended fix and verification</summary>
+        <p>${esc(group.remediation.recommendation)}</p>
+        <p class="data-note">Generic rule guidance; adapt it to the implementation and verify it in context.</p>
+        ${group.remediation.verificationSteps.length ? `<h4>Verify the fix</h4><ol>${group.remediation.verificationSteps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol>` : ""}
+      </details>
+      <p class="finding-actions"><a href="#${esc(group.ruleAnchor)}">Supporting evidence for this finding</a></p>
+    </article>`;
+  }).join("\n");
+
+  return `<section id="priority-fixes" class="remediation-workspace" aria-labelledby="priority-fixes-heading">
+    <h2 id="priority-fixes-heading" class="section-heading" tabindex="-1">
+      Start here: priority fixes
+      <a href="#priority-fixes" class="anchor-link" aria-label="Link to Priority fixes section"><span aria-hidden="true">#</span></a>
+    </h2>
+    <p class="section-intro">
+      The first ${groups.length} of ${totalCount} actionable remediation groups, ordered by a
+      provisional priority model. This is a starting point, not a conformance verdict.
+    </p>
+    ${items}
+    <p class="finding-actions"><a href="#issues">See all ${totalCount} actionable remediation groups</a>. Native evidence, including findings from unreliable pages, remains in All findings.</p>
+    ${renderPriorityModel(esc)}
+  </section>`;
+}
+
+export function renderPriorityModel(esc) {
+  return `<details class="priority-model" id="priority-model">
+    <summary>How these priorities are assigned (model ${esc(PRIORITY_MODEL_VERSION)})</summary>
+    <p>Recommended priority is separate from native engine severity. Model ${esc(PRIORITY_MODEL_VERSION)}
+    is provisional, rule-based and explainable. It considers:</p>
+    <ul>
+      <li>whether native rule metadata marks a potential task-blocking pattern;</li>
+      <li>the mapped WCAG level (A, AA, AAA or best practice);</li>
+      <li>whether the rule directly affects an interactive control or navigation;</li>
+      <li>the number of distinct affected pages, used as a tie-breaker rather than the main factor.</li>
+    </ul>
+    <p><strong>P0</strong> potential task blocker; <strong>P1</strong> significant barrier;
+    <strong>P2</strong> planned remediation; <strong>P3</strong> additional improvement.
+    AAA and best-practice findings are opportunities, not AA failures. A human assessment can
+    override any recommendation, with provenance. No automated finding is a verified defect.</p>
+  </details>`;
+}
+
+/**
+ * @param {object[]} groups Shared-fix candidates
+ * @param {{limit: number, hasPatternInventory: boolean}} options
+ * @param {(value: any) => string} esc
+ */
+export function renderSharedFixes(groups, { limit = 5, hasPatternInventory = false } = {}, esc) {
+  const inventoryLink = hasPatternInventory
+    ? `<p><a href="#section-patterns">Review the detailed pattern and container inventory</a>.</p>`
+    : `<p class="data-note">A detailed pattern and container inventory was not included in this report profile.</p>`;
+
+  if (!groups.length) {
+    return `<section id="shared-fixes" class="remediation-workspace" aria-labelledby="shared-fixes-heading">
+      <h2 id="shared-fixes-heading" class="section-heading" tabindex="-1">Fix once, improve many pages</h2>
+      <p class="empty-state">No repeated finding pattern was identified in this scan.
+      That does not prove there is no shared component, template or design-token problem.</p>
+      ${inventoryLink}
+    </section>`;
+  }
+
+  const items = groups.map((group) => `<article class="shared-fix">
+    <h3>Investigate ${esc(group.actionTitle)} across ${esc(pageCountText(group))}</h3>
+    <p>${esc(group.userImpact.description)}</p>
+    <dl class="finding-summary">
+      <div><dt>Detected patterns</dt><dd>${group.sharedFix.candidates.length ? esc(group.sharedFix.candidates.join(", ")) : "No pattern identifier recorded"}</dd></div>
+      <div><dt>Likely responsibility</dt><dd>${esc(rolesText(group))}</dd></div>
+      <div><dt>Evidence status</dt><dd>Potential shared component problem; not verified.</dd></div>
+    </dl>
+    <p><a href="#${esc(group.ruleAnchor)}">See representative evidence</a> · <a href="#issues">All affected findings</a></p>
+  </article>`).join("\n");
+
+  return `<section id="shared-fixes" class="remediation-workspace" aria-labelledby="shared-fixes-heading">
+    <h2 id="shared-fixes-heading" class="section-heading" tabindex="-1">
+      Fix once, improve many pages
+      <a href="#shared-fixes" class="anchor-link" aria-label="Link to Shared component fixes section"><span aria-hidden="true">#</span></a>
+    </h2>
+    <p class="section-intro">
+      These are hypotheses from repeated native findings across distinct pages, not verified
+      common source-code defects. Use them to decide what to investigate together.
+    </p>
+    ${items}
+    ${inventoryLink}
+  </section>`;
+}
+
+/**
+ * @param {object[]} groups AAA/best-practice groups
+ * @param {{limit: number}} options
+ * @param {(value: any) => string} esc
+ */
+export function renderBeyondAa(groups, { limit = 5 } = {}, esc) {
+  if (!groups.length) {
+    return `<section id="improvements" class="remediation-workspace" aria-labelledby="improvements-heading">
+      <h2 id="improvements-heading" class="section-heading" tabindex="-1">Beyond WCAG 2.2 AA</h2>
+      <p class="empty-state">No AAA or best-practice findings were detected by the automated engines.
+      Automated coverage of AAA is limited, so this is not a claim that AAA is met.</p>
+    </section>`;
+  }
+
+  const items = groups.map((group) => `<article class="improvement">
+    <h3><a href="#${esc(group.ruleAnchor)}">${esc(group.actionTitle)}</a></h3>
+    <p class="improvement-meta">${esc(wcagText(group))} · ${esc(pageCountText(group))} · ${esc(rolesText(group))}</p>
+    <p>${esc(group.userImpact.description)}</p>
+  </article>`).join("\n");
+
+  return `<section id="improvements" class="remediation-workspace" aria-labelledby="improvements-heading">
+    <h2 id="improvements-heading" class="section-heading" tabindex="-1">
+      Beyond WCAG 2.2 AA
+      <a href="#improvements" class="anchor-link" aria-label="Link to Beyond AA section"><span aria-hidden="true">#</span></a>
+    </h2>
+    <p class="section-intro">
+      High-impact AAA and best-practice opportunities. These are not AA conformance failures;
+      automated evidence cannot establish that an AAA criterion is met or failed in general.
+    </p>
+    ${items}
+  </section>`;
+}
+
+/**
+ * @param {Array<{label: string, rules: string[], pages: number|null, recommendation: string, anchor: string}>} priorities
+ * @param {(value: any) => string} esc
+ */
+export function renderManualPriorities(priorities, esc) {
+  if (!priorities.length) {
+    return `<div class="manual-priorities">
+      <h3>What should I test manually next?</h3>
+      <p>No category-specific manual-testing priority could be derived from the automated findings.
+      Use the guided procedures below; automation alone cannot establish conformance.</p>
+    </div>`;
+  }
+
+  const rows = priorities.map((item) => `<tr>
+    <th scope="row">${esc(item.label)}<br><span class="data-note">${esc(item.rules.slice(0, 3).join(", "))}</span></th>
+    <td>${esc(item.recommendation)}</td>
+    <td>${item.pages === null ? "Unknown" : esc(`${item.pages} page${item.pages === 1 ? "" : "s"}`)}</td>
+    <td><a href="${esc(item.anchor)}">Open procedure</a></td>
+  </tr>`).join("\n");
+
+  return `<div class="manual-priorities">
+    <h3>What should I test manually next?</h3>
+    <p>These priorities are derived from components and rules observed in this scan. They are not a
+    substitute for a full manual assessment.</p>
+    <div class="table-wrapper" role="region" aria-label="Recommended manual testing priorities" tabindex="0">
+      <table>
+        <caption>Manual testing priorities derived from the automated findings</caption>
+        <thead><tr><th scope="col">Observed pattern</th><th scope="col">Recommended assessment</th><th scope="col">Affected pages</th><th scope="col">Procedure</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  </div>`;
+}

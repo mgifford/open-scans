@@ -170,7 +170,7 @@ test("generateInteractiveHtml includes anchor link for Summary section", () => {
     "Should have an anchor link to #section-summary"
   );
   assert.ok(
-    html.includes('aria-label="Link to Summary section"'),
+    html.includes('aria-label="Link to Assessment summary section"'),
     "Anchor link should have a descriptive aria-label"
   );
 });
@@ -186,7 +186,7 @@ test("generateInteractiveHtml includes anchor link for Issues section", () => {
     "Should have an anchor link to #section-issues"
   );
   assert.ok(
-    html.includes('aria-label="Link to Issues section"'),
+    html.includes('aria-label="Link to All findings section"'),
     "Anchor link should have a descriptive aria-label"
   );
 });
@@ -1803,10 +1803,12 @@ test("table of contents links resolve to real sections", () => {
     assert.ok(html.includes(`id="${id}"`), `ToC link #${id} must resolve to an element id`);
   }
   assert.ok(hrefs.includes("section-summary"));
-  assert.ok(hrefs.includes("section-issues"));
+  assert.ok(hrefs.includes("issues"));
+  assert.ok(hrefs.includes("priority-fixes"));
+  assert.ok(hrefs.includes("supporting-evidence"));
 });
 
-test("summary precedes the evidence sections", () => {
+test("remediation views precede supporting evidence", () => {
   const correlation = {
     counts: {
       rawObservations: 0, correlatedIssues: 0, verifiedEquivalentFindings: 0,
@@ -1825,7 +1827,11 @@ test("summary precedes the evidence sections", () => {
     observations: { observations: [] },
     actCoverage
   });
-  assert.ok(html.indexOf('id="section-summary"') < html.indexOf('id="multi-engine-evidence"'));
+  assert.ok(html.indexOf('id="priority-fixes"') < html.indexOf('id="issues"'));
+  assert.ok(html.indexOf('id="issues"') < html.indexOf('id="changes"'));
+  assert.ok(html.indexOf('id="changes"') < html.indexOf('id="human-assessment"'));
+  assert.ok(html.indexOf('id="human-assessment"') < html.indexOf('id="supporting-evidence"'));
+  assert.ok(html.indexOf('id="supporting-evidence"') < html.indexOf('id="multi-engine-evidence"'));
   assert.ok(html.indexOf('id="multi-engine-evidence"') < html.indexOf('id="act-rule-coverage"'));
-  assert.ok(html.indexOf('id="act-rule-coverage"') < html.indexOf('id="section-issues"'));
+  assert.ok(html.indexOf('id="supporting-evidence"') < html.indexOf('id="section-summary"'));
 });
