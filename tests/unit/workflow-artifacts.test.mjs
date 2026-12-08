@@ -27,6 +27,30 @@ test("ACT laboratory summarises from report.json, not run-scan stdout", () => {
   assert.doesNotMatch(workflow, /summarise\.mjs[\s\S]{0,200}meta\.json/, "summarise must not read the stdout summary");
 });
 
+test("browser installs follow the scanner parser, not a duplicate regex", () => {
+  for (const relative of [
+    "../../.github/workflows/scan-request.yml",
+    "../../.github/workflows/scheduled-scan-queue.yml"
+  ]) {
+    const workflow = readFileSync(new URL(relative, import.meta.url), "utf8");
+    assert.match(workflow, /browsersToInstall/, `${relative} must use the shared browser helper`);
+    assert.doesNotMatch(
+      workflow,
+      /const bodyMatch = body\.match/,
+      `${relative} must not guess the browser with an inline regex`
+    );
+  }
+});
+
+test("lazy browser installs are time-bounded", () => {
+  const workflow = readFileSync(new URL("../../.github/workflows/scheduled-scan-queue.yml", import.meta.url), "utf8");
+  assert.match(
+    workflow,
+    /PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=120000 timeout 20m npx playwright install/,
+    "the per-issue install must be bounded like the top-level install"
+  );
+});
+
 test("browser installs cannot hang the queue indefinitely", () => {
   const fs = readFileSync;
   const workflows = [

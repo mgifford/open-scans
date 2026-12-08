@@ -236,6 +236,24 @@ export function computeStats(reports) {
 }
 
 /**
+ * Return the GitHub blob URL for a report's JSON evidence, or null when the
+ * report has no GitHub URL.
+ *
+ * The JSON sidecars are excluded from the Pages artifact (see _config.yml), so
+ * the index must link to the repository copy instead of a relative path that
+ * would 404 on the published site.
+ *
+ * @param {string} issueUrl - Report issue or run URL
+ * @param {string} reportPath - Report directory relative to the repository root
+ * @returns {string|null}
+ */
+export function resolveReportJsonUrl(issueUrl, reportPath) {
+  const match = String(issueUrl ?? '').match(/^(https:\/\/github\.com\/[^/]+\/[^/]+)(?:\/|$)/);
+  if (!match) return null;
+  return `${match[1]}/blob/main/${reportPath}/report.json`;
+}
+
+/**
  * Generate HTML table rows for reports
  * @param {Array<{path: string, data: object}>} reports
  * @returns {string} HTML table rows
@@ -244,6 +262,7 @@ export function generateTableRows(reports) {
   return reports.map(({ path, data }) => {
     const scannedDate = new Date(data.scannedAt);
     const scanContextSummary = formatReportScanContext(data.scanContext);
+    const jsonHref = resolveReportJsonUrl(data.issueUrl, path);
     const formattedDate = scannedDate.toLocaleString('en-US', {
       year: 'numeric',
       month: 'numeric',
@@ -277,7 +296,7 @@ export function generateTableRows(reports) {
             <a href="${path}/report.md">Markdown</a>
             <a href="${path}/report.csv">CSV</a>
             <a href="${path}/report-overlap.md">Overlap</a>
-            <a href="${path}/report.json">JSON</a>
+            ${jsonHref ? `<a href="${escapeHtml(jsonHref)}">JSON</a>` : ''}
           </td>
         </tr>`;
   }).join('\n        ');

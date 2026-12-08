@@ -44,30 +44,26 @@ jobs:
 
       - name: Resolve requested browser
         # ALFA always needs chromium (it drives its own Puppeteer browser,
-        # independent of the issue's Browser: directive), so chromium is
-        # installed unconditionally below. Firefox/webkit each add many apt
-        # packages and can exceed 10 minutes on a slow mirror, so only
-        # install one of them in addition when the issue actually asks for it.
+        # independent of the issue's Browser section), so chromium is installed
+        # unconditionally below. Firefox/WebKit each add many apt packages and
+        # can exceed 10 minutes on a slow mirror, so install the extra browsers
+        # only when the request needs them.
+        #
+        # Use the scanner's parser, not an inline `Browser:` regex: the issue
+        # form stores this as a `### Browser` section, and "random" is resolved
+        # per scan. A request for "random" must install both non-Chromium
+        # browsers because the scanner can pick either one.
         id: browser
         run: |
           node --input-type=module <<'NODE'
-          import { appendFileSync } from 'node:fs';
+          import { appendFileSync, readFileSync } from 'node:fs';
+          import { browsersToInstall } from './scanner/browser-install.mjs';
 
-          const title = String(process.env.ISSUE_TITLE || '');
-          const body = String(process.env.ISSUE_BODY || '');
-          const bodyMatch = body.match(/(?:^|\n)Browser:\s*(chromium|firefox|webkit|random)\s*$/im);
-          const titleMatch = title.match(/\bBROWSER:\s*(chromium|firefox|webkit|random)\b/i);
-          let browser = (bodyMatch?.[1] || titleMatch?.[1] || 'chromium').toLowerCase();
-          if (browser === 'random') {
-            browser = ['chromium', 'firefox', 'webkit'][Math.floor(Math.random() * 3)];
-          }
-
-          const extra = browser === 'chromium' ? '' : browser;
-          appendFileSync(process.env.GITHUB_OUTPUT, `extra=${extra}\n`, 'utf8');
+          const event = JSON.parse(readFileSync('.tmp/issue-event.json', 'utf8'));
+          const issue = event.issue ?? {};
+          const extra = browsersToInstall(issue.body ?? '', issue.title ?? '');
+          appendFileSync(process.env.GITHUB_OUTPUT, `extra=${extra.join(' ')}\n`, 'utf8');
           NODE
-        env:
-          ISSUE_TITLE: ${{ github.event.issue.title }}
-          ISSUE_BODY: ${{ github.event.issue.body }}
 
       - name: Install Chromium for Playwright tests
         timeout-minutes: 20
@@ -316,7 +312,6 @@ jobs:
             const blobUrl = `https://github.com/${owner}/${repo}/blob/main/${markdownPath}`;
             const csvBlobUrl = `https://github.com/${owner}/${repo}/blob/main/${csvPath}`;
             const patternsCsvBlobUrl = `https://github.com/${owner}/${repo}/blob/main/${patternsCsvPath}`;
-            const accessibilityContextPagesUrl = `https://${owner}.github.io/${repo}/${accessibilityContextPath}`;
             const accessibilityContextBlobUrl = `https://github.com/${owner}/${repo}/blob/main/${accessibilityContextPath}`;
             const overlapBlobUrl = `https://github.com/${owner}/${repo}/blob/main/${overlapMarkdownPath}`;
 
@@ -362,8 +357,7 @@ jobs:
             );
             if (fs.existsSync(accessibilityContextPath)) {
               body.push(
-                `Accessibility context (Pages): ${accessibilityContextPagesUrl}`,
-                `Accessibility context fallback (GitHub): ${accessibilityContextBlobUrl}`
+                `Accessibility context (GitHub): ${accessibilityContextBlobUrl}`
               );
             }
             body.push(

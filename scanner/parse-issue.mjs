@@ -209,6 +209,29 @@ function extractBodyScanContext(body) {
 }
 
 /**
+ * Return the browser requested by an issue without resolving "random".
+ *
+ * The scanner resolves "random" to a concrete browser when it parses the scan
+ * request. Workflows that need to install browsers must make the same decision
+ * with the same parser, but a second random choice would diverge. They should
+ * use this function to read the raw request and install every browser the
+ * request can resolve to.
+ *
+ * @param {string} body - Issue body
+ * @param {string} [title] - Issue title
+ * @returns {"chromium"|"firefox"|"webkit"|"random"|null}
+ */
+export function extractRequestedBrowser(body, title = "") {
+  const bodyScanContext = extractBodyScanContext(body ?? "");
+  const titleInfo = extractScanTitle(title ?? "");
+  const raw = bodyScanContext.browser ?? titleInfo.browser ?? null;
+  if (String(raw ?? "").trim().toLowerCase() === "random") {
+    return "random";
+  }
+  return normalizeBrowser(raw);
+}
+
+/**
  * Parse a page/URL count from a text like "Page: 50" or "Pages: 20".
  * Used when the issue body specifies how many URLs to discover via crawling.
  * @param {string} text - Text to search (typically the URLs section content)

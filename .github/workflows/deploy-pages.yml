@@ -40,10 +40,23 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      # Keep the artifact under GitHub Pages' 1 GB / 10-minute limits. The
+      # branch-based Pages build applies the same exclusions via _config.yml.
+      - name: Stage published site
+        run: |
+          mkdir -p .pages-site
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.pages-site' \
+            --exclude='node_modules' \
+            --exclude='reports/**/*.json' \
+            --exclude='reports/**/*.json.gz' \
+            ./ .pages-site/
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '.pages-site'
 
       - name: Deploy to GitHub Pages
         id: deployment

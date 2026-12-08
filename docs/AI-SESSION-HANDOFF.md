@@ -1,6 +1,6 @@
 # AI session handoff and learnings
 
-**Last updated:** 2026-12-05
+**Last updated:** 2026-12-08
 **Open Scans checkpoint:** `e79f3732` on `main` (PRs #439–#458 merged); Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
 assisted rerun. The collector cap is 100 pages. Archive stage 1 and the compact report
@@ -15,6 +15,35 @@ was verified, not the full requirement set.
 This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests.
+
+---
+
+### 2026-12-08: Pages payload and browser install resolution
+
+- Run 47884506031 was the branch-based **Pages deploy**, not the scan: the
+  scan succeeded and committed issue #461, but the deploy timed out after
+  10m25s. The tracked `reports/` payload is about 4 GB against GitHub Pages'
+  1 GB published-site limit and 10-minute deployment timeout.
+- `_config.yml` excludes `reports/**/*.json` and `reports/**/*.json.gz` from
+  the branch-based Jekyll build. `deploy-pages.yml` stages `.pages-site` with
+  the same exclusions instead of uploading the whole repository.
+- `reports.html` JSON links now point at the GitHub blob, and the
+  accessibility-context comment links point at GitHub, because those JSON
+  files are no longer published to Pages.
+- `scanner/browser-install.mjs` and `extractRequestedBrowser()` make the scan
+  workflows use the same parser as the scanner. A random request installs both
+  Firefox and WebKit; explicit issue-form values install that browser. The
+  per-issue install is bounded with `timeout 20m`.
+- Verified locally: 126 focused tests pass (browser-install, pages-payload,
+  workflow-artifacts, generate-reports-html, parse-issue); the workflow and
+  config YAML parses; a Jekyll `exclude` simulation excludes `report.json`
+  and keeps `report.html`/`report.md`/`report.csv`. Full `npm test` was not run
+  because this checkout has no `node_modules`; CI must run it.
+- Follow-up, not in this change: the scheduled queue still has only GitHub's
+  6-hour job cap and commits/comments after all due issues. The Dec 6 #401 run
+  was cancelled at 6h. Split the queue into per-issue jobs (or commit after
+  each issue) and bound the post-scan cleanup. The three issue-triggered runs
+  (one SCAN job plus two skipped PERF jobs) are expected.
 
 ---
 
