@@ -14,6 +14,7 @@ import {
   computeWeeklyStats,
   renderWeeklySvg,
   computeStats,
+  resolveReportJsonUrl,
 } from '../../scanner/generate-reports-html.mjs';
 
 describe('generate-reports-html', () => {
@@ -203,6 +204,45 @@ describe('generate-reports-html', () => {
       assert.ok(html.includes('/report.csv'), 'Should include CSV link');
       assert.ok(html.includes('/report-overlap.md'), 'Should include overlap report link');
       assert.ok(html.includes('/report.json'), 'Should include JSON link');
+      assert.ok(
+        html.includes('https://github.com/mgifford/open-scans/blob/main/reports/issues/issue-1/2026-02-21T16-37-55-764Z/report.json'),
+        'JSON link must point at the repository copy because report JSON is not published'
+      );
+      assert.ok(
+        !html.includes('href="reports/issues/issue-1/2026-02-21T16-37-55-764Z/report.json"'),
+        'JSON link must not be a relative Pages link'
+      );
+    });
+
+    it('should omit the JSON link when the report has no GitHub URL', () => {
+      const reports = [
+        {
+          path: 'reports/issues/issue-1/2026-02-21T16-37-55-764Z',
+          data: {
+            issueNumber: 1,
+            scanTitle: 'Local report',
+            scannedAt: '2026-02-21T16:37:55.764Z',
+            acceptedCount: 1,
+            alfaTotals: { passed: 0, failed: 0, cantTell: 0 },
+            axeTotals: { passed: 0, failed: 0, cantTell: 0 }
+          }
+        }
+      ];
+
+      const html = generateTableRows(reports);
+      assert.ok(!html.includes('/report.json'), 'No GitHub URL means no JSON link');
+    });
+
+    it('resolveReportJsonUrl builds a repository blob link', () => {
+      assert.equal(
+        resolveReportJsonUrl(
+          'https://github.com/mgifford/open-scans/issues/1',
+          'reports/issues/issue-1/2026-02-21T16-37-55-764Z'
+        ),
+        'https://github.com/mgifford/open-scans/blob/main/reports/issues/issue-1/2026-02-21T16-37-55-764Z/report.json'
+      );
+      assert.equal(resolveReportJsonUrl('', 'reports/issues/issue-1/2026-02-21T16-37-55-764Z'), null);
+      assert.equal(resolveReportJsonUrl('https://example.com/report', 'reports/issues/issue-1/x'), null);
     });
 
     it('should handle reports without axeTotals (old format)', () => {

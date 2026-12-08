@@ -199,26 +199,25 @@ jobs:
 
             node --input-type=module <<'NODE'
             import { readFileSync, writeFileSync } from 'node:fs';
+            import { browsersToInstall } from './scanner/browser-install.mjs';
 
-            const issue = JSON.parse(readFileSync('.tmp/issue-row.json', 'utf8'));
-            const title = String(issue.title || '');
-            const body = String(issue.body || '');
-            const bodyMatch = body.match(/(?:^|\n)Browser:\s*(chromium|firefox|webkit|random)\s*$/im);
-            const titleMatch = title.match(/\bBROWSER:\s*(chromium|firefox|webkit|random)\b/i);
-            let browser = (bodyMatch?.[1] || titleMatch?.[1] || 'chromium').toLowerCase();
-            if (browser === 'random') {
-              browser = ['chromium', 'firefox', 'webkit'][Math.floor(Math.random() * 3)];
-            }
-
-            writeFileSync('.tmp/requested-browser.txt', browser, 'utf8');
+            // Use the scanner's parser. The issue form stores the browser as a
+            // `### Browser` section, and "random" is resolved per scan, so a
+            // random request needs both non-Chromium browsers installed.
+            const event = JSON.parse(readFileSync('.tmp/issue-event.json', 'utf8'));
+            const issue = event.issue ?? {};
+            const browsers = browsersToInstall(issue.body ?? '', issue.title ?? '');
+            writeFileSync('.tmp/requested-browsers.txt', browsers.join('\n') + (browsers.length ? '\n' : ''), 'utf8');
           NODE
 
-            requested_browser="$(cat .tmp/requested-browser.txt)"
-            if ! grep -qx "$requested_browser" .tmp/installed-browsers.txt; then
-              echo "Installing Playwright browser '$requested_browser'..."
-              npx playwright install --with-deps "$requested_browser"
-              echo "$requested_browser" >> .tmp/installed-browsers.txt
-            fi
+            while IFS= read -r requested_browser; do
+              [ -z "$requested_browser" ] && continue
+              if ! grep -qx "$requested_browser" .tmp/installed-browsers.txt; then
+                echo "Installing Playwright browser '$requested_browser'..."
+                PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=120000 timeout 20m npx playwright install --with-deps "$requested_browser"
+                echo "$requested_browser" >> .tmp/installed-browsers.txt
+              fi
+            done < .tmp/requested-browsers.txt
 
             rm -rf .scan-output
             mkdir -p .scan-output
@@ -377,10 +376,10 @@ jobs:
               const pagesHtmlUrl = `https://${owner}.github.io/${repo}/${item.htmlPath}`;
               const pagesCsvUrl = `https://${owner}.github.io/${repo}/${item.csvPath}`;
               const pagesPatternsCsvUrl = `https://${owner}.github.io/${repo}/${item.patternsCsvPath}`;
-              const pagesAccessibilityContextUrl = `https://${owner}.github.io/${repo}/${item.accessibilityContextPath}`;
               const pagesOverlapUrl = `https://${owner}.github.io/${repo}/${item.overlapMarkdownPath}`;
               const ghMdUrl = `https://github.com/${owner}/${repo}/blob/main/${item.markdownPath}`;
               const ghOverlapUrl = `https://github.com/${owner}/${repo}/blob/main/${item.overlapMarkdownPath}`;
+              const ghAccessibilityContextUrl = `https://github.com/${owner}/${repo}/blob/main/${item.accessibilityContextPath}`;
 
               const commentLines = [
                 `Scheduled scan complete for **${item.scanTitle}** (${item.triggerType}).`,
@@ -402,7 +401,7 @@ jobs:
                 `Latest report (Pages, Markdown): ${pagesMdUrl}`,
                 `Latest CSV (Pages): ${pagesCsvUrl}`,
                 `Latest patterns CSV (Pages): ${pagesPatternsCsvUrl}`,
-                ...(item.accessibilityContextPath ? [`Latest accessibility context (Pages): ${pagesAccessibilityContextUrl}`] : []),
+                ...(item.accessibilityContextPath ? [`Latest accessibility context (GitHub): ${ghAccessibilityContextUrl}`] : []),
                 `Scanner overlap report (Pages): ${pagesOverlapUrl}`,
                 `Fallback (GitHub): ${ghMdUrl}`,
                 `Overlap fallback (GitHub): ${ghOverlapUrl}`,

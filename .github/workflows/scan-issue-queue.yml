@@ -402,7 +402,6 @@ jobs:
                 const pagesUrl = `https://${owner}.github.io/${repo}/${encodedHtmlPath}`;
                 const csvPagesUrl = `https://${owner}.github.io/${repo}/${encodedCsvPath}`;
                 const patternsCsvPagesUrl = `https://${owner}.github.io/${repo}/${encodedPatternsCsvPath}`;
-                const accessibilityContextPagesUrl = `https://${owner}.github.io/${repo}/${encodedAccessibilityContextPath}`;
                 const blobUrl = `https://github.com/${owner}/${repo}/blob/${encodeURIComponent(defaultBranch)}/${encodedMarkdownPath}`;
                 const csvBlobUrl = `https://github.com/${owner}/${repo}/blob/${encodeURIComponent(defaultBranch)}/${encodedCsvPath}`;
                 const patternsCsvBlobUrl = `https://github.com/${owner}/${repo}/blob/${encodeURIComponent(defaultBranch)}/${encodedPatternsCsvPath}`;
@@ -442,8 +441,7 @@ jobs:
                 );
                 if (fs.existsSync(accessibilityContextPath)) {
                   body.push(
-                    `Accessibility context (Pages): ${accessibilityContextPagesUrl}`,
-                    `Accessibility context fallback (GitHub): ${accessibilityContextBlobUrl}`
+                    `Accessibility context (GitHub): ${accessibilityContextBlobUrl}`
                   );
                 }
                 

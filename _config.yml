@@ -1,0 +1,22 @@
+# GitHub Pages build configuration.
+#
+# The generated reports under reports/issues/ are evidence, but their JSON
+# sidecars are large: report.json alone is roughly 3 GB across the tree, and
+# the total reports/ payload is over 4 GB. The published HTML, Markdown and CSV
+# reports do not read those JSON files at runtime, so keep them in Git (and the
+# report archive) while excluding them from the Pages artifact. This keeps the
+# site under GitHub Pages' 1 GB published-site limit and its 10-minute
+# deployment timeout.
+#
+# The custom workflow in .github/workflows/deploy-pages.yml applies the same
+# exclusions when it stages .pages-site.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - reports/**/*.json
+  - reports/**/*.json.gz
