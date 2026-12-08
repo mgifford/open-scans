@@ -180,10 +180,10 @@ The fixture rebuilds the page counts that the compact `report.json` loses when
 
 | Measure | Before | After | Change |
 | :--- | ---: | ---: | ---: |
-| HTML bytes | 1,493,043 | 1,524,934 | +31,891 (+2.14%) |
-| DOM elements | 12,665 | 13,115 | +450 (+3.55%) |
+| HTML bytes | 1,493,043 | 1,525,082 | +32,039 (+2.15%) |
+| DOM elements | 12,665 | 13,119 | +454 (+3.58%) |
 | Inline JavaScript bytes | 109,022 | 109,700 | +678 (+0.62%) |
-| Fixture generation time (single run) | 86.7 ms | 36.5 ms | not a benchmark |
+| Fixture generation time (single run) | 86.7 ms | 36.9 ms | not a benchmark |
 
 The report remains a single static HTML file. No client framework, report API
 or extra scan step was added. Generation time is reported for transparency, not

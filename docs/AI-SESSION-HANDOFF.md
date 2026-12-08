@@ -39,9 +39,9 @@ schemas or tests.
   priority model, reliability rules, measurements and next phases. Before/after
   fixtures are in `docs/report-redesign/`; reproduce with
   `node scripts/render-report-fixture.mjs`.
-- Measurements: HTML 1,493,043 → 1,524,934 bytes (+2.14%); DOM elements
-  12,665 → 13,115 (+3.55%); inline JS 109,022 → 109,700 bytes (+0.62%);
-  single-run generation 86.7 → 36.5 ms (not a benchmark).
+- Measurements: HTML 1,493,043 → 1,525,082 bytes (+2.15%); DOM elements
+  12,665 → 13,119 (+3.58%); inline JS 109,022 → 109,700 bytes (+0.62%);
+  single-run generation 86.7 → 36.9 ms (not a benchmark).
 - Verified: 197 report-related tests pass; assessment and index tests pass.
   Browser/assistive-technology, axe-core on the fixture, forced-colours/print
   and task-based usability evaluation were not performed.

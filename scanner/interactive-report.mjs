@@ -643,6 +643,10 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
         </svg>
       </button>`;
 
+  const hasPatternInventory = Boolean(summary.patternInventory && Array.isArray(summary.patternInventory.patterns));
+  const hasWarnings = (summary.results ?? []).some((result) =>
+    Object.values(result ?? {}).some((scanner) => Array.isArray(scanner?.warnings) && scanner.warnings.length > 0)
+  );
   const reportNavEntries = [
     ["#priority-fixes", "Priority fixes"],
     ["#shared-fixes", "Fix once, improve many pages"],
@@ -652,6 +656,10 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     ["#manual-assessment", "Manual assessment"],
     ["#assessment-coverage", "Assessment coverage"],
     ["#supporting-evidence", "Supporting evidence"],
+    ...(correlationSection ? [["#multi-engine-evidence", "Multi-engine evidence"]] : []),
+    ...(actCoverageSection ? [["#act-rule-coverage", "ACT rule coverage"]] : []),
+    ...(hasWarnings ? [["#engine-warnings", "Native warnings"]] : []),
+    ...(hasPatternInventory ? [["#section-patterns", "Pattern inventory"]] : []),
     ["#section-replication", "Reproduce this scan"],
     ["#section-summary", "Assessment summary"]
   ];
@@ -702,7 +710,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
   );
   const sharedFixesHtml = renderSharedFixes(
     sharedFixGroups,
-    { limit: sharedFixLimit, hasPatternInventory: Boolean(summary.patternInventory && Array.isArray(summary.patternInventory.patterns)) },
+    { limit: sharedFixLimit, hasPatternInventory },
     escapeHtml
   );
   const beyondAaHtml = renderBeyondAa(beyondAaGroups, { limit: beyondAaLimit }, escapeHtml);
