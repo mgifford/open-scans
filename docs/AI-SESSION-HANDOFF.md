@@ -1,7 +1,8 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-08
-**Open Scans checkpoint:** `e79f3732` on `main` (PRs #439–#458 merged); Phase 3a–3c are
+**Open Scans checkpoint:** `e9fdceaa` on `main` (PRs #439–#465 merged; the latest is
+the per-issue scheduled queue, #465). Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
 assisted rerun. The collector cap is 100 pages. Archive stage 1 and the compact report
 profile are merged; full evidence is an explicit opt-in. The workflow repair for compact
@@ -39,10 +40,10 @@ schemas or tests.
   config YAML parses; a Jekyll `exclude` simulation excludes `report.json`
   and keeps `report.html`/`report.md`/`report.csv`. Full `npm test` was not run
   because this checkout has no `node_modules`; CI must run it.
-- Follow-up: the scheduled queue is split into per-issue matrix jobs on
-  `fix/scheduled-queue-matrix`; see the next section. The three issue-triggered
-  runs (one SCAN job plus two skipped PERF jobs) are expected and still
-  unaddressed; the duplicate Pages deployment paths also remain.
+- The scheduled queue is split into per-issue matrix jobs; merged as
+  `e9fdceaa` (#465), see the next section. The three issue-triggered runs (one
+  SCAN job plus two skipped PERF jobs) are expected and still unaddressed; the
+  duplicate Pages deployment paths also remain.
 
 ---
 
@@ -62,8 +63,38 @@ schemas or tests.
 - Verified locally: 138 focused tests pass (11 new queue/timeout tests plus
   the existing guards); the workflow YAML parses. Full `npm test` runs in CI
   because this checkout has no `node_modules`.
+- Merged as `e9fdceaa` (#465). The pre-merge local verification above is
+  retained.
 - Not addressed: the three issue-triggered workflow runs and the duplicate
   Pages deployment paths. Those are separate UX/architecture changes.
+
+---
+
+### 2026-12-08 (wrap-up): session closure
+
+- All of this session's code PRs are merged: #431 (reproducible ACT mappings),
+  #432 (bounded Playwright install), #433 (Chromium Puppeteer path scoped out of
+  WebKit/Firefox). No code PR is open.
+- Production verification for #433: issue #451's 2026-11-30 webkit scans
+  (100 pages) record `axe` and `sa11y` as `executed`, 100/100 runs, with no
+  launch error. The earlier targeted-webkit follow-up is closed.
+- Verified on 2026-12-08 at `e9fdceaa`: `npm run lint` exit 0;
+  `node --test tests/unit/*.test.mjs` → 1181 tests, 1180 pass, 0 fail,
+  1 skipped (Node v24.22.3, fresh `npm ci`).
+- Working tree clean; local `main` at `e9fdceaa` (#465).
+
+Remaining, in priority order:
+
+1. Decide whether to record `text-alternatives/role-img-alt` as a second
+   verified mapping for `23a2a8`. The extractor records the first AccessLint
+   procedure, matching the committed data.
+2. Close the #433 review nits if they matter: a guard test over `scanner/*.mjs`
+   so no call site reads `PUPPETEER_EXECUTABLE_PATH` directly; decide whether
+   reflow/AccessLint should honour `PLAYWRIGHT_EXECUTABLE_PATH`; and point
+   `.achecker.yml` at a gitignored folder so `npm test` stops writing
+   `results/` into the tree.
+3. The broader roadmap in §8 (same-viewport protocol evidence, shared component
+   id, large-report usability, performance/environment work).
 
 ---
 
@@ -953,9 +984,12 @@ same webkit browser, so the browser itself worked. PR #433 (merged as
 `f434535`) scopes that path to Chromium; `PLAYWRIGHT_EXECUTABLE_PATH` remains an
 explicit override for any browser.
 
-Next safe step: run a targeted `BROWSER: webkit` scan to confirm axe and Sa11y
-are `executed` in production, then decide whether to record
-`text-alternatives/role-img-alt` as a second verified mapping for `23a2a8`.
+Production verification (2026-11-30): issue #451's webkit scans (100 pages)
+record `axe` and `sa11y` as `executed`, 100/100 runs, with no launch error. The
+targeted webkit check is complete.
+
+Next safe step: decide whether to record `text-alternatives/role-img-alt` as a
+second verified mapping for `23a2a8`.
 
 ---
 
