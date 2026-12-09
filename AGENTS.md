@@ -89,6 +89,12 @@ When changing `scanner/interactive-report.mjs`, `scanner/remediation-view.mjs`,
    report bytes, DOM element count, JavaScript bytes and generation time in
    `docs/REPORT-INFORMATION-ARCHITECTURE.md`. Do not claim browser or
    assistive-technology verification unless it was actually performed.
+9. **Group semantically, not by engine.** Use the explicit family map in
+   `scanner/remediation-priority.mjs`; keep every native rule as a member with
+   its own anchor; union distinct pages instead of summing them; preserve the
+   highest member priority and the member priorities; and state that semantic
+   grouping is not verified equivalence. Never hide a single-engine finding
+   because another engine is silent.
 
 ### Security Best Practices (Public Data)
 

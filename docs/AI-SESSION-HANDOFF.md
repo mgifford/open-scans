@@ -1,8 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-08
-**Open Scans checkpoint:** `e9fdceaa` on `main` (PRs #439–#465 merged; the latest is
-the per-issue scheduled queue, #465). Phase 3a–3c are
+**Open Scans checkpoint:** `c5452d80` on `main` (PRs #439–#467 merged; the latest is
+the remediation-first report Phase 1, #467). Phase 2 report grouping is on
+`feat/remediation-groups`. Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
 assisted rerun. The collector cap is 100 pages. Archive stage 1 and the compact report
 profile are merged; full evidence is an explicit opt-in. The workflow repair for compact
@@ -16,6 +17,34 @@ was verified, not the full requirement set.
 This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests.
+
+---
+
+### 2026-12-08 (report Phase 2): cross-engine remediation groups
+
+- Branch `feat/remediation-groups`; PR pending. Phase 1 is merged as
+  `c5452d80` (#467).
+- `scanner/remediation-priority.mjs` now has an explicit `FAMILY_BY_RULE` map
+  and `REMEDIATION_GROUPING_VERSION` 1.0.0. Semantic groups merge related
+  rules across engines (link-name/SIA-R11, image-alt/SIA-R2,
+  form-control-name, text contrast, ARIA validity, landmarks, and so on).
+  Unknown rules stay in their own family.
+- Merged groups keep a `members` array, union distinct page URLs (no summing),
+  preserve member priorities, take the highest member priority, and carry an
+  `evidenceRelationship` caveat. The report shows "Reported by" and a
+  "Supporting native rules" disclosure with links to each native rule card.
+- Issue #461: 48 native groups -> 26 semantic groups; 25 actionable
+  (P0 3, P1 7, P2 13, P3 2); 17 groups with at least two reliable pages.
+- Measurements: HTML 1,493,195 -> 1,527,867 bytes (+2.32%); DOM 12,665 ->
+  13,158 (+3.89%); inline JS unchanged at 109,700 bytes; single-run generation
+  86.7 -> 42.7 ms.
+- Verified: 212 report-related tests (211 pass, 1 skipped); merge tests cover
+  distinct-page unions, member preservation and same-engine vs cross-engine
+  grouping. Browser/AT/axe/print/forced-colours/task usability remain
+  unverified.
+- Next safe step: Markdown issue exports and remediation backlog JSON, then
+  ARRM responsibility filters. Do not claim semantic grouping proves equivalent
+  defects.
 
 ---
 
@@ -45,9 +74,9 @@ schemas or tests.
 - Verified: 197 report-related tests pass; assessment and index tests pass.
   Browser/assistive-technology, axe-core on the fixture, forced-colours/print
   and task-based usability evaluation were not performed.
-- Next safe step: review the Phase 1 PR, then Phase 2 cross-engine remediation
-  grouping (merge link-name/SIA-R11 and image-alt/SIA-R2 without double-counting
-  distinct targets) before adding Markdown issue exports.
+- Phase 2 cross-engine remediation grouping is implemented on
+  `feat/remediation-groups`; see the section above. Next after that: Markdown
+  issue exports and the remediation backlog JSON.
 
 ---
 

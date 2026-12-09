@@ -493,13 +493,18 @@ function buildManualPriorities(groups, results) {
   ).length;
 
   return MANUAL_PRIORITY_CATEGORIES.map((category) => {
-    const matched = groups.filter((group) => category.pattern.test(`${group.displayRuleId} ${group.rule} ${group.actionTitle}`));
+    const matched = groups.filter((group) => {
+      const memberText = (group.members ?? []).map((member) => `${member.displayRuleId} ${member.rule}`).join(" ");
+      return category.pattern.test(`${group.displayRuleId} ${group.rule} ${group.actionTitle} ${memberText}`);
+    });
     const pages = matched.reduce((max, group) => {
       const count = group.scope.distinctPageCount;
       if (count === null) return max;
       return max === null ? count : Math.max(max, count);
     }, null);
-    const rules = [...new Set(matched.map((group) => group.displayRuleId))].slice(0, 3);
+    const rules = [...new Set(matched.flatMap((group) => (
+      group.members?.length ? group.members.map((member) => member.displayRuleId) : [group.displayRuleId]
+    )))].slice(0, 3);
     const pageCount = category.id === "responsive" && reflowPages > 0
       ? (pages === null ? reflowPages : Math.max(pages, reflowPages))
       : pages;
@@ -2258,6 +2263,11 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     .finding-summary dt { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
     .finding-summary dd { margin: 0.1rem 0 0; }
     .priority-reasons { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.5rem; }
+    .group-members { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.5rem; }
+    .member-evidence { margin: 0.5rem 0; border-top: 1px solid var(--border); padding-top: 0.5rem; }
+    .member-evidence > summary { cursor: pointer; font-weight: 600; }
+    .member-evidence ul { margin: 0.4rem 0; padding-left: 1.4rem; }
+    .member-evidence li { margin: 0.2rem 0; }
     .fix-guidance { margin: 0.6rem 0 0.75rem; border-top: 1px solid var(--border); padding-top: 0.55rem; }
     .fix-guidance > summary { cursor: pointer; font-weight: 600; }
     .fix-guidance h4 { margin: 0.6rem 0 0.25rem; font-size: 1rem; }

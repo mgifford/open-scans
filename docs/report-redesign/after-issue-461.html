@@ -984,6 +984,11 @@
     .finding-summary dt { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
     .finding-summary dd { margin: 0.1rem 0 0; }
     .priority-reasons { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.5rem; }
+    .group-members { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.5rem; }
+    .member-evidence { margin: 0.5rem 0; border-top: 1px solid var(--border); padding-top: 0.5rem; }
+    .member-evidence > summary { cursor: pointer; font-weight: 600; }
+    .member-evidence ul { margin: 0.4rem 0; padding-left: 1.4rem; }
+    .member-evidence li { margin: 0.2rem 0; }
     .fix-guidance { margin: 0.6rem 0 0.75rem; border-top: 1px solid var(--border); padding-top: 0.55rem; }
     .fix-guidance > summary { cursor: pointer; font-weight: 600; }
     .fix-guidance h4 { margin: 0.6rem 0 0.25rem; font-size: 1rem; }
@@ -1138,15 +1143,15 @@
         </div>
         <div>
           <dt>Potential task blockers</dt>
-          <dd>5</dd>
+          <dd>3</dd>
         </div>
         <div>
           <dt>Significant barriers</dt>
-          <dd>9</dd>
+          <dd>7</dd>
         </div>
         <div>
           <dt>Potential shared fixes</dt>
-          <dd>32</dd>
+          <dd>17</dd>
         </div>
       </dl>
 
@@ -1238,40 +1243,51 @@
       <a href="#priority-fixes" class="anchor-link" aria-label="Link to Priority fixes section"><span aria-hidden="true">#</span></a>
     </h2>
     <p class="section-intro">
-      The first 5 of 45 actionable remediation groups, ordered by a
+      The first 5 of 25 actionable remediation groups, ordered by a
       provisional priority model. This is a starting point, not a conformance verdict.
     </p>
-    <article class="priority-fix" id="finding-axe-aria-input-field-name" aria-labelledby="priority-title-finding-axe-aria-input-field-name">
+    <article class="priority-fix" id="remediation-form-control-name" aria-labelledby="priority-title-remediation-form-control-name">
       <header class="priority-fix-header">
         <p class="priority-line"><span class="priority-badge priority-p0">P0</span>
     <span class="priority-label">Potential task blocker</span>
     <span class="provisional-status">Provisional</span></p>
-        <h3 id="priority-title-finding-axe-aria-input-field-name"><a href="#rule-axe-aria-input-field-name">Give interactive controls accessible names</a></h3>
-        <p class="technical-title">Ensures every ARIA input field has an accessible name so screen reader users know what information to enter.</p>
+        <h3 id="priority-title-remediation-form-control-name"><a href="#rule-axe-aria-input-field-name">Give form controls accessible names</a></h3>
+        <p class="technical-title">axe aria-input-field-name; alfa SIA-R8</p>
+        <p class="group-members">Reported by axe, ALFA · 2 native rules</p>
       </header>
-      <p class="user-impact">Screen-reader users may not know the purpose of the control.</p>
+      <p class="user-impact">Screen-reader users may not know what a form field expects.</p>
       <dl class="finding-summary">
         <div><dt>Affected pages</dt><dd>1 page</dd></div>
-        <div><dt>Primary responsibility</dt><dd>Front-End Developer, Content Author</dd></div>
+        <div><dt>Primary responsibility</dt><dd>Front-End Developer, Content Author, UX Designer</dd></div>
         <div><dt>Standard</dt><dd>WCAG 2.2 4.1.2 (A)</dd></div>
         <div><dt>Shared fix</dt><dd>Not established</dd></div>
       </dl>
-      <p class="priority-reasons"><strong>Why this priority:</strong> Native severity: Serious; Native rule metadata marks this as potentially task-blocking; WCAG mapping: Level A; Rule directly affects an interactive control.</p>
+      <p class="priority-reasons"><strong>Why this priority:</strong> Semantic remediation group combines 2 native rules from 2 engines; Native severity: Serious; Native rule metadata marks this as potentially task-blocking; WCAG mapping: Level A; Rule directly affects an interactive control.</p>
       <details class="fix-guidance">
         <summary>Recommended fix and verification</summary>
         <p>Give the control an accessible name with a visible label, aria-label or aria-labelledby, and keep the role and state accurate.</p>
         <p class="data-note">Generic rule guidance; adapt it to the implementation and verify it in context.</p>
         <h4>Verify the fix</h4><ol><li>Inspect the control&#039;s role, name, state and value.</li><li>Operate it with the keyboard and a screen reader.</li><li>Re-run the control name rule.</li></ol>
       </details>
+      <details class="member-evidence">
+    <summary>Supporting native rules (2)</summary>
+    <ul>
+      <li><a href="#rule-axe-aria-input-field-name">axe: aria-input-field-name</a>
+        — P0; 1 page</li><li><a href="#rule-alfa-sia-r8">ALFA: SIA-R8</a>
+        — P0; 0 pages</li>
+    </ul>
+<p class="data-note">Semantic group across engines. The engines may describe related observations, not a verified equivalent defect.</p>
+  </details>
       <p class="finding-actions"><a href="#rule-axe-aria-input-field-name">Supporting evidence for this finding</a></p>
     </article>
-<article class="priority-fix" id="finding-alfa-sia-r11" aria-labelledby="priority-title-finding-alfa-sia-r11">
+<article class="priority-fix" id="remediation-link-accessible-name" aria-labelledby="priority-title-remediation-link-accessible-name">
       <header class="priority-fix-header">
         <p class="priority-line"><span class="priority-badge priority-p0">P0</span>
     <span class="priority-label">Potential task blocker</span>
     <span class="provisional-status">Provisional</span></p>
-        <h3 id="priority-title-finding-alfa-sia-r11"><a href="#rule-alfa-sia-r11">Give links meaningful accessible names</a></h3>
-        <p class="technical-title">Links have an accessible name</p>
+        <h3 id="priority-title-remediation-link-accessible-name"><a href="#rule-alfa-sia-r11">Give links meaningful accessible names</a></h3>
+        <p class="technical-title">alfa SIA-R11; axe link-name</p>
+        <p class="group-members">Reported by ALFA, axe · 2 native rules</p>
       </header>
       <p class="user-impact">Screen-reader users may hear only “link” and not know its destination.</p>
       <dl class="finding-summary">
@@ -1280,46 +1296,32 @@
         <div><dt>Standard</dt><dd>WCAG 2.2 2.4.4 (A), 2.4.9 (A), 4.1.2 (A)</dd></div>
         <div><dt>Shared fix</dt><dd>Potential shared fix</dd></div>
       </dl>
-      <p class="priority-reasons"><strong>Why this priority:</strong> Native severity: Serious; Native rule metadata marks this as potentially task-blocking; WCAG mapping: Level A; Observed on 2 distinct pages; Rule directly affects navigation or link purpose.</p>
+      <p class="priority-reasons"><strong>Why this priority:</strong> Semantic remediation group combines 2 native rules from 2 engines; Native severity: Serious; Native rule metadata marks this as potentially task-blocking; WCAG mapping: Level A; Observed on 2 distinct pages; Rule directly affects navigation or link purpose.</p>
       <details class="fix-guidance">
         <summary>Recommended fix and verification</summary>
         <p>Review the affected element against the mapped WCAG criterion and the engine guidance. This report does not know your implementation, so the fix must be verified in context.</p>
         <p class="data-note">Generic rule guidance; adapt it to the implementation and verify it in context.</p>
         <h4>Verify the fix</h4><ol><li>Locate a representative element and confirm the finding in context.</li><li>Apply a fix that matches the implementation; this report cannot know your source code.</li><li>Re-run the applicable automated check.</li><li>Verify the result with keyboard and assistive-technology testing.</li></ol>
       </details>
+      <details class="member-evidence">
+    <summary>Supporting native rules (2)</summary>
+    <ul>
+      <li><a href="#rule-alfa-sia-r11">ALFA: SIA-R11</a>
+        — P0; 2 pages</li><li><a href="#rule-axe-link-name">axe: link-name</a>
+        — P0; 2 pages</li>
+    </ul>
+<p class="data-note">Semantic group across engines. The engines may describe related observations, not a verified equivalent defect.</p>
+  </details>
       <p class="finding-actions"><a href="#rule-alfa-sia-r11">Supporting evidence for this finding</a></p>
     </article>
-<article class="priority-fix" id="finding-axe-link-name" aria-labelledby="priority-title-finding-axe-link-name">
+<article class="priority-fix" id="remediation-image-text-alternative" aria-labelledby="priority-title-remediation-image-text-alternative">
       <header class="priority-fix-header">
         <p class="priority-line"><span class="priority-badge priority-p0">P0</span>
     <span class="priority-label">Potential task blocker</span>
     <span class="provisional-status">Provisional</span></p>
-        <h3 id="priority-title-finding-axe-link-name"><a href="#rule-axe-link-name">Give links meaningful accessible names</a></h3>
-        <p class="technical-title">Ensures links have discernible text. Screen reader users often navigate pages by listing all links — links without text or with only &#039;click here&#039; provide no context.</p>
-      </header>
-      <p class="user-impact">Screen-reader users may hear only “link” and not know its destination.</p>
-      <dl class="finding-summary">
-        <div><dt>Affected pages</dt><dd>2 pages</dd></div>
-        <div><dt>Primary responsibility</dt><dd>Content Author, UX Designer</dd></div>
-        <div><dt>Standard</dt><dd>WCAG 2.2 2.4.4 (A), 4.1.2 (A)</dd></div>
-        <div><dt>Shared fix</dt><dd>Potential shared fix</dd></div>
-      </dl>
-      <p class="priority-reasons"><strong>Why this priority:</strong> Native severity: Serious; Native rule metadata marks this as potentially task-blocking; WCAG mapping: Level A; Observed on 2 distinct pages; Rule directly affects navigation or link purpose.</p>
-      <details class="fix-guidance">
-        <summary>Recommended fix and verification</summary>
-        <p>Give each link an accessible name that makes sense out of context; avoid “click here” and bare icons.</p>
-        <p class="data-note">Generic rule guidance; adapt it to the implementation and verify it in context.</p>
-        <h4>Verify the fix</h4><ol><li>Inspect the link&#039;s accessible name in the browser accessibility tree.</li><li>Navigate the page with a screen reader&#039;s link list.</li><li>Re-run the link name rule.</li></ol>
-      </details>
-      <p class="finding-actions"><a href="#rule-axe-link-name">Supporting evidence for this finding</a></p>
-    </article>
-<article class="priority-fix" id="finding-alfa-sia-r2" aria-labelledby="priority-title-finding-alfa-sia-r2">
-      <header class="priority-fix-header">
-        <p class="priority-line"><span class="priority-badge priority-p0">P0</span>
-    <span class="priority-label">Potential task blocker</span>
-    <span class="provisional-status">Provisional</span></p>
-        <h3 id="priority-title-finding-alfa-sia-r2"><a href="#rule-alfa-sia-r2">Give images appropriate text alternatives</a></h3>
-        <p class="technical-title">Images have an accessible name</p>
+        <h3 id="priority-title-remediation-image-text-alternative"><a href="#rule-alfa-sia-r2">Give images appropriate text alternatives</a></h3>
+        <p class="technical-title">alfa SIA-R2; axe image-alt</p>
+        <p class="group-members">Reported by ALFA, axe · 2 native rules</p>
       </header>
       <p class="user-impact">People who cannot see images may miss information conveyed only by the image.</p>
       <dl class="finding-summary">
@@ -1328,40 +1330,92 @@
         <div><dt>Standard</dt><dd>WCAG 2.2 1.1.1 (A)</dd></div>
         <div><dt>Shared fix</dt><dd>Potential shared fix</dd></div>
       </dl>
-      <p class="priority-reasons"><strong>Why this priority:</strong> Native severity: Critical; Native rule metadata marks this as potentially task-blocking; WCAG mapping: Level A; Observed on 2 distinct pages.</p>
+      <p class="priority-reasons"><strong>Why this priority:</strong> Semantic remediation group combines 2 native rules from 2 engines; Native severity: Critical; Native rule metadata marks this as potentially task-blocking; WCAG mapping: Level A; Observed on 2 distinct pages.</p>
       <details class="fix-guidance">
         <summary>Recommended fix and verification</summary>
         <p>Review the affected element against the mapped WCAG criterion and the engine guidance. This report does not know your implementation, so the fix must be verified in context.</p>
         <p class="data-note">Generic rule guidance; adapt it to the implementation and verify it in context.</p>
         <h4>Verify the fix</h4><ol><li>Locate a representative element and confirm the finding in context.</li><li>Apply a fix that matches the implementation; this report cannot know your source code.</li><li>Re-run the applicable automated check.</li><li>Verify the result with keyboard and assistive-technology testing.</li></ol>
       </details>
+      <details class="member-evidence">
+    <summary>Supporting native rules (2)</summary>
+    <ul>
+      <li><a href="#rule-alfa-sia-r2">ALFA: SIA-R2</a>
+        — P0; 2 pages</li><li><a href="#rule-axe-image-alt">axe: image-alt</a>
+        — P0; 2 pages</li>
+    </ul>
+<p class="data-note">Semantic group across engines. The engines may describe related observations, not a verified equivalent defect.</p>
+  </details>
       <p class="finding-actions"><a href="#rule-alfa-sia-r2">Supporting evidence for this finding</a></p>
     </article>
-<article class="priority-fix" id="finding-axe-image-alt" aria-labelledby="priority-title-finding-axe-image-alt">
+<article class="priority-fix" id="remediation-frame-title" aria-labelledby="priority-title-remediation-frame-title">
       <header class="priority-fix-header">
-        <p class="priority-line"><span class="priority-badge priority-p0">P0</span>
-    <span class="priority-label">Potential task blocker</span>
+        <p class="priority-line"><span class="priority-badge priority-p1">P1</span>
+    <span class="priority-label">Significant barrier</span>
     <span class="provisional-status">Provisional</span></p>
-        <h3 id="priority-title-finding-axe-image-alt"><a href="#rule-axe-image-alt">Provide appropriate image alternatives</a></h3>
-        <p class="technical-title">Ensures every &lt;img&gt; element has alternative text. Without alt text, blind users receive no information about the image&#039;s meaning or purpose.</p>
+        <h3 id="priority-title-remediation-frame-title"><a href="#rule-axe-frame-title">Give frames descriptive titles</a></h3>
+        <p class="technical-title">axe frame-title; alfa SIA-R13</p>
+        <p class="group-members">Reported by axe, ALFA · 2 native rules</p>
       </header>
-      <p class="user-impact">People who cannot see images may miss information conveyed only by the image.</p>
+      <p class="user-impact">Screen-reader users may not be able to tell frames apart.</p>
       <dl class="finding-summary">
         <div><dt>Affected pages</dt><dd>2 pages</dd></div>
-        <div><dt>Primary responsibility</dt><dd>Content Author</dd></div>
-        <div><dt>Standard</dt><dd>WCAG 2.2 1.1.1 (A)</dd></div>
+        <div><dt>Primary responsibility</dt><dd>Front-End Developer, Content Author</dd></div>
+        <div><dt>Standard</dt><dd>WCAG 2.2 4.1.2 (A)</dd></div>
         <div><dt>Shared fix</dt><dd>Potential shared fix</dd></div>
       </dl>
-      <p class="priority-reasons"><strong>Why this priority:</strong> Native severity: Critical; Native rule metadata marks this as potentially task-blocking; WCAG mapping: Level A; Observed on 2 distinct pages.</p>
+      <p class="priority-reasons"><strong>Why this priority:</strong> Semantic remediation group combines 2 native rules from 2 engines; Member priorities: P1, P2; Native severity: Serious; WCAG mapping: Level A.</p>
       <details class="fix-guidance">
         <summary>Recommended fix and verification</summary>
-        <p>Provide an alt attribute that conveys the image&#039;s purpose, or use alt=&quot;&quot; when the image is purely decorative.</p>
+        <p>Review the affected element against the mapped WCAG criterion and the engine guidance. This report does not know your implementation, so the fix must be verified in context.</p>
         <p class="data-note">Generic rule guidance; adapt it to the implementation and verify it in context.</p>
-        <h4>Verify the fix</h4><ol><li>Inspect the accessible name of a representative image.</li><li>Check that the alternative conveys the same information as the image.</li><li>Re-run the image alternative rule.</li></ol>
+        <h4>Verify the fix</h4><ol><li>Locate a representative element and confirm the finding in context.</li><li>Apply a fix that matches the implementation; this report cannot know your source code.</li><li>Re-run the applicable automated check.</li><li>Verify the result with keyboard and assistive-technology testing.</li></ol>
       </details>
-      <p class="finding-actions"><a href="#rule-axe-image-alt">Supporting evidence for this finding</a></p>
+      <details class="member-evidence">
+    <summary>Supporting native rules (2)</summary>
+    <ul>
+      <li><a href="#rule-axe-frame-title">axe: frame-title</a>
+        — P1; 1 page</li><li><a href="#rule-alfa-sia-r13">ALFA: SIA-R13</a>
+        — P2; 2 pages</li>
+    </ul>
+<p class="data-note">Semantic group across engines. The engines may describe related observations, not a verified equivalent defect.</p>
+  </details>
+      <p class="finding-actions"><a href="#rule-axe-frame-title">Supporting evidence for this finding</a></p>
     </article>
-    <p class="finding-actions"><a href="#issues">See all 45 actionable remediation groups</a>. Native evidence, including findings from unreliable pages, remains in All findings.</p>
+<article class="priority-fix" id="remediation-target-size" aria-labelledby="priority-title-remediation-target-size">
+      <header class="priority-fix-header">
+        <p class="priority-line"><span class="priority-badge priority-p1">P1</span>
+    <span class="priority-label">Significant barrier</span>
+    <span class="provisional-status">Provisional</span></p>
+        <h3 id="priority-title-remediation-target-size"><a href="#rule-alfa-sia-r111">Increase interactive target sizes</a></h3>
+        <p class="technical-title">Target Size (enhanced)</p>
+        <p class="group-members">Reported by ALFA · 1 native rule</p>
+      </header>
+      <p class="user-impact">People with motor or touch difficulties may find controls hard to activate.</p>
+      <dl class="finding-summary">
+        <div><dt>Affected pages</dt><dd>35 pages</dd></div>
+        <div><dt>Primary responsibility</dt><dd>UX Designer, Visual Designer</dd></div>
+        <div><dt>Standard</dt><dd>WCAG 2.2 2.5.5 (AAA)</dd></div>
+        <div><dt>Shared fix</dt><dd>Potential shared fix</dd></div>
+      </dl>
+      <p class="priority-reasons"><strong>Why this priority:</strong> Native severity: Serious; High-impact AAA or best-practice finding; not an AA conformance failure; WCAG mapping: Level AAA improvement; Observed on 35 distinct pages; Native rule metadata marks this as potentially task-blocking.</p>
+      <details class="fix-guidance">
+        <summary>Recommended fix and verification</summary>
+        <p>Review the affected element against the mapped WCAG criterion and the engine guidance. This report does not know your implementation, so the fix must be verified in context.</p>
+        <p class="data-note">Generic rule guidance; adapt it to the implementation and verify it in context.</p>
+        <h4>Verify the fix</h4><ol><li>Locate a representative element and confirm the finding in context.</li><li>Apply a fix that matches the implementation; this report cannot know your source code.</li><li>Re-run the applicable automated check.</li><li>Verify the result with keyboard and assistive-technology testing.</li></ol>
+      </details>
+      <details class="member-evidence">
+    <summary>Supporting native rules (1)</summary>
+    <ul>
+      <li><a href="#rule-alfa-sia-r111">ALFA: SIA-R111</a>
+        — P1; 35 pages</li>
+    </ul>
+
+  </details>
+      <p class="finding-actions"><a href="#rule-alfa-sia-r111">Supporting evidence for this finding</a></p>
+    </article>
+    <p class="finding-actions"><a href="#issues">See all 25 actionable remediation groups</a>. Native evidence, including findings from unreliable pages, remains in All findings.</p>
     <details class="priority-model" id="priority-model">
     <summary>How these priorities are assigned (model 1.0.0)</summary>
     <p>Recommended priority is separate from native engine severity. Model 1.0.0
@@ -1390,6 +1444,7 @@
     <article class="shared-fix">
     <h3>Investigate Increase interactive target sizes across 35 pages</h3>
     <p>People with motor or touch difficulties may find controls hard to activate.</p>
+    <p class="group-members">Reported by ALFA · 1 native rule</p>
     <dl class="finding-summary">
       <div><dt>Detected patterns</dt><dd>A11Y-15aef904, A11Y-00f0e3ae</dd></div>
       <div><dt>Likely responsibility</dt><dd>UX Designer, Visual Designer</dd></div>
@@ -1399,10 +1454,11 @@
   </article>
 <article class="shared-fix">
     <h3>Investigate Provide a main landmark for page content across 35 pages</h3>
-    <p>The automated evidence does not establish the practical user impact; verify with manual testing.</p>
+    <p>Screen-reader users may not find the main content reliably.</p>
+    <p class="group-members">Reported by ALFA, axe · 3 native rules</p>
     <dl class="finding-summary">
       <div><dt>Detected patterns</dt><dd>A11Y-de71414c, A11Y-b2c82c00, A11Y-c7b9125b</dd></div>
-      <div><dt>Likely responsibility</dt><dd>Front-End Developer</dd></div>
+      <div><dt>Likely responsibility</dt><dd>Front-End Developer, UX Designer</dd></div>
       <div><dt>Evidence status</dt><dd>Potential shared component problem; not verified.</dd></div>
     </dl>
     <p><a href="#rule-alfa-sia-r57">See representative evidence</a> · <a href="#issues">All affected findings</a></p>
@@ -1410,6 +1466,7 @@
 <article class="shared-fix">
     <h3>Investigate Improve text contrast beyond AA across 35 pages</h3>
     <p>People with low vision may find enhanced contrast easier to read.</p>
+    <p class="group-members">Reported by ALFA · 1 native rule</p>
     <dl class="finding-summary">
       <div><dt>Detected patterns</dt><dd>A11Y-c0122220, A11Y-4a40bef8</dd></div>
       <div><dt>Likely responsibility</dt><dd>Visual Designer</dd></div>
@@ -1418,24 +1475,26 @@
     <p><a href="#rule-alfa-sia-r66">See representative evidence</a> · <a href="#issues">All affected findings</a></p>
   </article>
 <article class="shared-fix">
-    <h3>Investigate Place page content inside landmarks across 34 pages</h3>
-    <p>Screen-reader users may not find all page content through landmarks.</p>
-    <dl class="finding-summary">
-      <div><dt>Detected patterns</dt><dd>A11Y-dad45eb6, A11Y-6c140aa8, A11Y-58de6304</dd></div>
-      <div><dt>Likely responsibility</dt><dd>Front-End Developer, UX Designer</dd></div>
-      <div><dt>Evidence status</dt><dd>Potential shared component problem; not verified.</dd></div>
-    </dl>
-    <p><a href="#rule-axe-region">See representative evidence</a> · <a href="#issues">All affected findings</a></p>
-  </article>
-<article class="shared-fix">
-    <h3>Investigate Remove ARIA attributes that are not allowed across 33 pages</h3>
+    <h3>Investigate Correct invalid or prohibited ARIA attributes across 33 pages</h3>
     <p>Assistive technology may expose the wrong role, state or property.</p>
+    <p class="group-members">Reported by axe, ALFA · 5 native rules</p>
     <dl class="finding-summary">
-      <div><dt>Detected patterns</dt><dd>A11Y-f6ae3ba6, A11Y-d15355e3</dd></div>
+      <div><dt>Detected patterns</dt><dd>A11Y-b117f6b9, A11Y-f33d3218, A11Y-f6ae3ba6</dd></div>
       <div><dt>Likely responsibility</dt><dd>Front-End Developer</dd></div>
       <div><dt>Evidence status</dt><dd>Potential shared component problem; not verified.</dd></div>
     </dl>
-    <p><a href="#rule-alfa-sia-r18">See representative evidence</a> · <a href="#issues">All affected findings</a></p>
+    <p><a href="#rule-axe-aria-valid-attr">See representative evidence</a> · <a href="#issues">All affected findings</a></p>
+  </article>
+<article class="shared-fix">
+    <h3>Investigate Give form controls visible labels across 32 pages</h3>
+    <p>Screen-reader users may not get a visible, persistent label for a field.</p>
+    <p class="group-members">Reported by axe · 1 native rule</p>
+    <dl class="finding-summary">
+      <div><dt>Detected patterns</dt><dd>A11Y-84da0f27</dd></div>
+      <div><dt>Likely responsibility</dt><dd>Front-End Developer</dd></div>
+      <div><dt>Evidence status</dt><dd>Potential shared component problem; not verified.</dd></div>
+    </dl>
+    <p><a href="#rule-axe-label-title-only">See representative evidence</a> · <a href="#issues">All affected findings</a></p>
   </article>
     <p class="data-note">A detailed pattern and container inventory was not included in this report profile.</p>
   </section>
@@ -13949,16 +14008,6 @@
     <p>People with low vision may find enhanced contrast easier to read.</p>
   </article>
 <article class="improvement">
-    <h3><a href="#rule-axe-region">Place page content inside landmarks</a></h3>
-    <p class="improvement-meta">No verified WCAG mapping · 34 pages · Front-End Developer, UX Designer</p>
-    <p>Screen-reader users may not find all page content through landmarks.</p>
-  </article>
-<article class="improvement">
-    <h3><a href="#rule-alfa-sia-r61">Start the page with a level-one heading</a></h3>
-    <p class="improvement-meta">No verified WCAG mapping · 12 pages · Content Author, UX Designer</p>
-    <p>The automated evidence does not establish the practical user impact; verify with manual testing.</p>
-  </article>
-<article class="improvement">
     <h3><a href="#rule-alfa-sia-r53">Use a logical heading order</a></h3>
     <p class="improvement-meta">No verified WCAG mapping · 4 pages · Content Author, UX Designer</p>
     <p>Screen-reader and keyboard users may find the page outline confusing.</p>
@@ -14008,13 +14057,13 @@
         <caption>Manual testing priorities derived from the automated findings</caption>
         <thead><tr><th scope="col">Observed pattern</th><th scope="col">Recommended assessment</th><th scope="col">Affected pages</th><th scope="col">Procedure</th></tr></thead>
         <tbody><tr>
-    <th scope="row">Form controls<br><span class="data-note">label-title-only, aria-input-field-name, label-content-name-mismatch</span></th>
+    <th scope="row">Form controls<br><span class="data-note">label-title-only, aria-input-field-name, SIA-R8</span></th>
     <td>Accessible names, instructions, error identification and required-field cues.</td>
     <td>32 pages</td>
     <td><a href="#procedure-manual-form-labels-heading">Open procedure</a></td>
   </tr>
 <tr>
-    <th scope="row">ARIA semantics<br><span class="data-note">SIA-R18, SIA-R20, aria-prohibited-attr</span></th>
+    <th scope="row">ARIA semantics<br><span class="data-note">aria-valid-attr, aria-allowed-attr, SIA-R18</span></th>
     <td>Name, role, state and relationships; test the same component with a screen reader.</td>
     <td>33 pages</td>
     <td><a href="#procedure-manual-custom-widget-heading">Open procedure</a></td>
@@ -14026,13 +14075,13 @@
     <td><a href="#procedure-manual-custom-widget-heading">Open procedure</a></td>
   </tr>
 <tr>
-    <th scope="row">Navigation, landmarks and links<br><span class="data-note">SIA-R57, region, SIA-R56</span></th>
+    <th scope="row">Navigation, landmarks and links<br><span class="data-note">SIA-R57, region, landmark-one-main</span></th>
     <td>Keyboard interaction, focus order and link purpose in context.</td>
     <td>35 pages</td>
     <td><a href="#procedure-manual-keyboard-access-heading">Open procedure</a></td>
   </tr>
 <tr>
-    <th scope="row">Images and non-text content<br><span class="data-note">SIA-R2, image-redundant-alt, image-alt</span></th>
+    <th scope="row">Images and non-text content<br><span class="data-note">SIA-R2, image-alt, image-redundant-alt</span></th>
     <td>Whether text alternatives convey the right meaning, not just whether one exists.</td>
     <td>2 pages</td>
     <td><a href="#procedure-manual-alt-text-quality-heading">Open procedure</a></td>
@@ -15218,7 +15267,7 @@
               </div>
               <div class="assessment-field">
                 <label for="procedure-date">Date tested</label>
-                <input id="procedure-date" name="testingDate" type="date" value="2026-12-08">
+                <input id="procedure-date" name="testingDate" type="date" value="2026-12-09">
               </div>
             </div>
             <div class="assessment-field">
@@ -15791,7 +15840,7 @@
               </div>
               <div class="assessment-field">
                 <label for="experiential-date">Date tested</label>
-                <input id="experiential-date" name="testingDate" type="date" value="2026-12-08">
+                <input id="experiential-date" name="testingDate" type="date" value="2026-12-09">
               </div>
             </div>
             <div class="assessment-field">
@@ -15877,7 +15926,7 @@
               </div>
               <div class="assessment-field">
                 <label for="finding-date">Date tested</label>
-                <input id="finding-date" name="testingDate" type="date" value="2026-12-08">
+                <input id="finding-date" name="testingDate" type="date" value="2026-12-09">
               </div>
             </div>
             <div class="assessment-field">
