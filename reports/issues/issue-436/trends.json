@@ -1,7 +1,95 @@
 {
-  "error": "Insufficient history",
-  "message": "At least 2 scans are required for trend analysis",
+  "scansAnalysed": 2,
+  "diffs": [
+    {
+      "from": {
+        "scannedAt": "2026-11-26T18:41:29.769Z",
+        "totals": {
+          "alfa": 0,
+          "axe": 79,
+          "equalAccess": 16672,
+          "qualweb": 0,
+          "accesslint": 0,
+          "combined": 16751,
+          "scannedAt": "2026-11-26T18:41:29.769Z",
+          "scannedCount": 50
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-09T12:59:30.922Z",
+        "totals": {
+          "alfa": 0,
+          "axe": 87,
+          "equalAccess": 17981,
+          "qualweb": 0,
+          "accesslint": 0,
+          "combined": 18068,
+          "scannedAt": "2026-12-09T12:59:30.922Z",
+          "scannedCount": 50
+        }
+      },
+      "change": 1317,
+      "trend": "worsening",
+      "perScanner": {
+        "alfa": 0,
+        "axe": 8,
+        "equalAccess": 1309,
+        "qualweb": 0,
+        "accesslint": 0
+      }
+    }
+  ],
+  "latestDiff": {
+    "from": {
+      "scannedAt": "2026-11-26T18:41:29.769Z",
+      "totals": {
+        "alfa": 0,
+        "axe": 79,
+        "equalAccess": 16672,
+        "qualweb": 0,
+        "accesslint": 0,
+        "combined": 16751,
+        "scannedAt": "2026-11-26T18:41:29.769Z",
+        "scannedCount": 50
+      }
+    },
+    "to": {
+      "scannedAt": "2026-12-09T12:59:30.922Z",
+      "totals": {
+        "alfa": 0,
+        "axe": 87,
+        "equalAccess": 17981,
+        "qualweb": 0,
+        "accesslint": 0,
+        "combined": 18068,
+        "scannedAt": "2026-12-09T12:59:30.922Z",
+        "scannedCount": 50
+      }
+    },
+    "change": 1317,
+    "trend": "worsening",
+    "perScanner": {
+      "alfa": 0,
+      "axe": 8,
+      "equalAccess": 1309,
+      "qualweb": 0,
+      "accesslint": 0
+    }
+  },
+  "overallTrend": "worsening",
+  "improvingCount": 0,
+  "worseningCount": 1,
   "latestTotals": {
+    "alfa": 0,
+    "axe": 87,
+    "equalAccess": 17981,
+    "qualweb": 0,
+    "accesslint": 0,
+    "combined": 18068,
+    "scannedAt": "2026-12-09T12:59:30.922Z",
+    "scannedCount": 50
+  },
+  "baselineTotals": {
     "alfa": 0,
     "axe": 79,
     "equalAccess": 16672,
@@ -14,7 +102,7 @@
   "latestSystemicPatterns": [
     {
       "ruleId": "axe:region",
-      "pageCount": 43,
+      "pageCount": 49,
       "pages": [
         "https://designsystem.gov.ae/",
         "https://designsystem.gov.ae/docs/blocks/accordion",
@@ -23,14 +111,14 @@
         "https://designsystem.gov.ae/docs/blocks/content",
         "https://designsystem.gov.ae/docs/blocks/features",
         "https://designsystem.gov.ae/docs/blocks/statistics-metrics",
+        "https://designsystem.gov.ae/docs/blocks/teams",
         "https://designsystem.gov.ae/docs/blocks/drawers",
-        "https://designsystem.gov.ae/docs/blocks/modals",
-        "https://designsystem.gov.ae/docs/blocks/dropdowns"
+        "https://designsystem.gov.ae/docs/blocks/modals"
       ]
     },
     {
       "ruleId": "axe:landmark-unique",
-      "pageCount": 9,
+      "pageCount": 10,
       "pages": [
         "https://designsystem.gov.ae/docs/blocks/accordion",
         "https://designsystem.gov.ae/docs/blocks/auth",
@@ -38,6 +126,7 @@
         "https://designsystem.gov.ae/docs/blocks/content",
         "https://designsystem.gov.ae/docs/blocks/features",
         "https://designsystem.gov.ae/docs/blocks/statistics-metrics",
+        "https://designsystem.gov.ae/docs/blocks/teams",
         "https://designsystem.gov.ae/docs/blocks/drawers",
         "https://designsystem.gov.ae/docs/blocks/modals",
         "https://designsystem.gov.ae/docs/blocks/dropdowns"
