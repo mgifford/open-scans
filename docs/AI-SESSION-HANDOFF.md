@@ -1,9 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-09
-**Open Scans checkpoint:** `20e4c0a7` on `main` (PRs #439–#477 merged). The
-display preference merged as #475, the FPC-attribution correction as #476, and
-the lessons record as #477.
+**Open Scans checkpoint:** `96d1a29b` on `main` (PRs #439–#478 merged). The
+display preference merged as #475, the FPC-attribution correction as #476, the
+lessons record as #477, and the post-merge verification as #478.
 Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
 assisted rerun. The collector cap is 100 pages. Archive stage 1 and the compact report
@@ -58,6 +58,23 @@ schemas or tests.
 - CI on PR #475: AccessLint pass; Lint and unit tests pass; bdd-acceptance pass. Merged.
 - Next safe step: run both validators against the deployed Pages URL; no
   migration of the old theme keys is needed.
+
+---
+
+### 2026-12-09 (final wrap-up)
+
+- All session PRs #475–#478 are merged. This handoff update is the only
+  outstanding review item; there is no code work in progress.
+- Local branches from this session and from earlier merged work were deleted;
+  remote session branches were pruned. Session scratch files were removed from
+  `.tmp`; only the pre-existing 2026-12-08 scratch files remain there (ignored).
+- Final verified state: `npm test` 1,240 pass / 1 skip / 0 fail; `npm run lint`
+  pass; `validate:remediation-report` pass; `validate:display-preferences` pass;
+  deployed Pages preference check pass (System default, Dark persists across
+  pages, System reset clears the key).
+- The historical issue-473 report was not republished; new reports use the
+  corrected FPC mapping. Republishing it remains an explicit follow-up decision.
+- Next safe step: merge this handoff update. No other work is queued.
 
 ---
 
