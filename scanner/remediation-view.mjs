@@ -58,6 +58,58 @@ function evidenceRelationshipText(group) {
   return "";
 }
 
+function renderRepairGuidance(group, esc) {
+  const guidance = group.repairGuidance;
+  if (!guidance) return "";
+  if (guidance.status !== "matched") {
+    return `<details class="repair-guidance">
+      <summary>Repair guidance unavailable</summary>
+      <p>${esc(guidance.reason || "No canonical repair reference was resolved for this group.")}</p>
+      <p class="data-note">No repair recommendation is asserted.</p>
+    </details>`;
+  }
+  const canonical = guidance.canonicalReference || {};
+  const technology = guidance.technologyContext || {};
+  const options = guidance.repairReferences ?? [];
+  const plan = guidance.verificationPlan ?? {};
+  return `<details class="repair-guidance" open>
+    <summary>Repair guidance and verification</summary>
+    <p class="repair-source">Canonical reference: <strong>${esc(canonical.patternTitle || canonical.patternId)}</strong>
+      → ${esc(canonical.barrierTitle || canonical.barrierId)}
+      — ${esc(canonical.source)} catalogue ${esc(canonical.catalogueVersion)}, commit ${esc(String(canonical.sourceCommit || "").slice(0, 8))}.
+      <span class="data-note">Licence: ${esc(canonical.licence || "see source")}.</span>
+    </p>
+    ${(guidance.canonicalRequirements?.wcag ?? []).length ? `<p><strong>Canonical pattern requirements:</strong> ${guidance.canonicalRequirements.wcag.map((item) => `WCAG ${esc(item.id)} (${esc(item.relationship || "related")})`).join(", ")}. <span class="data-note">${esc(guidance.canonicalRequirements.note)}</span></p>` : ""}
+    <p><strong>Technology context:</strong> ${esc(guidance.technologyLabel || "Unknown")}.
+      Identity: ${esc(technology.identityStatus || "unknown")};
+      version: ${esc(technology.versionStatus || "unknown")};
+      component ownership: ${esc(technology.componentOwnershipStatus || "unknown")}.
+    </p>
+    <h4>Repair options</h4>
+    <ol class="repair-options">
+      ${options.map((option) => `<li>
+        <p><strong>${esc(option.title)}</strong>
+          <span class="repair-applicability">${esc(option.applicability)}</span>
+          <span class="data-note">${esc(option.strategy || "")}</span></p>
+        ${option.summary ? `<p>${esc(option.summary)}</p>` : ""}
+        ${option.applicabilityReason ? `<p class="data-note">${esc(option.applicabilityReason)}</p>` : ""}
+        ${(option.guidance ?? []).length ? `<ul>${option.guidance.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : ""}
+        ${(option.limitations ?? []).length ? `<p class="data-note">Limitations: ${option.limitations.map((item) => esc(item)).join(" ")}</p>` : ""}
+      </li>`).join("")}
+    </ol>
+    <details class="repair-verification">
+      <summary>Verification plan (planned, not executed)</summary>
+      ${(plan.automated ?? []).length ? `<p><strong>Automated:</strong> ${plan.automated.map((item) => `${esc(item.engine)} ${esc(item.ruleId)}`).join("; ")}. ${esc(plan.note || "")}</p>` : ""}
+      ${(plan.behavioral ?? []).length ? `<p><strong>Interaction checks:</strong></p><ul>${plan.behavioral.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : ""}
+      ${(plan.manual ?? []).length ? `<p><strong>Manual checks:</strong></p><ul>${plan.manual.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : ""}
+      ${(plan.assistiveTechnology ?? []).length ? `<p><strong>Assistive-technology checks:</strong></p><ul>${plan.assistiveTechnology.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : ""}
+      <p><a href="#manual-assessment">Record human verification in the manual assessment workspace</a>. ${esc(plan.localAssessment?.note || "")}</p>
+    </details>
+    ${(guidance.missingContext ?? []).length ? `<p class="data-note">Missing context: ${guidance.missingContext.map((item) => esc(item)).join(", ")}.</p>` : ""}
+    ${(guidance.limitations ?? []).length ? `<p class="data-note">Limitations: ${guidance.limitations.map((item) => esc(item)).join(" ")}</p>` : ""}
+  </details>`;
+}
+
 function renderMemberEvidence(group, esc) {
   const members = group.members ?? [];
   if (members.length === 0) return "";
@@ -201,6 +253,7 @@ export function renderPriorityFixes(groups, { totalCount = 0, limit = 5 } = {}, 
         <p class="group-members">Reported by ${esc(engineList(group))} · ${ (group.members ?? []).length } native rule${(group.members ?? []).length === 1 ? "" : "s"}</p>
       </header>
       <p class="user-impact">${esc(group.userImpact.description)}</p>
+${renderRepairGuidance(group, esc)}
       <dl class="finding-summary">
         <div><dt>Affected pages</dt><dd>${esc(pageCountText(group))}</dd></div>
         <div><dt>Primary responsibility</dt><dd>${esc(rolesText(group))}</dd></div>
@@ -439,6 +492,7 @@ function renderBacklogGroup(group, { reportMeta = {} } = {}, esc) {
       <p class="backlog-meta">${esc(pageText)} · ${esc(roles.replaceAll("|", ", ") || "Responsibility not established")} · ${esc(shared === "potential" ? "Potential shared fix" : "No shared-fix signal")}</p>
     </header>
     <p>${esc(group.userImpact.description)}</p>
+${renderRepairGuidance(group, esc)}
     <p class="finding-actions"><a href="#${esc(group.ruleAnchor)}">Native evidence</a> · <a href="#${esc(group.id)}">Permalink</a></p>
     <details class="issue-export">
       <summary>Markdown issue and export</summary>

@@ -188,3 +188,77 @@ test("all inline report scripts parse without syntax errors", () => {
     assert.doesNotThrow(() => new Function(script), "inline script should parse");
   }
 });
+
+function makeDialogSummary() {
+  const summary = makeSummary();
+  const sharePointHtml = `<!doctype html><html><head>
+    <meta name="MicrosoftSharePointTeamServices" content="16.0.0.1036">
+    <link rel="stylesheet" href="/_layouts/15/1033/styles/Themable/corev15.css">
+  </head><body><div class="modal fade" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"></div></body></html>`;
+  summary.results = summary.results.map((result, index) => (
+    index === 0 ? { ...result, axe: { renderedHtml: sharePointHtml } } : result
+  ));
+  summary.enhanced = {
+    ...summary.enhanced,
+    consolidatedFailures: [
+      ...summary.enhanced.consolidatedFailures,
+      failure({
+        rule: "aria-dialog-name",
+        engine: "axe",
+        totalOccurrences: 1,
+        pages: new Map([["https://example.com/a", 1]]),
+        metadata: {
+          severity: "Moderate",
+          roles: ["Front-End Developer"],
+          blocking: false,
+          description: "Dialogs need an accessible name",
+          wcagCriteria: ["4.1.2"],
+          conformanceLevel: "A"
+        },
+        wcag: { scs: ["4.1.2"], level: "A" },
+        examples: [{ url: "https://example.com/a", message: "dialog has no name", patternId: "A11Y-dialog" }]
+      })
+    ]
+  };
+  return summary;
+}
+
+test("form control group resolves form repair guidance in the priority view", () => {
+  const summary = makeSummary();
+  const sharePointHtml = `<!doctype html><html><head><link rel="stylesheet" href="/_layouts/15/core.css"></head><body><form><input id="q"></form></body></html>`;
+  summary.results[0] = { ...summary.results[0], axe: { renderedHtml: sharePointHtml } };
+  const html = generateInteractiveHtml(summary);
+  assert.match(html, /Repair guidance and verification/);
+  assert.match(html, /Forms and validation/);
+  assert.match(html, /The field has no programmatic label/);
+  assert.match(html, /Repair the form component the project already uses/);
+  assert.match(html, /native labels, fieldsets/);
+  assert.match(html, /WCAG 1\.3\.1/);
+  assert.match(html, /component ownership: unknown/);
+  assert.match(html, /Verification plan \(planned, not executed\)/);
+});
+
+test("dialog remediation group resolves canonical repair guidance without claiming execution", () => {
+  const html = generateInteractiveHtml(makeDialogSummary());
+  assert.match(html, /Repair guidance and verification/);
+  assert.match(html, /Dialogs and modal overlays/);
+  assert.match(html, /The dialog has no accessible name/);
+  assert.match(html, /Canonical pattern requirements:/);
+  assert.match(html, /WCAG 4\.1\.2/);
+  assert.match(html, /SharePoint/);
+  assert.match(html, /component ownership: unknown/);
+  assert.match(html, /Repair the dialog component already used by the project/);
+  assert.match(html, /native HTML dialog element/);
+  assert.match(html, /Verification plan \(planned, not executed\)/);
+  assert.match(html, /aria-dialog-name/);
+  assert.match(html, /component-source/);
+
+  const jsonLink = html.match(/<a download="open-scans-remediation-backlog\.json" href="([^"]+)"/);
+  assert.ok(jsonLink, "backlog JSON download should be present");
+  const json = JSON.parse(decodeURIComponent(jsonLink[1].replaceAll("&amp;", "&").split(",").slice(1).join(",")));
+  const dialog = json.groups.find((group) => group.familyKey === "dialog-name");
+  assert.ok(dialog, "dialog group should be in the backlog");
+  assert.equal(dialog.repairGuidance.status, "matched");
+  assert.equal(dialog.repairGuidance.canonicalReference.patternId, "dialogs");
+  assert.equal(dialog.repairGuidance.verificationPlan.executed, false);
+});

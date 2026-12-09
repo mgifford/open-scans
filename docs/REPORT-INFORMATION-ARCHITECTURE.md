@@ -1,6 +1,6 @@
 # Report information architecture: remediation first
 
-**Status:** Phase 1 merged in `c5452d80` (#467); Phase 2 merged in `69b321ba` (#469); Phase 4 implemented on `feat/remediation-workflow`.
+**Status:** Phase 1 merged in `c5452d80` (#467); Phase 2 merged in `69b321ba` (#469); Phase 4 merged in `1eabca3e` (#470); browser validation and repair-guidance slices (dialogs, form labels) are on `feat/repair-guidance-forms` (stacked on `feat/repair-guidance-dialog`, which is stacked on `feat/report-browser-validation`).
 **Fixture:** issue #461, Maryland Department of Health, scan `2026-12-07T17-54-56-766Z`.
 
 This document records the current report architecture, the Phase 1 redesign, the
@@ -258,14 +258,78 @@ The fixture rebuilds the page counts that the compact `report.json` loses when
 
 | Measure | Before | After | Change |
 | :--- | ---: | ---: | ---: |
-| HTML bytes | 1,493,195 | 1,997,443 | +504,248 (+33.77%) |
-| DOM elements | 12,665 | 13,751 | +1,086 (+8.57%) |
+| HTML bytes | 1,493,195 | 2,094,921 | +601,726 (+40.30%) |
+| Gzipped HTML bytes | 124,822 | 186,869 | +62,047 (+49.71%) |
+| DOM elements | 12,665 | 13,976 | +1,311 (+10.35%) |
 | Inline JavaScript bytes | 109,022 | 113,827 | +4,805 (+4.41%) |
-| Fixture generation time (single run) | 86.7 ms | 46.6 ms | not a benchmark |
+| Fixture generation time (5-run median) | 86.7 ms (single run) | 36.2 ms | not a controlled benchmark |
 
 The report remains a single static HTML file. No client framework, report API
 or extra scan step was added. Generation time is reported for transparency, not
 as a performance claim; single runs vary with machine load.
+
+## Repair-guidance vertical slices (dialogs and form labels)
+
+The slices connect existing remediation groups to the upstream ACCESSIBILITY.md
+repair catalogue. They add no scan, no new top-level report section and no
+competing repair taxonomy.
+
+### Baseline
+
+Issue #461 contains a P2 `axe:aria-dialog-name` group on
+`https://health.maryland.gov/preparedness/Pages/Home.aspx` and a P0
+`form-control-name` group on `https://health.maryland.gov`. The dialog markup is
+a Bootstrap/SharePoint-style `div.modal`; the form group is one page. Both were
+previously limited to generic rule guidance.
+
+### Canonical knowledge
+
+The vendored subset contains the upstream `dialogs` and `forms` patterns at
+ACCESSIBILITY.md commit `f2371e5d2d2084dc9c737a59938aa65dd039debb` (catalogue
+1.0, MIT). It preserves barrier ids `dialog-unnamed` and `form-no-label`, repair
+option ids, verification text, source references and provenance.
+
+`scanner/repair-retrieval.mjs` is the upstream MIT retrieval module vendored
+with attribution. Open Scans maps `dialog-name` and `form-control-name` to their
+upstream patterns/barriers; unsupported families return no guidance rather than
+invented wording.
+
+### Technology context
+
+`scanner/technology-context.mjs` reads rendered HTML already captured by the
+scan. Both issue #461 groups are detected as **SharePoint** from `/_layouts/15/`
+and SOD bootstrap evidence; version and component ownership remain unknown. The
+context comes from the compact `dom-snapshots.json.gz` sidecar in the fixture
+and from `results[].axe.renderedHtml` before compaction in a live scan. No
+browser, navigation or network request is added. Page URL aliases (for example
+with and without a trailing slash) are matched without guessing a different
+page.
+
+### Resolver and selection
+
+`scanner/repair-guidance.mjs` returns `open-scans-repair-guidance/1` with the
+canonical pattern/barrier and source commit, separate canonical WCAG
+requirements, technology identity/version/ownership, repair options, a
+**planned, not executed** verification plan, missing context and limitations.
+
+For the dialog group, `existing-project-dialog` is `potential` and surfaced
+first; native `<dialog>` is `conditional`. For the form group,
+`existing-project-form-component` is `potential` and surfaced first; native form
+controls are `conditional`. Framework options whose applicability is unknown are
+not shown when stronger options exist. The upstream hierarchy and reasons remain
+visible.
+
+### Report and exports
+
+Each guided group receives one “Repair guidance and verification” disclosure.
+Markdown issues include a “Repair guidance” section; the JSON backlog includes
+the optional `repairGuidance` field. No other groups receive guidance yet. The
+two-family report grows by **95,952 bytes** and **19,855 gzipped bytes** over the
+pre-guidance Phase 1–4 report. Generation makes **0 model calls, 0 network
+requests, 0 additional browser launches and 0 additional navigations**; the
+5-run median is 36.2 ms on this machine.
+
+The contract is in [REPAIR-GUIDANCE.md](./REPAIR-GUIDANCE.md).
 
 ## Accessibility and verification
 
@@ -277,22 +341,73 @@ Added tests:
   shared-fix hypotheses, beyond-AA wording, manual priorities table and backlog
   filters/exports.
 - `tests/unit/remediation-export.test.mjs` — issue Markdown sections, untrusted
-  content containment, versioned JSON backlog and data URIs.
+  content containment, versioned JSON backlog, data URIs and repair-guidance
+  export consistency.
+- `tests/unit/technology-context.test.mjs` — observed/detected/unknown
+  technology identity, separate version status, and mixed-page handling.
+- `tests/unit/repair-guidance.test.mjs` — canonical pattern/barrier mapping,
+  applicability filtering, unknown context, invalid snapshot, provenance and
+  WCAG Spine validation.
 - `tests/unit/report-remediation-first.test.mjs` — integration order, real
   overview counts, challenge exclusion, nav resolution, unique IDs, no score,
   backlog filters/exports and inline-script parsing.
 - `tests/unit/interactive-report.test.mjs` — updated section-order and anchor
   expectations.
 
-The report-related suite passed locally: **219 tests, 218 pass, 1 skipped**
+The report-related suite passed locally: **235 tests, 234 pass, 1 skipped**
 across the interactive report, assessment report, correlation report, index
-generator and the remediation test files. `actionlint` was used for the workflow changes in the
+generator, repair-guidance and technology-context test files. `actionlint` was used for the workflow changes in the
 preceding queue PR; the report change does not alter workflows or scan behavior.
 
-Not performed in this session: real browser/assistive-technology testing,
-axe-core on the generated fixture, forced-colours and print rendering, and the
-task-based developer usability evaluation. These remain required before the
-redesign can be called complete.
+## Browser validation
+
+A real-browser validation pass was run on 2026-12-08 with Chrome 158 headless
+through Playwright, opening the fixture from `file://`.
+
+Run it with:
+
+```bash
+npm run validate:remediation-report -- --report=docs/report-redesign/after-issue-461.html --executable="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+```
+
+The validator checks: page load and console errors; 25 backlog groups; all five
+filter labels and controls; responsibility filtering and combined priority
+filtering; URL state and reload; reset; JSON backlog download and schema; all
+issues Markdown; per-group Markdown; clipboard feedback; axe-core in light and
+dark themes; no-JavaScript fallback; 320px reflow; print media; and forced
+colours.
+
+Result: **passed**. Evidence:
+
+- axe: **0 violations** in light and dark themes; one incomplete
+  `color-contrast` item for an empty textarea and a non-text sort icon, which
+  require manual review and are not counted as passes.
+- Filters: 25 groups initially, 8 for Content Author, 3 for Content Author +
+  P0; URL state survives reload; reset restores 25.
+- No JavaScript: 25 groups visible; filter bar hidden; 25 per-group Markdown
+  downloads present.
+- Exports: JSON schema `open-scans-remediation-backlog/1`, 25 groups; all-issues
+  Markdown has 25 issue sections; copy feedback reports “Copied!”.
+- Reflow: `scrollWidth === clientWidth` at 320px.
+- Print: filter bar hidden, 25 groups present.
+- Forced colours: media query active.
+
+Fixes made during this pass:
+
+- `.count-btn` now uses the accessible link colour instead of the primary colour
+  (the previous small-text contrast was 4.44:1).
+- Removed a prohibited `aria-label` from a generic `<span>` in the total-issues
+  summary.
+- Wrapped the remaining correlation tables in `.table-scroll`, wrapped long
+  correlation evidence code, and constrained the assessment form/table, the
+  dashboard’s two-column card, `.rule-details`, the replication grid, the filter
+  selects and the card headers at narrow widths.
+
+Not performed: actual screen-reader testing (the accessible tree was inspected,
+but no screen reader was driven), Firefox/WebKit, axe-core against the scanned
+target pages, task-based developer usability, and forced-colours print
+inspection. The report is roughly 2 MB; performance is measured but not yet
+benchmarked.
 
 ## Unresolved limitations and next phases
 
@@ -303,12 +418,16 @@ redesign can be called complete.
    responsibility, priority, WCAG level, shared-fix signal and page. Assessment
    status and component data are not reliable per group in the compact report;
    add them when that data is available rather than guessing.
-3. **Browser verification of filters and exports.** The controls and copy
-   fallbacks have not been exercised in a real browser. Verify keyboard,
-   screen-reader count announcements, data-URI downloads, clipboard failure
-   behaviour and filtered-link persistence.
-4. **Family-specific guidance.** Some groups use the lead member's generic
-   remediation text. Add family-specific, reviewed guidance where it is stable.
+3. **Assistive technology and cross-browser verification.** Chromium browser
+   checks now pass, but no real screen reader, Firefox or WebKit run was done.
+   The accessible tree and live-region markup were inspected; actual screen
+   reader announcement, keyboard-only task completion and cross-browser
+   download/clipboard behaviour still need human verification.
+4. **Repair-guidance coverage and verification.** Only the dialog family has
+   canonical guidance. No source ownership, component API or targeted
+   verification was established. Expand one family at a time after reviewing
+   retrieval accuracy and the report's usability. Other groups still use the
+   lead member's generic remediation text.
 5. **AAA opportunities.** Phase 1 lists them; Phase 5 should add evidence-based
    design-token/component guidance.
 6. **Challenge classification.** The current 403/429/503 + title rule is

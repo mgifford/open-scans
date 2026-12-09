@@ -20,9 +20,11 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
+import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 import { generateInteractiveHtml } from '../scanner/interactive-report.mjs';
+import { buildTechnologyContextMap } from '../scanner/technology-context.mjs';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -43,6 +45,11 @@ function parseArgs(argv) {
 function readJson(path, fallback = null) {
   if (!existsSync(path)) return fallback;
   return JSON.parse(readFileSync(path, 'utf8'));
+}
+
+function readGzipJson(path, fallback = null) {
+  if (!existsSync(path)) return fallback;
+  return JSON.parse(gunzipSync(readFileSync(path)).toString('utf8'));
 }
 
 /**
@@ -89,8 +96,10 @@ function loadFixture(reportDir) {
   const trendData = readJson(resolve(dir, 'trends.json'));
   const remediationResult = readJson(resolve(dir, 'fix-suggestions.json'));
   const collectors = readJson(resolve(dir, 'assessment-collectors.json'));
+  const domSnapshots = readGzipJson(resolve(dir, 'dom-snapshots.json.gz'), {});
+  const technologyContext = buildTechnologyContextMap({ results: summary.results, domSnapshots });
 
-  return { summary, correlationReport, trendData, remediationResult, collectors };
+  return { summary, correlationReport, trendData, remediationResult, collectors, technologyContext };
 }
 
 function main() {
@@ -107,7 +116,8 @@ function main() {
     fixture.remediationResult,
     fixture.trendData,
     fixture.correlationReport,
-    fixture.collectors
+    fixture.collectors,
+    { technologyContext: fixture.technologyContext }
   );
   const elapsedMs = performance.now() - started;
 

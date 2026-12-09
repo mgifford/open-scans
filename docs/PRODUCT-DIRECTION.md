@@ -20,6 +20,8 @@ Open Scans should be the place a developer or reviewer goes when they need a rep
 - Optional, opt-in performance evidence providers.
 - Human-readable HTML/Markdown and machine-readable JSON/CSV.
 - Pattern and container-aware summaries.
+- Deterministic, provenance-labelled repair references from the ACCESSIBILITY.md
+  repair catalogue for supported remediation families.
 - A compact accessibility context for FES.
 
 ## What it should not provide
@@ -29,6 +31,8 @@ Open Scans should be the place a developer or reviewer goes when they need a rep
 - A duplicate Vital Core continuous-monitoring product.
 - Measurements presented as energy when they are modelled bytes.
 - Automatic FES runs or live cross-project APIs.
+- A competing repair catalogue or a second component graph. Canonical repair
+  knowledge stays in ACCESSIBILITY.md; Open Scans resolves and cites it.
 
 ## FES handoff
 

@@ -142,3 +142,68 @@ test("all issues bundle separates groups and data URIs encode content", () => {
   assert.match(uri, /^data:text\/markdown;charset=utf-8,/);
   assert.match(uri, /a%20b%20%26%20c/);
 });
+
+test("repair guidance is preserved in Markdown and the JSON backlog", () => {
+  const guided = group({
+    repairGuidance: {
+      schemaVersion: "open-scans-repair-guidance/1",
+      status: "matched",
+      technologyLabel: "SharePoint",
+      canonicalReference: {
+        patternId: "dialogs",
+        patternTitle: "Dialogs and modal overlays",
+        barrierId: "dialog-unnamed",
+        barrierTitle: "The dialog has no accessible name",
+        source: "ACCESSIBILITY.md",
+        sourceCommit: "f2371e5d2d2084dc9c737a59938aa65dd039debb",
+        catalogueVersion: "1.0",
+        licence: "MIT"
+      },
+      canonicalRequirements: {
+        wcag: [{ id: "4.1.2", relationship: "primary", note: "Dialog name" }],
+        techniques: [],
+        note: "Canonical pattern requirements are repair context. They do not change the native rule mapping or establish conformance."
+      },
+      technologyContext: {
+        technology: "SharePoint",
+        identityStatus: "detected",
+        versionStatus: "unknown",
+        componentOwnershipStatus: "unknown"
+      },
+      repairReferences: [
+        {
+          title: "Repair the dialog component already used by the project",
+          applicability: "potential",
+          strategy: "existing-project-component",
+          summary: "Inspect the shared component.",
+          applicabilityReason: "Component ownership is unknown.",
+          guidance: ["Locate the shared dialog component."],
+          limitations: ["Ownership is not verified."]
+        }
+      ],
+      verificationPlan: {
+        status: "planned",
+        executed: false,
+        automated: [{ engine: "axe-core", ruleId: "aria-dialog-name" }],
+        behavioral: ["Open the dialog and inspect its name."],
+        manual: ["Confirm the name is meaningful."],
+        assistiveTechnology: ["Confirm the announcement includes the dialog name."]
+      },
+      missingContext: ["component-source"],
+      limitations: ["Rendered markup does not establish source ownership."]
+    }
+  });
+  const markdown = renderIssueMarkdown(guided, reportMeta);
+  assert.match(markdown, /## Repair guidance/);
+  assert.match(markdown, /Canonical pattern requirements:/);
+  assert.match(markdown, /Dialogs and modal overlays/);
+  assert.match(markdown, /SharePoint/);
+  assert.match(markdown, /Verification plan \(planned, not executed\)/);
+  assert.match(markdown, /aria-dialog-name/);
+  assert.match(markdown, /component-source/);
+
+  const backlog = buildRemediationBacklog([guided], reportMeta, { generatedAt: "2026-12-08T00:00:00.000Z" });
+  assert.equal(backlog.groups[0].repairGuidance.status, "matched");
+  assert.equal(backlog.groups[0].repairGuidance.canonicalReference.patternId, "dialogs");
+  assert.equal(backlog.groups[0].repairGuidance.verificationPlan.executed, false);
+});

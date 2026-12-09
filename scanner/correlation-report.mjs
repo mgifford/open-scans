@@ -391,6 +391,7 @@ export function renderCorrelationHtml({ correlation, observations }) {
               return bits.join("");
             })()}
             <p>${esc(issue.rationale)}</p>
+            <div class="table-scroll">
             <table class="corr-table">
               <caption>Evidence from each engine for this correlated finding</caption>
               <thead>
@@ -410,6 +411,7 @@ export function renderCorrelationHtml({ correlation, observations }) {
                   .join("\n                ")}
               </tbody>
             </table>
+            </div>
           </details>
         </li>`;
           })
@@ -460,6 +462,7 @@ export function renderCorrelationHtml({ correlation, observations }) {
     parts.push(`<p>No engine reported the same failure mechanism on different targets.</p>`);
   } else {
     parts.push(`
+      <div class="table-scroll">
       <table class="corr-table" aria-labelledby="corr-disagreements-heading">
         <caption>Engines that reported the same failure mechanism on different elements. Equivalence is not claimed.</caption>
         <thead><tr><th scope="col">Page</th><th scope="col">Failure mechanism</th><th scope="col">Distinct targets</th></tr></thead>
@@ -474,7 +477,8 @@ export function renderCorrelationHtml({ correlation, observations }) {
             )
             .join("\n          ")}
         </tbody>
-      </table>`);
+      </table>
+      </div>`);
   }
 
   parts.push(`
