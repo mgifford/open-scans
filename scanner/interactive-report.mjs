@@ -30,8 +30,10 @@ import {
   renderPriorityFixes,
   renderSharedFixes,
   renderBeyondAa,
-  renderManualPriorities
+  renderManualPriorities,
+  renderRemediationBacklog
 } from "./remediation-view.mjs";
+import { buildRemediationBacklog, toDataUri } from "./remediation-export.mjs";
 
 /**
  * Escape a string for safe inclusion in HTML.
@@ -655,7 +657,8 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
   const reportNavEntries = [
     ["#priority-fixes", "Priority fixes"],
     ["#shared-fixes", "Fix once, improve many pages"],
-    ["#issues", "All findings"],
+    ["#remediation-backlog", "Remediation backlog"],
+    ["#issues", "Native findings"],
     ["#improvements", "Beyond AA"],
     ["#changes", "Changes and progress"],
     ["#manual-assessment", "Manual assessment"],
@@ -682,6 +685,25 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
   const reliabilityNoteHtml = reliabilityParts.length > 0
     ? `<p class="reliability-note" role="note"><strong>Scan reliability:</strong> ${escapeHtml(reliabilityParts.join("; "))}. These pages are excluded from priority and shared-fix counts; their native observations remain in the supporting evidence.</p>`
     : "";
+
+  const backlogReportMeta = {
+    issueNumber,
+    issueUrl,
+    scanTitle,
+    scannedAt,
+    targetLabel,
+    reportPath: ""
+  };
+  const backlogGroups = selectPriorityGroups(actionableGroups, actionableGroups.length);
+  const backlogJson = buildRemediationBacklog(backlogGroups, backlogReportMeta, { generatedAt: scannedAt });
+  const backlogDownloads = {
+    jsonUri: toDataUri(JSON.stringify(backlogJson, null, 2), "application/json")
+  };
+  const remediationBacklogHtml = renderRemediationBacklog(
+    backlogGroups,
+    { reportMeta: backlogReportMeta, downloads: backlogDownloads },
+    escapeHtml
+  );
 
   const priorityMetricsAvailable = reliablePages === null
     ? actionableGroups.length > 0
@@ -2209,6 +2231,37 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     .mode-summary { margin-top: 0.35rem; }
 
     .remediation-workspace { margin: 2rem 0; }
+    .remediation-filters { align-items: flex-end; }
+    .remediation-filters .filter-group { min-width: 10rem; }
+    .remediation-filters .filter-label { display: block; margin-bottom: 0.2rem; }
+    .remediation-filters .filter-count-text { margin-inline-start: auto; }
+    .backlog-downloads { margin: 0 0 1rem; }
+    .backlog-group {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      margin: 0 0 1rem;
+      background: var(--container-bg);
+    }
+    .backlog-group-header h3 { margin: 0.25rem 0 0.2rem; font-size: 1.15rem; }
+    .backlog-meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.45rem; }
+    .issue-export { margin-top: 0.75rem; border-top: 1px solid var(--border); padding-top: 0.55rem; }
+    .issue-export > summary { cursor: pointer; font-weight: 600; }
+    .issue-export textarea {
+      width: 100%;
+      max-width: 100%;
+      margin: 0.5rem 0;
+      padding: 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+    .export-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    .export-actions .btn { font-size: 0.9rem; }
     .section-intro { max-width: 75ch; color: var(--muted); margin: 0 0 1rem; }
     .empty-state {
       border: 1px dashed var(--border);
@@ -2316,6 +2369,7 @@ ${ASSESSMENT_CSS}
 
     ${priorityFixesHtml}
     ${sharedFixesHtml}
+    ${remediationBacklogHtml}
 
     <section id="issues" aria-labelledby="section-issues">
       <h2 id="section-issues" class="section-heading" tabindex="-1">
@@ -2914,6 +2968,94 @@ ${ASSESSMENT_CSS}
       ta.select();
       try { document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(ta);
+    }
+
+    // ── Remediation backlog filters ──
+    const remediationFilters = document.getElementById('remediation-filters');
+    if (remediationFilters) {
+      const backlogCards = Array.from(document.querySelectorAll('.backlog-group'));
+      const filterCount = document.getElementById('remediation-filter-count');
+      const filterMap = [
+        ['role', 'filter-responsibility'],
+        ['priority', 'filter-priority'],
+        ['level', 'filter-wcag-level'],
+        ['shared', 'filter-shared'],
+        ['page', 'filter-page']
+      ];
+
+      function applyBacklogFilters(persist) {
+        const selected = filterMap.map(([key, id]) => [key, document.getElementById(id)?.value || '']);
+        let visible = 0;
+        for (const card of backlogCards) {
+          const matchRole = !selected[0][1] || (card.dataset.roles || '').split('|').includes(selected[0][1]);
+          const matchPriority = !selected[1][1] || card.dataset.priority === selected[1][1];
+          const matchLevel = !selected[2][1] || (card.dataset.wcag || '').split('|').includes(selected[2][1]);
+          const matchShared = !selected[3][1] || card.dataset.shared === selected[3][1];
+          const matchPage = !selected[4][1] || (card.dataset.pages || '').split('|').includes(selected[4][1]);
+          const match = matchRole && matchPriority && matchLevel && matchShared && matchPage;
+          card.hidden = !match;
+          if (match) visible += 1;
+        }
+        if (filterCount) filterCount.textContent = \`Showing \${visible} of \${backlogCards.length} remediation groups.\`;
+        if (persist) {
+          const params = new URLSearchParams();
+          for (const [key, value] of selected) if (value) params.set(key, value);
+          const query = params.toString();
+          const next = \`\${window.location.pathname}\${query ? \`?\${query}\` : ""}\${window.location.hash}\`;
+          try { window.history.replaceState(null, "", next); } catch { /* local file or restricted context */ }
+        }
+      }
+
+      const initial = new URLSearchParams(window.location.search);
+      for (const [key, id] of filterMap) {
+        const value = initial.get(key);
+        const control = document.getElementById(id);
+        if (value && control) control.value = value;
+      }
+      remediationFilters.addEventListener('change', () => applyBacklogFilters(true));
+      remediationFilters.addEventListener('reset', () => window.setTimeout(() => applyBacklogFilters(true), 0));
+      applyBacklogFilters(false);
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-copy-target]');
+      if (!btn) return;
+      const target = document.getElementById(btn.dataset.copyTarget);
+      if (!target) return;
+      const text = target.value ?? target.textContent ?? "";
+      const original = btn.textContent;
+      const showCopied = () => {
+        btn.textContent = '✅ Copied!';
+        btn.setAttribute('aria-label', 'Copied to clipboard');
+        window.setTimeout(() => {
+          btn.textContent = original;
+          btn.removeAttribute('aria-label');
+        }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(() => { fallbackCopy(text); showCopied(); });
+      } else {
+        fallbackCopy(text);
+        showCopied();
+      }
+    });
+
+    const downloadAllIssues = document.getElementById('download-all-issues');
+    if (downloadAllIssues) {
+      downloadAllIssues.addEventListener('click', () => {
+        const text = Array.from(document.querySelectorAll('.issue-export textarea'))
+          .map((area) => area.value)
+          .join('\\n\\n---\\n\\n');
+        const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'open-scans-remediation-issues.md';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
     }
 
     // ── Open details elements when navigating to an anchor ──
