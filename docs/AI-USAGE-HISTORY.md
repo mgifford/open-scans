@@ -495,7 +495,7 @@ remain responsible for review, cross-browser/AT verification and acceptance.
 | Preservation | No finding, severity, priority, export or assessment record changed; the section remains context and does not claim that prevalence equals benefit; no score or conformance claim added |
 | Verification | 1,240 unit tests pass / 1 skip; `npm run lint` pass; `npm run validate:remediation-report` pass; `npm run validate:display-preferences` pass; issue #461 fixture 2,091,136 bytes (gzip 194,308), 14,175 elements |
 | Limitations | Non-vision figures are ACS proxies; CDC vision estimates are acuity-based and exclude contrast-sensitivity and visual-field loss; the mapping is a communication aid, not an official crosswalk; historical published reports are not regenerated |
-| PR | Pending at the time of this record |
+| PR | #476 |
 
 AI assistance implemented the mapping and definitions; maintainers remain
 responsible for review of the public-health wording and the mapping choices.

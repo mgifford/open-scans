@@ -64,7 +64,7 @@ schemas or tests.
 ### 2026-12-09 (FPC attribution): contrast is Limited Vision
 
 - Branch `fix/fpc-attribution`, rebased on `main` at `af1ba6a4` after #475
-  merged; PR pending.
+  merged; PR #476.
 - The live issue-473 report attributed a contrast failure to "Without Vision"
   (1.0% — ~3,400,000). That figure is the CDC's old "blind or visually impaired
   (40+)" estimate, not a count of people with no functional vision, and contrast
