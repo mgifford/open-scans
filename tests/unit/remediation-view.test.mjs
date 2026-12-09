@@ -140,3 +140,40 @@ test("manual priorities render a captioned table with procedure links", () => {
   assert.match(html, /4 pages/);
   assert.match(html, /href="#procedure-manual-form-labels-heading"/);
 });
+
+test("priority fixes expose native members and the semantic-group caveat", () => {
+  const merged = group({
+    engines: ["axe", "alfa"],
+    evidenceRelationship: "semantic-grouping-across-engines",
+    members: [
+      {
+        engine: "axe",
+        rule: "color-contrast",
+        displayRuleId: "color-contrast",
+        actionTitle: "Improve insufficient text contrast",
+        technicalTitle: "axe contrast",
+        priority: { level: "P1", label: "Significant barrier" },
+        scope: { distinctPageCount: 3, observationCount: 12 },
+        ruleAnchor: "rule-axe-color-contrast",
+        evidenceRefs: ["#rule-axe-color-contrast"]
+      },
+      {
+        engine: "alfa",
+        rule: "https://alfa.siteimprove.com/rules/sia-r69",
+        displayRuleId: "SIA-R69",
+        actionTitle: "Improve insufficient text contrast",
+        technicalTitle: "ALFA contrast",
+        priority: { level: "P1", label: "Significant barrier" },
+        scope: { distinctPageCount: 2, observationCount: 8 },
+        ruleAnchor: "rule-alfa-sia-r69",
+        evidenceRefs: ["#rule-alfa-sia-r69"]
+      }
+    ]
+  });
+  const html = renderPriorityFixes([merged], { totalCount: 1, limit: 5 }, esc);
+  assert.match(html, /Reported by axe, ALFA/);
+  assert.match(html, /Supporting native rules \(2\)/);
+  assert.match(html, /not a verified equivalent defect/);
+  assert.match(html, /#rule-axe-color-contrast/);
+  assert.match(html, /#rule-alfa-sia-r69/);
+});

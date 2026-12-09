@@ -1,6 +1,6 @@
 # Report information architecture: remediation first
 
-**Status:** Phase 1 implemented on `feat/remediation-first-report`.
+**Status:** Phase 1 merged in `c5452d80` (#467); Phase 2 implemented on `feat/remediation-groups`.
 **Fixture:** issue #461, Maryland Department of Health, scan `2026-12-07T17-54-56-766Z`.
 
 This document records the current report architecture, the Phase 1 redesign, the
@@ -76,7 +76,7 @@ content was spread across engine accordions.
 | Pattern and container inventory | Supporting technical evidence | `#section-patterns` retained. |
 | Pages with most errors | Supporting technical evidence | `#priority-heading` retained. |
 | Reflow risk | All findings | `#reflow-heading` retained. |
-| Engine accordions | All findings (interim) | `#accordion-*` retained; cross-engine grouping is Phase 2. |
+| Engine accordions | All findings (interim) | `#accordion-*` retained; the semantic group in Priority fixes links to these native rule cards. |
 | Native warnings | Supporting technical evidence | `#engine-warnings` retained. |
 | AI remediation suggestions | Supporting technical evidence | `#remediation-heading` retained when present. |
 | Replication instructions | Supporting technical evidence | `#section-replication` retained. |
@@ -84,6 +84,48 @@ content was spread across engine accordions.
 
 All old anchors that had a real target remain. `#section-issues` remains on the
 "All findings" heading; the new section wrapper uses `#issues`.
+
+## Phase 2: cross-engine remediation groups
+
+Phase 2 adds an explicit semantic grouping layer above the native rule groups.
+The mapping lives in `scanner/remediation-priority.mjs` as `FAMILY_BY_RULE`;
+unknown rules stay in their own family rather than being guessed into a group.
+
+Examples of merged families:
+
+| Family | Native rules |
+| :--- | :--- |
+| `link-accessible-name` | axe `link-name`, ALFA `SIA-R11` |
+| `image-text-alternative` | axe `image-alt`, ALFA `SIA-R2` |
+| `form-control-name` | axe `aria-input-field-name`, ALFA `SIA-R8`, axe `select-name` |
+| `text-contrast-aa` | axe `color-contrast`, ALFA `SIA-R69` |
+| `aria-attribute-validity` | axe `aria-valid-attr`, `aria-prohibited-attr`, `aria-allowed-attr`, ALFA `SIA-R18`, `SIA-R20` |
+| `main-landmark` | axe `region`, `landmark-one-main`, ALFA `SIA-R57` |
+
+Each merged group:
+
+- keeps a `members` array with every native rule, its priority, page count and
+  rule anchor;
+- unions **distinct page URLs** instead of summing counts (related findings on
+  the same page do not inflate the page count);
+- sums native observations as `observationCount`, explicitly labelled as native
+  observations rather than a distinct-defect count;
+- takes the highest member priority, preserves member priorities in the members
+  list, and explains that a semantic group combines rules;
+- carries an `evidenceRelationship` of `single-rule`, `semantic-grouping` or
+  `semantic-grouping-across-engines`;
+- states that cross-engine rules may describe related observations, not a
+  verified equivalent defect;
+- links every member to its native rule card in supporting evidence.
+
+`REMEDIATION_GROUPING_VERSION` is `1.0.0`. The priority model version remains
+`1.0.0`; grouping and priority are versioned separately.
+
+For issue #461, the 48 native groups become **26 semantic groups**, of which
+**25 are actionable** after excluding groups found only on unreliable pages:
+**P0 3, P1 7, P2 13, P3 2**, with **17 groups** affecting at least two reliable
+pages. The top priority groups are form-control names, link names, image
+alternatives, frame titles and target size.
 
 ## Priority model (provisional, version 1.0.0)
 
@@ -146,9 +188,10 @@ For the issue #461 fixture:
 - 13 possible anti-bot challenge pages (HTTP 429, "Just a moment...");
 - 2 error pages (HTTP 404);
 - 48 native consolidated rule groups;
-- 45 actionable groups (3 exist only on unreliable pages);
-- priority counts: P0 5, P1 9, P2 24, P3 7;
-- 32 groups with at least two reliable pages.
+- 26 semantic remediation groups after Phase 2 grouping;
+- 25 actionable groups (1 exists only on unreliable pages);
+- priority counts: P0 3, P1 7, P2 13, P3 2;
+- 17 semantic groups with at least two reliable pages.
 
 The compact `report.json` profile does not contain `patternInventory` or
 `changeTracking`; the fixture does not invent them. It uses the available
@@ -180,10 +223,10 @@ The fixture rebuilds the page counts that the compact `report.json` loses when
 
 | Measure | Before | After | Change |
 | :--- | ---: | ---: | ---: |
-| HTML bytes | 1,493,043 | 1,525,082 | +32,039 (+2.15%) |
-| DOM elements | 12,665 | 13,119 | +454 (+3.58%) |
+| HTML bytes | 1,493,195 | 1,527,867 | +34,672 (+2.32%) |
+| DOM elements | 12,665 | 13,158 | +493 (+3.89%) |
 | Inline JavaScript bytes | 109,022 | 109,700 | +678 (+0.62%) |
-| Fixture generation time (single run) | 86.7 ms | 36.9 ms | not a benchmark |
+| Fixture generation time (single run) | 86.7 ms | 42.7 ms | not a benchmark |
 
 The report remains a single static HTML file. No client framework, report API
 or extra scan step was added. Generation time is reported for transparency, not
@@ -202,9 +245,9 @@ Added tests:
 - `tests/unit/interactive-report.test.mjs` — updated section-order and anchor
   expectations.
 
-The report-related suite passed locally: **197 tests, 0 failures** across the
-interactive report, assessment report, correlation report, index generator and
-the three new test files. `actionlint` was used for the workflow changes in the
+The report-related suite passed locally: **212 tests, 211 pass, 1 skipped**
+across the interactive report, assessment report, correlation report, index
+generator and the remediation test files. `actionlint` was used for the workflow changes in the
 preceding queue PR; the report change does not alter workflows or scan behavior.
 
 Not performed in this session: real browser/assistive-technology testing,
@@ -214,19 +257,21 @@ redesign can be called complete.
 
 ## Unresolved limitations and next phases
 
-1. **Cross-engine remediation groups.** The priority list is one group per
-   native rule. `link-name` and `SIA-R11` still appear separately. Phase 2 should
-   merge related findings without double-counting distinct targets.
+1. **Equivalence and conflict evidence.** Semantic grouping is not verified
+   equivalence. A later pass should use the existing correlation artifacts to
+   state agreement, disagreement and independent-member relationships per group.
 2. **Markdown issue exports and remediation backlog JSON.** Phase 4.
 3. **ARRM responsibility filter UI.** The report shows primary/supporting roles
    but does not yet filter by them. Phase 4.
-4. **AAA opportunities.** Phase 1 lists them; Phase 5 should add evidence-based
+4. **Family-specific guidance.** Some groups use the lead member's generic
+   remediation text. Add family-specific, reviewed guidance where it is stable.
+5. **AAA opportunities.** Phase 1 lists them; Phase 5 should add evidence-based
    design-token/component guidance.
-5. **Challenge classification.** The current 403/429/503 + title rule is
+6. **Challenge classification.** The current 403/429/503 + title rule is
    conservative but not authoritative. Phase 6 should add response/body and
    redirect evidence without bypassing protections.
-6. **Supporting-evidence heading hierarchy.** Several supporting sections still
+7. **Supporting-evidence heading hierarchy.** Several supporting sections still
    expose h2 headings under the supporting-evidence h2. Phase 1 avoided a large
    renderer rewrite; later work should demote them consistently.
-7. **Historical data.** Compact reports omit pattern/change data; the before/after
+8. **Historical data.** Compact reports omit pattern/change data; the before/after
    fixture is honest about that. A full-evidence rerun would exercise those paths.
