@@ -283,16 +283,40 @@ test("getFpsData deduplicates FPS categories across multiple disabilities", () =
   assert.strictEqual(result.length, 7);
 });
 
-test("getFpsData adds without_color_perception for color-related WCAG SCs", () => {
-  const result = getFpsData(["visual"], ["1.4.3"]);
-  const keys = result.map(r => r.key);
-  assert.ok(keys.includes("without_color_perception"), "Should add without_color_perception for contrast SC");
+test("getFpsData adds without_color_perception for Use of Color, not contrast", () => {
+  const useOfColor = getFpsData(["visual"], ["1.4.1"]).map(r => r.key);
+  assert.deepEqual(useOfColor, ["limited_vision", "without_color_perception"]);
+
+  const contrast = getFpsData(["visual"], ["1.4.3", "1.4.6"]).map(r => r.key);
+  assert.deepEqual(contrast, ["limited_vision"], "Contrast is not a colour-perception barrier");
 });
 
 test("getFpsData does not add without_color_perception for non-color SCs", () => {
   const result = getFpsData(["visual"], ["1.1.1"]);
   const keys = result.map(r => r.key);
   assert.ok(!keys.includes("without_color_perception"), "Should not add without_color_perception for image alt SC");
+});
+
+test("contrast and text-sizing SCs do not claim Without Vision", () => {
+  for (const sc of ["1.4.3", "1.4.4", "1.4.5", "1.4.6", "1.4.10", "1.4.11"]) {
+    const keys = getFpsData(["visual"], [sc]).map(r => r.key);
+    assert.deepEqual(keys, ["limited_vision"], `${sc} should map to limited vision only`);
+  }
+});
+
+test("image alternatives still include Without Vision", () => {
+  const keys = getFpsData(["visual"], ["1.1.1"]).map(r => r.key);
+  assert.ok(keys.includes("without_vision"), "Image alternatives still affect people with no functional vision");
+  assert.ok(keys.includes("limited_vision"));
+});
+
+test("FPC definitions distinguish legal blindness from no functional vision", () => {
+  assert.match(FPS_CATEGORIES.without_vision.description, /Legal blindness is not the same as no functional vision/);
+  assert.match(FPS_CATEGORIES.without_vision.description, /residual vision/);
+  assert.match(FPS_CATEGORIES.limited_vision.description, /contrast-sensitivity/);
+  assert.equal(FPS_CATEGORIES.without_vision.population_pct, "0.21%");
+  assert.equal(FPS_CATEGORIES.limited_vision.population_pct, "1.89%");
+  assert.ok(!FPS_CATEGORIES.without_vision.population_count.includes("3,400,000"));
 });
 
 test("getFpsData returns empty array for empty disabilities", () => {

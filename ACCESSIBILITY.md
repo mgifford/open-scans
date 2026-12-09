@@ -309,7 +309,7 @@ This project follows guidance from established accessibility authorities:
 - [W3C ARIA](https://www.w3.org/TR/wai-aria/) - Accessible Rich Internet Applications
 - [ACT Rules](https://www.w3.org/WAI/standards-guidelines/act/) - Accessibility Conformance Testing
 - [EARL](https://www.w3.org/WAI/standards-guidelines/earl/) - Evaluation and Report Language (machine-readable results)
-- [Section 508 FPS](https://www.access-board.gov/ict/) - Functional Performance Specifications
+- [Section 508 Functional Performance Criteria (FPC)](https://www.access-board.gov/ict/#302-functional-performance-criteria) - Functional performance categories used in reports
 
 ### Tools & Libraries
 - [Siteimprove Alfa](https://alfa.siteimprove.com/) - Standards-first accessibility testing

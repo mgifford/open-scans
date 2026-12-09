@@ -486,6 +486,20 @@ the action-first order improves real investigation tasks.
 AI assistance implemented the preference contract and validation; maintainers
 remain responsible for review, cross-browser/AT verification and acceptance.
 
+### December 2026: Functional Performance Criteria attribution
+
+| Work | Contribution |
+|---|---|
+| Tool / model | DeepSeek Harness coding agent (`deepseek-flash` model) |
+| Contribution | Corrected the “Who is affected” mapping: contrast and text-sizing success criteria now map to Limited Vision rather than Without Vision; Use of Color is the colour-perception case. Added functional definitions (including legal blindness versus no functional vision), a scope/prevalence note, and primary sources (Section 508 FPC 302; CDC VEHSS 2024; ACS 2023; Colour Blind Awareness). Replaced the user-facing “Functional Performance Specifications” wording with Functional Performance Criteria |
+| Preservation | No finding, severity, priority, export or assessment record changed; the section remains context and does not claim that prevalence equals benefit; no score or conformance claim added |
+| Verification | 1,240 unit tests pass / 1 skip; `npm run lint` pass; `npm run validate:remediation-report` pass; `npm run validate:display-preferences` pass; issue #461 fixture 2,091,136 bytes (gzip 194,308), 14,175 elements |
+| Limitations | Non-vision figures are ACS proxies; CDC vision estimates are acuity-based and exclude contrast-sensitivity and visual-field loss; the mapping is a communication aid, not an official crosswalk; historical published reports are not regenerated |
+| PR | #476 |
+
+AI assistance implemented the mapping and definitions; maintainers remain
+responsible for review of the public-health wording and the mapping choices.
+
 ## Accountability and verification
 
 AI-generated content must be treated as proposed work rather than authoritative evidence.

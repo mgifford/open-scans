@@ -288,6 +288,26 @@ Against the previous fixture at `HEAD` (2,055,109 bytes, 188,439 gzipped,
 adds no network request to a report; the home page, reports index and trends
 page load the same 3,214-byte file from the site root.
 
+### Functional Performance Criteria correction (2026-12-09)
+
+The "Who is affected" section now carries functional definitions, a
+scope/prevalence note and source links, and uses precise FPC mapping for
+contrast and text-sizing success criteria (see
+[`FUNCTIONAL-PERFORMANCE-CRITERIA.md`](FUNCTIONAL-PERFORMANCE-CRITERIA.md)).
+
+| Measure | Value |
+| :--- | ---: |
+| HTML bytes | 2,091,136 |
+| Gzipped HTML bytes | 194,308 |
+| DOM elements | 14,175 |
+| Inline JavaScript bytes | 111,562 |
+| Fixture generation time | 67.8 ms (single run; not a controlled benchmark) |
+
+Against the display-preference fixture (2,057,864 bytes, 189,298 gzipped,
+14,016 elements, 111,562 inline JavaScript bytes) this is +33,272 bytes
+(+1.62%), +5,010 gzipped and +159 elements. The growth is definitions, source
+notes and links in 48 rule cards; JavaScript is unchanged.
+
 ## Repair-guidance vertical slices (dialogs and form labels)
 
 The slices connect existing remediation groups to the upstream ACCESSIBILITY.md
@@ -463,7 +483,10 @@ Chromium validator and with `npm run validate:display-preferences`: axe reported
 the issue #461 report; all four surfaces had `scrollWidth === clientWidth` at
 320px; the preference survived a page change, reset to System, followed a live
 OS colour-scheme change and applied without breaking report filters when storage
-was denied.
+was denied. The Functional Performance Criteria correction was re-checked with
+`npm run validate:remediation-report` on the regenerated issue #461 fixture; it
+passed (filters, exports, no-JS fallback, axe light/dark, print, forced colours
+and 320px reflow).
 
 Fixes made during this pass:
 
