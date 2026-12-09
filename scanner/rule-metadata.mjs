@@ -260,72 +260,112 @@ export function getDisabilitiesFromScs(scs) {
 }
 
 /**
- * Functional Performance Specifications (FPS) categories from U.S. Section 508 ICT Standards.
- * These connect accessibility failures to real people and population statistics.
- * Source: U.S. Access Board Section 508 Standards and related U.S. population data.
+ * Functional Performance Criteria (FPC) categories from U.S. Section 508
+ * Chapter 3 (36 CFR 1194.302). This codebase historically called them
+ * "Functional Performance Specifications" (FPS); the standard's term is FPC.
+ *
+ * These are functional categories, not medical diagnoses. They explain who may
+ * be affected; the population figures are national context, not a count of the
+ * people who will benefit from a specific fix.
+ *
+ * Vision figures: CDC VEHSS 2024 modeled estimates.
+ * Other figures: U.S. Census ACS 2023 disability-type estimates used as
+ * approximate proxies. See FPS_SOURCES and
+ * docs/FUNCTIONAL-PERFORMANCE-CRITERIA.md.
  */
 export const FPS_CATEGORIES = {
   without_vision: {
     label: "Without Vision",
-    description: "People who are blind or have no functional vision",
-    population_pct: "1.0%",
-    population_count: "~3,400,000 Americans"
+    description: "People with no functional vision, who rely on screen readers, braille, or other non-visual output. Legal blindness is not the same as no functional vision: people with usable residual vision are counted under Limited Vision. The prevalence figure uses legal/acuity blindness as the closest available measure, not a count of no light perception.",
+    population_pct: "0.21%",
+    population_count: "~706,000 Americans",
+    source: "CDC VEHSS 2024 (blindness, best-corrected acuity 20/200 or worse)"
   },
   limited_vision: {
     label: "Limited Vision",
-    description: "People with low vision who need magnification or high contrast",
-    population_pct: "2.4%",
-    population_count: "~8,100,000 Americans"
+    description: "People with low vision, including people who are legally blind but have usable residual vision and people with contrast-sensitivity or visual-field loss. They may use magnification, larger text, or stronger contrast.",
+    population_pct: "1.89%",
+    population_count: "~6,443,000 Americans",
+    source: "CDC VEHSS 2024 (best-corrected acuity 20/32 to >20/200); acuity-based estimates do not include contrast-sensitivity or visual-field loss"
   },
   without_color_perception: {
     label: "Without Perception of Color",
-    description: "People who cannot distinguish certain colors (color blindness)",
+    description: "People who cannot distinguish some color combinations. The relevant barrier is color-only coding, not luminance contrast.",
     population_pct: "4.3%",
-    population_count: "~14,500,000 Americans"
+    population_count: "~14,500,000 Americans",
+    source: "Approximate colour-vision-deficiency estimate (about 1 in 12 men and 1 in 200 women)"
   },
   without_hearing: {
     label: "Without Hearing",
     description: "People who are deaf and cannot hear audio content",
     population_pct: "0.3%",
-    population_count: "~1,100,000 Americans"
+    population_count: "~1,100,000 Americans",
+    source: "Approximate deaf-population estimate"
   },
   limited_hearing: {
     label: "Limited Hearing",
     description: "People with hearing loss who may struggle with audio without accommodations",
     population_pct: "3.5%",
-    population_count: "~11,900,000 Americans"
+    population_count: "~11,900,000 Americans",
+    source: "ACS 2023 hearing-difficulty estimate"
   },
   without_speech: {
     label: "Without Speech",
     description: "People who cannot use speech or voice-based input effectively",
     population_pct: "0.5%",
-    population_count: "~1,700,000 Americans"
+    population_count: "~1,700,000 Americans",
+    source: "Approximate speech-disability estimate"
   },
   limited_manipulation: {
     label: "Limited Manipulation",
     description: "People with limited hand, finger, or fine motor dexterity",
     population_pct: "2.2%",
-    population_count: "~7,600,000 Americans"
+    population_count: "~7,600,000 Americans",
+    source: "ACS 2023 self-care difficulty (proxy)"
   },
   limited_reach_and_strength: {
     label: "Limited Reach and Strength",
     description: "People with limited reach, strength, or stamina",
     population_pct: "5.8%",
-    population_count: "~19,600,000 Americans"
+    population_count: "~19,600,000 Americans",
+    source: "ACS 2023 ambulatory difficulty (proxy)"
   },
   limited_cognitive: {
     label: "Limited Language, Cognitive, and Learning Abilities",
     description: "People with cognitive, learning, or language differences",
     population_pct: "4.7%",
-    population_count: "~15,900,000 Americans"
+    population_count: "~15,900,000 Americans",
+    source: "ACS 2023 cognitive-difficulty estimate"
   }
 };
 
 /**
- * Maps disability categories (from WCAG_SC_TO_DISABILITIES) to their corresponding
- * Functional Performance Specifications (FPS) categories.
- * "visual" maps to both vision categories. Color-specific SC (e.g. 1.4.1) may additionally
- * include without_color_perception (handled in getFpsData via COLOR_SCS).
+ * Sources for the Functional Performance Criteria categories and prevalence.
+ */
+export const FPS_SOURCES = {
+  fpc: {
+    label: "U.S. Access Board, Section 508 Functional Performance Criteria 302",
+    url: "https://www.access-board.gov/ict/#302-functional-performance-criteria"
+  },
+  vision: {
+    label: "CDC Vision and Eye Health Surveillance System, 2024 estimates",
+    url: "https://www.cdc.gov/vision-health-data/prevalence-estimates/vision-loss-prevalence.html"
+  },
+  acs: {
+    label: "U.S. Census Bureau, American Community Survey 2023 disability estimates",
+    url: "https://data.census.gov/table/ACSST1Y2023.S1810"
+  },
+  color: {
+    label: "Colour Blind Awareness prevalence estimate",
+    url: "https://www.colourblindawareness.org/colour-blindness/"
+  }
+};
+
+/**
+ * Maps disability categories (from WCAG_SC_TO_DISABILITIES) to their
+ * corresponding Functional Performance Criteria categories.
+ * The coarse "visual" category maps to both vision categories; specific SCs
+ * override that below where the distinction matters.
  */
 export const DISABILITY_TO_FPS = {
   visual: ["without_vision", "limited_vision"],
@@ -335,42 +375,63 @@ export const DISABILITY_TO_FPS = {
 };
 
 /**
- * WCAG success criteria that specifically affect color perception (color blindness).
- * 1.4.1 Use of Color, 1.4.3 Contrast (Minimum), 1.4.6 Contrast (Enhanced),
- * 1.4.11 Non-text Contrast.
- * When one of these SCs is present, without_color_perception is added to FPS results.
+ * Precise FPC mapping for SCs where the coarse disability category overstates
+ * who benefits. Contrast and text scaling do not help people with no functional
+ * vision; they help people with limited vision. Use of Color is the
+ * colour-perception case, not a contrast case.
  */
-const COLOR_SCS = new Set(["1.4.1", "1.4.3", "1.4.6", "1.4.11"]);
+const SC_TO_FPS = Object.freeze({
+  "1.4.1": ["limited_vision", "without_color_perception"],
+  "1.4.3": ["limited_vision"],
+  "1.4.4": ["limited_vision"],
+  "1.4.5": ["limited_vision"],
+  "1.4.6": ["limited_vision"],
+  "1.4.10": ["limited_vision"],
+  "1.4.11": ["limited_vision"],
+  "1.4.12": ["limited_vision", "limited_cognitive"]
+});
 
 /**
- * Get the Functional Performance Specification (FPS) categories applicable
- * to a given list of disability categories and optional WCAG success criteria.
- * @param {string[] | null | undefined} disabilities - Array of disability category keys (e.g. ["visual", "motor"])
- * @param {string[] | null | undefined} [wcagScs] - Optional WCAG SC numbers to detect color-specific rules
- * @returns {{ key: string, label: string, description: string, population_pct: string, population_count: string }[]}
+ * Get the Functional Performance Criteria categories applicable to a list of
+ * disability categories and WCAG success criteria.
+ *
+ * SC-specific mappings take precedence because the same visual disability
+ * label covers both blind and low-vision users. If no SC mapping is available,
+ * the coarse disability-to-FPC mapping is used.
+ *
+ * @param {string[] | null | undefined} disabilities - disability category keys (e.g. ["visual", "motor"])
+ * @param {string[] | null | undefined} [wcagScs] - WCAG SC numbers for this rule
+ * @returns {{ key: string, label: string, description: string, population_pct: string, population_count: string, source: string }[]}
  */
 export function getFpsData(disabilities, wcagScs = []) {
-  if (!disabilities || !Array.isArray(disabilities) || disabilities.length === 0) return [];
-  const seen = new Set();
-  const result = [];
-  for (const disability of disabilities) {
-    const fpsList = DISABILITY_TO_FPS[disability] || [];
-    for (const fpsKey of fpsList) {
-      if (!seen.has(fpsKey)) {
-        seen.add(fpsKey);
-        result.push({ key: fpsKey, ...FPS_CATEGORIES[fpsKey] });
+  const keys = new Set();
+  const add = (key) => {
+    if (Object.hasOwn(FPS_CATEGORIES, key)) keys.add(key);
+  };
+  const scs = Array.isArray(wcagScs) ? wcagScs : [];
+
+  if (scs.length > 0) {
+    for (const sc of scs) {
+      if (Object.hasOwn(SC_TO_FPS, sc)) {
+        SC_TO_FPS[sc].forEach(add);
+      } else {
+        for (const disability of WCAG_SC_TO_DISABILITIES[sc] || []) {
+          (DISABILITY_TO_FPS[disability] || []).forEach(add);
+        }
       }
     }
   }
-  // Add color perception category for color-related WCAG SCs
-  if (
-    !seen.has("without_color_perception") &&
-    Array.isArray(wcagScs) &&
-    wcagScs.some(sc => COLOR_SCS.has(sc))
-  ) {
-    result.push({ key: "without_color_perception", ...FPS_CATEGORIES.without_color_perception });
+
+  // No SC produced a mapping: fall back to the coarse disability groups.
+  if (keys.size === 0) {
+    for (const disability of disabilities || []) {
+      (DISABILITY_TO_FPS[disability] || []).forEach(add);
+    }
   }
-  return result;
+
+  return Object.keys(FPS_CATEGORIES)
+    .filter((key) => keys.has(key))
+    .map((key) => ({ key, ...FPS_CATEGORIES[key] }));
 }
 
 /**

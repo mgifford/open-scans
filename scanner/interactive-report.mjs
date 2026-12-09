@@ -1,4 +1,4 @@
-import { ROLES, SEVERITY, wcagScUrl, getDisabilitiesFromScs, getFpsData } from "./rule-metadata.mjs";
+import { ROLES, SEVERITY, wcagScUrl, getDisabilitiesFromScs, getFpsData, FPS_SOURCES } from "./rule-metadata.mjs";
 import { formatAlfaRule } from "./alfa-rule-metadata.mjs";
 import { getActRuleIds } from "./act-mapping.mjs";
 import { getEqualAccessRuleName } from "./equalaccess-rule-metadata.mjs";
@@ -1184,16 +1184,23 @@ ${reflowFlagged.map((r) => {
     const disabilityIconsHtml = renderDisabilityIcons(disabilities);
     const disabilityData = JSON.stringify(disabilities);
 
-    // Compute Functional Performance Specifications affected
+    // Compute Functional Performance Criteria affected
     const fpsData = getFpsData(disabilities, wcag.scs || []);
     const fpsHtml = fpsData.length > 0
       ? `<section class="fps-section" aria-labelledby="fps-heading-${ruleSlug}">
-          <h4 id="fps-heading-${ruleSlug}">Who Is Affected</h4>
-          <ul class="fps-list" aria-label="Functional Performance Specifications affected by this issue">
+          <h4 id="fps-heading-${ruleSlug}">Who is affected</h4>
+          <p class="fps-note">Section 508 functional performance categories, not medical diagnoses. Prevalence is national context, not a count of the people who benefit from this specific fix.
+            <a href="${escapeHtml(FPS_SOURCES.fpc.url)}" target="_blank" rel="noopener noreferrer">FPC 302</a> &middot;
+            <a href="${escapeHtml(FPS_SOURCES.vision.url)}" target="_blank" rel="noopener noreferrer">CDC vision estimates</a> &middot;
+            <a href="${escapeHtml(FPS_SOURCES.acs.url)}" target="_blank" rel="noopener noreferrer">ACS disability estimates</a> &middot;
+            <a href="${escapeHtml(FPS_SOURCES.color.url)}" target="_blank" rel="noopener noreferrer">color-vision estimate</a>
+          </p>
+          <ul class="fps-list" aria-label="Functional performance criteria potentially affected by this issue">
             ${fpsData.map(fp => `
               <li class="fps-item">
                 <span class="fps-item-label">${escapeHtml(fp.label)}</span>
                 <span class="fps-item-pop">${escapeHtml(fp.population_pct)} &mdash; ${escapeHtml(fp.population_count)}</span>
+                <span class="fps-item-desc">${escapeHtml(fp.description)}</span>
               </li>`).join('')}
           </ul>
         </section>`
@@ -1870,11 +1877,13 @@ ${reflowFlagged.map((r) => {
     .act-alignment-chip:hover { text-decoration: underline; }
     .act-alignment-empty { margin: 0; color: var(--muted); font-size: 0.85rem; }
 
-    /* Functional Performance Specifications section */
+    /* Functional Performance Criteria section */
     .fps-section { margin-bottom: 1.5rem; }
     .fps-section h4 { margin-bottom: 0.75rem; }
+    .fps-note { color: var(--muted); font-size: 0.8rem; margin: 0 0 0.75rem; }
+    .fps-note a { color: var(--link); }
     .fps-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
-    .fps-item { display: flex; align-items: baseline; gap: 0.75rem; font-size: 0.85rem; padding: 0.4rem 0.6rem; border-radius: 4px; background: var(--surface); border: 1px solid var(--border); }
+    .fps-item { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem 0.75rem; font-size: 0.85rem; padding: 0.4rem 0.6rem; border-radius: 4px; background: var(--surface); border: 1px solid var(--border); }
     .fps-item-label { font-weight: 600; flex: 1; min-width: 0; }
     .fps-item-pop { color: var(--muted); white-space: nowrap; font-size: 0.8rem; }
     .fps-item-desc { color: var(--muted); font-size: 0.8rem; flex-basis: 100%; }

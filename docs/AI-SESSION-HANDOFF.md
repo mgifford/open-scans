@@ -1,9 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-09
-**Open Scans checkpoint:** `340677d3` on `main` (PRs #439–#474 merged). The
-display-preference work is on `feat/display-preferences`, based on
-`origin/main` at `340677d3`; it is not merged.
+**Open Scans checkpoint:** `af1ba6a4` on `main` (PRs #439–#475 merged). The
+FPC-attribution correction is on `fix/fpc-attribution`, rebased on that main;
+it is not merged.
 Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
 assisted rerun. The collector cap is 100 pages. Archive stage 1 and the compact report
@@ -24,7 +24,7 @@ schemas or tests.
 ### 2026-12-09 (display preferences): site-wide theme contract
 
 - Branch `feat/display-preferences`, based on `origin/main` at `340677d3`;
-  PR #475. Replaces the per-page theme toggles and the separate
+  merged as PR #475. Replaces the per-page theme toggles and the separate
   `open-scans-theme`/`report-theme` keys with one contract:
   `open-scans-display.v1`, `system|light|dark`, System = no key and no
   `data-theme`.
@@ -55,9 +55,43 @@ schemas or tests.
   Site pages load one 3,214-byte script; reports add no request.
 - Unverified: screen readers, real OS theme changes, Firefox/WebKit, and
   `prefers-contrast: less` (cannot be emulated in Playwright Chromium).
-- CI on PR #475: AccessLint pass; Lint and unit tests pass; bdd-acceptance pass.
-- Next safe step: review/merge #475, then run both validators against the
-  deployed Pages URL; if merging, no migration of the old theme keys is needed.
+- CI on PR #475: AccessLint pass; Lint and unit tests pass; bdd-acceptance pass. Merged.
+- Next safe step: run both validators against the deployed Pages URL; no
+  migration of the old theme keys is needed.
+
+---
+
+### 2026-12-09 (FPC attribution): contrast is Limited Vision
+
+- Branch `fix/fpc-attribution`, rebased on `main` at `af1ba6a4` after #475
+  merged; PR pending.
+- The live issue-473 report attributed a contrast failure to "Without Vision"
+  (1.0% — ~3,400,000). That figure is the CDC's old "blind or visually impaired
+  (40+)" estimate, not a count of people with no functional vision, and contrast
+  does not help people who do not perceive it.
+- `getFpsData()` now uses SC-level mappings: 1.4.3/1.4.6/1.4.11 and the
+  text-scaling SCs map to Limited Vision; 1.4.1 maps to Limited Vision +
+  Without Perception of Color; other SCs fall back to the disability groups.
+  Contrast no longer lists Without Vision or colour perception.
+- Vision prevalence now uses CDC VEHSS 2024: Without Vision 0.21% / ~706,000
+  (blindness, best-corrected acuity 20/200 or worse); Limited Vision 1.89% /
+  ~6,443,000 (impairment 20/32 to >20/200). Definitions explain that legal
+  blindness is not the same as no functional vision and that acuity estimates
+  exclude contrast-sensitivity and visual-field loss. Other categories are ACS
+  2023 proxies and are labelled as context, not benefit counts.
+- "Who is affected" now includes per-category definitions, a scope note and
+  source links. User-facing "Functional Performance Specifications" is renamed
+  to Functional Performance Criteria (FPC). Contract and sources:
+  `docs/FUNCTIONAL-PERFORMANCE-CRITERIA.md`.
+- Verified: `npm test` 1,240 pass / 1 skip / 0 fail; `npm run lint` pass;
+  `npm run validate:remediation-report` pass on the regenerated issue #461
+  fixture; `npm run validate:display-preferences` pass. Fixture: 2,091,136
+  bytes (gzip 194,308), 14,175 elements, 111,562 inline JS bytes.
+- Historical published reports (for example issue-473) keep the old text until
+  they are regenerated; the change applies to future report generation. No
+  scanner evidence changed.
+- Next safe step: merge #475, then this stacked PR, and run the report validator
+  on a regenerated report from the deployed workflow.
 
 ---
 

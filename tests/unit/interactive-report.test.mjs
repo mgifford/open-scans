@@ -26,6 +26,7 @@ function makeSummary(overrides = {}) {
         {
           rule: "color-contrast",
           engine: "axe",
+          wcag: { scs: ["1.4.3"], level: "AA" },
           totalOccurrences: 5,
           pages: new Map([["https://example.com/page1", 3], ["https://example.com/page2", 2]]),
           metadata: {
@@ -198,6 +199,21 @@ test("generateInteractiveHtml gives each rule card a stable id", () => {
     html.includes('id="rule-axe-color-contrast"'),
     "Rule card should have a predictable id based on engine and rule id"
   );
+});
+
+test("contrast findings name Limited Vision, not Without Vision", () => {
+  const html = generateInteractiveHtml(makeSummary());
+  const cardStart = html.indexOf('id="rule-axe-color-contrast"');
+  assert.ok(cardStart !== -1, "Contrast rule card should exist");
+  const card = html.slice(cardStart);
+  const sectionStart = card.indexOf('Who is affected');
+  const sectionEnd = card.indexOf('</section>', sectionStart);
+  const section = card.slice(sectionStart, sectionEnd);
+  assert.match(section, /Limited Vision/);
+  assert.doesNotMatch(section, /Without Vision/);
+  assert.match(section, /contrast-sensitivity/);
+  assert.match(section, /not a count of the people who benefit/);
+  assert.match(section, /CDC vision estimates/);
 });
 
 test("generateInteractiveHtml includes inline anchor link on rule card", () => {
