@@ -1,0 +1,48 @@
+{
+  "error": "Insufficient history",
+  "message": "At least 2 scans are required for trend analysis",
+  "latestTotals": {
+    "alfa": 0,
+    "axe": 114,
+    "equalAccess": 920,
+    "qualweb": 0,
+    "accesslint": 0,
+    "combined": 1034,
+    "scannedAt": "2026-12-09T07:19:33.661Z",
+    "scannedCount": 50
+  },
+  "latestSystemicPatterns": [
+    {
+      "ruleId": "axe:region",
+      "pageCount": 50,
+      "pages": [
+        "https://www.toronto.ca/",
+        "https://www.toronto.ca/sitemap.html",
+        "https://jobs.toronto.ca/jobsatcity/",
+        "https://www.toronto.ca/home/privacy/",
+        "https://www.toronto.ca/home/contact-us/",
+        "https://www.toronto.ca/home/311-toronto-at-your-service/",
+        "https://www.toronto.ca/services-payments/",
+        "https://www.toronto.ca/community-people/",
+        "https://www.toronto.ca/explore-enjoy/",
+        "https://www.toronto.ca/business-economy/"
+      ]
+    },
+    {
+      "ruleId": "axe:heading-order",
+      "pageCount": 37,
+      "pages": [
+        "https://www.toronto.ca/home/contact-us/",
+        "https://www.toronto.ca/home/311-toronto-at-your-service/",
+        "https://www.toronto.ca/services-payments/building-construction/",
+        "https://www.toronto.ca/services-payments/venues-facilities-bookings/",
+        "https://www.toronto.ca/services-payments/grants-incentives-rebates/",
+        "https://www.toronto.ca/services-payments/permits-licences-bylaws/",
+        "https://www.toronto.ca/services-payments/property-taxes-utilities/",
+        "https://www.toronto.ca/services-payments/recycling-organics-garbage/",
+        "https://www.toronto.ca/services-payments/streets-parking-transportation/",
+        "https://www.toronto.ca/services-payments/tickets-fines-penalties/"
+      ]
+    }
+  ]
+}
