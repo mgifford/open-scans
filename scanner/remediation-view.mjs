@@ -8,6 +8,7 @@
  */
 
 import { PRIORITY_LABELS, PRIORITY_MODEL_VERSION } from "./remediation-priority.mjs";
+import { renderIssueMarkdown, toDataUri } from "./remediation-export.mjs";
 
 function pageCountText(group) {
   const count = group.scope.distinctPageCount;
@@ -192,7 +193,7 @@ export function renderPriorityFixes(groups, { totalCount = 0, limit = 5 } = {}, 
 
   const items = groups.map((group) => {
     const titleId = `priority-title-${group.id}`;
-    return `<article class="priority-fix" id="${esc(group.id)}" aria-labelledby="${esc(titleId)}">
+    return `<article class="priority-fix" id="priority-${esc(group.id)}" aria-labelledby="${esc(titleId)}">
       <header class="priority-fix-header">
         <p class="priority-line">${priorityBadge(group, esc)}</p>
         <h3 id="${esc(titleId)}"><a href="#${esc(group.ruleAnchor)}">${esc(group.actionTitle)}</a></h3>
@@ -214,7 +215,7 @@ export function renderPriorityFixes(groups, { totalCount = 0, limit = 5 } = {}, 
         ${group.remediation.verificationSteps.length ? `<h4>Verify the fix</h4><ol>${group.remediation.verificationSteps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol>` : ""}
       </details>
       ${renderMemberEvidence(group, esc)}
-      <p class="finding-actions"><a href="#${esc(group.ruleAnchor)}">Supporting evidence for this finding</a></p>
+      <p class="finding-actions"><a href="#${esc(group.ruleAnchor)}">Supporting evidence for this finding</a> · <a href="#${esc(group.id)}">Permalink and issue template</a></p>
     </article>`;
   }).join("\n");
 
@@ -228,7 +229,7 @@ export function renderPriorityFixes(groups, { totalCount = 0, limit = 5 } = {}, 
       provisional priority model. This is a starting point, not a conformance verdict.
     </p>
     ${items}
-    <p class="finding-actions"><a href="#issues">See all ${totalCount} actionable remediation groups</a>. Native evidence, including findings from unreliable pages, remains in All findings.</p>
+    <p class="finding-actions"><a href="#remediation-backlog">See all ${totalCount} actionable remediation groups</a>. Native evidence, including findings from unreliable pages, remains in All findings.</p>
     ${renderPriorityModel(esc)}
   </section>`;
 }
@@ -279,7 +280,7 @@ export function renderSharedFixes(groups, { limit = 5, hasPatternInventory = fal
       <div><dt>Likely responsibility</dt><dd>${esc(rolesText(group))}</dd></div>
       <div><dt>Evidence status</dt><dd>Potential shared component problem; not verified.</dd></div>
     </dl>
-    <p><a href="#${esc(group.ruleAnchor)}">See representative evidence</a> · <a href="#issues">All affected findings</a></p>
+    <p><a href="#${esc(group.ruleAnchor)}">See representative evidence</a> · <a href="#${esc(group.id)}">Open issue template</a></p>
   </article>`).join("\n");
 
   return `<section id="shared-fixes" class="remediation-workspace" aria-labelledby="shared-fixes-heading">
@@ -361,4 +362,124 @@ export function renderManualPriorities(priorities, esc) {
       </table>
     </div>
   </div>`;
+}
+
+
+function uniqueValues(values) {
+  return [...new Set(values.filter(Boolean))];
+}
+
+function backlogLevels(group) {
+  const levels = uniqueValues((group.standards?.wcag ?? []).map((item) => item.level));
+  return levels.length ? levels : ["unmapped"];
+}
+
+function renderBacklogFilters(groups, esc) {
+  const roles = uniqueValues(groups.flatMap((group) => group.responsibilities?.displayNames ?? [])).sort();
+  const priorities = ["P0", "P1", "P2", "P3"].filter((level) => groups.some((group) => group.priority.level === level));
+  const pages = uniqueValues(groups.flatMap((group) => group.scope?.pageUrls ?? [])).sort();
+  const levelOptions = ["A", "AA", "AAA", "best-practice", "unmapped"];
+  return `<form id="remediation-filters" class="filters remediation-filters js-only" role="search" aria-label="Filter the remediation backlog">
+    <div class="filter-group">
+      <label for="filter-responsibility" class="filter-label">Responsibility</label>
+      <select id="filter-responsibility">
+        <option value="">All responsibilities</option>
+        ${roles.map((role) => `<option value="${esc(role)}">${esc(role)}</option>`).join("")}
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="filter-priority" class="filter-label">Priority</label>
+      <select id="filter-priority">
+        <option value="">All priorities</option>
+        ${priorities.map((level) => `<option value="${esc(level)}">${esc(level)} — ${esc(PRIORITY_LABELS[level])}</option>`).join("")}
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="filter-wcag-level" class="filter-label">WCAG level</label>
+      <select id="filter-wcag-level">
+        <option value="">All levels</option>
+        ${levelOptions.map((level) => `<option value="${esc(level)}">${esc(level === "unmapped" ? "No verified mapping" : level)}</option>`).join("")}
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="filter-shared" class="filter-label">Shared fix</label>
+      <select id="filter-shared">
+        <option value="">All groups</option>
+        <option value="potential">Potential shared fix</option>
+        <option value="unknown">No shared-fix signal</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="filter-page" class="filter-label">Affected page</label>
+      <select id="filter-page">
+        <option value="">All pages</option>
+        ${pages.map((url) => `<option value="${esc(url)}">${esc(url.length > 90 ? `${url.slice(0, 87)}…` : url)}</option>`).join("")}
+      </select>
+    </div>
+    <button class="btn btn-clear" type="reset">Clear filters</button>
+    <span id="remediation-filter-count" class="filter-count-text" role="status" aria-live="polite" aria-atomic="true">Showing ${groups.length} of ${groups.length} remediation groups.</span>
+    <noscript><p class="data-note">Filters require JavaScript. All remediation groups are listed below.</p></noscript>
+  </form>`;
+}
+
+function renderBacklogGroup(group, { reportMeta = {} } = {}, esc) {
+  const markdown = renderIssueMarkdown(group, reportMeta);
+  const markdownUri = toDataUri(markdown, "text/markdown");
+  const roles = (group.responsibilities?.displayNames ?? []).join("|");
+  const pages = (group.scope?.pageUrls ?? []).join("|");
+  const levels = backlogLevels(group).join("|");
+  const shared = group.sharedFix?.status ?? "unknown";
+  const pageText = group.scope?.distinctPageCount === null || group.scope?.distinctPageCount === undefined
+    ? "Page count unknown"
+    : `${group.scope.distinctPageCount} page${group.scope.distinctPageCount === 1 ? "" : "s"}`;
+  return `<article class="backlog-group" id="${esc(group.id)}" data-priority="${esc(group.priority.level)}" data-roles="${esc(roles)}" data-wcag="${esc(levels)}" data-shared="${esc(shared)}" data-pages="${esc(pages)}">
+    <header class="backlog-group-header">
+      <p class="priority-line">${priorityBadge(group, esc)}</p>
+      <h3><a href="#priority-${esc(group.id)}">${esc(group.actionTitle)}</a></h3>
+      <p class="backlog-meta">${esc(pageText)} · ${esc(roles.replaceAll("|", ", ") || "Responsibility not established")} · ${esc(shared === "potential" ? "Potential shared fix" : "No shared-fix signal")}</p>
+    </header>
+    <p>${esc(group.userImpact.description)}</p>
+    <p class="finding-actions"><a href="#${esc(group.ruleAnchor)}">Native evidence</a> · <a href="#${esc(group.id)}">Permalink</a></p>
+    <details class="issue-export">
+      <summary>Markdown issue and export</summary>
+      <label class="visually-hidden" for="issue-md-${esc(group.id)}">Markdown issue description for ${esc(group.actionTitle)}</label>
+      <textarea id="issue-md-${esc(group.id)}" readonly rows="14">${esc(markdown)}</textarea>
+      <div class="export-actions">
+        <a download="open-scans-${esc(group.id)}.md" href="${esc(markdownUri)}">Download .md</a>
+        <button class="btn js-only" type="button" data-copy-target="issue-md-${esc(group.id)}">Copy Markdown</button>
+      </div>
+    </details>
+  </article>`;
+}
+
+export function renderRemediationBacklog(groups, { reportMeta = {}, downloads = {} } = {}, esc) {
+  if (!groups.length) {
+    return `<section id="remediation-backlog" class="remediation-workspace" aria-labelledby="remediation-backlog-heading">
+      <h2 id="remediation-backlog-heading" class="section-heading" tabindex="-1">Remediation backlog</h2>
+      <p class="empty-state">No actionable remediation groups are available. This is not evidence that the site is accessible.</p>
+    </section>`;
+  }
+
+  const cards = groups.map((group) => renderBacklogGroup(group, { reportMeta }, esc)).join("\n");
+  const downloadLinks = `<div class="backlog-downloads">
+    <a download="open-scans-remediation-backlog.json" href="${esc(downloads.jsonUri || "")}">Download remediation backlog (JSON)</a>
+    <button class="btn js-only" type="button" id="download-all-issues">Download all issues (Markdown)</button>
+    <noscript><p class="data-note">The all-issues bundle needs JavaScript. Each group's Markdown download works without it.</p></noscript>
+  </div>`;
+
+  return `<section id="remediation-backlog" class="remediation-workspace" aria-labelledby="remediation-backlog-heading">
+    <h2 id="remediation-backlog-heading" class="section-heading" tabindex="-1">
+      Remediation backlog
+      <a href="#remediation-backlog" class="anchor-link" aria-label="Link to Remediation backlog section"><span aria-hidden="true">#</span></a>
+    </h2>
+    <p class="section-intro">
+      One row per semantic remediation group. Filter by responsibility, priority, WCAG level, shared-fix signal or affected page;
+      copy a Markdown issue or download the backlog as JSON or Markdown. The filter controls require JavaScript; the full list is always available.
+    </p>
+    ${downloadLinks}
+    ${renderBacklogFilters(groups, esc)}
+    <div id="remediation-backlog-list">
+      ${cards}
+    </div>
+  </section>`;
 }

@@ -6,7 +6,8 @@ import {
   renderPriorityFixes,
   renderSharedFixes,
   renderBeyondAa,
-  renderManualPriorities
+  renderManualPriorities,
+  renderRemediationBacklog
 } from "../../scanner/remediation-view.mjs";
 
 function esc(value) {
@@ -176,4 +177,55 @@ test("priority fixes expose native members and the semantic-group caveat", () =>
   assert.match(html, /not a verified equivalent defect/);
   assert.match(html, /#rule-axe-color-contrast/);
   assert.match(html, /#rule-alfa-sia-r69/);
+});
+
+
+test("remediation backlog exposes filters, stable anchors and export controls", () => {
+  const backlogGroup = group({
+    id: "remediation-link-accessible-name",
+    familyKey: "link-accessible-name",
+    actionTitle: "Give links meaningful accessible names",
+    scope: {
+      distinctPageCount: 2,
+      observationCount: 4,
+      excludedPageCount: 0,
+      excludedObservationCount: 0,
+      excludedOnly: false,
+      pageUrls: ["https://example.com/a", "https://example.com/b"],
+      correlatedFindingCount: null
+    },
+    members: [
+      {
+        engine: "axe",
+        rule: "link-name",
+        displayRuleId: "link-name",
+        priority: { level: "P1", label: "Significant barrier" },
+        scope: { distinctPageCount: 2, observationCount: 2 },
+        ruleAnchor: "rule-axe-link-name"
+      }
+    ]
+  });
+  const html = renderRemediationBacklog([backlogGroup], {
+    reportMeta: { issueNumber: 461, issueUrl: "https://github.com/example/repo/issues/461" },
+    downloads: { jsonUri: "data:application/json;charset=utf-8,%7B%7D" }
+  }, esc);
+  assert.match(html, /id="remediation-backlog"/);
+  assert.match(html, /id="remediation-filters"/);
+  assert.match(html, /aria-label="Filter the remediation backlog"/);
+  assert.match(html, /id="filter-responsibility"/);
+  assert.match(html, /id="filter-priority"/);
+  assert.match(html, /id="filter-wcag-level"/);
+  assert.match(html, /id="filter-shared"/);
+  assert.match(html, /id="filter-page"/);
+  assert.match(html, /id="remediation-link-accessible-name"/);
+  assert.match(html, /data-priority="P1"/);
+  assert.match(html, /data-roles="Visual Designer"/);
+  assert.match(html, /data-wcag="AA"/);
+  assert.match(html, /data-pages="https:\/\/example\.com\/a\|https:\/\/example\.com\/b"/);
+  assert.match(html, /Download remediation backlog \(JSON\)/);
+  assert.match(html, /Download all issues \(Markdown\)/);
+  assert.match(html, /id="issue-md-remediation-link-accessible-name"/);
+  assert.match(html, /data-copy-target="issue-md-remediation-link-accessible-name"/);
+  assert.match(html, /download="open-scans-remediation-link-accessible-name\.md"/);
+  assert.match(html, /Give links meaningful accessible names/);
 });

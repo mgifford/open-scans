@@ -411,10 +411,24 @@ for review, accessibility verification and acceptance.
 | Preservation | Every native rule remains a member with its own rule-card anchor; engine-specific detail and correlation remain in supporting evidence |
 | Verification | 212 report-related tests (211 pass, 1 skipped); issue #461 fixture now 26 semantic groups / 25 actionable; merge tests cover cross-engine and same-engine grouping and distinct-page deduplication |
 | Limitations | Semantic grouping does not prove equivalent defects; family-specific guidance is still lead-member generic; browser/AT/print/forced-colours/task usability not verified |
-| PR | Pending at the time of this record |
+| PR | Merged as `69b321ba` (#469) |
 
 AI assistance proposed the grouping model and implementation; maintainers remain
 responsible for review and accessibility verification.
+
+### December 2026: remediation backlog, filters and exports (Phase 4)
+
+| Work | Contribution |
+|---|---|
+| Tool / model | DeepSeek Harness coding agent (`deepseek-flash` model) |
+| Contribution | `remediation-export.mjs`; copyable/downloadable Markdown issues; versioned JSON backlog; stable group anchors; ARRM responsibility, priority, WCAG-level, shared-fix and page filters with URL state; progressive enhancement and no-JavaScript full-list fallback |
+| Preservation | All exports are generated from the structured remediation groups; native rule anchors, member evidence and uncertainty remain linked; no new scan, auth, integration or model call |
+| Verification | 219 report-related tests (218 pass, 1 skipped), including export schema/content, filtering markup, no-JS visibility and inline-script parsing; `npm run lint` passes |
+| Limitations | Real-browser filter/keyboard/screen-reader behaviour, data-URI downloads, clipboard fallback, AT and print are unverified; assessment-status and component filters deferred; report grew to 1,997,443 bytes |
+| PR | Pending at the time of this record |
+
+AI assistance proposed the export/filter implementation; maintainers remain
+responsible for review, browser/AT verification and acceptance.
 
 ## Accountability and verification
 

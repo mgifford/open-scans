@@ -1,9 +1,8 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-08
-**Open Scans checkpoint:** `69b321ba` on `main` (PRs #439–#469 merged; the latest is
-the remediation-first report Phase 2, #469). Phase 4 report workflow is on
-`feat/remediation-workflow` (PR #470). Phase 3a–3c are
+**Open Scans checkpoint:** `1eabca3e` on `main` (PRs #439–#470 merged; the latest is
+the remediation-first report Phase 4, #470). Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
 assisted rerun. The collector cap is 100 pages. Archive stage 1 and the compact report
 profile are merged; full evidence is an explicit opt-in. The workflow repair for compact
@@ -41,6 +40,39 @@ schemas or tests.
 
 ---
 
+### 2026-12-08 (report Phase 4): backlog, filters and exports
+
+- Merged as `1eabca3e` (#470); developed on `feat/remediation-workflow`. Phase 2
+  is merged as `69b321ba` (#469).
+- New `scanner/remediation-export.mjs`:
+  `renderIssueMarkdown`, `buildRemediationBacklog` (schema
+  `open-scans-remediation-backlog/1`), `buildAllIssuesMarkdown` and
+  `toDataUri`. Exports come from the structured group data; no new scan step,
+  auth, integration or model call.
+- New `#remediation-backlog` section lists all 25 actionable issue #461 groups in
+  priority order with stable `#remediation-<family-key>` anchors. Native filters
+  cover ARRM responsibility, priority, WCAG level, shared-fix signal and
+  affected page; URL state is persisted. Without JavaScript the filter bar is
+  hidden and all groups remain visible.
+- Each group has a Markdown issue (problem, impact, priority/reasons, pages,
+  standard/ACT, member evidence, remediation, acceptance criteria, evidence),
+  a per-group `.md` download, and a native-evidence link. The section exports
+  the JSON backlog and a client-side all-issues Markdown bundle.
+- Issue #461 measurements: HTML 1,493,195 -> 1,997,443 bytes (+33.77%);
+  DOM 12,665 -> 13,751 (+8.57%); inline JS 109,022 -> 113,827 (+4.41%);
+  single-run generation 86.7 -> 46.6 ms. Most growth is the backlog and the
+  JSON data URI; the all-issues Markdown is not embedded twice.
+- Verified: 219 report-related tests (218 pass, 1 skipped), including export
+  schema/content, backlog filters and anchors, no-JavaScript visibility, and
+  parsing of every inline report script. `npm run lint` passes.
+- Not verified: real-browser filter interaction, keyboard/screen-reader
+  announcements, data-URI download behaviour, clipboard fallback, AT and print.
+- Next safe step: verify the workflow in a browser, then move to equivalence/
+  conflict evidence and challenge/error classification. Assessment-status and
+  component filters remain deferred until reliable per-group data exists.
+
+---
+
 ### 2026-12-08 (report Phase 2): cross-engine remediation groups
 
 - Merged as `69b321ba` (#469); developed on `feat/remediation-groups`. Phase 1
@@ -63,18 +95,17 @@ schemas or tests.
   distinct-page unions, member preservation and same-engine vs cross-engine
   grouping. Browser/AT/axe/print/forced-colours/task usability remain
   unverified.
-- Next safe step: Markdown issue exports and remediation backlog JSON, then
-  ARRM responsibility filters. Do not claim semantic grouping proves equivalent
+- Phase 4 (Markdown/JSON exports and responsibility filters) is merged as
+  `1eabca3e` (#470); see above. Do not claim semantic grouping proves equivalent
   defects.
 
 ---
 
 ### 2026-12-08 (report redesign): remediation-first Phase 1
 
-- Merged as `c5452d80` (#467); developed on branch `feat/remediation-first-report`.
-  The report default order is now overview → priority fixes → shared fixes →
-  all findings → beyond AA → changes/progress → human assessment → supporting
-  evidence.
+- Merged as `c5452d80` (#467); developed on `feat/remediation-first-report`. The report default order is
+  now overview → priority fixes → shared fixes → all findings → beyond AA →
+  changes/progress → human assessment → supporting evidence.
 - New `scanner/remediation-priority.mjs` (model 1.0.0) separates native severity
   from provisional P0–P3 remediation priority, shows reasons, supports unknown
   values and keeps AAA/best-practice out of AA failure claims.
@@ -97,7 +128,7 @@ schemas or tests.
   Browser/assistive-technology, axe-core on the fixture, forced-colours/print
   and task-based usability evaluation were not performed.
 - Phase 2 cross-engine remediation grouping is merged as `69b321ba` (#469).
-  Phase 4 workflow exports/filters are on `feat/remediation-workflow` (PR #470).
+  Phase 4 workflow exports/filters are merged as `1eabca3e` (#470).
 
 ---
 

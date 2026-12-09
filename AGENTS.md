@@ -95,6 +95,13 @@ When changing `scanner/interactive-report.mjs`, `scanner/remediation-view.mjs`,
    highest member priority and the member priorities; and state that semantic
    grouping is not verified equivalence. Never hide a single-engine finding
    because another engine is silent.
+10. **Generate exports from group data and keep a no-JS path.** Markdown and
+    JSON exports must be built from the same structured remediation groups, stay
+    versioned and cite the report anchor/native evidence. Do not require
+    authentication, a model call or an extra scan. Keep the unfiltered backlog
+    fully visible and usable without JavaScript; treat filters, copy buttons and
+    client-side bundles as enhancements. Do not embed the same all-issues
+    Markdown as a second payload.
 
 ### Security Best Practices (Public Data)
 

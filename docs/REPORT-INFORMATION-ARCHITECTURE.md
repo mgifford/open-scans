@@ -1,6 +1,6 @@
 # Report information architecture: remediation first
 
-**Status:** Phase 1 merged in `c5452d80` (#467); Phase 2 implemented on `feat/remediation-groups`.
+**Status:** Phase 1 merged in `c5452d80` (#467); Phase 2 merged in `69b321ba` (#469); Phase 4 implemented on `feat/remediation-workflow`.
 **Fixture:** issue #461, Maryland Department of Health, scan `2026-12-07T17-54-56-766Z`.
 
 This document records the current report architecture, the Phase 1 redesign, the
@@ -127,6 +127,41 @@ For issue #461, the 48 native groups become **26 semantic groups**, of which
 pages. The top priority groups are form-control names, link names, image
 alternatives, frame titles and target size.
 
+## Phase 4: remediation backlog, filters and exports
+
+The report now has a dedicated **Remediation backlog** section (`#remediation-backlog`) after the priority and shared-fix views. It lists every actionable semantic group in priority order, not the top five.
+
+### Filters
+
+The backlog has native `<select>` controls for:
+
+- ARRM responsibility (the group's primary/supporting display names);
+- remediation priority (P0–P3);
+- WCAG level (A, AA, AAA, best practice, no verified mapping);
+- shared-fix signal (potential/unknown);
+- affected page.
+
+The controls are progressively enhanced: without JavaScript the filter bar is hidden and every group remains visible and usable. With JavaScript, filtering updates a visible count in a live region, persists the selection in query parameters (`?role=…&priority=…`), and does not require a server. The filter logic itself is not browser-verified in this change.
+
+Assessment status, component/container and change-status filters are not included because the compact report does not carry reliable per-group data for them. They remain future work rather than guessed filters.
+
+### Exports
+
+Each backlog group has:
+
+- a stable anchor, `#remediation-<family-key>`;
+- a copyable/downloadable **Markdown issue** containing the problem, user impact, provisional priority and reasons, affected pages, standard and ACT mappings, native rule members, remediation guidance, acceptance criteria and evidence;
+- a link to the native evidence card.
+
+The section also provides:
+
+- **Download remediation backlog (JSON)** using schema `open-scans-remediation-backlog/1`, with report metadata, `PRIORITY_MODEL_VERSION`, `REMEDIATION_GROUPING_VERSION` and the structured groups;
+- **Download all issues (Markdown)** as a client-side bundle assembled from the per-group descriptions. The per-group downloads work without JavaScript; the bundle button is a JavaScript convenience, with a visible no-script note.
+
+No authentication, integration, model call, browser launch or extra scan step is required. Exports are generated from the same structured group data as the report. Scanned strings are placed in indented code blocks in Markdown so they are not interpreted as Markdown/HTML.
+
+The JSON data URI is the largest single addition to the report. The all-issues Markdown is deliberately not embedded as a second data URI; it is assembled from the per-group textareas to avoid duplicate payloads.
+
 ## Priority model (provisional, version 1.0.0)
 
 Implemented in `scanner/remediation-priority.mjs`; rendered by
@@ -223,10 +258,10 @@ The fixture rebuilds the page counts that the compact `report.json` loses when
 
 | Measure | Before | After | Change |
 | :--- | ---: | ---: | ---: |
-| HTML bytes | 1,493,195 | 1,527,867 | +34,672 (+2.32%) |
-| DOM elements | 12,665 | 13,158 | +493 (+3.89%) |
-| Inline JavaScript bytes | 109,022 | 109,700 | +678 (+0.62%) |
-| Fixture generation time (single run) | 86.7 ms | 42.7 ms | not a benchmark |
+| HTML bytes | 1,493,195 | 1,997,443 | +504,248 (+33.77%) |
+| DOM elements | 12,665 | 13,751 | +1,086 (+8.57%) |
+| Inline JavaScript bytes | 109,022 | 113,827 | +4,805 (+4.41%) |
+| Fixture generation time (single run) | 86.7 ms | 46.6 ms | not a benchmark |
 
 The report remains a single static HTML file. No client framework, report API
 or extra scan step was added. Generation time is reported for transparency, not
@@ -239,13 +274,17 @@ Added tests:
 - `tests/unit/remediation-priority.test.mjs` — priority rules, AAA handling,
   unknown values, page-count exclusion, deterministic ordering.
 - `tests/unit/remediation-view.test.mjs` — overview, action titles, escaping,
-  shared-fix hypotheses, beyond-AA wording, manual priorities table.
+  shared-fix hypotheses, beyond-AA wording, manual priorities table and backlog
+  filters/exports.
+- `tests/unit/remediation-export.test.mjs` — issue Markdown sections, untrusted
+  content containment, versioned JSON backlog and data URIs.
 - `tests/unit/report-remediation-first.test.mjs` — integration order, real
-  overview counts, challenge exclusion, nav resolution, unique IDs, no score.
+  overview counts, challenge exclusion, nav resolution, unique IDs, no score,
+  backlog filters/exports and inline-script parsing.
 - `tests/unit/interactive-report.test.mjs` — updated section-order and anchor
   expectations.
 
-The report-related suite passed locally: **212 tests, 211 pass, 1 skipped**
+The report-related suite passed locally: **219 tests, 218 pass, 1 skipped**
 across the interactive report, assessment report, correlation report, index
 generator and the remediation test files. `actionlint` was used for the workflow changes in the
 preceding queue PR; the report change does not alter workflows or scan behavior.
@@ -260,9 +299,14 @@ redesign can be called complete.
 1. **Equivalence and conflict evidence.** Semantic grouping is not verified
    equivalence. A later pass should use the existing correlation artifacts to
    state agreement, disagreement and independent-member relationships per group.
-2. **Markdown issue exports and remediation backlog JSON.** Phase 4.
-3. **ARRM responsibility filter UI.** The report shows primary/supporting roles
-   but does not yet filter by them. Phase 4.
+2. **Assessment-status and component/container filters.** The backlog filters by
+   responsibility, priority, WCAG level, shared-fix signal and page. Assessment
+   status and component data are not reliable per group in the compact report;
+   add them when that data is available rather than guessing.
+3. **Browser verification of filters and exports.** The controls and copy
+   fallbacks have not been exercised in a real browser. Verify keyboard,
+   screen-reader count announcements, data-URI downloads, clipboard failure
+   behaviour and filtered-link persistence.
 4. **Family-specific guidance.** Some groups use the lead member's generic
    remediation text. Add family-specific, reviewed guidance where it is stable.
 5. **AAA opportunities.** Phase 1 lists them; Phase 5 should add evidence-based
