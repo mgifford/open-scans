@@ -1,9 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-09
-**Open Scans checkpoint:** `af1ba6a4` on `main` (PRs #439–#475 merged). The
-FPC-attribution correction is on `fix/fpc-attribution`, rebased on that main;
-it is not merged.
+**Open Scans checkpoint:** `1aa5ea77` on `main` (PRs #439–#476 merged). The
+FPC-attribution correction merged as #476; its lessons are recorded in
+`docs/LESSONS-LEARNED-2026-12-09.md` (PR #477).
 Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
 assisted rerun. The collector cap is 100 pages. Archive stage 1 and the compact report
@@ -63,8 +63,8 @@ schemas or tests.
 
 ### 2026-12-09 (FPC attribution): contrast is Limited Vision
 
-- Branch `fix/fpc-attribution`, rebased on `main` at `af1ba6a4` after #475
-  merged; PR #476.
+- Branch `fix/fpc-attribution-main`, rebased on `main` at `af1ba6a4` after #475
+  merged; merged as PR #476.
 - The live issue-473 report attributed a contrast failure to "Without Vision"
   (1.0% — ~3,400,000). That figure is the CDC's old "blind or visually impaired
   (40+)" estimate, not a count of people with no functional vision, and contrast
@@ -90,8 +90,11 @@ schemas or tests.
 - Historical published reports (for example issue-473) keep the old text until
   they are regenerated; the change applies to future report generation. No
   scanner evidence changed.
-- Next safe step: merge #475, then this stacked PR, and run the report validator
-  on a regenerated report from the deployed workflow.
+- Lessons from the preference work and this correction are recorded in
+  `docs/LESSONS-LEARNED-2026-12-09.md`.
+- Next safe step: regenerate a report from the deployed workflow and run the
+  report validator; historical reports still show the old wording until
+  regenerated.
 
 ---
 
