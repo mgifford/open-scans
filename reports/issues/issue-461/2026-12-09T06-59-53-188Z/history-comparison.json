@@ -1,0 +1,338 @@
+{
+  "schemaVersion": "history-comparison/1",
+  "generatedAt": "2026-12-09T06:59:12.714Z",
+  "previous": {
+    "generatedAt": "2026-12-07T17:54:28.228Z",
+    "issueNumber": 461,
+    "scanTitle": "MDH",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 2011,
+      "repeatedObservations": 57,
+      "correlatedObservations": 18,
+      "singleEngineObservations": 182,
+      "insufficientEvidenceObservations": 1754,
+      "notComparableObservations": 0,
+      "correlatedIssues": 9,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 9,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 182,
+      "relatedFindings": 0,
+      "targetDisagreements": 18
+    }
+  },
+  "current": {
+    "generatedAt": "2026-12-09T06:59:12.678Z",
+    "issueNumber": 461,
+    "scanTitle": "MDH",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 3223,
+      "repeatedObservations": 114,
+      "correlatedObservations": 64,
+      "singleEngineObservations": 162,
+      "insufficientEvidenceObservations": 2883,
+      "notComparableObservations": 0,
+      "correlatedIssues": 32,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 32,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 162,
+      "relatedFindings": 0,
+      "targetDisagreements": 33
+    }
+  },
+  "comparable": true,
+  "comparisonId": "21441380665f1d52bc79e396c0efe7863bffbfeab62dc23ec17b79a47606163b",
+  "metadataDifferences": [],
+  "counts": {
+    "previousIssues": 9,
+    "currentIssues": 32,
+    "persisting": 0,
+    "changed": 0,
+    "new": 32,
+    "notObserved": 9
+  },
+  "reconciliation": {
+    "currentAccountedFor": 32,
+    "currentIssues": 32,
+    "previousAccountedFor": 9,
+    "previousIssues": 9,
+    "complete": true
+  },
+  "changes": {
+    "persisting": [],
+    "changed": [],
+    "new": [
+      {
+        "correlatedIssueId": "760acbf681993fdb5598547c6e4fe22b1c3c2ddb0ebff707b4ca1c69866b444a",
+        "url": "https://health.maryland.gov/centralservices/Pages/Home.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:4b3059328a2678a60d5a7ff54a3a7165a0c242c50b2f1665d50174b6f0fcd0cd:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "924a26f3bc26f9e314b3a6f82c432b77228bd9649cd524fe1a1c2baeca3948f9",
+        "url": "https://health.maryland.gov/COVID/Pages/default.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:ebb7633ed567ee473201ef8db779d8160263aee553aa76dce6a95cbba3691a62:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "0336064506567a623836cf1f3e71397b96d83c66ee95cbf5372b36c738ae6bbb",
+        "url": "https://health.maryland.gov/covid/Pages/Vaccines.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:7055ea1cc89b11eb48b37222d618c6e8819c3d7b821e29f2918dc9605a702675:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "8c257a53415cb8bc83f505f3ccf98121e40979230343ea0411b99af5caeda2d3",
+        "url": "https://health.maryland.gov/dataoffice/Pages/About-Us.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:6639ccaf6b6e82d6b8d690b2b5b7204b4b0ca0c80abe1a17b541f06581320c59:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "aa8a27853f56354b3a8dc302c256d0dd67c6c913d048e1ea267c8efd856b5f7b",
+        "url": "https://health.maryland.gov/dda/Pages/Home.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:7275c1d62c6d979beccf9bac66cad0f21d49deaa311a4625c474a22d8fd2af49:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[1]/div[2]/div[2]"
+      },
+      {
+        "correlatedIssueId": "fcc1ae2d374443087f1801b2a0b597b3ca16358b31a37a48bf80e0763c0be4c4",
+        "url": "https://health.maryland.gov/dda/Pages/Home.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:7275c1d62c6d979beccf9bac66cad0f21d49deaa311a4625c474a22d8fd2af49:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/div[2]"
+      },
+      {
+        "correlatedIssueId": "c0bf1570e8210716bb766336f9f9823e83e3895091ec45bca7f8043fcc05805e",
+        "url": "https://health.maryland.gov/dda/Pages/Home.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:7275c1d62c6d979beccf9bac66cad0f21d49deaa311a4625c474a22d8fd2af49:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/div[7]"
+      },
+      {
+        "correlatedIssueId": "75a5ad2ed52d7ba99a6134cebfb3ee0ad18a8a731c0c75e360b1f52817790711",
+        "url": "https://health.maryland.gov/dda/Pages/Home.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:7275c1d62c6d979beccf9bac66cad0f21d49deaa311a4625c474a22d8fd2af49:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/div[9]"
+      },
+      {
+        "correlatedIssueId": "f3db8e8de6845e05cedc3be745fcb5b81b0e67802b26ef35155d62e366a074fd",
+        "url": "https://health.maryland.gov/mmcp/Pages/home.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:42bb6381f55343b88a96480a59617dfcdfa34f13c2ab3410ed301f0d4da56d13:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[1]/nav[1]/div[1]/div[1]"
+      },
+      {
+        "correlatedIssueId": "7d4461bdab9686cbf80265d6ddac690e555e16eead643bac03d5b15a3daae2c7",
+        "url": "https://health.maryland.gov/mmcp/Pages/home.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:42bb6381f55343b88a96480a59617dfcdfa34f13c2ab3410ed301f0d4da56d13:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "b6e2605498fd10f25d0eeca17e06192664ea6cd4d28cebdf610abb6f7026f467",
+        "url": "https://health.maryland.gov/ocmp/Pages/Home.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:58cc350af6b2f1b6d7f7409279a384b39938feb58597236e21333bd2e8212bc0:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "b396bc76912a6d5a6573a847bf1a3276fc67bc60216c4dee312b6cc6f32d5d82",
+        "url": "https://health.maryland.gov/oet/Pages/home.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:9163f1444ec1ca55698094a4537dcd15ce70aeaab23e571181ebd013c98e32c6:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "1fb46272561c0588f1cc1f9c33569a1f2f77bf47273e6f3edf008c5ce417295d",
+        "url": "https://health.maryland.gov/operations/Pages/default.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:7b99b7c55093bfaf91c3ca1952e72096af8856467021eaa6240f665eeeb0cc4f:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "185c5515f2b3accfef1c1f0f632fa1560f4c67bba941e9653e00377060c7ae9f",
+        "url": "https://health.maryland.gov/operations/Pages/Information-Security.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:aa553d61301983c37d4391776b3bbfba438bbb1103036815b1d0ab8f8e710aa8:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[3]/div[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "f4ac4610b5db8c503af41e3bad7e76aad7497c7415761acdaea82666ee453283",
+        "url": "https://health.maryland.gov/operations/Pages/sdi.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:3525bcaf87f27224585c221b91b02c1d0e6935df9b4ab52b7b15b4829bfcf60f:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "15052670f7c6ef46a8e1f5cd503bce02dcaa67a8ef9e68a17bcd18467d742e63",
+        "url": "https://health.maryland.gov/operations/Pages/sdi.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:3525bcaf87f27224585c221b91b02c1d0e6935df9b4ab52b7b15b4829bfcf60f:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[3]/div[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "93acb0bd37fc0b8fad23f2562a9e1f97a88a87f739d02dd08a9cbcf1d14f5a69",
+        "url": "https://health.maryland.gov/operations/Pages/sdi.aspx",
+        "family": "act:afw4f7",
+        "targetId": "dom:v1:3525bcaf87f27224585c221b91b02c1d0e6935df9b4ab52b7b15b4829bfcf60f:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[3]/div[1]/div[2]/div[3]/h4[1]"
+      },
+      {
+        "correlatedIssueId": "bd579841b7981d213b59ac902bb9a15145d368f7973be92444124b9b639834d5",
+        "url": "https://health.maryland.gov/pages/about.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:a248f782dbfa347c682ef7f86a8d4596cca27478ba8534a13e398461242f3685:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[1]/div[3]"
+      },
+      {
+        "correlatedIssueId": "7728b842ad2177b39ea46ed00264901a03869497fda5b01f3ca85de50807a350",
+        "url": "https://health.maryland.gov/pages/about.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:a248f782dbfa347c682ef7f86a8d4596cca27478ba8534a13e398461242f3685:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "a49661fa61c9684b585d3ae7b5a6845486fc41b425b7f839e44946daf3314cb5",
+        "url": "https://health.maryland.gov/Pages/boards.ASPX",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:04eca8678ff3cd9ff4c18f0dc44016113743f23eba03d67c583a26abd81046b5:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[1]/div[3]"
+      },
+      {
+        "correlatedIssueId": "1bc996a3b9e0cdbd45b59133fba50fd042798632d3cbca352234a762f196e6a1",
+        "url": "https://health.maryland.gov/Pages/boards.ASPX",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:04eca8678ff3cd9ff4c18f0dc44016113743f23eba03d67c583a26abd81046b5:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "87490a743d39e0015bfc6633ec8b426908fde53c4d9dfa6fe5036268b2bb1ec2",
+        "url": "https://health.maryland.gov/Pages/departments.ASPX",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:79ac9a408258404b17555756cc4a89f2383b5bcf3b9dbe8369b5a424510812bd:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[1]/div[1]/div[2]"
+      },
+      {
+        "correlatedIssueId": "b88f8d2cac994a085b748952c9948439f6478ffb9d8eda8399379b6c9afa5325",
+        "url": "https://health.maryland.gov/Pages/departments.ASPX",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:79ac9a408258404b17555756cc4a89f2383b5bcf3b9dbe8369b5a424510812bd:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "e4289b2fecbeee46307aed41cc409680a2021e42b7ab8383435f09d813b94308",
+        "url": "https://health.maryland.gov/Pages/licensing-boards.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:dd33c94c322195dac6f0e5e7c98e5230e257857ec750aa53f2e644af996df0a3:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[1]/section[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "68c3eaf62947639a494c90201cadcf9be97416c0e7e3a5e3ef6a04ce5b1bc6f5",
+        "url": "https://health.maryland.gov/Pages/pii.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:0a8523a6e7ffbdcebb2f9fa9352e4146183ee52b75abd8d2bf021074c5d8308e:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "c6428cf65b96db52ec8594924a0bc8e5af9d1f2aee4e052757a37e34db2f9c6a",
+        "url": "https://health.maryland.gov/phpa/OIDEOR/CIDSOR/Pages/COVID-19.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:34b1c90aeb8b35a30443263c902b26b096bee0f5aa4225b65bcb0705e0b5a454:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "c10e96daf6ce287970689bb5e67797eddc8e65f91f29ce0a007d64b3b68c8298",
+        "url": "https://health.maryland.gov/preparedness/Pages/Home.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:1d0f2d70db1d6b64eaf2ef31ff4c417d07ea2974fc3bb8eed5f60fc1f8fda4d2:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/div[5]"
+      },
+      {
+        "correlatedIssueId": "5b51e826f92e531e2a5e9df13f8e881ce153720bd8589ac5d901d8c8004cab33",
+        "url": "https://health.maryland.gov/preparedness/Pages/Home.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:1d0f2d70db1d6b64eaf2ef31ff4c417d07ea2974fc3bb8eed5f60fc1f8fda4d2:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[3]/div[2]/div[2]"
+      },
+      {
+        "correlatedIssueId": "c7d23bd81171be66a54cddf36c6d44d92053ca82a0c109736b65c3f8e63ec83a",
+        "url": "https://health.maryland.gov/preparedness/Pages/Home.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:1d0f2d70db1d6b64eaf2ef31ff4c417d07ea2974fc3bb8eed5f60fc1f8fda4d2:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/section[1]/div[1]/div[1]/div[1]/div[2]"
+      },
+      {
+        "correlatedIssueId": "41aece849c7d9e490a726cf1d5ce0f8541822b3537671ca3357c26dadd981dbb",
+        "url": "https://health.maryland.gov/preparedness/Pages/Home.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:1d0f2d70db1d6b64eaf2ef31ff4c417d07ea2974fc3bb8eed5f60fc1f8fda4d2:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/section[1]/div[1]/div[2]/article[1]/div[2]"
+      },
+      {
+        "correlatedIssueId": "89decc2309f682e501b0a318025876b30639073abf2f5251c12e1cb80f052041",
+        "url": "https://health.maryland.gov/vsa/Pages/Home.aspx",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:6d29f00962d68f202dee98aec0478afccfa51e855058668943f54248fc61099c:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[3]/div[2]"
+      },
+      {
+        "correlatedIssueId": "ca6f4d76a6f038ca4e5aa6a71c6a08d4d2df17b279f7245f096b22d9738a0a15",
+        "url": "https://talbothealth.org/",
+        "family": "act:afw4f7",
+        "targetId": "dom:v1:fc806fad536cd58f52aa8fee4bbd4a17f6b6cff55c8963a87539065d99c76c69:/html[1]/body[1]/div[2]/main[1]/div[2]/section[1]/div[1]/div[2]/a[1]/div[3]"
+      }
+    ],
+    "notObserved": [
+      {
+        "correlatedIssueId": "cb9d6e3557b8264d6533a4a57d7744d8180f2f949fb2a5cfdc1a2d774b110ad3",
+        "url": "https://health.maryland.gov/newsroom/Pages/default.aspx",
+        "family": "text-alternative",
+        "targetId": "dom:v1:67f573beb80d68c7d9d1bebcca6bbfd756654cb948525c9c140f2d069a53948c:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[2]/div[1]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[1]/td[1]/div[1]/div[1]/img[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "41bc33c3484ee69c4c85fef3c9a5904c55c2a82248b6e0fedd8d1d4a83e5e6e3",
+        "url": "https://health.maryland.gov/oet/Pages/home.aspx",
+        "family": "act:ffd0e9",
+        "targetId": "dom:v1:6110a4638eb255908ebc4442754f9b21e838b7042047d9542869b7db1bab851f:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[1]/div[1]/h1[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "f8ff7c0853ba14303aa375b9a39255c32cddc2a0c990e775e9cac1a100509bf2",
+        "url": "https://health.maryland.gov/Pages/empcentral.aspx",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:25d7873f92f0ee1284f36eb9c63c5104b690ecc9b989e3eb813554cdfe171043:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[2]/section[1]/div[3]/ul[1]/li[13]/p[1]/font[1]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "21ce74edae90b28834912685f68d3b75567c8ccae0a13dde6dd0331cfb8a3125",
+        "url": "https://health.maryland.gov/preparedness/Pages/Home.aspx",
+        "family": "act:cae760",
+        "targetId": "dom:v1:3dd6eadec3c5782a659fdad019588be5ed67f18c6152830ec0731985415cbe72:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/div[1]/div[3]/div[2]/div[3]/div[1]/div[1]/div[1]/div[1]/div[1]/iframe[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "31891fa90a3f0b409676262f05f3ae951efa39a45bf7d95fc528d51b7256467d",
+        "url": "https://health.maryland.gov/preparedness/Pages/Home.aspx",
+        "family": "act:ffd0e9",
+        "targetId": "dom:v1:3dd6eadec3c5782a659fdad019588be5ed67f18c6152830ec0731985415cbe72:/html[1]/body[1]/form[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/main[1]/section[1]/h2[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "a7c5932b3556c6868c8d2ad25b531a8625b58dbbaeb7fdc562ee2b68ac67bb41",
+        "url": "https://myalleganyhealth.org/",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:d14e7156fc61597a59f6cf826262d3454a719833f1f915eecc28484f88b8e082:/html[1]/body[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[4]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "e21dbfa5cd696d1959324cb1878041a39f6d6a3843a2f58f6e8aad7f23ae7c68",
+        "url": "https://myalleganyhealth.org/",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:d14e7156fc61597a59f6cf826262d3454a719833f1f915eecc28484f88b8e082:/html[1]/body[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[5]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "0736966af8d259b230918812778ca5c3023c25a9ea86960da5782f23879ae6f6",
+        "url": "https://myalleganyhealth.org/",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:d14e7156fc61597a59f6cf826262d3454a719833f1f915eecc28484f88b8e082:/html[1]/body[1]/footer[1]/section[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[1]/div[1]/div[1]/div[1]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "fdd5dfc4db04b6faa3939100a92e45800dab5feab21645e1464d87cd94dc7691",
+        "url": "https://myalleganyhealth.org/",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:d14e7156fc61597a59f6cf826262d3454a719833f1f915eecc28484f88b8e082:/html[1]/body[1]/header[1]/header[1]/div[2]/div[1]/div[1]/div[1]/div[1]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      }
+    ]
+  },
+  "attribution": []
+}
