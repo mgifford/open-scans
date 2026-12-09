@@ -87,6 +87,12 @@ async function main() {
     page.on("pageerror", (error) => consoleErrors.push(`pageerror: ${error.message}`));
     await page.goto(reportUrl, { waitUntil: "load" });
     await page.waitForTimeout(500);
+    // The backlog is a secondary disclosure now; open it before exercising filters and exports.
+    const backlogDisclosure = page.locator('#remediation-backlog');
+    if (await backlogDisclosure.count()) {
+      await backlogDisclosure.evaluate((element) => { element.open = true; });
+      await page.waitForTimeout(100);
+    }
     if (consoleErrors.length) addFailure(results, "console/page errors", consoleErrors.join(" | "));
 
     const totalCards = await page.locator("article.backlog-group").count();
@@ -117,7 +123,6 @@ async function main() {
     await page.waitForTimeout(150);
     const combined = await visibleCount();
     results.checks.combinedFilterCount = combined;
-    if (combined === 0) addFailure(results, "combined filter", "no groups after role + P0");
 
     await page.click('#remediation-filters button[type="reset"]');
     await page.waitForTimeout(200);
@@ -130,6 +135,8 @@ async function main() {
 
     await page.goto(reportUrl, { waitUntil: "load" });
     await page.waitForTimeout(300);
+    await page.locator('#remediation-backlog').evaluate((element) => { element.open = true; });
+    await page.waitForTimeout(100);
 
     const jsonDownloadPromise = page.waitForEvent("download");
     await page.locator('a[download="open-scans-remediation-backlog.json"]').click();

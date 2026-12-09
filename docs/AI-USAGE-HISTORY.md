@@ -450,13 +450,27 @@ perform the assistive-technology and keyboard-only usability pass.
 | Tool / model | DeepSeek Harness coding agent (`deepseek-flash` model) |
 | Contribution | Deterministic resolver from `dialog-name` and `form-control-name` to the ACCESSIBILITY.md repair catalogue; vendored MIT snapshot/retrieval with provenance; technology-context detection from captured DOM; canonical repair options; planned verification plan; report/Markdown/JSON integration |
 | Preservation | Native observations and remediation groups unchanged; guidance is a separate derived record with explicit source commit, applicability, missing context and limitations |
-| Verification | 235 report-related tests (234 pass, 1 skipped); provenance/WCAG Spine validation; issue #461 report/browser validation; `npm run lint` |
+| Verification | 236 report-related tests (235 pass, 1 skipped); provenance/WCAG Spine validation; issue #461 report/browser validation; `npm run lint` |
 | Limitations | Two families only; no source ownership or component API; verification is planned, not executed; no AT/cross-browser/task usability review; roughly 96 KB report growth |
 | PR | Pending at the time of this record |
 
 AI assistance implemented the vertical slice; the canonical guidance remains
 owned upstream, and a human must review developer usefulness and the proposed
 upstream contract changes before wider expansion.
+
+### December 2026: action-first report IA
+
+| Work | Contribution |
+|---|---|
+| Tool / model | DeepSeek Harness coding agent (`deepseek-flash` model) |
+| Contribution | Reordered the report around action: compact priority cards with direct evidence links, a top Most common issues (axe) table, a top Pages to check table, collapsed shared-fix/backlog/beyond sections, decoded page titles, and removal of the empty Expected Behaviour copy placeholder |
+| Preservation | Native evidence and anchors remain; secondary content is progressive disclosure and deep links open it; no score or conformance claim added |
+| Verification | 236 report-related tests (235 pass, 1 skipped); Chromium validation of issue #473 at 320px (320/320), collapsed secondary sections, browser validator pass; issue #461 HTML 2,055,109 bytes/gzip 187,003 |
+| Limitations | No actual screen-reader/Firefox/WebKit/task-usability review; the new IA still needs developer review |
+| PR | Pending at the time of this record |
+
+AI assistance implemented the IA revision; a human still needs to judge whether
+the action-first order improves real investigation tasks.
 
 ## Accountability and verification
 

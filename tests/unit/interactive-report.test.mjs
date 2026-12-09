@@ -441,7 +441,8 @@ test("generateInteractiveHtml includes per-engine accordion sections after prior
   const html = generateInteractiveHtml(makeSummary());
   assert.ok(html.includes('accordion-section'), "Should have accordion-section elements");
   assert.ok(html.includes('accordion-header'), "Should have accordion-header elements");
-  assert.ok(html.includes('🔧 Most Common Issues'), "Should have Most Common Issues accordion headings");
+  assert.ok(html.includes('All axe findings'), "Should have native axe findings heading");
+  assert.ok(html.includes('id="most-common-issues"'), "Should have the prominent Most common issues summary");
 });
 
 // ── Priority table ─────────────────────────────────────────────────────────────
@@ -552,13 +553,30 @@ test("rule cards have data-engine and data-page-urls attributes", () => {
   assert.ok(html.includes('https://example.com/page1'), "Page URLs should be embedded in data attribute");
 });
 
+test("action summaries are promoted ahead of secondary technical sections", () => {
+  const html = generateInteractiveHtml(buildPrioritySummary());
+  const indexOf = (id) => html.indexOf(`id="${id}"`);
+  assert.ok(indexOf("priority-fixes") < indexOf("most-common-issues"));
+  assert.ok(indexOf("most-common-issues") < indexOf("top-pages"));
+  assert.ok(indexOf("top-pages") < indexOf("shared-fixes"));
+  assert.ok(indexOf("shared-fixes") < indexOf("issues"));
+  assert.ok(indexOf("issues") < indexOf("remediation-backlog"));
+  assert.match(html, /Most common issues \(axe\)/);
+  assert.match(html, /Pages to check first/);
+  assert.match(html, /Open evidence and affected pages/);
+  assert.match(html, /Details, user impact and verification/);
+  assert.match(html, /id="shared-fixes" class="remediation-workspace secondary-section"/);
+  assert.match(html, /id="remediation-backlog" class="remediation-workspace secondary-section"/);
+  assert.doesNotMatch(html, /### Expected Behaviour/);
+});
+
 test("accordion sections are present per engine with failures", () => {
   const html = generateInteractiveHtml(buildPrioritySummary());
 
   assert.ok(html.includes('id="accordion-axe"'), "Should have axe accordion section");
   assert.ok(html.includes('id="accordion-alfa"'), "Should have alfa accordion section");
-  assert.ok(html.includes('🔧 Most Common Issues (axe)'), "Should have axe section label");
-  assert.ok(html.includes('🔧 Most Common Issues (ALFA)'), "Should have ALFA section label");
+  assert.ok(html.includes('All axe findings'), "Should have axe findings section label");
+  assert.ok(html.includes('All ALFA findings'), "Should have ALFA findings section label");
   // Sections should be collapsed by default (no 'open' attribute on accordion-section details elements)
   // Extract accordion-section details tags and verify none have 'open' attribute
   const accordionMatches = html.match(/<details class="accordion-section"[^>]*>/g) || [];

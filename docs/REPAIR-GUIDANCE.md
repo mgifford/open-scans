@@ -236,8 +236,8 @@ Measured effects on the issue #461 dialog and form groups:
 
 | Measure | Value |
 | :--- | ---: |
-| Report HTML growth (both families) | +95,952 bytes |
-| Report gzip growth (both families) | +19,855 bytes |
+| Report HTML growth (both families, after IA) | +56,140 bytes |
+| Report gzip growth (both families, after IA) | +19,989 bytes |
 | Dialog Markdown growth | +6,422 bytes (≈1,606 tokens at chars/4) |
 | Form Markdown growth | +5,260 bytes (≈1,315 tokens at chars/4) |
 | Dialog JSON guidance | 10,224 bytes (≈2,556 tokens at chars/4) |

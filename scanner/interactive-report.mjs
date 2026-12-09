@@ -23,7 +23,8 @@ import {
   summarizeRemediationGroups,
   selectPriorityGroups,
   selectSharedFixGroups,
-  selectBeyondAaGroups
+  selectBeyondAaGroups,
+  getActionTitle
 } from "./remediation-priority.mjs";
 import {
   renderOverviewHeader,
@@ -49,6 +50,39 @@ function escapeHtml(text) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+}
+
+function decodeHtmlEntities(text) {
+  return String(text ?? "")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number.parseInt(dec, 10)))
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
+
+/**
+ * Remove trailing spaces from generated markup so diffs stay clean. Textarea
+ * and preformatted content are preserved because trailing spaces can be
+ * meaningful in pasted Markdown and code examples.
+ */
+function stripReportHtmlWhitespace(html) {
+  let protectedTag = null;
+  return String(html)
+    .split("\n")
+    .map((line) => {
+      if (!protectedTag && /<(textarea|pre)\b/i.test(line)) {
+        protectedTag = line.match(/<(textarea|pre)\b/i)[1].toLowerCase();
+      }
+      const output = protectedTag ? line : line.replace(/[ \t]+$/, "");
+      if (protectedTag && new RegExp(`</${protectedTag}>`, "i").test(line)) {
+        protectedTag = null;
+      }
+      return output;
+    })
+    .join("\n");
 }
 
 /**
@@ -669,11 +703,20 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
   const hasWarnings = (summary.results ?? []).some((result) =>
     Object.values(result ?? {}).some((scanner) => Array.isArray(scanner?.warnings) && scanner.warnings.length > 0)
   );
+  const hasReliableAxeFinding = consolidatedFailures.some((failure) => (
+    failure.engine === "axe" &&
+    [...normalizePageCounts(failure.pages).keys()].some((url) => !excludedPageUrls.has(url))
+  ));
+  const hasTopPageData = (results ?? []).some((result) => (
+    ['axe', 'alfa', 'equalAccess', 'accesslint', 'sa11y'].some((engine) => (result?.[engine]?.failures?.length ?? 0) > 0)
+  ));
   const reportNavEntries = [
     ["#priority-fixes", "Priority fixes"],
+    ...(hasReliableAxeFinding ? [["#most-common-issues", "Most common issues"]] : []),
+    ...(hasTopPageData ? [["#top-pages", "Pages to check"]] : []),
     ["#shared-fixes", "Fix once, improve many pages"],
-    ["#remediation-backlog", "Remediation backlog"],
     ["#issues", "Native findings"],
+    ["#remediation-backlog", "Remediation backlog"],
     ["#improvements", "Beyond AA"],
     ["#changes", "Changes and progress"],
     ["#manual-assessment", "Manual assessment"],
@@ -750,6 +793,44 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     { totalCount: actionableGroups.length, limit: priorityFixLimit },
     escapeHtml
   );
+  const mostCommonAxeHtml = (() => {
+    const failures = [...consolidatedFailures]
+      .filter((failure) => failure.engine === "axe")
+      .filter((failure) => [...normalizePageCounts(failure.pages).keys()].some((url) => !excludedPageUrls.has(url)))
+      .sort((a, b) => {
+        const pageDiff = normalizePageCounts(b.pages).size - normalizePageCounts(a.pages).size;
+        return pageDiff !== 0 ? pageDiff : b.totalOccurrences - a.totalOccurrences;
+      })
+      .slice(0, 6);
+    if (failures.length === 0) return "";
+    return `<section id="most-common-issues" class="action-summary" aria-labelledby="most-common-issues-heading">
+      <h2 id="most-common-issues-heading" class="section-heading" tabindex="-1">Most common issues (axe)
+        <a href="#most-common-issues" class="anchor-link" aria-label="Link to Most common issues section"><span aria-hidden="true">#</span></a>
+      </h2>
+      <p class="section-intro">Start with the axe rules that affect the most pages. Each link opens the evidence, page list and copyable details.</p>
+      <div class="table-wrapper" role="region" aria-label="Most common axe issues" tabindex="0">
+        <table class="common-issues-table">
+          <caption>Most frequently observed axe rules</caption>
+          <thead><tr><th scope="col">Issue</th><th scope="col">Pages</th><th scope="col">Findings</th><th scope="col">Severity</th><th scope="col">Evidence</th></tr></thead>
+          <tbody>
+            ${failures.map((failure) => {
+              const slug = slugify(`${failure.engine}-${failure.rule}`);
+              const pageCount = normalizePageCounts(failure.pages).size;
+              return `<tr>
+                <th scope="row"><a href="#rule-${slug}">${escapeHtml(getActionTitle(failure))}</a><br><span class="data-note">${escapeHtml(failure.rule)}</span></th>
+                <td class="count-cell">${pageCount}</td>
+                <td class="count-cell">${failure.totalOccurrences}</td>
+                <td>${escapeHtml(failure.metadata?.severity || "unknown")}</td>
+                <td><a href="#rule-${slug}">Open evidence</a></td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+      <p class="finding-actions"><a href="#issues">See all native findings and filters</a></p>
+    </section>`;
+  })();
+
   const sharedFixesHtml = renderSharedFixes(
     sharedFixGroups,
     { limit: sharedFixLimit, hasPatternInventory },
@@ -864,6 +945,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
   const PRIORITY_TABLE_DEFAULT_ROWS = 10;
 
   const pagesByErrorCount = [...(results || [])]
+    .filter(isReliableResult)
     .map(r => {
       const counts = {};
       for (const eng of SCANNERS) {
@@ -877,6 +959,36 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
 
   const totalPageCount = pagesByErrorCount.length;
   const extraPageCount = Math.max(0, totalPageCount - PRIORITY_TABLE_DEFAULT_ROWS);
+
+  const topPagesHtml = (() => {
+    const topPages = pagesByErrorCount.slice(0, 5);
+    if (topPages.length === 0) return "";
+    return `<section id="top-pages" class="action-summary" aria-labelledby="top-pages-heading">
+      <h2 id="top-pages-heading" class="section-heading" tabindex="-1">Pages to check first
+        <a href="#top-pages" class="anchor-link" aria-label="Link to Pages to check section"><span aria-hidden="true">#</span></a>
+      </h2>
+      <p class="section-intro">Pages carrying the most axe findings. Open the page and validate the evidence with your own tool or assistive technology.</p>
+      <div class="table-wrapper" role="region" aria-label="Pages with the most axe findings" tabindex="0">
+        <table class="common-issues-table">
+          <caption>Top pages by axe finding count</caption>
+          <thead><tr><th scope="col">Page</th><th scope="col">axe</th><th scope="col">Total</th><th scope="col">Validate</th></tr></thead>
+          <tbody>
+            ${topPages.map(({ result, counts, total }) => {
+              const url = result.finalUrl || result.submittedUrl;
+              const title = decodeHtmlEntities(result.pageTitle || url).replace(/\s+/g, " ").trim();
+              return `<tr>
+                <th scope="row"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a><br><span class="data-note">${escapeHtml(url)}</span></th>
+                <td class="count-cell">${counts.axe || 0}</td>
+                <td class="count-cell">${total}</td>
+                <td><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Open page</a></td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+      <p class="finding-actions"><a href="#priority-heading">See all pages by error count</a></p>
+    </section>`;
+  })();
 
   const priorityTableHtml = pagesByErrorCount.length > 0 ? `
     <section class="priority-section" aria-labelledby="priority-heading">
@@ -896,7 +1008,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
             ${pagesByErrorCount.map(({ result: r, counts, total }, index) => {
     const displayUrl = r.finalUrl || r.submittedUrl;
     const filterUrl = r.submittedUrl;  // Must match the URL stored in consolidatedFailures.pages
-    const pageTitle = r.pageTitle || displayUrl;
+    const pageTitle = decodeHtmlEntities(r.pageTitle || displayUrl).replace(/\s+/g, " ").trim();
     const isExtra = index >= PRIORITY_TABLE_DEFAULT_ROWS;
     const sortAttrs = `data-sort-page="${escapeHtml(pageTitle)}" data-sort-total="${total}" ${SCANNERS.map(eng => `data-sort-${eng.toLowerCase()}="${escapeHtml(counts[eng])}"`).join(' ')}`;
     return `
@@ -951,7 +1063,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
       <p>Page-level indicator: resizes to 320 CSS pixels wide and checks for horizontal overflow. This is a risk indicator, not a conformance verdict —
         see <a href="https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md" target="_blank" rel="noopener">Behavioral Accessibility Automation</a>
         for what it can and cannot detect.</p>
-      ${reflowFlagged.length > 0 ? `
+${reflowFlagged.length > 0 ? `
       <div class="table-wrapper" role="region" aria-label="Pages with reflow risk" tabindex="0">
         <table class="reflow-table">
           <thead>
@@ -962,7 +1074,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
             </tr>
           </thead>
           <tbody>
-            ${reflowFlagged.map((r) => {
+${reflowFlagged.map((r) => {
     const displayUrl = r.finalUrl || r.submittedUrl;
     const pageTitle = r.pageTitle || displayUrl;
     const rr = r.reflowRisk;
@@ -1195,7 +1307,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
       return `
       <details class="accordion-section" id="accordion-${eng}">
         <summary class="accordion-header">
-          <h2>🔧 Most Common Issues (${label})</h2>
+          <h2>All ${label} findings</h2>
           <span class="accordion-count">${engFailures.length} rule${engFailures.length !== 1 ? 's' : ''}</span>
         </summary>
         <div class="accordion-content rule-list">
@@ -1314,7 +1426,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     ? renderChangeTrackingSection(changeTracking, escapeHtml)
     : "";
 
-  return `<!DOCTYPE html>
+  const reportHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -2179,6 +2291,8 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
       .container { box-shadow: none; max-width: none; width: 100%; padding: 0; }
     }
     /* ── Remediation-first report shell ── */
+    .report-header-main { min-width: 0; }
+    .report-header-main h1, .report-header-main .report-site-url { overflow-wrap: anywhere; }
     .report-header {
       align-items: flex-start;
       gap: 1.5rem;
@@ -2260,6 +2374,20 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     .mode-summary { margin-top: 0.35rem; }
 
     .remediation-workspace { margin: 2rem 0; }
+    .action-summary { margin: 1.75rem 0; }
+    .common-issues-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .common-issues-table caption { text-align: left; padding-bottom: 0.35rem; font-weight: 600; }
+    .common-issues-table th, .common-issues-table td { border-bottom: 1px solid var(--border); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
+    .common-issues-table thead th { background: var(--surface); }
+    .secondary-section { border: 1px solid var(--border); border-radius: 10px; padding: 0 1rem; background: var(--surface); }
+    .secondary-section > summary { cursor: pointer; padding: 0.9rem 0; }
+    .secondary-summary h2 { margin: 0; border-bottom: 0; display: inline; }
+    .secondary-count { color: var(--muted); font-weight: 500; font-size: 0.9rem; margin-inline-start: 0.5rem; }
+    .priority-lead { color: var(--muted); margin: 0 0 0.4rem; }
+    .priority-actions { margin: 0.25rem 0 0.5rem; }
+    .priority-actions a { font-weight: 600; }
+    .priority-more { margin-top: 0.35rem; border-top: 1px solid var(--border); padding-top: 0.55rem; }
+    .priority-more > summary { cursor: pointer; font-weight: 600; }
     .remediation-filters { align-items: flex-end; }
     .remediation-filters .filter-group { flex: 1 1 12rem; min-width: 0; max-width: 100%; flex-direction: column; align-items: stretch; }
     .remediation-filters .filter-label { display: block; margin-bottom: 0.2rem; }
@@ -2402,6 +2530,8 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     @media print {
       .toc, .scan-details, .priority-model, .filters, #theme-toggle { display: none; }
       .priority-fix, .shared-fix, .improvement { break-inside: avoid; }
+      .secondary-section > summary { display: none !important; }
+      .secondary-section > *:not(summary) { display: block !important; }
     }
 ${ASSESSMENT_CSS}
   </style>
@@ -2411,12 +2541,12 @@ ${ASSESSMENT_CSS}
   <main class="container" id="main-content" tabindex="-1">
     ${overviewHeaderHtml}
 
-    ${renderMissingAssessmentNotice()}
     ${renderAssessmentNoScript()}
 
     ${priorityFixesHtml}
+    ${mostCommonAxeHtml}
+    ${topPagesHtml}
     ${sharedFixesHtml}
-    ${remediationBacklogHtml}
 
     <section id="issues" aria-labelledby="section-issues">
       <h2 id="section-issues" class="section-heading" tabindex="-1">
@@ -2430,11 +2560,12 @@ ${ASSESSMENT_CSS}
         priority fixes above to decide what to investigate first; the engine view is for locating
         representative evidence. Cross-engine remediation grouping is the next phase.
       </p>
-      ${reflowSectionHtml}
-      ${filterControlsHtml}
-      ${engineAccordionHtml}
+${reflowSectionHtml}
+${filterControlsHtml}
+${engineAccordionHtml}
     </section>
 
+    ${remediationBacklogHtml}
     ${beyondAaHtml}
 
     <section id="changes" aria-labelledby="changes-heading">
@@ -2471,6 +2602,7 @@ ${ASSESSMENT_CSS}
         where to test first, then record what you verified. An available procedure is not evidence
         that it was completed.
       </p>
+      ${renderMissingAssessmentNotice()}
       ${manualPrioritiesHtml}
       ${assessmentCoverageSection}
       ${assessmentWorkspaceSection}
@@ -2926,13 +3058,6 @@ ${ASSESSMENT_CSS}
         '',
       ].join('\\n');
 
-      const expectedBlock = [
-        '### Expected Behaviour',
-        '',
-        '[What the correct, accessible experience should be]',
-        '',
-      ].join('\\n');
-
       const actualBlock = [
         '### Actual Behaviour',
         '',
@@ -2968,7 +3093,6 @@ ${ASSESSMENT_CSS}
         metaBlock,
         htmlBlock,
         descBlock,
-        expectedBlock,
         actualBlock,
         impactBlock,
         envBlock,
@@ -3150,6 +3274,7 @@ ${ASSESSMENT_CSS}
 </body>
 </html>`;
 
+  return stripReportHtmlWhitespace(reportHtml);
 
   function renderChangeTrackingSection(changeTracking, esc) {
     const { newCount, notObservedCount, newIssues = [], notObservedIssues = [] } = changeTracking;
