@@ -108,6 +108,13 @@ When changing `scanner/interactive-report.mjs`, `scanner/remediation-view.mjs`,
     browser. Check light/dark axe, no-JS fallback, filters/downloads, print and
     forced colours, and keep `scrollWidth === clientWidth` at 320px. Do not
     claim screen-reader or cross-browser verification from a Chromium/axe pass.
+12. **Reuse canonical repair knowledge; do not invent it.** Repair guidance must
+    come from the versioned ACCESSIBILITY.md repair catalogue or another
+    documented upstream source, preserving pattern/barrier/option ids and
+    provenance. Use the vendored deterministic resolver; do not call an LLM or
+    network during report generation. Keep technology identity, version and
+    component ownership separate; unknown stays unknown. A verification plan is
+    planned, not executed, until evidence is recorded.
 
 ### Security Best Practices (Public Data)
 

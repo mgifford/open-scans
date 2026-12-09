@@ -34,6 +34,8 @@ import {
   renderRemediationBacklog
 } from "./remediation-view.mjs";
 import { buildRemediationBacklog, toDataUri } from "./remediation-export.mjs";
+import { buildTechnologyContextMap, getTechnologyContextForPages } from "./technology-context.mjs";
+import { loadRepairKnowledge, resolveRepairGuidance } from "./repair-guidance.mjs";
 
 /**
  * Escape a string for safe inclusion in HTML.
@@ -568,7 +570,20 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
   // replace the native observations; the rule cards remain the evidence.
   // Findings on unreliable pages (challenge/error/non-HTML) are retained in
   // the native evidence but excluded from the actionable remediation groups.
-  const remediationGroups = buildRemediationGroups(consolidatedFailures, { excludedPageUrls });
+  const technologyContextByPage = options.technologyContext?.pages
+    ? options.technologyContext
+    : buildTechnologyContextMap({ results: resultList, domSnapshots: options.domSnapshots ?? {} });
+  const repairKnowledge = loadRepairKnowledge();
+  const remediationGroups = buildRemediationGroups(consolidatedFailures, { excludedPageUrls }).map((group) => {
+    const technologyContext = getTechnologyContextForPages(technologyContextByPage.pages, group.scope.pageUrls);
+    const repairGuidance = resolveRepairGuidance({
+      remediationGroup: group,
+      observationReferences: group.members?.flatMap((member) => member.evidenceRefs ?? []) ?? [],
+      technologyContext,
+      knowledgeCatalogue: repairKnowledge
+    });
+    return repairGuidance ? { ...group, repairGuidance } : group;
+  });
   const actionableGroups = remediationGroups.filter((group) => !group.scope.excludedOnly);
   const priorityCounts = summarizeRemediationGroups(actionableGroups);
   const priorityFixLimit = Number.isInteger(options.priorityFixLimit) && options.priorityFixLimit > 0
@@ -2260,6 +2275,17 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     }
     .backlog-group-header h3 { margin: 0.25rem 0 0.2rem; font-size: 1.15rem; }
     .backlog-meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.45rem; }
+    .repair-guidance { margin: 0.75rem 0; border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 0.9rem; background: var(--surface); }
+    .repair-guidance > summary { cursor: pointer; font-weight: 600; }
+    .repair-guidance h4 { margin: 0.75rem 0 0.35rem; font-size: 1rem; }
+    .repair-guidance p { margin: 0.4rem 0; }
+    .repair-source { font-size: 0.92rem; }
+    .repair-options { margin: 0.35rem 0 0.5rem; padding-left: 1.4rem; }
+    .repair-options > li { margin: 0.5rem 0; }
+    .repair-options ul { margin: 0.25rem 0; padding-left: 1.2rem; }
+    .repair-applicability { border: 1px solid currentColor; border-radius: 999px; padding: 0 0.4rem; font-size: 0.8rem; font-weight: 600; }
+    .repair-verification { margin-top: 0.5rem; }
+    .repair-verification > summary { cursor: pointer; font-weight: 600; }
     .issue-export { margin-top: 0.75rem; border-top: 1px solid var(--border); padding-top: 0.55rem; }
     .issue-export > summary { cursor: pointer; font-weight: 600; }
     .issue-export textarea {

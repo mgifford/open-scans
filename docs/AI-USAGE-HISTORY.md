@@ -425,7 +425,7 @@ responsible for review and accessibility verification.
 | Preservation | All exports are generated from the structured remediation groups; native rule anchors, member evidence and uncertainty remain linked; no new scan, auth, integration or model call |
 | Verification | 219 report-related tests (218 pass, 1 skipped), including export schema/content, filtering markup, no-JS visibility and inline-script parsing; `npm run lint` passes |
 | Limitations | Real-browser filter/keyboard/screen-reader behaviour, data-URI downloads, clipboard fallback, AT and print are unverified; assessment-status and component filters deferred; report grew to 1,997,443 bytes |
-| PR | Pending at the time of this record |
+| PR | Merged as `1eabca3e` (#470) |
 
 AI assistance proposed the export/filter implementation; maintainers remain
 responsible for review, browser/AT verification and acceptance.
@@ -442,6 +442,21 @@ responsible for review, browser/AT verification and acceptance.
 
 AI assistance implemented the validation and fixes; a human still needs to
 perform the assistive-technology and keyboard-only usability pass.
+
+### December 2026: deterministic dialog and form-label repair guidance
+
+| Work | Contribution |
+|---|---|
+| Tool / model | DeepSeek Harness coding agent (`deepseek-flash` model) |
+| Contribution | Deterministic resolver from `dialog-name` and `form-control-name` to the ACCESSIBILITY.md repair catalogue; vendored MIT snapshot/retrieval with provenance; technology-context detection from captured DOM; canonical repair options; planned verification plan; report/Markdown/JSON integration |
+| Preservation | Native observations and remediation groups unchanged; guidance is a separate derived record with explicit source commit, applicability, missing context and limitations |
+| Verification | 235 report-related tests (234 pass, 1 skipped); provenance/WCAG Spine validation; issue #461 report/browser validation; `npm run lint` |
+| Limitations | Two families only; no source ownership or component API; verification is planned, not executed; no AT/cross-browser/task usability review; roughly 96 KB report growth |
+| PR | Pending at the time of this record |
+
+AI assistance implemented the vertical slice; the canonical guidance remains
+owned upstream, and a human must review developer usefulness and the proposed
+upstream contract changes before wider expansion.
 
 ## Accountability and verification
 
