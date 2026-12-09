@@ -3,15 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>
-    (function () {
-      try {
-        var stored = localStorage.getItem('open-scans-theme');
-        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
-      } catch (e) {}
-    })();
-  </script>
+  <script src="site-preferences.js"></script>
+  <noscript><style>.theme-preference { display: none !important; }</style></noscript>
   <title>Open Scans - Free Automated Accessibility Scanning</title>
   <meta name="description" content="Open Scans is a free, open-source tool that checks websites for accessibility issues using multiple scanning engines. Submit up to 500 URLs and get detailed WCAG 2.2 compliance reports.">
 
@@ -25,7 +18,7 @@
 <meta name="twitter:image" content="https://mgifford.github.io/open-scans/brand/social.png">
 <meta name="twitter:image:alt" content="Open Scans. Compare accessibility testing tools. Inspect the evidence and limitations.">
 
-  
+
   <!-- Open Graph / LinkedIn -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mgifford.github.io/open-scans/">
@@ -40,6 +33,7 @@
   <style>
     /* ── Colour tokens ─────────────────────────────────────────────────── */
     :root {
+      color-scheme: light dark;
       --color-text: #24292f;
       --color-text-muted: #57606a;
       --color-bg-outer: #f6f8fa;
@@ -127,13 +121,49 @@
       --color-surface: #161b22;
     }
 
+    [data-theme="light"] { color-scheme: light; }
+    [data-theme="dark"] { color-scheme: dark; }
+
+    /* ── Contrast preferences ─────────────────────────────────────────── */
+    @media (prefers-contrast: more) {
+      :root { --color-border: #57606a; --color-text-muted: #24292f; }
+    }
+    @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+      :root:not([data-theme]) { --color-border: #8b949e; --color-text-muted: #e6edf3; }
+    }
+    @media (prefers-contrast: more) {
+      [data-theme="light"] { --color-border: #57606a; --color-text-muted: #24292f; }
+      [data-theme="dark"] { --color-border: #8b949e; --color-text-muted: #e6edf3; }
+    }
+    @media (prefers-contrast: less) {
+      .container { box-shadow: none; }
+      .how-step { background: transparent; }
+    }
+    @media (prefers-contrast: custom) {
+      :root,
+      [data-theme="light"],
+      [data-theme="dark"] {
+        --color-text: CanvasText;
+        --color-text-muted: CanvasText;
+        --color-bg-outer: Canvas;
+        --color-bg-container: Canvas;
+        --color-border: CanvasText;
+        --color-primary: LinkText;
+        --color-surface: Canvas;
+        --color-success: CanvasText;
+        --color-success-bg: Canvas;
+        --color-danger: CanvasText;
+        --color-danger-bg: Canvas;
+      }
+    }
+
     /* ── Base reset ────────────────────────────────────────────────────── */
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
-    
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       line-height: 1.6;
@@ -141,7 +171,7 @@
       background-color: var(--color-bg-outer);
       padding: 2rem;
     }
-    
+
     .container {
       max-width: 900px;
       margin: 0 auto;
@@ -150,78 +180,87 @@
       border-radius: 8px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
     }
-    
+
     h1 {
       color: var(--color-primary);
       margin-bottom: 0.5rem;
       font-size: 2rem;
     }
-    
+
     .subtitle {
       color: var(--color-text-muted);
       margin-bottom: 2rem;
     }
-    
-    .nav {
+
+    .site-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
+      gap: 0.5rem 1rem;
       margin-bottom: 1.5rem;
       padding-bottom: 1rem;
       border-bottom: 1px solid var(--color-border);
     }
-    
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0;
+    }
+
     .nav a {
       color: var(--color-primary);
       text-decoration: none;
       margin-right: 1.5rem;
     }
-    
+
     .nav a:hover {
       text-decoration: underline;
     }
 
-    /* ── Theme toggle button ───────────────────────────────────────────── */
-    .theme-toggle {
+    /* ── Theme preference ──────────────────────────────────────────────── */
+    .theme-preference {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.5rem;
       margin-left: auto;
-      background: none;
+      min-width: 0;
+    }
+
+    .theme-preference label {
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+    }
+
+    .theme-preference select {
+      width: auto;
+      min-height: 2.25rem;
+      padding: 0.35rem 0.5rem;
       border: 1px solid var(--color-border);
       border-radius: 6px;
-      color: var(--color-text-muted);
-      cursor: pointer;
-      padding: 0.375rem 0.5rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      font-weight: 400;
-      transition: color 0.2s, border-color 0.2s, background-color 0.2s;
-      line-height: 1;
-    }
-
-    .theme-toggle:hover {
+      background-color: var(--color-bg-container);
       color: var(--color-text);
-      border-color: var(--color-text-muted);
-      background-color: var(--color-bg-outer);
+      font: inherit;
+      font-size: 0.9rem;
+      line-height: 1.2;
     }
 
-    .theme-toggle:focus-visible {
+    .theme-preference select:focus-visible {
       outline: 2px solid var(--color-primary);
       outline-offset: 2px;
     }
 
-    /* Show moon (switch to dark) in light mode; sun (switch to light) in dark */
-    .icon-sun { display: none; }
-    .icon-moon { display: block; }
-
-    @media (prefers-color-scheme: dark) {
-      .icon-sun { display: block; }
-      .icon-moon { display: none; }
+    .theme-status {
+      flex-basis: 100%;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
     }
 
-    [data-theme="dark"] .icon-sun { display: block; }
-    [data-theme="dark"] .icon-moon { display: none; }
-    [data-theme="light"] .icon-sun { display: none; }
-    [data-theme="light"] .icon-moon { display: block; }
+    .theme-status:empty {
+      display: none;
+    }
 
     /* ── Project intro ─────────────────────────────────────────────────── */
     .intro-section {
@@ -334,24 +373,34 @@
       -webkit-overflow-scrolling: touch;
     }
 
+    .chart-bar { fill: var(--color-primary); opacity: 0.8; }
+    .chart-line { stroke: var(--color-border); }
+    .chart-label { fill: var(--color-text-muted); font-size: 10px; }
+
+    @media (forced-colors: active) {
+      .chart-bar { fill: CanvasText; opacity: 1; }
+      .chart-line { stroke: CanvasText; }
+      .chart-label { fill: CanvasText; }
+    }
+
     /* ── Form controls ─────────────────────────────────────────────────── */
     .form-group {
       margin-bottom: 1.5rem;
     }
-    
+
     label {
       display: block;
       font-weight: 600;
       margin-bottom: 0.5rem;
       color: var(--color-text);
     }
-    
+
     .help-text {
       font-size: 0.875rem;
       color: var(--color-text-muted);
       margin-bottom: 0.5rem;
     }
-    
+
     textarea, input[type="text"], input[type="number"], select {
       width: 100%;
       padding: 0.75rem;
@@ -363,12 +412,12 @@
       background-color: var(--color-bg-container);
       color: var(--color-text);
     }
-    
+
     textarea {
       min-height: 200px;
       resize: vertical;
     }
-    
+
     textarea:focus, input[type="text"]:focus, input[type="number"]:focus, select:focus {
       outline: none;
       border-color: var(--color-primary);
@@ -387,7 +436,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       margin-top: 1rem;
     }
-    
+
     .preview {
       margin-top: 1.5rem;
       padding: 1rem;
@@ -395,36 +444,36 @@
       border-radius: 6px;
       display: none;
     }
-    
+
     .preview.visible {
       display: block;
     }
-    
+
     .preview h3 {
       font-size: 1rem;
       margin-bottom: 0.75rem;
       color: var(--color-text);
     }
-    
+
     .url-count {
       margin-bottom: 0.75rem;
       font-weight: 600;
     }
-    
+
     .url-count.valid {
       color: var(--color-success);
     }
-    
+
     .url-count.invalid {
       color: var(--color-danger);
     }
-    
+
     .url-list {
       max-height: 300px;
       overflow-y: auto;
       margin-top: 0.5rem;
     }
-    
+
     .url-item {
       padding: 0.5rem;
       margin-bottom: 0.25rem;
@@ -432,23 +481,23 @@
       font-family: ui-monospace, monospace;
       font-size: 0.875rem;
     }
-    
+
     .url-item.accepted {
       background-color: var(--color-success-bg);
       color: var(--color-success);
     }
-    
+
     .url-item.rejected {
       background-color: var(--color-danger-bg);
       color: var(--color-danger);
     }
-    
+
     .url-item .reason {
       font-size: 0.75rem;
       margin-top: 0.25rem;
       opacity: 0.8;
     }
-    
+
     button {
       background-color: var(--color-btn-primary-bg);
       color: white;
@@ -460,55 +509,55 @@
       cursor: pointer;
       transition: background-color 0.2s;
     }
-    
+
     button:hover:not(:disabled) {
       background-color: var(--color-btn-primary-hover-bg);
     }
-    
+
     button:disabled {
       background-color: var(--color-btn-primary-disabled-bg);
       cursor: not-allowed;
     }
-    
+
     .error-message, .success-message {
       padding: 1rem;
       border-radius: 6px;
       margin-top: 1rem;
       display: none;
     }
-    
+
     .error-message.visible, .success-message.visible {
       display: block;
     }
-    
+
     .error-message {
       background-color: var(--color-danger-bg);
       color: var(--color-danger);
       border: 1px solid var(--color-danger-border);
     }
-    
+
     .success-message {
       background-color: var(--color-success-bg);
       color: var(--color-success);
       border: 1px solid var(--color-success-border);
     }
-    
+
     .success-message a {
       color: var(--color-success);
       font-weight: 600;
     }
-    
+
     .loading {
       display: none;
       text-align: center;
       padding: 1rem;
       color: var(--color-text-muted);
     }
-    
+
     .loading.visible {
       display: block;
     }
-    
+
     .spinner {
       display: inline-block;
       width: 20px;
@@ -521,10 +570,10 @@
 
     @media (prefers-reduced-motion: reduce) {
       .spinner {
-        animation-duration: 2s;
+        animation: none;
       }
     }
-    
+
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
@@ -536,7 +585,7 @@
       padding-top: 1.5rem;
       border-top: 1px solid var(--color-border);
     }
-    
+
     footer {
       margin-top: 2rem;
       padding-top: 1.5rem;
@@ -544,13 +593,13 @@
       text-align: center;
       color: var(--color-text-muted);
     }
-    
+
     footer a {
       color: var(--color-primary);
       text-decoration: none;
       font-weight: 600;
     }
-    
+
     footer a:hover {
       text-decoration: underline;
     }
@@ -642,29 +691,25 @@
         <a href="https://mgifford.github.io/open-scans" aria-current="page">Open Scans</a>
         <a href="https://mgifford.github.io/alt-text-scan">Alt Text Scan</a>
       </nav>
-      <nav class="nav" aria-label="Site navigation">
-        <a href="index.html">Submit URLs</a>
-        <a href="reports.html">View Reports</a>
-        <a href="trends.html">Trends</a>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
-          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="5"/>
-            <line x1="12" y1="1" x2="12" y2="3"/>
-            <line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-            <line x1="1" y1="12" x2="3" y2="12"/>
-            <line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-          </svg>
-          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-        </button>
-      </nav>
+      <div class="site-bar">
+        <nav class="nav" aria-label="Site navigation">
+          <a href="index.html">Submit URLs</a>
+          <a href="reports.html">View Reports</a>
+          <a href="trends.html">Trends</a>
+        </nav>
+        <div class="theme-preference">
+          <label for="theme-select">Theme</label>
+          <select id="theme-select" name="theme" aria-describedby="theme-help">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+          <p class="theme-status" id="theme-status" role="status"></p>
+          <p class="visually-hidden" id="theme-help">Saved on this device. System follows your device setting.</p>
+        </div>
+      </div>
     </header>
-    
+
     <main id="main-content">
 
       <!-- ── Project intro ──────────────────────────────────────────── -->
@@ -726,7 +771,7 @@
             <p class="help-text">A descriptive name for this scan batch (e.g., "GSA.gov Homepage and Key Pages")</p>
             <input type="text" id="scan-title" name="scan-title" required placeholder="My Accessibility Scan">
           </div>
-          
+
           <div class="form-group">
             <label for="urls">URLs to Scan</label>
             <p class="help-text">
@@ -785,26 +830,26 @@
               </div>
             </div>
           </div>
-          
+
           <div class="preview" id="preview">
             <h3>URL Preview</h3>
             <div class="url-count" id="url-count"></div>
             <div class="url-list" id="url-list"></div>
           </div>
-          
+
           <button type="submit" id="submit-button">Create Scan Request</button>
-          
+
           <div class="loading" id="loading">
             <div class="spinner"></div>
             <p>Creating scan request...</p>
           </div>
-          
+
           <div class="error-message" id="error-message"></div>
           <div class="success-message" id="success-message"></div>
         </form>
       </section>
     </main>
-    
+
     <footer>
       <a href="https://github.com/mgifford/open-scans">Join our GitHub Community</a>
       <div class="share-section">
@@ -813,7 +858,7 @@
           class="linkedin-share"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Share Open Scans on LinkedIn"
+          aria-label="Share on LinkedIn"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
             <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
@@ -823,31 +868,8 @@
       </div>
     </footer>
   </div>
-  
+
   <script type="module" src="submit.js"></script>
-  <script>
-    (function () {
-      var toggle = document.getElementById('theme-toggle');
-      if (!toggle) return;
-
-      function getTheme() {
-        return document.documentElement.getAttribute('data-theme') || 'light';
-      }
-
-      function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        try { localStorage.setItem('open-scans-theme', theme); } catch (e) {}
-        toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-      }
-
-      // Sync aria-label with whichever theme was applied by the head script
-      applyTheme(getTheme());
-
-      toggle.addEventListener('click', function () {
-        applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
-      });
-    })();
-  </script>
   <script>
     // Load stats.json and populate live stats bar + mini weekly chart
     (function () {
@@ -886,23 +908,20 @@
           var barW = Math.max(6, Math.floor((chartW / weeks.length) * 0.65));
           var spacing = chartW / weeks.length;
 
-          // Read the active primary color from CSS custom properties so it respects dark mode
-          var primaryColor = (getComputedStyle(document.documentElement).getPropertyValue('--color-primary') || '').trim() || '#0969da';
-
           var bars = weeks.map(function (w, i) {
             var bh = Math.max(1, Math.round((w.violations / maxVal) * chartH));
             var x = (padL + i * spacing + (spacing - barW) / 2).toFixed(1);
             var y = (padT + chartH - bh).toFixed(1);
             var label = w.label || w.weekKey || '';
             return '<g role="listitem" aria-label="' + label + ': ' + w.violations + ' violation' + (w.violations !== 1 ? 's' : '') + '">'
-              + '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + bh + '" rx="2" fill="' + primaryColor + '" opacity="0.8"/>'
-              + '<text x="' + (parseFloat(x) + barW / 2).toFixed(1) + '" y="' + (padT + chartH + 14).toFixed(1) + '" text-anchor="middle" font-size="8" fill="#57606a">' + label + '</text>'
+              + '<rect class="chart-bar" x="' + x + '" y="' + y + '" width="' + barW + '" height="' + bh + '" rx="2"/>'
+              + '<text class="chart-label" x="' + (parseFloat(x) + barW / 2).toFixed(1) + '" y="' + (padT + chartH + 14).toFixed(1) + '" text-anchor="middle">' + label + '</text>'
               + '</g>';
           }).join('');
 
           chartEl.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H
             + '" role="list" aria-label="Weekly violations bar chart" style="display:block;max-width:100%" focusable="false">'
-            + '<line x1="' + padL + '" y1="' + (padT + chartH) + '" x2="' + (W - padR) + '" y2="' + (padT + chartH) + '" stroke="#d0d7de" stroke-width="1"/>'
+            + '<line class="chart-line" x1="' + padL + '" y1="' + (padT + chartH) + '" x2="' + (W - padR) + '" y2="' + (padT + chartH) + '" stroke-width="1"/>'
             + bars + '</svg>';
         })
         .catch(function () { /* stats.json not available, skip stats bar */ });

@@ -170,7 +170,7 @@ export function generateTrendsHtml(trendItems) {
       : change === 0 ? "±0"
         : change > 0 ? `+${change}` : `${change}`;
     const changeCls = change === null ? "" : change < 0 ? "neg" : change > 0 ? "pos" : "";
-    const sparkline = analysis.error ? `<em style="color:#57606a;font-size:0.8rem">Not enough data</em>` : renderTrendSparkline(analysis);
+    const sparkline = analysis.error ? `<em class="sparkline-none">Not enough data</em>` : renderTrendSparkline(analysis);
     const reportLink = reportPath ? `<a href="${escapeHtml(reportPath)}/report.html">Latest report</a>` : "";
     return `
       <tr>
@@ -203,9 +203,12 @@ export function generateTrendsHtml(trendItems) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accessibility Trends – Open Scans</title>
+  <script src="site-preferences.js"></script>
+  <noscript><style>.theme-preference { display: none !important; }</style></noscript>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
+      color-scheme: light dark;
       --primary: #0969da;
       --bg: #f6f8fa;
       --container-bg: #fff;
@@ -232,11 +235,13 @@ export function generateTrendsHtml(trendItems) {
       }
     }
     [data-theme="dark"] {
+      color-scheme: dark;
       --primary: #58a6ff; --bg: #0d1117; --container-bg: #161b22; --text: #e6edf3;
       --muted: #8b949e; --border: #30363d; --success: #3fb950; --danger: #ff7b72;
       --warning: #e3b341; --surface: #21262d;
     }
     [data-theme="light"] {
+      color-scheme: light;
       --primary: #0969da; --bg: #f6f8fa; --container-bg: #fff; --text: #24292f;
       --muted: #57606a; --border: #d0d7de; --success: #1a7f37; --danger: #cf222e;
       --warning: #9a6700; --surface: #f6f8fa;
@@ -245,13 +250,36 @@ export function generateTrendsHtml(trendItems) {
     .container { max-width: 1200px; margin: 0 auto; background: var(--container-bg); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); padding: 2rem; }
     .skip-link { position: absolute; top: -3rem; left: 0; background: var(--primary); color: #fff; padding: 0.5rem 1rem; text-decoration: none; font-weight: 600; z-index: 100; border-radius: 0 0 4px 4px; }
     .skip-link:focus { top: 0; }
-    nav.site-nav { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .site-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+    nav.site-nav { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; font-size: 0.9rem; }
     nav.site-nav a { color: var(--primary); text-decoration: none; }
     nav.site-nav a:hover { text-decoration: underline; }
     nav.site-nav a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
     nav.site-nav a[aria-current] { font-weight: 700; text-decoration: underline; }
-    .theme-toggle { margin-left: auto; background: none; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); cursor: pointer; padding: 0.3rem 0.5rem; font-size: 1rem; }
-    .theme-toggle:focus-visible { outline: 2px solid var(--primary); }
+    .theme-preference { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; margin-left: auto; min-width: 0; }
+    .theme-preference label { color: var(--muted); font-size: 0.9rem; }
+    .theme-preference select { width: auto; min-height: 2.25rem; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; background-color: var(--container-bg); color: var(--text); font: inherit; font-size: 0.9rem; line-height: 1.2; }
+    .theme-preference select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .theme-status { flex-basis: 100%; font-size: 0.8rem; color: var(--muted); }
+    .theme-status:empty { display: none; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (prefers-contrast: more) {
+      :root { --border: #57606a; --muted: #24292f; }
+      [data-theme="dark"] { --border: #8b949e; --muted: #e6edf3; }
+    }
+    @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+      :root:not([data-theme]) { --border: #8b949e; --muted: #e6edf3; }
+    }
+    @media (prefers-contrast: less) {
+      .container { box-shadow: none; }
+    }
+    @media (prefers-contrast: custom) {
+      :root, [data-theme="light"], [data-theme="dark"] {
+        --bg: Canvas; --container-bg: Canvas; --text: CanvasText; --muted: CanvasText;
+        --primary: LinkText; --border: CanvasText; --surface: Canvas;
+      }
+    }
+    @media print { .theme-preference, .skip-link { display: none; } }
     h1 { color: var(--primary); font-size: 1.75rem; margin-bottom: 0.5rem; }
     .subtitle { color: var(--muted); margin-bottom: 1.5rem; }
     .stats-bar { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
@@ -283,18 +311,34 @@ export function generateTrendsHtml(trendItems) {
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1.5rem; }
     .no-data { color: var(--muted); padding: 2rem; text-align: center; }
     footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.875rem; }
+    footer a { text-decoration: underline; }
     @media (max-width: 599px) { body { padding: 0.75rem; } .container { padding: 1rem; } }
+    @media (forced-colors: active) {
+      .spark-bar-baseline, .spark-bar-improving, .spark-bar-worsening, .spark-bar-stable { fill: CanvasText; }
+      .theme-preference select { color: ButtonText; background-color: ButtonFace; border-color: ButtonText; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <nav class="site-nav" aria-label="Site navigation">
-      <a href="index.html">Submit URLs</a>
-      <a href="reports.html">All Reports</a>
-      <a href="trends.html" aria-current="page">Trends</a>
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">🌙</button>
-    </nav>
+    <header class="site-bar">
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="index.html">Submit URLs</a>
+        <a href="reports.html">All Reports</a>
+        <a href="trends.html" aria-current="page">Trends</a>
+      </nav>
+      <div class="theme-preference">
+        <label for="theme-select">Theme</label>
+        <select id="theme-select" name="theme" aria-describedby="theme-help">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="theme-status" id="theme-status" role="status"></p>
+        <p class="visually-hidden" id="theme-help">Saved on this device. System follows your device setting.</p>
+      </div>
+    </header>
 
     <main id="main-content">
       <h1>Accessibility Trends</h1>
@@ -349,28 +393,6 @@ export function generateTrendsHtml(trendItems) {
       <p>Generated by <a href="https://github.com/mgifford/open-scans">open-scans</a> · <time datetime="${escapeHtml(generatedAt)}">${new Date(generatedAt).toLocaleString()}</time></p>
     </footer>
   </div>
-
-  <script>
-  (function () {
-    var stored = null;
-    try { stored = localStorage.getItem('open-scans-theme'); } catch (e) {}
-    var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', theme);
-
-    var btn = document.getElementById('theme-toggle');
-    if (!btn) return;
-    btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-    btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    btn.addEventListener('click', function () {
-      var current = document.documentElement.getAttribute('data-theme') || 'light';
-      var next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      btn.textContent = next === 'dark' ? '☀️' : '🌙';
-      btn.setAttribute('aria-label', next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-      try { localStorage.setItem('open-scans-theme', next); } catch (e) {}
-    });
-  }());
-  </script>
 </body>
 </html>`;
 }

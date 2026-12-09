@@ -189,8 +189,8 @@ export function renderWeeklySvg(weeks) {
   const yTicks = [0, Math.round(maxVal / 2), maxVal];
   const yTickHtml = yTicks.map(v => {
     const y = padT + chartH - Math.round((v / maxVal) * chartH);
-    return `<text x="${padL - 4}" y="${y + 4}" text-anchor="end" font-size="10" fill="#57606a">${v}</text>
-    <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#d0d7de" stroke-width="0.5" stroke-dasharray="2"/>`;
+    return `<text class="chart-label" x="${padL - 4}" y="${y + 4}" text-anchor="end" font-size="10">${v}</text>
+    <line class="chart-line" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke-width="0.5" stroke-dasharray="2"/>`;
   }).join('');
 
   const bars = displayWeeks.map((w, i) => {
@@ -198,16 +198,16 @@ export function renderWeeklySvg(weeks) {
     const x = padL + i * spacing + (spacing - barW) / 2;
     const y = padT + chartH - bh;
     return `<g role="listitem" aria-label="${escapeHtml(w.weekKey)}: ${w.violations} violations, ${w.reportCount} report(s)">
-      <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${bh}" rx="2" fill="var(--primary, #0969da)" opacity="0.8"/>
-      <text x="${(x + barW / 2).toFixed(1)}" y="${(padT + chartH + 14).toFixed(1)}" text-anchor="middle" font-size="9" fill="#57606a" transform="rotate(-35,${(x + barW / 2).toFixed(1)},${(padT + chartH + 14).toFixed(1)})">${escapeHtml(w.label)}</text>
+      <rect class="chart-bar" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${bh}" rx="2"/>
+      <text class="chart-label" x="${(x + barW / 2).toFixed(1)}" y="${(padT + chartH + 14).toFixed(1)}" text-anchor="middle" font-size="9" transform="rotate(-35,${(x + barW / 2).toFixed(1)},${(padT + chartH + 14).toFixed(1)})">${escapeHtml(w.label)}</text>
     </g>`;
   }).join('');
 
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="list"
       aria-label="Weekly violation totals bar chart" style="max-width:100%;display:block" focusable="false">
     ${yTickHtml}
-    <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + chartH}" stroke="#d0d7de" stroke-width="1"/>
-    <line x1="${padL}" y1="${padT + chartH}" x2="${W - padR}" y2="${padT + chartH}" stroke="#d0d7de" stroke-width="1"/>
+    <line class="chart-line" x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + chartH}" stroke-width="1"/>
+    <line class="chart-line" x1="${padL}" y1="${padT + chartH}" x2="${W - padR}" y2="${padT + chartH}" stroke-width="1"/>
     ${bars}
   </svg>`;
 }
@@ -356,38 +356,166 @@ export function generateReportsHtml(reports, statsData = null) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Scan Reports</title>
+  <script src="site-preferences.js"></script>
+  <noscript><style>.theme-preference { display: none !important; }</style></noscript>
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
+
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fa;
+      --container-bg: #ffffff;
+      --text: #24292f;
+      --muted: #57606a;
+      --primary: #0969da;
+      --primary-hover: #0860ca;
+      --on-primary: #ffffff;
+      --border: #d0d7de;
+      --border-subtle: #eaecef;
+      --surface: #f6f8fa;
+      --hover: #f3f4f6;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      --badge-success-bg: #dafbe1;
+      --badge-success-text: #1a7f37;
+      --badge-danger-bg: #ffebe9;
+      --badge-danger-text: #cf222e;
+      --badge-warning-bg: #fff8c5;
+      --badge-warning-text: #9a6700;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --container-bg: #161b22;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --primary: #58a6ff;
+        --primary-hover: #79c0ff;
+        --on-primary: #0d1117;
+        --border: #30363d;
+        --border-subtle: #21262d;
+        --surface: #21262d;
+        --hover: #21262d;
+        --shadow: none;
+        --badge-success-bg: rgba(63, 185, 80, 0.15);
+        --badge-success-text: #3fb950;
+        --badge-danger-bg: rgba(255, 123, 114, 0.15);
+        --badge-danger-text: #ff7b72;
+        --badge-warning-bg: rgba(210, 153, 34, 0.15);
+        --badge-warning-text: #e3b341;
+      }
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f8fa;
+      --container-bg: #ffffff;
+      --text: #24292f;
+      --muted: #57606a;
+      --primary: #0969da;
+      --primary-hover: #0860ca;
+      --on-primary: #ffffff;
+      --border: #d0d7de;
+      --border-subtle: #eaecef;
+      --surface: #f6f8fa;
+      --hover: #f3f4f6;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      --badge-success-bg: #dafbe1;
+      --badge-success-text: #1a7f37;
+      --badge-danger-bg: #ffebe9;
+      --badge-danger-text: #cf222e;
+      --badge-warning-bg: #fff8c5;
+      --badge-warning-text: #9a6700;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --container-bg: #161b22;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --primary: #58a6ff;
+      --primary-hover: #79c0ff;
+      --on-primary: #0d1117;
+      --border: #30363d;
+      --border-subtle: #21262d;
+      --surface: #21262d;
+      --hover: #21262d;
+      --shadow: none;
+      --badge-success-bg: rgba(63, 185, 80, 0.15);
+      --badge-success-text: #3fb950;
+      --badge-danger-bg: rgba(255, 123, 114, 0.15);
+      --badge-danger-text: #ff7b72;
+      --badge-warning-bg: rgba(210, 153, 34, 0.15);
+      --badge-warning-text: #e3b341;
+    }
+
+    @media (prefers-contrast: more) {
+      :root { --border: #57606a; --muted: #24292f; }
+    }
+    @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+      :root:not([data-theme]) { --border: #8b949e; --muted: #e6edf3; }
+    }
+    @media (prefers-contrast: more) {
+      [data-theme="light"] { --border: #57606a; --muted: #24292f; }
+      [data-theme="dark"] { --border: #8b949e; --muted: #e6edf3; }
+    }
+    @media (prefers-contrast: less) {
+      .container { box-shadow: none; }
+    }
+    @media (prefers-contrast: custom) {
+      :root,
+      [data-theme="light"],
+      [data-theme="dark"] {
+        --bg: Canvas;
+        --container-bg: Canvas;
+        --text: CanvasText;
+        --muted: CanvasText;
+        --primary: LinkText;
+        --primary-hover: LinkText;
+        --on-primary: Canvas;
+        --border: CanvasText;
+        --border-subtle: CanvasText;
+        --surface: Canvas;
+        --hover: Canvas;
+        --badge-success-bg: Canvas;
+        --badge-success-text: CanvasText;
+        --badge-danger-bg: Canvas;
+        --badge-danger-text: CanvasText;
+        --badge-warning-bg: Canvas;
+        --badge-warning-text: CanvasText;
+      }
+    }
     
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       line-height: 1.6;
-      color: #24292f;
-      background-color: #f6f8fa;
+      color: var(--text);
+      background-color: var(--bg);
       padding: 2rem;
     }
     
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      background: white;
+      background: var(--container-bg);
       padding: 2rem;
       border-radius: 8px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      box-shadow: var(--shadow);
     }
     
     h1 {
-      color: #0969da;
+      color: var(--primary);
       margin-bottom: 0.5rem;
       font-size: 2rem;
     }
     
     .subtitle {
-      color: #57606a;
+      color: var(--muted);
       margin-bottom: 2rem;
     }
     
@@ -400,27 +528,29 @@ export function generateReportsHtml(reports, statsData = null) {
     th, td {
       padding: 0.75rem;
       text-align: left;
-      border-bottom: 1px solid #d0d7de;
+      border-bottom: 1px solid var(--border);
     }
     
     th {
-      background-color: #f6f8fa;
+      background-color: var(--surface);
       font-weight: 600;
-      color: #24292f;
+      color: var(--text);
     }
 
     .scan-context {
       margin-top: 0.35rem;
-      color: #57606a;
+      color: var(--muted);
       font-size: 0.875rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
     
     tr:hover {
-      background-color: #f6f8fa;
+      background-color: var(--surface);
     }
     
     a {
-      color: #0969da;
+      color: var(--primary);
       text-decoration: none;
     }
     
@@ -437,28 +567,28 @@ export function generateReportsHtml(reports, statsData = null) {
     }
     
     .badge-success {
-      background-color: #dafbe1;
-      color: #1a7f37;
+      background-color: var(--badge-success-bg);
+      color: var(--badge-success-text);
     }
     
     .badge-danger {
-      background-color: #ffebe9;
-      color: #cf222e;
+      background-color: var(--badge-danger-bg);
+      color: var(--badge-danger-text);
     }
     
     .badge-warning {
-      background-color: #fff8c5;
-      color: #9a6700;
+      background-color: var(--badge-warning-bg);
+      color: var(--badge-warning-text);
     }
     
     .no-reports {
       text-align: center;
       padding: 3rem;
-      color: #57606a;
+      color: var(--muted);
     }
     
     .date {
-      color: #57606a;
+      color: var(--muted);
       font-size: 0.875rem;
     }
     
@@ -509,7 +639,7 @@ export function generateReportsHtml(reports, statsData = null) {
       
       tr {
         display: block;
-        border: 1px solid #d0d7de;
+        border: 1px solid var(--border);
         border-radius: 8px;
         margin-bottom: 1rem;
         padding: 0.25rem 0.5rem;
@@ -524,8 +654,13 @@ export function generateReportsHtml(reports, statsData = null) {
         align-items: flex-start;
         gap: 0.5rem;
         padding: 0.5rem 0.25rem;
-        border-bottom: 1px solid #eaecef;
+        border-bottom: 1px solid var(--border-subtle);
         font-size: 0.875rem;
+        flex-wrap: wrap;
+      }
+
+      td > * {
+        min-width: 0;
       }
       
       td:last-child {
@@ -536,7 +671,7 @@ export function generateReportsHtml(reports, statsData = null) {
         content: attr(data-label);
         font-weight: 600;
         min-width: 6rem;
-        color: #57606a;
+        color: var(--muted);
         flex-shrink: 0;
         font-size: 0.8125rem;
       }
@@ -550,14 +685,25 @@ export function generateReportsHtml(reports, statsData = null) {
       }
     }
     
-    .nav {
+    .site-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
       margin-bottom: 1.5rem;
       padding-bottom: 1rem;
-      border-bottom: 1px solid #d0d7de;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0;
     }
     
     .nav a {
-      color: #0969da;
+      color: var(--primary);
       text-decoration: none;
       margin-right: 1.5rem;
     }
@@ -569,14 +715,14 @@ export function generateReportsHtml(reports, statsData = null) {
     footer {
       margin-top: 2rem;
       padding-top: 1.5rem;
-      border-top: 1px solid #d0d7de;
+      border-top: 1px solid var(--border);
       text-align: center;
-      color: #57606a;
+      color: var(--muted);
     }
     
     footer a {
-      color: #0969da;
-      text-decoration: none;
+      color: var(--primary);
+      text-decoration: underline;
       font-weight: 600;
     }
     
@@ -588,8 +734,8 @@ export function generateReportsHtml(reports, statsData = null) {
       position: absolute;
       top: -3rem;
       left: 0;
-      background: #0969da;
-      color: white;
+      background: var(--primary);
+      color: var(--on-primary);
       padding: 0.5rem 1rem;
       text-decoration: none;
       font-weight: 600;
@@ -602,8 +748,8 @@ export function generateReportsHtml(reports, statsData = null) {
     }
 
     .summary-panel {
-      background: #f6f8fa;
-      border: 1px solid #d0d7de;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 1.25rem 1.5rem;
       margin-bottom: 2rem;
@@ -612,7 +758,7 @@ export function generateReportsHtml(reports, statsData = null) {
     .summary-panel h2 {
       font-size: 1.1rem;
       margin-bottom: 1rem;
-      color: #24292f;
+      color: var(--text);
     }
 
     .summary-stats {
@@ -631,12 +777,12 @@ export function generateReportsHtml(reports, statsData = null) {
     .summary-stat-value {
       font-size: 1.6rem;
       font-weight: 700;
-      color: #0969da;
+      color: var(--primary);
     }
 
     .summary-stat-label {
       font-size: 0.8rem;
-      color: #57606a;
+      color: var(--muted);
     }
 
     .weekly-chart {
@@ -652,16 +798,16 @@ export function generateReportsHtml(reports, statsData = null) {
       vertical-align: middle;
     }
 
-    .badge-success { background: #dafbe1; color: #1a7f37; }
-    .badge-danger  { background: #ffebe9; color: #cf222e; }
-    .badge-warning { background: #fff8c5; color: #9a6700; }
+    .badge-success { background: var(--badge-success-bg); color: var(--badge-success-text); }
+    .badge-danger  { background: var(--badge-danger-bg); color: var(--badge-danger-text); }
+    .badge-warning { background: var(--badge-warning-bg); color: var(--badge-warning-text); }
 
     .sort-btn {
       background: none;
       border: none;
       font: inherit;
       font-weight: 600;
-      color: #24292f;
+      color: var(--text);
       cursor: pointer;
       padding: 0;
       display: inline-flex;
@@ -671,11 +817,11 @@ export function generateReportsHtml(reports, statsData = null) {
     }
     
     .sort-btn:hover {
-      color: #0969da;
+      color: var(--primary);
     }
     
     .sort-btn:focus-visible {
-      outline: 2px solid #0969da;
+      outline: 2px solid var(--primary);
       outline-offset: 2px;
       border-radius: 2px;
     }
@@ -690,7 +836,7 @@ export function generateReportsHtml(reports, statsData = null) {
     }
     
     .table-info {
-      color: #57606a;
+      color: var(--muted);
       font-size: 0.875rem;
       margin-top: 0.75rem;
     }
@@ -704,44 +850,114 @@ export function generateReportsHtml(reports, statsData = null) {
     }
     
     .page-info {
-      color: #57606a;
+      color: var(--muted);
       font-size: 0.875rem;
       margin-right: 0.5rem;
     }
     
     .page-btn {
       padding: 0.375rem 0.75rem;
-      border: 1px solid #d0d7de;
+      border: 1px solid var(--border);
       border-radius: 6px;
-      background: white;
-      color: #0969da;
+      background: var(--container-bg);
+      color: var(--primary);
       cursor: pointer;
       font-size: 0.875rem;
       line-height: 1.4;
     }
     
     .page-btn:hover {
-      background: #f3f4f6;
+      background: var(--hover);
     }
     
     .page-btn:focus-visible {
-      outline: 2px solid #0969da;
+      outline: 2px solid var(--primary);
       outline-offset: 2px;
     }
     
     .page-btn-active {
-      background: #0969da;
-      color: white;
-      border-color: #0969da;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
     }
     
     .page-btn-active:hover {
-      background: #0860ca;
+      background: var(--primary-hover);
     }
     
     .page-ellipsis {
       padding: 0 0.25rem;
-      color: #57606a;
+      color: var(--muted);
+    }
+
+    /* ── Theme preference ─────────────────────────────────────────────── */
+    .theme-preference {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.5rem;
+      margin-left: auto;
+      min-width: 0;
+    }
+
+    .theme-preference label {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .theme-preference select {
+      width: auto;
+      min-height: 2.25rem;
+      padding: 0.35rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--container-bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+      line-height: 1.2;
+    }
+
+    .theme-preference select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .theme-status {
+      flex-basis: 100%;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .theme-status:empty {
+      display: none;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .chart-bar { fill: var(--primary); opacity: 0.8; }
+    .chart-line { stroke: var(--border); }
+    .chart-label { fill: var(--muted); }
+
+    @media (forced-colors: active) {
+      .chart-bar { fill: CanvasText; opacity: 1; }
+      .chart-line { stroke: CanvasText; }
+      .chart-label { fill: CanvasText; }
+      .theme-preference select { color: ButtonText; background-color: ButtonFace; border-color: ButtonText; }
+    }
+
+    @media print {
+      .theme-preference, .skip-link { display: none; }
     }
   </style>
 </head>
@@ -749,11 +965,23 @@ export function generateReportsHtml(reports, statsData = null) {
   <div class="container">
     <header>
       <a class="skip-link" href="#main-content">Skip to main content</a>
-      <nav class="nav" aria-label="Site navigation">
-        <a href="index.html">Submit URLs</a>
-        <a href="reports.html">View Reports</a>
-        <a href="trends.html">Trends</a>
-      </nav>
+      <div class="site-bar">
+        <nav class="nav" aria-label="Site navigation">
+          <a href="index.html">Submit URLs</a>
+          <a href="reports.html">View Reports</a>
+          <a href="trends.html">Trends</a>
+        </nav>
+        <div class="theme-preference">
+          <label for="theme-select">Theme</label>
+          <select id="theme-select" name="theme" aria-describedby="theme-help">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+          <p class="theme-status" id="theme-status" role="status"></p>
+          <p class="visually-hidden" id="theme-help">Saved on this device. System follows your device setting.</p>
+        </div>
+      </div>
     </header>
     
     <main id="main-content">

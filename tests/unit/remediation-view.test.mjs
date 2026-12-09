@@ -67,7 +67,7 @@ test("overview header states the site, target, limitations and real counts", () 
     navEntries: [["#priority-fixes", "Priority fixes"], ["#issues", "All findings"]],
     scanContextHtml: "<span>Desktop</span>",
     modeSummaryHtml: "",
-    themeToggleHtml: "<button id=\"theme-toggle\">Theme</button>"
+    themePreferenceHtml: "<div class=\"theme-preference\"><label for=\"theme-select\">Theme</label></div>"
   }, esc);
 
   assert.match(html, /<h1>Accessibility findings: Test Site<\/h1>/);

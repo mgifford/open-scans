@@ -268,6 +268,26 @@ The report remains a single static HTML file. No client framework, report API
 or extra scan step was added. Generation time is reported for transparency, not
 as a performance claim; single runs vary with machine load.
 
+### Display-preference update (2026-12-09)
+
+The report head now inlines the shared `site-preferences.js` before the
+stylesheet, and the sun/moon button is replaced by a labelled native
+System/Light/Dark select. Re-rendering the same issue #461 fixture:
+
+| Measure | Value |
+| :--- | ---: |
+| HTML bytes | 2,057,864 |
+| Gzipped HTML bytes | 189,298 |
+| DOM elements | 14,016 |
+| Inline JavaScript bytes | 111,562 |
+| Fixture generation time | 91.6 ms (single run; not a controlled benchmark) |
+
+Against the previous fixture at `HEAD` (2,055,109 bytes, 188,439 gzipped,
+14,012 elements, 109,491 inline JavaScript bytes) this is +2,755 bytes
+(+0.13%), +859 gzipped, +4 elements and +2,071 JavaScript bytes. The script
+adds no network request to a report; the home page, reports index and trends
+page load the same 3,214-byte file from the site root.
+
 ## Repair-guidance vertical slices (dialogs and form labels)
 
 The slices connect existing remediation groups to the upstream ACCESSIBILITY.md
@@ -372,10 +392,9 @@ Changes:
 The issue #473 fixture was checked in Chromium at 320px: `scrollWidth ===
 clientWidth`, all secondary sections collapsed by default, and the browser
 validator (filters, downloads, no-JS fallback, axe light/dark, print and forced
-colours) passed. The current issue #461 fixture measures 2,055,109 bytes
-(gzip 187,003), 14,015 elements and a 53.0 ms 5-run median. The HTML is 39,812
-bytes smaller than the guidance-only report despite the new summaries, mainly
-because detail content is unchanged but card markup is tighter.
+colours) passed. At the time of the redesign the issue #461 fixture measured
+2,055,109 bytes (gzip 187,003), 14,015 elements and a 53.0 ms 5-run median; the
+2026-12-09 display-preference update is measured above.
 
 ## Accessibility and verification
 
@@ -437,6 +456,14 @@ Result: **passed**. Evidence:
 - Reflow: `scrollWidth === clientWidth` at 320px.
 - Print: filter bar hidden, 25 groups present.
 - Forced colours: media query active.
+
+The display-preference update was re-validated on 2026-12-09 with the same
+Chromium validator and with `npm run validate:display-preferences`: axe reported
+0 violations in light and dark on the home page, reports index, trends page and
+the issue #461 report; all four surfaces had `scrollWidth === clientWidth` at
+320px; the preference survived a page change, reset to System, followed a live
+OS colour-scheme change and applied without breaking report filters when storage
+was denied.
 
 Fixes made during this pass:
 

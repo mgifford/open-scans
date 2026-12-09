@@ -145,6 +145,9 @@ npm run lint
 npm run run:parse
 npm run run:validate
 npm run run:scan
+
+# Validate the site-wide display preference in a browser
+npm run validate:display-preferences
 ```
 
 ### File Organization
