@@ -2,9 +2,10 @@
 
 **Last updated:** 2026-12-08
 **Open Scans checkpoint:** `34da6d7b` on `main` (PRs #439–#470 merged, plus the
-Phase 1 wrap-up handoff #468). Repair-guidance slices (dialogs, form labels) are
-on `feat/repair-guidance-forms`, stacked on `feat/repair-guidance-dialog`, which
-is stacked on `feat/report-browser-validation`. Phase 3a–3c are
+Phase 1 wrap-up handoff #468). Action-first report IA is on
+`feat/report-action-first-ia`, stacked on `feat/repair-guidance-dialog`
+(dialogs + form labels), which is stacked on `feat/report-browser-validation`.
+Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
 assisted rerun. The collector cap is 100 pages. Archive stage 1 and the compact report
 profile are merged; full evidence is an explicit opt-in. The workflow repair for compact
@@ -42,6 +43,36 @@ schemas or tests.
 
 ---
 
+### 2026-12-09 (report IA): action-first revision
+
+- Branch `feat/report-action-first-ia`, stacked on
+  `feat/repair-guidance-dialog`; PR pending. Main is `34da6d7b`.
+- Review of issue #473 found axe common issues and priority actions buried
+  behind the backlog and verbose cards. New order: overview -> compact priority
+  fixes -> Most common issues (axe) -> Pages to check first -> shared fixes
+  (collapsed) -> native findings (engine accordions collapsed) -> remediation
+  backlog (collapsed) -> beyond AA (collapsed) -> changes -> human assessment ->
+  supporting evidence.
+- Priority cards show action title, page count, reporting engines and direct
+  evidence/issue links; impact, reasons, guidance and member evidence are in one
+  disclosure. Added concise titles for `meta-viewport` ("Allow text zooming")
+  and other common axe rules.
+- Most common issues table: top six axe rules by pages, counts/severity and
+  evidence links. Pages table: top five reliable pages with direct external
+  links for independent validation. Old engine headings renamed "All … findings".
+- Secondary sections are native `<details>`; deep links open them. The manual
+  assessment notice moved lower. Copy-failure details no longer emit the empty
+  "Expected Behaviour" placeholder. Page titles are decoded/normalized.
+- Issue #461: HTML 2,055,109 bytes (gzip 187,003), 14,015 elements, 5-run
+  median 53.0 ms. Issue #473 Chromium check: 320px reflow 320/320; all secondary
+  sections collapsed; browser validator passes.
+- Tests: 236 report-related (235 pass, 1 skipped); lint, catalogue and browser
+  validation pass.
+- Not verified: actual screen reader, Firefox/WebKit, task usability. The
+  action-first structure still needs human developer review.
+
+---
+
 ### 2026-12-08 (repair guidance): dialog and form-label slices
 
 - Branch `feat/repair-guidance-forms`, stacked on
@@ -65,11 +96,11 @@ schemas or tests.
 - Report: one “Repair guidance and verification” disclosure on each guided group;
   Markdown issues and the optional JSON backlog `repairGuidance` field carry the
   same data. No second backlog or top-level section.
-- Issue #461: HTML 1,998,969 -> 2,094,921 bytes (+95,952; gzip
-  167,014 -> 186,869); DOM 13,761 -> 13,976; generation 5-run median 36.2 ms.
+- Issue #461: HTML 1,998,969 -> 2,055,109 bytes (+56,140; gzip
+  167,014 -> 187,003); DOM 13,761 -> 14,015; generation 5-run median 53.0 ms.
   0 model calls, 0 additional network requests, 0 additional browser launches,
   0 additional navigations. Snapshot 85,417 bytes, read once.
-- Verified: 235 report-related tests (234 pass, 1 skipped), including canonical
+- Verified: 236 report-related tests (235 pass, 1 skipped), including canonical
   IDs, form/dialog applicability, unknown technology, invalid snapshot,
   provenance/WCAG Spine validation, report integration and export consistency.
   `npm run lint`, `npm run validate:repair-guidance` and the browser validator

@@ -72,7 +72,7 @@ function renderRepairGuidance(group, esc) {
   const technology = guidance.technologyContext || {};
   const options = guidance.repairReferences ?? [];
   const plan = guidance.verificationPlan ?? {};
-  return `<details class="repair-guidance" open>
+  return `<details class="repair-guidance">
     <summary>Repair guidance and verification</summary>
     <p class="repair-source">Canonical reference: <strong>${esc(canonical.patternTitle || canonical.patternId)}</strong>
       → ${esc(canonical.barrierTitle || canonical.barrierId)}
@@ -249,26 +249,34 @@ export function renderPriorityFixes(groups, { totalCount = 0, limit = 5 } = {}, 
       <header class="priority-fix-header">
         <p class="priority-line">${priorityBadge(group, esc)}</p>
         <h3 id="${esc(titleId)}"><a href="#${esc(group.ruleAnchor)}">${esc(group.actionTitle)}</a></h3>
-        <p class="technical-title">${esc(group.technicalTitle)}</p>
-        <p class="group-members">Reported by ${esc(engineList(group))} · ${ (group.members ?? []).length } native rule${(group.members ?? []).length === 1 ? "" : "s"}</p>
+        <p class="priority-lead">${esc(pageCountText(group))} · Reported by ${esc(engineList(group))}</p>
+        <p class="priority-actions">
+          <a href="#${esc(group.ruleAnchor)}">Open evidence and affected pages</a>
+          <span aria-hidden="true">·</span>
+          <a href="#${esc(group.id)}">Issue template</a>
+        </p>
       </header>
-      <p class="user-impact">${esc(group.userImpact.description)}</p>
+      <details class="priority-more">
+        <summary>Details, user impact and verification</summary>
+        <p class="technical-title">${esc(group.technicalTitle)}</p>
+        <p class="user-impact">${esc(group.userImpact.description)}</p>
 ${renderRepairGuidance(group, esc)}
-      <dl class="finding-summary">
-        <div><dt>Affected pages</dt><dd>${esc(pageCountText(group))}</dd></div>
-        <div><dt>Primary responsibility</dt><dd>${esc(rolesText(group))}</dd></div>
-        <div><dt>Standard</dt><dd>${esc(wcagText(group))}</dd></div>
-        <div><dt>Shared fix</dt><dd>${esc(sharedText(group))}</dd></div>
-      </dl>
-      <p class="priority-reasons"><strong>Why this priority:</strong> ${esc(group.priority.reasons.join("; "))}.</p>
-      <details class="fix-guidance">
-        <summary>Recommended fix and verification</summary>
-        <p>${esc(group.remediation.recommendation)}</p>
-        <p class="data-note">Generic rule guidance; adapt it to the implementation and verify it in context.</p>
-        ${group.remediation.verificationSteps.length ? `<h4>Verify the fix</h4><ol>${group.remediation.verificationSteps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol>` : ""}
+        <dl class="finding-summary">
+          <div><dt>Affected pages</dt><dd>${esc(pageCountText(group))}</dd></div>
+          <div><dt>Primary responsibility</dt><dd>${esc(rolesText(group))}</dd></div>
+          <div><dt>Standard</dt><dd>${esc(wcagText(group))}</dd></div>
+          <div><dt>Shared fix</dt><dd>${esc(sharedText(group))}</dd></div>
+        </dl>
+        <p class="priority-reasons"><strong>Why this priority:</strong> ${esc(group.priority.reasons.join("; "))}.</p>
+        <details class="fix-guidance">
+          <summary>Recommended fix and verification</summary>
+          <p>${esc(group.remediation.recommendation)}</p>
+          <p class="data-note">Generic rule guidance; adapt it to the implementation and verify it in context.</p>
+          ${group.remediation.verificationSteps.length ? `<h4>Verify the fix</h4><ol>${group.remediation.verificationSteps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol>` : ""}
+        </details>
+        ${renderMemberEvidence(group, esc)}
+        <p class="finding-actions"><a href="#${esc(group.ruleAnchor)}">Supporting evidence for this finding</a> · <a href="#${esc(group.id)}">Permalink and issue template</a></p>
       </details>
-      ${renderMemberEvidence(group, esc)}
-      <p class="finding-actions"><a href="#${esc(group.ruleAnchor)}">Supporting evidence for this finding</a> · <a href="#${esc(group.id)}">Permalink and issue template</a></p>
     </article>`;
   }).join("\n");
 
@@ -278,8 +286,8 @@ ${renderRepairGuidance(group, esc)}
       <a href="#priority-fixes" class="anchor-link" aria-label="Link to Priority fixes section"><span aria-hidden="true">#</span></a>
     </h2>
     <p class="section-intro">
-      The first ${groups.length} of ${totalCount} actionable remediation groups, ordered by a
-      provisional priority model. This is a starting point, not a conformance verdict.
+      The first ${groups.length} of ${totalCount} actionable groups. Start with the evidence link
+      for each; details are available but not required to begin.
     </p>
     ${items}
     <p class="finding-actions"><a href="#remediation-backlog">See all ${totalCount} actionable remediation groups</a>. Native evidence, including findings from unreliable pages, remains in All findings.</p>
@@ -336,18 +344,17 @@ export function renderSharedFixes(groups, { limit = 5, hasPatternInventory = fal
     <p><a href="#${esc(group.ruleAnchor)}">See representative evidence</a> · <a href="#${esc(group.id)}">Open issue template</a></p>
   </article>`).join("\n");
 
-  return `<section id="shared-fixes" class="remediation-workspace" aria-labelledby="shared-fixes-heading">
-    <h2 id="shared-fixes-heading" class="section-heading" tabindex="-1">
-      Fix once, improve many pages
-      <a href="#shared-fixes" class="anchor-link" aria-label="Link to Shared component fixes section"><span aria-hidden="true">#</span></a>
-    </h2>
+  return `<details id="shared-fixes" class="remediation-workspace secondary-section">
+    <summary class="secondary-summary">
+      <h2 id="shared-fixes-heading" class="section-heading" tabindex="-1">Fix once, improve many pages <span class="secondary-count">${groups.length} opportunit${groups.length === 1 ? "y" : "ies"}</span></h2>
+    </summary>
     <p class="section-intro">
-      These are hypotheses from repeated native findings across distinct pages, not verified
-      common source-code defects. Use them to decide what to investigate together.
+      Hypotheses from repeated native findings across distinct pages, not verified common
+      source-code defects. Investigate these together when the evidence supports it.
     </p>
     ${items}
     ${inventoryLink}
-  </section>`;
+  </details>`;
 }
 
 /**
@@ -370,17 +377,16 @@ export function renderBeyondAa(groups, { limit = 5 } = {}, esc) {
     <p>${esc(group.userImpact.description)}</p>
   </article>`).join("\n");
 
-  return `<section id="improvements" class="remediation-workspace" aria-labelledby="improvements-heading">
-    <h2 id="improvements-heading" class="section-heading" tabindex="-1">
-      Beyond WCAG 2.2 AA
-      <a href="#improvements" class="anchor-link" aria-label="Link to Beyond AA section"><span aria-hidden="true">#</span></a>
-    </h2>
+  return `<details id="improvements" class="remediation-workspace secondary-section">
+    <summary class="secondary-summary">
+      <h2 id="improvements-heading" class="section-heading" tabindex="-1">Beyond WCAG 2.2 AA <span class="secondary-count">${groups.length} opportunit${groups.length === 1 ? "y" : "ies"}</span></h2>
+    </summary>
     <p class="section-intro">
       High-impact AAA and best-practice opportunities. These are not AA conformance failures;
       automated evidence cannot establish that an AAA criterion is met or failed in general.
     </p>
     ${items}
-  </section>`;
+  </details>`;
 }
 
 /**
@@ -521,19 +527,18 @@ export function renderRemediationBacklog(groups, { reportMeta = {}, downloads = 
     <noscript><p class="data-note">The all-issues bundle needs JavaScript. Each group's Markdown download works without it.</p></noscript>
   </div>`;
 
-  return `<section id="remediation-backlog" class="remediation-workspace" aria-labelledby="remediation-backlog-heading">
-    <h2 id="remediation-backlog-heading" class="section-heading" tabindex="-1">
-      Remediation backlog
-      <a href="#remediation-backlog" class="anchor-link" aria-label="Link to Remediation backlog section"><span aria-hidden="true">#</span></a>
-    </h2>
+  return `<details id="remediation-backlog" class="remediation-workspace secondary-section">
+    <summary class="secondary-summary">
+      <h2 id="remediation-backlog-heading" class="section-heading" tabindex="-1">Remediation backlog <span class="secondary-count">${groups.length} groups</span></h2>
+    </summary>
     <p class="section-intro">
-      One row per semantic remediation group. Filter by responsibility, priority, WCAG level, shared-fix signal or affected page;
-      copy a Markdown issue or download the backlog as JSON or Markdown. The filter controls require JavaScript; the full list is always available.
+      Secondary reference: one row per semantic remediation group. Filter, copy a Markdown issue,
+      or download the backlog. Native evidence remains the source of truth.
     </p>
     ${downloadLinks}
     ${renderBacklogFilters(groups, esc)}
     <div id="remediation-backlog-list">
       ${cards}
     </div>
-  </section>`;
+  </details>`;
 }

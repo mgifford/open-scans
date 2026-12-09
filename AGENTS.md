@@ -115,6 +115,12 @@ When changing `scanner/interactive-report.mjs`, `scanner/remediation-view.mjs`,
     network during report generation. Keep technology identity, version and
     component ownership separate; unknown stays unknown. A verification plan is
     planned, not executed, until evidence is recorded.
+13. **Put action before detail.** Priority fixes, common issues and pages to
+    check belong near the top; shared components, the remediation backlog,
+    beyond-AA opportunities and native engine detail are secondary disclosures.
+    Keep one canonical place for each count, avoid repeated narrative, and never
+    emit empty template placeholders. Validate the resulting 320px reflow and
+    deep-link behaviour.
 
 ### Security Best Practices (Public Data)
 

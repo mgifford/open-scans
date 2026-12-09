@@ -1,6 +1,6 @@
 # Report information architecture: remediation first
 
-**Status:** Phase 1 merged in `c5452d80` (#467); Phase 2 merged in `69b321ba` (#469); Phase 4 merged in `1eabca3e` (#470); browser validation and repair-guidance slices (dialogs, form labels) are on `feat/repair-guidance-forms` (stacked on `feat/repair-guidance-dialog`, which is stacked on `feat/report-browser-validation`).
+**Status:** Phase 1 merged in `c5452d80` (#467); Phase 2 merged in `69b321ba` (#469); Phase 4 merged in `1eabca3e` (#470); browser validation (#471), repair-guidance slices (#472), and the action-first IA revision (#473) are open in a stack. Current work is on `feat/report-action-first-ia`, stacked on `feat/repair-guidance-dialog`, which is stacked on `feat/report-browser-validation`.
 **Fixture:** issue #461, Maryland Department of Health, scan `2026-12-07T17-54-56-766Z`.
 
 This document records the current report architecture, the Phase 1 redesign, the
@@ -258,11 +258,11 @@ The fixture rebuilds the page counts that the compact `report.json` loses when
 
 | Measure | Before | After | Change |
 | :--- | ---: | ---: | ---: |
-| HTML bytes | 1,493,195 | 2,094,921 | +601,726 (+40.30%) |
-| Gzipped HTML bytes | 124,822 | 186,869 | +62,047 (+49.71%) |
-| DOM elements | 12,665 | 13,976 | +1,311 (+10.35%) |
+| HTML bytes | 1,493,195 | 2,055,109 | +561,914 (+37.63%) |
+| Gzipped HTML bytes | 124,822 | 187,003 | +62,181 (+49.82%) |
+| DOM elements | 12,665 | 14,015 | +1,350 (+10.66%) |
 | Inline JavaScript bytes | 109,022 | 113,827 | +4,805 (+4.41%) |
-| Fixture generation time (5-run median) | 86.7 ms (single run) | 36.2 ms | not a controlled benchmark |
+| Fixture generation time (5-run median) | 86.7 ms (single run) | 53.0 ms | not a controlled benchmark |
 
 The report remains a single static HTML file. No client framework, report API
 or extra scan step was added. Generation time is reported for transparency, not
@@ -331,6 +331,52 @@ requests, 0 additional browser launches and 0 additional navigations**; the
 
 The contract is in [REPAIR-GUIDANCE.md](./REPAIR-GUIDANCE.md).
 
+## Action-first IA revision (2026-12-09)
+
+Review of issue #473 (`https://www.toronto.ca/`) found that the important axe
+issues and priority actions were buried behind a long backlog and verbose
+priority cards. The revision changes the reading order and disclosure:
+
+1. overview;
+2. compact priority fixes with direct evidence links;
+3. **Most common issues (axe)** summary;
+4. **Pages to check first** summary;
+5. “Fix once” hypotheses (collapsed);
+6. native findings by engine (engine accordions collapsed);
+7. remediation backlog (collapsed secondary reference);
+8. beyond-AA opportunities (collapsed);
+9. changes and progress;
+10. human assessment;
+11. supporting evidence.
+
+Changes:
+
+- Priority cards now show the action title, page count, reporting engines and
+  direct “Open evidence and affected pages”/“Issue template” links. Impact,
+  standards, reasons, guidance and member evidence are inside one disclosure.
+- New concise action titles cover common axe rules such as `meta-viewport`
+  (“Allow text zooming”) and `html-has-lang` (“Set the page language”).
+- **Most common issues (axe)** lists the top six axe rules by affected pages,
+  with counts, severity and rule-evidence links. The old per-engine headings are
+  renamed “All … findings” to avoid duplicate titles.
+- **Pages to check first** lists the top five reliable pages by axe count, with
+  page titles, URLs, totals and direct links for validation with another tool
+  or assistive technology.
+- Shared fixes, backlog and beyond-AA sections are native `<details>`
+  disclosures. Deep links open them; without JavaScript they remain operable.
+- The missing-manual-assessment notice moved from the top to the human
+  assessment section.
+- Copy-failure details no longer emit an empty “Expected Behaviour” placeholder.
+- Page titles are decoded and whitespace-normalized before display.
+
+The issue #473 fixture was checked in Chromium at 320px: `scrollWidth ===
+clientWidth`, all secondary sections collapsed by default, and the browser
+validator (filters, downloads, no-JS fallback, axe light/dark, print and forced
+colours) passed. The current issue #461 fixture measures 2,055,109 bytes
+(gzip 187,003), 14,015 elements and a 53.0 ms 5-run median. The HTML is 39,812
+bytes smaller than the guidance-only report despite the new summaries, mainly
+because detail content is unchanged but card markup is tighter.
+
 ## Accessibility and verification
 
 Added tests:
@@ -354,7 +400,7 @@ Added tests:
 - `tests/unit/interactive-report.test.mjs` — updated section-order and anchor
   expectations.
 
-The report-related suite passed locally: **235 tests, 234 pass, 1 skipped**
+The report-related suite passed locally: **236 tests, 235 pass, 1 skipped**
 across the interactive report, assessment report, correlation report, index
 generator, repair-guidance and technology-context test files. `actionlint` was used for the workflow changes in the
 preceding queue PR; the report change does not alter workflows or scan behavior.
