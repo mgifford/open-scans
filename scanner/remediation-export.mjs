@@ -49,6 +49,52 @@ function memberLines(group) {
   ));
 }
 
+function repairGuidanceLines(group) {
+  const guidance = group.repairGuidance;
+  if (!guidance) return [];
+  if (guidance.status !== "matched") {
+    return [
+      "## Repair guidance",
+      "",
+      `Status: ${guidance.status}.`,
+      guidance.reason || "No canonical repair reference was resolved for this group.",
+      "",
+      "No repair recommendation is asserted."
+    ];
+  }
+  const canonical = guidance.canonicalReference || {};
+  const technology = guidance.technologyContext || {};
+  const lines = [
+    "## Repair guidance",
+    "",
+    `Canonical reference: ${canonical.patternTitle || canonical.patternId} -> ${canonical.barrierTitle || canonical.barrierId}.`,
+    ...((guidance.canonicalRequirements?.wcag ?? []).length
+      ? [`Canonical pattern requirements: ${guidance.canonicalRequirements.wcag.map((item) => `WCAG ${item.id} (${item.relationship || "related"})`).join(", ")}.`, guidance.canonicalRequirements.note]
+      : []),
+    `Source: ${canonical.source || "ACCESSIBILITY.md"}, catalogue ${canonical.catalogueVersion || "unknown"}, commit ${String(canonical.sourceCommit || "").slice(0, 8)}; licence ${canonical.licence || "see source"}.`,
+    `Technology context: ${guidance.technologyLabel || "Unknown"}; identity ${technology.identityStatus || "unknown"}; version ${technology.versionStatus || "unknown"}; component ownership ${technology.componentOwnershipStatus || "unknown"}.`,
+    "",
+    "Repair options:"
+  ];
+  for (const option of guidance.repairReferences ?? []) {
+    lines.push(`- **${option.title}** (${option.applicability}; ${option.strategy || "strategy unknown"}).`);
+    if (option.summary) lines.push(indentBlock(option.summary.trim()));
+    if (option.applicabilityReason) lines.push(`  Applicability: ${option.applicabilityReason}`);
+    for (const item of option.guidance ?? []) lines.push(`  - ${item}`);
+    if ((option.limitations ?? []).length) lines.push(`  Limitations: ${option.limitations.join(" ")}`);
+  }
+  const plan = guidance.verificationPlan ?? {};
+  lines.push("", "Verification plan (planned, not executed):");
+  if ((plan.automated ?? []).length) lines.push(`- Automated: ${plan.automated.map((item) => `${item.engine} ${item.ruleId}`).join("; ")}.`);
+  for (const item of plan.behavioral ?? []) lines.push(`- Interaction: ${item}`);
+  for (const item of plan.manual ?? []) lines.push(`- Manual: ${item}`);
+  for (const item of plan.assistiveTechnology ?? []) lines.push(`- Assistive technology: ${item}`);
+  lines.push("- Record human outcomes in the report's manual assessment workspace; no outcome is prefilled.");
+  if ((guidance.missingContext ?? []).length) lines.push("", `Missing context: ${guidance.missingContext.join(", ")}.`);
+  if ((guidance.limitations ?? []).length) lines.push("", `Limitations: ${guidance.limitations.join(" ")}`);
+  return lines;
+}
+
 /**
  * @param {object} group
  * @param {{issueNumber?: string|number, issueUrl?: string, scanTitle?: string, scannedAt?: string, targetLabel?: string}} reportMeta
@@ -77,6 +123,7 @@ export function renderIssueMarkdown(group, reportMeta = {}) {
     `- Priority model: ${priority.modelVersion ?? "unknown"} (${priority.status ?? "provisional"}); grouping model: ${group.groupingVersion ?? "unknown"}.`
   ].filter(Boolean);
 
+  const guidanceLines = repairGuidanceLines(group);
   const exampleLines = [];
   for (const example of examples) {
     if (!example) continue;
@@ -125,6 +172,8 @@ export function renderIssueMarkdown(group, reportMeta = {}) {
     "",
     "Generic rule guidance; the report does not know your source implementation.",
     "",
+    ...guidanceLines,
+    ...(guidanceLines.length ? [""] : []),
     "## Acceptance criteria",
     "",
     ...(steps.length ? steps.map((step) => `- [ ] ${step}`) : ["- [ ] Apply a context-appropriate fix.", "- [ ] Re-run the applicable automated check.", "- [ ] Verify with keyboard and assistive technology."]),
@@ -167,6 +216,7 @@ export function buildRemediationBacklog(groups = [], reportMeta = {}, { generate
       scope: group.scope,
       sharedFix: group.sharedFix,
       remediation: group.remediation,
+      repairGuidance: group.repairGuidance ?? null,
       members: group.members,
       evidenceRefs: group.evidenceRefs
     }))
