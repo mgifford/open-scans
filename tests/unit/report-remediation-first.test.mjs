@@ -160,3 +160,31 @@ test("the report does not invent an accessibility score or compliance percentage
   const html = generateInteractiveHtml(makeSummary());
   assert.doesNotMatch(html, /accessibility score|compliance percentage|passed WCAG|conformance percentage/i);
 });
+
+test("remediation backlog provides filters, exports and stable group anchors", () => {
+  const html = generateInteractiveHtml(makeSummary());
+  assert.match(html, /id="remediation-backlog"/);
+  assert.match(html, /id="remediation-filters"/);
+  assert.match(html, /id="filter-responsibility"/);
+  assert.match(html, /id="filter-priority"/);
+  assert.match(html, /id="filter-wcag-level"/);
+  assert.match(html, /id="filter-shared"/);
+  assert.match(html, /id="filter-page"/);
+  assert.match(html, /Download remediation backlog \(JSON\)/);
+  assert.match(html, /id="download-all-issues"/);
+  assert.match(html, /data-copy-target="issue-md-/);
+  assert.match(html, /href="#remediation-backlog"/);
+  assert.match(html, /remediation-[a-z0-9-]+/);
+});
+
+test("all inline report scripts parse without syntax errors", () => {
+  const html = generateInteractiveHtml(makeSummary());
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter(([, attrs]) => !/\bsrc\s*=/.test(attrs) && !/type="application\/json"/.test(attrs))
+    .map(([, , body]) => body)
+    .filter((body) => body.trim());
+  assert.ok(scripts.length > 0);
+  for (const script of scripts) {
+    assert.doesNotThrow(() => new Function(script), "inline script should parse");
+  }
+});
