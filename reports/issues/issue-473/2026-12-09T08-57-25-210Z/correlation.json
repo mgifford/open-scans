@@ -1,0 +1,1795 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2026-12-09T08:48:51.029Z",
+  "issueNumber": 473,
+  "scanTitle": "https://www.toronto.ca/",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 2582,
+    "repeatedObservations": 0,
+    "correlatedObservations": 8,
+    "singleEngineObservations": 43,
+    "insufficientEvidenceObservations": 2531,
+    "notComparableObservations": 0,
+    "correlatedIssues": 4,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 4,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 43,
+    "relatedFindings": 0,
+    "targetDisagreements": 0
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 2582,
+    "rawObservations": 2582,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [
+    {
+      "url": "https://www.toronto.ca/home/311-toronto-at-your-service/",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:c5484800467bc154742e7313a9fa67360fd9c0f57029201a26da8bd5e20612e6:/html[1]/body[1]/section[1]/div[1]/div[4]/div[1]/div[1]/div[2]/button[1]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4eaf6aea68a2c433c71a03934fe795b629b938a4bb9aec0dfa5e71dd6516a41a",
+        "4f2e0fb6277d195d65e022705eac826fdacc4f251279743149d735a6132688f1"
+      ],
+      "observations": [
+        {
+          "observationId": "4eaf6aea68a2c433c71a03934fe795b629b938a4bb9aec0dfa5e71dd6516a41a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label-content-name-mismatch",
+          "nativeLocator": "#open-chat",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/1"
+        },
+        {
+          "observationId": "4f2e0fb6277d195d65e022705eac826fdacc4f251279743149d735a6132688f1",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r14",
+          "nativeLocator": "/html[1]/body[1]/section[1]/div[1]/div[4]/div[1]/div[1]/div[2]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/30"
+        }
+      ],
+      "correlatedIssueId": "072cddd92de874cd162b0158ec9a7bb0258d5190d403600e877fa2d21158df47",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://www.toronto.ca/home/311-toronto-at-your-service/",
+      "family": "act:b4f0c3",
+      "familyLabel": "ACT b4f0c3",
+      "targetId": "dom:v1:c5484800467bc154742e7313a9fa67360fd9c0f57029201a26da8bd5e20612e6:/html[1]/body[1]/meta[1]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "b4f0c3"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0724842c625a64b0e9940a7bc1026e8940e9b4517ad0fabdaa55eb6e8eeb895f",
+        "ccad7e5fb0880f547c8ec48173b330ea3c391474af4082bf091bbaa489bea459"
+      ],
+      "observations": [
+        {
+          "observationId": "0724842c625a64b0e9940a7bc1026e8940e9b4517ad0fabdaa55eb6e8eeb895f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-viewport",
+          "nativeLocator": "body > meta[name=\"viewport\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/2"
+        },
+        {
+          "observationId": "ccad7e5fb0880f547c8ec48173b330ea3c391474af4082bf091bbaa489bea459",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r47",
+          "nativeLocator": "/html[1]/body[1]/meta[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/31"
+        }
+      ],
+      "correlatedIssueId": "0a694315f4ddccd9f9eca64fda555ad80e5a4065d733c46977f5cb4e5ecc0a49",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://www.toronto.ca/home/translate/",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:c026ae23f833fb71903599280874d8b2ab9858c85dd4a845ecad619ecdc68343:/html[1]/body[1]/section[1]/div[1]/div[4]/div[1]/div[1]/select[1]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0f17b10068901f93250717e97e55badb1afde653c10bf9b9b0364a8912abba8c",
+        "303ecef149a82b24c13401b2432179f647572902b08ab3bfba5963afedc1ce55"
+      ],
+      "observations": [
+        {
+          "observationId": "0f17b10068901f93250717e97e55badb1afde653c10bf9b9b0364a8912abba8c",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/section[1]/div[1]/div[4]/div[1]/div[1]/select[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/44/alfa/failures/30"
+        },
+        {
+          "observationId": "303ecef149a82b24c13401b2432179f647572902b08ab3bfba5963afedc1ce55",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "select-name",
+          "nativeLocator": "#tl",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/44/axe/failures/2"
+        }
+      ],
+      "correlatedIssueId": "af1cf419814b3059e344d67bdda13d9793a4726e7fe43c9a7e61d85d21aa177e",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://www.toronto.ca/sitemap.html",
+      "family": "act:b5c3f8",
+      "familyLabel": "ACT b5c3f8",
+      "targetId": "dom:v1:89fb5e092417cd03b0c3c3843fdfc1a4f7e7fef7d8f7577313990bcf6170d14e:/html[1]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "b5c3f8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "65e2df140f59c2acd2e93f8862a3db4c031e776842c400dc5f4507ee1f3e321b",
+        "d2348c4ad31ed33b90b9da58092ea2587afbc23c789221adb642a5f6bd2c5b75"
+      ],
+      "observations": [
+        {
+          "observationId": "65e2df140f59c2acd2e93f8862a3db4c031e776842c400dc5f4507ee1f3e321b",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r4",
+          "nativeLocator": "/html[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/alfa/failures/0"
+        },
+        {
+          "observationId": "d2348c4ad31ed33b90b9da58092ea2587afbc23c789221adb642a5f6bd2c5b75",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "html-has-lang",
+          "nativeLocator": "html",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/axe/failures/6"
+        }
+      ],
+      "correlatedIssueId": "4320068c8d782f7b25d77627aadfcd03ebfccc35f13a6764bd111fb2ebf83c86",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    }
+  ],
+  "singles": [
+    {
+      "url": "https://www.toronto.ca/services-payments/property-taxes-utilities/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:3f683fa146d5e5597d3b71ff9a7f5e14d5540c464d5a1a34acf0696a22b8b3a0:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0156cf2f2f40e4044c0e0fa9a3de0f4f9aac17f78da1cf166ec66494de988923"
+      ],
+      "observations": [
+        {
+          "observationId": "0156cf2f2f40e4044c0e0fa9a3de0f4f9aac17f78da1cf166ec66494de988923",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/alfa/failures/65"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/community-people/get-involved/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:fd95c22f717ae863f26739020e2dfbd09b9becd27029d0fcb9840a8bf25dbc7e:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "052b45eb19be20b526ec0bc2d9b012321088a8c0de80687e81423e26e5030325"
+      ],
+      "observations": [
+        {
+          "observationId": "052b45eb19be20b526ec0bc2d9b012321088a8c0de80687e81423e26e5030325",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/23/alfa/failures/52"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/explore-enjoy/history-art-culture/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:029b4785d345c00447f121368fb4a18d8738116eabc36683712e98e0a639fa98:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "073847d6a8ff917822098e3918371d4da8766202ef37322583e9e0d930fe723a"
+      ],
+      "observations": [
+        {
+          "observationId": "073847d6a8ff917822098e3918371d4da8766202ef37322583e9e0d930fe723a",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/33/alfa/failures/54"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:44a8b6a2334c4c2f5453626176d661c7ca8c81e7427ae4ba86f1a307b1926541:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "08da1db60335509f33273e3370a1eb98b1e0329fdfdf6fbf618c91790950e339"
+      ],
+      "observations": [
+        {
+          "observationId": "08da1db60335509f33273e3370a1eb98b1e0329fdfdf6fbf618c91790950e339",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/6/alfa/failures/40"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/city-government/accountability-operations-customer-service/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:5ef87322d6f6688ee82d5ca82d3387e8f879afd4416aea154310f05a8de0370a:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0b4e5da5b762ad8cd6e58327a1947ea3abb8c0bd6b137a67cf7ecd7b7c1b6fa6"
+      ],
+      "observations": [
+        {
+          "observationId": "0b4e5da5b762ad8cd6e58327a1947ea3abb8c0bd6b137a67cf7ecd7b7c1b6fa6",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/37/alfa/failures/38"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/business-economy/business-improvement-areas/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:ba0a92372f4c522b1bb8949109e586600954e3600db38d8059a96377f57632cb:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0b624205185c88c4939b38cd8db88ff67694dc9b30c18f78d2875d489a96d17b"
+      ],
+      "observations": [
+        {
+          "observationId": "0b624205185c88c4939b38cd8db88ff67694dc9b30c18f78d2875d489a96d17b",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/48/alfa/failures/46"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/home/copyright-information/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:dce1b9a80c577361d03dfb6177e4307c934b36a407cdaebd5635679ab7197271:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1dc5ba7b92bb767f13e2dab1f6b66df440427628ab18615c5a09672b63f04610"
+      ],
+      "observations": [
+        {
+          "observationId": "1dc5ba7b92bb767f13e2dab1f6b66df440427628ab18615c5a09672b63f04610",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/45/alfa/failures/26"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/business-economy/grow-invest-trade/consultations-engagement/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:ec26b7e0c45433cc98d35feea5b167d87e934e81213825acd0fae4e96586e170:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2050e9ba502442e9e35335191ace6dc8235ec07de2f35f08f5b9d1b161a0e19c"
+      ],
+      "observations": [
+        {
+          "observationId": "2050e9ba502442e9e35335191ace6dc8235ec07de2f35f08f5b9d1b161a0e19c",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/47/alfa/failures/46"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/explore-enjoy/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:b9d1d64a97e09f03a94298cde0f9686f9b029e6e56ace4c603c3143676bda279:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2578ba25ccca6191adc1ce1925fd68be52ddbfa1517cf45040c0b46fb96d144d"
+      ],
+      "observations": [
+        {
+          "observationId": "2578ba25ccca6191adc1ce1925fd68be52ddbfa1517cf45040c0b46fb96d144d",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/alfa/failures/40"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/building-construction/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:4cebbaf49c14331cc2012523a2e42033f016f30aa1492f1e58bfad9d3775338a:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "29648fbd314d673b5fcb5da6518780fff5eb8358c3a60a978de8980334f9b222"
+      ],
+      "observations": [
+        {
+          "observationId": "29648fbd314d673b5fcb5da6518780fff5eb8358c3a60a978de8980334f9b222",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/11/alfa/failures/51"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/recycling-organics-garbage/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:a9fc3f175c8266cb6393a31000f393fc23e0b301ab6d690a0891df96e7e390d3:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3982ace5dcf93832bf4d8f3f327f4e514d9633fea7ac99156740c29f759111e3"
+      ],
+      "observations": [
+        {
+          "observationId": "3982ace5dcf93832bf4d8f3f327f4e514d9633fea7ac99156740c29f759111e3",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/16/alfa/failures/59"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/city-government/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:ad63c5c55e7c91620dbb70dcceb8db60b1f5d9400639dd484963120041bb8d0d:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3ed7498f53496d8f2b3cc71a10a88a0c1d16f0a5488b512226d23c6fc30a8bee"
+      ],
+      "observations": [
+        {
+          "observationId": "3ed7498f53496d8f2b3cc71a10a88a0c1d16f0a5488b512226d23c6fc30a8bee",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/10/alfa/failures/39"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/permits-licences-bylaws/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:4dae809c395aa849fbe7e5769885bbe2f49f8f69f46428a6f636ccca846e2f97:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4ee79d15788e4f3cb1f94a65a253ee4589f9c9499958e63eeb41131aee57d45a"
+      ],
+      "observations": [
+        {
+          "observationId": "4ee79d15788e4f3cb1f94a65a253ee4589f9c9499958e63eeb41131aee57d45a",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/14/alfa/failures/57"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/city-government/accessibility-human-rights/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:56b2d2415832d62b791ed794641d0c374c99b35d454bc58fae41a2dda8c190ee:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6300af3c005dffe157f76799ca6cd196c4f36d0413119646c87e9464d4c369a7"
+      ],
+      "observations": [
+        {
+          "observationId": "6300af3c005dffe157f76799ca6cd196c4f36d0413119646c87e9464d4c369a7",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/36/alfa/failures/43"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/community-people/animals-pets/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:8ef689447dcb1723097ec67ecb14c12674412ae4ceeda00a838a57edf0798ab2:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "63dbaa172282ddcbe4c9799b6528e6a8aae03ce6d8ac9aaa2efc87f5025fd963"
+      ],
+      "observations": [
+        {
+          "observationId": "63dbaa172282ddcbe4c9799b6528e6a8aae03ce6d8ac9aaa2efc87f5025fd963",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/20/alfa/failures/47"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/community-people/public-safety-alerts/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:ac94cc71c0f2c5896968f109d711d65fe4ab5f20f20298e4c56a3a994768c35b:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "668a6c805fae9094f91119191918e49085140d896e8a3ff431bea47622c1988e"
+      ],
+      "observations": [
+        {
+          "observationId": "668a6c805fae9094f91119191918e49085140d896e8a3ff431bea47622c1988e",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/26/alfa/failures/49"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/grants-incentives-rebates/",
+      "family": "act:d0f69e",
+      "familyLabel": "ACT d0f69e",
+      "targetId": "dom:v1:96cd6df0cc4cc809bf0940cdc71363361ac61837cecbd875dd88f681f965331d:/html[1]/body[1]/section[1]/div[1]/div[4]/div[1]/div[2]/div[3]/div[2]/div[1]/table[1]/thead[1]/tr[1]/th[3]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "d0f69e"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "68deaf5cf55f95266e17036f7ea22dda22fb50dd63ae4a14f879fe2b643dd670"
+      ],
+      "observations": [
+        {
+          "observationId": "68deaf5cf55f95266e17036f7ea22dda22fb50dd63ae4a14f879fe2b643dd670",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r46",
+          "nativeLocator": "/html[1]/body[1]/section[1]/div[1]/div[4]/div[1]/div[2]/div[3]/div[2]/div[1]/table[1]/thead[1]/tr[1]/th[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/13/alfa/failures/29"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/community-people/employment-social-support/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:9cb6fff0d4378bca955b8ba7a4ec72a41d6e07ff1f11d0ed88bb13c2af89fe88:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "69c1a23d9f18c87b1f1d4dd37e9612e4bb435ff21cb66a2d5ad0e079265cd216"
+      ],
+      "observations": [
+        {
+          "observationId": "69c1a23d9f18c87b1f1d4dd37e9612e4bb435ff21cb66a2d5ad0e079265cd216",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/22/alfa/failures/46"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/city-government/awards-tributes/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:1c4533e14b5f34885748d0482b1374f43b29ee4e8133293ab43b5120df8ab83b:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6d26c03037e7cb733a234f681bcfb0c9f949c7748d20cbb4702aa787f379e570"
+      ],
+      "observations": [
+        {
+          "observationId": "6d26c03037e7cb733a234f681bcfb0c9f949c7748d20cbb4702aa787f379e570",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/38/alfa/failures/39"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/community-people/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:b92bad930907b69f606e446906f7ef289405c96b178cc928c0762c1000377255:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6e810c59b2c81ce98e68a24b51792edb4be60ce3ef2f46370bc2a7faef0215e3"
+      ],
+      "observations": [
+        {
+          "observationId": "6e810c59b2c81ce98e68a24b51792edb4be60ce3ef2f46370bc2a7faef0215e3",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/40"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/home/contact-us/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:e498d44ad149c5b8cd4d1aee24721447ca33510e31db8516721a48c075680e2e:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "70514df6dfde0f5936fb156b07b7f5e5fca39fe8ace8c6c4f5b402b78688a8a0"
+      ],
+      "observations": [
+        {
+          "observationId": "70514df6dfde0f5936fb156b07b7f5e5fca39fe8ace8c6c4f5b402b78688a8a0",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/4/alfa/failures/46"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/community-people/housing-shelter/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:4386be2a648ff455a66c48352ebe0a4732f11e714aba9b5e6239260dba220243:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "74b155500d13aa0d93c99c07b48092d3f4dedd7aab3ed4cd0c6826ec56cc2b81"
+      ],
+      "observations": [
+        {
+          "observationId": "74b155500d13aa0d93c99c07b48092d3f4dedd7aab3ed4cd0c6826ec56cc2b81",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/25/alfa/failures/46"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/business-economy/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:2635bc421b965b93408334a62e702343750fcc633d0d0b174c65b14325523eda:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7665bf6f7e14e8a5d387fd5ded72de97875ca053b53951f7065f48d27c37de44"
+      ],
+      "observations": [
+        {
+          "observationId": "7665bf6f7e14e8a5d387fd5ded72de97875ca053b53951f7065f48d27c37de44",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/alfa/failures/34"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/home/translate/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:c026ae23f833fb71903599280874d8b2ab9858c85dd4a845ecad619ecdc68343:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "846fe3981500ee1c5fba011ad075d44156e497aab0b3c032176f9d8336f36827"
+      ],
+      "observations": [
+        {
+          "observationId": "846fe3981500ee1c5fba011ad075d44156e497aab0b3c032176f9d8336f36827",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/44/alfa/failures/31"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/explore-enjoy/visitor-toronto/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:963b24c7fe3ac874ee874cacdaf154c398534c3b884010d578c505f66f4a9286:/html[1]/body[1]/div[2]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8c4cf52e66312b3f6f88044f077a8bd63070ddd1ca9bbda23959f8ede8713ecc"
+      ],
+      "observations": [
+        {
+          "observationId": "8c4cf52e66312b3f6f88044f077a8bd63070ddd1ca9bbda23959f8ede8713ecc",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[2]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/35/alfa/failures/37"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/explore-enjoy/festivals-events/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:c441c709242a312d56c250c298fb7caf990cd24033620e47de3f42c6c01c8d4f:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8f5cbfd2caae67eb126ee8734fdb3e242676596fe8fb2d6f05e2c34ecbaa06f8"
+      ],
+      "observations": [
+        {
+          "observationId": "8f5cbfd2caae67eb126ee8734fdb3e242676596fe8fb2d6f05e2c34ecbaa06f8",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/31/alfa/failures/72"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/city-government/planning-development/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:d2050e960c17ca89ccb88a9b1afe59c2202dbf5052a4ba0df446a057b3cca536:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "94351fcd061b15c46b86da2abae108af428da30dbb62fb33972f12a54995c7bc"
+      ],
+      "observations": [
+        {
+          "observationId": "94351fcd061b15c46b86da2abae108af428da30dbb62fb33972f12a54995c7bc",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/alfa/failures/57"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/community-people/health-wellness-care/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:87fa7b0e49220ed9d47a7b18ab57d29414d361321488f5398dbfcbe9e9ff97e2:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "9546e75e10e99ee8bfc45d2cc5bd99fef34fa433f3104f52196cd89e9a4f8814"
+      ],
+      "observations": [
+        {
+          "observationId": "9546e75e10e99ee8bfc45d2cc5bd99fef34fa433f3104f52196cd89e9a4f8814",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/24/alfa/failures/56"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/business-economy/grow-invest-trade/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:3e62adfc84c8c6e43746b692bdebf77b3abdd5f8a2d0f5324ac0ef687f9195f0:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "9760f173b48e83c0f0e3d37214d7e3ba3d2c816856d697175662bdf8287df82e"
+      ],
+      "observations": [
+        {
+          "observationId": "9760f173b48e83c0f0e3d37214d7e3ba3d2c816856d697175662bdf8287df82e",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/46/alfa/failures/39"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/community-people/children-parenting/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:89a3d94b1c835680977bd6881881d2bfa1150ef07f468abe11e57687d2c1ad1f:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "983e0186b1bdbea5ac5b271d044a6b560fe485f77a1aa139a33a463cd1fd0cd9"
+      ],
+      "observations": [
+        {
+          "observationId": "983e0186b1bdbea5ac5b271d044a6b560fe485f77a1aa139a33a463cd1fd0cd9",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/21/alfa/failures/35"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/home/privacy/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:1e1039a618543926643baac1a2cd96cdc22c26581515ce34159dc35de28c9313:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "9d103a494958e00709e41809578aa8b54bcdc223f3350afb6a3a114e7aed465b"
+      ],
+      "observations": [
+        {
+          "observationId": "9d103a494958e00709e41809578aa8b54bcdc223f3350afb6a3a114e7aed465b",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/alfa/failures/39"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/business-economy/partnerships-sponsorships-donations/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:b9634a566b171005b9c17200e7015e671f0c272ab259cf48fa772f5ffbb9e9c2:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a2fe77800f9a7e203b735676b4b2b81b9cd675aa2cd3c35d600414faec34774b"
+      ],
+      "observations": [
+        {
+          "observationId": "a2fe77800f9a7e203b735676b4b2b81b9cd675aa2cd3c35d600414faec34774b",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/30/alfa/failures/39"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/business-economy/industry-sector-support/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:feb0b0c9ea76cb5d6145212b1e31b784155bc4b8c27963b95a8318a359ba2fb5:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a52bec20dc3e673e69d45359b9fcd2f10654adfcbee4dfa6b06358e23229afca"
+      ],
+      "observations": [
+        {
+          "observationId": "a52bec20dc3e673e69d45359b9fcd2f10654adfcbee4dfa6b06358e23229afca",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/29/alfa/failures/64"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:d4ecb4f82e299883ae000e76e79fc262938126b05e295ec8d10341aaefd3370b:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c00b7adecf28090de5f9cd6abbca1857da109c541e9f067d0cc5f551db878be6"
+      ],
+      "observations": [
+        {
+          "observationId": "c00b7adecf28090de5f9cd6abbca1857da109c541e9f067d0cc5f551db878be6",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/17/alfa/failures/57"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/water-environment/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:340451c196828bd203cfca66da0131955be92cddec635864dac1fcf3f962cf4a:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c615a8be32e4ddf61931ee71122a8e6e11b80653fec39a87aa2478eed4d526c7"
+      ],
+      "observations": [
+        {
+          "observationId": "c615a8be32e4ddf61931ee71122a8e6e11b80653fec39a87aa2478eed4d526c7",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/19/alfa/failures/58"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/business-economy/small-businesses-startups/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:d3890a0fcf87b9d06972fd0e3e4772b20d698f90f3828ecf64deea2f0b363097:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ca4876b1dd42d7eacd29019e0b441777adaf5660480f7e1164b08172c789f9be"
+      ],
+      "observations": [
+        {
+          "observationId": "ca4876b1dd42d7eacd29019e0b441777adaf5660480f7e1164b08172c789f9be",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/27/alfa/failures/59"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/explore-enjoy/parks-recreation/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:b1638af3ed0bb8ad740914e2a2edff77ec2d6235a8c12140e6923a115150adff:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "cd4daf77d1a72b47436cf3e6ed0f7fc99e67a0494e6a57c3cb036677ab3e1c7a"
+      ],
+      "observations": [
+        {
+          "observationId": "cd4daf77d1a72b47436cf3e6ed0f7fc99e67a0494e6a57c3cb036677ab3e1c7a",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/34/alfa/failures/62"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/city-government/elections/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:12fb2fe63f15106a46fb43a4da9ba08cd0a7244f6e474b8e5f53e9133c43a43b:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "cff745ae27976f4f5175cb98601f310e8b6fab5cf73b965540279a6b3f671afa"
+      ],
+      "observations": [
+        {
+          "observationId": "cff745ae27976f4f5175cb98601f310e8b6fab5cf73b965540279a6b3f671afa",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/42/alfa/failures/66"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/city-government/data-research-maps/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:49bb345a3dc9327b872c0de7f47bdd62f13b3e813d0793885f9f38bfb0ab9b5a:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d32230bfff9f3eecf94f40fe7407dd34e8a5e293e5995acb75ffe54f7b95b482"
+      ],
+      "observations": [
+        {
+          "observationId": "d32230bfff9f3eecf94f40fe7407dd34e8a5e293e5995acb75ffe54f7b95b482",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/41/alfa/failures/49"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/grants-incentives-rebates/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:96cd6df0cc4cc809bf0940cdc71363361ac61837cecbd875dd88f681f965331d:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "e1783cb7332c842640ad0926531f715bf0fd1b374ef4147fc8f96ad8052866e4"
+      ],
+      "observations": [
+        {
+          "observationId": "e1783cb7332c842640ad0926531f715bf0fd1b374ef4147fc8f96ad8052866e4",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/13/alfa/failures/78"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/venues-facilities-bookings/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:e4cf74fe81938691a95b030f835c32380a36608872f280959efa74c9c24cba8d:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "f65cbd770113814af09f7ee2b02130d81b934b26fe60f912be668633556295e9"
+      ],
+      "observations": [
+        {
+          "observationId": "f65cbd770113814af09f7ee2b02130d81b934b26fe60f912be668633556295e9",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/12/alfa/failures/43"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/beaches-gardens-attractions/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:014237eb4cd4b75cda7f79435f4ac6302fd8892e10e91100ecb9ae7e93ae85d9:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "fd8d38ecf2f3bcbbdb7fd84209c5dccc0496625afefb1afdebd402450e7281b9"
+      ],
+      "observations": [
+        {
+          "observationId": "fd8d38ecf2f3bcbbdb7fd84209c5dccc0496625afefb1afdebd402450e7281b9",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/alfa/failures/65"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/tickets-fines-penalties/",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:7179548a38ee0b7fe9bbcb10ff0ff31e426983e4eb0a443a15832e3d8f2fe1ef:/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ffadaf8b9540816a940690f9daab167ec0c0cc5d529befc749045b984f2b34e9"
+      ],
+      "observations": [
+        {
+          "observationId": "ffadaf8b9540816a940690f9daab167ec0c0cc5d529befc749045b984f2b34e9",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r86",
+          "nativeLocator": "/html[1]/body[1]/div[6]/div[1]/div[1]/iframe[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/alfa/failures/38"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    }
+  ],
+  "related": [],
+  "disagreements": [],
+  "notComparable": []
+}
