@@ -1,13 +1,12 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-08
-**Open Scans checkpoint:** `69b321ba` on `main` (PRs #439–#469 merged; the latest is
-the remediation-first report Phase 2, #469). Phase 4 report workflow is on
-`feat/remediation-workflow`. Phase 3a–3c are
+**Open Scans checkpoint:** `1eabca3e` on `main` (PRs #439–#470 merged; the latest is
+the remediation-first report Phase 4, #470). Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
 assisted rerun. The collector cap is 100 pages. Archive stage 1 and the compact report
 profile are merged; full evidence is an explicit opt-in. The workflow repair for compact
-artifacts is merged. Phase 2 is not started. Branch protection no longer requires status
+artifacts is merged. Branch protection no longer requires status
 checks on `main` (see below);
 force pushes and deletions stay disabled
 **Unmet requirements:** `docs/ASSESSMENT-ARCHITECTURE.md` §11. This handoff records what
@@ -20,10 +19,31 @@ schemas or tests.
 
 ---
 
+### 2026-12-08 (wrap-up): Phase 1 merged and verified at the merge commit
+
+- Phase 1 of the remediation-first report merged as `c5452d80` (#467). At that
+  checkpoint, local `main` was clean and in sync with `origin/main`, with no
+  stashes, nothing ahead of `main` and no other open PRs.
+- Verified at `c5452d80` (Node v24.22.3): `npm run lint` exit 0;
+  `node --test tests/unit/*.test.mjs` → 1205 tests, 1204 pass, 0 fail, 1 skipped
+  (the environment-conditional Sa11y headless fixture, `# SKIP`). The tree is
+  identical to the tested branch head `57685f0b`.
+- The pre-existing `generate-reports-html` ISO-week timezone failure did not
+  reproduce in America/Toronto. That is not evidence it is fixed; keep the known
+  failure in mind when running elsewhere.
+- Unverified: browser/assistive-technology testing, axe-core on the fixture,
+  forced-colours and print rendering, and task-based usability evaluation. No
+  accessibility or WCAG conformance claim is made for the new report.
+- Next safe step at that checkpoint: Phase 2 cross-engine remediation grouping
+  (`link-name`/`SIA-R11` and `image-alt`/`SIA-R2`) without double-counting
+  distinct targets.
+
+---
+
 ### 2026-12-08 (report Phase 4): backlog, filters and exports
 
-- Branch `feat/remediation-workflow`; PR pending. Phase 2 is merged as
-  `69b321ba` (#469).
+- Merged as `1eabca3e` (#470); developed on `feat/remediation-workflow`. Phase 2
+  is merged as `69b321ba` (#469).
 - New `scanner/remediation-export.mjs`:
   `renderIssueMarkdown`, `buildRemediationBacklog` (schema
   `open-scans-remediation-backlog/1`), `buildAllIssuesMarkdown` and
@@ -75,9 +95,9 @@ schemas or tests.
   distinct-page unions, member preservation and same-engine vs cross-engine
   grouping. Browser/AT/axe/print/forced-colours/task usability remain
   unverified.
-- Phase 4 (Markdown/JSON exports and responsibility filters) is implemented on
-  `feat/remediation-workflow`; see above. Do not claim semantic grouping proves
-  equivalent defects.
+- Phase 4 (Markdown/JSON exports and responsibility filters) is merged as
+  `1eabca3e` (#470); see above. Do not claim semantic grouping proves equivalent
+  defects.
 
 ---
 
@@ -107,8 +127,8 @@ schemas or tests.
 - Verified: 197 report-related tests pass; assessment and index tests pass.
   Browser/assistive-technology, axe-core on the fixture, forced-colours/print
   and task-based usability evaluation were not performed.
-- Phase 2 cross-engine remediation grouping is merged as `69b321ba` (#469);
-  Phase 4 workflow is on `feat/remediation-workflow`; see above.
+- Phase 2 cross-engine remediation grouping is merged as `69b321ba` (#469).
+  Phase 4 workflow exports/filters are merged as `1eabca3e` (#470).
 
 ---
 
