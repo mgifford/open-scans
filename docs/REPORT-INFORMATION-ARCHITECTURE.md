@@ -1,6 +1,6 @@
 # Report information architecture: remediation first
 
-**Status:** Phase 1 merged in `c5452d80` (#467); Phase 2 merged in `69b321ba` (#469); Phase 4 merged in `1eabca3e` (#470); browser validation and the first repair-guidance slice are on `feat/repair-guidance-dialog` (stacked on `feat/report-browser-validation`).
+**Status:** Phase 1 merged in `c5452d80` (#467); Phase 2 merged in `69b321ba` (#469); Phase 4 merged in `1eabca3e` (#470); browser validation and repair-guidance slices (dialogs, form labels) are on `feat/repair-guidance-forms` (stacked on `feat/repair-guidance-dialog`, which is stacked on `feat/report-browser-validation`).
 **Fixture:** issue #461, Maryland Department of Health, scan `2026-12-07T17-54-56-766Z`.
 
 This document records the current report architecture, the Phase 1 redesign, the
@@ -258,79 +258,76 @@ The fixture rebuilds the page counts that the compact `report.json` loses when
 
 | Measure | Before | After | Change |
 | :--- | ---: | ---: | ---: |
-| HTML bytes | 1,493,195 | 2,047,521 | +554,326 (+37.12%) |
-| Gzipped HTML bytes | 124,822 | 176,893 | +52,071 (+41.71%) |
-| DOM elements | 12,665 | 13,842 | +1,177 (+9.29%) |
+| HTML bytes | 1,493,195 | 2,094,921 | +601,726 (+40.30%) |
+| Gzipped HTML bytes | 124,822 | 186,869 | +62,047 (+49.71%) |
+| DOM elements | 12,665 | 13,976 | +1,311 (+10.35%) |
 | Inline JavaScript bytes | 109,022 | 113,827 | +4,805 (+4.41%) |
-| Fixture generation time (5-run median) | 86.7 ms (single run) | 34.2 ms | not a controlled benchmark |
+| Fixture generation time (5-run median) | 86.7 ms (single run) | 36.2 ms | not a controlled benchmark |
 
 The report remains a single static HTML file. No client framework, report API
 or extra scan step was added. Generation time is reported for transparency, not
 as a performance claim; single runs vary with machine load.
 
-## Repair-guidance vertical slice (dialogs)
+## Repair-guidance vertical slices (dialogs and form labels)
 
-The first vertical slice connects the existing `dialog-name` remediation group
-to the upstream ACCESSIBILITY.md repair catalogue. It does not add a new scan or
-a top-level report section.
+The slices connect existing remediation groups to the upstream ACCESSIBILITY.md
+repair catalogue. They add no scan, no new top-level report section and no
+competing repair taxonomy.
 
 ### Baseline
 
-Issue #461 contains one `axe:aria-dialog-name` observation on
-`https://health.maryland.gov/preparedness/Pages/Home.aspx`; the group is P2,
-provisional, one page. The captured dialog markup is a Bootstrap/SharePoint-style
-`div.modal` with `role="dialog"` and an `aria-labelledby` target that the rule
-could not resolve. Before this slice, the report offered only generic rule
-guidance and generic verification steps.
+Issue #461 contains a P2 `axe:aria-dialog-name` group on
+`https://health.maryland.gov/preparedness/Pages/Home.aspx` and a P0
+`form-control-name` group on `https://health.maryland.gov`. The dialog markup is
+a Bootstrap/SharePoint-style `div.modal`; the form group is one page. Both were
+previously limited to generic rule guidance.
 
 ### Canonical knowledge
 
-The vendored subset is the upstream `dialogs` pattern at
+The vendored subset contains the upstream `dialogs` and `forms` patterns at
 ACCESSIBILITY.md commit `f2371e5d2d2084dc9c737a59938aa65dd039debb` (catalogue
-version 1.0, MIT). It retains upstream barrier `dialog-unnamed`, repair-option
-ids such as `existing-project-dialog` and `native-dialog-element`, verification
-text and provenance.
+1.0, MIT). It preserves barrier ids `dialog-unnamed` and `form-no-label`, repair
+option ids, verification text, source references and provenance.
 
 `scanner/repair-retrieval.mjs` is the upstream MIT retrieval module vendored
-unchanged except for attribution and the Open Scans wrapper. Open Scans maps
-its family to the upstream pattern/barrier; unsupported families return no
-guidance rather than invented wording.
+with attribution. Open Scans maps `dialog-name` and `form-control-name` to their
+upstream patterns/barriers; unsupported families return no guidance rather than
+invented wording.
 
 ### Technology context
 
 `scanner/technology-context.mjs` reads rendered HTML already captured by the
-scan. For the dialog page it detects SharePoint from `/_layouts/15/` and
-SharePoint SOD bootstrap evidence; version is unknown and component ownership is
-unknown. The context is derived from the compact `dom-snapshots.json.gz` sidecar
-in the fixture and from `results[].axe.renderedHtml` before compaction in a live
-scan. No browser, navigation or network request is added.
+scan. Both issue #461 groups are detected as **SharePoint** from `/_layouts/15/`
+and SOD bootstrap evidence; version and component ownership remain unknown. The
+context comes from the compact `dom-snapshots.json.gz` sidecar in the fixture
+and from `results[].axe.renderedHtml` before compaction in a live scan. No
+browser, navigation or network request is added. Page URL aliases (for example
+with and without a trailing slash) are matched without guessing a different
+page.
 
 ### Resolver and selection
 
-`scanner/repair-guidance.mjs` returns `open-scans-repair-guidance/1`:
+`scanner/repair-guidance.mjs` returns `open-scans-repair-guidance/1` with the
+canonical pattern/barrier and source commit, separate canonical WCAG
+requirements, technology identity/version/ownership, repair options, a
+**planned, not executed** verification plan, missing context and limitations.
 
-- canonical pattern/barrier and source commit;
-- technology identity/version/ownership status with evidence references;
-- three applicable repair options, with upstream compatibility separately
-  labelled from Open Scans applicability;
-- a **planned, not executed** verification plan covering automated checks,
-  interaction checks, manual checks and assistive-technology checks;
-- missing context and limitations.
-
-Because the page is a detected existing modal and component ownership is
-unknown, `existing-project-dialog` is surfaced first as `potential`; native
-`<dialog>` is `conditional` rather than an assumed replacement. The upstream
-hierarchy and reasons remain visible.
+For the dialog group, `existing-project-dialog` is `potential` and surfaced
+first; native `<dialog>` is `conditional`. For the form group,
+`existing-project-form-component` is `potential` and surfaced first; native form
+controls are `conditional`. Framework options whose applicability is unknown are
+not shown when stronger options exist. The upstream hierarchy and reasons remain
+visible.
 
 ### Report and exports
 
-The dialog group receives one “Repair guidance and verification” disclosure.
+Each guided group receives one “Repair guidance and verification” disclosure.
 Markdown issues include a “Repair guidance” section; the JSON backlog includes
-the optional `repairGuidance` field. No other group gets guidance yet. The
-report grows by 48,552 bytes and 9,879 gzipped bytes over the pre-guidance
-Phase 1–4 report; the generation run makes **0 model calls, 0 network requests,
-0 additional browser launches and 0 additional navigations**. A 5-run median
-is 34.2 ms on this machine.
+the optional `repairGuidance` field. No other groups receive guidance yet. The
+two-family report grows by **95,952 bytes** and **19,855 gzipped bytes** over the
+pre-guidance Phase 1–4 report. Generation makes **0 model calls, 0 network
+requests, 0 additional browser launches and 0 additional navigations**; the
+5-run median is 36.2 ms on this machine.
 
 The contract is in [REPAIR-GUIDANCE.md](./REPAIR-GUIDANCE.md).
 
@@ -357,7 +354,7 @@ Added tests:
 - `tests/unit/interactive-report.test.mjs` — updated section-order and anchor
   expectations.
 
-The report-related suite passed locally: **233 tests, 232 pass, 1 skipped**
+The report-related suite passed locally: **235 tests, 234 pass, 1 skipped**
 across the interactive report, assessment report, correlation report, index
 generator, repair-guidance and technology-context test files. `actionlint` was used for the workflow changes in the
 preceding queue PR; the report change does not alter workflows or scan behavior.

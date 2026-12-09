@@ -2,9 +2,9 @@
 
 **Last updated:** 2026-12-08
 **Open Scans checkpoint:** `34da6d7b` on `main` (PRs #439–#470 merged, plus the
-Phase 1 wrap-up handoff #468). Repair-guidance vertical slice is on
-`feat/repair-guidance-dialog`, stacked on `feat/report-browser-validation`.
-Phase 3a–3c are
+Phase 1 wrap-up handoff #468). Repair-guidance slices (dialogs, form labels) are
+on `feat/repair-guidance-forms`, stacked on `feat/repair-guidance-dialog`, which
+is stacked on `feat/report-browser-validation`. Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
 assisted rerun. The collector cap is 100 pages. Archive stage 1 and the compact report
 profile are merged; full evidence is an explicit opt-in. The workflow repair for compact
@@ -42,40 +42,43 @@ schemas or tests.
 
 ---
 
-### 2026-12-08 (repair guidance): dialog vertical slice
+### 2026-12-08 (repair guidance): dialog and form-label slices
 
-- Branch `feat/repair-guidance-dialog`, stacked on
-  `feat/report-browser-validation`; PR pending. Main is `34da6d7b`.
-- New `scanner/repair-guidance.mjs` resolves the existing `dialog-name` group to
-  the ACCESSIBILITY.md repair catalogue: pattern `dialogs`, barrier
-  `dialog-unnamed`, commit `f2371e5d2d2084dc9c737a59938aa65dd039debb`,
-  catalogue 1.0, MIT. `scanner/repair-retrieval.mjs` is the upstream MIT
-  retrieval module vendored with attribution; no competing taxonomy.
-- The issue #461 dialog is a SharePoint/Bootstrap modal. New
+- Branch `feat/repair-guidance-forms`, stacked on
+  `feat/repair-guidance-dialog` and `feat/report-browser-validation`; PR pending.
+  Main is `34da6d7b`.
+- `scanner/repair-guidance.mjs` resolves `dialog-name` -> `dialogs` /
+  `dialog-unnamed` and `form-control-name` -> `forms` / `form-no-label` from the
+  ACCESSIBILITY.md repair catalogue at commit
+  `f2371e5d2d2084dc9c737a59938aa65dd039debb` (catalogue 1.0, MIT).
+  `scanner/repair-retrieval.mjs` is the upstream MIT retrieval module vendored
+  with attribution; no competing taxonomy.
+- Both issue #461 groups are on SharePoint pages. New
   `scanner/technology-context.mjs` detects SharePoint from already-captured
-  rendered HTML (`/_layouts/15/`, SOD bootstrap); version unknown, component
-  ownership unknown. No extra browser/network/navigation is added.
-- `open-scans-repair-guidance/1` returns canonical refs, technology status,
-  three repair options, a planned verification plan (automated, interaction,
-  manual, AT) and missing context. Existing-project-dialog is potential and
-  surfaced first; native `<dialog>` is conditional. Unsupported families get no
-  guidance.
-- Report: one “Repair guidance and verification” disclosure on the dialog group;
+  rendered HTML (`/_layouts/15/`, SOD bootstrap); version and component
+  ownership are unknown. Page URL aliases are matched without guessing a
+  different page. No extra browser/network/navigation is added.
+- `open-scans-repair-guidance/1` returns canonical refs, canonical requirements,
+  technology status, repair options, a planned verification plan and missing
+  context. Existing-project-component options are potential and surfaced first;
+  native options are conditional. Unsupported families get no guidance.
+- Report: one “Repair guidance and verification” disclosure on each guided group;
   Markdown issues and the optional JSON backlog `repairGuidance` field carry the
   same data. No second backlog or top-level section.
-- Issue #461: HTML 1,998,969 -> 2,047,521 bytes (+48,552; gzip
-  167,014 -> 176,893); DOM 13,761 -> 13,842; generation 5-run median 34.2 ms.
+- Issue #461: HTML 1,998,969 -> 2,094,921 bytes (+95,952; gzip
+  167,014 -> 186,869); DOM 13,761 -> 13,976; generation 5-run median 36.2 ms.
   0 model calls, 0 additional network requests, 0 additional browser launches,
-  0 additional navigations. Snapshot 41,525 bytes, read once.
-- Verified: 233 report-related tests (232 pass, 1 skipped), including canonical
-  IDs, unknown technology, invalid snapshot, provenance/WCAG Spine validation,
-  report integration and export consistency. `npm run lint` passes;
-  `npm run validate:repair-guidance` passes.
+  0 additional navigations. Snapshot 85,417 bytes, read once.
+- Verified: 235 report-related tests (234 pass, 1 skipped), including canonical
+  IDs, form/dialog applicability, unknown technology, invalid snapshot,
+  provenance/WCAG Spine validation, report integration and export consistency.
+  `npm run lint`, `npm run validate:repair-guidance` and the browser validator
+  pass.
 - Not verified: actual screen reader, source ownership/component API, executed
   targeted verification, Firefox/WebKit, task usability.
-- Next safe step: review the slice's usefulness with a developer, then decide
-  whether to add form-control guidance. Do not expand to every family before
-  that review.
+- Next safe step: stop expanding families; review the two slices with a
+  developer, then propose the upstream contracts (ACCESSIBILITY.md snapshot
+  metadata, WCAG Spine repair/verification relationships).
 
 ---
 

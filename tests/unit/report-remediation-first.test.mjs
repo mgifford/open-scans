@@ -223,6 +223,21 @@ function makeDialogSummary() {
   return summary;
 }
 
+test("form control group resolves form repair guidance in the priority view", () => {
+  const summary = makeSummary();
+  const sharePointHtml = `<!doctype html><html><head><link rel="stylesheet" href="/_layouts/15/core.css"></head><body><form><input id="q"></form></body></html>`;
+  summary.results[0] = { ...summary.results[0], axe: { renderedHtml: sharePointHtml } };
+  const html = generateInteractiveHtml(summary);
+  assert.match(html, /Repair guidance and verification/);
+  assert.match(html, /Forms and validation/);
+  assert.match(html, /The field has no programmatic label/);
+  assert.match(html, /Repair the form component the project already uses/);
+  assert.match(html, /native labels, fieldsets/);
+  assert.match(html, /WCAG 1\.3\.1/);
+  assert.match(html, /component ownership: unknown/);
+  assert.match(html, /Verification plan \(planned, not executed\)/);
+});
+
 test("dialog remediation group resolves canonical repair guidance without claiming execution", () => {
   const html = generateInteractiveHtml(makeDialogSummary());
   assert.match(html, /Repair guidance and verification/);

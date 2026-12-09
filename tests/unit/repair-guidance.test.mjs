@@ -68,6 +68,30 @@ test("resolver maps the dialog family to canonical repair and verification refer
   assert.deepEqual(guidance.observationReferences, ["#rule-axe-aria-dialog-name"]);
 });
 
+test("form-control-name resolves to the canonical forms pattern", () => {
+  const formGroup = {
+    id: "remediation-form-control-name",
+    familyKey: "form-control-name",
+    actionTitle: "Give form controls accessible names",
+    members: [{ evidenceRefs: ["#rule-axe-aria-input-field-name"] }],
+    scope: { pageUrls: ["https://example.gov/form"] }
+  };
+  const guidance = resolveRepairGuidance({
+    remediationGroup: formGroup,
+    technologyContext,
+    knowledgeCatalogue: loadRepairKnowledge()
+  });
+  assert.equal(guidance.status, "matched");
+  assert.equal(guidance.canonicalReference.patternId, "forms");
+  assert.equal(guidance.canonicalReference.barrierId, "form-no-label");
+  assert.equal(guidance.canonicalRequirements.wcag.some((item) => item.id === "1.3.1" && item.relationship === "primary"), true);
+  assert.equal(guidance.repairReferences[0].optionId, "existing-project-form-component");
+  assert.equal(guidance.repairReferences[0].applicability, "potential");
+  assert.ok(guidance.repairReferences.some((option) => option.optionId === "native-form-controls" && option.applicability === "conditional"));
+  assert.ok(!guidance.repairReferences.some((option) => option.optionId === "drupal-form-api"));
+  assert.ok(guidance.verificationPlan.automated.some((item) => item.ruleId === "label"));
+});
+
 test("unknown technology context still returns technology-independent guidance", () => {
   const unknown = detectTechnologyContext({ html: "<html><body><main>Plain page</main></body></html>" });
   const guidance = resolveRepairGuidance({

@@ -69,6 +69,7 @@ test("page maps use existing captured HTML and mixed contexts are not guessed", 
   assert.equal(map.summary.unknown, 1);
   assert.equal(map.pages["https://example.gov/a"].technology, "SharePoint");
   assert.equal(map.pages["https://example.gov/b"].technology, "unknown");
+  assert.equal(getTechnologyContextForPages(map.pages, ["https://example.gov/a/"]).technology, "SharePoint");
   const mixed = getTechnologyContextForPages(map.pages, ["https://example.gov/a", "https://example.gov/b"]);
   assert.equal(mixed.identityStatus, "unknown");
   assert.match(mixed.limitations[0], /different technology indicators/i);

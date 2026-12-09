@@ -60,6 +60,10 @@ const SIGNALS = [
 
 export const TECHNOLOGY_CONTEXT_SCHEMA_VERSION = "open-scans-technology-context/1";
 
+function unique(values) {
+  return [...new Set(values.filter(Boolean))];
+}
+
 function firstMatch(html, signal) {
   const match = signal.pattern.exec(html);
   return match ? { match, signal } : null;
@@ -153,10 +157,11 @@ export function detectTechnologyContext({ html = "", url = "" } = {}) {
 export function buildTechnologyContextMap({ results = [], domSnapshots = {} } = {}) {
   const pages = {};
   for (const result of results ?? []) {
-    const url = result?.finalUrl || result?.submittedUrl;
-    if (!url) continue;
-    const html = domSnapshots[url] || result?.axe?.renderedHtml || "";
-    pages[url] = detectTechnologyContext({ html, url });
+    const urls = unique([result?.finalUrl, result?.submittedUrl]);
+    if (urls.length === 0) continue;
+    const html = urls.map((url) => domSnapshots[url] || result?.axe?.renderedHtml).find(Boolean) || "";
+    const context = detectTechnologyContext({ html, url: urls[0] });
+    for (const url of urls) pages[url] = context;
   }
   for (const [url, html] of Object.entries(domSnapshots ?? {})) {
     if (!pages[url]) pages[url] = detectTechnologyContext({ html, url });
@@ -172,9 +177,18 @@ export function buildTechnologyContextMap({ results = [], domSnapshots = {} } = 
   };
 }
 
+function pageContext(pages, url) {
+  if (!url) return null;
+  const candidates = [url, url.replace(/\/$/, ""), `${url.replace(/\/$/, "")}/`];
+  for (const candidate of candidates) {
+    if (pages?.[candidate]) return pages[candidate];
+  }
+  return null;
+}
+
 export function getTechnologyContextForPages(pages, pageUrls) {
   const contexts = [...new Set(pageUrls ?? [])]
-    .map((url) => pages?.[url])
+    .map((url) => pageContext(pages, url))
     .filter(Boolean);
   if (contexts.length === 0) return detectTechnologyContext({});
   const identities = new Set(contexts.map((context) => context.technology));

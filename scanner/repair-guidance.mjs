@@ -30,6 +30,11 @@ export const FAMILY_TO_REPAIR = Object.freeze({
     patternId: "dialogs",
     barrierId: "dialog-unnamed",
     component: "dialog"
+  }),
+  "form-control-name": Object.freeze({
+    patternId: "forms",
+    barrierId: "form-no-label",
+    component: "form"
   })
 });
 
@@ -71,11 +76,16 @@ export function validateRepairKnowledge(catalogue) {
       if (!option.strategy) warnings.push(`${pattern.id}/${option.id}: no strategy`);
       if (!option.title) warnings.push(`${pattern.id}/${option.id}: no title`);
     }
-    if (!barrierIds.has("dialog-unnamed") && pattern.id === "dialogs") errors.push("dialogs: dialog-unnamed barrier missing");
   }
-  const dialogs = patterns.find((pattern) => pattern.id === "dialogs");
-  if (!dialogs) errors.push("dialogs pattern missing");
-  if (dialogs && !Array.isArray(dialogs.verification?.automated)) errors.push("dialogs: automated verification missing");
+  for (const [patternId, barrierId] of Object.entries({ dialogs: "dialog-unnamed", forms: "form-no-label" })) {
+    const pattern = patterns.find((item) => item.id === patternId);
+    if (!pattern) {
+      errors.push(`${patternId} pattern missing`);
+      continue;
+    }
+    if (!pattern.barriers?.some((barrier) => barrier.id === barrierId)) errors.push(`${patternId}: ${barrierId} barrier missing`);
+    if (!Array.isArray(pattern.verification?.automated)) errors.push(`${patternId}: automated verification missing`);
+  }
   return { valid: errors.length === 0, errors, warnings };
 }
 
@@ -94,16 +104,16 @@ function technologyLabel(context) {
 
 function selectionApplicability(option, technologyContext) {
   const upstream = option.applicability?.status ?? "unknown";
-  if (option.id === "existing-project-dialog" && technologyContext?.componentOwnership === "unknown") {
+  if (option.strategy === "existing-project-component" && technologyContext?.componentOwnership === "unknown") {
     return {
       status: "potential",
-      reason: "The project may already have a dialog component, but component ownership was not established from captured evidence."
+      reason: "The project may already have a shared component, but component ownership was not established from captured evidence."
     };
   }
-  if (option.id === "native-dialog-element" && technologyContext?.identityStatus === "detected") {
+  if (option.strategy === "native-platform" && technologyContext?.identityStatus === "detected") {
     return {
       status: "conditional",
-      reason: "The rendered page already contains a modal implementation; replacing it with a native dialog requires implementation review and regression testing."
+      reason: "The rendered page already contains an implementation; replacing it with a native platform control requires implementation review and regression testing."
     };
   }
   return { status: upstream, reason: (option.applicability?.reasons ?? []).join(" ") || null };
@@ -114,8 +124,13 @@ function optionReason(option) {
 }
 
 function selectOptions(options, technologyContext) {
-  return options
-    .filter((option) => (option.applicability?.status ?? "unknown") !== "incompatible")
+  const compatible = options
+    .filter((option) => (option.applicability?.status ?? "unknown") !== "incompatible");
+  const contextSpecific = compatible.filter((option) => !(
+    option.applicability?.status === "unknown" &&
+    ["existing-framework-component", "existing-platform-api"].includes(option.strategy)
+  ));
+  return (contextSpecific.length > 0 ? contextSpecific : compatible)
     .map((option) => ({
       ...option,
       openScansApplicability: selectionApplicability(option, technologyContext)
@@ -125,18 +140,18 @@ function selectOptions(options, technologyContext) {
       // technology with unknown component ownership, surface the existing
       // component for investigation before proposing a replacement.
       if (technologyContext?.identityStatus === "detected") {
-        const aExisting = a.id === "existing-project-dialog" ? 0 : 1;
-        const bExisting = b.id === "existing-project-dialog" ? 0 : 1;
+        const aExisting = a.strategy === "existing-project-component" ? 0 : 1;
+        const bExisting = b.strategy === "existing-project-component" ? 0 : 1;
         if (aExisting !== bExisting) return aExisting - bExisting;
       }
       return (a.rank ?? 99) - (b.rank ?? 99);
     });
 }
 
-function toRepairReference(option, catalogue, match) {
+function toRepairReference(option, catalogue, match, barrierId) {
   return {
     patternId: match.id,
-    barrierId: "dialog-unnamed",
+    barrierId,
     optionId: option.id,
     source: "ACCESSIBILITY.md",
     sourceVersion: `${catalogue.catalogueVersion}@${catalogue.source.commit.slice(0, 8)}`,
@@ -309,7 +324,7 @@ export function resolveRepairGuidance({
       evidenceReferences: []
     },
     technologyLabel: technologyLabel(context),
-    repairReferences: options.slice(0, 3).map((option) => toRepairReference(option, catalogue, match)),
+    repairReferences: options.slice(0, 3).map((option) => toRepairReference(option, catalogue, match, mapping.barrierId)),
     verificationPlan: buildVerificationPlan(match, catalogue),
     missingContext,
     limitations: unique([

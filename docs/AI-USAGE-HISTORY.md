@@ -443,15 +443,15 @@ responsible for review, browser/AT verification and acceptance.
 AI assistance implemented the validation and fixes; a human still needs to
 perform the assistive-technology and keyboard-only usability pass.
 
-### December 2026: deterministic dialog repair guidance
+### December 2026: deterministic dialog and form-label repair guidance
 
 | Work | Contribution |
 |---|---|
 | Tool / model | DeepSeek Harness coding agent (`deepseek-flash` model) |
-| Contribution | Deterministic resolver from `dialog-name` to the ACCESSIBILITY.md repair catalogue; vendored MIT snapshot/retrieval with provenance; technology-context detection from captured DOM; canonical repair options; planned verification plan; report/Markdown/JSON integration |
+| Contribution | Deterministic resolver from `dialog-name` and `form-control-name` to the ACCESSIBILITY.md repair catalogue; vendored MIT snapshot/retrieval with provenance; technology-context detection from captured DOM; canonical repair options; planned verification plan; report/Markdown/JSON integration |
 | Preservation | Native observations and remediation groups unchanged; guidance is a separate derived record with explicit source commit, applicability, missing context and limitations |
-| Verification | 233 report-related tests (232 pass, 1 skipped); provenance/WCAG Spine validation; issue #461 report/browser validation; `npm run lint` |
-| Limitations | One family only; no source ownership or component API; verification is planned, not executed; no AT/cross-browser/task usability review; roughly 43 KB report growth |
+| Verification | 235 report-related tests (234 pass, 1 skipped); provenance/WCAG Spine validation; issue #461 report/browser validation; `npm run lint` |
+| Limitations | Two families only; no source ownership or component API; verification is planned, not executed; no AT/cross-browser/task usability review; roughly 96 KB report growth |
 | PR | Pending at the time of this record |
 
 AI assistance implemented the vertical slice; the canonical guidance remains

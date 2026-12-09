@@ -1,6 +1,6 @@
 # Repair guidance contract (vertical slice)
 
-**Status:** implemented for the `dialog-name` remediation family; other families deliberately receive no guidance yet.
+**Status:** implemented for the `dialog-name` and `form-control-name` remediation families; other families deliberately receive no guidance yet.
 
 This document defines the deterministic contract between Open Scans evidence and
 canonical repair knowledge. It is not a second repair catalogue. The canonical
@@ -33,7 +33,7 @@ and from the WCAG Spine.
 | Upstream path | `examples/repair-catalogue/generated/repair-patterns/catalogue.json` |
 | Catalogue version | `1.0` |
 | Licence | MIT |
-| Local patterns | `dialogs` (barrier `dialog-unnamed`) |
+| Local patterns | `dialogs` (barrier `dialog-unnamed`), `forms` (barrier `form-no-label`) |
 | Snapshot schema | `open-scans-repair-snapshot/1` |
 | Snapshot SHA-256 | recorded in `PROVENANCE.json` |
 | Licence text | `scanner/data/repair-guidance/LICENSE` |
@@ -75,6 +75,7 @@ The resolver never calls an LLM, the network, a browser or a new scan step.
 | Open Scans family | Upstream pattern | Upstream barrier |
 | :--- | :--- | :--- |
 | `dialog-name` | `dialogs` | `dialog-unnamed` |
+| `form-control-name` | `forms` | `form-no-label` |
 
 Unsupported families return `null`, not generic-looking guidance.
 
@@ -88,22 +89,20 @@ Unsupported families return `null`, not generic-looking guidance.
 | **WCAG Spine** | Criteria, ACT/engine rules, ARRM responsibilities, FPC data and manual step references | No repair-pattern or verification-procedure relationships; repair knowledge cannot be joined without an Open Scans-side mapping |
 | **Record a Goose Sighting** | Controlled fixtures and known barriers | Not yet used as the shared repair-guidance verification fixture |
 
-This slice closes the Open Scans gap for one family only. It does not claim to
-close the upstream gaps above.
+These slices close the Open Scans gap for two families only. They do not claim
+to close the upstream gaps above.
 
 **Implementation position:** Phase 1–4 and browser validation are implemented;
 the dialog repair-guidance slice is the first Phase 5-adjacent integration. The
 next sequence is:
 
-1. review this slice with a developer and record whether the guidance changes
-   the investigation;
-2. add one more family (form labels) using the same contract, after checking
-   the upstream `forms` pattern;
-3. propose WCAG Spine repair/verification relationships and ACCESSIBILITY.md
+1. review the dialog and form-label slices with a developer and record whether
+   the guidance changes the investigation;
+2. propose WCAG Spine repair/verification relationships and ACCESSIBILITY.md
    snapshot metadata upstream;
-4. connect targeted verification to the existing assessment workspace and
+3. connect targeted verification to the existing assessment workspace and
    record evidence without claiming execution;
-5. only then expand to links, images, contrast, focus, keyboard, status
+4. only then expand to links, images, contrast, focus, keyboard, status
    messages, target size and shared components.
 
 ## Contract
@@ -181,12 +180,15 @@ next sequence is:
 The upstream rank is the primary order. Two Open Scans conditions adjust the
 reported applicability without changing upstream records:
 
-- if a technology is detected but component ownership is unknown,
-  `existing-project-dialog` is `potential` and surfaced first for
+- if a technology is detected but component ownership is unknown, an
+  `existing-project-component` option is `potential` and surfaced first for
   investigation;
-- if the rendered page already contains a modal implementation,
-  `native-dialog-element` is `conditional` because replacing it requires
-  implementation review and regression testing.
+- if the rendered page already contains an implementation, a `native-platform`
+  option is `conditional` because replacing it requires implementation review
+  and regression testing.
+- framework/platform-specific options whose applicability is `unknown` are not
+  listed when stronger confirmed/potential/conditional options exist; if they
+  are the only options they remain visible with their uncertainty.
 
 The report shows the reasons, not just a ranked list.
 
@@ -222,26 +224,28 @@ particular template, module or component owns the dialog.
 
 ## Resource budget
 
-For the issue #461 fixture, the slice:
+For the issue #461 fixture, the slices:
 
-- makes **0 LLM calls** and **0 additional network requests**;
-- launches **0 additional browsers** and navigates **0 additional pages**;
-- reads a **41 KB** local snapshot once per report generation;
-- adds one resolver pass over existing remediation groups;
-- adds guidance to one group only.
+- make **0 LLM calls** and **0 additional network requests**;
+- launch **0 additional browsers** and navigate **0 additional pages**;
+- read an **85 KB** local snapshot once per report generation;
+- add one resolver pass over existing remediation groups;
+- add guidance to two groups only.
 
-Measured effects on the issue #461 dialog group:
+Measured effects on the issue #461 dialog and form groups:
 
 | Measure | Value |
 | :--- | ---: |
-| Report HTML growth | +48,552 bytes |
-| Report gzip growth | +9,879 bytes |
-| Dialog Markdown issue growth | +6,417 bytes (≈1,605 tokens at chars/4) |
-| JSON `repairGuidance` object | 10,219 bytes (≈2,555 tokens at chars/4) |
+| Report HTML growth (both families) | +95,952 bytes |
+| Report gzip growth (both families) | +19,855 bytes |
+| Dialog Markdown growth | +6,422 bytes (≈1,606 tokens at chars/4) |
+| Form Markdown growth | +5,260 bytes (≈1,315 tokens at chars/4) |
+| Dialog JSON guidance | 10,224 bytes (≈2,556 tokens at chars/4) |
+| Form JSON guidance | 8,952 bytes (≈2,238 tokens at chars/4) |
 | Model calls | 0 |
 | Additional network requests | 0 |
 | Additional browser launches/navigations | 0 |
-| Snapshot read | 41,525 bytes, once per report generation |
+| Snapshot read | 85,417 bytes, once per report generation |
 
 Token figures are character/4 estimates, not tokenizer measurements. Report
 and generation measurements are in
@@ -268,7 +272,8 @@ These are proposals, not existing capabilities:
 
 ## Limits
 
-- One family only; no form, link, image or contrast guidance yet.
+- Two families only (dialogs and form controls); no link, image or contrast
+  guidance yet.
 - No repository inspection or component ownership verification.
 - No source-verified technology version in this slice.
 - No executed targeted verification.
