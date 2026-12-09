@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import {
   PRIORITY_MODEL_VERSION,
+  REMEDIATION_GROUPING_VERSION,
   buildRemediationGroups,
   classifyPriority,
   getActionTitle,
@@ -115,6 +116,9 @@ test("excluded unreliable pages do not count as affected pages", () => {
 
 test("groups found only on unreliable pages are not actionable priorities", () => {
   const onlyChallenge = failure({
+    rule: "image-alt",
+    wcag: { scs: ["1.1.1"], level: "A" },
+    metadata: { ...failure().metadata, severity: "Critical", blocking: true, wcagCriteria: ["1.1.1"], conformanceLevel: "A" },
     pages: new Map([["https://example.com/challenge", 4]]),
     examples: [{ url: "https://example.com/challenge", message: "challenge" }]
   });
@@ -161,4 +165,73 @@ test("beyond-AA selection keeps AAA and best-practice groups", () => {
 test("summary counts are deterministic", () => {
   const groups = buildRemediationGroups([failure(), failure({ rule: "image-alt", wcag: { scs: ["1.1.1"], level: "A" }, metadata: { ...failure().metadata, severity: "Critical", blocking: true } })]);
   assert.deepEqual(summarizeRemediationGroups(groups), { P0: 1, P1: 1, P2: 0, P3: 0 });
+});
+
+test("related axe and ALFA rules merge into one semantic remediation group", () => {
+  const axeLink = failure({
+    rule: "link-name",
+    engine: "axe",
+    totalOccurrences: 10,
+    pages: new Map([["https://example.com/a", 6], ["https://example.com/b", 4]]),
+    metadata: { ...failure().metadata, severity: "Serious", blocking: true, wcagCriteria: ["2.4.4", "4.1.2"], conformanceLevel: "A" },
+    wcag: { scs: ["2.4.4", "4.1.2"], level: "A" },
+    examples: [
+      { url: "https://example.com/a", message: "empty link", patternId: "A11Y-aaa" },
+      { url: "https://example.com/b", message: "empty link", patternId: "A11Y-bbb" }
+    ]
+  });
+  const alfaLink = failure({
+    rule: "https://alfa.siteimprove.com/rules/sia-r11",
+    engine: "alfa",
+    totalOccurrences: 8,
+    pages: new Map([["https://example.com/b", 3], ["https://example.com/c", 5]]),
+    metadata: { ...failure().metadata, severity: "Serious", blocking: true, wcagCriteria: ["2.4.4"], conformanceLevel: "A" },
+    wcag: { scs: ["2.4.4"], level: "A" },
+    examples: [
+      { url: "https://example.com/b", message: "link needs name", patternId: "A11Y-ccc" },
+      { url: "https://example.com/c", message: "link needs name", patternId: "A11Y-ddd" }
+    ]
+  });
+
+  const groups = buildRemediationGroups([axeLink, alfaLink]);
+  assert.equal(groups.length, 1);
+  const [group] = groups;
+  assert.equal(group.familyKey, "link-accessible-name");
+  assert.equal(group.groupingVersion, REMEDIATION_GROUPING_VERSION);
+  assert.equal(group.actionTitle, "Give links meaningful accessible names");
+  assert.equal(group.members.length, 2);
+  assert.deepEqual(group.engines.sort(), ["alfa", "axe"]);
+  assert.equal(group.evidenceRelationship, "semantic-grouping-across-engines");
+  assert.equal(group.scope.distinctPageCount, 3, "distinct pages must be a union, not a sum");
+  assert.equal(group.scope.observationCount, 18, "native observations remain visible");
+  assert.equal(group.sharedFix.status, "potential");
+  assert.ok(group.members.every((member) => member.ruleAnchor.startsWith("rule-")));
+});
+
+test("same-engine related rules merge but unrelated rules do not", () => {
+  const attr = failure({
+    rule: "aria-valid-attr",
+    totalOccurrences: 2,
+    pages: new Map([["https://example.com/a", 2]]),
+    examples: [{ url: "https://example.com/a", message: "invalid attr" }]
+  });
+  const allowed = failure({
+    rule: "aria-allowed-attr",
+    totalOccurrences: 1,
+    pages: new Map([["https://example.com/a", 1]]),
+    examples: [{ url: "https://example.com/a", message: "not allowed" }]
+  });
+  const heading = failure({
+    rule: "heading-order",
+    totalOccurrences: 1,
+    pages: new Map([["https://example.com/a", 1]]),
+    examples: [{ url: "https://example.com/a", message: "heading order" }]
+  });
+
+  const groups = buildRemediationGroups([attr, allowed, heading]);
+  const attrGroup = groups.find((group) => group.familyKey === "aria-attribute-validity");
+  assert.ok(attrGroup);
+  assert.equal(attrGroup.members.length, 2);
+  assert.equal(attrGroup.evidenceRelationship, "semantic-grouping");
+  assert.ok(groups.some((group) => group.familyKey === "heading-structure"));
 });

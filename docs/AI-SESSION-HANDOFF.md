@@ -1,12 +1,13 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-08
-**Open Scans checkpoint:** `c5452d80` on `main` (PRs #439–#467 merged; the latest is
-the remediation-first report redesign, #467). Phase 3a–3c are
+**Open Scans checkpoint:** `69b321ba` on `main` (PRs #439–#469 merged; the latest is
+the remediation-first report Phase 2, #469). Phase 4 report workflow is on
+`feat/remediation-workflow` (PR #470). Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
 assisted rerun. The collector cap is 100 pages. Archive stage 1 and the compact report
 profile are merged; full evidence is an explicit opt-in. The workflow repair for compact
-artifacts is merged. Phase 2 is not started. Branch protection no longer requires status
+artifacts is merged. Branch protection no longer requires status
 checks on `main` (see below);
 force pushes and deletions stay disabled
 **Unmet requirements:** `docs/ASSESSMENT-ARCHITECTURE.md` §11. This handoff records what
@@ -21,9 +22,9 @@ schemas or tests.
 
 ### 2026-12-08 (wrap-up): Phase 1 merged and verified at the merge commit
 
-- Phase 1 of the remediation-first report merged as `c5452d80` (#467). Local
-  `main` is clean and in sync with `origin/main`, with no stashes, nothing ahead
-  of `main` and no other open PRs.
+- Phase 1 of the remediation-first report merged as `c5452d80` (#467). At that
+  checkpoint, local `main` was clean and in sync with `origin/main`, with no
+  stashes, nothing ahead of `main` and no other open PRs.
 - Verified at `c5452d80` (Node v24.22.3): `npm run lint` exit 0;
   `node --test tests/unit/*.test.mjs` → 1205 tests, 1204 pass, 0 fail, 1 skipped
   (the environment-conditional Sa11y headless fixture, `# SKIP`). The tree is
@@ -34,8 +35,37 @@ schemas or tests.
 - Unverified: browser/assistive-technology testing, axe-core on the fixture,
   forced-colours and print rendering, and task-based usability evaluation. No
   accessibility or WCAG conformance claim is made for the new report.
-- Next safe step: Phase 2 cross-engine remediation grouping (`link-name`/`SIA-R11`
-  and `image-alt`/`SIA-R2`) without double-counting distinct targets.
+- Next safe step at that checkpoint: Phase 2 cross-engine remediation grouping
+  (`link-name`/`SIA-R11` and `image-alt`/`SIA-R2`) without double-counting
+  distinct targets.
+
+---
+
+### 2026-12-08 (report Phase 2): cross-engine remediation groups
+
+- Merged as `69b321ba` (#469); developed on `feat/remediation-groups`. Phase 1
+  is merged as `c5452d80` (#467).
+- `scanner/remediation-priority.mjs` now has an explicit `FAMILY_BY_RULE` map
+  and `REMEDIATION_GROUPING_VERSION` 1.0.0. Semantic groups merge related
+  rules across engines (link-name/SIA-R11, image-alt/SIA-R2,
+  form-control-name, text contrast, ARIA validity, landmarks, and so on).
+  Unknown rules stay in their own family.
+- Merged groups keep a `members` array, union distinct page URLs (no summing),
+  preserve member priorities, take the highest member priority, and carry an
+  `evidenceRelationship` caveat. The report shows "Reported by" and a
+  "Supporting native rules" disclosure with links to each native rule card.
+- Issue #461: 48 native groups -> 26 semantic groups; 25 actionable
+  (P0 3, P1 7, P2 13, P3 2); 17 groups with at least two reliable pages.
+- Measurements: HTML 1,493,195 -> 1,527,867 bytes (+2.32%); DOM 12,665 ->
+  13,158 (+3.89%); inline JS unchanged at 109,700 bytes; single-run generation
+  86.7 -> 42.7 ms.
+- Verified: 212 report-related tests (211 pass, 1 skipped); merge tests cover
+  distinct-page unions, member preservation and same-engine vs cross-engine
+  grouping. Browser/AT/axe/print/forced-colours/task usability remain
+  unverified.
+- Next safe step: Markdown issue exports and remediation backlog JSON, then
+  ARRM responsibility filters. Do not claim semantic grouping proves equivalent
+  defects.
 
 ---
 
@@ -66,9 +96,8 @@ schemas or tests.
 - Verified: 197 report-related tests pass; assessment and index tests pass.
   Browser/assistive-technology, axe-core on the fixture, forced-colours/print
   and task-based usability evaluation were not performed.
-- Next safe step: Phase 2 cross-engine remediation grouping (merge
-  link-name/SIA-R11 and image-alt/SIA-R2 without double-counting distinct
-  targets) before adding Markdown issue exports.
+- Phase 2 cross-engine remediation grouping is merged as `69b321ba` (#469).
+  Phase 4 workflow exports/filters are on `feat/remediation-workflow` (PR #470).
 
 ---
 

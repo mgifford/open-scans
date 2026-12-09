@@ -18,6 +18,7 @@ import { getActRuleIds } from "./act-mapping.mjs";
 import { slugify } from "./slug.mjs";
 
 export const PRIORITY_MODEL_VERSION = "1.0.0";
+export const REMEDIATION_GROUPING_VERSION = "1.0.0";
 
 export const PRIORITY_LABELS = Object.freeze({
   P0: "Potential task blocker",
@@ -83,6 +84,177 @@ const ACTION_TITLES = Object.freeze({
   "SIA-R87": "Provide a skip link",
   "SIA-R111": "Increase interactive target sizes",
   "SIA-R113": "Give interactive controls accessible names"
+});
+
+/**
+ * Semantic remediation families. This is deliberately an explicit mapping,
+ * not a generic title match: related rules are grouped only when they share a
+ * known remediation approach. Unknown rules stay in their own family.
+ *
+ * The grouping is semantic, not an assertion that two engine observations are
+ * the same defect. Member evidence is always retained.
+ */
+const FAMILY_BY_RULE = Object.freeze({
+  "image-alt": "image-text-alternative",
+  "SIA-R2": "image-text-alternative",
+  "image-redundant-alt": "image-redundant-alt",
+  "link-name": "link-accessible-name",
+  "SIA-R11": "link-accessible-name",
+  "link-in-text-block": "link-distinguishable",
+  "SIA-R62": "link-distinguishable",
+  "select-name": "form-control-name",
+  "aria-input-field-name": "form-control-name",
+  "SIA-R8": "form-control-name",
+  "SIA-R113": "control-name",
+  "button-name": "button-name",
+  "input-button-name": "button-name",
+  "label": "form-control-label",
+  "label-title-only": "form-control-label",
+  "label-content-name-mismatch": "label-name-mismatch",
+  "color-contrast": "text-contrast-aa",
+  "SIA-R69": "text-contrast-aa",
+  "SIA-R66": "text-contrast-aaa",
+  "aria-valid-attr": "aria-attribute-validity",
+  "aria-valid-attr-value": "aria-attribute-validity",
+  "aria-prohibited-attr": "aria-attribute-validity",
+  "aria-allowed-attr": "aria-attribute-validity",
+  "SIA-R18": "aria-attribute-validity",
+  "SIA-R20": "aria-attribute-validity",
+  "aria-required-attr": "aria-relationship",
+  "aria-required-parent": "aria-relationship",
+  "aria-required-children": "aria-relationship",
+  "SIA-R42": "aria-relationship",
+  "SIA-R68": "aria-relationship",
+  "heading-order": "heading-structure",
+  "SIA-R53": "heading-structure",
+  "empty-heading": "heading-text",
+  "SIA-R64": "heading-text",
+  "SIA-R78": "heading-text",
+  "page-has-heading-one": "page-heading-one",
+  "SIA-R61": "page-heading-one",
+  "region": "main-landmark",
+  "SIA-R57": "main-landmark",
+  "landmark-one-main": "main-landmark",
+  "landmark-unique": "landmark-unique",
+  "SIA-R56": "landmark-unique",
+  "landmark-banner-is-top-level": "landmark-structure",
+  "landmark-no-duplicate-banner": "landmark-structure",
+  "frame-title": "frame-title",
+  "SIA-R13": "frame-title",
+  "list": "list-structure",
+  "SIA-R73": "list-structure",
+  "tabindex": "tabindex",
+  "meta-refresh": "meta-refresh",
+  "SIA-R111": "target-size",
+  "aria-dialog-name": "dialog-name",
+  "SIA-R87": "skip-link"
+});
+
+const FAMILY_META = Object.freeze({
+  "image-text-alternative": {
+    title: "Give images appropriate text alternatives",
+    impact: "People who cannot see images may miss information conveyed only by the image."
+  },
+  "image-redundant-alt": {
+    title: "Avoid redundant image alternatives",
+    impact: "Screen-reader users may hear the same information twice."
+  },
+  "link-accessible-name": {
+    title: "Give links meaningful accessible names",
+    impact: "Screen-reader users may hear only “link” and not know its destination."
+  },
+  "link-distinguishable": {
+    title: "Make links distinguishable without colour",
+    impact: "People who cannot distinguish colour may not notice links in text."
+  },
+  "form-control-name": {
+    title: "Give form controls accessible names",
+    impact: "Screen-reader users may not know what a form field expects."
+  },
+  "control-name": {
+    title: "Give interactive controls accessible names",
+    impact: "Screen-reader users may not know the purpose of an interactive control."
+  },
+  "button-name": {
+    title: "Give buttons accessible names",
+    impact: "Screen-reader users may not know what a button does."
+  },
+  "form-control-label": {
+    title: "Give form controls visible labels",
+    impact: "Screen-reader users may not get a visible, persistent label for a field."
+  },
+  "label-name-mismatch": {
+    title: "Keep visible labels consistent with accessible names",
+    impact: "Speech-input users may not be able to activate a control by its visible name."
+  },
+  "text-contrast-aa": {
+    title: "Improve insufficient text contrast",
+    impact: "People with low vision may be unable to read the text."
+  },
+  "text-contrast-aaa": {
+    title: "Improve text contrast beyond AA",
+    impact: "People with low vision may find enhanced contrast easier to read."
+  },
+  "aria-attribute-validity": {
+    title: "Correct invalid or prohibited ARIA attributes",
+    impact: "Assistive technology may expose the wrong role, state or property."
+  },
+  "aria-relationship": {
+    title: "Correct ARIA relationships and required child roles",
+    impact: "Assistive technology may not announce the intended relationship."
+  },
+  "heading-structure": {
+    title: "Use a logical heading order",
+    impact: "Screen-reader and keyboard users may find the page outline confusing."
+  },
+  "heading-text": {
+    title: "Give headings meaningful text",
+    impact: "Screen-reader users may encounter an unhelpful heading."
+  },
+  "page-heading-one": {
+    title: "Add a descriptive level-one heading",
+    impact: "Screen-reader users may lack a clear top-level page heading."
+  },
+  "main-landmark": {
+    title: "Provide a main landmark for page content",
+    impact: "Screen-reader users may not find the main content reliably."
+  },
+  "landmark-unique": {
+    title: "Make landmarks uniquely identifiable",
+    impact: "Screen-reader users may not be able to distinguish landmarks."
+  },
+  "landmark-structure": {
+    title: "Correct landmark structure",
+    impact: "Screen-reader users may encounter confusing landmark navigation."
+  },
+  "frame-title": {
+    title: "Give frames descriptive titles",
+    impact: "Screen-reader users may not be able to tell frames apart."
+  },
+  "list-structure": {
+    title: "Mark up lists correctly",
+    impact: "Screen-reader users may not hear the content as a list."
+  },
+  "tabindex": {
+    title: "Avoid positive tabindex values",
+    impact: "Keyboard users may encounter an unexpected focus order."
+  },
+  "meta-refresh": {
+    title: "Remove or replace timed meta refresh",
+    impact: "Users may be moved or interrupted without control."
+  },
+  "target-size": {
+    title: "Increase interactive target sizes",
+    impact: "People with motor or touch difficulties may find controls hard to activate."
+  },
+  "dialog-name": {
+    title: "Give dialogs accessible names",
+    impact: "Screen-reader users may not know what a dialog is for."
+  },
+  "skip-link": {
+    title: "Provide a skip link",
+    impact: "Keyboard and screen-reader users may have to traverse repeated navigation."
+  }
 });
 
 const USER_IMPACT = Object.freeze({
@@ -463,10 +635,13 @@ function getResponsibilities(failure) {
  * intentionally not a second scan model: it references the existing failure,
  * examples and rule anchors.
  */
-export function buildRemediationGroups(consolidatedFailures = [], { excludedPageUrls = new Set() } = {}) {
-  return (consolidatedFailures ?? []).map((failure) => {
+export function buildNativeRuleGroups(consolidatedFailures = [], { excludedPageUrls = new Set() } = {}) {
+  return (consolidatedFailures ?? [])
+    .filter((failure) => failure && failure.engine !== "qualweb")
+    .map((failure) => {
     const displayRuleId = getDisplayRuleId(failure);
     const slug = slugify(`${failure.engine}-${displayRuleId}`);
+    const familyKey = getFamilyKey(failure, displayRuleId);
     const priority = classifyPriority(failure, { excludedPageUrls });
     const allPages = pageEntries(failure);
     const includedPages = allPages.filter(([url]) => url && !excludedPageUrls.has(url));
@@ -475,14 +650,20 @@ export function buildRemediationGroups(consolidatedFailures = [], { excludedPage
     const includedExamples = (failure.examples ?? []).filter(
       (example) => !example?.url || !excludedPageUrls.has(example.url)
     );
+    const pageUrls = getPageUrls(failure, excludedPageUrls);
+    const excludedPageUrlsForFailure = [...new Set(
+      allPages.map(([url]) => url).filter((url) => url && excludedPageUrls.has(url))
+    )];
     const scope = {
       distinctPageCount: getDistinctPageCount(failure, excludedPageUrls),
       observationCount: includedPages.length > 0
-        ? includedPages.reduce((sum, [, count]) => sum + count, 0)
+        ? includedPages.reduce((sum, [, count]) => sum + Number(count || 0), 0)
         : (allPages.length > 0 ? 0 : (failure.totalOccurrences ?? 0)),
       excludedPageCount: excludedPages.length,
-      excludedObservationCount: excludedPages.reduce((sum, [, count]) => sum + count, 0),
+      excludedObservationCount: excludedPages.reduce((sum, [, count]) => sum + Number(count || 0), 0),
       excludedOnly,
+      pageUrls,
+      excludedPageUrls: excludedPageUrlsForFailure,
       correlatedFindingCount: null
     };
     const patternIds = getPatternIds({ ...failure, examples: includedExamples });
@@ -494,6 +675,7 @@ export function buildRemediationGroups(consolidatedFailures = [], { excludedPage
     return {
       id: `finding-${slug}`,
       ruleAnchor: `rule-${slug}`,
+      familyKey,
       engine: failure.engine,
       rule: failure.rule,
       displayRuleId,
@@ -521,9 +703,144 @@ export function buildRemediationGroups(consolidatedFailures = [], { excludedPage
       },
       remediation: getRemediationGuidance(failure),
       evidenceRefs: [`#rule-${slug}`],
+      engines: [failure.engine],
+      evidenceRelationship: "single-rule",
       examples: includedExamples
     };
   });
+}
+
+function getFamilyKey(failure, displayRuleId) {
+  return FAMILY_BY_RULE[displayRuleId]
+    || FAMILY_BY_RULE[failure.rule]
+    || `rule:${failure.engine}:${displayRuleId}`;
+}
+
+function mergePriority(members) {
+  const lead = members[0];
+  const engines = [...new Set(members.map((member) => member.engine))];
+  const reasons = [];
+  if (members.length > 1) {
+    reasons.push(`Semantic remediation group combines ${members.length} native rules from ${engines.length} engine${engines.length === 1 ? "" : "s"}`);
+  }
+  const levels = [...new Set(members.map((member) => member.priority.level))];
+  if (levels.length > 1) {
+    reasons.push(`Member priorities: ${levels.join(", ")}`);
+  }
+  reasons.push(...lead.priority.reasons);
+  return {
+    ...lead.priority,
+    reasons: [...new Set(reasons)]
+  };
+}
+
+function mergeFamilyGroups(members) {
+  const sorted = [...members].sort(comparePriority);
+  const lead = sorted[0];
+  const familyKey = lead.familyKey;
+  const meta = FAMILY_META[familyKey] || null;
+  const engines = [...new Set(sorted.map((member) => member.engine))];
+  const pageUrls = [...new Set(sorted.flatMap((member) => member.scope.pageUrls ?? []))];
+  const excludedPageUrls = [...new Set(sorted.flatMap((member) => member.scope.excludedPageUrls ?? []))];
+  const hasPageEvidence = sorted.some((member) => member.scope.distinctPageCount !== null);
+  const distinctPageCount = pageUrls.length > 0 ? pageUrls.length : (hasPageEvidence ? 0 : null);
+  const excludedOnly = sorted.every((member) => member.scope.excludedOnly);
+  const observationCount = sorted.reduce((sum, member) => sum + (member.scope.observationCount ?? 0), 0);
+  const excludedObservationCount = sorted.reduce((sum, member) => sum + (member.scope.excludedObservationCount ?? 0), 0);
+  const affectedGroups = [...new Set(sorted.flatMap((member) => member.userImpact.affectedGroups ?? []))];
+  const wcagByKey = new Map();
+  const actByKey = new Map();
+  for (const member of sorted) {
+    for (const item of member.standards.wcag ?? []) {
+      wcagByKey.set(`${item.criterion}|${item.level ?? ""}|${item.relationship ?? ""}`, item);
+    }
+    for (const item of member.standards.actRules ?? []) {
+      actByKey.set(item.id, item);
+    }
+  }
+  const primary = new Set();
+  const supporting = new Set();
+  const displayNames = new Set();
+  for (const member of sorted) {
+    for (const role of member.responsibilities.primary ?? []) primary.add(role);
+    for (const role of member.responsibilities.supporting ?? []) supporting.add(role);
+    for (const role of member.responsibilities.displayNames ?? []) displayNames.add(role);
+  }
+  const sharedCandidates = [...new Set(sorted.flatMap((member) => member.sharedFix.candidates ?? []))];
+  const evidenceRefs = [...new Set(sorted.flatMap((member) => member.evidenceRefs ?? []))];
+
+  return {
+    id: `remediation-${familyKey}`,
+    familyKey,
+    groupingVersion: REMEDIATION_GROUPING_VERSION,
+    ruleAnchor: lead.ruleAnchor,
+    displayRuleId: lead.displayRuleId,
+    rule: lead.rule,
+    engines,
+    members: sorted.map((member) => ({
+      engine: member.engine,
+      rule: member.rule,
+      displayRuleId: member.displayRuleId,
+      actionTitle: member.actionTitle,
+      technicalTitle: member.technicalTitle,
+      priority: { level: member.priority.level, label: member.priority.label },
+      impactWeight: member.impactWeight,
+      scope: {
+        distinctPageCount: member.scope.distinctPageCount,
+        observationCount: member.scope.observationCount
+      },
+      ruleAnchor: member.ruleAnchor,
+      evidenceRefs: member.evidenceRefs
+    })),
+    evidenceRelationship: sorted.length === 1
+      ? "single-rule"
+      : (engines.length > 1 ? "semantic-grouping-across-engines" : "semantic-grouping"),
+    actionTitle: meta?.title || lead.actionTitle,
+    technicalTitle: sorted.length === 1
+      ? lead.technicalTitle
+      : sorted.map((member) => `${member.engine} ${member.displayRuleId}`).join("; "),
+    impactWeight: Math.max(...sorted.map((member) => member.impactWeight ?? 0)),
+    priority: mergePriority(sorted),
+    userImpact: meta
+      ? { description: meta.impact, affectedGroups, evidenceStatus: "potential" }
+      : { ...lead.userImpact, affectedGroups },
+    standards: {
+      wcag: [...wcagByKey.values()],
+      actRules: [...actByKey.values()]
+    },
+    responsibilities: {
+      primary: [...primary],
+      supporting: [...supporting],
+      displayNames: [...displayNames]
+    },
+    scope: {
+      distinctPageCount,
+      observationCount,
+      excludedPageCount: excludedPageUrls.length,
+      excludedObservationCount,
+      excludedOnly,
+      pageUrls,
+      excludedPageUrls,
+      correlatedFindingCount: null
+    },
+    sharedFix: {
+      status: distinctPageCount !== null && distinctPageCount >= 2 ? "potential" : "unknown",
+      candidates: sharedCandidates.slice(0, 3)
+    },
+    remediation: lead.remediation,
+    evidenceRefs,
+    examples: sorted.flatMap((member) => member.examples ?? []).slice(0, 10)
+  };
+}
+
+export function buildRemediationGroups(consolidatedFailures = [], { excludedPageUrls = new Set() } = {}) {
+  const nativeGroups = buildNativeRuleGroups(consolidatedFailures, { excludedPageUrls });
+  const families = new Map();
+  for (const group of nativeGroups) {
+    if (!families.has(group.familyKey)) families.set(group.familyKey, []);
+    families.get(group.familyKey).push(group);
+  }
+  return [...families.values()].map(mergeFamilyGroups);
 }
 
 function comparePriority(a, b) {

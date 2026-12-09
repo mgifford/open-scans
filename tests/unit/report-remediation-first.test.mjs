@@ -131,7 +131,7 @@ test("priority, shared and beyond-AA views are promoted before all findings", ()
   assert.ok(html.indexOf('id="improvements"') < html.indexOf('id="changes"'));
   assert.ok(html.indexOf('id="human-assessment"') < html.indexOf('id="supporting-evidence"'));
   assert.ok(html.indexOf('id="supporting-evidence"') < html.indexOf('id="section-summary"'));
-  assert.match(html, /Give interactive controls accessible names/);
+  assert.match(html, /Give form controls accessible names/);
   assert.match(html, /Increase interactive target sizes/);
 });
 

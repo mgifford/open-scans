@@ -35,6 +35,42 @@ function sharedText(group) {
     : "Not established";
 }
 
+const ENGINE_LABELS = Object.freeze({
+  axe: "axe",
+  alfa: "ALFA",
+  equalAccess: "Equal Access",
+  accesslint: "AccessLint",
+  sa11y: "Sa11y"
+});
+
+function engineList(group) {
+  return (group.engines ?? []).map((engine) => ENGINE_LABELS[engine] || engine).join(", ");
+}
+
+function evidenceRelationshipText(group) {
+  if (group.evidenceRelationship === "semantic-grouping-across-engines") {
+    return "Semantic group across engines. The engines may describe related observations, not a verified equivalent defect.";
+  }
+  if (group.evidenceRelationship === "semantic-grouping") {
+    return "Semantic group of related rules from one engine. Equivalence of the underlying defects is not verified.";
+  }
+  return "";
+}
+
+function renderMemberEvidence(group, esc) {
+  const members = group.members ?? [];
+  if (members.length === 0) return "";
+  const relationshipNote = evidenceRelationshipText(group);
+  return `<details class="member-evidence">
+    <summary>Supporting native rules (${members.length})</summary>
+    <ul>
+      ${members.map((member) => `<li><a href="#${esc(member.ruleAnchor)}">${esc(ENGINE_LABELS[member.engine] || member.engine)}: ${esc(member.displayRuleId)}</a>
+        — ${esc(member.priority?.level || "unknown")}; ${member.scope?.distinctPageCount === null || member.scope?.distinctPageCount === undefined ? "page count unknown" : esc(`${member.scope.distinctPageCount} page${member.scope.distinctPageCount === 1 ? "" : "s"}`)}</li>`).join("")}
+    </ul>
+${relationshipNote ? `<p class="data-note">${esc(relationshipNote)}</p>` : ""}
+  </details>`;
+}
+
 function priorityBadge(group, esc) {
   const level = group.priority.level;
   return `<span class="priority-badge priority-${esc(level.toLowerCase())}">${esc(level)}</span>
@@ -161,6 +197,7 @@ export function renderPriorityFixes(groups, { totalCount = 0, limit = 5 } = {}, 
         <p class="priority-line">${priorityBadge(group, esc)}</p>
         <h3 id="${esc(titleId)}"><a href="#${esc(group.ruleAnchor)}">${esc(group.actionTitle)}</a></h3>
         <p class="technical-title">${esc(group.technicalTitle)}</p>
+        <p class="group-members">Reported by ${esc(engineList(group))} · ${ (group.members ?? []).length } native rule${(group.members ?? []).length === 1 ? "" : "s"}</p>
       </header>
       <p class="user-impact">${esc(group.userImpact.description)}</p>
       <dl class="finding-summary">
@@ -176,6 +213,7 @@ export function renderPriorityFixes(groups, { totalCount = 0, limit = 5 } = {}, 
         <p class="data-note">Generic rule guidance; adapt it to the implementation and verify it in context.</p>
         ${group.remediation.verificationSteps.length ? `<h4>Verify the fix</h4><ol>${group.remediation.verificationSteps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol>` : ""}
       </details>
+      ${renderMemberEvidence(group, esc)}
       <p class="finding-actions"><a href="#${esc(group.ruleAnchor)}">Supporting evidence for this finding</a></p>
     </article>`;
   }).join("\n");
@@ -235,6 +273,7 @@ export function renderSharedFixes(groups, { limit = 5, hasPatternInventory = fal
   const items = groups.map((group) => `<article class="shared-fix">
     <h3>Investigate ${esc(group.actionTitle)} across ${esc(pageCountText(group))}</h3>
     <p>${esc(group.userImpact.description)}</p>
+    <p class="group-members">Reported by ${esc(engineList(group))} · ${ (group.members ?? []).length } native rule${(group.members ?? []).length === 1 ? "" : "s"}</p>
     <dl class="finding-summary">
       <div><dt>Detected patterns</dt><dd>${group.sharedFix.candidates.length ? esc(group.sharedFix.candidates.join(", ")) : "No pattern identifier recorded"}</dd></div>
       <div><dt>Likely responsibility</dt><dd>${esc(rolesText(group))}</dd></div>

@@ -397,10 +397,24 @@ See [`LESSONS-LEARNED.md`](LESSONS-LEARNED.md).
 | Preservation | Native engine observations, correlation, ACT mappings, pattern inventory and assessment coverage remain in supporting evidence; old section anchors remain valid |
 | Verification | 197 report-related unit tests pass; issue #461 fixture rendered before/after; HTML/DOM/JS measurements recorded in `docs/REPORT-INFORMATION-ARCHITECTURE.md` |
 | Limitations | Browser, assistive-technology, forced-colours/print and task-based usability evaluation not performed; compact `report.json` lacks pattern/change data; cross-engine remediation grouping is Phase 2 |
-| PR | Pending at the time of this record |
+| PR | Merged as `c5452d80` (#467) |
 
 AI assistance proposed the redesign and implementation; maintainers remain responsible
 for review, accessibility verification and acceptance.
+
+### December 2026: cross-engine remediation groups (Phase 2)
+
+| Work | Contribution |
+|---|---|
+| Tool / model | DeepSeek Harness coding agent (`deepseek-flash` model) |
+| Contribution | Explicit semantic remediation families; cross-engine grouping with native member evidence; distinct-page union instead of summing; member priority preservation; relationship caveat; report rendering of "Reported by" and supporting native rules |
+| Preservation | Every native rule remains a member with its own rule-card anchor; engine-specific detail and correlation remain in supporting evidence |
+| Verification | 212 report-related tests (211 pass, 1 skipped); issue #461 fixture now 26 semantic groups / 25 actionable; merge tests cover cross-engine and same-engine grouping and distinct-page deduplication |
+| Limitations | Semantic grouping does not prove equivalent defects; family-specific guidance is still lead-member generic; browser/AT/print/forced-colours/task usability not verified |
+| PR | Pending at the time of this record |
+
+AI assistance proposed the grouping model and implementation; maintainers remain
+responsible for review and accessibility verification.
 
 ## Accountability and verification
 
