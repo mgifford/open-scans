@@ -1,10 +1,9 @@
 # AI session handoff and learnings
 
-**Last updated:** 2026-12-08
-**Open Scans checkpoint:** `34da6d7b` on `main` (PRs #439–#470 merged, plus the
-Phase 1 wrap-up handoff #468). Action-first report IA is on
-`feat/report-action-first-ia`, stacked on `feat/repair-guidance-dialog`
-(dialogs + form labels), which is stacked on `feat/report-browser-validation`.
+**Last updated:** 2026-12-09
+**Open Scans checkpoint:** `340677d3` on `main` (PRs #439–#474 merged). The
+display-preference work is on `feat/display-preferences`, based on
+`origin/main` at `340677d3`; it is not merged.
 Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
 assisted rerun. The collector cap is 100 pages. Archive stage 1 and the compact report
@@ -19,6 +18,46 @@ was verified, not the full requirement set.
 This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests.
+
+---
+
+### 2026-12-09 (display preferences): site-wide theme contract
+
+- Branch `feat/display-preferences`, based on `origin/main` at `340677d3`;
+  PR #475. Replaces the per-page theme toggles and the separate
+  `open-scans-theme`/`report-theme` keys with one contract:
+  `open-scans-display.v1`, `system|light|dark`, System = no key and no
+  `data-theme`.
+- `site-preferences.js` is the single client implementation, loaded in the
+  `<head>` of the home page, reports index and trends page; generated reports
+  inline the same file so they stay self-contained. Old keys are ignored, so
+  users start in System rather than inheriting a boot-written value.
+- The UI is a labelled native select (System/Light/Dark) plus a `role="status"`
+  message. System removes the stored key and resumes OS following; boot never
+  writes storage; storage denial still applies the theme for the page and says
+  it could not be saved.
+- Fixed while in the area: trends dark "no data" contrast (2.71:1), chart label
+  contrast and 8px labels on the home page, dark theme for the reports index,
+  320px reflow on the home page and reports index, `color-scheme`,
+  `prefers-contrast` (more/less/custom), forced-colours chart/sparkline colours,
+  reduced-motion spinner, the LinkedIn Label-in-Name mismatch and footer link
+  underlines.
+- Verified locally: `npm run lint` pass; both browser validators pass
+  (`validate:display-preferences` and `validate:remediation-report` on the
+  regenerated fixture); axe 0 violations in light/dark on all four surfaces;
+  320px `scrollWidth === clientWidth`; storage-denial and no-JS paths checked.
+  `npm test`: 1,235 pass, 1 skip, 1 fail in the live
+  `run-scan-output.test.mjs` scan (`accessibility-checker` ACHelper), which is
+  unrelated to these files and failed on rerun; the preceding full run before
+  the documentation edits was 1,236 pass, 1 skip, 0 fail.
+- Report cost: issue #461 fixture 2,055,109 -> 2,057,864 bytes (+0.13%),
+  gzip 188,439 -> 189,298, DOM 14,012 -> 14,016, inline JS 109,491 -> 111,562.
+  Site pages load one 3,214-byte script; reports add no request.
+- Unverified: screen readers, real OS theme changes, Firefox/WebKit, and
+  `prefers-contrast: less` (cannot be emulated in Playwright Chromium).
+- CI on PR #475: AccessLint pass; Lint and unit tests pass; bdd-acceptance pass.
+- Next safe step: review/merge #475, then run both validators against the
+  deployed Pages URL; if merging, no migration of the old theme keys is needed.
 
 ---
 

@@ -4,9 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accessibility Trends – Open Scans</title>
+  <script src="site-preferences.js"></script>
+  <noscript><style>.theme-preference { display: none !important; }</style></noscript>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
+      color-scheme: light dark;
       --primary: #0969da;
       --bg: #f6f8fa;
       --container-bg: #fff;
@@ -33,11 +36,13 @@
       }
     }
     [data-theme="dark"] {
+      color-scheme: dark;
       --primary: #58a6ff; --bg: #0d1117; --container-bg: #161b22; --text: #e6edf3;
       --muted: #8b949e; --border: #30363d; --success: #3fb950; --danger: #ff7b72;
       --warning: #e3b341; --surface: #21262d;
     }
     [data-theme="light"] {
+      color-scheme: light;
       --primary: #0969da; --bg: #f6f8fa; --container-bg: #fff; --text: #24292f;
       --muted: #57606a; --border: #d0d7de; --success: #1a7f37; --danger: #cf222e;
       --warning: #9a6700; --surface: #f6f8fa;
@@ -46,13 +51,36 @@
     .container { max-width: 1200px; margin: 0 auto; background: var(--container-bg); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); padding: 2rem; }
     .skip-link { position: absolute; top: -3rem; left: 0; background: var(--primary); color: #fff; padding: 0.5rem 1rem; text-decoration: none; font-weight: 600; z-index: 100; border-radius: 0 0 4px 4px; }
     .skip-link:focus { top: 0; }
-    nav.site-nav { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .site-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+    nav.site-nav { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; font-size: 0.9rem; }
     nav.site-nav a { color: var(--primary); text-decoration: none; }
     nav.site-nav a:hover { text-decoration: underline; }
     nav.site-nav a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
     nav.site-nav a[aria-current] { font-weight: 700; text-decoration: underline; }
-    .theme-toggle { margin-left: auto; background: none; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); cursor: pointer; padding: 0.3rem 0.5rem; font-size: 1rem; }
-    .theme-toggle:focus-visible { outline: 2px solid var(--primary); }
+    .theme-preference { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; margin-left: auto; min-width: 0; }
+    .theme-preference label { color: var(--muted); font-size: 0.9rem; }
+    .theme-preference select { width: auto; min-height: 2.25rem; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; background-color: var(--container-bg); color: var(--text); font: inherit; font-size: 0.9rem; line-height: 1.2; }
+    .theme-preference select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .theme-status { flex-basis: 100%; font-size: 0.8rem; color: var(--muted); }
+    .theme-status:empty { display: none; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (prefers-contrast: more) {
+      :root { --border: #57606a; --muted: #24292f; }
+      [data-theme="dark"] { --border: #8b949e; --muted: #e6edf3; }
+    }
+    @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+      :root:not([data-theme]) { --border: #8b949e; --muted: #e6edf3; }
+    }
+    @media (prefers-contrast: less) {
+      .container { box-shadow: none; }
+    }
+    @media (prefers-contrast: custom) {
+      :root, [data-theme="light"], [data-theme="dark"] {
+        --bg: Canvas; --container-bg: Canvas; --text: CanvasText; --muted: CanvasText;
+        --primary: LinkText; --border: CanvasText; --surface: Canvas;
+      }
+    }
+    @media print { .theme-preference, .skip-link { display: none; } }
     h1 { color: var(--primary); font-size: 1.75rem; margin-bottom: 0.5rem; }
     .subtitle { color: var(--muted); margin-bottom: 1.5rem; }
     .stats-bar { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
@@ -84,18 +112,34 @@
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1.5rem; }
     .no-data { color: var(--muted); padding: 2rem; text-align: center; }
     footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.875rem; }
+    footer a { text-decoration: underline; }
     @media (max-width: 599px) { body { padding: 0.75rem; } .container { padding: 1rem; } }
+    @media (forced-colors: active) {
+      .spark-bar-baseline, .spark-bar-improving, .spark-bar-worsening, .spark-bar-stable { fill: CanvasText; }
+      .theme-preference select { color: ButtonText; background-color: ButtonFace; border-color: ButtonText; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <nav class="site-nav" aria-label="Site navigation">
-      <a href="index.html">Submit URLs</a>
-      <a href="reports.html">All Reports</a>
-      <a href="trends.html" aria-current="page">Trends</a>
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">🌙</button>
-    </nav>
+    <header class="site-bar">
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="index.html">Submit URLs</a>
+        <a href="reports.html">All Reports</a>
+        <a href="trends.html" aria-current="page">Trends</a>
+      </nav>
+      <div class="theme-preference">
+        <label for="theme-select">Theme</label>
+        <select id="theme-select" name="theme" aria-describedby="theme-help">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="theme-status" id="theme-status" role="status"></p>
+        <p class="visually-hidden" id="theme-help">Saved on this device. System follows your device setting.</p>
+      </div>
+    </header>
 
     <main id="main-content">
       <h1>Accessibility Trends</h1>
@@ -313,7 +357,7 @@
         <td class="num">203</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-309/2026-06-05T15-41-17-128Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -323,7 +367,7 @@
         <td class="num">667</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-310/2026-06-05T16-23-50-313Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -333,7 +377,7 @@
         <td class="num">6205</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-313/2026-06-12T10-17-30-639Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -353,7 +397,7 @@
         <td class="num">1035</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-316/2026-06-12T17-53-09-170Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -363,7 +407,7 @@
         <td class="num">152</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-319/2026-06-30T12-29-03-322Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -373,7 +417,7 @@
         <td class="num">88</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-320/2026-07-26T01-02-27-332Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -383,7 +427,7 @@
         <td class="num">298</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-321/2026-06-30T13-24-36-363Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -393,7 +437,7 @@
         <td class="num">309</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-322/2026-06-30T13-31-27-436Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -403,7 +447,7 @@
         <td class="num">15</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-324/2026-07-07T14-43-34-792Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -423,7 +467,7 @@
         <td class="num">798</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-326/2026-07-09T16-25-56-920Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -433,7 +477,7 @@
         <td class="num">1211</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-327/2026-07-14T14-06-36-896Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -443,7 +487,7 @@
         <td class="num">1131</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-328/2026-07-14T20-46-42-661Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -453,7 +497,7 @@
         <td class="num">1000</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-329/2026-07-17T20-35-45-852Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -473,7 +517,7 @@
         <td class="num">160</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-335/2026-07-31T14-15-23-433Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -483,7 +527,7 @@
         <td class="num">527</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-338/2026-08-05T14-36-34-116Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -493,7 +537,7 @@
         <td class="num">1338</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-339/2026-08-05T15-16-17-749Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -503,7 +547,7 @@
         <td class="num">3779</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-340/2026-08-05T15-08-33-785Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -513,7 +557,7 @@
         <td class="num">625</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-341/2026-08-05T14-45-04-874Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -523,7 +567,7 @@
         <td class="num">0</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-344/2026-08-10T18-06-41-583Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -533,7 +577,7 @@
         <td class="num">1054</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-346/2026-08-20T15-56-11-834Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -543,7 +587,7 @@
         <td class="num">53</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-347/2026-08-20T17-08-11-916Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -563,7 +607,7 @@
         <td class="num">2485</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-351/2026-09-14T14-44-51-809Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -573,7 +617,7 @@
         <td class="num">623</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-352/2026-09-14T14-56-51-845Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -583,7 +627,7 @@
         <td class="num">2706</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-353/2026-09-14T14-12-20-749Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -593,7 +637,7 @@
         <td class="num">4</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-355/2026-09-15T13-50-42-260Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -603,7 +647,7 @@
         <td class="num">1675</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-357/2026-09-25T11-42-56-317Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -613,7 +657,7 @@
         <td class="num">2836</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-358/2026-09-28T11-03-08-856Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -623,7 +667,7 @@
         <td class="num">1471</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-362/2026-10-12T00-35-18-974Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -633,7 +677,7 @@
         <td class="num">517</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-363/2026-10-15T14-06-11-181Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -643,7 +687,7 @@
         <td class="num">11</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-365/2026-10-25T01-29-25-652Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -653,7 +697,7 @@
         <td class="num">6</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-366/2026-10-30T16-10-04-259Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -673,7 +717,7 @@
         <td class="num">39</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-369/2026-11-02T13-37-27-920Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -683,7 +727,7 @@
         <td class="num">4643</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-372/2026-11-03T06-36-24-798Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -693,7 +737,7 @@
         <td class="num">1980</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-373/2026-11-03T06-43-51-424Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -703,7 +747,7 @@
         <td class="num">2250</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-374/2026-11-04T00-18-45-039Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -713,7 +757,7 @@
         <td class="num">66</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-375/2026-11-09T19-45-43-057Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -723,7 +767,7 @@
         <td class="num">3499</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-376/2026-11-12T10-01-02-949Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -733,7 +777,7 @@
         <td class="num">3082</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-377/2026-11-12T10-18-11-074Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -743,7 +787,7 @@
         <td class="num">1849</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-378/2026-11-12T10-38-17-043Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -753,7 +797,7 @@
         <td class="num">886</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-379/2026-11-12T19-14-32-344Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -763,7 +807,7 @@
         <td class="num">3864</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-380/2026-11-12T19-25-15-431Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -773,7 +817,7 @@
         <td class="num">5769</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-381/2026-11-13T17-43-03-586Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -803,7 +847,7 @@
         <td class="num">49</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-397/2026-11-19T02-23-13-106Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -833,7 +877,7 @@
         <td class="num">880</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-435/2026-11-25T13-42-19-955Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -843,7 +887,7 @@
         <td class="num">16751</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-436/2026-11-26T18-41-55-267Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -853,7 +897,7 @@
         <td class="num">1311</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-446/2026-11-30T00-00-59-702Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -863,7 +907,7 @@
         <td class="num">148</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-450/2026-11-30T01-40-26-805Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -883,7 +927,7 @@
         <td class="num">1946</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-456/2026-12-01T00-54-26-952Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -893,7 +937,7 @@
         <td class="num">8398</td>
         <td class="num ">—</td>
         <td class="num">1</td>
-        <td class="sparkline-cell"><em style="color:#57606a;font-size:0.8rem">Not enough data</em></td>
+        <td class="sparkline-cell"><em class="sparkline-none">Not enough data</em></td>
         <td><a href="reports/issues/issue-457/2026-12-01T01-58-25-268Z/report.html">Latest report</a></td>
       </tr>
       <tr>
@@ -1037,30 +1081,8 @@
     </main>
 
     <footer>
-      <p>Generated by <a href="https://github.com/mgifford/open-scans">open-scans</a> · <time datetime="2026-12-09T08:58:00.125Z">12/9/2026, 8:58:00 AM</time></p>
+      <p>Generated by <a href="https://github.com/mgifford/open-scans">open-scans</a> · <time datetime="2026-12-09T11:00:53.933Z">12/9/2026, 6:00:53 AM</time></p>
     </footer>
   </div>
-
-  <script>
-  (function () {
-    var stored = null;
-    try { stored = localStorage.getItem('open-scans-theme'); } catch (e) {}
-    var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', theme);
-
-    var btn = document.getElementById('theme-toggle');
-    if (!btn) return;
-    btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-    btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    btn.addEventListener('click', function () {
-      var current = document.documentElement.getAttribute('data-theme') || 'light';
-      var next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      btn.textContent = next === 'dark' ? '☀️' : '🌙';
-      btn.setAttribute('aria-label', next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-      try { localStorage.setItem('open-scans-theme', next); } catch (e) {}
-    });
-  }());
-  </script>
 </body>
 </html>

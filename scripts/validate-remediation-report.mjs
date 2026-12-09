@@ -190,11 +190,15 @@ async function main() {
     if (results.checks.noJs.markdownLinks !== totalCards) addFailure(results, "no-JS Markdown downloads", String(results.checks.noJs.markdownLinks));
     await noJsContext.close();
 
-    // Dark theme
-    await page.click("#theme-toggle");
+    // Dark theme (the preference is a native select with a System default)
+    await page.selectOption("#theme-select", "dark");
     await page.waitForTimeout(250);
     results.checks.darkTheme = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
     if (results.checks.darkTheme !== "dark") addFailure(results, "dark theme", String(results.checks.darkTheme));
+    results.checks.storedTheme = await page.evaluate(() => localStorage.getItem("open-scans-display.v1"));
+    if (!results.checks.storedTheme || !results.checks.storedTheme.includes('"theme":"dark"')) {
+      addFailure(results, "dark theme persistence", String(results.checks.storedTheme));
+    }
     await runAxe(page, axeSource, "dark", results);
 
     // 320px reflow

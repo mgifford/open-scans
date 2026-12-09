@@ -151,7 +151,7 @@ function priorityBadge(group, esc) {
  * @param {Array<[string,string]>} overview.navEntries
  * @param {string} overview.scanContextHtml
  * @param {string} overview.modeSummaryHtml
- * @param {string} overview.themeToggleHtml
+ * @param {string} overview.themePreferenceHtml
  * @param {(value: any) => string} esc
  */
 export function renderOverviewHeader(overview, esc) {
@@ -213,7 +213,7 @@ export function renderOverviewHeader(overview, esc) {
         </ul>
       </nav>
     </div>
-    ${overview.themeToggleHtml}
+    ${overview.themePreferenceHtml}
   </header>
 
   <details class="scan-details">

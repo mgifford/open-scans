@@ -197,5 +197,5 @@ test("existing report sections are unchanged in the assembled document", () => {
   assert.match(html, /id="section-summary"/);
   assert.match(html, /id="section-issues"/);
   assert.match(html, /class="skip-link"/);
-  assert.match(html, /id="theme-toggle"/);
+  assert.match(html, /id="theme-select"/);
 });

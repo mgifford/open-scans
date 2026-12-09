@@ -37,6 +37,14 @@ import {
 import { buildRemediationBacklog, toDataUri } from "./remediation-export.mjs";
 import { buildTechnologyContextMap, getTechnologyContextForPages } from "./technology-context.mjs";
 import { loadRepairKnowledge, resolveRepairGuidance } from "./repair-guidance.mjs";
+import { readFileSync } from "node:fs";
+import { renderThemePreferenceHtml } from "./preferences.mjs";
+
+// Inline the client script so every report stays a self-contained file.
+const SITE_PREFERENCES_SCRIPT = readFileSync(
+  new URL("../site-preferences.js", import.meta.url),
+  "utf8"
+);
 
 /**
  * Escape a string for safe inclusion in HTML.
@@ -689,15 +697,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     <span><strong>Duration:</strong> ${escapeHtml(durationLabel)}</span>
     <span><strong>URLs:</strong> ${escapeHtml(urlsLabel)}</span>`;
 
-  const themeToggleHtml = `<button id="theme-toggle" aria-label="Switch to dark mode">
-        <svg aria-hidden="true" class="theme-icon sun-icon" viewBox="0 0 24 24" width="20" height="20">
-          <circle cx="12" cy="12" r="5" fill="currentColor"/>
-          <path fill="currentColor" d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <svg aria-hidden="true" class="theme-icon moon-icon" viewBox="0 0 24 24" width="20" height="20">
-          <path fill="currentColor" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
-        </svg>
-      </button>`;
+  const themePreferenceHtml = renderThemePreferenceHtml();
 
   const hasPatternInventory = Boolean(summary.patternInventory && Array.isArray(summary.patternInventory.patterns));
   const hasWarnings = (summary.results ?? []).some((result) =>
@@ -785,7 +785,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     navEntries: reportNavEntries,
     scanContextHtml: scanDetailsHtml,
     modeSummaryHtml,
-    themeToggleHtml
+    themePreferenceHtml
   }, escapeHtml);
 
   const priorityFixesHtml = renderPriorityFixes(
@@ -1433,9 +1433,12 @@ ${reflowFlagged.map((r) => {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accessibility Report: ${escapeHtml(scanTitle || `Issue #${issueNumber}`)}</title>
   <script>document.documentElement.classList.add('js');</script>
+  <script>${SITE_PREFERENCES_SCRIPT}</script>
+  <noscript><style>.theme-preference { display: none !important; }</style></noscript>
   <style>
     /* ── Color tokens ── */
     :root {
+      color-scheme: light dark;
       --primary: #0969da;
       --link: #0550ae;
       --link-visited: #6f42c1;
@@ -1496,6 +1499,7 @@ ${reflowFlagged.map((r) => {
 
     /* ── Manual theme overrides via data-theme attribute ── */
     [data-theme="light"] {
+      color-scheme: light;
       --primary: #0969da;
       --link: #0550ae;
       --link-visited: #6f42c1;
@@ -1524,6 +1528,7 @@ ${reflowFlagged.map((r) => {
     }
 
     [data-theme="dark"] {
+      color-scheme: dark;
       --primary: #58a6ff;
       --link: #79c0ff;
       --link-visited: #d2a8ff;
@@ -1551,11 +1556,37 @@ ${reflowFlagged.map((r) => {
       --filter-banner-border: #1e3a5f;
     }
 
+    /* ── Contrast preferences ── */
+    @media (prefers-contrast: more) {
+      :root { --border: #57606a; --muted: #24292f; }
+      [data-theme="dark"] { --border: #8b949e; --muted: #e6edf3; }
+    }
+    @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+      :root:not([data-theme]) { --border: #8b949e; --muted: #e6edf3; }
+    }
+    @media (prefers-contrast: less) {
+      .container { box-shadow: none; }
+    }
+    @media (prefers-contrast: custom) {
+      :root,
+      [data-theme="light"],
+      [data-theme="dark"] {
+        --bg: Canvas;
+        --container-bg: Canvas;
+        --text: CanvasText;
+        --muted: CanvasText;
+        --primary: LinkText;
+        --border: CanvasText;
+        --surface: Canvas;
+        --hover-bg: Canvas;
+      }
+    }
+
     /* ── Forced-colors / high contrast ── */
     @media (forced-colors: active) {
       .card { border: 1px solid CanvasText; }
       .anchor-link:focus { outline: 2px solid Highlight; }
-      #theme-toggle { color: ButtonText; background-color: ButtonFace; border: 1px solid ButtonText; }
+      .theme-preference select { color: ButtonText; background-color: ButtonFace; border: 1px solid ButtonText; }
       .skip-link { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
     }
 
@@ -1641,31 +1672,32 @@ ${reflowFlagged.map((r) => {
       padding-top: 0.25rem;
     }
 
-    /* ── Theme toggle button ── */
-    #theme-toggle {
+    /* ── Theme preference ── */
+    .theme-preference {
       flex-shrink: 0;
-      padding: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.5rem;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .theme-preference label { color: var(--muted); font-size: 0.9rem; }
+    .theme-preference select {
+      width: auto;
+      min-height: 2.25rem;
+      padding: 0.35rem 0.5rem;
       border: 1px solid var(--border);
+      border-radius: 4px;
       background-color: var(--container-bg);
       color: var(--text);
-      cursor: pointer;
-      border-radius: 4px;
-      line-height: 0;
+      font: inherit;
+      font-size: 0.9rem;
+      line-height: 1.2;
     }
-    #theme-toggle:hover { background-color: var(--hover-bg); }
-    #theme-toggle:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
-    .theme-icon { display: block; width: 20px; height: 20px; }
-    /* Default: show moon (switch-to-dark affordance) */
-    .sun-icon { display: none; }
-    .moon-icon { display: block; }
-    @media (prefers-color-scheme: dark) {
-      .sun-icon { display: block; }
-      .moon-icon { display: none; }
-    }
-    [data-theme="dark"] .sun-icon { display: block; }
-    [data-theme="dark"] .moon-icon { display: none; }
-    [data-theme="light"] .sun-icon { display: none; }
-    [data-theme="light"] .moon-icon { display: block; }
+    .theme-preference select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .theme-status { flex-basis: 100%; font-size: 0.8rem; color: var(--muted); }
+    .theme-status:empty { display: none; }
 
     /* ── Section headings with anchor links ── */
     .section-heading {
@@ -2285,7 +2317,7 @@ ${reflowFlagged.map((r) => {
     .change-list { list-style: disc; padding-left: 1.5rem; font-size: 0.85rem; margin: 0.5rem 0; }
     .change-list li { padding: 0.2rem 0; }
     @media print {
-      .nav, .filters, .nav-item, .priority-section, .filter-banner, #theme-toggle, .skip-link, .anchor-link { display: none; }
+      .nav, .filters, .nav-item, .priority-section, .filter-banner, .theme-preference, .skip-link, .anchor-link { display: none; }
       details { border: none; }
       summary { background: none; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
       .container { box-shadow: none; max-width: none; width: 100%; padding: 0; }
@@ -2528,7 +2560,7 @@ ${reflowFlagged.map((r) => {
       .scan-summary dd { font-size: 1.3rem; }
     }
     @media print {
-      .toc, .scan-details, .priority-model, .filters, #theme-toggle { display: none; }
+      .toc, .scan-details, .priority-model, .filters, .theme-preference { display: none; }
       .priority-fix, .shared-fix, .improvement { break-inside: avoid; }
       .secondary-section > summary { display: none !important; }
       .secondary-section > *:not(summary) { display: block !important; }
@@ -2709,42 +2741,6 @@ ${engineAccordionHtml}
   </main>
 
   <script>
-    // ── Theme toggle ──
-    const themeToggle = document.getElementById('theme-toggle');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-    const savedTheme = localStorage.getItem('report-theme');
-    let currentTheme;
-    let userOverride = false;
-
-    if (savedTheme) {
-      currentTheme = savedTheme;
-      userOverride = true;
-    } else {
-      currentTheme = prefersDark.matches ? 'dark' : 'light';
-    }
-
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    }
-
-    themeToggle.addEventListener('click', () => {
-      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-      currentTheme = newTheme;
-      userOverride = true;
-      localStorage.setItem('report-theme', newTheme);
-      applyTheme(newTheme);
-    });
-
-    prefersDark.addEventListener('change', (e) => {
-      if (!userOverride) {
-        currentTheme = e.matches ? 'dark' : 'light';
-        applyTheme(currentTheme);
-      }
-    });
-
-    applyTheme(currentTheme);
-
     // Open collapsed rule/accordion details when a deep link targets them.
     function openDetailsForHash(hash) {
       const id = String(hash || "").replace(/^#/, "");

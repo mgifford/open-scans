@@ -244,23 +244,28 @@ test("generateInteractiveHtml includes CSS custom properties for both light and 
   );
 });
 
-test("generateInteractiveHtml includes theme toggle button", () => {
+test("generateInteractiveHtml includes a native theme preference", () => {
   const html = generateInteractiveHtml(makeSummary());
   assert.ok(
-    html.includes('id="theme-toggle"'),
-    "Should have a theme toggle button"
+    html.includes('id="theme-select"'),
+    "Should have a theme select"
   );
   assert.ok(
-    html.includes('aria-label="Switch to dark mode"'),
-    "Toggle button should have a descriptive aria-label"
+    html.includes('<label for="theme-select">Theme</label>'),
+    "Select should have a visible label"
   );
   assert.ok(
-    html.includes('class="theme-icon sun-icon"'),
-    "Toggle should include a sun icon for switching to light mode"
+    html.includes('<option value="system">System</option>'),
+    "Select should offer the System default"
   );
   assert.ok(
-    html.includes('class="theme-icon moon-icon"'),
-    "Toggle should include a moon icon for switching to dark mode"
+    html.includes('<option value="light">Light</option>') &&
+      html.includes('<option value="dark">Dark</option>'),
+    "Select should offer Light and Dark"
+  );
+  assert.ok(
+    html.includes('id="theme-status"') && html.includes('role="status"'),
+    "Should have a status region for save feedback"
   );
 });
 
@@ -292,19 +297,23 @@ test("generateInteractiveHtml includes a replicate-this-scan section", () => {
   assert.ok(html.includes("### Scan context"));
 });
 
-test("generateInteractiveHtml includes JavaScript for theme persistence", () => {
+test("generateInteractiveHtml inlines the shared preference script", () => {
   const html = generateInteractiveHtml(makeSummary());
   assert.ok(
-    html.includes("localStorage.setItem('report-theme'"),
-    "Should persist theme choice in localStorage"
+    html.includes("open-scans-display.v1"),
+    "Should use the shared, versioned preference key"
   );
   assert.ok(
-    html.includes("localStorage.getItem('report-theme')"),
-    "Should read theme from localStorage on load"
+    html.includes("localStorage.setItem(STORAGE_KEY"),
+    "Should persist the chosen theme under the shared key"
   );
   assert.ok(
-    html.includes("applyTheme"),
-    "Should define an applyTheme function"
+    html.includes("localStorage.getItem(STORAGE_KEY)"),
+    "Should read the stored theme on load"
+  );
+  assert.ok(
+    html.includes("sanitizeTheme") && html.includes("applyTheme"),
+    "Should validate the stored value and apply it"
   );
 });
 
