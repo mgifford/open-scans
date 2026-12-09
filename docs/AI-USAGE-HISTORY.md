@@ -430,6 +430,19 @@ responsible for review and accessibility verification.
 AI assistance proposed the export/filter implementation; maintainers remain
 responsible for review, browser/AT verification and acceptance.
 
+### December 2026: browser and reflow evaluation
+
+| Work | Contribution |
+|---|---|
+| Tool / model | DeepSeek Harness coding agent (`deepseek-flash` model) |
+| Contribution | Reusable Playwright validator; browser checks for filters, URL state, no-JS fallback, exports, clipboard, axe light/dark, 320px reflow, print and forced colours; fixes for count-button contrast, a prohibited ARIA label, and several narrow-width table/form/grid overflows |
+| Verification | `npm run validate:remediation-report` passed on issue #461 in Chrome 158: axe 0 violations light/dark; 25 groups; filters and reload; JSON/Markdown exports; no-JS 25 cards; 320px reflow; print and forced colours |
+| Limitations | No actual screen-reader, Firefox/WebKit, scanned-site axe, task usability or forced-colours print run; report is roughly 2 MB; Chromium verification is not AT verification |
+| PR | Pending at the time of this record |
+
+AI assistance implemented the validation and fixes; a human still needs to
+perform the assistive-technology and keyboard-only usability pass.
+
 ## Accountability and verification
 
 AI-generated content must be treated as proposed work rather than authoritative evidence.

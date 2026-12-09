@@ -1594,6 +1594,10 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     .card h3 { font-size: 1rem; margin-bottom: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .stat { font-size: 2.5rem; font-weight: 700; line-height: 1; margin-bottom: 0.5rem; }
     .card-issues-overview { grid-column: span 2; }
+    @media (max-width: 700px) {
+      .dashboard { grid-template-columns: 1fr; }
+      .card-issues-overview { grid-column: auto; }
+    }
     .issues-breakdown { list-style: disc; padding-left: 1.4rem; margin: 0; font-size: 0.9rem; line-height: 2; }
     .issues-breakdown li { color: var(--text); }
     .stat-inline { font-size: 1.4rem; font-weight: 700; }
@@ -1690,6 +1694,11 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
 
     .rule-content { padding: 1.5rem; border-top: 1px solid var(--border); }
     .rule-details { margin-bottom: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .rule-details > div { min-width: 0; }
+    .rule-details li { overflow-wrap: anywhere; }
+    @media (max-width: 700px) {
+      .rule-details { grid-template-columns: 1fr; gap: 1rem; }
+    }
     .act-alignment-section { margin: 1.25rem 0 1.5rem; }
     .act-alignment-section h4 { margin-bottom: 0.75rem; }
     .act-alignment-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
@@ -1731,7 +1740,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     .replication-grid {
       display: grid;
       gap: 1rem;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
       margin-top: 1rem;
     }
     .scan-context-note {
@@ -1759,6 +1768,10 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     /* ── Multi-engine evidence ── */
     .corr-section { margin: 2rem 0; }
     .corr-counts { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0.5rem 0 1.5rem; }
+    @media (max-width: 700px) {
+      .corr-counts { grid-template-columns: 1fr; }
+      .corr-counts dt, .corr-counts dd { min-width: 0; overflow-wrap: anywhere; }
+    }
     .corr-counts dt { font-weight: 600; }
     .corr-counts dd { margin: 0; }
     .table-scroll { overflow-x: auto; }
@@ -1768,6 +1781,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     .corr-table thead th { background: var(--surface); }
     .corr-issues { list-style: none; padding-left: 0; }
     .corr-issues > li { border: 1px solid var(--border); border-radius: 4px; margin-bottom: 0.75rem; padding: 0.5rem 0.75rem; }
+    .corr-issues code { overflow-wrap: anywhere; }
     .corr-issues summary { cursor: pointer; font-weight: 600; }
     .corr-issues summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
     .corr-tag { font-weight: 400; font-size: 0.8rem; border: 1px solid var(--border); border-radius: 3px; padding: 0 0.3rem; margin-left: 0.35rem; }
@@ -1810,7 +1824,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
       cursor: pointer;
       font-size: 0.9rem;
       font-weight: 600;
-      color: var(--primary);
+      color: var(--link);
       min-width: 2.5rem;
       text-align: right;
       transition: background 0.15s, border-color 0.15s;
@@ -2232,8 +2246,9 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
 
     .remediation-workspace { margin: 2rem 0; }
     .remediation-filters { align-items: flex-end; }
-    .remediation-filters .filter-group { min-width: 10rem; }
+    .remediation-filters .filter-group { flex: 1 1 12rem; min-width: 0; max-width: 100%; flex-direction: column; align-items: stretch; }
     .remediation-filters .filter-label { display: block; margin-bottom: 0.2rem; }
+    .remediation-filters select { width: 100%; max-width: 100%; min-width: 0; }
     .remediation-filters .filter-count-text { margin-inline-start: auto; }
     .backlog-downloads { margin: 0 0 1rem; }
     .backlog-group {
@@ -2275,6 +2290,12 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
       padding: 1rem 1.1rem;
       margin: 0 0 1rem;
       background: var(--container-bg);
+    }
+    .priority-fix-header, .backlog-group-header {
+      display: block;
+      border-bottom: 0;
+      margin-bottom: 0;
+      padding-bottom: 0;
     }
     .priority-fix-header h3, .shared-fix h3, .improvement h3 {
       margin: 0.25rem 0 0.2rem;
@@ -2472,7 +2493,7 @@ ${ASSESSMENT_CSS}
               ${manualTestingCount} axe incomplete finding${manualTestingCount === 1 ? '' : 's'}
             </li>
             <li>
-              <strong>Total: <span class="stat-inline" aria-label="${totalIssues} total issues">${totalIssues}</span></strong>
+              <strong>Total: <span class="stat-inline">${totalIssues}</span></strong>
               across ${consolidatedFailures.length} unique rules &amp; ${engineCount} accessibility engine${engineCount !== 1 ? 's' : ''}
             </li>
           </ul>

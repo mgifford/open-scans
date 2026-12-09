@@ -102,6 +102,12 @@ When changing `scanner/interactive-report.mjs`, `scanner/remediation-view.mjs`,
     fully visible and usable without JavaScript; treat filters, copy buttons and
     client-side bundles as enhancements. Do not embed the same all-issues
     Markdown as a second payload.
+11. **Validate the report in a browser, including 320px reflow.** When changing
+    report markup or CSS, run
+    `npm run validate:remediation-report -- --report=...` with a Playwright
+    browser. Check light/dark axe, no-JS fallback, filters/downloads, print and
+    forced colours, and keep `scrollWidth === clientWidth` at 320px. Do not
+    claim screen-reader or cross-browser verification from a Chromium/axe pass.
 
 ### Security Best Practices (Public Data)
 

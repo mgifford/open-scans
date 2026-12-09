@@ -293,6 +293,10 @@
     .card h3 { font-size: 1rem; margin-bottom: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .stat { font-size: 2.5rem; font-weight: 700; line-height: 1; margin-bottom: 0.5rem; }
     .card-issues-overview { grid-column: span 2; }
+    @media (max-width: 700px) {
+      .dashboard { grid-template-columns: 1fr; }
+      .card-issues-overview { grid-column: auto; }
+    }
     .issues-breakdown { list-style: disc; padding-left: 1.4rem; margin: 0; font-size: 0.9rem; line-height: 2; }
     .issues-breakdown li { color: var(--text); }
     .stat-inline { font-size: 1.4rem; font-weight: 700; }
@@ -389,6 +393,11 @@
 
     .rule-content { padding: 1.5rem; border-top: 1px solid var(--border); }
     .rule-details { margin-bottom: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .rule-details > div { min-width: 0; }
+    .rule-details li { overflow-wrap: anywhere; }
+    @media (max-width: 700px) {
+      .rule-details { grid-template-columns: 1fr; gap: 1rem; }
+    }
     .act-alignment-section { margin: 1.25rem 0 1.5rem; }
     .act-alignment-section h4 { margin-bottom: 0.75rem; }
     .act-alignment-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
@@ -430,7 +439,7 @@
     .replication-grid {
       display: grid;
       gap: 1rem;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
       margin-top: 1rem;
     }
     .scan-context-note {
@@ -458,6 +467,10 @@
     /* ── Multi-engine evidence ── */
     .corr-section { margin: 2rem 0; }
     .corr-counts { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0.5rem 0 1.5rem; }
+    @media (max-width: 700px) {
+      .corr-counts { grid-template-columns: 1fr; }
+      .corr-counts dt, .corr-counts dd { min-width: 0; overflow-wrap: anywhere; }
+    }
     .corr-counts dt { font-weight: 600; }
     .corr-counts dd { margin: 0; }
     .table-scroll { overflow-x: auto; }
@@ -467,6 +480,7 @@
     .corr-table thead th { background: var(--surface); }
     .corr-issues { list-style: none; padding-left: 0; }
     .corr-issues > li { border: 1px solid var(--border); border-radius: 4px; margin-bottom: 0.75rem; padding: 0.5rem 0.75rem; }
+    .corr-issues code { overflow-wrap: anywhere; }
     .corr-issues summary { cursor: pointer; font-weight: 600; }
     .corr-issues summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
     .corr-tag { font-weight: 400; font-size: 0.8rem; border: 1px solid var(--border); border-radius: 3px; padding: 0 0.3rem; margin-left: 0.35rem; }
@@ -509,7 +523,7 @@
       cursor: pointer;
       font-size: 0.9rem;
       font-weight: 600;
-      color: var(--primary);
+      color: var(--link);
       min-width: 2.5rem;
       text-align: right;
       transition: background 0.15s, border-color 0.15s;
@@ -931,8 +945,9 @@
 
     .remediation-workspace { margin: 2rem 0; }
     .remediation-filters { align-items: flex-end; }
-    .remediation-filters .filter-group { min-width: 10rem; }
+    .remediation-filters .filter-group { flex: 1 1 12rem; min-width: 0; max-width: 100%; flex-direction: column; align-items: stretch; }
     .remediation-filters .filter-label { display: block; margin-bottom: 0.2rem; }
+    .remediation-filters select { width: 100%; max-width: 100%; min-width: 0; }
     .remediation-filters .filter-count-text { margin-inline-start: auto; }
     .backlog-downloads { margin: 0 0 1rem; }
     .backlog-group {
@@ -974,6 +989,12 @@
       padding: 1rem 1.1rem;
       margin: 0 0 1rem;
       background: var(--container-bg);
+    }
+    .priority-fix-header, .backlog-group-header {
+      display: block;
+      border-bottom: 0;
+      margin-bottom: 0;
+      padding-bottom: 0;
     }
     .priority-fix-header h3, .shared-fix h3, .improvement h3 {
       margin: 0.25rem 0 0.2rem;
@@ -1114,14 +1135,14 @@
     .assessment-procedure li { margin: 0.2rem 0; }
     .assessment-procedure summary { cursor: pointer; }
     .assessment-procedure .assessment-refs { font-size: 0.85rem; color: var(--muted); }
-    .assessment-form { border-top: 1px solid var(--border); margin-top: 0.75rem; padding-top: 0.75rem; display: grid; gap: 0.6rem; max-width: 46rem; }
-    .assessment-form fieldset { border: 1px solid var(--border); border-radius: 4px; padding: 0.5rem 0.75rem; margin: 0; }
+    .assessment-form { border-top: 1px solid var(--border); margin-top: 0.75rem; padding-top: 0.75rem; display: grid; gap: 0.6rem; max-width: min(46rem, 100%); min-width: 0; }
+    .assessment-form fieldset { border: 1px solid var(--border); border-radius: 4px; padding: 0.5rem 0.75rem; margin: 0; min-width: 0; }
     .assessment-form legend { font-weight: 600; font-size: 0.9rem; padding: 0 0.25rem; }
-    .assessment-field { display: flex; flex-direction: column; gap: 0.25rem; }
+    .assessment-field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
     .assessment-field label, .assessment-form legend { font-size: 0.9rem; }
-    .assessment-field select, .assessment-field input, .assessment-field textarea { font: inherit; padding: 0.35rem 0.45rem; border: 1px solid var(--border); border-radius: 4px; background: var(--container-bg); color: var(--text); }
+    .assessment-field select, .assessment-field input, .assessment-field textarea { font: inherit; padding: 0.35rem 0.45rem; border: 1px solid var(--border); border-radius: 4px; background: var(--container-bg); color: var(--text); width: 100%; max-width: 100%; box-sizing: border-box; }
     .assessment-field textarea { min-height: 4rem; resize: vertical; }
-    .assessment-field-row { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+    .assessment-field-row { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); min-width: 0; }
     .assessment-help { font-size: 0.85rem; color: var(--muted); margin: 0; max-width: 60ch; }
     .assessment-errors { border: 2px solid var(--critical); border-radius: 4px; padding: 0.5rem 0.75rem; margin: 0.5rem 0; }
     .assessment-errors:empty { display: none; }
@@ -18668,7 +18689,7 @@ XPath:
               277 axe incomplete findings
             </li>
             <li>
-              <strong>Total: <span class="stat-inline" aria-label="2011 total issues">2011</span></strong>
+              <strong>Total: <span class="stat-inline">2011</span></strong>
               across 48 unique rules &amp; 2 accessibility engines
             </li>
           </ul>
@@ -18891,6 +18912,7 @@ XPath:
             <p><strong>ACT rules:</strong> 23a2a8</p>
             
             <p>Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.</p>
+            <div class="table-scroll">
             <table class="corr-table">
               <caption>Evidence from each engine for this correlated finding</caption>
               <thead>
@@ -18913,6 +18935,7 @@ XPath:
                 </tr>
               </tbody>
             </table>
+            </div>
           </details>
         </li>
         <li data-mapping="inferred">
@@ -18923,6 +18946,7 @@ XPath:
             <p><strong>ACT rules:</strong> ffd0e9</p>
             
             <p>Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.</p>
+            <div class="table-scroll">
             <table class="corr-table">
               <caption>Evidence from each engine for this correlated finding</caption>
               <thead>
@@ -18945,6 +18969,7 @@ XPath:
                 </tr>
               </tbody>
             </table>
+            </div>
           </details>
         </li>
         <li data-mapping="inferred">
@@ -18955,6 +18980,7 @@ XPath:
             <p><strong>ACT rules:</strong> c487ae</p>
             
             <p>Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.</p>
+            <div class="table-scroll">
             <table class="corr-table">
               <caption>Evidence from each engine for this correlated finding</caption>
               <thead>
@@ -18977,6 +19003,7 @@ XPath:
                 </tr>
               </tbody>
             </table>
+            </div>
           </details>
         </li>
         <li data-mapping="inferred">
@@ -18987,6 +19014,7 @@ XPath:
             <p><strong>ACT rules:</strong> cae760</p>
             
             <p>Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.</p>
+            <div class="table-scroll">
             <table class="corr-table">
               <caption>Evidence from each engine for this correlated finding</caption>
               <thead>
@@ -19009,6 +19037,7 @@ XPath:
                 </tr>
               </tbody>
             </table>
+            </div>
           </details>
         </li>
         <li data-mapping="inferred">
@@ -19019,6 +19048,7 @@ XPath:
             <p><strong>ACT rules:</strong> ffd0e9</p>
             
             <p>Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.</p>
+            <div class="table-scroll">
             <table class="corr-table">
               <caption>Evidence from each engine for this correlated finding</caption>
               <thead>
@@ -19041,6 +19071,7 @@ XPath:
                 </tr>
               </tbody>
             </table>
+            </div>
           </details>
         </li>
         <li data-mapping="inferred">
@@ -19051,6 +19082,7 @@ XPath:
             <p><strong>ACT rules:</strong> c487ae</p>
             
             <p>Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.</p>
+            <div class="table-scroll">
             <table class="corr-table">
               <caption>Evidence from each engine for this correlated finding</caption>
               <thead>
@@ -19073,6 +19105,7 @@ XPath:
                 </tr>
               </tbody>
             </table>
+            </div>
           </details>
         </li>
         <li data-mapping="inferred">
@@ -19083,6 +19116,7 @@ XPath:
             <p><strong>ACT rules:</strong> c487ae</p>
             
             <p>Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.</p>
+            <div class="table-scroll">
             <table class="corr-table">
               <caption>Evidence from each engine for this correlated finding</caption>
               <thead>
@@ -19105,6 +19139,7 @@ XPath:
                 </tr>
               </tbody>
             </table>
+            </div>
           </details>
         </li>
         <li data-mapping="inferred">
@@ -19115,6 +19150,7 @@ XPath:
             <p><strong>ACT rules:</strong> c487ae</p>
             
             <p>Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.</p>
+            <div class="table-scroll">
             <table class="corr-table">
               <caption>Evidence from each engine for this correlated finding</caption>
               <thead>
@@ -19137,6 +19173,7 @@ XPath:
                 </tr>
               </tbody>
             </table>
+            </div>
           </details>
         </li>
         <li data-mapping="inferred">
@@ -19147,6 +19184,7 @@ XPath:
             <p><strong>ACT rules:</strong> c487ae</p>
             
             <p>Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.</p>
+            <div class="table-scroll">
             <table class="corr-table">
               <caption>Evidence from each engine for this correlated finding</caption>
               <thead>
@@ -19169,6 +19207,7 @@ XPath:
                 </tr>
               </tbody>
             </table>
+            </div>
           </details>
         </li>
       </ul>
@@ -21366,6 +21405,7 @@ XPath:
 
       <h3 id="corr-disagreements-heading">Target disagreements</h3>
 
+      <div class="table-scroll">
       <table class="corr-table" aria-labelledby="corr-disagreements-heading">
         <caption>Engines that reported the same failure mechanism on different elements. Equivalence is not claimed.</caption>
         <thead><tr><th scope="col">Page</th><th scope="col">Failure mechanism</th><th scope="col">Distinct targets</th></tr></thead>
@@ -21462,6 +21502,7 @@ XPath:
           </tr>
         </tbody>
       </table>
+      </div>
 
       <h3 id="corr-related-heading">Related but distinct</h3>
 <p>No target had two different failure mechanisms reported.</p>

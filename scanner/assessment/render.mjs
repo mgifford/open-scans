@@ -140,14 +140,14 @@ export const ASSESSMENT_CSS = `
     .assessment-procedure li { margin: 0.2rem 0; }
     .assessment-procedure summary { cursor: pointer; }
     .assessment-procedure .assessment-refs { font-size: 0.85rem; color: var(--muted); }
-    .assessment-form { border-top: 1px solid var(--border); margin-top: 0.75rem; padding-top: 0.75rem; display: grid; gap: 0.6rem; max-width: 46rem; }
-    .assessment-form fieldset { border: 1px solid var(--border); border-radius: 4px; padding: 0.5rem 0.75rem; margin: 0; }
+    .assessment-form { border-top: 1px solid var(--border); margin-top: 0.75rem; padding-top: 0.75rem; display: grid; gap: 0.6rem; max-width: min(46rem, 100%); min-width: 0; }
+    .assessment-form fieldset { border: 1px solid var(--border); border-radius: 4px; padding: 0.5rem 0.75rem; margin: 0; min-width: 0; }
     .assessment-form legend { font-weight: 600; font-size: 0.9rem; padding: 0 0.25rem; }
-    .assessment-field { display: flex; flex-direction: column; gap: 0.25rem; }
+    .assessment-field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
     .assessment-field label, .assessment-form legend { font-size: 0.9rem; }
-    .assessment-field select, .assessment-field input, .assessment-field textarea { font: inherit; padding: 0.35rem 0.45rem; border: 1px solid var(--border); border-radius: 4px; background: var(--container-bg); color: var(--text); }
+    .assessment-field select, .assessment-field input, .assessment-field textarea { font: inherit; padding: 0.35rem 0.45rem; border: 1px solid var(--border); border-radius: 4px; background: var(--container-bg); color: var(--text); width: 100%; max-width: 100%; box-sizing: border-box; }
     .assessment-field textarea { min-height: 4rem; resize: vertical; }
-    .assessment-field-row { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+    .assessment-field-row { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); min-width: 0; }
     .assessment-help { font-size: 0.85rem; color: var(--muted); margin: 0; max-width: 60ch; }
     .assessment-errors { border: 2px solid var(--critical); border-radius: 4px; padding: 0.5rem 0.75rem; margin: 0.5rem 0; }
     .assessment-errors:empty { display: none; }

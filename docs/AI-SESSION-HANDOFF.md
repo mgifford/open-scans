@@ -1,8 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-08
-**Open Scans checkpoint:** `1eabca3e` on `main` (PRs #439–#470 merged; the latest is
-the remediation-first report Phase 4, #470). Phase 3a–3c are
+**Open Scans checkpoint:** `34da6d7b` on `main` (PRs #439–#470 merged, plus the
+Phase 1 wrap-up handoff #468). Browser validation is on
+`feat/report-browser-validation`. Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
 assisted rerun. The collector cap is 100 pages. Archive stage 1 and the compact report
 profile are merged; full evidence is an explicit opt-in. The workflow repair for compact
@@ -37,6 +38,35 @@ schemas or tests.
 - Next safe step at that checkpoint: Phase 2 cross-engine remediation grouping
   (`link-name`/`SIA-R11` and `image-alt`/`SIA-R2`) without double-counting
   distinct targets.
+
+---
+
+### 2026-12-08 (report evaluation): browser, axe and reflow
+
+- Branch `feat/report-browser-validation`; PR pending. Main is `34da6d7b`.
+- New `scripts/validate-remediation-report.mjs` and
+  `npm run validate:remediation-report`. It drives Playwright/Chrome from
+  `file://` and checks filters, URL state, no-JS fallback, JSON/Markdown
+  downloads, copy feedback, axe in light/dark themes, 320px reflow, print media
+  and forced colours.
+- Result on issue #461: **passed**. axe 0 violations light and dark (one
+  incomplete empty-textarea/non-text-icon colour check); 25 cards; 8 Content
+  Author groups; 3 Content Author + P0; reset restores 25; JSON schema
+  `open-scans-remediation-backlog/1` with 25 groups; all-issues Markdown 25
+  sections; reflow 320/320; no-JS 25 cards, filters hidden; print filters hidden,
+  25 cards; forced colours active.
+- Fixes: count-button contrast (4.44:1 -> link colour), prohibited
+  `aria-label` on a generic span removed, correlation tables/code wrapped,
+  assessment form/table constrained, dashboard/rule-details/replication-grid
+  reflow fixed, filter selects and card headers constrained to 320px.
+- Report fixture: HTML 1,493,195 -> 1,998,969 bytes (+33.87%); DOM 12,665 ->
+  13,761 (+8.65%); inline JS 109,022 -> 113,827 (+4.41%); generation
+  86.7 -> 55.2 ms. The report is roughly 2 MB.
+- Not verified: actual screen reader, Firefox/WebKit, axe against the scanned
+  site, task-based usability, forced-colours print. Chromium-only browser
+  verification is not AT verification.
+- Next safe step: human screen-reader/keyboard task pass, then equivalence/
+  conflict evidence and challenge/error classification.
 
 ---
 
