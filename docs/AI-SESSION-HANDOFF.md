@@ -1,8 +1,8 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-08
-**Open Scans checkpoint:** `e9fdceaa` on `main` (PRs #439–#465 merged; the latest is
-the per-issue scheduled queue, #465). Phase 3a–3c are
+**Open Scans checkpoint:** `c5452d80` on `main` (PRs #439–#467 merged; the latest is
+the remediation-first report redesign, #467). Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
 assisted rerun. The collector cap is 100 pages. Archive stage 1 and the compact report
 profile are merged; full evidence is an explicit opt-in. The workflow repair for compact
@@ -19,11 +19,32 @@ schemas or tests.
 
 ---
 
+### 2026-12-08 (wrap-up): Phase 1 merged and verified at the merge commit
+
+- Phase 1 of the remediation-first report merged as `c5452d80` (#467). Local
+  `main` is clean and in sync with `origin/main`, with no stashes, nothing ahead
+  of `main` and no other open PRs.
+- Verified at `c5452d80` (Node v24.22.3): `npm run lint` exit 0;
+  `node --test tests/unit/*.test.mjs` → 1205 tests, 1204 pass, 0 fail, 1 skipped
+  (the environment-conditional Sa11y headless fixture, `# SKIP`). The tree is
+  identical to the tested branch head `57685f0b`.
+- The pre-existing `generate-reports-html` ISO-week timezone failure did not
+  reproduce in America/Toronto. That is not evidence it is fixed; keep the known
+  failure in mind when running elsewhere.
+- Unverified: browser/assistive-technology testing, axe-core on the fixture,
+  forced-colours and print rendering, and task-based usability evaluation. No
+  accessibility or WCAG conformance claim is made for the new report.
+- Next safe step: Phase 2 cross-engine remediation grouping (`link-name`/`SIA-R11`
+  and `image-alt`/`SIA-R2`) without double-counting distinct targets.
+
+---
+
 ### 2026-12-08 (report redesign): remediation-first Phase 1
 
-- Branch `feat/remediation-first-report`; PR pending. The report default order is
-  now overview → priority fixes → shared fixes → all findings → beyond AA →
-  changes/progress → human assessment → supporting evidence.
+- Merged as `c5452d80` (#467); developed on branch `feat/remediation-first-report`.
+  The report default order is now overview → priority fixes → shared fixes →
+  all findings → beyond AA → changes/progress → human assessment → supporting
+  evidence.
 - New `scanner/remediation-priority.mjs` (model 1.0.0) separates native severity
   from provisional P0–P3 remediation priority, shows reasons, supports unknown
   values and keeps AAA/best-practice out of AA failure claims.
@@ -45,9 +66,9 @@ schemas or tests.
 - Verified: 197 report-related tests pass; assessment and index tests pass.
   Browser/assistive-technology, axe-core on the fixture, forced-colours/print
   and task-based usability evaluation were not performed.
-- Next safe step: review the Phase 1 PR, then Phase 2 cross-engine remediation
-  grouping (merge link-name/SIA-R11 and image-alt/SIA-R2 without double-counting
-  distinct targets) before adding Markdown issue exports.
+- Next safe step: Phase 2 cross-engine remediation grouping (merge
+  link-name/SIA-R11 and image-alt/SIA-R2 without double-counting distinct
+  targets) before adding Markdown issue exports.
 
 ---
 
