@@ -481,7 +481,7 @@ the action-first order improves real investigation tasks.
 | Preservation | Reports stay self-contained (no new network request); the change is presentation only and does not alter scan evidence, findings, priorities, exports or the manual-assessment record; no score or conformance claim added |
 | Verification | `npm run validate:display-preferences` passed on four surfaces (System default and no boot write, persistence/reset, live OS follow, invalid value, 320px, axe light/dark, storage denial, forced colours); `npm run validate:remediation-report` passed on the regenerated issue #461 fixture; `npm run lint` passed; `npm test` 1,236 pass / 1 skip / 0 fail on the first full run, with a later unrelated live-scan failure in `run-scan-output.test.mjs` |
 | Limitations | Chromium/Playwright only; no screen-reader, real-OS, Firefox or WebKit pass; `prefers-contrast: less` could not be emulated; old theme keys are ignored rather than migrated, so users start in System |
-| PR | Pending at the time of this record |
+| PR | #475 |
 
 AI assistance implemented the preference contract and validation; maintainers
 remain responsible for review, cross-browser/AT verification and acceptance.

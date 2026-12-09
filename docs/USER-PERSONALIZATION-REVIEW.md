@@ -13,9 +13,9 @@ not a conformance assessment.
 reproducible; see the method appendix.
 
 > **Implementation status (2026-12-09):** findings F1–F9 and G1–G2 were
-> addressed on `feat/display-preferences`. The rest of this document records the
-> pre-change evidence; the closing "Implementation status" section records what
-> changed and what is still unverified.
+> addressed on `feat/display-preferences` (PR #475, CI passing). The rest of this
+> document records the pre-change evidence; the closing "Implementation status"
+> section records what changed and what is still unverified.
 
 ---
 

@@ -23,8 +23,8 @@ schemas or tests.
 
 ### 2026-12-09 (display preferences): site-wide theme contract
 
-- Branch `feat/display-preferences`, based on `origin/main` at `340677d3`; PR
-  pending. Replaces the per-page theme toggles and the separate
+- Branch `feat/display-preferences`, based on `origin/main` at `340677d3`;
+  PR #475. Replaces the per-page theme toggles and the separate
   `open-scans-theme`/`report-theme` keys with one contract:
   `open-scans-display.v1`, `system|light|dark`, System = no key and no
   `data-theme`.
@@ -55,7 +55,8 @@ schemas or tests.
   Site pages load one 3,214-byte script; reports add no request.
 - Unverified: screen readers, real OS theme changes, Firefox/WebKit, and
   `prefers-contrast: less` (cannot be emulated in Playwright Chromium).
-- Next safe step: review/merge the PR, then run both validators against the
+- CI on PR #475: AccessLint pass; Lint and unit tests pass; bdd-acceptance pass.
+- Next safe step: review/merge #475, then run both validators against the
   deployed Pages URL; if merging, no migration of the old theme keys is needed.
 
 ---
