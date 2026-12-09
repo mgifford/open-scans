@@ -1,0 +1,2410 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2026-12-09T12:23:18.745Z",
+  "issueNumber": 473,
+  "scanTitle": "https://www.toronto.ca/",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 1030,
+    "repeatedObservations": 0,
+    "correlatedObservations": 6,
+    "singleEngineObservations": 59,
+    "insufficientEvidenceObservations": 965,
+    "notComparableObservations": 0,
+    "correlatedIssues": 3,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 3,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 59,
+    "relatedFindings": 0,
+    "targetDisagreements": 3
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 1030,
+    "rawObservations": 1030,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [
+    {
+      "url": "https://www.toronto.ca/home/311-toronto-at-your-service/",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:c024d86c6a140179082965ce537695fcf7369e14afa906b981b752446263f9e5:/html[1]/body[1]/section[1]/div[1]/div[4]/div[1]/div[1]/div[2]/button[1]",
+      "engines": [
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4144a7f45a5c280722d82cd19675681c7e6558a60cd10e2f2bd6cfe7c6f7cffc",
+        "d5a142f7c5af63b9aafc44747f9a5aeb8ac107e240627810c88b5c4976ca1639"
+      ],
+      "observations": [
+        {
+          "observationId": "4144a7f45a5c280722d82cd19675681c7e6558a60cd10e2f2bd6cfe7c6f7cffc",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "label_name_visible",
+          "nativeLocator": "/html[1]/body[1]/section[1]/div[1]/div[4]/div[1]/div[1]/div[2]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/equalAccess/failures/13"
+        },
+        {
+          "observationId": "d5a142f7c5af63b9aafc44747f9a5aeb8ac107e240627810c88b5c4976ca1639",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label-content-name-mismatch",
+          "nativeLocator": "#open-chat",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "7831bcd346d89345f222e21cf39241bf61c1ca59afd14a63350988e1dae38685",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://www.toronto.ca/home/translate/",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:70297da88410a3e590b8126facefb2165a5cd751393b43490559e1ab6654a239:/html[1]/body[1]/section[1]/div[1]/div[4]/div[1]/div[1]/select[1]",
+      "engines": [
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c93621241d0d7f172911d3d2537d0a8a5379f74fc1fa8af2e5065a0ec6d6bcec",
+        "f72b4f818c418f001971e3a5c988441275a33cd24ed24556e3ed6f7986000d6d"
+      ],
+      "observations": [
+        {
+          "observationId": "c93621241d0d7f172911d3d2537d0a8a5379f74fc1fa8af2e5065a0ec6d6bcec",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/section[1]/div[1]/div[4]/div[1]/div[1]/select[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/44/equalAccess/failures/9"
+        },
+        {
+          "observationId": "f72b4f818c418f001971e3a5c988441275a33cd24ed24556e3ed6f7986000d6d",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "select-name",
+          "nativeLocator": "#tl",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/44/axe/failures/2"
+        }
+      ],
+      "correlatedIssueId": "b4de1458cd9fd5a0b74f94df932353dd8bee2ab4a3a79a6c5fb9fadfaa708d35",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://www.toronto.ca/sitemap.html",
+      "family": "act:b5c3f8",
+      "familyLabel": "ACT b5c3f8",
+      "targetId": "dom:v1:f36c99a8eef3c6d440c389ee097777bb1504f28bac94502551e7910c06eccfea:/html[1]",
+      "engines": [
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "b5c3f8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "075f1f770901c9cf3bf08ff5d7649b79a238578fe740533e29191745aae0890b",
+        "d8c2b21f73215c4e712a39ace9197b7a0582210ae104bf1e00a0dfa638f6d92d"
+      ],
+      "observations": [
+        {
+          "observationId": "075f1f770901c9cf3bf08ff5d7649b79a238578fe740533e29191745aae0890b",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "html_lang_exists",
+          "nativeLocator": "/html[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/equalAccess/failures/0"
+        },
+        {
+          "observationId": "d8c2b21f73215c4e712a39ace9197b7a0582210ae104bf1e00a0dfa638f6d92d",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "html-has-lang",
+          "nativeLocator": "html",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/axe/failures/6"
+        }
+      ],
+      "correlatedIssueId": "283dfb5944d19cbd40fca48b621308867103f19b1e6adf3dd4a1e4a262123c2b",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    }
+  ],
+  "singles": [
+    {
+      "url": "https://www.toronto.ca/sitemap.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:f36c99a8eef3c6d440c389ee097777bb1504f28bac94502551e7910c06eccfea:/html[1]/body[1]/div[3]/p[1]/a[2]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "032acce45c1d8c15bbd9f5e13a867963b78626aa36d778a68994647e0be03c39"
+      ],
+      "observations": [
+        {
+          "observationId": "032acce45c1d8c15bbd9f5e13a867963b78626aa36d778a68994647e0be03c39",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[3]/p[1]/a[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/equalAccess/failures/12"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/city-government/accessibility-human-rights/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:5936f85db9440a8dc98fe6572f3d3c700a72552d74f9c9ba0661809c8d16367b:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "06e6d6f814ada0acfbe610e79506970c65a13ba7943d81ff2978e331a70ee4e7"
+      ],
+      "observations": [
+        {
+          "observationId": "06e6d6f814ada0acfbe610e79506970c65a13ba7943d81ff2978e331a70ee4e7",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/36/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/business-economy/grow-invest-trade/consultations-engagement/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:ee7c6c7481d5f3343e72ef17c87817320362892286150baa2f162f10cedb45ae:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0c81307bae0de189a584ea9ae7da882c1846d8d232f067c0b4c5196f023a67aa"
+      ],
+      "observations": [
+        {
+          "observationId": "0c81307bae0de189a584ea9ae7da882c1846d8d232f067c0b4c5196f023a67aa",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/47/equalAccess/failures/14"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://jobs.toronto.ca/jobsatcity/",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:92bb5fbfeb1882b342da70cfe5f4e553a8b6beaaff4354a8144bf23258afd5c9:/html[1]/body[1]/div[2]/div[3]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[2]/a[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "11b3c264494ad5bca0fc82ceb759f75df25f9ec1ebb6ced78303b9415c0c218e"
+      ],
+      "observations": [
+        {
+          "observationId": "11b3c264494ad5bca0fc82ceb759f75df25f9ec1ebb6ced78303b9415c0c218e",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "label_name_visible",
+          "nativeLocator": "/html[1]/body[1]/div[2]/div[3]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[2]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/equalAccess/failures/16"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://jobs.toronto.ca/jobsatcity/",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:92bb5fbfeb1882b342da70cfe5f4e553a8b6beaaff4354a8144bf23258afd5c9:/html[1]/body[1]/div[2]/div[3]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[1]/a[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1596f6ab5beddbd68366b24f86e3dec0b6b28190c4ff355ec1ff80d6896e35bc"
+      ],
+      "observations": [
+        {
+          "observationId": "1596f6ab5beddbd68366b24f86e3dec0b6b28190c4ff355ec1ff80d6896e35bc",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "label_name_visible",
+          "nativeLocator": "/html[1]/body[1]/div[2]/div[3]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/equalAccess/failures/14"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/business-economy/doing-business-with-the-city/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:b54947af5aeb2b70f53c53c3cb440bf9f44717455ae62557f572d39dfdb21a2b:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "18fe04dc0d0cbf5a439918a8cbf5b9e6f676c2c48b51f475a42cc2069f4415ed"
+      ],
+      "observations": [
+        {
+          "observationId": "18fe04dc0d0cbf5a439918a8cbf5b9e6f676c2c48b51f475a42cc2069f4415ed",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/28/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/business-economy/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:ab3f28573af1f14fbe8aad7368e2bca48cb13c6f5b5ee7213842f3df3749ab93:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1c9d691195816e32c35f78df0eeb7d8d4724e43265f1ef7ef1ee8f39c03c0750"
+      ],
+      "observations": [
+        {
+          "observationId": "1c9d691195816e32c35f78df0eeb7d8d4724e43265f1ef7ef1ee8f39c03c0750",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/equalAccess/failures/14"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:6c0561936e87615d9017d629a30babb14d311bd1e35b3fda812dd36bbddbedf2:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1d6edefe6a85c7cfbf2ed8bb433a3805abdc4f25d5c1bcec564589586cc6bde2"
+      ],
+      "observations": [
+        {
+          "observationId": "1d6edefe6a85c7cfbf2ed8bb433a3805abdc4f25d5c1bcec564589586cc6bde2",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/17/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/home/translate/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:70297da88410a3e590b8126facefb2165a5cd751393b43490559e1ab6654a239:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2208492ced7015cb824467fa46e6e89f2d9f983471fee7db364b67804f594314"
+      ],
+      "observations": [
+        {
+          "observationId": "2208492ced7015cb824467fa46e6e89f2d9f983471fee7db364b67804f594314",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/44/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/community-people/animals-pets/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:75888ca44568a4d30bfe064c51f29f9c8f9b4326767528e0d0d7e803bbd92183:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "22cb3b90a718d3652aff45851f10c8e3dde861a6c5726164e66e4871924b9a05"
+      ],
+      "observations": [
+        {
+          "observationId": "22cb3b90a718d3652aff45851f10c8e3dde861a6c5726164e66e4871924b9a05",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/20/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/business-economy/small-businesses-startups/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:77a95af5bbda46fe7fcf50a84e8510ba2c1cd642f9c4dfb176561250d40d0ee5:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2aa4ba8f46cfa5f637131e8ebe20b221aeb010a98751a4a7da93579b0cb98bbe"
+      ],
+      "observations": [
+        {
+          "observationId": "2aa4ba8f46cfa5f637131e8ebe20b221aeb010a98751a4a7da93579b0cb98bbe",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/27/equalAccess/failures/20"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/city-government/council/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:712698439cddaef0c633c2b91fa67cbb5d395ed4a243dd9149a41aa1365b3b7d:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "327fcd66cad6780d7588701555a346c9939018d40820792a04bee0f4a3190327"
+      ],
+      "observations": [
+        {
+          "observationId": "327fcd66cad6780d7588701555a346c9939018d40820792a04bee0f4a3190327",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/40/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/community-people/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:aec46c74fb29dcd4ed1c9a8b59955e696fd3faa4411dd394976ec455dec8df37:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "33ab1a8cd0eb29178300f648f8c3b76f7e5514585e205465dfd3fc449abbdacc"
+      ],
+      "observations": [
+        {
+          "observationId": "33ab1a8cd0eb29178300f648f8c3b76f7e5514585e205465dfd3fc449abbdacc",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/home/contact-us/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:b88cb610d787293bae1dc8071fb5bc725747ccf704fe4cdee486d4f7b5bf961a:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "39d1a5615c00509699c2fd6e13907d1ad4801271aa9b2eab934d849e751962dc"
+      ],
+      "observations": [
+        {
+          "observationId": "39d1a5615c00509699c2fd6e13907d1ad4801271aa9b2eab934d849e751962dc",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/4/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/community-people/housing-shelter/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:bf380c7b7cdbf83949d82d3e0c2b3640d87e1ee247d2ca28e1aaa67174eac300:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "434aae65ae47181f02e0b77c834e6a81f8afc823bd3d90dea8fa52186c78cf21"
+      ],
+      "observations": [
+        {
+          "observationId": "434aae65ae47181f02e0b77c834e6a81f8afc823bd3d90dea8fa52186c78cf21",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/25/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://jobs.toronto.ca/jobsatcity/",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:92bb5fbfeb1882b342da70cfe5f4e553a8b6beaaff4354a8144bf23258afd5c9:/html[1]/body[1]/div[2]/div[3]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[3]/a[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "46c0a9af0e44d7c2bfc09f6aba6b3f51d081afef3f24fe77f99ee308f4748142"
+      ],
+      "observations": [
+        {
+          "observationId": "46c0a9af0e44d7c2bfc09f6aba6b3f51d081afef3f24fe77f99ee308f4748142",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "label_name_visible",
+          "nativeLocator": "/html[1]/body[1]/div[2]/div[3]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[3]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/equalAccess/failures/19"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/home/privacy/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:57d0ffae97b4f30ef9582d782d6153dc3b5350726ff8ab2a42d75312196e14e1:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4767cac34a423c839f0c9a7a156c5ff7444b6e566a1ab2723136570238cdf227"
+      ],
+      "observations": [
+        {
+          "observationId": "4767cac34a423c839f0c9a7a156c5ff7444b6e566a1ab2723136570238cdf227",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://jobs.toronto.ca/jobsatcity/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:92bb5fbfeb1882b342da70cfe5f4e553a8b6beaaff4354a8144bf23258afd5c9:/html[1]/body[1]/div[2]/div[2]/div[1]/div[1]/div[7]/div[1]/span[1]/p[1]/a[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4d263836053c2b4cab42b69708c6a4576956bae3e51054c7f8ae6b967e00790c"
+      ],
+      "observations": [
+        {
+          "observationId": "4d263836053c2b4cab42b69708c6a4576956bae3e51054c7f8ae6b967e00790c",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[2]/div[2]/div[1]/div[1]/div[7]/div[1]/span[1]/p[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/equalAccess/failures/7"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/city-government/accountability-operations-customer-service/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:95cfde0c0e9beae817f6357044eaada4b0cd969d5f9f87c55417696e234f94e9:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "5b1053c2b8cf67b4d70ce5f4e8dcb982408d3fd42910d348ad8af0c5e6b039bf"
+      ],
+      "observations": [
+        {
+          "observationId": "5b1053c2b8cf67b4d70ce5f4e8dcb982408d3fd42910d348ad8af0c5e6b039bf",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/37/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/business-economy/industry-sector-support/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:b540d4b4d53df9e63ab50a4b3a5ed00296db58d83a69fe0e956576ce3b6cd5b0:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "5bbae885cea86c9917333564b4d0e6de1883b6caf25fab9f0dad98f59d1ec9c7"
+      ],
+      "observations": [
+        {
+          "observationId": "5bbae885cea86c9917333564b4d0e6de1883b6caf25fab9f0dad98f59d1ec9c7",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/29/equalAccess/failures/17"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/city-government/planning-development/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:798bd6144128a38af1979bae4d8cc2d795d67ffc52bd38575ed428fda3a9e518:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "5ce269888c913d6bd6973a3c1969a37fc8868f0f2c043f0915fdfc5973ae94ce"
+      ],
+      "observations": [
+        {
+          "observationId": "5ce269888c913d6bd6973a3c1969a37fc8868f0f2c043f0915fdfc5973ae94ce",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/community-people/children-parenting/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:d372814ea2f2e99cf73a4ed8e99e0d5da25866ea455880f5f89869ecb2355e03:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "5f53853186e96e1144b63c236d1d4301f6675a51dee969d682c998865a826d47"
+      ],
+      "observations": [
+        {
+          "observationId": "5f53853186e96e1144b63c236d1d4301f6675a51dee969d682c998865a826d47",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/21/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/tickets-fines-penalties/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:6de8e53c044434fe74696d6bbad45d12cf8607a579c6135067d7a9e97c3a2732:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6970deab58a68e4d2c9fde52593fdd359b103a189d5a94fb031dc4cf244a0421"
+      ],
+      "observations": [
+        {
+          "observationId": "6970deab58a68e4d2c9fde52593fdd359b103a189d5a94fb031dc4cf244a0421",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/sitemap.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:f36c99a8eef3c6d440c389ee097777bb1504f28bac94502551e7910c06eccfea:/html[1]/body[1]/div[3]/p[1]/a[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6d3a46876644f4885e043215605e17852d9d99c16ed80b58abcc75dcaace9c63"
+      ],
+      "observations": [
+        {
+          "observationId": "6d3a46876644f4885e043215605e17852d9d99c16ed80b58abcc75dcaace9c63",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[3]/p[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/equalAccess/failures/11"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/city-government/awards-tributes/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:a025fb3fe7d1ad6c1191d5a7246c7d43512ce54b44e8d4b24cdd7ff5e1701fa3:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6d678b3159b6a70bb6fbb960dd03f29f4a376fe4f358f01cd7e7bfd5a1e5ea6a"
+      ],
+      "observations": [
+        {
+          "observationId": "6d678b3159b6a70bb6fbb960dd03f29f4a376fe4f358f01cd7e7bfd5a1e5ea6a",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/38/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/community-people/get-involved/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:71b915c4fd3288ae5e145fd66085e149bb87fdf9dbe5c7757124a86f804928e2:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6fc4db6d3484405b7df3db2aecd4389d6c2229651e897359aaa3c86839bac206"
+      ],
+      "observations": [
+        {
+          "observationId": "6fc4db6d3484405b7df3db2aecd4389d6c2229651e897359aaa3c86839bac206",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/23/equalAccess/failures/15"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/sitemap.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:f36c99a8eef3c6d440c389ee097777bb1504f28bac94502551e7910c06eccfea:/html[1]/body[1]/div[3]/p[2]/a[2]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "769176ef6b14250879cfe196ff3eb4e67bf636690472309a2583cd9be15c8ed9"
+      ],
+      "observations": [
+        {
+          "observationId": "769176ef6b14250879cfe196ff3eb4e67bf636690472309a2583cd9be15c8ed9",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[3]/p[2]/a[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/equalAccess/failures/16"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/community-people/health-wellness-care/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:e9d4aa8dd0dc1b45afb5c8454818ff670903ca7d103939877f9c594de4717736:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8b392b6240ca2c986678024d5eba95772edb6add51cbd07101c358f6563bc1e0"
+      ],
+      "observations": [
+        {
+          "observationId": "8b392b6240ca2c986678024d5eba95772edb6add51cbd07101c358f6563bc1e0",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/24/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/community-people/public-safety-alerts/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:5cef16eaef7e98f6b868cae6af9b9b5cc2276b93874fb0eef99e40b578858614:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "97208ccb6878436a506f2f63d9c374ce347de8a3700613625a9f4a06045f02a5"
+      ],
+      "observations": [
+        {
+          "observationId": "97208ccb6878436a506f2f63d9c374ce347de8a3700613625a9f4a06045f02a5",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/26/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/sitemap.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:f36c99a8eef3c6d440c389ee097777bb1504f28bac94502551e7910c06eccfea:/html[1]/body[1]/div[3]/p[2]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "9f359a0e9bbec46d77ec927e9ac753f6cecb144586cf76d7b80c0c020416b3e9"
+      ],
+      "observations": [
+        {
+          "observationId": "9f359a0e9bbec46d77ec927e9ac753f6cecb144586cf76d7b80c0c020416b3e9",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[3]/p[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/venues-facilities-bookings/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:28d1d6b30f7f22083c83e98afed27b96b607f5a7c3b71bf24bd5df00bb20ed1a:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a3cbd274fcc632211ab886220ae77187c49948251d0f719dbbab01883bed6b9f"
+      ],
+      "observations": [
+        {
+          "observationId": "a3cbd274fcc632211ab886220ae77187c49948251d0f719dbbab01883bed6b9f",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/12/equalAccess/failures/14"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/recycling-organics-garbage/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:45362aa1c4df73b0dd50386ae849335b464363b4bb03554075d0a5f5ac7b3e13:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a4b395d03cda1a42215c622c05ac690ad2967f8ada5355da632d1ba99b229cbd"
+      ],
+      "observations": [
+        {
+          "observationId": "a4b395d03cda1a42215c622c05ac690ad2967f8ada5355da632d1ba99b229cbd",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/16/equalAccess/failures/14"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://jobs.toronto.ca/jobsatcity/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:92bb5fbfeb1882b342da70cfe5f4e553a8b6beaaff4354a8144bf23258afd5c9:/html[1]/body[1]/div[2]/div[2]/div[1]/div[1]/div[7]/div[1]/span[1]/p[1]/a[2]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a5cc9a8597d37263d0daacc92a82f6d7ee4bd259829d49102dd6b820bbd72ac7"
+      ],
+      "observations": [
+        {
+          "observationId": "a5cc9a8597d37263d0daacc92a82f6d7ee4bd259829d49102dd6b820bbd72ac7",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[2]/div[2]/div[1]/div[1]/div[7]/div[1]/span[1]/p[1]/a[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/equalAccess/failures/8"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/business-economy/business-grants-incentives-rebates/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:f5814b9a6b5dc3c193fd98606ec25949e84b4ea495c76c7bc6695dce1bfdcc66:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a67506831d12d0201ccdc6cf400d5fae675578d73f80f5e379b42f1fdfc27612"
+      ],
+      "observations": [
+        {
+          "observationId": "a67506831d12d0201ccdc6cf400d5fae675578d73f80f5e379b42f1fdfc27612",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/49/equalAccess/failures/18"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/home/copyright-information/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:04cd9ff0e20b4fbb83e1d03b4d2b919389d568f72617875caef8dde14665abbd:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b03f42ff6240b3a7379a83c0c11c092ba0a7c46a7e6b7439bfae3a4afb43c067"
+      ],
+      "observations": [
+        {
+          "observationId": "b03f42ff6240b3a7379a83c0c11c092ba0a7c46a7e6b7439bfae3a4afb43c067",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/45/equalAccess/failures/12"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/business-economy/partnerships-sponsorships-donations/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:e05d62669fce9388072baa9dc5a103d57afe8d33e54aee242f403d5385b92f9e:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b7a83df589ba7c9deab5b2823d56dbcf259ccd9d3653c3be506ccb4af769d315"
+      ],
+      "observations": [
+        {
+          "observationId": "b7a83df589ba7c9deab5b2823d56dbcf259ccd9d3653c3be506ccb4af769d315",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/30/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/city-government/elections/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9e6b6716a9377fd7ca73aa97dfdee328a304445957c9e071d93cfcb55699787b:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ba5599708d91ac3ee1200a541b49f9f0923d0156c37fc0262354cd28cc58aaec"
+      ],
+      "observations": [
+        {
+          "observationId": "ba5599708d91ac3ee1200a541b49f9f0923d0156c37fc0262354cd28cc58aaec",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/42/equalAccess/failures/15"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/permits-licences-bylaws/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:fcacc65bd0cd6cca44be2995997132b503c7125fdf011d27768e52133342e680:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "be3e923f762eb027cd4448e01395df637da2c965ccb828d2a9a110295210a39f"
+      ],
+      "observations": [
+        {
+          "observationId": "be3e923f762eb027cd4448e01395df637da2c965ccb828d2a9a110295210a39f",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/14/equalAccess/failures/12"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/explore-enjoy/history-art-culture/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:a206cd22ed9573fba6582e5954411ea31567106407b7a9387230e04685d67f7f:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c3fbca061d3c22d53193df146fbeea3bd22c77e6bb99c0ff73dae7278991dc08"
+      ],
+      "observations": [
+        {
+          "observationId": "c3fbca061d3c22d53193df146fbeea3bd22c77e6bb99c0ff73dae7278991dc08",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/33/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/business-economy/business-improvement-areas/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:614f24b9f4f3d207b5f76c593c9751d0a53b56ef7a0ba438dfa17c23993e8c29:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c741951ede3f12612ba70a27f502fb4fd7ec0cc72445adf29a1eeb0e53c804e9"
+      ],
+      "observations": [
+        {
+          "observationId": "c741951ede3f12612ba70a27f502fb4fd7ec0cc72445adf29a1eeb0e53c804e9",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/48/equalAccess/failures/24"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/beaches-gardens-attractions/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:01634a35eb857cf8d1d089018313f859f3ffb285573cb78d1b7267fef3056c72:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c74c133aa6f82a8689172d2f74d61f48ab4e84ab725baf14a9d52775dce27dc5"
+      ],
+      "observations": [
+        {
+          "observationId": "c74c133aa6f82a8689172d2f74d61f48ab4e84ab725baf14a9d52775dce27dc5",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/equalAccess/failures/17"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/explore-enjoy/parks-recreation/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:ed8e535a839d4efdda39d49ebe6b9bd06076691389d82bd6e8d42459c68e985c:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c9482387e8ea2dd86d24b3ca33816b0d36bf258ac13e6ece08d23553ec5f5efa"
+      ],
+      "observations": [
+        {
+          "observationId": "c9482387e8ea2dd86d24b3ca33816b0d36bf258ac13e6ece08d23553ec5f5efa",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/34/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/business-economy/grow-invest-trade/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:804279ee39bd299a73272a4b60aea91dabc09da4ff1d690d19416a4ce6eb0571:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ca8dad12f882d6744c4158d81fd5b013d80bdf3193c8cfb48329d4428268b022"
+      ],
+      "observations": [
+        {
+          "observationId": "ca8dad12f882d6744c4158d81fd5b013d80bdf3193c8cfb48329d4428268b022",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/46/equalAccess/failures/12"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/community-people/employment-social-support/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:80b9bf9a8b10cdb1007feca418e65a3050e7328cea67b339f1b5a40ea83b69ae:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "cc20562cd6b98df354fc7cf83d85a0f662071842aba99da0ad8652b8e58dbeb3"
+      ],
+      "observations": [
+        {
+          "observationId": "cc20562cd6b98df354fc7cf83d85a0f662071842aba99da0ad8652b8e58dbeb3",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/22/equalAccess/failures/12"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/city-government/budget-finances/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:be36d3be43881db791533eb2992bce196c76a28c48d1591d88d78c83e28aa726:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ccbeedd206f245bea6bbd1a866988d2ead0e96183c5389e1289cd9db72ddbdb7"
+      ],
+      "observations": [
+        {
+          "observationId": "ccbeedd206f245bea6bbd1a866988d2ead0e96183c5389e1289cd9db72ddbdb7",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/39/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/building-construction/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:816a8ebb511371efe3c596825b889f0e18c4c55a8a3e53d54c06ae2449551001:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d649e2518cc42bb6c29aff759db2296f9fac0a7fcfd80925f13d29e4669ae9bc"
+      ],
+      "observations": [
+        {
+          "observationId": "d649e2518cc42bb6c29aff759db2296f9fac0a7fcfd80925f13d29e4669ae9bc",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/11/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/grants-incentives-rebates/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:ceac9d61ea189fcf80521a248b571d8cf05e3ee7efe6b7b0cda3c5e9a66f6df8:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d86ce17c07a2b18db9b6693cc415fec1caef6e11b4042f1a71952455e63b9187"
+      ],
+      "observations": [
+        {
+          "observationId": "d86ce17c07a2b18db9b6693cc415fec1caef6e11b4042f1a71952455e63b9187",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/13/equalAccess/failures/14"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/property-taxes-utilities/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:ba4ad8b6e956b2f75131310821014cc2db92dee3fba4968f124f9a30e99f19b8:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d8dae790de7ad7aefdbca408a7c828a63d268982012446a19b6cc9102fabcbf3"
+      ],
+      "observations": [
+        {
+          "observationId": "d8dae790de7ad7aefdbca408a7c828a63d268982012446a19b6cc9102fabcbf3",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/equalAccess/failures/12"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/explore-enjoy/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:829f831d91fa88fd77c02f39d1686562d348327931038c2f2964ba9910e6ee01:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d90fd370983ab46c7a76b7247779840bb1cba12a1013f30a449129f04b2ed6b3"
+      ],
+      "observations": [
+        {
+          "observationId": "d90fd370983ab46c7a76b7247779840bb1cba12a1013f30a449129f04b2ed6b3",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/equalAccess/failures/12"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/water-environment/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:0a924168fce1b5fc357f27ab43fb85700b7a6190ab4b5d5fcb672604375f1b42:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ddf63f617eb7740871547b80ec5c77ee50944fdba1f104cd13337ffec53e2a5b"
+      ],
+      "observations": [
+        {
+          "observationId": "ddf63f617eb7740871547b80ec5c77ee50944fdba1f104cd13337ffec53e2a5b",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/19/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/city-government/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:b72c2cf3b828ca1ae7c5b90d7375a795df796c29b4ded5b39e8d049d4317f7a6:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "e274cb97796e46c068de7778d85ebe5d7b7557d3a2346d83819a36fc91f02f9a"
+      ],
+      "observations": [
+        {
+          "observationId": "e274cb97796e46c068de7778d85ebe5d7b7557d3a2346d83819a36fc91f02f9a",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/10/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/city-government/data-research-maps/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:922049aff927e0f2cf8e0c45c2689eee1b431ca03c79b0ada1e8a63f4d1e1b7b:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "eab5926c45cf66745a39af5899908e4fdfad3e4118dbb14a88ddf0bd95b023ad"
+      ],
+      "observations": [
+        {
+          "observationId": "eab5926c45cf66745a39af5899908e4fdfad3e4118dbb14a88ddf0bd95b023ad",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/41/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:8f1a529e6d0d133a55ad6332d1aa82dab4749e529890f381513d0581fa9b9061:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "efb879a4ba8d8f301c15eb0e727d470b1739307b3099a0e187c3a046928b8777"
+      ],
+      "observations": [
+        {
+          "observationId": "efb879a4ba8d8f301c15eb0e727d470b1739307b3099a0e187c3a046928b8777",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/20"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/sitemap.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:f36c99a8eef3c6d440c389ee097777bb1504f28bac94502551e7910c06eccfea:/html[1]/body[1]/div[3]/p[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "efd00e9b97d9de39d2a15e89d60ed47622dfa759c0e415a5bf15dd431e073330"
+      ],
+      "observations": [
+        {
+          "observationId": "efd00e9b97d9de39d2a15e89d60ed47622dfa759c0e415a5bf15dd431e073330",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[3]/p[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/equalAccess/failures/10"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/sitemap.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:f36c99a8eef3c6d440c389ee097777bb1504f28bac94502551e7910c06eccfea:/html[1]/body[1]/div[3]/p[2]/a[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "f54035aea0fa3e11c6db3cade2e9e09e79385813b440a183f1cc8d18651f7d78"
+      ],
+      "observations": [
+        {
+          "observationId": "f54035aea0fa3e11c6db3cade2e9e09e79385813b440a183f1cc8d18651f7d78",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[3]/p[2]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/equalAccess/failures/15"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/explore-enjoy/festivals-events/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:30fb314f434a744e083e42970e20bf2b06cfc0b24dc9a43981cafd80ae7da456:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "f8df9f89df933a3a864c2295465e6a88ae39fc97426dfdd04288f55108e66e8f"
+      ],
+      "observations": [
+        {
+          "observationId": "f8df9f89df933a3a864c2295465e6a88ae39fc97426dfdd04288f55108e66e8f",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/31/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/home/311-toronto-at-your-service/",
+      "family": "act:b4f0c3",
+      "familyLabel": "ACT b4f0c3",
+      "targetId": "dom:v1:c024d86c6a140179082965ce537695fcf7369e14afa906b981b752446263f9e5:/html[1]/body[1]/meta[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "b4f0c3"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "fb98d52c6e814b37cafba65beb1658632a6ec935b75a898927a81543165ef941"
+      ],
+      "observations": [
+        {
+          "observationId": "fb98d52c6e814b37cafba65beb1658632a6ec935b75a898927a81543165ef941",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-viewport",
+          "nativeLocator": "body > meta[name=\"viewport\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/2"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.toronto.ca/home/311-toronto-at-your-service/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:c024d86c6a140179082965ce537695fcf7369e14afa906b981b752446263f9e5:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "fc297ee68b3360a8fdf77e91b2560a259ad91e01aa4dad749a1c2def2367e795"
+      ],
+      "observations": [
+        {
+          "observationId": "fc297ee68b3360a8fdf77e91b2560a259ad91e01aa4dad749a1c2def2367e795",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/equalAccess/failures/23"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.toronto.ca/services-payments/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:43408769194612983a9f895e04f2bfda0ca07f6ff7dacce7873f578ab41c804c:/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ff448327a0108fbadda73c174fce81507d7588fbddaa9ffeaba706a6d5701575"
+      ],
+      "observations": [
+        {
+          "observationId": "ff448327a0108fbadda73c174fce81507d7588fbddaa9ffeaba706a6d5701575",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/footer[1]/div[2]/div[2]/div[1]/div[2]/nav[1]/div[3]/a[3]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/6/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    }
+  ],
+  "related": [],
+  "disagreements": [
+    {
+      "classification": "target-disagreement",
+      "url": "https://www.toronto.ca/sitemap.html",
+      "family": "act:afw4f7",
+      "targets": [
+        {
+          "targetId": "dom:v1:f36c99a8eef3c6d440c389ee097777bb1504f28bac94502551e7910c06eccfea:/html[1]/body[1]/div[3]/p[1]",
+          "observationIds": [
+            "efd00e9b97d9de39d2a15e89d60ed47622dfa759c0e415a5bf15dd431e073330"
+          ]
+        },
+        {
+          "targetId": "dom:v1:f36c99a8eef3c6d440c389ee097777bb1504f28bac94502551e7910c06eccfea:/html[1]/body[1]/div[3]/p[1]/a[1]",
+          "observationIds": [
+            "6d3a46876644f4885e043215605e17852d9d99c16ed80b58abcc75dcaace9c63"
+          ]
+        },
+        {
+          "targetId": "dom:v1:f36c99a8eef3c6d440c389ee097777bb1504f28bac94502551e7910c06eccfea:/html[1]/body[1]/div[3]/p[1]/a[2]",
+          "observationIds": [
+            "032acce45c1d8c15bbd9f5e13a867963b78626aa36d778a68994647e0be03c39"
+          ]
+        },
+        {
+          "targetId": "dom:v1:f36c99a8eef3c6d440c389ee097777bb1504f28bac94502551e7910c06eccfea:/html[1]/body[1]/div[3]/p[2]",
+          "observationIds": [
+            "9f359a0e9bbec46d77ec927e9ac753f6cecb144586cf76d7b80c0c020416b3e9"
+          ]
+        },
+        {
+          "targetId": "dom:v1:f36c99a8eef3c6d440c389ee097777bb1504f28bac94502551e7910c06eccfea:/html[1]/body[1]/div[3]/p[2]/a[1]",
+          "observationIds": [
+            "f54035aea0fa3e11c6db3cade2e9e09e79385813b440a183f1cc8d18651f7d78"
+          ]
+        },
+        {
+          "targetId": "dom:v1:f36c99a8eef3c6d440c389ee097777bb1504f28bac94502551e7910c06eccfea:/html[1]/body[1]/div[3]/p[2]/a[2]",
+          "observationIds": [
+            "769176ef6b14250879cfe196ff3eb4e67bf636690472309a2583cd9be15c8ed9"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://jobs.toronto.ca/jobsatcity/",
+      "family": "act:2ee8b8",
+      "targets": [
+        {
+          "targetId": "dom:v1:92bb5fbfeb1882b342da70cfe5f4e553a8b6beaaff4354a8144bf23258afd5c9:/html[1]/body[1]/div[2]/div[3]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[1]/a[1]",
+          "observationIds": [
+            "1596f6ab5beddbd68366b24f86e3dec0b6b28190c4ff355ec1ff80d6896e35bc"
+          ]
+        },
+        {
+          "targetId": "dom:v1:92bb5fbfeb1882b342da70cfe5f4e553a8b6beaaff4354a8144bf23258afd5c9:/html[1]/body[1]/div[2]/div[3]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[2]/a[1]",
+          "observationIds": [
+            "11b3c264494ad5bca0fc82ceb759f75df25f9ec1ebb6ced78303b9415c0c218e"
+          ]
+        },
+        {
+          "targetId": "dom:v1:92bb5fbfeb1882b342da70cfe5f4e553a8b6beaaff4354a8144bf23258afd5c9:/html[1]/body[1]/div[2]/div[3]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[3]/a[1]",
+          "observationIds": [
+            "46c0a9af0e44d7c2bfc09f6aba6b3f51d081afef3f24fe77f99ee308f4748142"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://jobs.toronto.ca/jobsatcity/",
+      "family": "act:afw4f7",
+      "targets": [
+        {
+          "targetId": "dom:v1:92bb5fbfeb1882b342da70cfe5f4e553a8b6beaaff4354a8144bf23258afd5c9:/html[1]/body[1]/div[2]/div[2]/div[1]/div[1]/div[7]/div[1]/span[1]/p[1]/a[1]",
+          "observationIds": [
+            "4d263836053c2b4cab42b69708c6a4576956bae3e51054c7f8ae6b967e00790c"
+          ]
+        },
+        {
+          "targetId": "dom:v1:92bb5fbfeb1882b342da70cfe5f4e553a8b6beaaff4354a8144bf23258afd5c9:/html[1]/body[1]/div[2]/div[2]/div[1]/div[1]/div[7]/div[1]/span[1]/p[1]/a[2]",
+          "observationIds": [
+            "a5cc9a8597d37263d0daacc92a82f6d7ee4bd259829d49102dd6b820bbd72ac7"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    }
+  ],
+  "notComparable": []
+}

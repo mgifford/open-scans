@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "history-comparison/1",
+  "generatedAt": "2026-12-09T12:23:18.807Z",
+  "previous": {
+    "generatedAt": "2026-12-09T08:48:51.029Z",
+    "issueNumber": 473,
+    "scanTitle": "https://www.toronto.ca/",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 2582,
+      "repeatedObservations": 0,
+      "correlatedObservations": 8,
+      "singleEngineObservations": 43,
+      "insufficientEvidenceObservations": 2531,
+      "notComparableObservations": 0,
+      "correlatedIssues": 4,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 4,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 43,
+      "relatedFindings": 0,
+      "targetDisagreements": 0
+    }
+  },
+  "current": {
+    "generatedAt": "2026-12-09T12:23:18.745Z",
+    "issueNumber": 473,
+    "scanTitle": "https://www.toronto.ca/",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 1030,
+      "repeatedObservations": 0,
+      "correlatedObservations": 6,
+      "singleEngineObservations": 59,
+      "insufficientEvidenceObservations": 965,
+      "notComparableObservations": 0,
+      "correlatedIssues": 3,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 3,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 59,
+      "relatedFindings": 0,
+      "targetDisagreements": 3
+    }
+  },
+  "comparable": true,
+  "comparisonId": "e2313dd26217ee4600592575cd822f6515532e0db88af8e61b69d3778c4a92a0",
+  "metadataDifferences": [],
+  "counts": {
+    "previousIssues": 4,
+    "currentIssues": 3,
+    "persisting": 0,
+    "changed": 3,
+    "new": 0,
+    "notObserved": 1
+  },
+  "reconciliation": {
+    "currentAccountedFor": 3,
+    "currentIssues": 3,
+    "previousAccountedFor": 4,
+    "previousIssues": 4,
+    "complete": true
+  },
+  "changes": {
+    "persisting": [],
+    "changed": [
+      {
+        "correlatedIssueId": "7831bcd346d89345f222e21cf39241bf61c1ca59afd14a63350988e1dae38685",
+        "previousIssueId": "072cddd92de874cd162b0158ec9a7bb0258d5190d403600e877fa2d21158df47",
+        "url": "https://www.toronto.ca/home/311-toronto-at-your-service/",
+        "family": "act:2ee8b8",
+        "previousTargetId": "dom:v1:c5484800467bc154742e7313a9fa67360fd9c0f57029201a26da8bd5e20612e6:/html[1]/body[1]/section[1]/div[1]/div[4]/div[1]/div[1]/div[2]/button[1]",
+        "targetId": "dom:v1:c024d86c6a140179082965ce537695fcf7369e14afa906b981b752446263f9e5:/html[1]/body[1]/section[1]/div[1]/div[4]/div[1]/div[1]/div[2]/button[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "b4de1458cd9fd5a0b74f94df932353dd8bee2ab4a3a79a6c5fb9fadfaa708d35",
+        "previousIssueId": "af1cf419814b3059e344d67bdda13d9793a4726e7fe43c9a7e61d85d21aa177e",
+        "url": "https://www.toronto.ca/home/translate/",
+        "family": "act:e086e5",
+        "previousTargetId": "dom:v1:c026ae23f833fb71903599280874d8b2ab9858c85dd4a845ecad619ecdc68343:/html[1]/body[1]/section[1]/div[1]/div[4]/div[1]/div[1]/select[1]",
+        "targetId": "dom:v1:70297da88410a3e590b8126facefb2165a5cd751393b43490559e1ab6654a239:/html[1]/body[1]/section[1]/div[1]/div[4]/div[1]/div[1]/select[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "283dfb5944d19cbd40fca48b621308867103f19b1e6adf3dd4a1e4a262123c2b",
+        "previousIssueId": "4320068c8d782f7b25d77627aadfcd03ebfccc35f13a6764bd111fb2ebf83c86",
+        "url": "https://www.toronto.ca/sitemap.html",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:89fb5e092417cd03b0c3c3843fdfc1a4f7e7fef7d8f7577313990bcf6170d14e:/html[1]",
+        "targetId": "dom:v1:f36c99a8eef3c6d440c389ee097777bb1504f28bac94502551e7910c06eccfea:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      }
+    ],
+    "new": [],
+    "notObserved": [
+      {
+        "correlatedIssueId": "0a694315f4ddccd9f9eca64fda555ad80e5a4065d733c46977f5cb4e5ecc0a49",
+        "url": "https://www.toronto.ca/home/311-toronto-at-your-service/",
+        "family": "act:b4f0c3",
+        "targetId": "dom:v1:c5484800467bc154742e7313a9fa67360fd9c0f57029201a26da8bd5e20612e6:/html[1]/body[1]/meta[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      }
+    ]
+  },
+  "attribution": []
+}
