@@ -89,3 +89,8 @@ profile or workflow changes.
 - Add a workflow-contract smoke test when the publishing path changes.
 - Run a small scan before a 100-page scan after a profile change.
 - Keep full evidence and logs explicit and archived, not default.
+
+
+## Related lessons
+
+- [Preferences and public-health attribution (2026-12-09)](LESSONS-LEARNED-2026-12-09.md)
