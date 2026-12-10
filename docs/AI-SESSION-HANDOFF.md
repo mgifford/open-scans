@@ -42,6 +42,8 @@ schemas or tests.
   worker jobs. State lives in `audit-state/`; per-URL checkpoints allow
   `--resume`; a failed scan still publishes what it has; one marker comment per
   audit; the dispatcher writes an accessible scheduling-health job summary.
+- PR #480 CI: **Lint and unit tests pass**, **bdd-acceptance pass**, AccessLint
+  pass. The scheduled-scan workflow itself has not been executed.
 - Verified: `npm run lint` pass; `npm test` 1337 pass / 1 skip / 0 fail (exit 0) with
   `PUPPETEER_EXECUTABLE_PATH` set to the installed Playwright Chromium, as the
   scheduled workflow does. Without it the pre-existing `run-scan-output` test

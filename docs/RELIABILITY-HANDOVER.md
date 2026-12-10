@@ -102,6 +102,7 @@ result, not an expectation.
 | `node --test tests/unit/scheduling-health.test.mjs` | 4 pass |
 | `node --test tests/unit/audit-dispatch.test.mjs` | 7 pass |
 | YAML parse of `.github/workflows/scheduled-scan-queue.yml` | PASS (PyYAML) |
+| PR #480 CI (Lint and unit tests, bdd-acceptance, AccessLint) | PASS (3m37s / 2m34s / review) |
 
 ## Tests not performed
 
