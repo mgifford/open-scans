@@ -8,6 +8,7 @@
     "maxConcurrentWorkersPerOrigin": 1,
     "maxJobsPerDispatch": 4,
     "recoverMissedAudits": true,
+    "leaseTtlMinutes": 180,
     "maxAuditStateAgeDays": 400
   },
   "batch": {
