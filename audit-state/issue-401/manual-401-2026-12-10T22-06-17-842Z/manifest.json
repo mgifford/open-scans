@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "auditId": "manual-401-2026-12-10T22:06:17.842Z",
+  "issueNumber": 401,
+  "issueTitle": "SUNDAY: ALL Complete audit - Report a Goose",
+  "issueUrl": "https://github.com/mgifford/open-scans/issues/401",
+  "trigger": "manual",
+  "scheduledFor": "2026-12-10T22:06:17.842Z",
+  "deadlineAt": "2026-12-11T22:06:17.842Z",
+  "createdAt": "2026-12-10T22:06:17.842Z",
+  "status": "running",
+  "recovered": false,
+  "recoveredAt": null,
+  "scope": {
+    "seedUrl": "https://mgifford.github.io/record-a-goose-sighting/",
+    "allowedOrigins": [
+      "https://mgifford.github.io"
+    ],
+    "allowedPathPrefixes": [
+      "/record-a-goose-sighting/"
+    ]
+  },
+  "configuration": {
+    "engines": [
+      "all"
+    ],
+    "browser": "webkit",
+    "resolvedBrowser": "webkit",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "colorScheme": "both",
+    "requestedUrls": [
+      "https://mgifford.github.io/record-a-goose-sighting/"
+    ],
+    "needsCrawl": false,
+    "crawlBaseUrl": "https://mgifford.github.io/record-a-goose-sighting/",
+    "crawlPageCount": null
+  },
+  "execution": {
+    "unit": "url-evaluation",
+    "plannedEvaluations": 0,
+    "completedEvaluations": 0,
+    "failedEvaluations": 0,
+    "pendingEvaluations": 0,
+    "reusedEvaluations": 0,
+    "attempts": 1,
+    "failures": 0,
+    "maxAttempts": 3,
+    "lastAttemptAt": "2026-12-10T22:06:17.842Z",
+    "notBefore": "2026-12-10T22:06:17.842Z",
+    "coverage": "none"
+  },
+  "publication": {
+    "status": "none",
+    "reportPath": null,
+    "publishedAt": null
+  },
+  "lease": {
+    "attemptId": "48658576640-manual-401-2026-12-10T22-06-17-842Z",
+    "workerId": "github-run-48658576640",
+    "acquiredAt": "2026-12-10T22:06:17.842Z",
+    "expiresAt": "2026-12-11T00:16:17.842Z"
+  },
+  "terminalReason": null,
+  "revision": 1,
+  "updatedAt": "2026-12-10T22:06:17.842Z",
+  "completedAt": null
+}
