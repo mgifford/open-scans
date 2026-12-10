@@ -27,7 +27,8 @@ schemas or tests.
 
 ### 2026-12-10 (resilient scheduling): occurrence-based, recoverable audits
 
-- Branch `feat/resilient-scheduling`, based on `origin/main` at `96d1a29b`.
+- Branch `feat/resilient-scheduling`, based on `origin/main` at `96d1a29b`;
+  pull request #480.
 - Verified from the Actions logs: runs 47622843976, 47776404909 and 48289000840
   all reached `Successfully scanned: N/N URLs` and then produced no output for
   5–6 hours. The 2026-12-09 exit 137 occurred exactly 130 minutes after the

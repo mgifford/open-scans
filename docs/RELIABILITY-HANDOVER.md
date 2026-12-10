@@ -1,6 +1,7 @@
 # Resilient scheduling: handover
 
-**Branch:** `feat/resilient-scheduling` (based on `origin/main` at `96d1a29b`).
+**Branch:** `feat/resilient-scheduling` (based on `origin/main` at `96d1a29b`,
+rebased onto `bda662dc`); pull request #480.
 **Date:** 2026-12-10.
 **Architecture and evidence:** [SCHEDULING-ARCHITECTURE.md](./SCHEDULING-ARCHITECTURE.md).
 
