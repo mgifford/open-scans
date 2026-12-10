@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { appendFileSync, existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 
@@ -11,6 +11,7 @@ import {
   markCheckpointFinished,
   readCheckpoint,
   removeCheckpoint,
+  repairCheckpointTail,
   writeCheckpointHeader
 } from "../../scanner/scan-checkpoint.mjs";
 
@@ -138,7 +139,7 @@ test("results are not reused across issues, audits or a changed target list", ()
   });
 });
 
-test("a torn final line is discarded but earlier results are kept", () => {
+test("a torn final line is repaired and earlier results are kept", () => {
   withDirectory((directory) => {
     writeCheckpointHeader(directory, { issueNumber: 401, auditId: null });
     appendResult(directory, result("https://example.com/a"));
@@ -149,8 +150,8 @@ test("a torn final line is discarded but earlier results are kept", () => {
       targets: ["https://example.com/a", "https://example.com/b"]
     });
     assert.equal(loaded.reusable.size, 1);
-    assert.equal(loaded.problems.length, 1);
-    assert.equal(loaded.problems[0].ignored, true);
+    assert.equal(loaded.problems.length, 0);
+    assert.deepEqual(repairCheckpointTail(checkpointPath(directory)), { repaired: false, reason: "clean" });
   });
 });
 
@@ -164,6 +165,120 @@ test("the trailer records why the scan stopped", () => {
     assert.equal(checkpoint.trailer.reason, "signal");
     assert.equal(checkpoint.trailer.scannedCount, 1);
     assert.equal(checkpoint.trailer.interrupted, true);
+  });
+});
+
+test("a clean checkpoint tail needs no repair", () => {
+  withDirectory((directory) => {
+    writeCheckpointHeader(directory, { issueNumber: 401, auditId: null });
+    appendResult(directory, result("https://example.com/a"));
+    assert.deepEqual(repairCheckpointTail(checkpointPath(directory)), { repaired: false, reason: "clean" });
+  });
+});
+
+test("an empty or missing checkpoint is not an error", () => {
+  withDirectory((directory) => {
+    assert.deepEqual(repairCheckpointTail(checkpointPath(directory)), { repaired: false, reason: "missing" });
+    mkdirSync(join(directory, "checkpoints"), { recursive: true });
+    writeFileSync(checkpointPath(directory), "", "utf8");
+    assert.deepEqual(repairCheckpointTail(checkpointPath(directory)), { repaired: false, reason: "empty" });
+  });
+});
+
+test("a valid final record without a newline is normalised, not discarded", () => {
+  withDirectory((directory) => {
+    writeCheckpointHeader(directory, { issueNumber: 401, auditId: null });
+    const line = JSON.stringify({ type: "result", result: result("https://example.com/a") });
+    appendFileSync(checkpointPath(directory), line, "utf8");
+    const repair = repairCheckpointTail(checkpointPath(directory));
+    assert.equal(repair.repaired, true);
+    assert.equal(repair.reason, "normalized-final-newline");
+    assert.equal(readCheckpoint(directory).results.length, 1);
+  });
+});
+
+test("a torn final record is truncated before the next append", () => {
+  withDirectory((directory) => {
+    writeCheckpointHeader(directory, { issueNumber: 401, auditId: null });
+    appendResult(directory, result("https://example.com/a"));
+    appendFileSync(checkpointPath(directory), '{"type":"result","result":{"submittedUrl":"https://exa', "utf8");
+
+    const repair = repairCheckpointTail(checkpointPath(directory));
+    assert.equal(repair.repaired, true);
+    assert.equal(repair.reason, "truncated-torn-record");
+
+    appendResult(directory, result("https://example.com/b"));
+    const checkpoint = readCheckpoint(directory);
+    assert.equal(checkpoint.problems.length, 0);
+    assert.deepEqual(
+      checkpoint.results.map((entry) => entry.result.submittedUrl),
+      ["https://example.com/a", "https://example.com/b"]
+    );
+  });
+});
+
+test("corruption in the middle keeps the verified prefix and rewrites it", () => {
+  withDirectory((directory) => {
+    writeCheckpointHeader(directory, { issueNumber: 401, auditId: null });
+    appendResult(directory, result("https://example.com/a"));
+    appendFileSync(checkpointPath(directory), '{"type":"result",BROKEN}\n', "utf8");
+    appendResult(directory, result("https://example.com/c"));
+
+    const loaded = loadReusableResults(directory, {
+      issueNumber: 401,
+      targets: ["https://example.com/a", "https://example.com/c"]
+    });
+    assert.equal(loaded.reason, "checkpoint-repaired-prefix");
+    assert.equal(loaded.reusable.size, 1);
+    assert.ok(loaded.reusable.has("https://example.com/a"));
+
+    const checkpoint = readCheckpoint(directory);
+    assert.equal(checkpoint.problems.length, 0);
+    assert.equal(checkpoint.results.length, 1);
+  });
+});
+
+test("an interrupted append is repaired and the resumed append stays readable", () => {
+  withDirectory((directory) => {
+    writeCheckpointHeader(directory, { issueNumber: 401, auditId: null });
+    appendResult(directory, result("https://example.com/a"));
+    appendFileSync(checkpointPath(directory), '{"type":"result","result":{"submittedUrl":"https://example.com/b"', "utf8");
+
+    const loaded = loadReusableResults(directory, {
+      issueNumber: 401,
+      targets: ["https://example.com/a", "https://example.com/b"]
+    });
+    assert.equal(loaded.reusable.size, 1);
+
+    appendResult(directory, result("https://example.com/b"));
+    const checkpoint = readCheckpoint(directory);
+    assert.equal(checkpoint.problems.length, 0);
+    assert.deepEqual(
+      checkpoint.results.map((entry) => entry.result.submittedUrl),
+      ["https://example.com/a", "https://example.com/b"]
+    );
+    assert.equal(loaded.reusable.get("https://example.com/a").elapsedMs, 1200);
+  });
+});
+
+test("duplicate records resolve to the last result for a URL", () => {
+  withDirectory((directory) => {
+    writeCheckpointHeader(directory, { issueNumber: 401, auditId: null });
+    appendResult(directory, result("https://example.com/a", { elapsedMs: 1 }));
+    appendResult(directory, result("https://example.com/a", { elapsedMs: 2 }));
+    const loaded = loadReusableResults(directory, { issueNumber: 401, targets: ["https://example.com/a"] });
+    assert.equal(loaded.reusable.get("https://example.com/a").elapsedMs, 2);
+  });
+});
+
+test("a checkpoint with no record boundary is reported, not silently truncated", () => {
+  withDirectory((directory) => {
+    mkdirSync(join(directory, "checkpoints"), { recursive: true });
+    writeFileSync(checkpointPath(directory), '{"type":"header"', "utf8");
+    const loaded = loadReusableResults(directory, { issueNumber: 401 });
+    assert.equal(loaded.reason, "checkpoint-unrecoverable");
+    assert.equal(loaded.reusable.size, 0);
+    assert.match(loaded.problems[0].error, /no recoverable record boundary/);
   });
 });
 

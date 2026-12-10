@@ -71,6 +71,8 @@ test("the dispatcher creates, freezes and reserves a missed Sunday audit", () =>
     assert.deepEqual(manifest.configuration.requestedUrls, [
       "https://mgifford.github.io/record-a-goose-sighting/"
     ]);
+    assert.equal(manifest.configuration.needsCrawl, true, "single-URL issues must retain crawl discovery");
+    assert.equal(manifest.configuration.crawlBaseUrl, "https://mgifford.github.io/record-a-goose-sighting/");
     assert.equal(manifest.lease.attemptId, "run-1-issue-401-2026-11-22T00-00-00-000Z");
     assert.equal(manifest.recovered, true);
   });

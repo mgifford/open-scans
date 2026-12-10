@@ -230,21 +230,19 @@ export function isLeaseActive(audit, now = new Date()) {
   return expires.getTime() > toDate(now).getTime();
 }
 
-export function isRecoveryExhausted(audit, now = new Date(), { recoveryWindowHours = 6 } = {}) {
+export function isRecoveryExhausted(audit, now = new Date()) {
   if (!audit || isAuditComplete(audit)) return false;
   if (audit.terminalReason === "invalid-configuration") return true;
+  if (audit.terminalReason === "recovery-exhausted") return true;
 
-  // The retry budget counts *failed* attempts. A cancelled runner consumes an
-  // attempt (it was reserved) but not a failure: the work is recovered, not
-  // retried. Without this distinction a two-day GitHub outage would burn every
-  // audit's budget before any engine ran.
+  // Only failed attempts consume the retry budget. A cancelled runner, a
+  // delayed dispatcher or an unavailable runner is an infrastructure event,
+  // not an evaluation failure: those attempts are recovered, not retried.
+  // Wall-clock time is deliberately not a cutoff. An outage longer than the
+  // recovery window must not make an audit permanently unrecoverable.
   const maxAttempts = Number(audit.execution?.maxAttempts ?? 3);
-  const failures = Number(audit.execution?.failures ?? audit.execution?.attempts ?? 0);
-  if (failures >= maxAttempts) return true;
-
-  const recoveryDeadline = recoveryDeadlineFor(audit, { recoveryWindowHours });
-  if (!recoveryDeadline) return false;
-  return toDate(now).getTime() > toDate(recoveryDeadline).getTime();
+  const failures = Number(audit.execution?.failures ?? 0);
+  return failures >= maxAttempts;
 }
 
 /**
@@ -357,7 +355,9 @@ export function createAuditManifest({
       // Discovered/declared URLs are frozen too: editing the issue must not
       // silently change the scope of an audit that is already running.
       requestedUrls: Array.isArray(request.requestedUrls) ? [...request.requestedUrls] : [],
-      needsCrawl: request.needsCrawl === true,
+      // A crawl base URL is itself evidence that discovery was requested. This
+      // keeps older callers that only supplied crawlBaseUrl working.
+      needsCrawl: request.needsCrawl === true || Boolean(request.crawlBaseUrl),
       crawlBaseUrl: request.crawlBaseUrl ?? null,
       crawlPageCount: request.crawlPageCount ?? null
     },
@@ -423,7 +423,7 @@ export function summariseAuditStatus(audit, now = new Date(), config = {}) {
     recovery = "not-applicable";
   } else if (isAuditComplete(audit)) {
     recovery = "not-needed";
-  } else if (isRecoveryExhausted(audit, now, config)) {
+  } else if (isRecoveryExhausted(audit, now)) {
     recovery = "exhausted";
   } else if (isLeaseActive(audit, now)) {
     recovery = "in-progress";
@@ -472,6 +472,11 @@ export function orderAuditsForDispatch(items, {
 
   const compare = (a, b) => {
     if (Boolean(b.manual) !== Boolean(a.manual)) return b.manual ? 1 : -1;
+    // Overdue work inside its recovery window gets capacity before work that
+    // is merely approaching its deadline.
+    if (Boolean(b.recoveryPriority) !== Boolean(a.recoveryPriority)) {
+      return b.recoveryPriority ? 1 : -1;
+    }
     const deadlineDiff = Date.parse(a.deadlineAt) - Date.parse(b.deadlineAt);
     if (deadlineDiff !== 0) return deadlineDiff;
     const scheduledDiff = Date.parse(a.scheduledFor) - Date.parse(b.scheduledFor);
@@ -530,17 +535,59 @@ export function planScheduledIssues({
   schedulerConfig = {},
   audits = [],
   manualIssueNumber = null,
-  manualRequestedAt = now,
-  activeOrigins = new Map()
+  manualRequestedAt = now
 } = {}) {
   const at = toDate(now);
-  const maxJobs = Number(schedulerConfig.maxJobsPerDispatch ?? 4);
+  const maxJobsPerDispatch = Number(schedulerConfig.maxJobsPerDispatch ?? 4);
+  const maxWorkers = Number(schedulerConfig.maxConcurrentWorkers ?? 2);
   const perOrigin = Number(schedulerConfig.maxConcurrentWorkersPerOrigin ?? 1);
   const recoveryWindowHours = Number(schedulerConfig.recoveryWindowHours ?? 6);
   const open = (issues ?? []).filter((issue) => issue && !issue.pull_request);
   const auditById = new Map((audits ?? []).map((audit) => [audit.auditId, audit]));
   const due = [];
   const skipped = [];
+
+  const activeLeases = (audits ?? []).filter((audit) => isLeaseActive(audit, at));
+  const activeOrigins = new Map();
+  for (const audit of activeLeases) {
+    const origin = audit.scope?.allowedOrigins?.[0] ?? "unknown";
+    activeOrigins.set(origin, (activeOrigins.get(origin) ?? 0) + 1);
+  }
+  const availableCapacity = Math.max(0, maxWorkers - activeLeases.length);
+
+  // One issue may have at most one unfinished audit. This stops a manual and a
+  // scheduled dispatch from scanning the same website concurrently, and makes a
+  // retried request resume the existing audit instead of creating a twin.
+  const unfinishedByIssue = new Map();
+  for (const audit of audits ?? []) {
+    if (isAuditComplete(audit)) continue;
+    if (audit.terminalReason === "invalid-configuration") continue;
+    if (isRecoveryExhausted(audit, at)) continue;
+    const number = Number(audit.issueNumber);
+    const list = unfinishedByIssue.get(number) ?? [];
+    list.push(audit);
+    unfinishedByIssue.set(number, list);
+  }
+  for (const list of unfinishedByIssue.values()) {
+    list.sort((a, b) => Date.parse(b.scheduledFor) - Date.parse(a.scheduledFor));
+  }
+
+  function entryFor(audit, issue, reason, { manual = false } = {}) {
+    return {
+      issueNumber: Number(audit.issueNumber),
+      issue,
+      auditId: audit.auditId,
+      mode: "resume",
+      trigger: manual ? "manual" : audit.trigger ?? "schedule",
+      triggerType: parseTimedPrefix(issue.title) ?? "MANUAL",
+      scheduledFor: audit.scheduledFor,
+      deadlineAt: audit.deadlineAt,
+      origin: audit.scope?.allowedOrigins?.[0] ?? originForIssue(issue),
+      manual,
+      reason,
+      recoveryPriority: isRecoveryPriority(audit, at, recoveryWindowHours)
+    };
+  }
 
   const manual = manualIssueNumber !== null && manualIssueNumber !== undefined && manualIssueNumber !== "";
   if (manual) {
@@ -558,35 +605,50 @@ export function planScheduledIssues({
         `Issue #${number} does not have a timed prefix (WEEKLY, MONTHLY, QUARTERLY, or a weekday).`
       );
     }
-    const requestedAt = toDate(manualRequestedAt);
-    const auditId = createManualAuditId(number, requestedAt);
-    due.push({
-      issueNumber: number,
-      issue,
-      auditId,
-      mode: "create",
-      trigger: "manual",
-      triggerType: prefix,
-      scheduledFor: requestedAt.toISOString(),
-      deadlineAt: deadlineFor(requestedAt, Number(schedulerConfig.completionWindowHours ?? 24)),
-      origin: originForIssue(issue),
-      manual: true,
-      reason: "manual request"
-    });
-    return { due, skipped };
+
+    const unfinished = unfinishedByIssue.get(number) ?? [];
+    const resumable = unfinished.filter((audit) => !isLeaseActive(audit, at));
+    if (unfinished.length > 0 && resumable.length === 0) {
+      skipped.push({ issueNumber: number, reason: "lease-active" });
+    } else if (resumable.length > 0) {
+      due.push(entryFor(resumable[0], issue, "manual-request-resume", { manual: true }));
+    } else {
+      const requestedAt = toDate(manualRequestedAt);
+      const auditId = createManualAuditId(number, requestedAt);
+      due.push({
+        issueNumber: number,
+        issue,
+        auditId,
+        mode: "create",
+        trigger: "manual",
+        triggerType: prefix,
+        scheduledFor: requestedAt.toISOString(),
+        deadlineAt: deadlineFor(requestedAt, Number(schedulerConfig.completionWindowHours ?? 24)),
+        origin: originForIssue(issue),
+        manual: true,
+        reason: "manual request",
+        recoveryPriority: false
+      });
+    }
+    return {
+      due,
+      skipped,
+      capacity: { maxWorkers, active: activeLeases.length, available: availableCapacity }
+    };
   }
 
   for (const issue of open) {
+    const number = Number(issue.number);
     const occurrence = mostRecentOccurrence(issue, at);
     if (!occurrence) {
-      skipped.push({ issueNumber: Number(issue.number), reason: "no-occurrence-yet" });
+      skipped.push({ issueNumber: number, reason: "no-occurrence-yet" });
       continue;
     }
-    const auditId = createAuditId(issue.number, occurrence.scheduledFor);
+    const auditId = createAuditId(number, occurrence.scheduledFor);
     const existing = auditById.get(auditId);
     const origin = originForIssue(issue);
     const base = {
-      issueNumber: Number(issue.number),
+      issueNumber: number,
       issue,
       auditId,
       triggerType: occurrence.prefix,
@@ -600,15 +662,32 @@ export function planScheduledIssues({
     };
 
     if (issue.state === "closed" && !existing) {
-      skipped.push({ issueNumber: Number(issue.number), reason: "issue-closed" });
+      skipped.push({ issueNumber: number, reason: "issue-closed" });
       continue;
     }
 
     if (!existing) {
+      // Another occurrence of this issue is still unfinished. Resume it rather
+      // than starting a second audit for the same website.
+      const unfinished = (unfinishedByIssue.get(number) ?? []).filter(
+        (audit) => audit.auditId !== auditId
+      );
+      if (unfinished.length > 0) {
+        const candidate = unfinished[0];
+        if (isLeaseActive(candidate, at)) {
+          skipped.push({ issueNumber: number, reason: "lease-active" });
+        } else if (isBackingOff(candidate, at)) {
+          skipped.push({ issueNumber: number, reason: "retry-backoff" });
+        } else {
+          due.push(entryFor(candidate, issue, "unfinished-audit-for-issue"));
+        }
+        continue;
+      }
+
       if (schedulerConfig.recoverMissedAudits === false) {
         const graceMs = Number(schedulerConfig.dispatchIntervalMinutes ?? 60) * 60_000;
         if (at.getTime() > occurrence.scheduledFor.getTime() + graceMs) {
-          skipped.push({ issueNumber: Number(issue.number), reason: "missed-recovery-disabled" });
+          skipped.push({ issueNumber: number, reason: "missed-recovery-disabled" });
           continue;
         }
       }
@@ -616,51 +695,73 @@ export function planScheduledIssues({
         ...base,
         mode: "create",
         trigger: "schedule",
-        reason: at.getTime() > occurrence.scheduledFor.getTime() + 60_000 ? "recovered-missed-occurrence" : "due"
+        reason: at.getTime() > occurrence.scheduledFor.getTime() + 60_000
+          ? "recovered-missed-occurrence"
+          : "due",
+        recoveryPriority: false
       });
       continue;
     }
 
     if (existing.terminalReason === "invalid-configuration") {
-      skipped.push({ issueNumber: Number(issue.number), reason: "invalid-configuration" });
+      skipped.push({ issueNumber: number, reason: "invalid-configuration" });
       continue;
     }
     if (isAuditComplete(existing)) {
-      skipped.push({ issueNumber: Number(issue.number), reason: "occurrence-complete" });
+      // An older occurrence may still be unfinished; preserve and resume that
+      // evidence instead of ignoring it because today's occurrence is done.
+      const unfinished = (unfinishedByIssue.get(number) ?? []).filter(
+        (audit) => audit.auditId !== auditId
+      );
+      if (unfinished.length > 0 && !isLeaseActive(unfinished[0], at) && !isBackingOff(unfinished[0], at)) {
+        due.push(entryFor(unfinished[0], issue, "unfinished-audit-for-issue"));
+      } else {
+        skipped.push({ issueNumber: number, reason: "occurrence-complete" });
+      }
       continue;
     }
     if (isLeaseActive(existing, at)) {
-      skipped.push({ issueNumber: Number(issue.number), reason: "lease-active" });
+      skipped.push({ issueNumber: number, reason: "lease-active" });
       continue;
     }
-    if (isRecoveryExhausted(existing, at, { recoveryWindowHours })) {
-      skipped.push({ issueNumber: Number(issue.number), reason: "recovery-exhausted" });
+    if (isRecoveryExhausted(existing, at)) {
+      skipped.push({ issueNumber: number, reason: "recovery-exhausted" });
       continue;
     }
-    const notBefore = toDate(existing.execution?.notBefore);
-    if (notBefore && notBefore.getTime() > at.getTime()) {
-      skipped.push({ issueNumber: Number(issue.number), reason: "retry-backoff" });
+    if (isBackingOff(existing, at)) {
+      skipped.push({ issueNumber: number, reason: "retry-backoff" });
       continue;
     }
 
-    due.push({
-      ...base,
-      mode: "resume",
-      trigger: existing.trigger ?? "schedule",
-      scheduledFor: existing.scheduledFor ?? base.scheduledFor,
-      deadlineAt: existing.deadlineAt ?? base.deadlineAt,
-      reason: "resume-unfinished-audit"
-    });
+    due.push(entryFor(existing, issue, "resume-unfinished-audit"));
   }
 
   return {
     due: orderAuditsForDispatch(due, {
-      maxJobs,
+      maxJobs: Math.min(maxJobsPerDispatch, availableCapacity),
       activeOrigins,
       maxPerOrigin: perOrigin
     }),
-    skipped
+    skipped,
+    capacity: { maxWorkers, active: activeLeases.length, available: availableCapacity }
   };
+}
+
+function isBackingOff(audit, now) {
+  const notBefore = toDate(audit?.execution?.notBefore);
+  return Boolean(notBefore && notBefore.getTime() > now.getTime());
+}
+
+/**
+ * The recovery window is capacity reserved for overdue work, not a cutoff.
+ * An audit outside it is still eligible; it is only ordered later.
+ */
+export function isRecoveryPriority(audit, now = new Date(), recoveryWindowHours = 6) {
+  if (!audit || audit.completedAt) return false;
+  const deadline = toDate(audit.deadlineAt);
+  if (!deadline) return false;
+  const horizon = deadline.getTime() + Number(recoveryWindowHours) * 60 * 60 * 1000;
+  return now.getTime() > deadline.getTime() && now.getTime() <= horizon;
 }
 
 function originForIssue(issue) {

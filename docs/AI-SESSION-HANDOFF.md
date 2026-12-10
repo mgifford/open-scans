@@ -25,6 +25,32 @@ schemas or tests.
 
 ---
 
+### 2026-12-10 (Stage A): production blocker and recovery hardening
+
+- PR #483 (open). The first production dispatch of the merged scheduler
+  ([run 48658576640](https://github.com/mgifford/open-scans/actions/runs/48658576640))
+  created and pushed the #401 manual audit, then **never created the scan
+  job**. A probe showed `max-parallel` must be a number:
+  `fromJSON(needs.prepare.outputs.max_workers)` works; the string form is
+  rejected and the run fails after `prepare`.
+- Fixed: `max-parallel`; frozen `needsCrawl`/`crawlPageCount` (single-URL audits
+  had silently lost discovery); one unfinished audit per issue; global and
+  per-origin capacity from active leases; recovery exhaustion from failures
+  only, not wall-clock; torn-checkpoint repair and corrupt-prefix recovery;
+  revision-guarded worker finalize.
+- Added safe post-scan phase diagnostics (`scan-diagnostics.mjs`): phase,
+  duration, memory and handle types, no environment or page content.
+- Tests: full suite 1351 pass / 1 skip / 0 fail; workflow test rejects the
+  string `max-parallel`. The historical hang was not reproduced: the 2026-11-22
+  report data replays through the current report stages in ~170 ms.
+- Not verified: no successful production scan yet; the Stage A branch run is the
+  next step. Remote checkpoints, engine-level retries, batches and dashboard
+  remain Stage B–D.
+- Docs: `docs/SCHEDULING-ARCHITECTURE.md` §1.1, §1.2, §3.2, §3.3, §12;
+  `docs/RELIABILITY-HANDOVER.md` Stage A.
+
+---
+
 ### 2026-12-10 (resilient scheduling): occurrence-based, recoverable audits
 
 - Branch `feat/resilient-scheduling`, based on `origin/main` at `96d1a29b` and

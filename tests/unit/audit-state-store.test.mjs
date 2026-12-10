@@ -292,6 +292,28 @@ test("excluded evaluations finish the audit without counting as success", () => 
   });
 });
 
+test("finalize refuses to apply against a stale revision", () => {
+  withStore((store) => {
+    const created = store.createIfAbsent(sampleManifest()).manifest;
+    store.reserve(created.auditId, {
+      attemptId: "attempt-1",
+      workerId: "run-1",
+      now: new Date("2026-11-22T00:20:00Z")
+    });
+    assert.throws(
+      () => store.finalize(created.auditId, {
+        attemptId: "attempt-1",
+        plannedEvaluations: 10,
+        completedEvaluations: 10,
+        published: true,
+        expectedRevision: 0,
+        now: new Date("2026-11-22T00:50:00Z")
+      }),
+      (error) => error instanceof AuditStateConflictError && /expected revision 0, found 1/.test(error.message)
+    );
+  });
+});
+
 test("a stale attempt cannot finalize over a newer lease", () => {
   withStore((store) => {
     const created = store.createIfAbsent(sampleManifest()).manifest;

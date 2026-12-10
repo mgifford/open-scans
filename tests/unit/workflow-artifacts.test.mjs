@@ -58,6 +58,16 @@ test("the scheduler dispatches bounded, recoverable worker jobs hourly", () => {
   assert.match(workflow, /strategy:/, "due audits must run as a matrix");
   assert.match(workflow, /matrix:\s*\n\s*audit: \$\{\{ fromJson\(needs\.prepare\.outputs\.matrix\) \}\}/);
   assert.match(workflow, /group: open-scans-audit-\$\{\{ matrix\.audit\.auditId \}\}/, "one worker per audit");
+  assert.match(
+    workflow,
+    /max-parallel: \$\{\{ fromJSON\(needs\.prepare\.outputs\.max_workers\) \}\}/,
+    "max-parallel must be converted to a number; a string needs output fails job creation"
+  );
+  assert.doesNotMatch(
+    workflow,
+    /max-parallel: \$\{\{ needs\.prepare\.outputs\.max_workers/,
+    "a string-typed max-parallel silently prevents the scan job from starting"
+  );
   assert.match(workflow, /fail-fast: false/, "one failed audit must not skip the rest");
   assert.match(workflow, /timeout-minutes: 150/, "each audit job needs its own ceiling");
   assert.match(

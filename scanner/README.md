@@ -27,7 +27,8 @@ This module contains issue parsing, URL safety checks, and scan execution/report
 - `scheduler-config.mjs` - Validates `scheduler.config.json` and the documented `OPEN_SCANS_*` overrides; cross-checks the batch budget against the scanner wall clock.
 - `scheduled-audit.mjs` - Occurrence and deadline rules, durable audit identity, missed-occurrence recovery, retry budget and fair dispatch ordering. Pure functions with an injectable clock.
 - `audit-state-store.mjs` - Durable per-audit manifests under `audit-state/`: atomic writes, revision guard, leases and retention.
-- `scan-checkpoint.mjs` - Per-URL checkpoints (`checkpoints/results.ndjson`) that let an interrupted scan resume without rescanning completed URLs.
+- `scan-checkpoint.mjs` - Per-URL checkpoints (`checkpoints/results.ndjson`) that let an interrupted scan resume without rescanning completed URLs; repairs a torn final record and a corrupted prefix.
+- `scan-diagnostics.mjs` - Safe post-scan phase/memory/handle diagnostics written to `.scan-output/diagnostics/progress.ndjson` (no environment or page content).
 - `scope.mjs` - Origin and path-prefix scope for discovered URLs, including encoded-path rejection.
 - `plan-audits.mjs` - Hourly dispatcher CLI: plan, create, reserve, emit the workflow matrix and the scheduling-health summary.
 - `audit-worker.mjs` - Worker `prepare`/`finalize` CLI: lease check, checkpoint restore, coverage and publication state.

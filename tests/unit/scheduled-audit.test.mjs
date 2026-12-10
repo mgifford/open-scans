@@ -45,6 +45,11 @@ function manifest(overrides = {}) {
     deadlineAt: "2026-11-23T00:00:00.000Z",
     createdAt: "2026-11-22T00:15:00.000Z",
     status: "running",
+    scope: {
+      seedUrl: "https://mgifford.github.io/record-a-goose-sighting/",
+      allowedOrigins: ["https://mgifford.github.io"],
+      allowedPathPrefixes: ["/record-a-goose-sighting/"]
+    },
     execution: {
       plannedEvaluations: 45,
       completedEvaluations: 0,
@@ -218,21 +223,24 @@ test("a lease is active until it expires", () => {
   assert.equal(isLeaseActive(leased, new Date("2026-11-22T04:00:01Z")), false);
 });
 
-test("recovery stops after the attempt budget or the recovery window", () => {
-  const exhaustedAttempts = manifest({
-    execution: { ...manifest().execution, attempts: 3, maxAttempts: 3 }
+test("only failed attempts exhaust recovery; a long outage does not", () => {
+  const exhausted = manifest({
+    execution: { ...manifest().execution, attempts: 3, failures: 3, maxAttempts: 3 }
   });
-  assert.equal(isRecoveryExhausted(exhaustedAttempts, MONDAY), true);
+  assert.equal(isRecoveryExhausted(exhausted, MONDAY), true);
 
-  const withinAttempts = manifest({ execution: { ...manifest().execution, attempts: 1 } });
-  assert.equal(
-    isRecoveryExhausted(withinAttempts, new Date("2026-11-23T05:00:00Z"), { recoveryWindowHours: 6 }),
-    false
-  );
-  assert.equal(
-    isRecoveryExhausted(withinAttempts, new Date("2026-11-23T07:00:00Z"), { recoveryWindowHours: 6 }),
-    true
-  );
+  // Five reservations, zero failures: this is a cancellation/outage pattern and
+  // must stay recoverable weeks later.
+  const recovered = manifest({
+    execution: {
+      ...manifest().execution,
+      attempts: 5,
+      failures: 0,
+      lastAttemptAt: "2026-11-22T03:00:00.000Z"
+    }
+  });
+  assert.equal(isRecoveryExhausted(recovered, new Date("2026-12-15T00:00:00Z")), false);
+  assert.equal(isRecoveryExhausted(recovered, MONDAY), false);
 });
 
 test("recoveryDeadlineFor never starts before the audit was created", () => {
@@ -508,11 +516,33 @@ test("dispatch order is fair across websites and deadline-aware inside one", () 
   );
 });
 
-test("existing audits from other occurrences are not reused for a new one", () => {
+test("an unfinished audit is resumed instead of creating the new occurrence", () => {
   const previousWeek = manifest({
     auditId: "issue-401-2026-11-15T00:00:00.000Z",
     scheduledFor: "2026-11-15T00:00:00.000Z",
-    deadlineAt: "2026-11-16T00:00:00.000Z"
+    deadlineAt: "2026-11-16T00:00:00.000Z",
+    execution: { ...manifest().execution, lastAttemptAt: "2026-11-20T08:00:00.000Z" }
+  });
+  const plan = planScheduledIssues({
+    issues: [issue()],
+    now: SUNDAY,
+    schedulerConfig: { completionWindowHours: 24 },
+    audits: [previousWeek]
+  });
+  assert.equal(plan.due.length, 1);
+  assert.equal(plan.due[0].mode, "resume");
+  assert.equal(plan.due[0].reason, "unfinished-audit-for-issue");
+  assert.equal(plan.due[0].auditId, "issue-401-2026-11-15T00:00:00.000Z");
+});
+
+test("a new occurrence is created once the previous audit is complete", () => {
+  const previousWeek = manifest({
+    auditId: "issue-401-2026-11-15T00:00:00.000Z",
+    scheduledFor: "2026-11-15T00:00:00.000Z",
+    deadlineAt: "2026-11-16T00:00:00.000Z",
+    status: "finished",
+    completedAt: "2026-11-15T20:00:00.000Z",
+    execution: { ...manifest().execution, plannedEvaluations: 45, completedEvaluations: 45, pendingEvaluations: 0, coverage: "complete" }
   });
   const plan = planScheduledIssues({
     issues: [issue()],
@@ -523,4 +553,90 @@ test("existing audits from other occurrences are not reused for a new one", () =
   assert.equal(plan.due.length, 1);
   assert.equal(plan.due[0].mode, "create");
   assert.equal(plan.due[0].auditId, "issue-401-2026-11-22T00:00:00.000Z");
+});
+
+test("an older unfinished audit is resumed even when the current occurrence is complete", () => {
+  const older = manifest({
+    auditId: "issue-401-2026-11-15T00:00:00.000Z",
+    scheduledFor: "2026-11-15T00:00:00.000Z",
+    deadlineAt: "2026-11-16T00:00:00.000Z",
+    execution: { ...manifest().execution, lastAttemptAt: "2026-11-20T08:00:00.000Z" }
+  });
+  const current = manifest({
+    status: "finished",
+    completedAt: "2026-11-22T20:00:00.000Z",
+    execution: { ...manifest().execution, plannedEvaluations: 45, completedEvaluations: 45, pendingEvaluations: 0, coverage: "complete" }
+  });
+  const plan = planScheduledIssues({
+    issues: [issue()],
+    now: SUNDAY,
+    schedulerConfig: { completionWindowHours: 24 },
+    audits: [older, current]
+  });
+  assert.equal(plan.due.length, 1);
+  assert.equal(plan.due[0].auditId, older.auditId);
+  assert.equal(plan.due[0].reason, "unfinished-audit-for-issue");
+});
+
+test("a manual request resumes an unfinished audit instead of creating a twin", () => {
+  const unfinished = manifest({
+    execution: { ...manifest().execution, lastAttemptAt: "2026-11-20T08:00:00.000Z" }
+  });
+  const plan = planScheduledIssues({
+    issues: [issue()],
+    now: MONDAY,
+    manualIssueNumber: 401,
+    manualRequestedAt: new Date("2026-11-23T09:30:00Z"),
+    schedulerConfig: { completionWindowHours: 24 },
+    audits: [unfinished]
+  });
+  assert.equal(plan.due.length, 1);
+  assert.equal(plan.due[0].mode, "resume");
+  assert.equal(plan.due[0].auditId, unfinished.auditId);
+  assert.equal(plan.due[0].reason, "manual-request-resume");
+});
+
+test("active leases consume global and per-origin capacity", () => {
+  const activeA = manifest({
+    auditId: "issue-401-2026-11-22T00:00:00.000Z",
+    lease: {
+      attemptId: "attempt-a",
+      workerId: "run-a",
+      acquiredAt: "2026-11-23T09:00:00.000Z",
+      expiresAt: "2026-11-23T10:00:00.000Z"
+    }
+  });
+  const otherIssue = issue({
+    number: 38,
+    title: "MONDAY: LocalGov",
+    body: "https://www.toronto.ca/"
+  });
+
+  const full = planScheduledIssues({
+    issues: [issue(), otherIssue],
+    now: MONDAY,
+    schedulerConfig: { completionWindowHours: 24, maxConcurrentWorkers: 1, maxConcurrentWorkersPerOrigin: 1 },
+    audits: [activeA]
+  });
+  assert.equal(full.capacity.available, 0);
+  assert.equal(full.due.length, 0);
+
+  const room = planScheduledIssues({
+    issues: [issue(), otherIssue],
+    now: MONDAY,
+    schedulerConfig: { completionWindowHours: 24, maxConcurrentWorkers: 2, maxConcurrentWorkersPerOrigin: 1 },
+    audits: [activeA]
+  });
+  assert.equal(room.capacity.available, 1);
+  // #401 already occupies its origin; only the Toronto audit may take the slot.
+  assert.equal(room.due.length, 1);
+  assert.equal(room.due[0].issueNumber, 38);
+
+  const originFull = planScheduledIssues({
+    issues: [issue(), issue({ number: 402, title: "SUNDAY: second goose" })],
+    now: MONDAY,
+    schedulerConfig: { completionWindowHours: 24, maxConcurrentWorkers: 2, maxConcurrentWorkersPerOrigin: 1 },
+    audits: [activeA]
+  });
+  assert.equal(originFull.due.length, 0);
 });

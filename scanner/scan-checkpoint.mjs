@@ -18,10 +18,13 @@ import {
   closeSync,
   existsSync,
   fsyncSync,
+  ftruncateSync,
   mkdirSync,
   openSync,
   readFileSync,
+  readSync,
   renameSync,
+  statSync,
   unlinkSync,
   writeSync
 } from "node:fs";
@@ -94,6 +97,7 @@ function parseLines(text) {
   const results = [];
   const problems = [];
   let trailer = null;
+  let firstCorruptLine = null;
   const lines = String(text ?? "").split("\n");
   lines.forEach((line, index) => {
     const trimmed = line.trim();
@@ -106,14 +110,97 @@ function parseLines(text) {
       // final line is a real corruption and must be reported.
       const isLast = lines.slice(index + 1).every((rest) => !rest.trim());
       problems.push({ line: index + 1, error: error.message, ignored: isLast });
+      if (!isLast && firstCorruptLine === null) firstCorruptLine = index + 1;
       return;
     }
+    entry.line = index + 1;
     if (entry?.type === "header") header.push(entry);
     else if (entry?.type === "trailer") trailer = entry;
     else if (entry?.type === "result") results.push(entry);
-    else problems.push({ line: index + 1, error: "unknown checkpoint entry", ignored: true });
+    else {
+      problems.push({ line: index + 1, error: "unknown checkpoint entry", ignored: true });
+      if (firstCorruptLine === null) firstCorruptLine = index + 1;
+    }
   });
-  return { header: header[0] ?? null, results, trailer, problems };
+  return { header: header[0] ?? null, results, trailer, problems, firstCorruptLine };
+}
+
+/**
+ * Repair an interrupted append before writing a new record.
+ *
+ * A SIGKILL can leave a partial JSON object after the last newline. Appending a
+ * new record directly would concatenate it with that fragment and destroy the
+ * new record too. This truncates to the last verified newline. A complete final
+ * record that merely lacks a newline is normalized instead of discarded.
+ *
+ * @param {string} path
+ * @returns {{repaired: boolean, reason: string, bytesRemoved?: number}}
+ */
+export function repairCheckpointTail(path) {
+  if (!existsSync(path)) return { repaired: false, reason: "missing" };
+  const size = statSync(path).size;
+  if (size === 0) return { repaired: false, reason: "empty" };
+
+  let data;
+  let lastNewline;
+  const windowSize = Math.min(size, 256 * 1024);
+  const buffer = Buffer.alloc(windowSize);
+  const fd = openSync(path, "r");
+  try {
+    readSync(fd, buffer, 0, windowSize, size - windowSize);
+  } finally {
+    closeSync(fd);
+  }
+  lastNewline = buffer.lastIndexOf(0x0a);
+  if (lastNewline < 0 && windowSize < size) {
+    // A single record larger than the read window. Fall back to the whole file.
+    data = readFileSync(path);
+    lastNewline = data.lastIndexOf(0x0a);
+    if (lastNewline === data.length - 1) return { repaired: false, reason: "clean" };
+  } else {
+    const absolute = size - windowSize + lastNewline;
+    if (absolute === size - 1) return { repaired: false, reason: "clean" };
+    data = windowSize === size ? buffer : null;
+    lastNewline = absolute;
+  }
+
+  const source = data ?? readFileSync(path);
+  const tail = source.subarray(lastNewline + 1).toString("utf8");
+  if (!tail.trim()) {
+    const fd2 = openSync(path, "r+");
+    try {
+      ftruncateSync(fd2, lastNewline + 1);
+      fsyncSync(fd2);
+    } finally {
+      closeSync(fd2);
+    }
+    return { repaired: true, reason: "removed-trailing-whitespace" };
+  }
+
+  try {
+    JSON.parse(tail);
+    // A valid record without a final newline is preserved.
+    const fd2 = openSync(path, "a");
+    try {
+      writeSync(fd2, "\n", null, "utf8");
+      fsyncSync(fd2);
+    } finally {
+      closeSync(fd2);
+    }
+    return { repaired: true, reason: "normalized-final-newline" };
+  } catch {
+    if (lastNewline < 0) {
+      throw new Error(`checkpoint ${path} has no recoverable record boundary`);
+    }
+    const fd2 = openSync(path, "r+");
+    try {
+      ftruncateSync(fd2, lastNewline + 1);
+      fsyncSync(fd2);
+    } finally {
+      closeSync(fd2);
+    }
+    return { repaired: true, reason: "truncated-torn-record", bytesRemoved: source.length - lastNewline - 1 };
+  }
 }
 
 export function readCheckpoint(outputDir = ".scan-output") {
@@ -136,7 +223,13 @@ export function readCheckpoint(outputDir = ".scan-output") {
  * @returns {{reusable: Map<string, object>, header: object|null, problems: object[], reason: string|null}}
  */
 export function loadReusableResults(outputDir, { issueNumber, auditId = null, targets = [] } = {}) {
-  const checkpoint = readCheckpoint(outputDir);
+  const path = checkpointPath(outputDir);
+  try {
+    repairCheckpointTail(path);
+  } catch (error) {
+    return { reusable: new Map(), header: null, problems: [{ path, error: error.message }], reason: "checkpoint-unrecoverable" };
+  }
+  let checkpoint = readCheckpoint(outputDir);
   if (!checkpoint.header) {
     return { reusable: new Map(), header: null, problems: checkpoint.problems, reason: "no-checkpoint" };
   }
@@ -157,6 +250,25 @@ export function loadReusableResults(outputDir, { issueNumber, auditId = null, ta
     };
   }
 
+  let repairedPrefix = false;
+  if (checkpoint.firstCorruptLine !== null) {
+    // Corruption before the end means every later byte has an uncertain
+    // boundary. Keep only the records verified before it and rewrite those,
+    // rather than appending after a damaged line.
+    const kept = checkpoint.results.filter((entry) => entry.line < checkpoint.firstCorruptLine);
+    const header = { ...checkpoint.header };
+    delete header.line;
+    const headerLine = JSON.stringify(header);
+    const lines = [headerLine, ...kept.map((entry) => {
+      const copy = { ...entry };
+      delete copy.line;
+      return JSON.stringify(copy);
+    })];
+    atomicWrite(path, `${lines.join("\n")}\n`);
+    checkpoint = readCheckpoint(outputDir);
+    repairedPrefix = true;
+  }
+
   const allowed = new Set((targets ?? []).map((target) => String(target)));
   const reusable = new Map();
   for (const entry of checkpoint.results) {
@@ -172,7 +284,12 @@ export function loadReusableResults(outputDir, { issueNumber, auditId = null, ta
     reusable.set(String(key), result);
     if (result.submittedUrl) reusable.set(String(result.submittedUrl), result);
   }
-  return { reusable, header: checkpoint.header, problems: checkpoint.problems, reason: null };
+  return {
+    reusable,
+    header: checkpoint.header,
+    problems: checkpoint.problems,
+    reason: repairedPrefix ? "checkpoint-repaired-prefix" : null
+  };
 }
 
 /**
@@ -187,6 +304,9 @@ export function appendResult(outputDir, result, target = null) {
   }
   const path = checkpointPath(outputDir);
   mkdirSync(dirname(path), { recursive: true });
+  // Repair a torn tail before appending. Without this the new record would be
+  // concatenated with the partial object and become unreadable too.
+  repairCheckpointTail(path);
   // `targetUrl` is the URL the audit planned to evaluate. `result.normalizedUrl`
   // is absent on real scan results (they carry `finalUrl`), so without this the
   // resumed run could not match a checkpoint to a planned target after a

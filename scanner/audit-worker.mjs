@@ -267,10 +267,11 @@ function finalize(args) {
     console.error(`[audit-worker] Using default retry settings: ${error.message}`);
   }
 
-  const finalized = store.finalize(args.audit, {
+  const before = store.read(args.audit);
+  const finalizeWithRevision = (revision) => store.finalize(args.audit, {
     attemptId: args.attempt,
     retryConfig: schedulerConfig?.retry ?? {},
-    recoveryWindowHours: schedulerConfig?.scheduler?.recoveryWindowHours ?? 6,
+    expectedRevision: revision,
     plannedEvaluations: coverage.planned,
     completedEvaluations: coverage.completed,
     failedEvaluations: coverage.failed,
@@ -281,6 +282,26 @@ function finalize(args) {
     checkpointRef,
     now: new Date()
   });
+
+  // A concurrent state update (for example a newer reservation after a rebase)
+  // must be re-read and revalidated, not blindly retried against stale state.
+  let finalized;
+  try {
+    finalized = finalizeWithRevision(before.revision);
+  } catch (error) {
+    if (error?.name !== "AuditStateConflictError") throw error;
+    const latest = store.read(args.audit);
+    if (!latest) throw error;
+    if (latest.completedAt) {
+      finalized = latest;
+    } else if (latest.lease && latest.lease.attemptId !== args.attempt) {
+      throw new Error(
+        `refusing to publish attempt ${args.attempt}: the audit is now held by ${latest.lease.attemptId}`
+      );
+    } else {
+      finalized = finalizeWithRevision(latest.revision);
+    }
+  }
 
   const summary = {
     auditId: finalized.auditId,
