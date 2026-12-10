@@ -105,6 +105,43 @@ GitHub drops the job at creation time. `max-parallel: 1` and
 `fromJSON`, and a structural test rejects the string form. This is exactly the
 class of defect that only a real Actions run exposes.
 
+### 1.3 Stage A verification run (2026-12-10)
+
+After the fix, a controlled run on a throwaway branch
+([run 48661678166](https://github.com/mgifford/open-scans/actions/runs/48661678166))
+completed the full path for issue #401:
+
+- `Plan due audits` created `manual-401-2026-12-10T22:23:08.605Z`, froze
+  `browser: webkit`, `engines: all`, `needsCrawl: true` and the
+  `/record-a-goose-sighting/` prefix, then persisted and pushed the lease
+  **before** the worker job started.
+- The matrix job was created and ran (numeric `max-parallel` accepted).
+- The worker installed webkit, read the manifest, and logged
+  `Using frozen engines: all`, `Using resolved browser: webkit`,
+  `Using 1 frozen URL(s)`, and
+  `Scope: https://mgifford.github.io /record-a-goose-sighting/`.
+- Discovery excluded 44 root/sibling URLs (`https://mgifford.github.io/`,
+  `activity.html`, `contributions.html`, …) and scanned 50 in-scope URLs.
+- All 50 URL evaluations completed with 0 failed and 0 excluded; the audit is
+  `finished`, coverage `complete`, publication `complete`, lease `null`,
+  attempt 1, failures 0.
+- The whole worker job took 35m24s (22:23:15–22:58:39 UTC). Post-scan phases
+  were summary 513 ms, report generation 265 ms, run summary 2 ms and cleanup
+  393 ms. The report was 2.2 MB JSON / 3.1 MB HTML; the compressed checkpoint
+  was 119,531 bytes.
+- A second dispatch during the scan
+  ([run 48663038039](https://github.com/mgifford/open-scans/actions/runs/48663038039))
+  skipped #401 as `lease-active` with `capacity=1/2` and did not create a
+  duplicate audit or worker.
+- The issue comment was created with the marker and updated to the final
+  coverage; the marker comment from the throwaway branch was removed afterwards
+  because its Pages links are only valid on `main`.
+
+This is a single-audit verification, not yet evidence that the 24-hour objective
+is met across scheduled audits. It does establish that the scheduler, lease,
+frozen configuration, scope, worker, checkpoint, publication, comment and state
+commit work together under real GitHub Actions.
+
 ## 2. Architecture assessment
 
 ### 2.1 Existing functionality reused

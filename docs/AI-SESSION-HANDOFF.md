@@ -1,11 +1,11 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-10
-**Open Scans checkpoint:** `dba5aa95` on `main` — resilient scheduling merged as
-PR #480 (squash). There is no operational evidence for the 24-hour target yet;
-the first hourly dispatcher run under the new workflow is still pending. See
-`docs/RELIABILITY-HANDOVER.md`.
-**Previous checkpoint:** `bda662dc` on `main` (PRs #439–#479 merged). The
+**Open Scans checkpoint:** `3fadcf1b` on `main` (#481 merged). Stage A of the
+production hardening is in PR #483; it is production-verified on a throwaway
+branch but **not merged**, and there is no multi-week evidence for the 24-hour
+objective yet. See `docs/RELIABILITY-HANDOVER.md`.
+**Previous checkpoint:** `dba5aa95` on `main` (PR #480 merged). The
 display preference merged as #475, the FPC-attribution correction as #476, and
 the lessons record as #477.
 Phase 3a–3c are
@@ -43,9 +43,14 @@ schemas or tests.
 - Tests: full suite 1351 pass / 1 skip / 0 fail; workflow test rejects the
   string `max-parallel`. The historical hang was not reproduced: the 2026-11-22
   report data replays through the current report stages in ~170 ms.
-- Not verified: no successful production scan yet; the Stage A branch run is the
-  next step. Remote checkpoints, engine-level retries, batches and dashboard
-  remain Stage B–D.
+- Operationally verified on a throwaway branch: run 48661678166 completed
+  issue #401 end-to-end in 35m24s — 50/50 URL evaluations, coverage complete,
+  publication complete, lease released; discovery excluded 44 root/sibling
+  URLs; a second dispatch during the scan was skipped as `lease-active` with
+  capacity 1/2. The throwaway report/state and its issue comment were removed
+  afterwards.
+- Remote checkpoints, engine-level retries, real batches and the public
+  dashboard remain Stage B–D.
 - Docs: `docs/SCHEDULING-ARCHITECTURE.md` §1.1, §1.2, §3.2, §3.3, §12;
   `docs/RELIABILITY-HANDOVER.md` Stage A.
 

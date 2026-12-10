@@ -16,12 +16,17 @@ verified from what was not.
 ## Stage A (2026-12-10): production blocker and recovery hardening
 
 **PR:** #483 (open). **Operational status:** the first production dispatch of
-#480 failed before any worker ran; the cause is fixed here. No successful
-production scan yet.
+#480 failed before any worker ran; the cause is fixed here and verified by a
+controlled run of the full workflow.
 
 **Production evidence.** [Run 48658576640](https://github.com/mgifford/open-scans/actions/runs/48658576640)
 created and pushed a manual audit for issue #401 with a lease, then the scan job
-was never created; the run failed with only `Plan due audits` present. A
+was never created; the run failed with only `Plan due audits` present. After the
+fix, [run 48661678166](https://github.com/mgifford/open-scans/actions/runs/48661678166)
+on a throwaway branch completed the audit: 50/50 URL evaluations, coverage
+complete, publication complete, lease released, 35m24s. A dispatch during that
+scan ([run 48663038039](https://github.com/mgifford/open-scans/actions/runs/48663038039))
+skipped it as `lease-active` with `capacity=1/2` and created no duplicate. A
 controlled probe showed that `max-parallel` with a string `needs` output is
 rejected at job-creation time, while a literal or
 `fromJSON(needs.prepare.outputs.max_workers)` works. The workflow now uses
@@ -137,15 +142,16 @@ result, not an expectation.
 | Command | Result |
 | --- | --- |
 | `npm run lint` | PASS |
-| `npm test` | 1337 pass, 1 skip, 0 fail (exit 0), with `PUPPETEER_EXECUTABLE_PATH` pointing at the installed Playwright Chromium, as the scheduled workflow does. Without that variable the pre-existing `run-scan-output` test fails because `accessibility-checker` cannot find its Puppeteer browser; the report is still written and the failure is in cleanup. |
+| `npm test` | 1352 pass, 1 skip, 0 fail (exit 0), with `PUPPETEER_EXECUTABLE_PATH` pointing at the installed Playwright Chromium, as the scheduled workflow does. Without that variable the pre-existing `run-scan-output` test fails because `accessibility-checker` cannot find its Puppeteer browser; the report is still written and the failure is in cleanup. |
 | `node --test tests/unit/scope.test.mjs` | 14 pass |
 | `node --test tests/unit/scheduler-config.test.mjs` | 10 pass |
-| `node --test tests/unit/scheduled-audit.test.mjs` | 30 pass |
-| `node --test tests/unit/audit-state-store.test.mjs` | 15 pass |
-| `node --test tests/unit/scan-checkpoint.test.mjs` | 9 pass |
+| `node --test tests/unit/scheduled-audit.test.mjs` | 34 pass |
+| `node --test tests/unit/audit-state-store.test.mjs` | 16 pass |
+| `node --test tests/unit/scan-checkpoint.test.mjs` | 17 pass |
 | `node --test tests/unit/audit-comment.test.mjs` | 8 pass |
 | `node --test tests/unit/scheduling-health.test.mjs` | 4 pass |
 | `node --test tests/unit/audit-dispatch.test.mjs` | 7 pass |
+| `node --test tests/unit/scan-diagnostics.test.mjs` | 2 pass |
 | YAML parse of `.github/workflows/scheduled-scan-queue.yml` | PASS (PyYAML) |
 | PR #480 CI (Lint and unit tests, bdd-acceptance, AccessLint) | PASS (3m37s / 2m34s / review) |
 
