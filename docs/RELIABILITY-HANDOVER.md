@@ -136,8 +136,7 @@ added.
 
 ## Tests performed
 
-To be filled from the final run; the table records the command and the real
-result, not an expectation.
+The table records the command and the real result, not an expectation.
 
 | Command | Result |
 | --- | --- |
@@ -154,16 +153,28 @@ result, not an expectation.
 | `node --test tests/unit/scan-diagnostics.test.mjs` | 2 pass |
 | YAML parse of `.github/workflows/scheduled-scan-queue.yml` | PASS (PyYAML) |
 | PR #480 CI (Lint and unit tests, bdd-acceptance, AccessLint) | PASS (3m37s / 2m34s / review) |
+| PR #483 CI (Lint and unit tests, bdd-acceptance, AccessLint) | PASS (3m27s / 2m14s / review) |
+| Replay of the 2026-11-22 issue #401 report | PASS, 172 ms total (`node scripts/replay-report-stages.mjs …`) |
+| Controlled production run 48661678166 | PASS: 50/50 URL evaluations, coverage complete, publication complete, 35m24s |
+| Overlapping dispatch 48663038039 | PASS: `lease-active`, `capacity=1/2`, no duplicate audit or worker |
 
 ## Tests not performed
 
-- No real GitHub Actions run of the new workflow. The matrix expression
-  `max-parallel: ${{ needs.prepare.outputs.max_workers }}`, job-level
-  concurrency with a matrix group, and the comment pagination are
-  structurally checked but not exercised by GitHub.
-- No end-to-end scan of issue #401 or any live site under the new workflow.
-- No interruption test with a real SIGKILL mid-scan; checkpoint durability is
-  tested at module level, and the workflow wiring is inspected, not executed.
+- No multi-week operational series; the 24-hour completion objective is not
+  demonstrated. There is one successful controlled run.
+- No hard runner-cancellation test with remote checkpoint acknowledgement.
+  Checkpoint durability after a scanner kill is tested at module level; remote
+  acknowledgement is Stage B.
+- No engine-level retry test (one engine failing while others succeed); coverage
+  is still URL-level. Stage C.
+- No bounded-batch scheduling test; one audit is one worker job. Stage C.
+- No concurrent-Git-clone integration test for two workers finalizing the same
+  manifest.
+- No screen-reader, forced-colours or cross-browser check of the new issue
+  comment/job summary; they are Markdown tables with text statuses.
+- The exact historical post-scan hang was not reproduced. Current-code replay
+  and the 2026-12-10 production run both complete the post-scan stage in about
+  a second.
 - No browser, screen-reader or forced-colours run of the new issue comment or
   job summary. They are Markdown tables and text; that is not a substitute for
   an assistive-technology check.

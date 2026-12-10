@@ -39,6 +39,9 @@ export const DEFAULT_SCHEDULER_CONFIG = Object.freeze({
     maxConcurrentWorkersPerOrigin: 1,
     maxJobsPerDispatch: 4,
     recoverMissedAudits: true,
+    // Must exceed the worker job ceiling (150 minutes) so a slow setup cannot
+    // let an active worker lose its reservation.
+    leaseTtlMinutes: 180,
     // Manifests are small JSON files, but they are committed to the repository.
     // Prune terminal audits older than this during dispatch.
     maxAuditStateAgeDays: 400
@@ -197,6 +200,7 @@ export function validateSchedulerConfig(config) {
   checkNumber("scheduler.maxConcurrentWorkersPerOrigin", { min: 1, max: 20 });
   checkNumber("scheduler.maxJobsPerDispatch", { min: 1, max: 50 });
   checkNumber("scheduler.maxAuditStateAgeDays", { min: 7, max: 3650 });
+  checkNumber("scheduler.leaseTtlMinutes", { min: 30, max: 1440 });
 
   const defaultUrlCount = checkNumber("batch.defaultUrlCount", { min: 1, max: 500 });
   const minUrlCount = checkNumber("batch.minUrlCount", { min: 1, max: 500 });
@@ -374,6 +378,7 @@ export function formatSchedulerConfigSummary({ config, sourcePath }) {
     `workers=${s.maxConcurrentWorkers}`,
     `perOrigin=${s.maxConcurrentWorkersPerOrigin}`,
     `maxJobs=${s.maxJobsPerDispatch}`,
+    `lease=${s.leaseTtlMinutes}m`,
     `batchUrls=${b.minUrlCount}..${b.maxUrlCount} (default ${b.defaultUrlCount})`,
     `batchMinutes=${b.maxDurationMinutes}`,
     `maxRetries=${b.maxRetries}`

@@ -81,6 +81,12 @@ report stages on a developer machine:
 | `redactStringsDeep` on observations | < 1 ms |
 | `buildReportProfile` (compact) | 7 ms |
 
+Reproduce with:
+
+```bash
+node scripts/replay-report-stages.mjs reports/issues/issue-401/2026-11-22T06-58-06-833Z/report.json
+```
+
 This is evidence that the historical hang is **not reproduced** by the current
 report code on that evidence. It does not prove the historical stage: the
 2026-12-06/07 code predates the report redesign, and the 2026-12-09 run's
@@ -216,9 +222,11 @@ commit work together under real GitHub Actions.
 - **Git push contention** between the dispatcher and workers on `main`. Both use
   pull-with-rebase and bounded retries; a failed dispatcher push refuses to
   dispatch rather than starting workers that cannot see state.
-- **Lease TTL vs job ceiling**: the lease is 130 minutes and the job ceiling is
-  150. A job that overruns its own ceiling is cancelled by GitHub; the lease
-  expires and the next dispatcher recovers it.
+- **Lease TTL vs job ceiling**: `scheduler.leaseTtlMinutes` is 180 and the job
+  ceiling is 150, so a slow dependency or browser install cannot let an active
+  worker lose its reservation before GitHub cancels the job.
+  `OPEN_SCANS_LEASE_TTL_MINUTES` can override it; a value below the job ceiling
+  is not rejected by the scheduler, so keep the invariant.
 - **Clock assumptions**: all scheduling is UTC; GitHub cron is UTC. Local
   maintainers must not interpret deadlines in local time.
 - **First deployment**: the first hourly run may create one audit per timed
@@ -475,7 +483,7 @@ Documented environment overrides:
 | `OPEN_SCANS_MAX_JOBS_PER_DISPATCH` | `scheduler.maxJobsPerDispatch` |
 | `OPEN_SCANS_RECOVER_MISSED_AUDITS` | `scheduler.recoverMissedAudits` |
 
-`OPEN_SCANS_LEASE_TTL_MINUTES` (workflow only) sets the reservation lifetime.
+| `OPEN_SCANS_LEASE_TTL_MINUTES` | `scheduler.leaseTtlMinutes` (default 180; must exceed the worker job ceiling) |
 
 The scanner's own runtime limits remain in `scanner/scan-policy.mjs` and its
 existing `TOTAL_SCAN_TIMEOUT_MS` / `TOTAL_SCAN_TIMEOUT_BUFFER_MS` /

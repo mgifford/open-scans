@@ -85,6 +85,17 @@ test("the scheduler dispatches bounded, recoverable worker jobs hourly", () => {
 });
 
 
+test("the worker lease outlives the worker job ceiling", () => {
+  const workflow = readFileSync(new URL("../../.github/workflows/scheduled-scan-queue.yml", import.meta.url), "utf8");
+  const config = JSON.parse(readFileSync(new URL("../../scheduler.config.json", import.meta.url), "utf8"));
+  const jobTimeout = /timeout-minutes: (\d+)/.exec(workflow);
+  assert.ok(jobTimeout, "the scan job needs a timeout");
+  assert.ok(
+    config.scheduler.leaseTtlMinutes > Number(jobTimeout[1]),
+    "a lease shorter than the job ceiling lets a slow worker lose its reservation"
+  );
+});
+
 test("browser installs cannot hang the queue indefinitely", () => {
   const fs = readFileSync;
   const workflows = [
