@@ -84,6 +84,11 @@ public dashboard remain Stage B–D.
   complete **and** published. `checkpointRef` is cleared in that case.
 - `batch.checkpointIntervalSeconds` is now operational; the workflow starts the
   publisher in the scan step and stops it before the final commit.
+- The dispatcher reconciles every active lease against its Actions run
+  (`actions: read`): a completed run — including a cancellation — releases the
+  lease immediately; an in-progress run keeps it. The TTL is the fallback when
+  the API is unavailable. Without this, a cancelled worker would block its audit
+  for the full 180-minute lease.
 
 **Maximum loss:** one checkpoint interval (60 s default) plus the push latency.
 A crash after a push but before the offset write can create one duplicate

@@ -227,6 +227,11 @@ commit work together under real GitHub Actions.
   worker lose its reservation before GitHub cancels the job.
   `OPEN_SCANS_LEASE_TTL_MINUTES` can override it; a value below the job ceiling
   is not rejected by the scheduler, so keep the invariant.
+- **Cancelled runs do not wait for the TTL.** The dispatcher asks the Actions
+  API for each active lease's run. A `completed` run (success, failure or
+  cancellation) releases the lease immediately; a queued/in-progress run keeps
+  it. If the API is unavailable, the TTL remains the fallback. This is what
+  prevents a cancelled worker from blocking its audit for three hours.
 - **Clock assumptions**: all scheduling is UTC; GitHub cron is UTC. Local
   maintainers must not interpret deadlines in local time.
 - **First deployment**: the first hourly run may create one audit per timed

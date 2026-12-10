@@ -47,6 +47,7 @@ jobs:
     permissions:
       contents: write
       issues: read
+      actions: read
     env:
       # State is committed to the branch that triggered the run. The hourly
       # schedule runs on the default branch; a manual run from a branch keeps

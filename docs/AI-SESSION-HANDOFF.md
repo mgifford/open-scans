@@ -40,6 +40,9 @@ schemas or tests.
   rebase.
 - Maximum work at risk: one interval plus push latency. Duplicate segments are
   harmless (URL de-duplication).
+- The dispatcher reconciles active leases against their Actions run status: a
+  completed/cancelled run releases immediately; an in-progress run keeps its
+  lease; the 180-minute TTL is only a fallback.
 - Verified locally with a bare-repository push → fresh-clone → prepare restore
   test and a stale-attempt test. A real runner-cancellation test is still
   outstanding.
