@@ -1,11 +1,12 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-10
-**Open Scans checkpoint:** `3fadcf1b` on `main` (#481 merged). Stage A of the
-production hardening is in PR #483; it is production-verified on a throwaway
-branch but **not merged**, and there is no multi-week evidence for the 24-hour
-objective yet. See `docs/RELIABILITY-HANDOVER.md`.
-**Previous checkpoint:** `dba5aa95` on `main` (PR #480 merged). The
+**Open Scans checkpoint:** `c4642e2d` on `main` (Stage A merged as PR #483);
+the lease guard, replay tooling and verification docs are in follow-up PR #484.
+There is one successful controlled run, but no multi-week evidence for the
+24-hour objective yet. See `docs/RELIABILITY-HANDOVER.md`.
+**Previous checkpoint:** `3fadcf1b` on `main` (PR #481 merged); before that
+`dba5aa95` (PR #480). The
 display preference merged as #475, the FPC-attribution correction as #476, and
 the lessons record as #477.
 Phase 3a–3c are
@@ -27,7 +28,8 @@ schemas or tests.
 
 ### 2026-12-10 (Stage A): production blocker and recovery hardening
 
-- PR #483 (open). The first production dispatch of the merged scheduler
+- PR #483 (merged as `c4642e2d`; follow-up #484 carries the lease guard,
+  replay script and this evidence). The first production dispatch of the merged scheduler
   ([run 48658576640](https://github.com/mgifford/open-scans/actions/runs/48658576640))
   created and pushed the #401 manual audit, then **never created the scan
   job**. A probe showed `max-parallel` must be a number:

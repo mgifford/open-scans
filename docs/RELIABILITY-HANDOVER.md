@@ -15,9 +15,10 @@ verified from what was not.
 
 ## Stage A (2026-12-10): production blocker and recovery hardening
 
-**PR:** #483 (open). **Operational status:** the first production dispatch of
-#480 failed before any worker ran; the cause is fixed here and verified by a
-controlled run of the full workflow.
+**PR:** #483, merged as `c4642e2d`. The lease guard, replay script and
+verification evidence are in follow-up PR #484. **Operational status:** the
+first production dispatch of #480 failed before any worker ran; the cause is
+fixed and verified by a controlled run of the full workflow.
 
 **Production evidence.** [Run 48658576640](https://github.com/mgifford/open-scans/actions/runs/48658576640)
 created and pushed a manual audit for issue #401 with a lease, then the scan job

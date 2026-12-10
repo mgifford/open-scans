@@ -1,10 +1,11 @@
 # Scheduling architecture: deadline-aware, recoverable audits
 
-**Status:** merged as PR #480 (squash `dba5aa95`); the first production run
-under the new scheduler failed because the scan job was never created
-(`max-parallel` received a string). The fix and the Stage A hardening are in
-PR #483. No successful production scan has been recorded yet. Operational
-claims are labelled as such.
+**Status:** merged as PR #480 (squash `dba5aa95`) and Stage A as PR #483
+(squash `c4642e2d`); the lease guard, replay tooling and verification evidence
+are in follow-up PR #484. The first production run under #480 failed because
+the scan job was never created (`max-parallel` received a string); the fixed
+scheduler completed a controlled audit end to end. There is one successful run,
+not yet a multi-week series. Operational claims are labelled as such.
 **Scope:** the timed-issue workflow (`WEEKLY:`, `MONTHLY:`, `QUARTERLY:`,
 `MONDAY:` … `SUNDAY:`), the code that plans it, and the state it keeps.
 **Not changed:** the scanning engines, ACT mappings, deduplication, report
