@@ -1,0 +1,26 @@
+name: dynamic matrix probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.x.outputs.matrix }}
+      max: ${{ steps.x.outputs.max }}
+    steps:
+      - id: x
+        run: |
+          echo 'matrix=[{"audit":"a"},{"audit":"b"}]' >> "$GITHUB_OUTPUT"
+          echo 'max=1' >> "$GITHUB_OUTPUT"
+  scan:
+    needs: prepare
+    strategy:
+      max-parallel: ${{ needs.prepare.outputs.max || 2 }}
+      fail-fast: false
+      matrix:
+        audit: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "probe ${{ matrix.audit }}"
