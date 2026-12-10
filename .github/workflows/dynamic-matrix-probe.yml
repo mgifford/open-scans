@@ -15,7 +15,7 @@ jobs:
         run: |
           echo 'matrix=[{"audit":"a"},{"audit":"b"}]' >> "$GITHUB_OUTPUT"
           echo 'max=1' >> "$GITHUB_OUTPUT"
-  scan:
+  expr:
     needs: prepare
     strategy:
       max-parallel: ${{ needs.prepare.outputs.max || 2 }}
@@ -24,4 +24,33 @@ jobs:
         audit: ${{ fromJson(needs.prepare.outputs.matrix) }}
     runs-on: ubuntu-latest
     steps:
-      - run: echo "probe ${{ matrix.audit }}"
+      - run: echo "expr ${{ matrix.audit }}"
+  fromjson:
+    needs: prepare
+    strategy:
+      max-parallel: ${{ fromJSON(needs.prepare.outputs.max) }}
+      fail-fast: false
+      matrix:
+        audit: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "fromjson ${{ matrix.audit }}"
+  literal:
+    needs: prepare
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        audit: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "literal ${{ matrix.audit }}"
+  nomax:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        audit: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "nomax ${{ matrix.audit }}"
