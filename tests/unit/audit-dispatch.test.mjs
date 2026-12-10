@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -241,6 +241,9 @@ test("the worker prepares a frozen event and finalizes honest coverage", () => {
     appendResult(output, { submittedUrl: "https://mgifford.github.io/record-a-goose-sighting/", normalizedUrl: "https://mgifford.github.io/record-a-goose-sighting/", error: null });
     appendResult(output, { submittedUrl: "https://mgifford.github.io/record-a-goose-sighting/steps/", normalizedUrl: "https://mgifford.github.io/record-a-goose-sighting/steps/", error: "timeout" });
     writeFileSync(join(output, "report.json"), "{}\n", "utf8");
+    const liveSegments = join(stateDirectory, "issue-401", "issue-401-2026-11-22T00-00-00-000Z", "checkpoints");
+    mkdirSync(liveSegments, { recursive: true });
+    writeFileSync(join(liveSegments, "segment-2026-12-10T22-00-00-000Z-000-a.ndjson.gz"), "placeholder", "utf8");
 
     const finalize = execFileSync(process.execPath, [
       join(REPO_ROOT, "scanner", "audit-worker.mjs"),
@@ -260,6 +263,11 @@ test("the worker prepares a frozen event and finalizes honest coverage", () => {
     assert.equal(manifest.execution.failures, 1);
     assert.equal(manifest.lease, null);
     assert.match(manifest.checkpointRef.path, /checkpoint\.ndjson\.gz$/);
+
+    // Segment files are consolidated and removed; the consolidated checkpoint
+    // remains because this attempt is partial.
+    const segmentsDirectory = join(stateDirectory, "issue-401", "issue-401-2026-11-22T00-00-00-000Z", "checkpoints");
+    assert.equal(existsSync(join(segmentsDirectory, "segment-placeholder.ndjson.gz")), false);
 
     // A later attempt restores the checkpoint with a usable header, so the
     // resumed scan knows which URLs are already complete.

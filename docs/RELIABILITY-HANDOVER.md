@@ -61,6 +61,39 @@ stages took ~170 ms of computation plus file writes; see
 Remote checkpoint acknowledgement, engine-level retries, real batches and the
 public dashboard remain Stage B–D.
 
+## Stage B (2026-12-10): acknowledged remote checkpoints
+
+**Status:** in review. Builds on Stage A (`c4642e2d`) and the lease follow-up
+(`3db256e6`).
+
+**What changed:**
+
+- `scanner/publish-checkpoint.mjs` runs beside the scan. Every
+  `batch.checkpointIntervalSeconds` it copies new **complete** lines into an
+  immutable `segment-<timestamp>-<attempt>.ndjson.gz` under the audit's
+  `checkpoints/` directory, commits it and confirms a push to the run branch.
+- The byte offset advances only after a successful push; a failed push is
+  retried with the pending segment before new work is copied.
+- After each `git pull --rebase`, the publisher re-reads the manifest and stops
+  if the lease no longer belongs to its attempt, so stale work is not published.
+- `audit-worker prepare` restores acknowledged segments in filename order into
+  the local checkpoint and records the acknowledged offset, so run-scan's
+  `--resume` reuses them.
+- `finalize` consolidates segments into `checkpoint.ndjson.gz`, deletes the
+  segments, and removes the whole checkpoint directory once the audit is
+  complete **and** published. `checkpointRef` is cleared in that case.
+- `batch.checkpointIntervalSeconds` is now operational; the workflow starts the
+  publisher in the scan step and stops it before the final commit.
+
+**Maximum loss:** one checkpoint interval (60 s default) plus the push latency.
+A crash after a push but before the offset write can create one duplicate
+segment; results are de-duplicated by URL on restore.
+
+**Verified locally:** a bare-repository integration test pushes a segment,
+clones the repository fresh and restores both results through
+`audit-worker prepare`; a stale attempt publishes nothing. The full suite is
+green. **Not verified:** a real GitHub Actions runner cancellation mid-scan.
+
 ## What changed
 
 ### New modules
@@ -142,16 +175,17 @@ The table records the command and the real result, not an expectation.
 | Command | Result |
 | --- | --- |
 | `npm run lint` | PASS |
-| `npm test` | 1353 pass, 1 skip, 0 fail (exit 0), with `PUPPETEER_EXECUTABLE_PATH` pointing at the installed Playwright Chromium, as the scheduled workflow does. Without that variable the pre-existing `run-scan-output` test fails because `accessibility-checker` cannot find its Puppeteer browser; the report is still written and the failure is in cleanup. |
+| `npm test` | 1359 pass, 1 skip, 0 fail (exit 0), with `PUPPETEER_EXECUTABLE_PATH` pointing at the installed Playwright Chromium, as the scheduled workflow does. Without that variable the pre-existing `run-scan-output` test fails because `accessibility-checker` cannot find its Puppeteer browser; the report is still written and the failure is in cleanup. |
 | `node --test tests/unit/scope.test.mjs` | 14 pass |
 | `node --test tests/unit/scheduler-config.test.mjs` | 10 pass |
 | `node --test tests/unit/scheduled-audit.test.mjs` | 34 pass |
-| `node --test tests/unit/audit-state-store.test.mjs` | 16 pass |
-| `node --test tests/unit/scan-checkpoint.test.mjs` | 17 pass |
+| `node --test tests/unit/audit-state-store.test.mjs` | 17 pass |
+| `node --test tests/unit/scan-checkpoint.test.mjs` | 20 pass |
 | `node --test tests/unit/audit-comment.test.mjs` | 8 pass |
 | `node --test tests/unit/scheduling-health.test.mjs` | 4 pass |
 | `node --test tests/unit/audit-dispatch.test.mjs` | 7 pass |
 | `node --test tests/unit/scan-diagnostics.test.mjs` | 2 pass |
+| `node --test tests/unit/checkpoint-publisher.test.mjs` | 2 pass (bare-repo push, fresh-clone restore, stale attempt) |
 | YAML parse of `.github/workflows/scheduled-scan-queue.yml` | PASS (PyYAML) |
 | PR #480 CI (Lint and unit tests, bdd-acceptance, AccessLint) | PASS (3m37s / 2m34s / review) |
 | PR #483 CI (Lint and unit tests, bdd-acceptance, AccessLint) | PASS (3m27s / 2m14s / review) |
@@ -163,9 +197,9 @@ The table records the command and the real result, not an expectation.
 
 - No multi-week operational series; the 24-hour completion objective is not
   demonstrated. There is one successful controlled run.
-- No hard runner-cancellation test with remote checkpoint acknowledgement.
-  Checkpoint durability after a scanner kill is tested at module level; remote
-  acknowledgement is Stage B.
+- No hard runner-cancellation test in GitHub Actions. Remote acknowledgement is
+  covered by a local bare-repository push/fresh-clone/restore integration test;
+  the Actions runner-loss path is not exercised.
 - No engine-level retry test (one engine failing while others succeed); coverage
   is still URL-level. Stage C.
 - No bounded-batch scheduling test; one audit is one worker job. Stage C.

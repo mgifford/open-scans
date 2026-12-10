@@ -314,6 +314,29 @@ test("finalize refuses to apply against a stale revision", () => {
   });
 });
 
+test("clearCheckpoint drops the reference on complete publication", () => {
+  withStore((store) => {
+    const created = store.createIfAbsent(sampleManifest({
+      checkpointRef: { path: "checkpoints/checkpoint.ndjson.gz", encoding: "gzip" }
+    })).manifest;
+    store.reserve(created.auditId, {
+      attemptId: "attempt-1",
+      workerId: "run-1",
+      now: new Date("2026-11-22T00:20:00Z")
+    });
+    const finalized = store.finalize(created.auditId, {
+      attemptId: "attempt-1",
+      plannedEvaluations: 10,
+      completedEvaluations: 10,
+      published: true,
+      clearCheckpoint: true,
+      now: new Date("2026-11-22T00:50:00Z")
+    });
+    assert.equal(finalized.completedAt, "2026-11-22T00:50:00.000Z");
+    assert.equal(finalized.checkpointRef, null);
+  });
+});
+
 test("a stale attempt cannot finalize over a newer lease", () => {
   withStore((store) => {
     const created = store.createIfAbsent(sampleManifest()).manifest;

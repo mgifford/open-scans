@@ -225,6 +225,23 @@ jobs:
           MANIFEST_PATH: ${{ steps.prepare.outputs.manifest_path }}
         run: |
           mkdir -p .scan-output
+          # Acknowledged checkpoints: publish new complete results every
+          # checkpointIntervalSeconds so a runner cancellation loses at most one
+          # interval plus push latency. The final commit still includes the
+          # consolidated checkpoint and report.
+          node scanner/publish-checkpoint.mjs \
+            --audit="$AUDIT_ID" \
+            --attempt="$ATTEMPT_ID" \
+            --output=.scan-output \
+            --state=audit-state \
+            --branch="$TARGET_BRANCH" &
+          CHECKPOINTER=$!
+          stop_checkpointer() {
+            kill "$CHECKPOINTER" 2>/dev/null || true
+            wait "$CHECKPOINTER" 2>/dev/null || true
+          }
+          trap stop_checkpointer EXIT
+
           timeout --signal=TERM --kill-after=45s 95m \
             node scanner/run-scan.mjs .tmp/audit-issue-event.json .scan-output \
               --audit-manifest="$MANIFEST_PATH" \

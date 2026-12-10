@@ -26,6 +26,27 @@ schemas or tests.
 
 ---
 
+### 2026-12-10 (Stage B): acknowledged remote checkpoints
+
+- Builds on Stage A (`c4642e2d`) and the lease/replay follow-up (`3db256e6`).
+- `scanner/publish-checkpoint.mjs` publishes immutable checkpoint segments
+  every `batch.checkpointIntervalSeconds` (60 s), commits and confirms a push
+  before advancing its offset. Segments are `audit-state/.../checkpoints/
+  segment-<timestamp>-<attempt>.ndjson.gz` and contain the header plus only new
+  complete result lines.
+- `audit-worker prepare` restores acknowledged segments; `finalize`
+  consolidates/deletes them and removes the checkpoint directory after complete
+  publication. Stale attempts stop after re-reading the manifest following a
+  rebase.
+- Maximum work at risk: one interval plus push latency. Duplicate segments are
+  harmless (URL de-duplication).
+- Verified locally with a bare-repository push → fresh-clone → prepare restore
+  test and a stale-attempt test. A real runner-cancellation test is still
+  outstanding.
+- Full suite: 1359 pass / 1 skip / 0 fail (to be confirmed on CI).
+
+---
+
 ### 2026-12-10 (Stage A): production blocker and recovery hardening
 
 - PR #483 (merged as `c4642e2d`; follow-up #484 carries the lease guard,

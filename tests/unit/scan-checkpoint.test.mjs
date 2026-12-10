@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { gunzipSync, gzipSync } from "node:zlib";
 import { tmpdir } from "node:os";
 
 import {
@@ -12,6 +13,10 @@ import {
   readCheckpoint,
   removeCheckpoint,
   repairCheckpointTail,
+  restoreCheckpointSegments,
+  readPublishedOffset,
+  segmentFileName,
+  buildCheckpointSegment,
   writeCheckpointHeader
 } from "../../scanner/scan-checkpoint.mjs";
 
@@ -268,6 +273,61 @@ test("duplicate records resolve to the last result for a URL", () => {
     appendResult(directory, result("https://example.com/a", { elapsedMs: 2 }));
     const loaded = loadReusableResults(directory, { issueNumber: 401, targets: ["https://example.com/a"] });
     assert.equal(loaded.reusable.get("https://example.com/a").elapsedMs, 2);
+  });
+});
+
+test("a checkpoint segment contains only complete lines and advances the offset", () => {
+  withDirectory((directory) => {
+    writeCheckpointHeader(directory, { issueNumber: 401, auditId: null, targets: ["https://example.com/a"] });
+    appendResult(directory, result("https://example.com/a"));
+    appendFileSync(checkpointPath(directory), '{"type":"result","result":{"submittedUrl":"https://torn', "utf8");
+
+    const first = buildCheckpointSegment({ checkpointFile: checkpointPath(directory), fromOffset: 0 });
+    assert.ok(first);
+    assert.equal(first.resultCount, 1);
+    const text = gunzipSync(first.buffer).toString("utf8");
+    assert.match(text, /"type":"header"/);
+    assert.match(text, /example\.com\/a/);
+    assert.doesNotMatch(text, /torn/);
+
+    // Nothing new until a newline-terminated result is appended.
+    assert.equal(buildCheckpointSegment({ checkpointFile: checkpointPath(directory), fromOffset: first.nextOffset }), null);
+    appendResult(directory, result("https://example.com/b"));
+    const second = buildCheckpointSegment({ checkpointFile: checkpointPath(directory), fromOffset: first.nextOffset });
+    assert.ok(second);
+    assert.equal(second.resultCount, 1);
+  });
+});
+
+test("segment names are filesystem- and git-safe", () => {
+  const name = segmentFileName({ now: new Date("2026-12-10T22:00:00.000Z"), attemptId: "run:1/../x", sequence: 2 });
+  assert.match(name, /^segment-2026-12-10T22-00-00-000Z-002-run-1----x\.ndjson\.gz$/);
+});
+
+test("acknowledged segments restore in order with one header", () => {
+  withDirectory((directory) => {
+    const auditDir = join(directory, "audit");
+    const segments = join(auditDir, "checkpoints");
+    mkdirSync(segments, { recursive: true });
+    const header = JSON.stringify({ type: "header", schemaVersion: 1, issueNumber: 401, auditId: "audit-1", targets: [] });
+    const write = (name, lines) => writeFileSync(join(segments, name), gzipSync(Buffer.from(`${header}\n${lines.join("\n")}\n`)));
+    write("segment-2026-12-10T22-00-00-000Z-000-a.ndjson.gz", [JSON.stringify({ type: "result", result: result("https://example.com/a") })]);
+    write("segment-2026-12-10T22-01-00-000Z-000-a.ndjson.gz", [JSON.stringify({ type: "result", result: result("https://example.com/b") })]);
+
+    const restored = restoreCheckpointSegments({
+      auditDir,
+      outputDir: directory,
+      issueNumber: 401,
+      auditId: "audit-1"
+    });
+    assert.equal(restored.restored, true);
+    assert.equal(restored.segments, 2);
+    assert.equal(restored.results, 2);
+    const text = readFileSync(checkpointPath(directory), "utf8");
+    assert.equal(text.match(/"type":"header"/g).length, 1);
+    assert.match(text, /example\.com\/a/);
+    assert.match(text, /example\.com\/b/);
+    assert.equal(readPublishedOffset(directory), Buffer.byteLength(text, "utf8"));
   });
 });
 

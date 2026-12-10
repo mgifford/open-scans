@@ -21,6 +21,7 @@ import {
   ftruncateSync,
   mkdirSync,
   openSync,
+  readdirSync,
   readFileSync,
   readSync,
   renameSync,
@@ -29,6 +30,7 @@ import {
   writeSync
 } from "node:fs";
 import { dirname, join } from "node:path";
+import { gunzipSync, gzipSync } from "node:zlib";
 
 export const CHECKPOINT_DIR = "checkpoints";
 export const CHECKPOINT_FILE = "results.ndjson";
@@ -359,4 +361,182 @@ export function removeCheckpoint(outputDir) {
   if (!existsSync(path)) return false;
   unlinkSync(path);
   return true;
+}
+
+// ── Acknowledged checkpoint segments (remote durability) ────────────────────
+//
+// The local checkpoint protects against a scanner process kill. It does not
+// protect against the runner disappearing. During a long scan a publisher
+// copies *new complete lines* into an immutable gzip segment under
+// `audit-state/.../checkpoints/` and confirms a git push. The segment file is
+// the acknowledgement: it exists on the branch only after a successful push.
+//
+// Segments are never rewritten. Restore lists them in filename order and
+// de-duplicates results by URL downstream, so a retried publish cannot corrupt
+// earlier evidence.
+
+export const SEGMENT_PREFIX = "segment-";
+export const SEGMENT_SUFFIX = ".ndjson.gz";
+export const PUBLISHED_OFFSET_FILE = ".published-offset";
+
+/**
+ * @param {{now?: Date, attemptId?: string, sequence?: number}} [options]
+ * @returns {string}
+ */
+export function segmentFileName({ now = new Date(), attemptId = "attempt", sequence = 0 } = {}) {
+  const stamp = now.toISOString().replace(/[:.]/g, "-");
+  const safeAttempt = String(attemptId).replace(/[^A-Za-z0-9-]/g, "-").slice(0, 48);
+  return `${SEGMENT_PREFIX}${stamp}-${String(sequence).padStart(3, "0")}-${safeAttempt}${SEGMENT_SUFFIX}`;
+}
+
+/**
+ * Read only complete lines from `fromOffset` onward. A partially written tail is
+ * left for the next publish and is never copied into a segment.
+ *
+ * @param {string} path
+ * @param {number} fromOffset
+ * @returns {{lines: string[], nextOffset: number}}
+ */
+export function readCompleteLines(path, fromOffset = 0) {
+  if (!existsSync(path)) return { lines: [], nextOffset: fromOffset };
+  const size = statSync(path).size;
+  if (size <= fromOffset) return { lines: [], nextOffset: fromOffset };
+
+  const length = size - fromOffset;
+  const buffer = Buffer.alloc(length);
+  const fd = openSync(path, "r");
+  try {
+    readSync(fd, buffer, 0, length, fromOffset);
+  } finally {
+    closeSync(fd);
+  }
+  const lastNewline = buffer.lastIndexOf(0x0a);
+  if (lastNewline < 0) return { lines: [], nextOffset: fromOffset };
+  const text = buffer.subarray(0, lastNewline).toString("utf8");
+  const lines = text.split("\n").filter((line) => line.trim());
+  return { lines, nextOffset: fromOffset + lastNewline + 1 };
+}
+
+function headerLineOf(path) {
+  if (!existsSync(path)) return null;
+  const { lines } = readCompleteLines(path, 0);
+  for (const line of lines) {
+    try {
+      if (JSON.parse(line)?.type === "header") return line;
+    } catch {
+      // Ignore; the scan will repair the tail on the next append.
+    }
+  }
+  return null;
+}
+
+/**
+ * Build one immutable segment containing the header plus new complete result
+ * lines. Returns null when there is nothing new.
+ *
+ * @param {{checkpointFile: string, fromOffset?: number}} options
+ * @returns {{buffer: Buffer, nextOffset: number, resultCount: number, bytes: number}|null}
+ */
+export function buildCheckpointSegment({ checkpointFile, fromOffset = 0 }) {
+  const header = headerLineOf(checkpointFile);
+  const { lines, nextOffset } = readCompleteLines(checkpointFile, fromOffset);
+  const results = [];
+  for (const line of lines) {
+    try {
+      if (JSON.parse(line)?.type === "result") results.push(line);
+    } catch {
+      // A torn line is excluded; it will be repaired before the next append.
+    }
+  }
+  if (results.length === 0) return null;
+  const payload = `${header ? `${header}\n` : ""}${results.join("\n")}\n`;
+  const buffer = gzipSync(Buffer.from(payload, "utf8"));
+  return { buffer, nextOffset, resultCount: results.length, bytes: buffer.length };
+}
+
+function segmentDirectory(auditDir) {
+  return join(auditDir, "checkpoints");
+}
+
+export function listCheckpointSegments(auditDir) {
+  const directory = segmentDirectory(auditDir);
+  if (!existsSync(directory)) return [];
+  return readdirSync(directory)
+    .filter((name) => name.startsWith(SEGMENT_PREFIX) && name.endsWith(SEGMENT_SUFFIX))
+    .sort();
+}
+
+/**
+ * Restore the acknowledged segments into a local checkpoint. The header is
+ * taken from the first segment; a synthetic header is used if the segment set
+ * has none (older publishers). The returned offset is where the next publish
+ * must start, so already-acknowledged results are not re-published.
+ *
+ * @param {{auditDir: string, outputDir: string, issueNumber: number, auditId: string}} options
+ */
+export function restoreCheckpointSegments({ auditDir, outputDir, issueNumber, auditId }) {
+  const names = listCheckpointSegments(auditDir);
+  if (names.length === 0) return { restored: false, segments: 0, results: 0, offset: 0, bytes: 0 };
+
+  let header = null;
+  const resultLines = [];
+  let bytes = 0;
+  for (const name of names) {
+    const path = join(segmentDirectory(auditDir), name);
+    bytes += statSync(path).size;
+    let text;
+    try {
+      text = gunzipSync(readFileSync(path)).toString("utf8");
+    } catch {
+      // A corrupt segment must not hide the others; restore the verified ones.
+      continue;
+    }
+    for (const line of text.split("\n")) {
+      if (!line.trim()) continue;
+      let entry;
+      try {
+        entry = JSON.parse(line);
+      } catch {
+        continue;
+      }
+      if (entry?.type === "header" && !header) header = line;
+      else if (entry?.type === "result") resultLines.push(line);
+    }
+  }
+
+  const headerValue = header ?? JSON.stringify({
+    type: "header",
+    schemaVersion: CHECKPOINT_SCHEMA_VERSION,
+    issueNumber: Number(issueNumber),
+    auditId: auditId ?? null,
+    startedAt: new Date().toISOString(),
+    engines: [],
+    targets: []
+  });
+  const content = `${headerValue}\n${resultLines.join("\n")}${resultLines.length ? "\n" : ""}`;
+  const path = checkpointPath(outputDir);
+  atomicWrite(path, content);
+
+  const offsetPath = join(segmentDirectory(outputDir), PUBLISHED_OFFSET_FILE);
+  atomicWrite(offsetPath, `${Buffer.byteLength(content, "utf8")}\n`);
+
+  return {
+    restored: true,
+    segments: names.length,
+    results: resultLines.length,
+    offset: Buffer.byteLength(content, "utf8"),
+    bytes
+  };
+}
+
+export function readPublishedOffset(outputDir) {
+  const path = join(segmentDirectory(outputDir), PUBLISHED_OFFSET_FILE);
+  if (!existsSync(path)) return 0;
+  const value = Number.parseInt(readFileSync(path, "utf8").trim(), 10);
+  return Number.isFinite(value) && value >= 0 ? value : 0;
+}
+
+export function writePublishedOffset(outputDir, offset) {
+  const path = join(segmentDirectory(outputDir), PUBLISHED_OFFSET_FILE);
+  atomicWrite(path, `${Math.max(0, Number(offset) || 0)}\n`);
 }

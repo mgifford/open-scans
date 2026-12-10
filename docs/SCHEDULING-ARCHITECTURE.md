@@ -1,11 +1,10 @@
 # Scheduling architecture: deadline-aware, recoverable audits
 
-**Status:** merged as PR #480 (squash `dba5aa95`) and Stage A as PR #483
-(squash `c4642e2d`); the lease guard, replay tooling and verification evidence
-are in follow-up PR #484. The first production run under #480 failed because
-the scan job was never created (`max-parallel` received a string); the fixed
-scheduler completed a controlled audit end to end. There is one successful run,
-not yet a multi-week series. Operational claims are labelled as such.
+**Status:** PR #480 (`dba5aa95`), Stage A as PR #483 (`c4642e2d`) and the
+lease/replay follow-up as PR #484 (`3db256e6`) are merged. Stage B (acknowledged
+remote checkpoints) is in review. The fixed scheduler completed a controlled
+audit end to end. There is one successful run, not yet a multi-week series.
+Operational claims are labelled as such.
 **Scope:** the timed-issue workflow (`WEEKLY:`, `MONTHLY:`, `QUARTERLY:`,
 `MONDAY:` … `SUNDAY:`), the code that plans it, and the state it keeps.
 **Not changed:** the scanning engines, ACT mappings, deduplication, report
@@ -333,7 +332,8 @@ audit-state/
     issue-401-2026-11-22T00-00-00-000Z/
       manifest.json
       checkpoints/
-        checkpoint.ndjson.gz
+        segment-<timestamp>-<attempt>.ndjson.gz   # acknowledged during the scan
+        checkpoint.ndjson.gz                      # consolidated at finalize
 ```
 
 - `manifest.json` is the durable queue entry: frozen scope, engines, resolved
@@ -342,6 +342,12 @@ audit-state/
   canonical.
 - `checkpoint.ndjson.gz` contains the existing per-URL result objects for every
   URL completed so far. It is rewritten once per attempt, not once per page.
+- `segment-*.ndjson.gz` files are immutable acknowledgements written during a
+  long scan by `scanner/publish-checkpoint.mjs`. Each contains the header plus
+  only the complete result lines produced since the previous acknowledged
+  segment. Restore reads them in filename order; duplicate URLs are resolved by
+  the existing last-wins rule. They are consolidated and deleted at finalize,
+  and the whole checkpoint directory is removed after complete publication.
 - Writes are atomic (temp file, fsync, rename). Updates take a sibling directory
   lock, check an optional expected revision, and refuse to change identity
   fields. A stale attempt cannot overwrite a newer lease.
@@ -370,6 +376,15 @@ so state-only commits do not deploy.
    normalized, a torn final record is truncated, and corruption before the final
    record is reported and the verified prefix is rewritten. A new record is
    never concatenated with a damaged one.
+   A second process, `publish-checkpoint.mjs`, runs alongside the scan. Every
+   `batch.checkpointIntervalSeconds` (60) it copies new complete lines into an
+   immutable segment, commits it and **confirms a push** to the run branch
+   before advancing its byte offset. A failed push is retried before a new
+   segment is built, so acknowledged results are not re-uploaded. The publisher
+   re-reads the manifest after each rebase and stops if the lease no longer
+   belongs to its attempt. Maximum work at risk is one interval plus push
+   latency; the integration test clones the bare repository after a push and
+   restores the segment in a fresh clone.
 3. **SIGTERM/SIGINT** stops acquiring new URLs, then lets the run publish what
    it has. SIGKILL cannot be handled; the checkpoint is already on disk.
 4. **Publish** runs only when the scan step did not succeed and a checkpoint
@@ -619,10 +634,12 @@ Migration and rollback:
    results for URLs that are no longer discovered stay in the checkpoint but are
    not included in the regenerated report. The audit stays partial and visible;
    the evidence is not deleted.
-8. Remote checkpoint acknowledgement is **not** implemented. The local
-   checkpoint survives a scanner process kill, and `finalize` writes a compressed
-   checkpoint into `audit-state/`, but a hard runner cancellation between
-   finalizations can lose the current attempt's results. Stage B.
+8. Acknowledged checkpoints are committed to the run branch every 60 s. A hard
+   runner cancellation can lose at most the work completed since the last
+   successful push (one interval plus push latency), not the whole attempt. A
+   live GitHub Actions runner-cancellation test has not been run; the push,
+   fresh-clone restore and stale-attempt rejection are covered by a local git
+   integration test.
 9. Git is the coordination layer between jobs. Local revision guards and lease
    checks prevent stale writes, but two successful pushes to the same manifest
    are settled by rebase/retry, not by a distributed compare-and-swap. A failed
