@@ -23,7 +23,16 @@ This module contains issue parsing, URL safety checks, and scan execution/report
 - `reflow-risk.mjs` - WCAG 1.4.10 reflow check (always runs; page-level indicator, not a rule engine).
 - `semantica11y-audit.mjs` - Semantic HTML/ARIA suggestions via `semantica11y` (always runs; reuses axe's rendered HTML, no extra browser launch).
 - `resolve-browser.mjs` - Resolves which Playwright browser (chromium/firefox/webkit) a scan issue requested.
-- `crawl-urls.mjs` - Discovers additional same-site URLs to scan when requested.
+- `crawl-urls.mjs` - Discovers additional in-scope URLs to scan when requested (origin plus path prefix, project sitemap first).
+- `scheduler-config.mjs` - Validates `scheduler.config.json` and the documented `OPEN_SCANS_*` overrides; cross-checks the batch budget against the scanner wall clock.
+- `scheduled-audit.mjs` - Occurrence and deadline rules, durable audit identity, missed-occurrence recovery, retry budget and fair dispatch ordering. Pure functions with an injectable clock.
+- `audit-state-store.mjs` - Durable per-audit manifests under `audit-state/`: atomic writes, revision guard, leases and retention.
+- `scan-checkpoint.mjs` - Per-URL checkpoints (`checkpoints/results.ndjson`) that let an interrupted scan resume without rescanning completed URLs.
+- `scope.mjs` - Origin and path-prefix scope for discovered URLs, including encoded-path rejection.
+- `plan-audits.mjs` - Hourly dispatcher CLI: plan, create, reserve, emit the workflow matrix and the scheduling-health summary.
+- `audit-worker.mjs` - Worker `prepare`/`finalize` CLI: lease check, checkpoint restore, coverage and publication state.
+- `audit-comment.mjs` - One marker-identified GitHub issue status comment per audit.
+- `scheduling-health.mjs` - Accessible Markdown scheduling-health table for the Actions job summary.
 - `compare-scans.mjs` - Compares two stored `report.json` files without rescanning; writes JSON, Markdown, CSV and accessible HTML. CSV preserves original columns and appends scan/source/condition, component/region, external-investigation and coverage metadata.
 - `component-association.mjs` - Preserves explicit component ids and derives low-confidence semantic-region candidates from stable selectors.
 - `external-investigations.mjs` - Validates and attaches optional FES/Vital Core investigation metadata; never fetches external URLs.

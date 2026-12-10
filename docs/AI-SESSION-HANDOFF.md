@@ -1,9 +1,13 @@
 # AI session handoff and learnings
 
-**Last updated:** 2026-12-09
-**Open Scans checkpoint:** `96d1a29b` on `main` (PRs #439–#478 merged). The
-display preference merged as #475, the FPC-attribution correction as #476, the
-lessons record as #477, and the post-merge verification as #478.
+**Last updated:** 2026-12-10
+**Open Scans checkpoint:** branch `feat/resilient-scheduling`, rebased onto
+`origin/main` at `bda662dc`, pull request #480. The resilient-scheduling work is
+unmerged and has no operational evidence yet; see
+`docs/RELIABILITY-HANDOVER.md`.
+**Previous checkpoint:** `96d1a29b` on `main` (PRs #439–#478 merged). The
+display preference merged as #475, the FPC-attribution correction as #476, and
+the lessons record as #477.
 Phase 3a–3c are
 merged. Six-page, 20-page and 100-page scans have succeeded, including a full 100-page
 assisted rerun. The collector cap is 100 pages. Archive stage 1 and the compact report
@@ -18,6 +22,40 @@ was verified, not the full requirement set.
 This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests.
+
+---
+
+### 2026-12-10 (resilient scheduling): occurrence-based, recoverable audits
+
+- Branch `feat/resilient-scheduling`, based on `origin/main` at `96d1a29b`;
+  pull request #480.
+- Verified from the Actions logs: runs 47622843976, 47776404909 and 48289000840
+  all reached `Successfully scanned: N/N URLs` and then produced no output for
+  5–6 hours. The 2026-12-09 exit 137 occurred exactly 130 minutes after the
+  `timeout --kill-after=30s 130m` wrapper started, so it was an external kill,
+  not evidence of OOM. That run also crawled `/dot-gov-scans/`, a sibling
+  GitHub Pages project, because the crawler filtered by origin only.
+- New modules: `scheduler-config`, `scheduled-audit`, `audit-state-store`,
+  `scan-checkpoint`, `scope`, `plan-audits`, `audit-worker`, `audit-comment`
+  and `scheduling-health`, plus `scheduler.config.json`.
+- The timed workflow is now an hourly lightweight dispatcher plus bounded
+  worker jobs. State lives in `audit-state/`; per-URL checkpoints allow
+  `--resume`; a failed scan still publishes what it has; one marker comment per
+  audit; the dispatcher writes an accessible scheduling-health job summary.
+- PR #480 CI: **Lint and unit tests pass**, **bdd-acceptance pass**, AccessLint
+  pass. The scheduled-scan workflow itself has not been executed.
+- Verified: `npm run lint` pass; `npm test` 1337 pass / 1 skip / 0 fail (exit 0) with
+  `PUPPETEER_EXECUTABLE_PATH` set to the installed Playwright Chromium, as the
+  scheduled workflow does. Without it the pre-existing `run-scan-output` test
+  fails in `accessibility-checker` cleanup.
+- Not verified: no real Actions run of the new workflow, no live scan, no
+  SIGKILL interruption test, no screen-reader or forced-colours check of the new
+  comment/summary, and no operational evidence for the 24-hour target. The
+  post-scan hang was not reproduced or profiled.
+- Next safe step: dispatch one audit on a branch run and confirm the manifest,
+  lease, checkpoint, comment and job summary; then profile
+  `generateInteractiveHtml` with the issue #401 checkpoint.
+- Details: `docs/SCHEDULING-ARCHITECTURE.md`, `docs/RELIABILITY-HANDOVER.md`.
 
 ---
 

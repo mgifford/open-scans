@@ -1,0 +1,32 @@
+{
+  "scheduler": {
+    "enabled": true,
+    "dispatchIntervalMinutes": 60,
+    "completionWindowHours": 24,
+    "recoveryWindowHours": 6,
+    "maxConcurrentWorkers": 2,
+    "maxConcurrentWorkersPerOrigin": 1,
+    "maxJobsPerDispatch": 4,
+    "recoverMissedAudits": true,
+    "maxAuditStateAgeDays": 400
+  },
+  "batch": {
+    "defaultUrlCount": 10,
+    "minUrlCount": 1,
+    "maxUrlCount": 20,
+    "maxDurationMinutes": 30,
+    "checkpointIntervalSeconds": 60,
+    "maxRetries": 2
+  },
+  "retry": {
+    "initialDelayMinutes": 15,
+    "maxDelayMinutes": 120,
+    "jitter": true
+  },
+  "execution": {
+    "allowCompatibleEngineGrouping": true,
+    "reuseBrowserSessions": true,
+    "retryFailedEnginesIndependently": true,
+    "recordContentFingerprints": true
+  }
+}

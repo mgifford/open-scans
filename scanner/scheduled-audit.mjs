@@ -1,0 +1,675 @@
+/**
+ * Durable scheduled-audit identity, deadlines, recovery and fairness.
+ *
+ * A scheduled occurrence is a UTC instant derived from the issue title prefix
+ * and the issue creation date. It is *not* "today, because the workflow finally
+ * started". That distinction is the core fix for issue #401: a run that is
+ * cancelled, delayed or missed must still be attributable to the occurrence it
+ * was supposed to represent, and must be recoverable afterwards.
+ *
+ * All functions here are pure so the scheduling rules can be tested with a
+ * fake clock. Durable storage lives in `scanner/audit-state-store.mjs`.
+ *
+ * @module scheduled-audit
+ */
+
+import { deriveScope } from "./scope.mjs";
+import { parseTimedPrefix, WEEKDAY_BY_PREFIX } from "./select-due-issues.mjs";
+
+// Re-exported so callers of the scheduler do not need two imports. The prefix
+// parser itself stays in select-due-issues.mjs, which the older selector uses.
+export { parseTimedPrefix };
+
+export const AUDIT_SCHEMA_VERSION = 1;
+export const DAY_MS = 24 * 60 * 60 * 1000;
+
+const QUARTER_START_MONTHS = Object.freeze([0, 3, 6, 9]);
+export function startOfUtcDay(date) {
+  const value = date instanceof Date ? date : new Date(date);
+  return new Date(Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate()));
+}
+
+function toDate(value) {
+  const date = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+/**
+ * Stable identifier derived from the issue and the occurrence, as required by
+ * the architecture: creating the same scheduled audit twice is idempotent.
+ *
+ * @param {number|string} issueNumber
+ * @param {string|Date} scheduledFor
+ * @returns {string}
+ */
+export function createAuditId(issueNumber, scheduledFor) {
+  const number = Number(issueNumber);
+  if (!Number.isInteger(number) || number <= 0) {
+    throw new TypeError(`issueNumber must be a positive integer (received ${issueNumber})`);
+  }
+  const date = toDate(scheduledFor);
+  if (!date) throw new TypeError(`scheduledFor must be a valid date (received ${scheduledFor})`);
+  return `issue-${number}-${date.toISOString()}`;
+}
+
+/**
+ * A manually requested run is a deliberate new audit, not a scheduled
+ * occurrence. It is still identified uniquely so its results are durable.
+ *
+ * @param {number|string} issueNumber
+ * @param {string|Date} requestedAt
+ * @returns {string}
+ */
+export function createManualAuditId(issueNumber, requestedAt) {
+  const base = createAuditId(issueNumber, requestedAt);
+  return base.replace("issue-", "manual-");
+}
+
+/**
+ * The completion objective is measured from the intended occurrence.
+ * A delayed dispatcher must not extend it.
+ *
+ * @param {string|Date} scheduledFor
+ * @param {number} completionWindowHours
+ * @returns {string} ISO timestamp
+ */
+export function deadlineFor(scheduledFor, completionWindowHours = 24) {
+  const occurrence = toDate(scheduledFor);
+  if (!occurrence) throw new TypeError(`scheduledFor must be a valid date (received ${scheduledFor})`);
+  const hours = Number(completionWindowHours);
+  if (!Number.isFinite(hours) || hours <= 0) {
+    throw new TypeError(`completionWindowHours must be a positive number (received ${completionWindowHours})`);
+  }
+  return new Date(occurrence.getTime() + hours * 60 * 60 * 1000).toISOString();
+}
+
+function previousMonthStart(year, month) {
+  const date = new Date(Date.UTC(year, month - 1, 1));
+  return date;
+}
+
+function mostRecentMonthStart(now) {
+  const candidate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+  return candidate.getTime() <= now.getTime() ? candidate : previousMonthStart(now.getUTCFullYear(), now.getUTCMonth());
+}
+
+function mostRecentQuarterStart(now) {
+  const year = now.getUTCFullYear();
+  const quarterMonth = QUARTER_START_MONTHS.slice().reverse().find((month) => {
+    return Date.UTC(year, month, 1) <= now.getTime();
+  });
+  if (quarterMonth !== undefined) return new Date(Date.UTC(year, quarterMonth, 1));
+  return new Date(Date.UTC(year - 1, 9, 1));
+}
+
+function nextMonthStart(date) {
+  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 1));
+}
+
+function nextQuarterStart(date) {
+  const month = date.getUTCMonth();
+  const index = QUARTER_START_MONTHS.indexOf(month);
+  if (index === -1) {
+    // Not a quarter start: the next quarter start is the next Jan/Apr/Jul/Oct.
+    const next = QUARTER_START_MONTHS.find((candidate) => candidate > month);
+    return next === undefined
+      ? new Date(Date.UTC(date.getUTCFullYear() + 1, 0, 1))
+      : new Date(Date.UTC(date.getUTCFullYear(), next, 1));
+  }
+  return new Date(Date.UTC(date.getUTCFullYear(), month + 3, 1));
+}
+
+/**
+ * The most recent occurrence at or before `now` that did not predate the issue.
+ *
+ * An issue created on the occurrence day is eligible for that day's occurrence,
+ * because the scheduled dispatch for that day may not have run yet.
+ *
+ * @param {{title: string, createdAt: string|Date}} issue
+ * @param {Date} now
+ * @returns {{prefix: string, scheduledFor: Date}|null}
+ */
+export function mostRecentOccurrence(issue, now = new Date()) {
+  const prefix = parseTimedPrefix(issue?.title);
+  const createdAt = toDate(issue?.createdAt);
+  const at = toDate(now);
+  if (!prefix || !createdAt || !at) return null;
+
+  const notBefore = startOfUtcDay(createdAt).getTime();
+  let candidate = null;
+
+  if (prefix === "WEEKLY" || Object.hasOwn(WEEKDAY_BY_PREFIX, prefix)) {
+    const targetDay = prefix === "WEEKLY" ? createdAt.getUTCDay() : WEEKDAY_BY_PREFIX[prefix];
+    const today = startOfUtcDay(at);
+    const diff = (today.getUTCDay() - targetDay + 7) % 7;
+    candidate = new Date(today.getTime() - diff * DAY_MS);
+    if (candidate.getTime() < notBefore) return null;
+  } else if (prefix === "MONTHLY") {
+    candidate = mostRecentMonthStart(at);
+    if (candidate.getTime() < notBefore) return null;
+  } else if (prefix === "QUARTERLY") {
+    candidate = mostRecentQuarterStart(at);
+    if (candidate.getTime() < notBefore) return null;
+  } else {
+    return null;
+  }
+
+  return { prefix, scheduledFor: candidate };
+}
+
+/**
+ * The next occurrence strictly after `now`. Used by the health dashboard to
+ * list upcoming audits without inventing a due date.
+ *
+ * @param {{title: string, createdAt: string|Date}} issue
+ * @param {Date} now
+ * @returns {{prefix: string, scheduledFor: Date}|null}
+ */
+export function nextOccurrence(issue, now = new Date()) {
+  const prefix = parseTimedPrefix(issue?.title);
+  const at = toDate(now);
+  if (!prefix || !at) return null;
+  const recent = mostRecentOccurrence(issue, at);
+
+  if (prefix === "WEEKLY" || Object.hasOwn(WEEKDAY_BY_PREFIX, prefix)) {
+    if (!recent) {
+      const createdAt = toDate(issue?.createdAt);
+      if (!createdAt) return null;
+      return mostRecentOccurrence(issue, new Date(createdAt.getTime() + 7 * DAY_MS));
+    }
+    return { prefix, scheduledFor: new Date(recent.scheduledFor.getTime() + 7 * DAY_MS) };
+  }
+  if (prefix === "MONTHLY") {
+    const base = recent ? recent.scheduledFor : startOfUtcDay(at);
+    return { prefix, scheduledFor: nextMonthStart(base) };
+  }
+  if (prefix === "QUARTERLY") {
+    const base = recent ? recent.scheduledFor : startOfUtcDay(at);
+    return { prefix, scheduledFor: nextQuarterStart(base) };
+  }
+  return null;
+}
+
+/**
+ * @param {{deadlineAt?: string, createdAt?: string}} audit
+ * @param {{recoveryWindowHours?: number}} [config]
+ * @returns {string|null}
+ */
+export function recoveryDeadlineFor(audit, { recoveryWindowHours = 6 } = {}) {
+  const deadline = toDate(audit?.deadlineAt);
+  const created = toDate(audit?.createdAt);
+  const lastAttempt = toDate(audit?.execution?.lastAttemptAt);
+  if (!deadline && !created) return null;
+  // Recovery starts from the latest thing that happened. A run that was
+  // cancelled yesterday must not be written off because its scheduled
+  // deadline was two days ago.
+  const base = Math.max(
+    deadline?.getTime() ?? 0,
+    created?.getTime() ?? 0,
+    lastAttempt?.getTime() ?? 0
+  );
+  return new Date(base + Number(recoveryWindowHours) * 60 * 60 * 1000).toISOString();
+}
+
+export function isAuditOverdue(audit, now = new Date()) {
+  if (!audit || audit.completedAt) return false;
+  const deadline = toDate(audit.deadlineAt);
+  if (!deadline) return false;
+  return toDate(now).getTime() >= deadline.getTime();
+}
+
+export function isAuditComplete(audit) {
+  if (!audit) return false;
+  if (audit.completedAt) return true;
+  return audit.execution?.coverage === "complete" && audit.status === "finished";
+}
+
+export function isLeaseActive(audit, now = new Date()) {
+  const expires = toDate(audit?.lease?.expiresAt);
+  if (!expires) return false;
+  return expires.getTime() > toDate(now).getTime();
+}
+
+export function isRecoveryExhausted(audit, now = new Date(), { recoveryWindowHours = 6 } = {}) {
+  if (!audit || isAuditComplete(audit)) return false;
+  if (audit.terminalReason === "invalid-configuration") return true;
+
+  // The retry budget counts *failed* attempts. A cancelled runner consumes an
+  // attempt (it was reserved) but not a failure: the work is recovered, not
+  // retried. Without this distinction a two-day GitHub outage would burn every
+  // audit's budget before any engine ran.
+  const maxAttempts = Number(audit.execution?.maxAttempts ?? 3);
+  const failures = Number(audit.execution?.failures ?? audit.execution?.attempts ?? 0);
+  if (failures >= maxAttempts) return true;
+
+  const recoveryDeadline = recoveryDeadlineFor(audit, { recoveryWindowHours });
+  if (!recoveryDeadline) return false;
+  return toDate(now).getTime() > toDate(recoveryDeadline).getTime();
+}
+
+/**
+ * Exponential backoff with jitter. `attempt` is 1 for the first retry.
+ *
+ * @param {number} attempt
+ * @param {{initialMs?: number, maxMs?: number, jitter?: boolean, random?: () => number}} [options]
+ * @returns {number}
+ */
+export function retryDelayMs(attempt, {
+  initialMs = 15 * 60_000,
+  maxMs = 120 * 60_000,
+  jitter = true,
+  random = Math.random
+} = {}) {
+  const numericAttempt = Math.max(1, Math.floor(Number(attempt) || 1));
+  const exponential = Math.min(maxMs, initialMs * 2 ** (numericAttempt - 1));
+  if (!jitter) return exponential;
+  const factor = 0.75 + random() * 0.25;
+  return Math.floor(exponential * factor);
+}
+
+export function retryNotBefore(audit, retryConfig = {}, now = new Date()) {
+  const attempts = Math.max(1, Number(audit?.execution?.failures ?? audit?.execution?.attempts ?? 1));
+  const delay = retryDelayMs(attempts, {
+    initialMs: Number(retryConfig.initialDelayMinutes ?? 15) * 60_000,
+    maxMs: Number(retryConfig.maxDelayMinutes ?? 120) * 60_000,
+    jitter: retryConfig.jitter !== false,
+    random: retryConfig.random
+  });
+  return new Date(toDate(now).getTime() + delay).toISOString();
+}
+
+/**
+ * @param {{scheduledFor: string|Date, existingAudit?: object|null, now?: Date}} options
+ */
+export function shouldCreateAudit({ scheduledFor, existingAudit, now = new Date() }) {
+  const occurrence = toDate(scheduledFor);
+  if (!occurrence) return false;
+  if (occurrence.getTime() > toDate(now).getTime()) return false;
+  return !existingAudit;
+}
+
+/**
+ * Build the durable manifest for one occurrence.
+ *
+ * The manager's issue content is parsed once, by the caller, and the resolved
+ * engines, browser, viewport and scope are frozen here. Later edits to the
+ * issue must not silently change an audit that is already running.
+ *
+ * @param {{
+ *   issue: {number: number, title: string, url?: string},
+ *   request?: {engines?: string[], browser?: string, viewport?: object, colorScheme?: string, requestedUrls?: string[], crawlBaseUrl?: string},
+ *   scheduledFor: string|Date,
+ *   trigger?: "schedule"|"manual",
+ *   config?: {completionWindowHours?: number},
+ *   now?: Date,
+ *   recovered?: boolean
+ * }} options
+ */
+export function createAuditManifest({
+  issue,
+  request = {},
+  scheduledFor,
+  trigger = "schedule",
+  config = {},
+  now = new Date(),
+  recovered = false
+}) {
+  const number = Number(issue?.number);
+  const occurrence = toDate(scheduledFor);
+  if (!Number.isInteger(number) || number <= 0) {
+    throw new TypeError(`issue.number must be a positive integer (received ${issue?.number})`);
+  }
+  if (!occurrence) throw new TypeError(`scheduledFor must be a valid date (received ${scheduledFor})`);
+
+  const auditId = trigger === "manual"
+    ? createManualAuditId(number, occurrence)
+    : createAuditId(number, occurrence);
+  const createdAt = toDate(now).toISOString();
+  const seedUrl = request.crawlBaseUrl ?? request.requestedUrls?.[0] ?? null;
+  const scope = seedUrl ? deriveScope(seedUrl) : null;
+  const completionWindowHours = Number(config.completionWindowHours ?? 24);
+
+  return {
+    schemaVersion: AUDIT_SCHEMA_VERSION,
+    auditId,
+    issueNumber: number,
+    issueTitle: issue.title ?? "",
+    issueUrl: issue.url ?? issue.html_url ?? "",
+    trigger,
+    scheduledFor: occurrence.toISOString(),
+    deadlineAt: deadlineFor(occurrence, completionWindowHours),
+    createdAt,
+    status: "queued",
+    recovered: Boolean(recovered),
+    recoveredAt: recovered ? createdAt : null,
+    scope: scope ?? {
+      seedUrl: null,
+      allowedOrigins: [],
+      allowedPathPrefixes: [],
+      discoveryComplete: false
+    },
+    configuration: {
+      engines: Array.isArray(request.engines) ? [...request.engines] : [],
+      browser: request.browser ?? null,
+      resolvedBrowser: request.resolvedBrowser ?? null,
+      viewport: request.viewport ?? null,
+      colorScheme: request.colorScheme ?? null,
+      // Discovered/declared URLs are frozen too: editing the issue must not
+      // silently change the scope of an audit that is already running.
+      requestedUrls: Array.isArray(request.requestedUrls) ? [...request.requestedUrls] : [],
+      needsCrawl: request.needsCrawl === true,
+      crawlBaseUrl: request.crawlBaseUrl ?? null,
+      crawlPageCount: request.crawlPageCount ?? null
+    },
+    execution: {
+      unit: "url-evaluation",
+      plannedEvaluations: 0,
+      completedEvaluations: 0,
+      failedEvaluations: 0,
+      pendingEvaluations: 0,
+      reusedEvaluations: 0,
+      attempts: 0,
+      failures: 0,
+      // One initial run plus the configured retry budget.
+      maxAttempts: Math.max(1, Number(config.maxRetries ?? 2) + 1),
+      lastAttemptAt: null,
+      notBefore: occurrence.toISOString(),
+      coverage: "none"
+    },
+    publication: {
+      status: "none",
+      reportPath: null,
+      publishedAt: null
+    },
+    lease: null,
+    terminalReason: null,
+    revision: 0,
+    updatedAt: createdAt,
+    completedAt: null
+  };
+}
+
+/**
+ * Independent status dimensions. An audit can be partial, overdue, and still
+ * recoverable at the same time, so these are never collapsed into one field.
+ *
+ * @param {object} audit
+ * @param {Date} [now]
+ * @param {{recoveryWindowHours?: number}} [config]
+ */
+export function summariseAuditStatus(audit, now = new Date(), config = {}) {
+  const planned = Number(audit?.execution?.plannedEvaluations ?? 0);
+  const completed = Number(audit?.execution?.completedEvaluations ?? 0);
+  const failed = Number(audit?.execution?.failedEvaluations ?? 0);
+  const pending = Number(
+    audit?.execution?.pendingEvaluations ?? Math.max(0, planned - completed - failed)
+  );
+
+  let deadline;
+  if (audit?.completedAt) {
+    const completedAt = toDate(audit.completedAt);
+    const deadlineAt = toDate(audit.deadlineAt);
+    deadline = completedAt && deadlineAt && completedAt.getTime() <= deadlineAt.getTime()
+      ? "met"
+      : "completed-late";
+  } else if (isAuditOverdue(audit, now)) {
+    deadline = "overdue";
+  } else {
+    deadline = "within-window";
+  }
+
+  let recovery;
+  if (audit?.terminalReason === "invalid-configuration") {
+    recovery = "not-applicable";
+  } else if (isAuditComplete(audit)) {
+    recovery = "not-needed";
+  } else if (isRecoveryExhausted(audit, now, config)) {
+    recovery = "exhausted";
+  } else if (isLeaseActive(audit, now)) {
+    recovery = "in-progress";
+  } else {
+    recovery = "pending";
+  }
+
+  return {
+    lifecycle: audit?.status ?? "queued",
+    coverage: audit?.execution?.coverage ?? "none",
+    deadline,
+    recovery,
+    execution: {
+      unit: audit?.execution?.unit ?? "url-evaluation",
+      planned,
+      completed,
+      failed,
+      excluded: Number(audit?.execution?.excludedEvaluations ?? 0),
+      pending,
+      reused: Number(audit?.execution?.reusedEvaluations ?? 0),
+      percentage: planned > 0 ? Math.round((completed / planned) * 100) : 0
+    }
+  };
+}
+
+/**
+ * Round-robin dispatch order across websites, with deadline-aware ordering
+ * inside each website. Manual requests go first, then the audit whose deadline
+ * is closest.
+ *
+ * @param {object[]} items - planner entries with `origin`, `deadlineAt`, `scheduledFor`, `manual`
+ * @param {{maxJobs?: number, activeOrigins?: Map<string, number>, maxPerOrigin?: number}} [options]
+ */
+export function orderAuditsForDispatch(items, {
+  maxJobs = 4,
+  activeOrigins = new Map(),
+  maxPerOrigin = 1
+} = {}) {
+  const byOrigin = new Map();
+  for (const item of Array.isArray(items) ? items : []) {
+    const origin = item.origin ?? "unknown";
+    const queue = byOrigin.get(origin) ?? [];
+    queue.push(item);
+    byOrigin.set(origin, queue);
+  }
+
+  const compare = (a, b) => {
+    if (Boolean(b.manual) !== Boolean(a.manual)) return b.manual ? 1 : -1;
+    const deadlineDiff = Date.parse(a.deadlineAt) - Date.parse(b.deadlineAt);
+    if (deadlineDiff !== 0) return deadlineDiff;
+    const scheduledDiff = Date.parse(a.scheduledFor) - Date.parse(b.scheduledFor);
+    if (scheduledDiff !== 0) return scheduledDiff;
+    return Number(a.issueNumber) - Number(b.issueNumber);
+  };
+
+  for (const queue of byOrigin.values()) queue.sort(compare);
+  const origins = [...byOrigin.keys()].sort((a, b) => compare(byOrigin.get(a)[0], byOrigin.get(b)[0]));
+  const counts = new Map(activeOrigins);
+  const selected = [];
+
+  while (selected.length < maxJobs) {
+    let progressed = false;
+    for (const origin of origins) {
+      if (selected.length >= maxJobs) break;
+      if ((counts.get(origin) ?? 0) >= maxPerOrigin) continue;
+      const queue = byOrigin.get(origin);
+      if (!queue || queue.length === 0) continue;
+      const [item] = queue.splice(0, 1);
+      selected.push(item);
+      counts.set(origin, (counts.get(origin) ?? 0) + 1);
+      progressed = true;
+    }
+    if (!progressed) break;
+  }
+
+  return selected;
+}
+
+/**
+ * Plan which audits need work now.
+ *
+ * Policy:
+ *  - newest occurrence only; never backfill a historical backlog;
+ *  - no duplicate audit for the same occurrence (deterministic id);
+ *  - a completed audit is not rerun until the next occurrence;
+ *  - an unfinished audit is resumed, not replaced;
+ *  - recovery stops after the attempt budget or the recovery window;
+ *  - closed issues stop new audits but do not discard unfinished evidence.
+ *
+ * @param {{
+ *   issues: object[],
+ *   now?: Date,
+ *   schedulerConfig?: object,
+ *   audits?: object[],
+ *   manualIssueNumber?: number|string|null,
+ *   manualRequestedAt?: Date,
+ *   activeOrigins?: Map<string, number>
+ * }} options
+ * @returns {{due: object[], skipped: object[]}}
+ */
+export function planScheduledIssues({
+  issues = [],
+  now = new Date(),
+  schedulerConfig = {},
+  audits = [],
+  manualIssueNumber = null,
+  manualRequestedAt = now,
+  activeOrigins = new Map()
+} = {}) {
+  const at = toDate(now);
+  const maxJobs = Number(schedulerConfig.maxJobsPerDispatch ?? 4);
+  const perOrigin = Number(schedulerConfig.maxConcurrentWorkersPerOrigin ?? 1);
+  const recoveryWindowHours = Number(schedulerConfig.recoveryWindowHours ?? 6);
+  const open = (issues ?? []).filter((issue) => issue && !issue.pull_request);
+  const auditById = new Map((audits ?? []).map((audit) => [audit.auditId, audit]));
+  const due = [];
+  const skipped = [];
+
+  const manual = manualIssueNumber !== null && manualIssueNumber !== undefined && manualIssueNumber !== "";
+  if (manual) {
+    const number = Number(manualIssueNumber);
+    if (!Number.isInteger(number) || number <= 0) {
+      throw new Error(`Invalid issue number: ${manualIssueNumber}`);
+    }
+    const issue = open.find((candidate) => Number(candidate.number) === number);
+    if (!issue) {
+      throw new Error(`Issue #${number} is not open and cannot be manually dispatched.`);
+    }
+    const prefix = parseTimedPrefix(issue.title);
+    if (!prefix) {
+      throw new Error(
+        `Issue #${number} does not have a timed prefix (WEEKLY, MONTHLY, QUARTERLY, or a weekday).`
+      );
+    }
+    const requestedAt = toDate(manualRequestedAt);
+    const auditId = createManualAuditId(number, requestedAt);
+    due.push({
+      issueNumber: number,
+      issue,
+      auditId,
+      mode: "create",
+      trigger: "manual",
+      triggerType: prefix,
+      scheduledFor: requestedAt.toISOString(),
+      deadlineAt: deadlineFor(requestedAt, Number(schedulerConfig.completionWindowHours ?? 24)),
+      origin: originForIssue(issue),
+      manual: true,
+      reason: "manual request"
+    });
+    return { due, skipped };
+  }
+
+  for (const issue of open) {
+    const occurrence = mostRecentOccurrence(issue, at);
+    if (!occurrence) {
+      skipped.push({ issueNumber: Number(issue.number), reason: "no-occurrence-yet" });
+      continue;
+    }
+    const auditId = createAuditId(issue.number, occurrence.scheduledFor);
+    const existing = auditById.get(auditId);
+    const origin = originForIssue(issue);
+    const base = {
+      issueNumber: Number(issue.number),
+      issue,
+      auditId,
+      triggerType: occurrence.prefix,
+      scheduledFor: occurrence.scheduledFor.toISOString(),
+      deadlineAt: existing?.deadlineAt ?? deadlineFor(
+        occurrence.scheduledFor,
+        Number(schedulerConfig.completionWindowHours ?? 24)
+      ),
+      origin,
+      manual: false
+    };
+
+    if (issue.state === "closed" && !existing) {
+      skipped.push({ issueNumber: Number(issue.number), reason: "issue-closed" });
+      continue;
+    }
+
+    if (!existing) {
+      if (schedulerConfig.recoverMissedAudits === false) {
+        const graceMs = Number(schedulerConfig.dispatchIntervalMinutes ?? 60) * 60_000;
+        if (at.getTime() > occurrence.scheduledFor.getTime() + graceMs) {
+          skipped.push({ issueNumber: Number(issue.number), reason: "missed-recovery-disabled" });
+          continue;
+        }
+      }
+      due.push({
+        ...base,
+        mode: "create",
+        trigger: "schedule",
+        reason: at.getTime() > occurrence.scheduledFor.getTime() + 60_000 ? "recovered-missed-occurrence" : "due"
+      });
+      continue;
+    }
+
+    if (existing.terminalReason === "invalid-configuration") {
+      skipped.push({ issueNumber: Number(issue.number), reason: "invalid-configuration" });
+      continue;
+    }
+    if (isAuditComplete(existing)) {
+      skipped.push({ issueNumber: Number(issue.number), reason: "occurrence-complete" });
+      continue;
+    }
+    if (isLeaseActive(existing, at)) {
+      skipped.push({ issueNumber: Number(issue.number), reason: "lease-active" });
+      continue;
+    }
+    if (isRecoveryExhausted(existing, at, { recoveryWindowHours })) {
+      skipped.push({ issueNumber: Number(issue.number), reason: "recovery-exhausted" });
+      continue;
+    }
+    const notBefore = toDate(existing.execution?.notBefore);
+    if (notBefore && notBefore.getTime() > at.getTime()) {
+      skipped.push({ issueNumber: Number(issue.number), reason: "retry-backoff" });
+      continue;
+    }
+
+    due.push({
+      ...base,
+      mode: "resume",
+      trigger: existing.trigger ?? "schedule",
+      scheduledFor: existing.scheduledFor ?? base.scheduledFor,
+      deadlineAt: existing.deadlineAt ?? base.deadlineAt,
+      reason: "resume-unfinished-audit"
+    });
+  }
+
+  return {
+    due: orderAuditsForDispatch(due, {
+      maxJobs,
+      activeOrigins,
+      maxPerOrigin: perOrigin
+    }),
+    skipped
+  };
+}
+
+function originForIssue(issue) {
+  const body = String(issue?.body ?? "");
+  const match = body.match(/https?:\/\/[^\s)>\]]+/);
+  if (!match) return "unknown";
+  try {
+    return new URL(match[0]).origin;
+  } catch {
+    return "unknown";
+  }
+}
