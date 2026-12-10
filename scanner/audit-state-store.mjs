@@ -289,8 +289,7 @@ export function createAuditStore(root) {
     attemptId,
     workerId,
     ttlMs = 90 * 60_000,
-    now = new Date(),
-    recoveryWindowHours = 6
+    now = new Date()
   } = {}) {
     if (!attemptId || !workerId) {
       throw new AuditStateError("reserve() needs attemptId and workerId");
@@ -308,7 +307,7 @@ export function createAuditStore(root) {
           `Audit ${auditId} already has an active lease until ${manifest.lease.expiresAt}`
         );
       }
-      if (isRecoveryExhausted(manifest, at, { recoveryWindowHours })) {
+      if (isRecoveryExhausted(manifest, at)) {
         throw new AuditStateConflictError(`Audit ${auditId} has exhausted its recovery budget`);
       }
       manifest.status = "running";
@@ -341,9 +340,9 @@ export function createAuditStore(root) {
     reportPath = null,
     published = false,
     checkpointRef = null,
+    expectedRevision = null,
     now = new Date(),
-    retryConfig = {},
-    recoveryWindowHours = 6
+    retryConfig = {}
   } = {}) {
     return update(auditId, (manifest) => {
       const at = now instanceof Date ? now : new Date(now);
@@ -399,17 +398,17 @@ export function createAuditStore(root) {
       manifest.execution.failures = Number(manifest.execution.failures ?? 0) + 1;
       manifest.status = "queued";
       manifest.execution.notBefore = retryNotBefore(manifest, retryConfig, at);
-      const status = summariseAuditStatus(manifest, at, { recoveryWindowHours });
+      const status = summariseAuditStatus(manifest, at);
       manifest.terminalReason = status.recovery === "exhausted" ? "recovery-exhausted" : manifest.terminalReason ?? null;
       return manifest;
-    }, { now });
+    }, { expectedRevision, now });
   }
 
   /**
    * Clear an expired lease left behind by a cancelled or killed worker.
    * Returns the reconciled manifest, or null when nothing needed changing.
    */
-  function reconcileLease(auditId, { now = new Date(), recoveryWindowHours = 6 } = {}) {
+  function reconcileLease(auditId, { now = new Date() } = {}) {
     const current = read(auditId);
     if (!current || !current.lease) return null;
     const at = now instanceof Date ? now : new Date(now);

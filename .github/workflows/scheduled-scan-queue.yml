@@ -128,7 +128,10 @@ jobs:
     strategy:
       # The dispatcher caps concurrency from scheduler.config.json; the matrix
       # itself is already limited to scheduler.maxJobsPerDispatch.
-      max-parallel: ${{ needs.prepare.outputs.max_workers || 2 }}
+      # GitHub requires a number here. A `needs` output is a string, so the
+      # string form is rejected at job-creation time (the job never starts and
+      # the run fails after `prepare`). fromJSON converts it to a number.
+      max-parallel: ${{ fromJSON(needs.prepare.outputs.max_workers) }}
       fail-fast: false
       matrix:
         audit: ${{ fromJson(needs.prepare.outputs.matrix) }}

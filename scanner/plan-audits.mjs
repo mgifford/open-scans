@@ -140,7 +140,12 @@ export function planAndReserve({
         request: {
           ...parsed.value,
           resolvedBrowser: parsed.value.browser,
-          crawlBaseUrl: parsed.crawlBaseUrl
+          crawlBaseUrl: parsed.crawlBaseUrl,
+          // `needsCrawl` and `crawlPageCount` are top-level parse results, not
+          // fields of `parsed.value`. Omitting them disabled discovery on the
+          // worker and silently scanned only the seed URL.
+          needsCrawl: parsed.needsCrawl,
+          crawlPageCount: parsed.crawlPageCount ?? null
         },
         scheduledFor: item.scheduledFor,
         trigger: item.trigger,
@@ -158,8 +163,7 @@ export function planAndReserve({
         attemptId,
         workerId: `github-run-${runId}`,
         ttlMs: Math.max(15, ttlMinutes) * 60_000,
-        now,
-        recoveryWindowHours: config.scheduler.recoveryWindowHours
+        now
       });
     } catch (error) {
       // A lease race or an exhausted budget must not block the other audits.
@@ -219,7 +223,7 @@ export function planAndReserve({
       origin: audit.scope?.allowedOrigins?.[0] ?? null,
       scheduledFor: audit.scheduledFor,
       deadlineAt: audit.deadlineAt,
-      ...summariseAuditStatus(audit, now, { recoveryWindowHours: config.scheduler.recoveryWindowHours })
+      ...summariseAuditStatus(audit, now)
     }));
 
   return {
@@ -229,6 +233,7 @@ export function planAndReserve({
     outstanding,
     audits: finalLedger.audits.length,
     maxWorkers: config.scheduler.maxConcurrentWorkers,
+    capacity: plan.capacity,
     problems: ledger.problems
   };
 }
@@ -333,7 +338,7 @@ function main() {
   });
 
   console.error(`[dispatcher] ${formatSchedulerConfigSummary({ config, sourcePath: loaded.sourcePath })}`);
-  console.error(`[dispatcher] known audits=${plan.audits} outstanding=${plan.outstanding.length} dispatched=${plan.dispatched.length} skipped=${plan.skipped.length}`);
+  console.error(`[dispatcher] known audits=${plan.audits} outstanding=${plan.outstanding.length} dispatched=${plan.dispatched.length} skipped=${plan.skipped.length} capacity=${plan.capacity.available}/${plan.capacity.maxWorkers}`);
   for (const problem of plan.problems) {
     console.error(`[state] Ignoring damaged manifest ${problem.path}: ${problem.error}`);
   }

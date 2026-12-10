@@ -43,6 +43,7 @@ import {
   markCheckpointFinished,
   writeCheckpointHeader
 } from "./scan-checkpoint.mjs";
+import { createPhaseDiagnostics } from "./scan-diagnostics.mjs";
 
 const alfaCliPath = fileURLToPath(new URL("../node_modules/@siteimprove/alfa-cli/bin/alfa.js", import.meta.url));
 const accessLintIifePath = fileURLToPath(new URL("../node_modules/@accesslint/core/dist/index.iife.js", import.meta.url));
@@ -3837,6 +3838,7 @@ export function markdownToHtml(markdown, summary) {
 // was completed. It is intentionally module-scoped: the signal handlers are
 // registered only in the CLI entry point, never when tests import the module.
 let shutdownRequested = false;
+let activeDiagnostics = null;
 
 async function main() {
   shutdownRequested = false;
@@ -4329,6 +4331,8 @@ async function main() {
   // Phase markers make a post-scan hang diagnosable. The 2026-12-06/07/09
   // runs stopped after "Successfully scanned" with no further output, so the
   // next failure should say which stage it reached.
+  activeDiagnostics = createPhaseDiagnostics(outputDir);
+  activeDiagnostics.mark("summary-and-coverage");
   console.error("[report] Building summary, observations and coverage artifacts…");
 
   // ── Fingerprint tracking ──────────────────────────────────────────────────
@@ -4509,6 +4513,7 @@ async function main() {
   console.error(`Total scan time: ${(totalElapsedTime / 1000).toFixed(1)}s`);
   console.error(`Successfully scanned: ${results.length}/${scanTargets.length} URLs${skippedDueToPageCap > 0 ? ` (${skippedDueToPageCap} accepted URLs skipped by the ${SCAN_POLICY.maxUrls}-URL cap)` : ""}`);
 
+  activeDiagnostics?.mark("writes");
   console.error("[report] Writing report artifacts…");
   const summaryPath = join(outputDir, "report.json");
   const observationsPath = join(outputDir, "observations.json");
@@ -4560,6 +4565,7 @@ async function main() {
   }
   // ─────────────────────────────────────────────────────────────────────────
 
+  activeDiagnostics?.mark("markdown");
   console.error("[report] Generating Markdown and HTML reports…");
   let markdownContent = toMarkdownReport(summary, axeCoreVersion || "4.11");
   markdownContent += "\n" + renderCorrelationMarkdown({ correlation: correlationArtifact, observations: observationArtifact });
@@ -4747,6 +4753,7 @@ async function main() {
   writeFileSync(summaryPath, JSON.stringify(profile.summary, null, 2) + "\n", "utf8");
   console.error(`[report] wrote ${profile.profile} report.json`);
 
+  activeDiagnostics?.mark("run-summary");
   console.error("[report] Report artifacts written; emitting the run summary.");
 
   console.log(JSON.stringify({
@@ -4797,6 +4804,7 @@ async function main() {
   //
   // Note: When pages are detached due to timeouts, the close operation may throw errors
   // from puppeteer internals. We catch these and log warnings but don't fail the workflow.
+  activeDiagnostics?.mark("cleanup");
   try {
     console.error("Cleaning up Equal Access Checker browser pool...");
     const checker = await loadEqualAccessChecker();
@@ -4832,6 +4840,9 @@ async function main() {
     const errorMsg = error instanceof Error ? error.message : String(error);
     console.error("Warning: Failed to clean up Equal Access Checker:", errorMsg);
   }
+
+  activeDiagnostics?.stop("complete");
+  activeDiagnostics = null;
 }
 
 // Only run main if this file is executed directly, not when imported
@@ -4843,6 +4854,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     process.once(signal, () => {
       if (shutdownRequested) return;
       shutdownRequested = true;
+      try {
+        activeDiagnostics?.snapshot(`signal:${signal}`);
+      } catch {
+        // Diagnostics must not prevent shutdown.
+      }
       console.error(`[shutdown] ${signal} received: finishing the current URL, then publishing available results.`);
     });
   }

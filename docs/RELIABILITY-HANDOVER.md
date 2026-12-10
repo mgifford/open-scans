@@ -13,6 +13,48 @@ verified from what was not.
 
 ---
 
+## Stage A (2026-12-10): production blocker and recovery hardening
+
+**PR:** #483 (open). **Operational status:** the first production dispatch of
+#480 failed before any worker ran; the cause is fixed here. No successful
+production scan yet.
+
+**Production evidence.** [Run 48658576640](https://github.com/mgifford/open-scans/actions/runs/48658576640)
+created and pushed a manual audit for issue #401 with a lease, then the scan job
+was never created; the run failed with only `Plan due audits` present. A
+controlled probe showed that `max-parallel` with a string `needs` output is
+rejected at job-creation time, while a literal or
+`fromJSON(needs.prepare.outputs.max_workers)` works. The workflow now uses
+`fromJSON`, and `tests/unit/workflow-artifacts.test.mjs` rejects the string form.
+
+**Fixed in Stage A:**
+
+- `max-parallel` type error (production blocker).
+- Frozen manifests omitted the top-level `needsCrawl`/`crawlPageCount` parse
+  results, so a single-URL audit resumed without discovery and scanned only the
+  seed URL. Now frozen, with inference from `crawlBaseUrl`.
+- One issue can have only one unfinished audit. Manual requests and new
+  occurrences resume it instead of creating a twin. Capacity is computed from
+  **all active leases** (global and per-origin), not just the current matrix.
+- Recovery exhaustion now counts **failed attempts only**, never wall-clock
+  time. A long GitHub outage cannot permanently exhaust an audit.
+  `recoveryWindowHours` now gives overdue work scheduling priority.
+- Checkpoint appends repair a torn final record before writing; a valid record
+  without a newline is normalized; middle corruption is reported and the
+  verified prefix is rewritten.
+- Worker `finalize` uses a revision guard and re-reads/revalidates on conflict
+  instead of retrying stale state.
+- Post-scan phase diagnostics (`scanner/scan-diagnostics.mjs`) record phase,
+  duration, memory and handle types every minute and on SIGTERM. No environment
+  variables or page content are written.
+
+**Not fixed / not implemented:** the precise historical hang was not
+reproduced. Replaying the 49-URL 2026-11-22 evidence through the current report
+stages took ~170 ms of computation plus file writes; see
+[SCHEDULING-ARCHITECTURE.md](./SCHEDULING-ARCHITECTURE.md#11-post-scan-replay-2026-12-10).
+Remote checkpoint acknowledgement, engine-level retries, real batches and the
+public dashboard remain Stage B–D.
+
 ## What changed
 
 ### New modules

@@ -1,7 +1,10 @@
 # Scheduling architecture: deadline-aware, recoverable audits
 
-**Status:** merged as PR #480 (squash `dba5aa95`); not yet exercised by a real
-scheduled deployment. Operational claims are labelled as such.
+**Status:** merged as PR #480 (squash `dba5aa95`); the first production run
+under the new scheduler failed because the scan job was never created
+(`max-parallel` received a string). The fix and the Stage A hardening are in
+PR #483. No successful production scan has been recorded yet. Operational
+claims are labelled as such.
 **Scope:** the timed-issue workflow (`WEEKLY:`, `MONTHLY:`, `QUARTERLY:`,
 `MONDAY:` … `SUNDAY:`), the code that plans it, and the state it keeps.
 **Not changed:** the scanning engines, ACT mappings, deduplication, report
@@ -59,6 +62,48 @@ Not verified, and therefore not claimed:
   it does not by itself distinguish OOM from an external kill. The timing of the
   2026-12-09 kill matches the wrapper exactly, which is stronger evidence than
   the code alone.
+
+### 1.1 Post-scan replay (2026-12-10)
+
+The issue #401 report from 2026-11-22 (49 URLs, 3.6 MB `report.json`, 1.3 MB
+accessibility context, 2 MB observations) was replayed through the current
+report stages on a developer machine:
+
+| Stage | Time |
+| --- | --- |
+| `toMarkdownReport` | 62 ms (722 KB) |
+| `generateInteractiveHtml` | 65 ms (2.3 MB) |
+| `buildPatternInventory` | 23 ms |
+| `buildAccessibilityContext` | 10 ms |
+| `buildObservationArtifact` | 4 ms |
+| `correlateObservations`, `buildActCoverage` | < 1 ms |
+| `buildAssessmentCoverage` | 4 ms |
+| `redactStringsDeep` on observations | < 1 ms |
+| `buildReportProfile` (compact) | 7 ms |
+
+This is evidence that the historical hang is **not reproduced** by the current
+report code on that evidence. It does not prove the historical stage: the
+2026-12-06/07 code predates the report redesign, and the 2026-12-09 run's
+in-memory result set is not retained. The last historical log is
+`Successfully scanned`, and the first log that follows in that commit is
+`[history]`, so the hang was between summary construction and the history
+comparison. The new phase markers and the diagnostics file now record that
+region stage by stage.
+
+### 1.2 Production run of the merged scheduler (2026-12-10)
+
+The first `workflow_dispatch` of the merged workflow
+([run 48658576640](https://github.com/mgifford/open-scans/actions/runs/48658576640))
+created a manual audit for issue #401, persisted and pushed its manifest with a
+lease, and then **the scan job was never created**. The run failed with only the
+`Plan due audits` job present.
+
+A controlled probe isolated the cause: a `needs` output is a string, so
+`max-parallel: ${{ needs.prepare.outputs.max_workers || 2 }}` is invalid and
+GitHub drops the job at creation time. `max-parallel: 1` and
+`fromJSON(needs.prepare.outputs.max_workers)` both work. The fix uses
+`fromJSON`, and a structural test rejects the string form. This is exactly the
+class of defect that only a real Actions run exposes.
 
 ## 2. Architecture assessment
 
@@ -195,21 +240,42 @@ not before the issue's creation day:
 - A closed issue stops new audits; an unfinished audit on a closed issue is
   still resumed so its evidence is not discarded.
 - Retrying stops when `execution.failures >= execution.maxAttempts`
-  (`maxRetries + 1`), or when the recovery window (measured from the latest of
-  deadline, creation and last attempt) has passed.
-- A cancelled runner consumes an attempt but **not** a failure: the work is
-  recovered, not retried. This is why a GitHub outage does not burn every
-  audit's budget.
-- After the budget is exhausted the audit stays visible as overdue; a manual
-  dispatch can start a fresh evaluation.
+  (`maxRetries + 1`). Wall-clock time is **not** a cutoff: an infrastructure
+  outage longer than `scheduler.recoveryWindowHours` must not make an audit
+  permanently unrecoverable.
+- A reservation (`execution.attempts`) and a failure are different counters.
+  A cancelled runner, a delayed dispatcher, an unallocated runner or a replaced
+  pending workflow consumes a reservation but **not** a failure, because no
+  evaluation failed. Only a worker that ran and did not reach complete,
+  published coverage increments `execution.failures`.
+- `scheduler.recoveryWindowHours` reserves capacity for overdue audits: an audit
+  past its deadline but inside the window is ordered ahead of work that is merely
+  approaching its deadline. It does not close recovery after the window.
+- After the failure budget is exhausted the audit stays visible as overdue; a
+  manual dispatch resumes it only if it is not terminal. There is no automatic
+  infinite retry loop.
 
-### 3.3 Fairness
+### 3.3 Fairness and capacity
 
-The dispatcher orders work manual-first, then by deadline, then by scheduled
-time, and then round-robins across origins with
-`scheduler.maxConcurrentWorkersPerOrigin` (default 1). One website cannot take
-every slot in a dispatch. Fairness state is recomputed from manifests each hour,
-so it survives a lost dispatcher run.
+The dispatcher orders work manual-first, then overdue work inside its recovery
+window, then by deadline, then by scheduled time, and round-robins across
+origins with `scheduler.maxConcurrentWorkersPerOrigin` (default 1).
+
+Capacity is computed from **all active leases**, not just the current matrix:
+`available = scheduler.maxConcurrentWorkers - active leases`. A matrix
+`max-parallel` only limits one dispatch; without this calculation two hourly
+dispatches could each start two workers and exceed the global limit. Per-origin
+counts come from active leases too, so two projects on the same GitHub Pages
+origin cannot be scanned concurrently by default.
+
+An issue has at most **one unfinished audit**. A manual request, a new
+occurrence, or a retry resumes that audit rather than creating a twin, unless
+it is complete or its failure budget is exhausted. This prevents the
+2026-12-10 pattern where a failed manual dispatch reserved a lease and the next
+dispatch could have created a second audit for the same issue.
+
+Fairness state is recomputed from manifests each hour, so it survives a lost
+dispatcher run.
 
 ---
 
@@ -253,7 +319,11 @@ so state-only commits do not deploy.
    dispatched audit).
 2. **Scan** runs `run-scan.mjs` with a 90-minute scanner budget, a 10-minute
    write buffer and a 95-minute hard wrapper. Each completed URL is appended to
-   `checkpoints/results.ndjson` and fsynced immediately.
+   `checkpoints/results.ndjson` and fsynced immediately. Before every append the
+   last record boundary is verified: a valid final record without a newline is
+   normalized, a torn final record is truncated, and corruption before the final
+   record is reported and the verified prefix is rewritten. A new record is
+   never concatenated with a damaged one.
 3. **SIGTERM/SIGINT** stops acquiring new URLs, then lets the run publish what
    it has. SIGKILL cannot be handled; the checkpoint is already on disk.
 4. **Publish** runs only when the scan step did not succeed and a checkpoint
@@ -265,6 +335,14 @@ so state-only commits do not deploy.
    pending URL evaluations and publication state, and releases the lease.
 7. **Commit** pushes reports and audit state with pull-with-rebase retries.
 8. **Comment** updates the single marker comment.
+
+The report phase writes a low-overhead diagnostic to
+`checkpoints`' sibling `.scan-output/diagnostics/progress.ndjson`: current phase,
+phase duration, memory, active handle count and handle constructor names. It is
+fsynced once per minute and on SIGTERM, and contains no environment variables,
+page content or credentials. The scanner also logs a phase marker before and
+after summary construction, Markdown/HTML generation, writes, the stdout
+summary and browser cleanup, so a future post-scan hang identifies its stage.
 
 Coverage and publication are independent: complete coverage with an unpublished
 report keeps the audit queued and retries publication from the checkpoint
@@ -482,10 +560,11 @@ Migration and rollback:
    GitHub API outage skips that hour (the next hour reconciles).
 4. A commit-based state store serialises on `main`. Extreme push contention
    would surface as failed dispatcher pushes, not as duplicate work.
-5. The 6-hour default recovery window is measured from the last activity, not
-   from the deadline alone; a long outage that stops all dispatches for more
-   than six hours after the last attempt leaves the audit exhausted and visible
-   for manual dispatch.
+5. Recovery is bounded by the failure budget, not by time. An audit with
+   failures left stays eligible after an arbitrarily long infrastructure
+   outage; `scheduler.recoveryWindowHours` only gives overdue work scheduling
+   priority. An audit that exhausted its *failure* budget stays visible but is
+   not retried automatically.
 6. For `ALL`-engine audits, per-engine completeness is not tracked separately;
    coverage is URL-level. The existing engine-execution artifacts still report
    engine failures per run.
@@ -494,3 +573,19 @@ Migration and rollback:
    results for URLs that are no longer discovered stay in the checkpoint but are
    not included in the regenerated report. The audit stays partial and visible;
    the evidence is not deleted.
+8. Remote checkpoint acknowledgement is **not** implemented. The local
+   checkpoint survives a scanner process kill, and `finalize` writes a compressed
+   checkpoint into `audit-state/`, but a hard runner cancellation between
+   finalizations can lose the current attempt's results. Stage B.
+9. Git is the coordination layer between jobs. Local revision guards and lease
+   checks prevent stale writes, but two successful pushes to the same manifest
+   are settled by rebase/retry, not by a distributed compare-and-swap. A failed
+   push leaves the previous attempt's state and the run is red. Stage A residual.
+10. Engine-level evaluation identity and retries are **not** implemented.
+    Coverage is URL-level; one failed engine marks that URL as failed and the
+    whole URL is rescanned. Stage C.
+11. Logical batches (`batch.*` settings) are validated but not used for
+    scheduling. One audit is one worker job. Stage C.
+12. The public scheduling dashboard, reliability metrics and resource
+    measurements are not implemented. The Actions job summary is the current
+    operational view. Stage D.
