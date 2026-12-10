@@ -1,11 +1,12 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-10
-**Open Scans checkpoint:** `dba5aa95` on `main` — resilient scheduling merged as
-PR #480 (squash). There is no operational evidence for the 24-hour target yet;
-the first hourly dispatcher run under the new workflow is still pending. See
-`docs/RELIABILITY-HANDOVER.md`.
-**Previous checkpoint:** `bda662dc` on `main` (PRs #439–#479 merged). The
+**Open Scans checkpoint:** `c4642e2d` on `main` (Stage A merged as PR #483);
+the lease guard, replay tooling and verification docs are in follow-up PR #484.
+There is one successful controlled run, but no multi-week evidence for the
+24-hour objective yet. See `docs/RELIABILITY-HANDOVER.md`.
+**Previous checkpoint:** `3fadcf1b` on `main` (PR #481 merged); before that
+`dba5aa95` (PR #480). The
 display preference merged as #475, the FPC-attribution correction as #476, and
 the lessons record as #477.
 Phase 3a–3c are
@@ -27,7 +28,8 @@ schemas or tests.
 
 ### 2026-12-10 (Stage A): production blocker and recovery hardening
 
-- PR #483 (open). The first production dispatch of the merged scheduler
+- PR #483 (merged as `c4642e2d`; follow-up #484 carries the lease guard,
+  replay script and this evidence). The first production dispatch of the merged scheduler
   ([run 48658576640](https://github.com/mgifford/open-scans/actions/runs/48658576640))
   created and pushed the #401 manual audit, then **never created the scan
   job**. A probe showed `max-parallel` must be a number:
@@ -43,9 +45,14 @@ schemas or tests.
 - Tests: full suite 1351 pass / 1 skip / 0 fail; workflow test rejects the
   string `max-parallel`. The historical hang was not reproduced: the 2026-11-22
   report data replays through the current report stages in ~170 ms.
-- Not verified: no successful production scan yet; the Stage A branch run is the
-  next step. Remote checkpoints, engine-level retries, batches and dashboard
-  remain Stage B–D.
+- Operationally verified on a throwaway branch: run 48661678166 completed
+  issue #401 end-to-end in 35m24s — 50/50 URL evaluations, coverage complete,
+  publication complete, lease released; discovery excluded 44 root/sibling
+  URLs; a second dispatch during the scan was skipped as `lease-active` with
+  capacity 1/2. The throwaway report/state and its issue comment were removed
+  afterwards.
+- Remote checkpoints, engine-level retries, real batches and the public
+  dashboard remain Stage B–D.
 - Docs: `docs/SCHEDULING-ARCHITECTURE.md` §1.1, §1.2, §3.2, §3.3, §12;
   `docs/RELIABILITY-HANDOVER.md` Stage A.
 

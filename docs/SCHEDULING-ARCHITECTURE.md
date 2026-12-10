@@ -1,10 +1,11 @@
 # Scheduling architecture: deadline-aware, recoverable audits
 
-**Status:** merged as PR #480 (squash `dba5aa95`); the first production run
-under the new scheduler failed because the scan job was never created
-(`max-parallel` received a string). The fix and the Stage A hardening are in
-PR #483. No successful production scan has been recorded yet. Operational
-claims are labelled as such.
+**Status:** merged as PR #480 (squash `dba5aa95`) and Stage A as PR #483
+(squash `c4642e2d`); the lease guard, replay tooling and verification evidence
+are in follow-up PR #484. The first production run under #480 failed because
+the scan job was never created (`max-parallel` received a string); the fixed
+scheduler completed a controlled audit end to end. There is one successful run,
+not yet a multi-week series. Operational claims are labelled as such.
 **Scope:** the timed-issue workflow (`WEEKLY:`, `MONTHLY:`, `QUARTERLY:`,
 `MONDAY:` … `SUNDAY:`), the code that plans it, and the state it keeps.
 **Not changed:** the scanning engines, ACT mappings, deduplication, report
@@ -81,6 +82,12 @@ report stages on a developer machine:
 | `redactStringsDeep` on observations | < 1 ms |
 | `buildReportProfile` (compact) | 7 ms |
 
+Reproduce with:
+
+```bash
+node scripts/replay-report-stages.mjs reports/issues/issue-401/2026-11-22T06-58-06-833Z/report.json
+```
+
 This is evidence that the historical hang is **not reproduced** by the current
 report code on that evidence. It does not prove the historical stage: the
 2026-12-06/07 code predates the report redesign, and the 2026-12-09 run's
@@ -104,6 +111,43 @@ GitHub drops the job at creation time. `max-parallel: 1` and
 `fromJSON(needs.prepare.outputs.max_workers)` both work. The fix uses
 `fromJSON`, and a structural test rejects the string form. This is exactly the
 class of defect that only a real Actions run exposes.
+
+### 1.3 Stage A verification run (2026-12-10)
+
+After the fix, a controlled run on a throwaway branch
+([run 48661678166](https://github.com/mgifford/open-scans/actions/runs/48661678166))
+completed the full path for issue #401:
+
+- `Plan due audits` created `manual-401-2026-12-10T22:23:08.605Z`, froze
+  `browser: webkit`, `engines: all`, `needsCrawl: true` and the
+  `/record-a-goose-sighting/` prefix, then persisted and pushed the lease
+  **before** the worker job started.
+- The matrix job was created and ran (numeric `max-parallel` accepted).
+- The worker installed webkit, read the manifest, and logged
+  `Using frozen engines: all`, `Using resolved browser: webkit`,
+  `Using 1 frozen URL(s)`, and
+  `Scope: https://mgifford.github.io /record-a-goose-sighting/`.
+- Discovery excluded 44 root/sibling URLs (`https://mgifford.github.io/`,
+  `activity.html`, `contributions.html`, …) and scanned 50 in-scope URLs.
+- All 50 URL evaluations completed with 0 failed and 0 excluded; the audit is
+  `finished`, coverage `complete`, publication `complete`, lease `null`,
+  attempt 1, failures 0.
+- The whole worker job took 35m24s (22:23:15–22:58:39 UTC). Post-scan phases
+  were summary 513 ms, report generation 265 ms, run summary 2 ms and cleanup
+  393 ms. The report was 2.2 MB JSON / 3.1 MB HTML; the compressed checkpoint
+  was 119,531 bytes.
+- A second dispatch during the scan
+  ([run 48663038039](https://github.com/mgifford/open-scans/actions/runs/48663038039))
+  skipped #401 as `lease-active` with `capacity=1/2` and did not create a
+  duplicate audit or worker.
+- The issue comment was created with the marker and updated to the final
+  coverage; the marker comment from the throwaway branch was removed afterwards
+  because its Pages links are only valid on `main`.
+
+This is a single-audit verification, not yet evidence that the 24-hour objective
+is met across scheduled audits. It does establish that the scheduler, lease,
+frozen configuration, scope, worker, checkpoint, publication, comment and state
+commit work together under real GitHub Actions.
 
 ## 2. Architecture assessment
 
@@ -179,9 +223,11 @@ class of defect that only a real Actions run exposes.
 - **Git push contention** between the dispatcher and workers on `main`. Both use
   pull-with-rebase and bounded retries; a failed dispatcher push refuses to
   dispatch rather than starting workers that cannot see state.
-- **Lease TTL vs job ceiling**: the lease is 130 minutes and the job ceiling is
-  150. A job that overruns its own ceiling is cancelled by GitHub; the lease
-  expires and the next dispatcher recovers it.
+- **Lease TTL vs job ceiling**: `scheduler.leaseTtlMinutes` is 180 and the job
+  ceiling is 150, so a slow dependency or browser install cannot let an active
+  worker lose its reservation before GitHub cancels the job.
+  `OPEN_SCANS_LEASE_TTL_MINUTES` can override it; a value below the job ceiling
+  is not rejected by the scheduler, so keep the invariant.
 - **Clock assumptions**: all scheduling is UTC; GitHub cron is UTC. Local
   maintainers must not interpret deadlines in local time.
 - **First deployment**: the first hourly run may create one audit per timed
@@ -438,7 +484,7 @@ Documented environment overrides:
 | `OPEN_SCANS_MAX_JOBS_PER_DISPATCH` | `scheduler.maxJobsPerDispatch` |
 | `OPEN_SCANS_RECOVER_MISSED_AUDITS` | `scheduler.recoverMissedAudits` |
 
-`OPEN_SCANS_LEASE_TTL_MINUTES` (workflow only) sets the reservation lifetime.
+| `OPEN_SCANS_LEASE_TTL_MINUTES` | `scheduler.leaseTtlMinutes` (default 180; must exceed the worker job ceiling) |
 
 The scanner's own runtime limits remain in `scanner/scan-policy.mjs` and its
 existing `TOTAL_SCAN_TIMEOUT_MS` / `TOTAL_SCAN_TIMEOUT_BUFFER_MS` /

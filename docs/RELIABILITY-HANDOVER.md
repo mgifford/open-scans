@@ -15,13 +15,19 @@ verified from what was not.
 
 ## Stage A (2026-12-10): production blocker and recovery hardening
 
-**PR:** #483 (open). **Operational status:** the first production dispatch of
-#480 failed before any worker ran; the cause is fixed here. No successful
-production scan yet.
+**PR:** #483, merged as `c4642e2d`. The lease guard, replay script and
+verification evidence are in follow-up PR #484. **Operational status:** the
+first production dispatch of #480 failed before any worker ran; the cause is
+fixed and verified by a controlled run of the full workflow.
 
 **Production evidence.** [Run 48658576640](https://github.com/mgifford/open-scans/actions/runs/48658576640)
 created and pushed a manual audit for issue #401 with a lease, then the scan job
-was never created; the run failed with only `Plan due audits` present. A
+was never created; the run failed with only `Plan due audits` present. After the
+fix, [run 48661678166](https://github.com/mgifford/open-scans/actions/runs/48661678166)
+on a throwaway branch completed the audit: 50/50 URL evaluations, coverage
+complete, publication complete, lease released, 35m24s. A dispatch during that
+scan ([run 48663038039](https://github.com/mgifford/open-scans/actions/runs/48663038039))
+skipped it as `lease-active` with `capacity=1/2` and created no duplicate. A
 controlled probe showed that `max-parallel` with a string `needs` output is
 rejected at job-creation time, while a literal or
 `fromJSON(needs.prepare.outputs.max_workers)` works. The workflow now uses
@@ -131,33 +137,45 @@ added.
 
 ## Tests performed
 
-To be filled from the final run; the table records the command and the real
-result, not an expectation.
+The table records the command and the real result, not an expectation.
 
 | Command | Result |
 | --- | --- |
 | `npm run lint` | PASS |
-| `npm test` | 1337 pass, 1 skip, 0 fail (exit 0), with `PUPPETEER_EXECUTABLE_PATH` pointing at the installed Playwright Chromium, as the scheduled workflow does. Without that variable the pre-existing `run-scan-output` test fails because `accessibility-checker` cannot find its Puppeteer browser; the report is still written and the failure is in cleanup. |
+| `npm test` | 1353 pass, 1 skip, 0 fail (exit 0), with `PUPPETEER_EXECUTABLE_PATH` pointing at the installed Playwright Chromium, as the scheduled workflow does. Without that variable the pre-existing `run-scan-output` test fails because `accessibility-checker` cannot find its Puppeteer browser; the report is still written and the failure is in cleanup. |
 | `node --test tests/unit/scope.test.mjs` | 14 pass |
 | `node --test tests/unit/scheduler-config.test.mjs` | 10 pass |
-| `node --test tests/unit/scheduled-audit.test.mjs` | 30 pass |
-| `node --test tests/unit/audit-state-store.test.mjs` | 15 pass |
-| `node --test tests/unit/scan-checkpoint.test.mjs` | 9 pass |
+| `node --test tests/unit/scheduled-audit.test.mjs` | 34 pass |
+| `node --test tests/unit/audit-state-store.test.mjs` | 16 pass |
+| `node --test tests/unit/scan-checkpoint.test.mjs` | 17 pass |
 | `node --test tests/unit/audit-comment.test.mjs` | 8 pass |
 | `node --test tests/unit/scheduling-health.test.mjs` | 4 pass |
 | `node --test tests/unit/audit-dispatch.test.mjs` | 7 pass |
+| `node --test tests/unit/scan-diagnostics.test.mjs` | 2 pass |
 | YAML parse of `.github/workflows/scheduled-scan-queue.yml` | PASS (PyYAML) |
 | PR #480 CI (Lint and unit tests, bdd-acceptance, AccessLint) | PASS (3m37s / 2m34s / review) |
+| PR #483 CI (Lint and unit tests, bdd-acceptance, AccessLint) | PASS (3m27s / 2m14s / review) |
+| Replay of the 2026-11-22 issue #401 report | PASS, 172 ms total (`node scripts/replay-report-stages.mjs …`) |
+| Controlled production run 48661678166 | PASS: 50/50 URL evaluations, coverage complete, publication complete, 35m24s |
+| Overlapping dispatch 48663038039 | PASS: `lease-active`, `capacity=1/2`, no duplicate audit or worker |
 
 ## Tests not performed
 
-- No real GitHub Actions run of the new workflow. The matrix expression
-  `max-parallel: ${{ needs.prepare.outputs.max_workers }}`, job-level
-  concurrency with a matrix group, and the comment pagination are
-  structurally checked but not exercised by GitHub.
-- No end-to-end scan of issue #401 or any live site under the new workflow.
-- No interruption test with a real SIGKILL mid-scan; checkpoint durability is
-  tested at module level, and the workflow wiring is inspected, not executed.
+- No multi-week operational series; the 24-hour completion objective is not
+  demonstrated. There is one successful controlled run.
+- No hard runner-cancellation test with remote checkpoint acknowledgement.
+  Checkpoint durability after a scanner kill is tested at module level; remote
+  acknowledgement is Stage B.
+- No engine-level retry test (one engine failing while others succeed); coverage
+  is still URL-level. Stage C.
+- No bounded-batch scheduling test; one audit is one worker job. Stage C.
+- No concurrent-Git-clone integration test for two workers finalizing the same
+  manifest.
+- No screen-reader, forced-colours or cross-browser check of the new issue
+  comment/job summary; they are Markdown tables with text statuses.
+- The exact historical post-scan hang was not reproduced. Current-code replay
+  and the 2026-12-10 production run both complete the post-scan stage in about
+  a second.
 - No browser, screen-reader or forced-colours run of the new issue comment or
   job summary. They are Markdown tables and text; that is not a substitute for
   an assistive-technology check.

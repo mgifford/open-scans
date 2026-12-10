@@ -38,7 +38,7 @@ import {
 import { DEFAULT_SCAN_POLICY } from "./scan-policy.mjs";
 import { renderSchedulingHealthMarkdown } from "./scheduling-health.mjs";
 
-const DEFAULT_LEASE_TTL_MINUTES = 130;
+const DEFAULT_LEASE_TTL_MINUTES = 180;
 
 function parseArgs(argv) {
   const args = { issues: null, state: "audit-state", config: null, manualIssue: null, plan: ".tmp/audit-plan.json" };
@@ -156,7 +156,11 @@ export function planAndReserve({
       manifest = store.createIfAbsent(manifest).manifest;
     }
 
-    const ttlMinutes = Number(process.env.OPEN_SCANS_LEASE_TTL_MINUTES ?? DEFAULT_LEASE_TTL_MINUTES);
+    const ttlMinutes = Number(
+      process.env.OPEN_SCANS_LEASE_TTL_MINUTES ??
+      config.scheduler.leaseTtlMinutes ??
+      DEFAULT_LEASE_TTL_MINUTES
+    );
     let reservedManifest;
     try {
       reservedManifest = store.reserve(item.auditId, {
