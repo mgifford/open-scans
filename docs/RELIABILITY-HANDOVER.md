@@ -1,7 +1,10 @@
 # Resilient scheduling: handover
 
+**Status:** merged as [PR #480](https://github.com/mgifford/open-scans/pull/480)
+(squash commit `dba5aa95` on `main`), 2026-12-10. Not yet exercised by a
+scheduled deployment.
 **Branch:** `feat/resilient-scheduling` (based on `origin/main` at `96d1a29b`,
-rebased onto `bda662dc`); pull request #480.
+rebased onto `bda662dc`); the remote branch is gone after the squash merge.
 **Date:** 2026-12-10.
 **Architecture and evidence:** [SCHEDULING-ARCHITECTURE.md](./SCHEDULING-ARCHITECTURE.md).
 
@@ -174,9 +177,11 @@ rescans checkpointed URLs, and publication can run in a second process.
 
 ## Recommended next steps
 
-1. Open the PR, run the workflow once with `workflow_dispatch` on a single
-   issue, and inspect: the manifest, the lease, the checkpoint, the comment, and
-   the job summary.
+1. Watch the first hourly dispatcher run on `main` (or dispatch one issue with
+   `workflow_dispatch`) and inspect: the manifest, the lease, the checkpoint,
+   the comment, and the job summary. The first run may dispatch up to
+   `scheduler.maxJobsPerDispatch` audits, one per timed issue with no audit for
+   its most recent occurrence.
 2. Profile the report generator with the issue #401 checkpoint; bound or stream
    the expensive stage.
 3. Add a metrics script that aggregates `audit-state/` (completion time,

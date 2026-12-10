@@ -1,6 +1,6 @@
 # Scheduling architecture: deadline-aware, recoverable audits
 
-**Status:** implemented in this change set; not yet exercised by a real
+**Status:** merged as PR #480 (squash `dba5aa95`); not yet exercised by a real
 scheduled deployment. Operational claims are labelled as such.
 **Scope:** the timed-issue workflow (`WEEKLY:`, `MONTHLY:`, `QUARTERLY:`,
 `MONDAY:` … `SUNDAY:`), the code that plans it, and the state it keeps.
