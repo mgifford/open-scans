@@ -37,6 +37,8 @@ export function resolveScanArgs(argv = process.argv.slice(2), env = process.env)
   const warnings = [];
   let assistedFlag = false;
   let fullEvidenceFlag = false;
+  let resumeFlag = false;
+  let auditManifestPath = null;
 
   for (const raw of argv ?? []) {
     const value = String(raw);
@@ -44,6 +46,14 @@ export function resolveScanArgs(argv = process.argv.slice(2), env = process.env)
       assistedFlag = true;
     } else if (value === "--full-evidence") {
       fullEvidenceFlag = true;
+    } else if (value === "--resume") {
+      resumeFlag = true;
+    } else if (value.startsWith("--audit-manifest=")) {
+      auditManifestPath = value.slice("--audit-manifest=".length);
+      if (!auditManifestPath) {
+        warnings.push("--audit-manifest= needs a path; the flag was ignored");
+        auditManifestPath = null;
+      }
     } else if (value.startsWith("--")) {
       warnings.push(`Unknown flag ignored: ${value}`);
     } else {
@@ -63,6 +73,8 @@ export function resolveScanArgs(argv = process.argv.slice(2), env = process.env)
     assistedSource: assistedFlag ? "flag" : assistedEnv ? "env" : null,
     fullEvidence: fullEvidenceFlag || fullEvidenceEnv,
     fullEvidenceSource: fullEvidenceFlag ? "flag" : fullEvidenceEnv ? "env" : null,
+    resume: resumeFlag,
+    auditManifestPath,
     warnings
   };
 }

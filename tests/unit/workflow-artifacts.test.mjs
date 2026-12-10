@@ -28,18 +28,15 @@ test("ACT laboratory summarises from report.json, not run-scan stdout", () => {
 });
 
 test("browser installs follow the scanner parser, not a duplicate regex", () => {
-  for (const relative of [
-    "../../.github/workflows/scan-request.yml",
-    "../../.github/workflows/scheduled-scan-queue.yml"
-  ]) {
-    const workflow = readFileSync(new URL(relative, import.meta.url), "utf8");
-    assert.match(workflow, /browsersToInstall/, `${relative} must use the shared browser helper`);
-    assert.doesNotMatch(
-      workflow,
-      /const bodyMatch = body\.match/,
-      `${relative} must not guess the browser with an inline regex`
-    );
-  }
+  const request = readFileSync(new URL("../../.github/workflows/scan-request.yml", import.meta.url), "utf8");
+  assert.match(request, /browsersToInstall/, "scan-request must use the shared browser helper");
+  assert.doesNotMatch(request, /const bodyMatch = body\.match/, "no inline browser guessing");
+
+  // The scheduled worker does not re-parse the issue for a browser: it installs
+  // the browser frozen into the audit manifest by the dispatcher.
+  const scheduled = readFileSync(new URL("../../.github/workflows/scheduled-scan-queue.yml", import.meta.url), "utf8");
+  assert.match(scheduled, /RESOLVED_BROWSER: \$\{\{ matrix\.audit\.resolvedBrowser \}\}/);
+  assert.match(scheduled, /npx playwright install --with-deps "\$RESOLVED_BROWSER"/);
 });
 
 test("lazy browser installs are time-bounded", () => {
@@ -51,20 +48,30 @@ test("lazy browser installs are time-bounded", () => {
   );
 });
 
-test("the scheduled queue runs one time-bounded job per due issue", () => {
+test("the scheduler dispatches bounded, recoverable worker jobs hourly", () => {
   const workflow = readFileSync(new URL("../../.github/workflows/scheduled-scan-queue.yml", import.meta.url), "utf8");
+  assert.match(workflow, /cron: "15 \* \* \* \*"/, "the dispatcher must run hourly");
   assert.match(workflow, /issue_number:/, "manual dispatch must accept an issue number");
-  assert.match(workflow, /selectDueIssues/, "due-issue selection must use the tested module");
-  assert.match(workflow, /strategy:/, "due issues must run as a matrix");
-  assert.match(workflow, /matrix:\s*\n\s*issue: \$\{\{ fromJson\(needs\.prepare\.outputs\.matrix\) \}\}/);
-  assert.match(workflow, /max-parallel: 1/, "matrix jobs must not race their commits");
-  assert.match(workflow, /fail-fast: false/, "one failed issue must not skip the rest");
-  assert.match(workflow, /timeout-minutes: 150/, "each issue job needs its own ceiling");
+  assert.match(workflow, /node scanner\/plan-audits\.mjs/, "due-issue selection must use the tested planner");
+  assert.match(workflow, /group: open-scans-dispatcher/, "dispatchers must serialise against each other");
+  assert.doesNotMatch(workflow, /^concurrency:/m, "a workflow-level group would let a long scan block dispatch");
+  assert.match(workflow, /strategy:/, "due audits must run as a matrix");
+  assert.match(workflow, /matrix:\s*\n\s*audit: \$\{\{ fromJson\(needs\.prepare\.outputs\.matrix\) \}\}/);
+  assert.match(workflow, /group: open-scans-audit-\$\{\{ matrix\.audit\.auditId \}\}/, "one worker per audit");
+  assert.match(workflow, /fail-fast: false/, "one failed audit must not skip the rest");
+  assert.match(workflow, /timeout-minutes: 150/, "each audit job needs its own ceiling");
   assert.match(
     workflow,
-    /timeout --signal=TERM --kill-after=30s 130m node scanner\/run-scan\.mjs/,
-    "the scan invocation needs a hard wrapper"
+    /timeout --signal=TERM --kill-after=45s 95m/,
+    "the scan invocation needs a hard wrapper below the job ceiling"
   );
+  assert.match(workflow, /--resume/, "an interrupted scan must resume from checkpoints");
+  assert.match(workflow, /actions\/upload-artifact@v4/, "evidence must be uploaded even when the scan fails");
+  assert.match(workflow, /renderAuditStatusComment/, "the issue comment body comes from the tested renderer");
+  assert.match(workflow, /updateComment/, "an existing audit comment must be updated in place");
+  assert.match(workflow, /listComments/, "the marker search must paginate existing comments");
+  assert.match(workflow, /scanner\/audit-worker\.mjs prepare/);
+  assert.match(workflow, /scanner\/audit-worker\.mjs finalize/);
 });
 
 

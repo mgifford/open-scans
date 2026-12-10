@@ -1,0 +1,187 @@
+# Resilient scheduling: handover
+
+**Branch:** `feat/resilient-scheduling` (based on `origin/main` at `96d1a29b`).
+**Date:** 2026-12-10.
+**Architecture and evidence:** [SCHEDULING-ARCHITECTURE.md](./SCHEDULING-ARCHITECTURE.md).
+
+This is a handover for a reviewer, not a release note. It separates what was
+verified from what was not.
+
+---
+
+## What changed
+
+### New modules
+
+| File | Purpose |
+| --- | --- |
+| `scanner/scheduler-config.mjs` | Central config, full validation, documented env overrides, cross-check with scan policy |
+| `scanner/scheduled-audit.mjs` | Occurrence/deadline math, audit identity, recovery and retry policy, fairness ordering, status dimensions |
+| `scanner/audit-state-store.mjs` | Durable manifests, atomic writes, revision guard, leases, pruning |
+| `scanner/scan-checkpoint.mjs` | Per-URL checkpoint append/read, torn-tail tolerance, issue/audit matching |
+| `scanner/scope.mjs` | Origin + path-prefix scope, encoded-path rejection, multi-origin support |
+| `scanner/plan-audits.mjs` | Hourly dispatcher CLI: plan, create, reserve, write matrix and job summary |
+| `scanner/audit-worker.mjs` | Worker `prepare`/`finalize`: lease check, checkpoint restore, coverage, publication state |
+| `scanner/audit-comment.mjs` | One marker-identified issue status comment |
+| `scanner/scheduling-health.mjs` | Accessible Markdown health summary for the Actions job summary |
+| `scheduler.config.json` | Default settings, validated at startup |
+
+### Modified
+
+| File | Change |
+| --- | --- |
+| `.github/workflows/scheduled-scan-queue.yml` | Hourly lightweight dispatcher + bounded worker jobs; job-level concurrency; frozen audit manifest; checkpoint resume; publish-even-on-failure; state commit; single issue comment; artifact upload; resolved-browser install |
+| `scanner/run-scan.mjs` | `--audit-manifest=` and `--resume`; per-URL fsynced checkpoints; SIGTERM/SIGINT stop new URLs; reused-evaluation counts in summary/meta; frozen URLs and scope |
+| `scanner/assessment/collectors/capture.mjs` | Recognises the two new scan flags |
+| `scanner/crawl-urls.mjs` | Project sitemap first; scope filtering for sitemap, robots and breadth-first links |
+| `scanner/select-due-issues.mjs` | Exports the shared weekday map; still the canonical timed-prefix parser |
+| `package.json` | Lint includes the new modules |
+| `tests/unit/workflow-artifacts.test.mjs` | Asserts the new scheduler contract instead of the old daily matrix |
+
+### Added tests
+
+`scope`, `scheduler-config`, `scheduled-audit`, `audit-state-store`,
+`scan-checkpoint`, `audit-comment`, `scheduling-health`, and an integration
+test (`audit-dispatch`) that drives the dispatcher and the worker CLI.
+
+---
+
+## Why
+
+Issue #401 produced no report on three occasions. The verified sequence was:
+scanning finished, then the process produced no output for 5–6 hours and was
+cancelled or killed. The old scheduler also selected work by "is it due today",
+so a missed Sunday was never recovered, and the crawler only filtered by origin,
+so a sibling GitHub Pages project was scanned. Details and log evidence are in
+[SCHEDULING-ARCHITECTURE.md](./SCHEDULING-ARCHITECTURE.md#1-what-the-historical-failure-actually-was).
+
+---
+
+## Existing functionality reused
+
+- Issue parsing, URL validation/SSRF checks, crawler, all engines, correlation,
+  ACT coverage, assessment coverage, report schemas, report paths, trends,
+  `reports.html`, issue forms, commit/push retry and Pages deployment.
+- No second result schema, report generator, scanner, queue service, database or
+  hosting dependency.
+
+## Removed or consolidated
+
+- Daily "due today" selection as the scheduling mechanism (the module remains as
+  the prefix parser and for its tests).
+- Per-run issue comments from the scheduled workflow: one status comment per
+  audit now.
+- Workflow-level concurrency for this workflow: job-level dispatcher and
+  per-audit groups, because a workflow group lets a long scan block dispatch.
+- Per-issue browser discovery in the scheduled workflow: the dispatcher freezes
+  the resolved browser and the worker installs exactly that browser.
+
+## New dependencies
+
+None. Node built-ins (`crypto`, `zlib`, `fs`, `path`) are used; no package was
+added.
+
+---
+
+## Tests performed
+
+To be filled from the final run; the table records the command and the real
+result, not an expectation.
+
+| Command | Result |
+| --- | --- |
+| `npm run lint` | PASS |
+| `npm test` | 1337 pass, 1 skip, 0 fail (exit 0), with `PUPPETEER_EXECUTABLE_PATH` pointing at the installed Playwright Chromium, as the scheduled workflow does. Without that variable the pre-existing `run-scan-output` test fails because `accessibility-checker` cannot find its Puppeteer browser; the report is still written and the failure is in cleanup. |
+| `node --test tests/unit/scope.test.mjs` | 14 pass |
+| `node --test tests/unit/scheduler-config.test.mjs` | 10 pass |
+| `node --test tests/unit/scheduled-audit.test.mjs` | 30 pass |
+| `node --test tests/unit/audit-state-store.test.mjs` | 15 pass |
+| `node --test tests/unit/scan-checkpoint.test.mjs` | 9 pass |
+| `node --test tests/unit/audit-comment.test.mjs` | 8 pass |
+| `node --test tests/unit/scheduling-health.test.mjs` | 4 pass |
+| `node --test tests/unit/audit-dispatch.test.mjs` | 7 pass |
+| YAML parse of `.github/workflows/scheduled-scan-queue.yml` | PASS (PyYAML) |
+
+## Tests not performed
+
+- No real GitHub Actions run of the new workflow. The matrix expression
+  `max-parallel: ${{ needs.prepare.outputs.max_workers }}`, job-level
+  concurrency with a matrix group, and the comment pagination are
+  structurally checked but not exercised by GitHub.
+- No end-to-end scan of issue #401 or any live site under the new workflow.
+- No interruption test with a real SIGKILL mid-scan; checkpoint durability is
+  tested at module level, and the workflow wiring is inspected, not executed.
+- No browser, screen-reader or forced-colours run of the new issue comment or
+  job summary. They are Markdown tables and text; that is not a substitute for
+  an assistive-technology check.
+- No measurement of runner minutes, browser launches, storage growth or
+  completion time. The 24-hour objective is not claimed.
+- The post-scan hang was not reproduced, so the report generator was not
+  profiled or fixed.
+
+---
+
+## Remaining risks (highest first)
+
+1. **Report generation can still hang.** It is now bounded and retried, and the
+   evidence survives, but a deterministic hang means no report within the
+   attempt budget. Profile `generateInteractiveHtml` for ALL-engine scans.
+2. **Untested Actions semantics.** If `max-parallel` does not accept a `needs`
+   output, the scan job fails to start. Fallback: hard-code `2` and document the
+   config coupling. Verify on a branch run before merging.
+3. **Push contention on `main`.** Dispatcher and workers all commit. Retries are
+   bounded; a dispatcher push failure refuses to dispatch (safe) but skips that
+   hour.
+4. **Checkpoint size.** One compressed file per audit. Large audits may add
+   several MB per attempt; prune runs only for terminal audits.
+5. **A failed push after finalize.** Finalize updates the manifest locally
+   before the commit step. If the report/state push then fails, the pushed
+   manifest still describes the previous attempt, so the next dispatch resumes
+   (possibly redoing unscanned work) and the run is red. The report link in the
+   local comment can be briefly unavailable. Rerun or let the next dispatch
+   recover.
+6. **Recovery-window semantics.** Six hours from the latest activity. A total
+   dispatch outage longer than that leaves an audit exhausted and visible for a
+   manual run, which is intentional but should be reviewed against operational
+   expectations.
+7. **Title/prefix changes.** A retitled issue changes future occurrences. The
+   already-created audit keeps its frozen scope and configuration. This is
+   documented, but a maintainer may still be surprised.
+8. **Publication without report URL.** A complete-coverage, unpublished audit
+   updates the issue comment with "Scanning complete, publication retry
+   pending"; there is no report link until publication succeeds.
+
+---
+
+## Measured performance
+
+None. No runner minutes, wall-clock completion, storage delta or resource
+comparison were measured. The only performance-relevant change that can be
+stated without measurement is structural: a cancelled attempt no longer
+rescans checkpointed URLs, and publication can run in a second process.
+
+## Unverified assumptions
+
+- That the post-scan hang is in report generation rather than somewhere else
+  after `Successfully scanned`.
+- That one 95-minute attempt is enough for the common audit size; large audits
+  are expected to need multiple attempts.
+- That committing state to `main` is acceptable at this repository's scale.
+- That GitHub evaluates `strategy.max-parallel` with `needs` outputs.
+- That the dispatcher's `gh issue list` plus state commit fits in 10 minutes.
+
+## Recommended next steps
+
+1. Open the PR, run the workflow once with `workflow_dispatch` on a single
+   issue, and inspect: the manifest, the lease, the checkpoint, the comment, and
+   the job summary.
+2. Profile the report generator with the issue #401 checkpoint; bound or stream
+   the expensive stage.
+3. Add a metrics script that aggregates `audit-state/` (completion time,
+   coverage at deadline, retries, reused evaluations) and publish it as a
+   versioned JSON/Markdown file.
+4. Exercise a deliberate cancellation: cancel the scan job mid-run, confirm the
+   lease expires, the next dispatch resumes, and the comment reflects partial
+   coverage.
+5. Only after several weeks of evidence, state whether the 24-hour target is
+   met.

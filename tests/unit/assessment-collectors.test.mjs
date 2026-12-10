@@ -590,6 +590,8 @@ test("resolveScanArgs keeps positional arguments and gates on flag or environmen
     assistedSource: null,
     fullEvidence: false,
     fullEvidenceSource: null,
+    resume: false,
+    auditManifestPath: null,
     warnings: []
   });
   assert.equal(resolveScanArgs(["event.json", "out", "--assisted"], {}).assisted, true);
@@ -603,6 +605,15 @@ test("resolveScanArgs keeps positional arguments and gates on flag or environmen
   assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_FULL_EVIDENCE: "1" }).fullEvidence, true);
   assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_FULL_EVIDENCE: "true" }).fullEvidenceSource, "env");
   assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_FULL_EVIDENCE: "0" }).fullEvidence, false);
+
+  const resumable = resolveScanArgs(
+    ["event.json", "out", "--resume", "--audit-manifest=.tmp/audit-state/manifest.json"],
+    {}
+  );
+  assert.equal(resumable.resume, true);
+  assert.equal(resumable.auditManifestPath, ".tmp/audit-state/manifest.json");
+  assert.deepEqual(resumable.warnings, []);
+  assert.equal(resolveScanArgs(["--audit-manifest="], {}).auditManifestPath, null);
 
   const withUnknown = resolveScanArgs(["--unknown", "event.json"], {});
   assert.equal(withUnknown.issueEventPath, "event.json");

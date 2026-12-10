@@ -1,4 +1,5 @@
 import { isNonWebDocument } from "./validate-targets.mjs";
+import { deriveScope, filterUrlsInScope, explainOutOfScope, isUrlInScope } from "./scope.mjs";
 
 const DEFAULT_CRAWL_TIMEOUT = 30000; // 30 seconds
 const DEFAULT_MAX_URLS = 50;
@@ -144,48 +145,59 @@ async function fetchOneSitemap(sitemapUrl, timeout) {
  * @returns {Promise<string[]>} Array of URLs found in the sitemap
  */
 export async function fetchSitemapUrls(baseUrl, timeout = DEFAULT_CRAWL_TIMEOUT) {
-  let origin;
+  let seed;
   try {
-    origin = new URL(baseUrl).origin;
+    seed = new URL(baseUrl);
   } catch {
     return [];
   }
-  const sitemapUrl = `${origin}/sitemap.xml`;
-  console.error(`[crawl] Fetching sitemap: ${sitemapUrl}`);
 
-  try {
-    const response = await fetch(sitemapUrl, {
-      headers: CRAWL_HEADERS,
-      signal: createTimeoutSignal(timeout)
-    });
+  // A GitHub Pages project site usually publishes its sitemap inside the
+  // project directory. Prefer that before the origin-wide sitemap, which can
+  // list unrelated projects that share the origin.
+  const candidates = [...new Set([
+    new URL("sitemap.xml", seed).toString(),
+    `${seed.origin}/sitemap.xml`
+  ])];
 
-    if (!response.ok) {
-      console.error(`[crawl] Sitemap not found (${response.status}): ${sitemapUrl}`);
-      return [];
-    }
+  for (const sitemapUrl of candidates) {
+    console.error(`[crawl] Fetching sitemap: ${sitemapUrl}`);
+    try {
+      const response = await fetch(sitemapUrl, {
+        headers: CRAWL_HEADERS,
+        signal: createTimeoutSignal(timeout)
+      });
 
-    const xml = await response.text();
-    const { urls, isSitemapIndex } = parseSitemapXml(xml);
-
-    if (isSitemapIndex && urls.length > 0) {
-      console.error(`[crawl] Found sitemap index with ${urls.length} sub-sitemaps`);
-      const allUrls = [];
-      // Fetch sub-sitemaps (limit to first 3 to avoid excessive requests)
-      for (const subSitemapUrl of urls.slice(0, 3)) {
-        const subUrls = await fetchOneSitemap(subSitemapUrl, timeout);
-        allUrls.push(...subUrls);
-        if (allUrls.length >= MAX_SITEMAP_URLS) break;
+      if (!response.ok) {
+        console.error(`[crawl] Sitemap not found (${response.status}): ${sitemapUrl}`);
+        continue;
       }
-      console.error(`[crawl] Found ${allUrls.length} URLs across sub-sitemaps`);
-      return allUrls;
-    }
 
-    console.error(`[crawl] Found ${urls.length} URLs in sitemap`);
-    return urls;
-  } catch (err) {
-    console.error(`[crawl] Error fetching sitemap: ${err.message}`);
-    return [];
+      const xml = await response.text();
+      const { urls, isSitemapIndex } = parseSitemapXml(xml);
+
+      if (isSitemapIndex && urls.length > 0) {
+        console.error(`[crawl] Found sitemap index with ${urls.length} sub-sitemaps`);
+        const allUrls = [];
+        // Fetch sub-sitemaps (limit to first 3 to avoid excessive requests)
+        for (const subSitemapUrl of urls.slice(0, 3)) {
+          const subUrls = await fetchOneSitemap(subSitemapUrl, timeout);
+          allUrls.push(...subUrls);
+          if (allUrls.length >= MAX_SITEMAP_URLS) break;
+        }
+        console.error(`[crawl] Found ${allUrls.length} URLs across sub-sitemaps`);
+        if (allUrls.length > 0) return allUrls;
+        continue;
+      }
+
+      console.error(`[crawl] Found ${urls.length} URLs in sitemap`);
+      if (urls.length > 0) return urls;
+    } catch (err) {
+      console.error(`[crawl] Error fetching sitemap: ${err.message}`);
+    }
   }
+
+  return [];
 }
 
 /**
@@ -249,7 +261,7 @@ export async function fetchRobotsSitemaps(baseUrl, timeout = DEFAULT_CRAWL_TIMEO
  * @param {number} timeout - Request timeout in milliseconds
  * @returns {Promise<string[]>} Array of same-origin URLs found on the page
  */
-export async function crawlPageLinks(url, timeout = DEFAULT_CRAWL_TIMEOUT) {
+export async function crawlPageLinks(url, timeout = DEFAULT_CRAWL_TIMEOUT, options = {}) {
   console.error(`[crawl] Crawling page for links: ${url}`);
   let origin;
   try {
@@ -257,6 +269,7 @@ export async function crawlPageLinks(url, timeout = DEFAULT_CRAWL_TIMEOUT) {
   } catch {
     return [];
   }
+  const scope = options.scope ?? deriveScope(url);
 
   try {
     const response = await fetch(url, {
@@ -289,6 +302,7 @@ export async function crawlPageLinks(url, timeout = DEFAULT_CRAWL_TIMEOUT) {
 
         if (
           parsed.origin === origin &&
+          isUrlInScope(normalized, scope) &&
           !isNonWebDocument(parsed) &&
           !assetLike &&
           !seen.has(normalized)
@@ -315,6 +329,7 @@ export async function crawlPageLinks(url, timeout = DEFAULT_CRAWL_TIMEOUT) {
 
         if (
           parsed.origin === origin &&
+          isUrlInScope(normalized, scope) &&
           !isNonWebDocument(parsed) &&
           !assetLike &&
           !seen.has(normalized)
@@ -348,14 +363,33 @@ export async function crawlPageLinks(url, timeout = DEFAULT_CRAWL_TIMEOUT) {
  * @param {number} timeout - HTTP request timeout in milliseconds
  * @returns {Promise<string[]>} Array of discovered URLs
  */
-export async function crawlSiteForUrls(baseUrl, maxUrls = DEFAULT_MAX_URLS, timeout = DEFAULT_CRAWL_TIMEOUT) {
+export async function crawlSiteForUrls(baseUrl, maxUrls = DEFAULT_MAX_URLS, timeout = DEFAULT_CRAWL_TIMEOUT, options = {}) {
   console.error(`[crawl] Starting crawl for ${baseUrl} (max ${maxUrls} URLs)`);
+  // Scope is the seed's origin *and* path prefix. Without it, a project on a
+  // shared GitHub Pages origin can pull unrelated sibling projects into the
+  // audit (issue #401).
+  const scope = options.scope ?? deriveScope(baseUrl);
+  if (!scope) {
+    console.error(`[crawl] Cannot derive scope for ${baseUrl}; refusing to crawl`);
+    return [];
+  }
+  console.error(`[crawl] Scope: ${scope.allowedOrigins.join(", ")} ${scope.allowedPathPrefixes.join(", ")}`);
+
+  const scoped = (urls) => {
+    const sameOrigin = filterSameOriginUrls(urls, baseUrl);
+    const kept = filterUrlsInScope(sameOrigin, scope);
+    if (kept.length !== sameOrigin.length) {
+      const excluded = sameOrigin.filter((url) => !kept.includes(url));
+      console.error(`[crawl] Excluded ${excluded.length} URL(s) outside the audit scope, e.g. ${excluded.slice(0, 3).join(", ")}`);
+    }
+    return kept;
+  };
 
   // Step 1: Try sitemap.xml
   const sitemapUrls = await fetchSitemapUrls(baseUrl, timeout);
   if (sitemapUrls.length > 0) {
-    const filtered = filterSameOriginUrls(sitemapUrls, baseUrl);
-    console.error(`[crawl] Sitemap: ${filtered.length} same-origin HTML URLs after filtering`);
+    const filtered = scoped(sitemapUrls);
+    console.error(`[crawl] Sitemap: ${filtered.length} in-scope HTML URLs after filtering`);
 
     if (filtered.length > 0) {
       // Ensure base URL is included; take the remaining slots in sitemap order.
@@ -376,8 +410,8 @@ export async function crawlSiteForUrls(baseUrl, maxUrls = DEFAULT_MAX_URLS, time
   for (const robotsSitemapUrl of robotsSitemaps) {
     const urls = await fetchOneSitemap(robotsSitemapUrl, timeout);
     if (urls.length > 0) {
-      const filtered = filterSameOriginUrls(urls, baseUrl);
-      console.error(`[crawl] robots.txt sitemap ${robotsSitemapUrl}: ${filtered.length} same-origin URLs`);
+      const filtered = scoped(urls);
+      console.error(`[crawl] robots.txt sitemap ${robotsSitemapUrl}: ${filtered.length} in-scope URLs`);
       if (filtered.length > 0) {
         const others = filtered.filter((u) => u !== baseUrl);
         const selected = selectStableUrls(others, maxUrls - 1);
@@ -401,10 +435,14 @@ export async function crawlSiteForUrls(baseUrl, maxUrls = DEFAULT_MAX_URLS, time
 
   while (queue.length > 0 && result.length < maxUrls) {
     const current = queue.shift();
-    const pageUrls = await crawlPageLinks(current, timeout);
+    const pageUrls = await crawlPageLinks(current, timeout, { scope });
 
     for (const url of pageUrls) {
       if (seen.has(url)) continue;
+      if (!isUrlInScope(url, scope)) {
+        console.error(`[crawl] Skipping out-of-scope link: ${url} (${explainOutOfScope(url, scope)})`);
+        continue;
+      }
       seen.add(url);
       result.push(url);
       queue.push(url);

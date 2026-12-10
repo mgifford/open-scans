@@ -19,6 +19,7 @@ import { loadScanHistory, analyseTrends } from "./analyse-trends.mjs";
 import { runReflowRisk } from "./reflow-risk.mjs";
 import { runSemantica11yAudit, createSemantica11yBaseError } from "./semantica11y-audit.mjs";
 import { withTimeout } from "./with-timeout.mjs";
+import { isUrlInScope } from "./scope.mjs";
 import { computeA11yPatternFingerprint, computeA11yOccurrenceFingerprint } from "./fingerprint-core.mjs";
 import { redactStringsDeep } from "./redact-secrets.mjs";
 import { getEngineExecution, formatEngineExecution } from "./engine-execution.mjs";
@@ -35,6 +36,13 @@ import { buildAccessibilityContext, accessibilityContextToCsv } from "./accessib
 import { runSa11yAudit } from "./sa11y.mjs";
 import { resolvePlaywrightExecutable } from "./playwright-executable.mjs";
 import { buildReportProfile, serializeDomSnapshots } from "./report-profile.mjs";
+import {
+  appendResult,
+  checkpointPath,
+  loadReusableResults,
+  markCheckpointFinished,
+  writeCheckpointHeader
+} from "./scan-checkpoint.mjs";
 
 const alfaCliPath = fileURLToPath(new URL("../node_modules/@siteimprove/alfa-cli/bin/alfa.js", import.meta.url));
 const accessLintIifePath = fileURLToPath(new URL("../node_modules/@accesslint/core/dist/index.iife.js", import.meta.url));
@@ -1781,7 +1789,7 @@ export function analyzeDuplicateTitles(results) {
   });
 }
 
-async function scanOneUrl(target, engines = ["all"], pageLoadDelayMs = 2000, rawScanContext = {}) {
+async function scanOneUrl(target, engines = ["all"], pageLoadDelayMs = 2000, rawScanContext = {}, scope = null) {
   const started = Date.now();
   const scanContext = buildScanContext(rawScanContext);
   const heartbeat = setInterval(() => {
@@ -1814,6 +1822,17 @@ async function scanOneUrl(target, engines = ["all"], pageLoadDelayMs = 2000, raw
       const fetchMs = Date.now() - fetchStarted;
 
       const finalUrl = response.url;
+
+      // A discovered URL that redirects into another website would otherwise be
+      // scanned under this audit. Stop before any engine runs and record the
+      // exclusion as terminal rather than retryable.
+      if (scope && !isUrlInScope(finalUrl, scope)) {
+        const error = new Error(`redirected outside the audit scope (${finalUrl})`);
+        error.code = "OUT_OF_SCOPE";
+        error.finalUrl = finalUrl;
+        throw error;
+      }
+
       const contentType = response.headers.get("content-type") || "";
       let pageTitle = null;
 
@@ -1956,7 +1975,7 @@ async function scanOneUrl(target, engines = ["all"], pageLoadDelayMs = 2000, raw
 
       return {
         submittedUrl: target.submittedUrl,
-        finalUrl: target.normalizedUrl,
+        finalUrl: error?.finalUrl ?? target.normalizedUrl,
         redirected: false,
         statusCode: null,
         ok: false,
@@ -1964,6 +1983,7 @@ async function scanOneUrl(target, engines = ["all"], pageLoadDelayMs = 2000, raw
         pageTitle: null,
         elapsedMs: Date.now() - started,
         error: error instanceof Error ? error.message : String(error),
+        outOfScope: error?.code === "OUT_OF_SCOPE",
         scanContext,
         alfa: baseErrorResult,
         axe: baseErrorResult,
@@ -3813,7 +3833,13 @@ export function markdownToHtml(markdown, summary) {
 </html>`;
 }
 
+// A graceful cancellation stops acquiring new URLs but still publishes what
+// was completed. It is intentionally module-scoped: the signal handlers are
+// registered only in the CLI entry point, never when tests import the module.
+let shutdownRequested = false;
+
 async function main() {
+  shutdownRequested = false;
   const scanStartTime = Date.now();
   // Positional arguments keep their meaning; --assisted is additive and the
   // default scan behaves exactly as before when it is absent.
@@ -3829,7 +3855,7 @@ async function main() {
     console.error(`[report] full evidence profile (${scanArgs.fullEvidenceSource ?? "requested"}); compact is the default`);
   }
   if (!issueEventPath) {
-    console.error("Usage: node scanner/run-scan.mjs <issue-event-json-file> [output-dir] [--assisted] [--full-evidence]");
+    console.error("Usage: node scanner/run-scan.mjs <issue-event-json-file> [output-dir] [--assisted] [--full-evidence] [--resume] [--audit-manifest=<path>]");
     process.exit(1);
   }
 
@@ -3849,6 +3875,46 @@ async function main() {
   }
 
   const request = parsed.value;
+
+  // A scheduled worker may pass the frozen audit manifest. It records the
+  // engine set, resolved browser and website scope once per audit so a retry
+  // or a recovered run evaluates the intended work instead of re-randomizing.
+  let auditManifest = null;
+  if (scanArgs.auditManifestPath) {
+    try {
+      auditManifest = JSON.parse(readFileSync(scanArgs.auditManifestPath, "utf8"));
+    } catch (error) {
+      console.error(`[audit] Cannot read manifest ${scanArgs.auditManifestPath}: ${error.message}`);
+      process.exit(1);
+    }
+    if (Number(auditManifest.issueNumber) !== Number(request.issueNumber)) {
+      console.error(`[audit] Manifest belongs to issue ${auditManifest.issueNumber}, not ${request.issueNumber}`);
+      process.exit(1);
+    }
+    const frozen = auditManifest.configuration ?? {};
+    if (Array.isArray(frozen.engines) && frozen.engines.length > 0) {
+      request.engines = [...frozen.engines];
+      console.error(`[audit] Using frozen engines: ${request.engines.join(", ")}`);
+    }
+    // parse-issue already resolves "random" to a concrete browser; the
+    // manifest's choice is the one the dispatcher recorded and installed.
+    if (frozen.resolvedBrowser) {
+      request.browser = frozen.resolvedBrowser;
+      console.error(`[audit] Using resolved browser: ${request.browser}`);
+    }
+    if (frozen.viewport) request.viewport = frozen.viewport;
+    if (frozen.colorScheme) request.colorScheme = frozen.colorScheme;
+    if (Array.isArray(frozen.requestedUrls) && frozen.requestedUrls.length > 0) {
+      request.requestedUrls = [...frozen.requestedUrls];
+      console.error(`[audit] Using ${request.requestedUrls.length} frozen URL(s) from the audit manifest`);
+    }
+    if (frozen.crawlBaseUrl) {
+      parsed.crawlBaseUrl = frozen.crawlBaseUrl;
+      parsed.needsCrawl = frozen.needsCrawl === true;
+      if (Number.isInteger(frozen.crawlPageCount)) parsed.crawlPageCount = frozen.crawlPageCount;
+    }
+  }
+
   if (!assistedRequested && request.assisted === true) {
     assistedRequested = true;
     console.error("[assisted] requested by the issue field or ASSISTED title keyword");
@@ -3891,7 +3957,8 @@ async function main() {
       const crawledUrls = await crawlSiteForUrls(
         parsed.crawlBaseUrl,
         parsed.crawlPageCount ?? 50,
-        TIMEOUTS.FETCH_TIMEOUT
+        TIMEOUTS.FETCH_TIMEOUT,
+        auditManifest?.scope ? { scope: auditManifest.scope } : {}
       );
       if (crawledUrls.length > 0) {
         discoveredUrls = crawledUrls;
@@ -3919,13 +3986,57 @@ async function main() {
     console.warn(`Tip: Consider splitting into multiple scan issues (100-150 URLs each) to reduce the risk of hitting the total scan timeout.`);
   }
 
+  const auditId = process.env.OPEN_SCANS_AUDIT_ID || auditManifest?.auditId || null;
+  // Scope applies to URLs this audit discovered. URLs typed into the issue are
+  // explicit authorisation and may legitimately redirect (http -> https, apex
+  // to www), so they are not restricted here.
+  const scopeForRedirects = parsed.needsCrawl && auditManifest?.scope ? auditManifest.scope : null;
+  const targetKeys = scanTargets.map((target) => target.normalizedUrl);
+  let reusableResults = new Map();
+  if (scanArgs.resume) {
+    const loaded = loadReusableResults(outputDir, {
+      issueNumber: request.issueNumber,
+      auditId,
+      targets: targetKeys
+    });
+    reusableResults = loaded.reusable;
+    if (loaded.problems.length > 0) {
+      console.error(`[resume] Ignored ${loaded.problems.length} damaged checkpoint line(s)`);
+    }
+    if (loaded.reason === "issue-mismatch" || loaded.reason === "audit-mismatch") {
+      console.error(`[resume] Not reusing checkpoint: ${loaded.reason}`);
+    } else {
+      console.error(`[resume] Reusing ${reusableResults.size} completed URL result(s) from ${loaded.path}`);
+    }
+  }
+  try {
+    writeCheckpointHeader(outputDir, {
+      issueNumber: request.issueNumber,
+      auditId,
+      engines,
+      targets: targetKeys
+    });
+  } catch (error) {
+    console.error(`[checkpoint] ${error.message}`);
+    process.exit(1);
+  }
+
   const results = [];
   let skippedDueToTimeout = 0;
   let skippedDueToErrAborted = 0;
   let consecutiveErrAbortedCount = 0;
+  let reusedCount = 0;
+  let interrupted = false;
   const recentPageNavigationMs = [];
 
   for (const target of scanTargets) {
+    if (shutdownRequested) {
+      interrupted = true;
+      skippedDueToTimeout = scanTargets.length - results.length;
+      console.error(`[shutdown] Stopping before ${target.submittedUrl}; publishing ${results.length}/${scanTargets.length} URL result(s).`);
+      break;
+    }
+
     const elapsedTime = Date.now() - scanStartTime;
 
     // Stop before starting another URL when the remaining wall clock is inside
@@ -3938,14 +4049,36 @@ async function main() {
       break;
     }
 
+    const reusable = reusableResults.get(String(target.normalizedUrl)) ??
+      reusableResults.get(String(target.submittedUrl));
+    if (reusable) {
+      results.push(reusable);
+      reusedCount++;
+      console.error(`[resume] [${results.length}/${scanTargets.length}] Reused checkpoint for ${target.submittedUrl} (not rescanned)`);
+      continue;
+    }
+
     const adaptivePageLoadDelayMs = computeAdaptivePageLoadDelayMs(recentPageNavigationMs, pageLoadDelayMs);
     const delayNote = recentPageNavigationMs.length > 0
       ? ` (adaptive from last ${recentPageNavigationMs.length} pages, cap ${PAGE_LOAD_DELAY_CAP_MS}ms)`
       : " (baseline)";
     console.error(`Page load delay: ${adaptivePageLoadDelayMs}ms${delayNote}`);
 
-    const result = await scanOneUrl(target, engines, adaptivePageLoadDelayMs, scanContext);
+    const result = await scanOneUrl(
+      target,
+      engines,
+      adaptivePageLoadDelayMs,
+      scanContext,
+      scopeForRedirects
+    );
     results.push(result);
+    try {
+      appendResult(outputDir, result, target);
+    } catch (error) {
+      // A checkpoint failure must not discard the in-memory result or stop the
+      // scan; it is reported so the missing recovery guarantee is visible.
+      console.error(`[checkpoint] Failed to record ${target.submittedUrl}: ${error.message}`);
+    }
 
     const observedPageNavigationMs = result.timings?.pageNavigationMs;
     if (Number.isFinite(observedPageNavigationMs) && observedPageNavigationMs > 0) {
@@ -4001,6 +4134,22 @@ async function main() {
       // Reset consecutive counter on a successful (or non-ERR_ABORTED) scan
       consecutiveErrAbortedCount = 0;
     }
+  }
+
+  try {
+    markCheckpointFinished(outputDir, {
+      reason: interrupted
+        ? "signal"
+        : skippedDueToTimeout > 0
+          ? "timeout"
+          : skippedDueToErrAborted > 0
+            ? "err-aborted"
+            : "complete",
+      scannedCount: results.length,
+      interrupted
+    });
+  } catch (error) {
+    console.error(`[checkpoint] Failed to write the trailer: ${error.message}`);
   }
 
   const alfaTotals = {
@@ -4177,6 +4326,11 @@ async function main() {
   const scannedAt = new Date().toISOString();
   const totalElapsedTime = Date.now() - scanStartTime;
 
+  // Phase markers make a post-scan hang diagnosable. The 2026-12-06/07/09
+  // runs stopped after "Successfully scanned" with no further output, so the
+  // next failure should say which stage it reached.
+  console.error("[report] Building summary, observations and coverage artifacts…");
+
   // ── Fingerprint tracking ──────────────────────────────────────────────────
   // Load the shared fingerprint store (one file per GitHub issue) so we can
   // show "First identified: …" dates for recurring findings.
@@ -4236,6 +4390,8 @@ async function main() {
     totalSubmitted: request.requestedUrls.length,
     acceptedCount: acceptedTargets.length,
     scannedCount: results.length,
+    reusedEvaluations: reusedCount,
+    interrupted,
     scanUrlCap: SCAN_POLICY.maxUrls,
     skippedDueToTimeout,
     skippedDueToPageCap,
@@ -4353,6 +4509,7 @@ async function main() {
   console.error(`Total scan time: ${(totalElapsedTime / 1000).toFixed(1)}s`);
   console.error(`Successfully scanned: ${results.length}/${scanTargets.length} URLs${skippedDueToPageCap > 0 ? ` (${skippedDueToPageCap} accepted URLs skipped by the ${SCAN_POLICY.maxUrls}-URL cap)` : ""}`);
 
+  console.error("[report] Writing report artifacts…");
   const summaryPath = join(outputDir, "report.json");
   const observationsPath = join(outputDir, "observations.json");
   const correlationPath = join(outputDir, "correlation.json");
@@ -4403,6 +4560,7 @@ async function main() {
   }
   // ─────────────────────────────────────────────────────────────────────────
 
+  console.error("[report] Generating Markdown and HTML reports…");
   let markdownContent = toMarkdownReport(summary, axeCoreVersion || "4.11");
   markdownContent += "\n" + renderCorrelationMarkdown({ correlation: correlationArtifact, observations: observationArtifact });
   markdownContent += "\n" + renderActCoverageMarkdown(actCoverageArtifact);
@@ -4589,12 +4747,17 @@ async function main() {
   writeFileSync(summaryPath, JSON.stringify(profile.summary, null, 2) + "\n", "utf8");
   console.error(`[report] wrote ${profile.profile} report.json`);
 
+  console.error("[report] Report artifacts written; emitting the run summary.");
+
   console.log(JSON.stringify({
     skipped: false,
     issueNumber: summary.issueNumber,
     scanTitle: summary.scanTitle,
     acceptedCount: summary.acceptedCount,
     scannedCount: summary.scannedCount,
+    reusedEvaluations: summary.reusedEvaluations,
+    interrupted: summary.interrupted,
+    checkpointPath: checkpointPath(outputDir),
     scanUrlCap: summary.scanUrlCap,
     skippedDueToTimeout: summary.skippedDueToTimeout,
     skippedDueToPageCap: summary.skippedDueToPageCap,
@@ -4673,6 +4836,17 @@ async function main() {
 
 // Only run main if this file is executed directly, not when imported
 if (import.meta.url === `file://${process.argv[1]}`) {
+  // GitHub Actions and the workflow's `timeout` wrapper send SIGTERM before a
+  // hard kill. Stop acquiring new URLs, keep the results already checkpointed,
+  // and let the run publish what it has.
+  for (const signal of ["SIGTERM", "SIGINT"]) {
+    process.once(signal, () => {
+      if (shutdownRequested) return;
+      shutdownRequested = true;
+      console.error(`[shutdown] ${signal} received: finishing the current URL, then publishing available results.`);
+    });
+  }
+
   // Handle unhandled promise rejections that may occur during cleanup
   // This is particularly important for accessibility-checker's browser close operations
   // which may throw errors asynchronously when pages are detached

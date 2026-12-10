@@ -1,16 +1,29 @@
-# This workflow scans ONLY issues with timed prefixes (WEEKLY:, MONTHLY:, QUARTERLY:, MONDAY:, etc.)
-# It runs daily at 00:15 UTC and can also be triggered manually.
-# Use this workflow for recurring scheduled scans, NOT for regular "SCAN:" issues.
+# Hourly, deadline-aware scheduler for timed scan issues.
 #
-# Each due issue runs in its own matrix job. That keeps one slow or hung scan
-# from cancelling the whole day's queue and bounds the job to 150 minutes
-# instead of relying on GitHub's 6-hour maximum.
+# The dispatcher job is deliberately lightweight: it installs Node, reconciles
+# durable audit state in `audit-state/`, and reserves an attempt. It never
+# installs a browser and never waits for a scan.
+#
+# Each reserved audit runs as one bounded worker job. Work is checkpointed per
+# URL during the scan, published even when the scan is killed, and resumed by a
+# later dispatch instead of restarted. `audit-state/` — not a pending Actions
+# run — is the queue.
+#
+# Scheduling rules, deadlines, recovery and scope live in tested modules:
+#   scanner/scheduler-config.mjs   configuration + validation
+#   scanner/scheduled-audit.mjs    occurrence, deadline, recovery, fairness
+#   scanner/audit-state-store.mjs  durable manifests, leases, revisions
+#   scanner/scan-checkpoint.mjs    per-URL recovery checkpoints
+#
+# See docs/SCHEDULING-ARCHITECTURE.md.
 
 name: Scan Timed Issues (WEEKLY, MONTHLY, etc.)
 
 on:
   schedule:
-    - cron: "15 0 * * *"
+    # Hourly. GitHub does not guarantee the exact minute; a delayed dispatcher
+    # still computes deadlines from the scheduled occurrence, never from now.
+    - cron: "15 * * * *"
   workflow_dispatch:
     inputs:
       issue_number:
@@ -19,101 +32,31 @@ on:
         type: number
 
 permissions:
-  contents: write
-  issues: write
-  models: read
-
-concurrency:
-  group: scheduled-scan-queue
-  cancel-in-progress: false
+  contents: read
 
 jobs:
   prepare:
-    name: Select due timed issues
+    name: Plan due audits
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      issues: read
-    outputs:
-      due_count: ${{ steps.due.outputs.due_count }}
-      matrix: ${{ steps.due.outputs.matrix }}
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-
-      - name: Setup Node
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
-
-      - name: Load open issues
-        run: |
-          mkdir -p .tmp
-          gh issue list --state open --limit 500 --json number,title,body,url,createdAt,author > .tmp/open-issues.json
-        env:
-          GH_TOKEN: ${{ github.token }}
-
-      - name: Select due timed issues
-        id: due
-        run: |
-          node --input-type=module <<'NODE'
-          import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
-          import { selectDueIssues } from './scanner/select-due-issues.mjs';
-
-          const issues = JSON.parse(readFileSync('.tmp/open-issues.json', 'utf8'));
-          const manual = process.env.MANUAL_ISSUE_NUMBER ? Number(process.env.MANUAL_ISSUE_NUMBER) : null;
-          const due = selectDueIssues({ issues, now: new Date(), manualIssueNumber: manual });
-
-          writeFileSync('.tmp/due-issues.json', JSON.stringify(due, null, 2) + '\n', 'utf8');
-          writeFileSync('.tmp/due-issues.ndjson', due.map((item) => JSON.stringify(item)).join('\n') + (due.length ? '\n' : ''), 'utf8');
-
-          appendFileSync(process.env.GITHUB_OUTPUT, `due_count=${due.length}\n`, 'utf8');
-          appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${JSON.stringify(due)}\n`, 'utf8');
-
-          if (due.length === 0) {
-            console.log('[INFO] No timed issues are due today.');
-            console.log('');
-            console.log('This workflow only processes issues with timed prefixes:');
-            console.log('  - WEEKLY: (runs on the same day of the week the issue was created)');
-            console.log('  - MONTHLY: (runs on 1st of each month)');
-            console.log('  - QUARTERLY: (runs on Jan 1, Apr 1, Jul 1, Oct 1)');
-            console.log('  - MONDAY:, TUESDAY:, WEDNESDAY:, THURSDAY:, FRIDAY:, SATURDAY:, SUNDAY:');
-            console.log('');
-            console.log('To scan regular "SCAN:" issues, use the "Scan All Open SCAN Issues" workflow instead.');
-          } else {
-            console.log(`[SUCCESS] Found ${due.length} timed issue(s) due${manual ? ' (manual override)' : ''}:`);
-            for (const item of due) {
-              console.log(`  - Issue #${item.number}: ${item.title}`);
-            }
-          }
-          NODE
-        env:
-          MANUAL_ISSUE_NUMBER: ${{ github.event.inputs.issue_number || '' }}
-
-  scan:
-    name: Scan issue #${{ matrix.issue.number }}
-    needs: prepare
-    if: needs.prepare.outputs.due_count != '0'
-    runs-on: ubuntu-latest
-    # One scan is capped at 2h wall clock with a 15-minute write/report buffer.
-    # The job also includes setup and report generation; 150 minutes leaves
-    # room for those without reaching GitHub's 6-hour job ceiling.
-    timeout-minutes: 150
+    timeout-minutes: 10
+    # Serialise dispatchers with each other only. A long scan must not block
+    # the next hourly dispatch, so there is no workflow-level concurrency group.
+    concurrency:
+      group: open-scans-dispatcher
+      cancel-in-progress: false
     permissions:
       contents: write
-      issues: write
-      models: read
-    strategy:
-      max-parallel: 1
-      fail-fast: false
-      matrix:
-        issue: ${{ fromJson(needs.prepare.outputs.matrix) }}
+      issues: read
     env:
-      TOTAL_SCAN_TIMEOUT_MS: "7200000"
-      TOTAL_SCAN_TIMEOUT_BUFFER_MS: "900000"
-      MAX_URLS_PER_SCAN: "100"
-      ISSUE_JSON: ${{ toJson(matrix.issue) }}
-
+      # State is committed to the branch that triggered the run. The hourly
+      # schedule runs on the default branch; a manual run from a branch keeps
+      # its state on that branch instead of writing to main.
+      TARGET_BRANCH: ${{ github.ref_name }}
+    outputs:
+      due_count: ${{ steps.plan.outputs.due_count }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      outstanding_count: ${{ steps.plan.outputs.outstanding_count }}
+      max_workers: ${{ steps.plan.outputs.max_workers }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -125,18 +68,137 @@ jobs:
         with:
           node-version: 24
 
+      - name: Load open issues
+        run: |
+          mkdir -p .tmp
+          gh issue list --state open --limit 500 --json number,title,body,url,createdAt,author,state > .tmp/open-issues.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Plan and reserve audits
+        id: plan
+        run: |
+          node scanner/plan-audits.mjs \
+            --issues=.tmp/open-issues.json \
+            --state=audit-state \
+            --plan=.tmp/audit-plan.json
+        env:
+          MANUAL_ISSUE_NUMBER: ${{ github.event.inputs.issue_number || '' }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+      - name: Persist audit state before dispatch
+        run: |
+          mkdir -p audit-state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audit-state
+          if git diff --cached --quiet; then
+            echo "No audit-state changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(scheduler): plan audits for run ${{ github.run_id }}"
+
+          PUSH_SUCCESS=false
+          for attempt in 1 2 3; do
+            echo "Push attempt $attempt..."
+            if git pull --rebase origin "$TARGET_BRANCH" && git push origin HEAD:"$TARGET_BRANCH"; then
+              PUSH_SUCCESS=true
+              break
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 2))
+          done
+
+          if [ "$PUSH_SUCCESS" = false ]; then
+            echo "Failed to push audit state; refusing to dispatch workers that cannot see it." >&2
+            exit 1
+          fi
+
+  scan:
+    name: Audit #${{ matrix.audit.issueNumber }} (attempt ${{ matrix.audit.attempt }})
+    needs: prepare
+    if: needs.prepare.outputs.due_count != '0'
+    runs-on: ubuntu-latest
+    # The job ceiling is larger than the scan ceiling so publication and the
+    # state commit can still run after a scan timeout.
+    timeout-minutes: 150
+    permissions:
+      contents: write
+      issues: write
+      models: read
+    strategy:
+      # The dispatcher caps concurrency from scheduler.config.json; the matrix
+      # itself is already limited to scheduler.maxJobsPerDispatch.
+      max-parallel: ${{ needs.prepare.outputs.max_workers || 2 }}
+      fail-fast: false
+      matrix:
+        audit: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    concurrency:
+      group: open-scans-audit-${{ matrix.audit.auditId }}
+      cancel-in-progress: false
+    env:
+      AUDIT_ID: ${{ matrix.audit.auditId }}
+      ATTEMPT_ID: ${{ matrix.audit.attemptId }}
+      ISSUE_NUMBER: ${{ matrix.audit.issueNumber }}
+      SCHEDULED_FOR: ${{ matrix.audit.scheduledFor }}
+      DEADLINE_AT: ${{ matrix.audit.deadlineAt }}
+      TRIGGER_TYPE: ${{ matrix.audit.trigger }}
+      TARGET_BRANCH: ${{ github.ref_name }}
+      AUDIT_TITLE: ${{ matrix.audit.issueTitle }}
+      TOTAL_SCAN_TIMEOUT_MS: "5400000"
+      TOTAL_SCAN_TIMEOUT_BUFFER_MS: "600000"
+      MAX_URLS_PER_SCAN: "100"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          # The dispatcher committed the reservation after this run started, so
+          # the event SHA does not contain it. Check out the branch tip.
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Prepare audit attempt
+        id: prepare
+        run: |
+          node scanner/audit-worker.mjs prepare \
+            --audit="$AUDIT_ID" \
+            --attempt="$ATTEMPT_ID" \
+            --state=audit-state \
+            --output=.scan-output \
+            --event=.tmp/audit-issue-event.json
+        env:
+          GITHUB_RUN_ID: ${{ github.run_id }}
+
       - name: Install dependencies
+        if: steps.prepare.outputs.run == 'true'
         run: npm ci
 
       - name: Install Chromium for Playwright tests
-        # ALFA always needs chromium; firefox/webkit are installed lazily,
-        # only for due issues that request one (see "Install requested browsers").
+        if: steps.prepare.outputs.run == 'true'
         timeout-minutes: 20
         env:
           PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "120000"
         run: npx playwright install --with-deps chromium
 
+      - name: Install the audit's resolved browser
+        if: steps.prepare.outputs.run == 'true'
+        env:
+          RESOLVED_BROWSER: ${{ matrix.audit.resolvedBrowser }}
+        run: |
+          if [ -z "$RESOLVED_BROWSER" ] || [ "$RESOLVED_BROWSER" = "chromium" ]; then
+            echo "The audit uses Chromium, which is already installed."
+            exit 0
+          fi
+          echo "Installing the browser frozen in the audit manifest: $RESOLVED_BROWSER"
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=120000 timeout 20m npx playwright install --with-deps "$RESOLVED_BROWSER"
+
       - name: Configure Puppeteer browser path for ALFA
+        if: steps.prepare.outputs.run == 'true'
         run: |
           node --input-type=module <<'NODE'
           import { appendFileSync } from 'node:fs';
@@ -146,78 +208,69 @@ jobs:
           NODE
 
       - name: Run Playwright accessibility unit tests
+        if: steps.prepare.outputs.run == 'true'
         run: npm run test:playwright
 
-      - name: Persist issue event
-        run: |
-          mkdir -p .tmp
-          printf '%s' "$ISSUE_JSON" > .tmp/issue-row.json
-          node --input-type=module <<'NODE'
-          import { readFileSync, writeFileSync } from 'node:fs';
-
-          const issue = JSON.parse(readFileSync('.tmp/issue-row.json', 'utf8'));
-          const event = {
-            issue: {
-              number: issue.number,
-              html_url: issue.url,
-              title: issue.title,
-              created_at: issue.createdAt,
-              user: {
-                login: issue.author?.login ?? 'unknown'
-              },
-              body: issue.body ?? ''
-            }
-          };
-
-          writeFileSync('.tmp/issue-event.json', JSON.stringify(event), 'utf8');
-          NODE
-
-      - name: Install requested browsers
-        run: |
-          node --input-type=module <<'NODE'
-          import { readFileSync, writeFileSync } from 'node:fs';
-          import { browsersToInstall } from './scanner/browser-install.mjs';
-
-          // Use the scanner's parser. The issue form stores the browser as a
-          // `### Browser` section, and "random" is resolved per scan, so a
-          // random request needs both non-Chromium browsers installed.
-          const event = JSON.parse(readFileSync('.tmp/issue-event.json', 'utf8'));
-          const issue = event.issue ?? {};
-          const browsers = browsersToInstall(issue.body ?? '', issue.title ?? '');
-          writeFileSync('.tmp/requested-browsers.txt', browsers.join('\n') + (browsers.length ? '\n' : ''), 'utf8');
-          NODE
-
-          : > .tmp/installed-browsers.txt
-          echo "chromium" >> .tmp/installed-browsers.txt
-          while IFS= read -r requested_browser; do
-            [ -z "$requested_browser" ] && continue
-            if ! grep -qx "$requested_browser" .tmp/installed-browsers.txt; then
-              echo "Installing Playwright browser '$requested_browser'..."
-              PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=120000 timeout 20m npx playwright install --with-deps "$requested_browser"
-              echo "$requested_browser" >> .tmp/installed-browsers.txt
-            fi
-          done < .tmp/requested-browsers.txt
-
-      - name: Run issue scan
+      - name: Run bounded scan
+        id: scan
+        if: steps.prepare.outputs.run == 'true'
+        # The scanner stops starting new URLs at its own 80-minute budget and
+        # writes the report. This wrapper bounds a hang after that point. A
+        # SIGTERM here is not treated as data loss: checkpoints are on disk and
+        # the next step regenerates the report from them.
+        env:
+          MANIFEST_PATH: ${{ steps.prepare.outputs.manifest_path }}
         run: |
           mkdir -p .scan-output
-          # The scanner's own 2h budget stops starting new URLs; this wrapper
-          # also covers a post-scan cleanup hang.
-          timeout --signal=TERM --kill-after=30s 130m node scanner/run-scan.mjs .tmp/issue-event.json .scan-output > .scan-output/meta.json
+          timeout --signal=TERM --kill-after=45s 95m \
+            node scanner/run-scan.mjs .tmp/audit-issue-event.json .scan-output \
+              --audit-manifest="$MANIFEST_PATH" \
+              --resume \
+            > .scan-output/meta.json
+
+      - name: Publish available results from checkpoints
+        if: >-
+          always() && steps.prepare.outputs.run == 'true' &&
+          steps.scan.outcome != 'success' &&
+          hashFiles('.scan-output/checkpoints/results.ndjson') != ''
+        # A fresh process with a fresh budget. With --resume it skips every URL
+        # already checkpointed, so a killed scan still produces a report.
+        env:
+          MANIFEST_PATH: ${{ steps.prepare.outputs.manifest_path }}
+        run: |
+          timeout --signal=TERM --kill-after=30s 20m \
+            node scanner/run-scan.mjs .tmp/audit-issue-event.json .scan-output \
+              --audit-manifest="$MANIFEST_PATH" \
+              --resume \
+            > .scan-output/meta.publish.json
 
       - name: Persist report and trends
+        if: always() && steps.prepare.outputs.run == 'true'
         run: |
-          : > .tmp/scheduled-results.ndjson
           node --input-type=module <<'NODE'
             import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
             import { analyseTrends, loadScanHistory, saveTrendsJson } from './scanner/analyse-trends.mjs';
 
-            const issue = JSON.parse(readFileSync('.tmp/issue-row.json', 'utf8'));
-            const meta = JSON.parse(readFileSync('.scan-output/meta.json', 'utf8'));
-            if (meta.skipped) {
+            if (!existsSync('.scan-output/report.json')) {
+              console.log('No report.json was produced; leaving the audit incomplete for recovery.');
               process.exit(0);
             }
 
+            let meta = {};
+            for (const candidate of ['.scan-output/meta.publish.json', '.scan-output/meta.json']) {
+              try {
+                meta = JSON.parse(readFileSync(candidate, 'utf8'));
+                break;
+              } catch {
+                // The scan may have been killed before writing its summary.
+              }
+            }
+
+            const issue = {
+              number: Number(process.env.ISSUE_NUMBER),
+              title: process.env.AUDIT_TITLE || `Issue #${process.env.ISSUE_NUMBER}`,
+              triggerType: process.env.TRIGGER_TYPE || 'SCHEDULED'
+            };
             const stamp = new Date().toISOString().replace(/[:.]/g, '-');
             const reportDir = `reports/issues/issue-${issue.number}/${stamp}`;
             const jsonPath = `${reportDir}/report.json`;
@@ -228,174 +281,189 @@ jobs:
             const overlapMarkdownPath = `${reportDir}/report-overlap.md`;
 
             mkdirSync(reportDir, { recursive: true });
-            copyFileSync('.scan-output/report.json', jsonPath);
-            copyFileSync('.scan-output/report.md', markdownPath);
-            copyFileSync('.scan-output/report.html', htmlPath);
-            copyFileSync('.scan-output/report.csv', csvPath);
-            copyFileSync('.scan-output/patterns.csv', `${reportDir}/patterns.csv`);
-            if (existsSync('.scan-output/accessibility-context.json')) {
-              copyFileSync('.scan-output/accessibility-context.json', `${reportDir}/accessibility-context.json`);
-              copyFileSync('.scan-output/accessibility-context.csv', `${reportDir}/accessibility-context.csv`);
+            for (const [from, to] of [
+              ['report.json', jsonPath],
+              ['report.md', markdownPath],
+              ['report.html', htmlPath],
+              ['report.csv', csvPath],
+              ['patterns.csv', `${reportDir}/patterns.csv`],
+              ['report-overlap.json', overlapJsonPath],
+              ['report-overlap.md', overlapMarkdownPath],
+              ['observations.json', `${reportDir}/observations.json`],
+              ['correlation.json', `${reportDir}/correlation.json`],
+              ['act-coverage.json', `${reportDir}/act-coverage.json`]
+            ]) {
+              if (existsSync(`.scan-output/${from}`)) copyFileSync(`.scan-output/${from}`, to);
             }
-            if (existsSync('.scan-output/dom-snapshots.json.gz')) {
-              copyFileSync('.scan-output/dom-snapshots.json.gz', `${reportDir}/dom-snapshots.json.gz`);
-            }
-            copyFileSync('.scan-output/report-overlap.json', overlapJsonPath);
-            copyFileSync('.scan-output/report-overlap.md', overlapMarkdownPath);
-            copyFileSync('.scan-output/observations.json', `${reportDir}/observations.json`);
-            copyFileSync('.scan-output/correlation.json', `${reportDir}/correlation.json`);
-            copyFileSync('.scan-output/act-coverage.json', `${reportDir}/act-coverage.json`);
-            if (existsSync('.scan-output/assessment-coverage.json')) {
-              copyFileSync('.scan-output/assessment-coverage.json', `${reportDir}/assessment-coverage.json`);
-            }
-            if (existsSync('.scan-output/assessment-collectors.json')) {
-              copyFileSync('.scan-output/assessment-collectors.json', `${reportDir}/assessment-collectors.json`);
-            }
-            if (existsSync('.scan-output/history-comparison.json')) {
-              copyFileSync('.scan-output/history-comparison.json', `${reportDir}/history-comparison.json`);
-            }
-
-            // Copy AI fix suggestions if generated (REMEDIATE mode only)
-            if (existsSync('.scan-output/fix-suggestions.json')) {
-              copyFileSync('.scan-output/fix-suggestions.json', `${reportDir}/fix-suggestions.json`);
+            for (const optional of [
+              'accessibility-context.json',
+              'accessibility-context.csv',
+              'assessment-coverage.json',
+              'assessment-collectors.json',
+              'history-comparison.json',
+              'fix-suggestions.json'
+            ]) {
+              if (existsSync(`.scan-output/${optional}`)) {
+                copyFileSync(`.scan-output/${optional}`, `${reportDir}/${optional}`);
+              }
             }
 
             const reportsDir = 'reports/issues';
             const issueDir = `${reportsDir}/issue-${issue.number}`;
+            if (process.env.GITHUB_ENV) {
+              appendFileSync(process.env.GITHUB_ENV, `AUDIT_REPORT_PATH=${htmlPath}\n`, 'utf8');
+            }
             const history = loadScanHistory(reportsDir, issue.number);
-            const trendAnalysis = analyseTrends(history);
-            saveTrendsJson(issueDir, trendAnalysis);
-
-            appendFileSync('.tmp/scheduled-results.ndjson', JSON.stringify({
-              issueNumber: issue.number,
-              issueTitle: issue.title,
-              triggerType: issue.triggerType,
-              scanTitle: meta.scanTitle || issue.title,
-              acceptedCount: meta.acceptedCount ?? 0,
-              rejectedCount: meta.rejectedCount ?? 0,
-              scannedCount: meta.scannedCount ?? 0,
-              markdownPath,
-              htmlPath,
-              csvPath,
-              patternsCsvPath: `${reportDir}/patterns.csv`,
-              accessibilityContextPath: existsSync(`${reportDir}/accessibility-context.json`) ? `${reportDir}/accessibility-context.json` : null,
-              overlapMarkdownPath,
-              scannedAt: meta.scannedAt || new Date().toISOString()
-            }) + '\n', 'utf8');
+            saveTrendsJson(issueDir, analyseTrends(history));
+            console.log(`Published ${htmlPath} from ${meta.scannedCount ?? 'unknown'} scanned URL(s).`);
           NODE
 
       - name: Regenerate reports.html
-        run: node scanner/generate-reports-html.mjs
+        if: always() && steps.prepare.outputs.run == 'true'
+        run: |
+          if [ -f .scan-output/report.json ]; then
+            node scanner/generate-reports-html.mjs
+          else
+            echo "No report was published; skipping the reports index rebuild."
+          fi
 
-      - name: Commit and push report artifacts
+      - name: Finalize audit state
+        id: finalize
+        if: always() && steps.prepare.outputs.run == 'true'
+        run: |
+          node scanner/audit-worker.mjs finalize \
+            --audit="$AUDIT_ID" \
+            --attempt="$ATTEMPT_ID" \
+            --state=audit-state \
+            --output=.scan-output \
+            --report-path="${AUDIT_REPORT_PATH:-}" \
+            --summary=.tmp/audit-summary.json
+
+      - name: Commit report and audit state
+        if: always() && steps.prepare.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/issues reports.html trends.html stats.json
+          git add reports/issues reports.html trends.html stats.json audit-state
           if git diff --cached --quiet; then
-            echo "No report changes to commit."
-          else
-            git commit -m "chore(scan): scheduled scan for issue #${{ matrix.issue.number }}"
+            echo "No report or state changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(scan): audit for issue #$ISSUE_NUMBER"
 
-            PUSH_SUCCESS=false
-            for attempt in 1 2 3; do
-              echo "Push attempt $attempt..."
-              if git pull --rebase origin main; then
-                if git push origin HEAD:main; then
-                  echo "Successfully pushed on attempt $attempt"
-                  PUSH_SUCCESS=true
-                  break
-                fi
-              else
-                # reports.html/trends.html are generated files — resolve conflicts by regenerating them
-                if git status | grep -q "rebase in progress"; then
-                  if git diff --name-only --diff-filter=U 2>/dev/null | grep -qE "^(reports|trends)\.html$"; then
-                    echo "Conflict in generated HTML — resolving by regenerating..."
-                    node scanner/generate-reports-html.mjs
-                    git add reports.html trends.html stats.json
-                    if GIT_EDITOR=true git rebase --continue; then
-                      if git push origin HEAD:main; then
-                        echo "Successfully pushed on attempt $attempt (after resolving generated file conflict)"
-                        PUSH_SUCCESS=true
-                        break
-                      fi
+          PUSH_SUCCESS=false
+          for attempt in 1 2 3; do
+            echo "Push attempt $attempt..."
+            if git pull --rebase origin "$TARGET_BRANCH"; then
+              if git push origin HEAD:"$TARGET_BRANCH"; then
+                PUSH_SUCCESS=true
+                break
+              fi
+            else
+              if git status | grep -q "rebase in progress"; then
+                if git diff --name-only --diff-filter=U 2>/dev/null | grep -qE "^(reports|trends)\.html$|^stats\.json$"; then
+                  echo "Conflict in generated HTML - resolving by regenerating..."
+                  node scanner/generate-reports-html.mjs
+                  git add reports.html trends.html stats.json
+                  if GIT_EDITOR=true git rebase --continue; then
+                    if git push origin HEAD:"$TARGET_BRANCH"; then
+                      PUSH_SUCCESS=true
+                      break
                     fi
                   fi
-                  git rebase --abort 2>/dev/null || true
                 fi
+                git rebase --abort 2>/dev/null || true
               fi
-
-              if [ $attempt -lt 3 ]; then
-                sleep $((attempt * 2))
-              fi
-            done
-
-            if [ "$PUSH_SUCCESS" = false ]; then
-              echo "Failed to push after 3 attempts" >&2
-              exit 1
             fi
+            if [ $attempt -lt 3 ]; then sleep $((attempt * 2)); fi
+          done
+
+          if [ "$PUSH_SUCCESS" = false ]; then
+            echo "Failed to push the report and audit state." >&2
+            exit 1
           fi
 
-      - name: Comment latest run
+      - name: Write issue status comment
+        if: always() && steps.prepare.outputs.run == 'true'
+        run: |
+          node --input-type=module <<'NODE'
+          import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+          import { createAuditStore } from './scanner/audit-state-store.mjs';
+          import { summariseAuditStatus } from './scanner/scheduled-audit.mjs';
+          import { renderAuditStatusComment } from './scanner/audit-comment.mjs';
+          import { loadSchedulerConfig } from './scanner/scheduler-config.mjs';
+
+          let recoveryWindowHours = 6;
+          try {
+            recoveryWindowHours = loadSchedulerConfig({ env: process.env }).config.scheduler.recoveryWindowHours;
+          } catch (error) {
+            console.log(`Using the default recovery window: ${error.message}`);
+          }
+
+          const auditId = process.env.AUDIT_ID;
+          const audit = createAuditStore('audit-state').read(auditId);
+          if (!audit) {
+            console.log(`No manifest for ${auditId}; no comment written.`);
+            process.exit(0);
+          }
+
+          const [owner, repo] = String(process.env.GITHUB_REPOSITORY || '').split('/');
+          let reportUrl = null;
+          if (audit.publication?.reportPath) {
+            const relative = audit.publication.reportPath.replace(/^\.?\//, '');
+            reportUrl = `https://${owner}.github.io/${repo}/${relative}`;
+          }
+          const runUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+
+          const body = renderAuditStatusComment({
+            audit,
+            status: summariseAuditStatus(audit, new Date(), { recoveryWindowHours }),
+            reportUrl,
+            runUrl,
+            repository: process.env.GITHUB_REPOSITORY
+          });
+          writeFileSync('.tmp/audit-comment.md', body, 'utf8');
+          console.log(`Prepared ${body.split('\n')[0]}`);
+          NODE
+
+      - name: Update issue status comment
+        if: always() && steps.prepare.outputs.run == 'true'
         uses: actions/github-script@v8
         with:
           script: |
             const fs = require('fs');
-            const path = '.tmp/scheduled-results.ndjson';
+            const path = '.tmp/audit-comment.md';
             if (!fs.existsSync(path)) {
-              core.info('No scheduled results to comment.');
+              core.info('No audit comment body was produced.');
               return;
             }
-
-            const lines = fs.readFileSync(path, 'utf8').trim().split('\n').filter(Boolean);
+            const body = fs.readFileSync(path, 'utf8');
+            const marker = body.split('\n')[0].trim();
             const owner = context.repo.owner;
             const repo = context.repo.repo;
+            const issue_number = Number(process.env.ISSUE_NUMBER);
 
-            for (const line of lines) {
-              const item = JSON.parse(line);
-              const pagesMdUrl = `https://${owner}.github.io/${repo}/${item.markdownPath}`;
-              const pagesHtmlUrl = `https://${owner}.github.io/${repo}/${item.htmlPath}`;
-              const pagesCsvUrl = `https://${owner}.github.io/${repo}/${item.csvPath}`;
-              const pagesPatternsCsvUrl = `https://${owner}.github.io/${repo}/${item.patternsCsvPath}`;
-              const pagesOverlapUrl = `https://${owner}.github.io/${repo}/${item.overlapMarkdownPath}`;
-              const ghMdUrl = `https://github.com/${owner}/${repo}/blob/main/${item.markdownPath}`;
-              const ghOverlapUrl = `https://github.com/${owner}/${repo}/blob/main/${item.overlapMarkdownPath}`;
-              const ghAccessibilityContextUrl = `https://github.com/${owner}/${repo}/blob/main/${item.accessibilityContextPath}`;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
+              per_page: 100
+            });
+            const existing = comments.find((comment) => (comment.body || '').includes(marker));
 
-              const commentLines = [
-                `Scheduled scan complete for **${item.scanTitle}** (${item.triggerType}).`,
-                '',
-                `- Accepted URLs scanned: ${item.acceptedCount}`,
-                `- URLs scanned this run: ${item.scannedCount}`,
-                `- Rejected URLs: ${item.rejectedCount}`,
-                ''
-              ];
-
-              // Add recommendation if only 1 URL was scanned
-              if (item.acceptedCount === 1) {
-                commentLines.push(`💡 **Only 1 URL was scanned.** Open Scans works best with multiple URLs. To generate a list of related URLs for a more thorough accessibility scan, try the [Top Task Finder](https://mgifford.github.io/top-task-finder/). You can edit this issue to add more URLs and reopen it to trigger a new scan.`);
-                commentLines.push('');
-              }
-
-              commentLines.push(
-                `Latest report (Pages, HTML): ${pagesHtmlUrl}`,
-                `Latest report (Pages, Markdown): ${pagesMdUrl}`,
-                `Latest CSV (Pages): ${pagesCsvUrl}`,
-                `Latest patterns CSV (Pages): ${pagesPatternsCsvUrl}`,
-                ...(item.accessibilityContextPath ? [`Latest accessibility context (GitHub): ${ghAccessibilityContextUrl}`] : []),
-                `Scanner overlap report (Pages): ${pagesOverlapUrl}`,
-                `Fallback (GitHub): ${ghMdUrl}`,
-                `Overlap fallback (GitHub): ${ghOverlapUrl}`,
-                '',
-                '_Issue remains open for future scheduled scans._'
-              );
-
-              const body = commentLines.join('\n');
-
-              await github.rest.issues.createComment({
-                owner,
-                repo,
-                issue_number: item.issueNumber,
-                body
-              });
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+              core.info(`Updated audit status comment ${existing.id}.`);
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+              core.info('Created the audit status comment.');
             }
+
+      - name: Upload scan evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scan-${{ matrix.audit.artifactName }}
+          path: .scan-output/
+          if-no-files-found: warn
+          retention-days: 7
