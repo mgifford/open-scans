@@ -94,3 +94,4 @@ profile or workflow changes.
 ## Related lessons
 
 - [Preferences and public-health attribution (2026-12-09)](LESSONS-LEARNED-2026-12-09.md)
+- [Evidence reporting, reference controls and merge hygiene (2026-12-11)](LESSONS-LEARNED-2026-12-11.md)
