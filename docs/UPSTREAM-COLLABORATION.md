@@ -114,6 +114,31 @@ false-positive resolution, a detection regression, a rule removal, a fixture
 change or an execution failure. Use `scanner/false-positive-history.mjs` and the
 history comparison to keep those categories separate.
 
+## 5a. Conforming-control discrepancy packet
+
+A packet prepared from `scanner/compare-reference.mjs` includes:
+
+- control ID, title, component and target URL;
+- the requirement (WCAG criterion and any declared ACT rule) and rationale;
+- the reference review status and the exact reference revision
+  (`referenceDigest` and `controlManifestDigest`);
+- the original engine rule, outcome, severity, message, documentation URL and
+  engine version;
+- the resolved target, frame/shadow context and interaction state;
+- the execution status, including unsupported, not executed, target not
+  reached or interaction not completed;
+- the mapping status (`verified`, `direct-wcag-verified`, `candidate`,
+  `unverified` or `derived-silence`) and provenance;
+- the comparison status (`suspected-false-positive`,
+  `reference-review-required`, `mapping-review-required`,
+  `requires-investigation`, and so on);
+- reproduction steps and supporting evidence;
+- the reviewed conclusion, if one exists.
+
+A packet with `reference-review-required` or `mapping-review-required` is not
+ready to send upstream. It first needs the reference or mapping question
+resolved. A packet with no independent review says so.
+
 ## 6. Approval boundary
 
 Open Scans prepares evidence for human approval. It does **not**:

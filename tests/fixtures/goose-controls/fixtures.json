@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "act-lab-fixture/2",
+  "description": "Trimmed fixture for Open Scans control-manifest tests.",
+  "cases": [
+    {
+      "id": "html-button-named",
+      "service": "lab",
+      "framework": "html",
+      "urlPath": "lab/names/button-named/",
+      "act": {
+        "ruleId": "97a4e1",
+        "ruleName": "Button has non-empty accessible name",
+        "ruleStatus": "approved",
+        "ruleRevision": "2023-08-31",
+        "ruleUrl": "https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/"
+      },
+      "expected": "passed",
+      "review": "unreviewed",
+      "target": {
+        "scope": "light-dom",
+        "selector": "#test-target"
+      },
+      "readySelector": "[data-test-ready='true']",
+      "provenance": {
+        "sourceFile": "services/lab/names/button-named/index.html",
+        "contentHash": "a28806f4f5d1f41ad1e4b3fa466ff5318be44b8547a91e72e3441ff44919f531",
+        "renderedHtmlHash": "bef23f23041a5084d0b7ef35940c28442d7b6638a328ab2ab7d8846285a8b0a5",
+        "assets": [
+          {
+            "path": "lab/lab-styles.css",
+            "sha256": "f203b928d38c60611b87f558f94130553507e6712befa1c6219768c48246e3a8"
+          }
+        ],
+        "contentFingerprint": "41aca9e4d8092c269b67de603af549e9174f4bbfb1bfa192fe1715b2e9cae216"
+      },
+      "notes": "Accessible name supplied by aria-label on an otherwise empty button.",
+      "reviewRecord": "lab/reviews/records/html-button-named.json",
+      "title": "Button with an accessible name"
+    },
+    {
+      "id": "applicability-no-buttons",
+      "title": "No buttons: rule 97a4e1 inapplicable",
+      "service": "lab",
+      "framework": "html",
+      "category": "applicability",
+      "scenarioId": "applicability-no-buttons",
+      "stateId": "default",
+      "urlPath": "lab/applicability/no-buttons/",
+      "act": {
+        "ruleId": "97a4e1",
+        "ruleName": "Button has non-empty accessible name",
+        "ruleStatus": "approved",
+        "ruleRevision": "2023-08-31",
+        "ruleUrl": "https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/"
+      },
+      "expected": "inapplicable",
+      "review": "unreviewed",
+      "target": {
+        "scope": "document"
+      },
+      "readySelector": "[data-test-ready='true']",
+      "provenance": {
+        "sourceFile": "services/lab/applicability/no-buttons/index.html",
+        "contentHash": "4dc3be3105e6adf569acd603817796620bdc7dbd23069d16709853a8beb569dc",
+        "renderedHtmlHash": "924d903c073c141ce8128183610bb85ce5616c0584651dce419ff8a9c05b7359",
+        "assets": [
+          {
+            "path": "lab/lab-styles.css",
+            "sha256": "f203b928d38c60611b87f558f94130553507e6712befa1c6219768c48246e3a8"
+          }
+        ],
+        "contentFingerprint": "a9b9db109cd80b71ffd17da257c35bda2cb783239d55be87af03c4492cb905e9"
+      },
+      "notes": "The page contains no button elements, so the rule has no applicable targets.",
+      "reviewRecord": "lab/reviews/records/applicability-no-buttons.json"
+    },
+    {
+      "id": "link-named",
+      "title": "Link with an accessible name",
+      "service": "lab",
+      "framework": "html",
+      "category": "isolated-act",
+      "scenarioId": "link-name",
+      "stateId": "default",
+      "urlPath": "lab/names/link-named/",
+      "act": {
+        "ruleId": "c487ae",
+        "ruleName": "Link has non-empty accessible name",
+        "ruleStatus": "approved",
+        "ruleRevision": "2023-08-31",
+        "ruleUrl": "https://www.w3.org/WAI/standards-guidelines/act/rules/c487ae/"
+      },
+      "expected": "passed",
+      "review": "unreviewed",
+      "target": {
+        "scope": "light-dom",
+        "selector": "#target",
+        "targetId": "target"
+      },
+      "readySelector": "[data-test-ready='true']",
+      "provenance": {
+        "sourceFile": "services/lab/names/link-named/index.html",
+        "contentHash": "8a5fe88b82e211fc1c01920d154bc29e1c81563e11ccde27e1ee3a1709ea3fb9",
+        "renderedHtmlHash": "3820c253fc54bf49e103a1b11b50bbd889e214d8c2e2d944a2552111b6517bff",
+        "assets": [
+          {
+            "path": "lab/lab-styles.css",
+            "sha256": "f203b928d38c60611b87f558f94130553507e6712befa1c6219768c48246e3a8"
+          }
+        ],
+        "contentFingerprint": "ed11d222c44595704b3296dea1bf46e2b1fd9bf699beeb55728bb496414e11d5"
+      },
+      "notes": "Visible link text supplies the name.",
+      "reviewRecord": "lab/reviews/records/link-named.json"
+    }
+  ]
+}

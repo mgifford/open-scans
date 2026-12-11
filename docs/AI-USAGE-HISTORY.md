@@ -105,6 +105,25 @@ These records preserve the original model/tool names, reported activities, and d
 | Claude Code (claude-sonnet-5) | Versioned cross-project accessibility fingerprints and replacement of misleading resolved-issue terminology with `notObserved` semantics | July 2026 |
 | big-pickle (opencode) | Secret redaction in scan artifacts, regression tests, and GitHub push-protection safeguards | September 2026 |
 
+### December 2026: conforming controls and false-positive investigation
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Published control contract | Fetched and validated `known-controls-published/1`, `known-controls/1`, the control schema and the five supporting endpoints before implementation |
+| Manifest ingestion | Added `controls[]`, `actExamples[]` and `comparisonControls[]` with distinct meanings, per-requirement expectations, ACT fixture de-duplication and relationship resolution |
+| Snapshot provenance | Added allowlisted HTTPS retrieval, redirect/size/timeout policy, SHA-256 digests, ETag/Last-Modified, validation status and explicit cached/unavailable states |
+| Conservative comparison | Added direct-WCAG versus ACT mapping provenance, explicit execution records, derived silence, interaction-state requirements and ambiguous-locator handling |
+| Reporting | Added the conforming-control outcome matrix, per-requirement cells with evidence links, the finding-volume explanation and illustrative-data labelling |
+| Review and history | Added review binding to the reference revision and a longitudinal control-evidence comparison with confounders |
+| External collections | Added a small adapter boundary and handover for future educational collections without adopting the Goose schema |
+| Verification | Unit tests for ingestion, matching, classification, matrix, snapshots, history and the adapter; live snapshot capture; report generation and browser checks recorded in the session handoff |
+
+No production scan was launched, no upstream issue was submitted and the Goose
+repository was not modified.
+
 ### December 2026: accessibility evidence, false positives and ACT alignment
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human

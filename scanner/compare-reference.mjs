@@ -29,6 +29,7 @@ import {
   renderReferenceComparisonDocument,
   renderReferenceComparisonMarkdown
 } from "./goose-reference.mjs";
+import { readReferenceSnapshot, referenceDataFromSnapshot } from "./reference-snapshot.mjs";
 
 function parseArgs(argv) {
   const args = {};
@@ -44,8 +45,8 @@ function parseArgs(argv) {
 
 function main() {
   const args = parseArgs(process.argv.slice(2));
-  if (!args.observations || !args.defects || !args.out) {
-    console.error("Usage: node scanner/compare-reference.mjs --observations <json> --defects <json> --out <json> [--fixtures <json>] [--provenance <json>] [--reviews <json>] [--evidence-reviews <json>] [--controls <json>] [--html <html>] [--markdown <md>]");
+  if (!args.observations || !args.out || (!args.defects && !args.snapshot)) {
+    console.error("Usage: node scanner/compare-reference.mjs --observations <json> (--snapshot <json> | --defects <json>) --out <json> [--fixtures <json>] [--provenance <json>] [--reviews <json>] [--evidence-reviews <json>] [--controls <json>] [--engines axe,alfa] [--html <html>] [--markdown <md>]");
     process.exit(2);
   }
 
@@ -53,21 +54,38 @@ function main() {
   const evidenceReviews = args.evidenceReviews
     ? JSON.parse(readFileSync(resolve(args.evidenceReviews), "utf8")).reviews ?? []
     : [];
-  const { reference, expectations } = loadReferenceFiles({
-    defects: resolve(args.defects),
-    fixtures: args.fixtures ? resolve(args.fixtures) : null,
-    provenance: args.provenance ? resolve(args.provenance) : null,
-    reviews: args.reviews ? resolve(args.reviews) : null,
-    controls: args.controls ? resolve(args.controls) : null,
-    evidenceReviews,
-    siteRoot: args.siteRoot ?? undefined
-  });
+  const engines = args.engines
+    ? args.engines.split(",").map((value) => value.trim()).filter(Boolean)
+    : null;
+
+  let reference;
+  let expectations;
+  if (args.snapshot) {
+    const snapshot = readReferenceSnapshot(resolve(args.snapshot));
+    try {
+      ({ reference, expectations } = referenceDataFromSnapshot(snapshot));
+    } catch (error) {
+      console.error(error.message);
+      process.exit(3);
+    }
+  } else {
+    ({ reference, expectations } = loadReferenceFiles({
+      defects: resolve(args.defects),
+      fixtures: args.fixtures ? resolve(args.fixtures) : null,
+      provenance: args.provenance ? resolve(args.provenance) : null,
+      reviews: args.reviews ? resolve(args.reviews) : null,
+      controls: args.controls ? resolve(args.controls) : null,
+      evidenceReviews,
+      siteRoot: args.siteRoot ?? undefined
+    }));
+  }
 
   const comparison = buildReferenceComparison({
     reference,
     expectations,
     observationsArtifact,
-    reviews: evidenceReviews
+    reviews: evidenceReviews,
+    engines
   });
 
   mkdirSync(dirname(resolve(args.out)), { recursive: true });
@@ -82,8 +100,11 @@ function main() {
   }
 
   console.log(`Wrote ${args.out}`);
+  console.log(`- reference snapshot: ${comparison.reference.snapshot?.status ?? "no snapshot metadata"}`);
   console.log(`- reference expectations: ${comparison.summary.referenceExpectations}`);
+  console.log(`- curated controls available/reached/evaluated: ${comparison.summary.curatedControlsAvailable}/${comparison.summary.curatedControlsReached}/${comparison.summary.curatedControlsEvaluated}`);
   console.log(`- matched observations: ${comparison.summary.matchedObservations}`);
+  console.log(`- derived not-reported observations: ${comparison.summary.derivedNotReportedObservations}`);
   console.log(`- unmatched observations: ${comparison.summary.unmatchedObservations}`);
   console.log(`- unobserved expectations: ${comparison.summary.unobservedExpectations}`);
   console.log(`- suspected false positives: ${comparison.summary.suspectedFalsePositives}`);

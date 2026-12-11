@@ -76,12 +76,14 @@ A missing finding does not establish a pass. Multiple findings do not necessaril
 
 Open Scans uses [W3C Accessibility Conformance Testing (ACT) Rules](https://www.w3.org/WAI/standards-guidelines/act/rules/) to help compare testing results where appropriate mappings exist.
 
-It also works with [Record a Goose Sighting](https://github.com/mgifford/record-a-goose-sighting), a deliberately inaccessible training playground containing known defects, test fixtures, and manual review evidence.
+It also works with [Record a Goose Sighting](https://github.com/mgifford/record-a-goose-sighting), a deliberately inaccessible training playground containing known defects, conforming controls, test fixtures, and manual review evidence.
 
 The projects have separate responsibilities:
 
-- **Record a Goose Sighting** maintains test cases, expected outcomes, and manual testing evidence.
+- **Record a Goose Sighting** maintains test cases, expected outcomes, conforming controls, and manual testing evidence.
 - **Open Scans** executes testing engines, maps rules, resolves targets, compares findings, and tracks results.
+
+A reported failure against a conforming control is investigated as a potential false positive. It is not treated as confirmed until independent review is bound to the observation, engine version and reference revision. The published control manifest is consumed as a versioned snapshot, never as executable instructions.
 
 This separation supports reproducible research without assuming that any particular testing engine is authoritative.
 

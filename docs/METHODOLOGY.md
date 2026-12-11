@@ -189,8 +189,8 @@ influence engine development unless documented evidence establishes that.
 
 ## 7. Finding volume
 
-More findings do not necessarily mean better testing. Differences in finding
-volume can result from:
+**Reporting more errors does not mean an accessibility engine is better.**
+Differences in finding volume can result from:
 
 - Different rule coverage.
 - Different intended audiences.

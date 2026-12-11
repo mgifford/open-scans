@@ -1,0 +1,280 @@
+{
+  "schemaVersion": "act-lab-provenance/1",
+  "repositoryCommit": "c853f745b2f497894100ea49d527e59037c3117a",
+  "manifest": {
+    "path": "services/lab/fixtures.json",
+    "sha256": "0066f64fedf2b6bf4f57af7689436256d7388099d8c7fc85ac6835c667b386a0"
+  },
+  "build": {
+    "node": "v22.23.5",
+    "vite": "6.4.6",
+    "base": "/record-a-goose-sighting/"
+  },
+  "upstreamAct": {
+    "path": "services/lab/upstream/metadata.json",
+    "snapshotSha256": "b843aa4d85b6bbe50c20a2afd284d522d258ac48132ca704086783449a30049a",
+    "retrievedAt": "2026-11-19T02:03:55.931Z"
+  },
+  "fixtures": [
+    {
+      "id": "html-valid-role",
+      "scenarioId": null,
+      "urlPath": "lab/aria/role-valid/",
+      "renderedHtmlHash": "5a2bcdccd6171e284183968f030b35dca19e803624c3d66591e289fa15a540d6",
+      "contentFingerprint": "5fcecd941c8a33a6cc9f67759edbac886eeb8e48badae99899c73d8282a27aaa"
+    },
+    {
+      "id": "html-invalid-role",
+      "scenarioId": null,
+      "urlPath": "lab/aria/role-invalid/",
+      "renderedHtmlHash": "49fd23430add5c629f431004ccfc82077d879b9fdd8b476aaca40779ac07323d",
+      "contentFingerprint": "2b7efbbdca7adfea034f8c15b35dee44c71beaf26bcb29b04a83eda7a8c5e5f1"
+    },
+    {
+      "id": "html-button-named",
+      "scenarioId": null,
+      "urlPath": "lab/names/button-named/",
+      "renderedHtmlHash": "bef23f23041a5084d0b7ef35940c28442d7b6638a328ab2ab7d8846285a8b0a5",
+      "contentFingerprint": "41aca9e4d8092c269b67de603af549e9174f4bbfb1bfa192fe1715b2e9cae216"
+    },
+    {
+      "id": "html-button-unnamed",
+      "scenarioId": null,
+      "urlPath": "lab/names/button-unnamed/",
+      "renderedHtmlHash": "42d17252f4c61abf4cbaa79946b68b1c778a57c79aff0df5b699151b3a4a2d7d",
+      "contentFingerprint": "d2f9d0defe8a0381e38a3da2379e342f34bf653590bceb9cb3c016be7a81dd44"
+    },
+    {
+      "id": "react-button-initial",
+      "scenarioId": null,
+      "urlPath": "hedgehog/?state=initial",
+      "renderedHtmlHash": "58fb2ebdb15a5817120de451c1875832a71cada21813b1dd501f7a7244841c7b",
+      "contentFingerprint": "442a414b11266a9d5e744f225d1c1561e544af181ac924648707477a801a2e9c"
+    },
+    {
+      "id": "react-button-updated",
+      "scenarioId": null,
+      "urlPath": "hedgehog/?state=updated",
+      "renderedHtmlHash": "58fb2ebdb15a5817120de451c1875832a71cada21813b1dd501f7a7244841c7b",
+      "contentFingerprint": "442a414b11266a9d5e744f225d1c1561e544af181ac924648707477a801a2e9c"
+    },
+    {
+      "id": "vue-button-initial",
+      "scenarioId": null,
+      "urlPath": "wombat/?state=initial",
+      "renderedHtmlHash": "c5e8bc40aea1583ee548122af6fa0a5cc8c86d8e07b1d8a7b27c4df793df119b",
+      "contentFingerprint": "da1976a8978dd40b016b8b17140bbf7b789780f0eef61f0085f48e40f3954323"
+    },
+    {
+      "id": "vue-button-updated",
+      "scenarioId": null,
+      "urlPath": "wombat/?state=updated",
+      "renderedHtmlHash": "c5e8bc40aea1583ee548122af6fa0a5cc8c86d8e07b1d8a7b27c4df793df119b",
+      "contentFingerprint": "da1976a8978dd40b016b8b17140bbf7b789780f0eef61f0085f48e40f3954323"
+    },
+    {
+      "id": "paca-valid-open",
+      "scenarioId": null,
+      "urlPath": "paca/?role=valid&shadow=open",
+      "renderedHtmlHash": "39a4729c312d8896fff8f1dacd96d79de3971b430229bb555c9b4ae874806109",
+      "contentFingerprint": "701e15c9e47efb7c8076c3b36e7f392429f0668073420fd9e0dc6b4d1a38efef"
+    },
+    {
+      "id": "paca-invalid-open",
+      "scenarioId": null,
+      "urlPath": "paca/?role=invalid&shadow=open",
+      "renderedHtmlHash": "39a4729c312d8896fff8f1dacd96d79de3971b430229bb555c9b4ae874806109",
+      "contentFingerprint": "701e15c9e47efb7c8076c3b36e7f392429f0668073420fd9e0dc6b4d1a38efef"
+    },
+    {
+      "id": "paca-invalid-closed",
+      "scenarioId": null,
+      "urlPath": "paca/?role=invalid&shadow=closed",
+      "renderedHtmlHash": "39a4729c312d8896fff8f1dacd96d79de3971b430229bb555c9b4ae874806109",
+      "contentFingerprint": "701e15c9e47efb7c8076c3b36e7f392429f0668073420fd9e0dc6b4d1a38efef"
+    },
+    {
+      "id": "correlation-two-images-a",
+      "scenarioId": "two-distinct-images",
+      "urlPath": "lab/correlation/two-images/",
+      "renderedHtmlHash": "ce3ae84434a8c8d56b571626f19ba06c4d57160baf3585b4758e1d8f98bdc1cc",
+      "contentFingerprint": "06b81b646c973bb7dcd90e064afacee6f3b39f7a4256f9fa63d967fe31fa6138"
+    },
+    {
+      "id": "correlation-two-images-b",
+      "scenarioId": "two-distinct-images",
+      "urlPath": "lab/correlation/two-images/",
+      "renderedHtmlHash": "ce3ae84434a8c8d56b571626f19ba06c4d57160baf3585b4758e1d8f98bdc1cc",
+      "contentFingerprint": "06b81b646c973bb7dcd90e064afacee6f3b39f7a4256f9fa63d967fe31fa6138"
+    },
+    {
+      "id": "correlation-two-images-control",
+      "scenarioId": "two-distinct-images",
+      "urlPath": "lab/correlation/two-images/",
+      "renderedHtmlHash": "ce3ae84434a8c8d56b571626f19ba06c4d57160baf3585b4758e1d8f98bdc1cc",
+      "contentFingerprint": "06b81b646c973bb7dcd90e064afacee6f3b39f7a4256f9fa63d967fe31fa6138"
+    },
+    {
+      "id": "correlation-single-image",
+      "scenarioId": "single-image",
+      "urlPath": "lab/correlation/single-image/",
+      "renderedHtmlHash": "174b4fc2cec867f8b07c01967c5af32cb4ae3c06e8cff55711975fdbad289fbd",
+      "contentFingerprint": "a6e85b4550a1224fac4a0d4660be1c896a880b35b25bdb9702ab228c1bfc5af2"
+    },
+    {
+      "id": "correlation-multi-rule-button-name",
+      "scenarioId": "single-target-two-rules",
+      "urlPath": "lab/correlation/multiple-rules-one-target/",
+      "renderedHtmlHash": "02919f575fc1d29479524e5eb8bd1b6d05b1235502c9a5f1fc48bc2dc787d408",
+      "contentFingerprint": "454588b9004099b7b8e64eca653d2d25dc57d8d504760aa5746cd754bb76687b"
+    },
+    {
+      "id": "correlation-multi-rule-role-value",
+      "scenarioId": "single-target-two-rules",
+      "urlPath": "lab/correlation/multiple-rules-one-target/",
+      "renderedHtmlHash": "02919f575fc1d29479524e5eb8bd1b6d05b1235502c9a5f1fc48bc2dc787d408",
+      "contentFingerprint": "454588b9004099b7b8e64eca653d2d25dc57d8d504760aa5746cd754bb76687b"
+    },
+    {
+      "id": "correlation-repeated-unnamed-a",
+      "scenarioId": "repeated-controls",
+      "urlPath": "lab/correlation/repeated-controls/",
+      "renderedHtmlHash": "c18607f981164023c0ac8db9bbf9c65e24d78bcc73130b79954b7f24edd53c49",
+      "contentFingerprint": "561f7fff7de9f704ad19c28bfea86c319bc224d22cfe2448924239e7c1982bc5"
+    },
+    {
+      "id": "correlation-repeated-unnamed-b",
+      "scenarioId": "repeated-controls",
+      "urlPath": "lab/correlation/repeated-controls/",
+      "renderedHtmlHash": "c18607f981164023c0ac8db9bbf9c65e24d78bcc73130b79954b7f24edd53c49",
+      "contentFingerprint": "561f7fff7de9f704ad19c28bfea86c319bc224d22cfe2448924239e7c1982bc5"
+    },
+    {
+      "id": "correlation-repeated-unnamed-c",
+      "scenarioId": "repeated-controls",
+      "urlPath": "lab/correlation/repeated-controls/",
+      "renderedHtmlHash": "c18607f981164023c0ac8db9bbf9c65e24d78bcc73130b79954b7f24edd53c49",
+      "contentFingerprint": "561f7fff7de9f704ad19c28bfea86c319bc224d22cfe2448924239e7c1982bc5"
+    },
+    {
+      "id": "correlation-repeated-named-a",
+      "scenarioId": "repeated-controls",
+      "urlPath": "lab/correlation/repeated-controls/",
+      "renderedHtmlHash": "c18607f981164023c0ac8db9bbf9c65e24d78bcc73130b79954b7f24edd53c49",
+      "contentFingerprint": "561f7fff7de9f704ad19c28bfea86c319bc224d22cfe2448924239e7c1982bc5"
+    },
+    {
+      "id": "correlation-repeated-named-b",
+      "scenarioId": "repeated-controls",
+      "urlPath": "lab/correlation/repeated-controls/",
+      "renderedHtmlHash": "c18607f981164023c0ac8db9bbf9c65e24d78bcc73130b79954b7f24edd53c49",
+      "contentFingerprint": "561f7fff7de9f704ad19c28bfea86c319bc224d22cfe2448924239e7c1982bc5"
+    },
+    {
+      "id": "frame-single-target",
+      "scenarioId": "single-frame",
+      "urlPath": "lab/frames/single-frame/",
+      "renderedHtmlHash": "f7f8d3fb031c47bc9c039c5c65fe2ef4fbe402bb32918820bffffd7ff3163375",
+      "contentFingerprint": "ac5020224e664edbba47d7d2ea51c78ab87df3361a7391760f75624af0f8b1b3"
+    },
+    {
+      "id": "frame-nested-target",
+      "scenarioId": "nested-frame",
+      "urlPath": "lab/frames/nested-frame/",
+      "renderedHtmlHash": "bc41404c64c6529c1a831ac170eebcad67e627b2da128706e6b149648d8288af",
+      "contentFingerprint": "9eb5cd0e9871fd2c8126d75e25fe5dd51b136d567a54eef4f7030883a9c81bfe"
+    },
+    {
+      "id": "frame-two-first",
+      "scenarioId": "two-frames",
+      "urlPath": "lab/frames/two-frames/",
+      "renderedHtmlHash": "82ff6b4d3c4f4225fab1bdda35798e1a6a108abde8117fcf1b7c42aa2202a3ab",
+      "contentFingerprint": "963bfada4710625f946f0fb72c235040e311522cf4ab121eaea40645b0d65188"
+    },
+    {
+      "id": "frame-two-second",
+      "scenarioId": "two-frames",
+      "urlPath": "lab/frames/two-frames/",
+      "renderedHtmlHash": "82ff6b4d3c4f4225fab1bdda35798e1a6a108abde8117fcf1b7c42aa2202a3ab",
+      "contentFingerprint": "8f7586c918cb44dceca6485cf9956f66bd2df803c12995e89614d5cf33ef3795"
+    },
+    {
+      "id": "react-button-async",
+      "scenarioId": "react-async",
+      "urlPath": "hedgehog/?state=async",
+      "renderedHtmlHash": "58fb2ebdb15a5817120de451c1875832a71cada21813b1dd501f7a7244841c7b",
+      "contentFingerprint": "442a414b11266a9d5e744f225d1c1561e544af181ac924648707477a801a2e9c"
+    },
+    {
+      "id": "react-button-replaced",
+      "scenarioId": "react-replaced",
+      "urlPath": "hedgehog/?state=replaced",
+      "renderedHtmlHash": "58fb2ebdb15a5817120de451c1875832a71cada21813b1dd501f7a7244841c7b",
+      "contentFingerprint": "442a414b11266a9d5e744f225d1c1561e544af181ac924648707477a801a2e9c"
+    },
+    {
+      "id": "vue-button-async",
+      "scenarioId": "vue-async",
+      "urlPath": "wombat/?state=async",
+      "renderedHtmlHash": "c5e8bc40aea1583ee548122af6fa0a5cc8c86d8e07b1d8a7b27c4df793df119b",
+      "contentFingerprint": "da1976a8978dd40b016b8b17140bbf7b789780f0eef61f0085f48e40f3954323"
+    },
+    {
+      "id": "paca-valid-nested",
+      "scenarioId": "paca-nested-open",
+      "urlPath": "paca/?role=valid&shadow=nested",
+      "renderedHtmlHash": "39a4729c312d8896fff8f1dacd96d79de3971b430229bb555c9b4ae874806109",
+      "contentFingerprint": "701e15c9e47efb7c8076c3b36e7f392429f0668073420fd9e0dc6b4d1a38efef"
+    },
+    {
+      "id": "interaction-reveal-target",
+      "scenarioId": "reveal-target",
+      "urlPath": "lab/interaction/reveal-target/",
+      "renderedHtmlHash": "8ea8f4070310b12058e5ba8ddcfc9c60a4ddce213acb4578d3089127895a307c",
+      "contentFingerprint": "be603477fb14060a292c3eade33cf693081320c8a334d0ebd049c98717d18def"
+    },
+    {
+      "id": "applicability-no-buttons",
+      "scenarioId": "applicability-no-buttons",
+      "urlPath": "lab/applicability/no-buttons/",
+      "renderedHtmlHash": "924d903c073c141ce8128183610bb85ce5616c0584651dce419ff8a9c05b7359",
+      "contentFingerprint": "a9b9db109cd80b71ffd17da257c35bda2cb783239d55be87af03c4492cb905e9"
+    },
+    {
+      "id": "applicability-no-images",
+      "scenarioId": "applicability-no-images",
+      "urlPath": "lab/applicability/no-images/",
+      "renderedHtmlHash": "f6f6c1e27ea4164359528c9405bb422cbc81ad5681eaa8b6c1b8d48067307e0d",
+      "contentFingerprint": "879502bdbbb8c9cb0f7f88609e896a20d469a937374524bcd98e52464a999588"
+    },
+    {
+      "id": "link-named",
+      "scenarioId": "link-name",
+      "urlPath": "lab/names/link-named/",
+      "renderedHtmlHash": "3820c253fc54bf49e103a1b11b50bbd889e214d8c2e2d944a2552111b6517bff",
+      "contentFingerprint": "ed11d222c44595704b3296dea1bf46e2b1fd9bf699beeb55728bb496414e11d5"
+    },
+    {
+      "id": "link-unnamed",
+      "scenarioId": "link-name",
+      "urlPath": "lab/names/link-unnamed/",
+      "renderedHtmlHash": "620945d5f0c4ae558181c81cce25d61b48eb1303440bd754b9d7056b60a3b7a7",
+      "contentFingerprint": "fe286d6c970b023c43c9f62cdbef31b4f1425b05af6d70b729eae180eb46a27f"
+    },
+    {
+      "id": "field-named",
+      "scenarioId": "field-name",
+      "urlPath": "lab/names/field-named/",
+      "renderedHtmlHash": "a28430b62d608065c7e5b343293329f19fa07e3472541e42e806b7a6500629f5",
+      "contentFingerprint": "533ab2b9b495c7fe29ed7e5605dbabbbca8ec23239d4b7f8b8d33d3fecdd7a45"
+    },
+    {
+      "id": "field-unnamed",
+      "scenarioId": "field-name",
+      "urlPath": "lab/names/field-unnamed/",
+      "renderedHtmlHash": "6ef32eb4e3cad12a5bc69bf20742f601bd23d576db21748ed197d4a9ba56dbfb",
+      "contentFingerprint": "f8688099357e2531f84ea54e8df677485b24fbb1bb7f93fe977d4b0cf9012ff1"
+    }
+  ],
+  "aggregateFingerprint": "591e1b9cb57bed9badb3731e0737290bb843d48755e9f1684ed51b619c068a6f"
+}

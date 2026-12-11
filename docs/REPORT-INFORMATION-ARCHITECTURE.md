@@ -578,6 +578,13 @@ node scripts/render-report-fixture.mjs \
   --out=.tmp/report-preview/issue-461.html
 ```
 
+On 2026-12-11 the finding-volume heading changed to **Reporting more errors does
+not mean an accessibility engine is better.** Regenerating the same fixture
+produced 2,098,042 bytes in 58.2 ms. DOM element count and inline JavaScript
+bytes were not re-measured for this text-only change. The reference comparison
+report is a separate generated document; its browser validation is recorded in
+[AI-SESSION-HANDOFF.md](AI-SESSION-HANDOFF.md).
+
 ### Browser validation
 
 `node scripts/validate-remediation-report.mjs --report=.tmp/report-preview/issue-461.html --browser=chromium`

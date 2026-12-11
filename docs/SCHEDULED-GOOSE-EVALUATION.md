@@ -74,10 +74,23 @@ The ACT laboratory cohort currently tracks:
 - browser;
 - target-resolution, correlation and rule-semantics versions.
 
-The Goose defect registry is not part of the weekly ACT cohort. It is consumed
-offline by `scanner/goose-reference.mjs`, and every comparison carries the
-dataset digest. This avoids a network dependency and avoids exposing the answer
-key to the evaluation execution.
+The Goose reference data is captured separately from the weekly ACT cohort and
+consumed offline by `scanner/goose-reference.mjs`. A capture records the control
+manifest, defect manifest, fixtures, provenance, review index, canonical
+registry and control schema with source URL, HTTP status, ETag/Last-Modified,
+retrieval time, SHA-256 digest and validation status.
+
+Every comparison carries the `referenceDigest`, `controlManifestDigest` and
+snapshot metadata. The conforming-control matrix and the discrepancy report are
+generated from the captured observation artifact and the snapshot, not from a
+live fetch during evaluation. This avoids a network dependency and keeps the
+answer key out of the execution step.
+
+The published control manifest was verified on 2026-12-11
+(`known-controls-published/1`; 6 curated controls, 9 curated expectations, 16
+derived ACT examples, 36 comparison-control relationships). The counts are kept
+distinct; they are not added into a single control total.
+
 
 ## 6. Browser and environment visibility
 
@@ -91,7 +104,9 @@ as detection changes; the history comparison names them as confounders.
 No new workflow, scheduler or persistence path was introduced. The change adds
 `engineVersions` to the existing finalize payload after reading the existing
 `observations.json`. Existing leases, segments, retries and recovery budgets are
-unchanged.
+unchanged. The control comparison is a post-capture, offline step over the
+existing `observations.json`; it does not change engine execution, checkpoint
+acknowledgement or cohort completeness.
 
 ## 8. Maintainer actions
 
@@ -103,3 +118,8 @@ unchanged.
    existing 24-hour completion window and capacity are sufficient.
 4. **Collect a multi-week series** before claiming the 24-hour objective is met.
 5. **Do not launch a production workflow solely to test this review.**
+6. **Approve the reference capture separately.** `npm run capture:reference`
+   performs network retrieval. Run it only after approval, and keep the
+   resulting snapshot outside the evaluation execution. A cached snapshot is
+   labelled as cached; never silently replace an unavailable manifest with
+   stale data.

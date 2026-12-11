@@ -1056,6 +1056,6 @@ test("Markdown report states evidence limits and finding volume", () => {
   const report = toMarkdownReport(summary);
   assert.match(report, /## What these findings are/);
   assert.match(report, /More reported findings do not necessarily indicate better testing/);
-  assert.match(report, /## More findings do not necessarily mean better testing/);
+  assert.match(report, /## Reporting more errors does not mean an accessibility engine is better\./);
   assert.match(report, /Not independently assessed/);
 });

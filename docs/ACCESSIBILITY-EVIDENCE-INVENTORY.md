@@ -1,6 +1,6 @@
 # Accessibility evidence capability inventory
 
-**Status:** 2026-12-11, maintained on branch `feat/engine-retries`.
+**Status:** 2026-12-11, updated on branch `feat/goose-controls`.
 **Purpose:** identify what exists before extending it, so the work reuses one
 scanning, normalization, mapping and reporting pipeline instead of creating a
 parallel stack.
@@ -42,8 +42,13 @@ parallel stack.
 | Public methodology page | `scripts/render-methodology.mjs`, `methodology.html` | Existing site preferences |
 | ACT outcome matrix | `scanner/act-lab/outcome-matrix.mjs` | Existing `latest.json` |
 | ACT static report | `scanner/act-lab/render-report.mjs` | Matrix + latest data |
-| Goose reference consumer | `scanner/goose-reference.mjs` | Published Goose manifests; optional synthetic controls |
-| Offline reference comparison CLI | `scanner/compare-reference.mjs` | Captured observations + local manifests |
+| Goose reference consumer | `scanner/goose-reference.mjs` | Published Goose defect, fixture and control manifests |
+| Published control manifest ingestion | `scanner/goose-reference.mjs` | `known-controls-published/1`; three collections kept distinct |
+| Reference snapshot and provenance | `scanner/reference-snapshot.mjs`, `scanner/capture-reference.mjs` | Allowlisted HTTPS retrieval, digest, ETag, validation status |
+| Offline reference comparison CLI | `scanner/compare-reference.mjs` | Captured observations + local manifests or a snapshot |
+| Accessible control outcome matrix | `scanner/control-matrix.mjs` | Existing comparison evidence |
+| Control evidence history | `scanner/control-history.mjs`, `scanner/compare-control-history.mjs` | Two existing comparison artifacts |
+| External collection adapter | `scanner/reference-collections.mjs` | Publisher material via a small caller-written reader |
 | False-positive history | `scanner/false-positive-history.mjs` | Reviewed records |
 | Engine profiles | `scanner/data/engine-profiles.json`, `scripts/render-engine-profiles.mjs` | Documented upstream sources |
 
@@ -77,12 +82,13 @@ parallel stack.
 
 ## 5. Remaining limitations and dependencies
 
-1. **No published Goose conforming-control manifest.** The consumer supports
-   the current defect and ACT fixture manifests plus an explicitly synthetic
-   control contract. See `docs/GOOSE-SIGHTING-INTEGRATION.md`.
-2. **No independent Goose review yet.** Current records are automatically
-   reproduced but not independently reviewed, so confirmed false positives
-   remain unknown.
+1. **No independent Goose review yet.** The published controls are
+   automatically reproduced but not independently reviewed, so a reported
+   failure against a control is a reference-review requirement, not a confirmed
+   false positive.
+2. **No production Goose control comparison.** The integration is verified with
+   the published snapshot and a synthetic observation artifact. The report says
+   when observations are illustrative. See `docs/GOOSE-SIGHTING-INTEGRATION.md`.
 3. **Cross-project target identity is not yet unified.** Open Scans DOM target
    ids and Goose occurrence fingerprints are different identities; locator
    matching is the fallback.
@@ -105,7 +111,7 @@ parallel stack.
 | :--- | :--- | :--- | :--- |
 | **ACCESSIBILITY.md** | Canonical repair catalogue, trusted-source discovery, governance templates | Existing deterministic repair lookup (`scanner/repair-guidance.mjs`, `scanner/repair-retrieval.mjs`) | Open Scans does not copy or fork the repair catalogue |
 | **Accessibility Skills** | AI-agent skills, skill-sync tooling and an exploratory agent evaluation corpus | None at runtime. Open Scans does not add a second AI evaluation framework. An external evidence consumer can use Open Scans artifacts. | Open Scans does not vendor skills or run models during scanning/reporting |
-| **Record a Goose Sighting** | Fixtures, defects, reference expectations, reviews | Offline reference consumer and ACT laboratory fixture manifest | Open Scans never writes to the Goose repository |
+| **Record a Goose Sighting** | Fixtures, defects, conforming controls, reference expectations, reviews | Offline reference consumer, control matrix, ACT laboratory fixture manifest | Open Scans never writes to the Goose repository |
 | **Vital Core** | Continuous monitoring of a known inventory | Optional evidence adapter, not a dependency | Open Scans remains on-demand |
 | **Firefox Energy Scanner** | Performance/energy/component evidence | `accessibility-context.json` join | Accessibility and performance evidence remain separate |
 | **ai-home** | Not inspected because the public README endpoint returned 404 on 2026-12-11 | None | No integration is assumed |
