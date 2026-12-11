@@ -1,0 +1,1199 @@
+{
+  "schemaVersion": "history-comparison/1",
+  "generatedAt": "2026-12-11T12:23:56.038Z",
+  "previous": {
+    "generatedAt": "2026-12-05T08:44:53.419Z",
+    "issueNumber": 68,
+    "scanTitle": "London DARKMODE",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 620,
+      "repeatedObservations": 0,
+      "correlatedObservations": 135,
+      "singleEngineObservations": 196,
+      "insufficientEvidenceObservations": 289,
+      "notComparableObservations": 0,
+      "correlatedIssues": 67,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 67,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 196,
+      "relatedFindings": 0,
+      "targetDisagreements": 69
+    }
+  },
+  "current": {
+    "generatedAt": "2026-12-11T12:23:55.982Z",
+    "issueNumber": 68,
+    "scanTitle": "London DARKMODE",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 2300,
+      "repeatedObservations": 4,
+      "correlatedObservations": 218,
+      "singleEngineObservations": 43,
+      "insufficientEvidenceObservations": 2035,
+      "notComparableObservations": 0,
+      "correlatedIssues": 97,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 97,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 43,
+      "relatedFindings": 0,
+      "targetDisagreements": 3
+    }
+  },
+  "comparable": true,
+  "comparisonId": "5c16e589ec55e69dfe2a4ee99605b88c0e6b9039154a0e9c49239327a7c7f2d9",
+  "metadataDifferences": [],
+  "counts": {
+    "previousIssues": 67,
+    "currentIssues": 97,
+    "persisting": 0,
+    "changed": 64,
+    "new": 33,
+    "notObserved": 3
+  },
+  "reconciliation": {
+    "currentAccountedFor": 97,
+    "currentIssues": 97,
+    "previousAccountedFor": 67,
+    "previousIssues": 67,
+    "complete": true
+  },
+  "changes": {
+    "persisting": [],
+    "changed": [
+      {
+        "correlatedIssueId": "f28f940e4ffda13b4694b6ccaa0a0207510248fc564cb79a356709ed4d0fa4cb",
+        "previousIssueId": "9b6938fc8d570616eddd707506777068738651ab5eeb135ec5eaf02c47b7d009",
+        "url": "https://consultations.tfl.gov.uk/buses/436-452",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:de8cc552b9599760a419f765b9b8e1ea0412764bff58ba5738d52cf1201bea7b:/html[1]/body[1]/div[1]/div[1]/img[1]",
+        "targetId": "dom:v1:88bfaf7dece67b666c6eb57a83912a4564b14cfd9e9f50caa61766854d25cf2f:/html[1]/body[1]/div[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "4be227cba00788b055d6e16ff770ebd04527b97f49cdb51083e5117b2ce4748a",
+        "previousIssueId": "95f77044b93f686d5925b1e1f3b51481b6ec1a7f2ec515d8bdc5dd65ffc1c5e3",
+        "url": "https://consultations.tfl.gov.uk/buses/436-452",
+        "family": "act:b4f0c3",
+        "previousTargetId": "dom:v1:de8cc552b9599760a419f765b9b8e1ea0412764bff58ba5738d52cf1201bea7b:/html[1]/head[1]/meta[2]",
+        "targetId": "dom:v1:88bfaf7dece67b666c6eb57a83912a4564b14cfd9e9f50caa61766854d25cf2f:/html[1]/head[1]/meta[2]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "c11db45d0b77f863da80cda5da1ac6dc9b648ba4e9df808c673937eb5219ea85",
+        "previousIssueId": "858d66d916d6be7592e0eff8bd9b0bde7ae35d45e8f036d2680c69167c1395c5",
+        "url": "https://www.london.gov.uk/",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:b0260bf08d7b55c294b8ae1f85849e9283b629b1cef3c3d9fcd2da1e9e9a5617:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:0d0b2677696bc4af102a1b5434a8f69176afad22bdbaf46b715f7c9c9337da5a:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "f44e9ca92af07487e78798a8f839399cf3fbaaa1677f27c647b93319f969aff7",
+        "previousIssueId": "7820b4d5c929ca74fe349ef02b4e82aa822dbb8ea9fc99df6a31a78be637f8a0",
+        "url": "https://www.london.gov.uk/boris-johnson/register-of-interests",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:7460196a48e005356e05dadebcbceee46f51efacf6a0bdcf648e575ce7523106:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:2129eeb08d8c4275f81a4454338d44df7b1ebd86c3db26a4bb34b7fd13a5b260:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "cd8f1a710111678d384e0f9002a4ec4ccfca899d9b0cd970f5047abd622362d0",
+        "previousIssueId": "efbf7625987a8af1556da27ffa9c4ad9953c4d9866e246ef651f851b11e84324",
+        "url": "https://www.london.gov.uk/city-hall-blog/applying-government-service-standard-london-boroughs",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:34ebc7d72d2baf6c3955ee525872b32044b09c945f3f57346de270f1d5c9685b:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:da43d83d679056f28ed9a804c2a77b5e1cf684a49f0a28e03e3eb9d6fa2d8dc6:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "33a76f47d6756b1bddb68e9ba4c93433f4d7b11f244a5c54921b540873767c4c",
+        "previousIssueId": "17ade4be277ec0df6eb27974866de52ffd3eff9509149d6f707a7730c82543be",
+        "url": "https://www.london.gov.uk/city-hall-blog/digital-service-standard-local-government",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:b463eda1f7fda38d9f7b1c63b4bae69f26f5244fad082447031190d0ca631af0:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:1fba305c4d2ca543e98d3acafd65251c0cb1a8838015cd940f29c746754bd664:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "fe1f912b4521541bb531c3eefa74d82425389410c1d7bf1dbda3d9d76967fa32",
+        "previousIssueId": "2740d5dce7db6733e2edf63f03ff68839b22680b07d82e010b84bb3cb56e4f0a",
+        "url": "https://www.london.gov.uk/city-hall-blog/find-out-how-our-empty-land-being-used-benefit-londoners",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:e42b0b51c0d2f30646252e438afb3f3f9041e0cdad6319c61cfcd8858ca9c9af:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:7f51940a61cef1af705877c38d0cd9cbf28ef64457732ec5cd58ea9fe084d06c:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "bdb33aae0766625dca581662b1a3baa6d5a99980baa04d2fb4bdbdb3e76f4c70",
+        "previousIssueId": "2cb4d4d40167a222d8268a248b8244831d00ef29e321f1ed73d3a3fef9c0d969",
+        "url": "https://www.london.gov.uk/city-hall-blog/finding-ways-get-more-women-cleantech-and-keep-them-there",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:193f7ca74347c551c0c7ead02ad3861305fa1482d8a748eaafee1d7b88e9bf93:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:09e38810e432ff8f0276cebab2a4b566465fd3c0f2ff753e907e18c72adba43a:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "12dbc26b039eb373a0b428b9264fb6a12973d663f6961444ab681dffa246d3bc",
+        "previousIssueId": "bdf9ce04400691bfe0530e6592eaf3bb4755c65303358b3e84dd1ffb8c0cc1ef",
+        "url": "https://www.london.gov.uk/city-hall-blog/grenfell-tower-national-memorial-service",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:acc791dbf1832a8129e2d466205412a5eb8241af1c103dea10e926a17bda49ce:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:60abd4bf4e31dbf69979af7348369f541c3aa881ddfc0c688c091cc86b94d643:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "51fe89a7b0c16d5fb0729bb523662b7a037425ab74ee3b63bcaebaf7eb2d5a54",
+        "previousIssueId": "5b684d48eb519debb4f882de6509353a54542a81ed516b9940827d32df7121fe",
+        "url": "https://www.london.gov.uk/city-hall-blog/how-register-covid-summer-food-fund",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:4ce3407cf6d63211c9bf318b6ad6d7b53c6452d0bd6513d8fb888e4593dd128d:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:2b710aab0014cb24c51c23fbe3947981febe0d6a793ef09b8610e24be523847d:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "736db1d6041cf30354876ea13e6b30126dd28c8a91dab9f172bdc215d0f4e620",
+        "previousIssueId": "5f6eaa9eedc40e38df8d23e08183ada19b87035f59c720a361106db210f1d503",
+        "url": "https://www.london.gov.uk/city-hall-blog/im-committed-improving-mental-health-services-london",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:56ad19d748a9b5eae347f81699d862a79eb4ff1d5d2b8c85bce1a6e582fdb985:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:09e8de824a9516829f9064ff923135842d67c40fe24b00ed6c77eecef3d04d96:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "7125805ea69e7e64d1e06133abf172539072ffef04c2dfac5578e822824be727",
+        "previousIssueId": "457c70aa16567bfe484262efd9e9425d96b5ceef4a31f76e4e455764aeb44080",
+        "url": "https://www.london.gov.uk/city-hall-blog/step-outside-and-find-your-london-spring",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:066b90fdb1bf327cfabf5abbf007a00dc606573f97c6ceece5861d4407db1a77:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:cc93f4e680e88868c51df5c15f91174e3feedffed2442b6d957cffce4638943c:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "86956b941b5ae65195494513617d30e40fd87dc7e69fbf8b8d47b199f06cbb63",
+        "previousIssueId": "172b8c3c987d58a68aa765d17391829cf3552f3b46edf608584a63d40848c21b",
+        "url": "https://www.london.gov.uk/city-hall-blog/where-find-best-londons-culture-online",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:9dba10fb22cc9adb2db5ade32449c34d073c401c6a8adc0f79b522d75ff1aa7d:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:a953c796ac2e777d31e0fccb93d24e82c024471b00259ee54a6f115d91ab14de:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "651868f5a420827e99d78b04d81a9c697fdfd2632d7ce30edaf2998365d9cc2c",
+        "previousIssueId": "f4649bc348a5bb21bcf9dfb6939892d9e3db04cf11aafb340ea3f6eb47b5eade",
+        "url": "https://www.london.gov.uk/content/london-accessible-housing-register",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:3d6aed1746e6d222284ef096f68d3f37e693b88fa75b6f847beb2c08a47ab571:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:176868a5e7a6cafe97e391f809caa5a1425ebcbbd16a3047c4ab3e14b185961c:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "c3d0fb0d7a62596d9485c0b97d31089e186653042418525ff2f25e3fa072dc63",
+        "previousIssueId": "10dc9e0a94944e00f49a0397c8b1765999c4268b5fd5d98625c2800a808e42c3",
+        "url": "https://www.london.gov.uk/could-you-please-confirm-if-we-need-apply-map-quality-mark-construction-provision-if-it-already",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:7bc70dd46ba15f290efa776bf498b4421026c861536f7e1c63973b14337de239:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:21370dd3ba93a59cb3df3d246433f93c060690312bda4870fa39bc50b04cf4ba:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "686e3cd1f899be625066d3580f4459cbab512a65a70a5b81ac79ab52c1d79a7b",
+        "previousIssueId": "d5a22d9be2c049157e68e12d6a77b6c9e092cbc32add812b6f55f6b295188212",
+        "url": "https://www.london.gov.uk/covid-19-resources-and-services-your-language",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:144e4f7f387d45741e8b56857aac815bd79564989ff39eba8fc3792b9c851de6:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:9e0fbe5dafb112c5cd9630b655486a8cdb045f38654b29430b8361230903e381:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "453d0bd981f9a94340f6d5bfd4e11d6393e92e16ae9fc43158859e8217a24c93",
+        "previousIssueId": "249931a233205babd73f961c493bdc8df100884c7ee7ebd23308876ad8d7f71f",
+        "url": "https://www.london.gov.uk/defending-londons-postal-service",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:b79a32e953b1a5d16229e0a9f9a3c60c819a417e0e496b44b2cb7390f4bc2dc9:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:b8104ea38d673f74de06a164b4a4adc0889401c8d29b3e72d15afce927057ad9:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "08a2b827c60199b7c096df402e2f003b7755fba7f3e0e2231a4277d8d902a06d",
+        "previousIssueId": "d150e2b3081919642ea5bde2d30d9a0d5a19d02354367200148df91c17007603",
+        "url": "https://www.london.gov.uk/events/2016-03-18/find-your-london/find-your-london-festival-map",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:bcf51e3843a93488f899400d8cdcb864886f379be6331478ca6a3991fea2cfcd:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:b4800b293d3393dd55cb13cd69c2348a831e6896fb1a21fb016730c2db0d9ca0:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "329c496078fe38c4483b02faa9d0696cae7bdfca6f76e1e87bc2959414fb5eac",
+        "previousIssueId": "39d08f6bb701d977912e2a6c5b01db4a76d73a81a994f0318d240260a3fe4c2b",
+        "url": "https://www.london.gov.uk/events/77-memorial-service-2023",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:0c4c32d0a9bab1f2c704a10e53d4fa0cd6234f87e5cbb338d8ad62d794190375:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:d0cfa65e012de2126c5e4a4d86d161099bd05eb89f2589de98201cdc50993ed5:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "ff2aee993ac1d921252c84b6cd7b802605a702d7717d279df7e6f749be5ba5f6",
+        "previousIssueId": "0bf3561bca8ac75fa6d87ebd70656596b1b3019b5e1f3436aa5398c64f8dd0f9",
+        "url": "https://www.london.gov.uk/events/77-memorial-service-2024",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:b58a0160015c1cdbab2c5fef2ac0559e47c65c8ca44d77dd09b4838432c2308c:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:ac3864831886188018a85a62e636fd2f3e028774bca205f0e306507a2aebf819:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "798a3e2fac5b2c240ba1b72f4d06914598da55217f987d820e8e1503863c4d97",
+        "previousIssueId": "f01bec7443b5d8d8b07cf469a3ab66081337e23cbc7832e1e15a86c1e2d44dc7",
+        "url": "https://www.london.gov.uk/events/mayors-christmas-carol-service-2023",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:d28f4448e54e1cc859e1329d719f699a6edd7b77870afcbbe544a5692dd82e4f:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:9d82fa81c966dfd78eaf1c7db6c979221914d96fefd8d7ba182249e8720a86ea:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "7f2d6eacc88d721ca94e0cff01a031aa6224e8bffb85ffd0d3c099bf3bdb1c72",
+        "previousIssueId": "33603c3789f0512f33db4408c50c86599bb04ef3f09828554e134a0d8e6c45b9",
+        "url": "https://www.london.gov.uk/events/mayors-christmas-carol-service-2024",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:91c4e463803b1fd0052db1aaed1b0c3ac38e0ea3a68b5341a76c20cb1e223320:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:975ba91eaee477191a721d2b4df516ebf1c055cb4dd4398d73b447902f36b1e3:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "0e73a42ec29a63df1cc805a920418c8c8238a937179fda725d3d51eb1748ea93",
+        "previousIssueId": "5f39b117ac578a2cd5ea4226ab480191b859d8ec9c6113524402b9a0a94c36ac",
+        "url": "https://www.london.gov.uk/events/mayors-christmas-carol-service-2025",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:16976465ea99495fc6882e4cd5ee9709ae13b585a0803ee0984c343d614da760:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:8987e5ca5d9c783ca410d7e2da293e0e25077e289c9b0fef0435f5da965edb66:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "7db682c15406576c354df8a8f20e5107de38f6daf31727cf37ec0270ad115a34",
+        "previousIssueId": "55d3d62774bfdf2a2e5ebdbf94c268a954372b082b823b2b1dfc149121689a8f",
+        "url": "https://www.london.gov.uk/events/remembrance-day-service-2023",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:1de376bf284dadeeeae69128e7a359084c08b9be4a9411279bbeaeecede48cf2:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:40cf050dc1676381a92c84a8e3f64cb2d160d1b0ec8a6d823e90cc1b119fcca1:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "2a860d265f3f6f07193abae44ff83ef79e4d089b8834dc9fca95a4106e297dcd",
+        "previousIssueId": "321762e7962cb34b2426aa771f814aab7fdb1351001f78eac85c2a0b32c3015f",
+        "url": "https://www.london.gov.uk/events/remembrance-day-service-2024",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:cb94b257ef1849b0594c0a405f37ff6e95b87ca642a9902f77ddfc7d046346d4:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:3ffb77f9429c8061b8ace1911404239f0007c296d8409e47e5464ac1e68a4d75:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "4dc2e0af6f0917ae77b39dbf75bc90e5f6e666acdf302f927436477cc6036f3a",
+        "previousIssueId": "7bc3105f3c163ff4f070df748f3bc530ee6e24d9c358c45b8cce1765eb652fc3",
+        "url": "https://www.london.gov.uk/events/remembrance-service-2025",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:74009de8ede9424f387a9b77bcff48250d6efe9a3c4c71c272a066dcc6347f4c:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:a2689ff27436fd7c71680e92ac1f1e957650dfd9a271ad77998bd9e7ad6c42b8:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "bfbf37170bb18c2e8a66681ddbed8c29d82acd000c982a6a41808fc80efede02",
+        "previousIssueId": "e62f60b5dcb10245e6d55ef515ea3266cd54f2e36b9a99ed1710fdae3e21b8d4",
+        "url": "https://www.london.gov.uk/heidi-alexander/register-of-interests",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:01afe1a9cdc73f40d09f569c317e9ba8e6fe688beaf5a57f0102dc3d171884ce:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:a33a6f7ec5bc7fd8a5015c6017081c365e9db090b0c5f082b1b56bb3d9fb145f:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "a7d8d463eb42ed8b0debcd4a57f4eff4e9d15c2c5a2289f61ad297ca945c27f1",
+        "previousIssueId": "5a710f2518d888cacc7955eaf6826e34c850d749c83cfcbab4fa82493b83401d",
+        "url": "https://www.london.gov.uk/investigation-request-metropolitan-police-actions-against-university-london-students",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:7993d84dabb8efdc908e298b1cc54ea6ee7ea476f9347930fa52e8f45a3ec30b:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:b9094d9983a4b8b5290e241847c4b270ceed25284f80f4009d70da601a6eef7b:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "63837c9d598379f8267f913904508e8877ce9716163d98942c99b21f71806c53",
+        "previousIssueId": "6496413ed502e2c12acb52fa268688a59c826336ac19e14c45017e79e43e0b40",
+        "url": "https://www.london.gov.uk/julia-slay/register-of-interests",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:2b4e3f46d7c779fea160b39bd25f497fb7ed609da4a883af95228e08f82e926a:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:aa1bbc605b030f8e3fbcf2ddd41d3389a2e2be5363585581161d6c253fb4e3d9:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "6d6e515c06bdaea5f3fe0c932d8f154d071648237818247030267e64bc331a06",
+        "previousIssueId": "7627e743df2e59e321b54954e8dd9fad772513fd03d41f5fee561f42862396dd",
+        "url": "https://www.london.gov.uk/mayor-london/mayors-annual-report",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:6d8956d529a41996b54149f4b59266397aa960b3550f994c908134903a793145:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:74d5e82a52d6532a2d5c6cdeafe04ec1cbba6044cf24055d6d011b24829e81fc:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "105a48612dcb0204d7a36bdb99b53d4533a9d34430bf1dccc36790200234047d",
+        "previousIssueId": "7468dc5af96018cf8d582bbd615808a09b7a134df342644d7f2cdf0b6a4d56b6",
+        "url": "https://www.london.gov.uk/motions/70th-anniversary-national-health-service",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:480b17d6c8901119b2e0f5fa605782e81fb0f9df97f1d06b2f43f1437b6b7e8f:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:41095753e3eb6fffe72a03a51a6056362ee6758e6ab14d8d34a1f0b53b3080e1:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "962a67f8bb737890bb33f0da887293f8c42a0874160f63f740be456643d1a714",
+        "previousIssueId": "1f457b4470ce8d22ea6f3f8af53f100d5b8b689a77342ee16bd442422b4e6b42",
+        "url": "https://www.london.gov.uk/motions/backing-age-uks-campaign-fully-reinstate-winter-fuel-payment",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:d1f0c9129572ceef14c9cefb0c26e767fde6069a22bca45437c5afff31e928bf:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:1a5ed5f9c0ef2a2f3752d0eeae465db2cb126dee62308f74265f63b1e2ca3fc8:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d4178495b28d68dc7c19a4ba7bd5d8cd8d718f5b0035f4b152ec0ab399628bf6",
+        "previousIssueId": "53d60272c5a634aeb4233d45bea60e080997abc632b65994e875835ce9290e85",
+        "url": "https://www.london.gov.uk/motions/banking-services",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:e609d6ba97c4de29a1dd94a06b82b886770d4c20ec9f7df917df04f9a97afce4:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:ad057a49b98b32f70b7485292eef49258c0e5fda6caae544d8710bfe6de154da:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "c838eb2e0d3b1cf52d86250930d074a38c11431788e9da9b8f60c1eec786a091",
+        "previousIssueId": "88f50a5d1a01a3a9b419fc5e35c64c943674045cd9b788ce54b46bb76f2afbe4",
+        "url": "https://www.london.gov.uk/motions/blair-peach-and-cass-report",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:6435b6263cf9dc0c8b58000dafcb20df365a674474374b73a5ebe488c3bae12c:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:5d5787234fdcd3f0082160503116f71316e14e2a2fd7094593af482b87b774b4:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "05871cfc4ae800995e68ea713d910b08a9c80fd53709cb3f4925308099159461",
+        "previousIssueId": "c0e9d07ae3ae725dca0aeabc15aa3389f45b10b032540100448d66c3f1d72018",
+        "url": "https://www.london.gov.uk/motions/child-and-adolescent-mental-health-services-camhs",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:080fcbce871dccad592ad76c754e3b699c1b2bf0fdf2ecee707af437502f62de:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:20be9e6f1c3ba4fd4a190cf1ffc737494577b38f3afe4927549a8300983acac6:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "05a9c3645d61ea3d9e0f1b3a5fd170f4b78c78d2a7e327b2be02a36f78dbd5c5",
+        "previousIssueId": "7e48ca6cf64035f349d97327d4ec2c2f94c23e668059f184c46f032ee278e774",
+        "url": "https://www.london.gov.uk/motions/coroner-report-cycling-fatalities-0",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:c2b8f3ee2071d812cf7c4343834bcc52864d858e4248345f24cc19747e700a03:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:a280355af105df8e998761dca41034d9382027ac267ead632517f88714d129ca:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "eb4e7e013a39ef5f0d2f105161eb9079f92c437b9adf17dfa36f3e9a85b8fa03",
+        "previousIssueId": "8083ec9aca98c5a676600afa6277215b93b2bfffd8a978f8a756ce17ec76de14",
+        "url": "https://www.london.gov.uk/motions/coroner-report-cycling-fatalities",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:436ab744c6ec7d816b9735c610f979c9f7e358bcb3ccff943802c9e063462608:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:31043921b4d6b27ff0d796853b6e7dc8c58e62702dc8095eb41ed68888c08bb8:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "ec464f77d99739cfcbdf408fa8b38d06f0e9d130be77c90afde3dc21abc93bda",
+        "previousIssueId": "f7592032d205387bb06b42598622f415ed58eb9163c15f6e913c57dd95e9f25f",
+        "url": "https://www.london.gov.uk/programmes-and-strategies/environment-and-climate-change/energy/renew-0/renew-support",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:fb1adc0b105a7c952fb3632d1da5758e1fb67bd1634c09a30df4fb3bab422c54:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:4514297a3b8d2d53c1eba2a100092d2fa69dd6b7e712dd5e3389120c85fb9ce2:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "be2864da0abcdfc50ceab7c8d0ccde566b785068ce5a09d7e5bc3cb5fe457cc7",
+        "previousIssueId": "8c83009b9097080dd1247189646a6405ce730b9edc8cfef718258fc9f1ff0143",
+        "url": "https://www.london.gov.uk/programmes-and-strategies/environment-and-climate-change/energy/renew-0",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:a2b41520370d77ba96c44318d6a44b2251b61a1f34dc76556ade08feb46b7a51:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:231f0ec5340bff0ef7f4571b8626e195de30d63c04ed6cbd8ef9d74df7032642:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d2d452b83cc387c34414c9b9783fe4c03bb60959f648b88c5775b7fb942a43e8",
+        "previousIssueId": "393d38eca45609960f20aca7574b117a40556eaabf8839511e9055d201de28f7",
+        "url": "https://www.london.gov.uk/programmes-and-strategies/environment-and-climate-change/pollution-and-air-quality/non-road-mobile-machinery-register/login",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:73532c9ed6cb2a0e697e9ac5cd5eae84e3482c6d62d1e6bee207bad95be048b8:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:13ed553a030ba524e2fe4c5e3900a209cd873a539316ff921a07a7d862920c0d:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "781ef123164a7ce2433797712ca7e175bbc256f2467c4ecc1d507f0768c9fd6b",
+        "previousIssueId": "3424f3bab366a4a613f8cf2c9bbe5036a5c22cd64976c8164b96f553467acc32",
+        "url": "https://www.london.gov.uk/programmes-and-strategies/environment-and-climate-change/pollution-and-air-quality/nrmm/accessibility-statement-non-road-mobile-machinery",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:876e2e2f281cdcc215be8a60387861cbd72492292fd3783ebbb52a4ed36dfba9:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:4645990b4ec4ff33d038a402356aa4ad59904605876ba9f13bb25f10edf5d40a:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "ea5480fabb7229aaf465c435abc22be852f89577d75ed96daada2c1ea0d092ad",
+        "previousIssueId": "746ea80867c05404b4a760eda396ed2ddc35fbf80d421c69f9d440cb114dce88",
+        "url": "https://www.london.gov.uk/publications/festival-ideas-workshop-findings",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:b5ef5b4577b65831e1c6e6e9d6d01e3b07963b6661f5956dbcba13c482d459c0:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:934a664c380b647e13bafb642cf459d53884dfc1488503f04688d8e3a3e1e787:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "17e33e07fde526f2177fa74d14feca15629b1bbb55451612d94c9c1074e27708",
+        "previousIssueId": "24a889cd14014b05e5a938e98a4474aebbf99adcde0a79b707340a197ae6bbed",
+        "url": "https://www.london.gov.uk/publications/reports-toolkits-and-best-practice-guides",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:73532c9ed6cb2a0e697e9ac5cd5eae84e3482c6d62d1e6bee207bad95be048b8:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:ec02593c4e2794e7738d2a81b4b326903055ce4b924ce46dee5bbf4dec56b2fc:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "a76eac03677d19d79e830d88ca2e4a27dcbdcccdbaba1e599186255588275273",
+        "previousIssueId": "9f25aecb7f479d5e46db3c2308cbc6739d677fc34506c402527182f5ee0c2ba6",
+        "url": "https://www.london.gov.uk/report-landlord-or-agent",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:1fb6632ad54c565a91497cd1e5cf6cabc2cba8ee42ced43703ebcd8f8a8520a6:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:13ed553a030ba524e2fe4c5e3900a209cd873a539316ff921a07a7d862920c0d:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "2ba4f1252ce9ef99837b865c54179d9a59f091762949681ef928706e58c0e1c2",
+        "previousIssueId": "f82f760eac9bb39abf3ec7eb3faeb37ec108793942f1879c6332dc100c67e2b9",
+        "url": "https://www.london.gov.uk/request-halt-tfl-consultation-bus-stops-bromley",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:36417b17e14e49d8720a5bf76752882a92057e85d8d08565195e5b6d20b921ee:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:d629609f550c6ec51b1bd1c14546da2c37e594d69bdd42799e146057bcd2c66e:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "6fffc8172be0333a02a2175e2450bea36591939c44d91adc00c3369002c64de5",
+        "previousIssueId": "8a4e648f07a1f3dca50a419054771a5465384c9f9a7c6a415776d8f240d3570b",
+        "url": "https://www.london.gov.uk/request-increase-frequency-481-bus",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:00f2250a11bdaaf6e7d4de6355be9fcb26da38a741d323c8dfddf83f48edccf3:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:288bc7d839f5a115b2813bcce4c37aedf074a6354586b8b1835b13171b214eb5:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "8cbec76e5126f935583a3b57dfdd49536fbed892513b2206b5c7eb8269b6593f",
+        "previousIssueId": "252fa312b3bc7ae36cd9d7420394e4c16c9cc7ca1639f0ca90ae68574cfad7b9",
+        "url": "https://www.london.gov.uk/request-increased-police-numbers-and-local-safer-neighbourhood-teams",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:5cbda306c031ab56e0b82cf22131d32b618d2a7d8babe08b6fda11e8c1c6ca5e:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:5026227c2f8033269da4619d891b378fd5c57b7133b200554babc48c660b2591:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "71e8f7982a451ed915e83cec5de63e0014fbb1dbe12977033c7232aea0378d3c",
+        "previousIssueId": "e6daeb12a40e76f053071d0e0a3242d79fb8ea1cb9d06c45d8f8a24ac62f1c88",
+        "url": "https://www.london.gov.uk/request-pedestrian-crossing-tulse-hill-and-brixton-water-junction",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:3c40f3c5c8afd11abf6a0db716b9e8779d334315200e0234281183b9fd9d2044:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:ad90388fbb9271c3051ffb87253b74b003940205e229f7f806f4f861528ae5a4:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "7184b959cae957b16cb61c6012f0decf918afb4230d66c605cbdabb3ebf81a20",
+        "previousIssueId": "28e29bc7e99078ee8f8ba44469145f3ef7c8c9f40f965e931155efa676eff55b",
+        "url": "https://www.london.gov.uk/request-reduce-speed-limit-roehampton-vale-0",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:0d9853eea1bcc661f21ed77a3eee0a1919e0735c10a635f6cce0c0537f3eafe6:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:bedbc8577c8b2e01e0380cd1a4ea3af719c392fff3c8449f5c61e4508784b278:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "44bd3180aa7e7f063a82542ed5993c872b5fc97bed1145c18965be033cb5ae83",
+        "previousIssueId": "9f8e46e061ce58a199bc0d8e1f7925b5e0ebc36e28e9a7193201c8b0e1d02d2e",
+        "url": "https://www.london.gov.uk/request-reduce-speed-limit-roehampton-vale",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:3d8eea01934d78713e62bb1cc139484b4f9687eeb54c59ee5f2ca0ac228eba1c:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:407368b498d1d98706eb84cd177cea65bc58097d948c66524dfc2e68ea328dc1:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "b340fce7a726dfd2d2b742459a73be69935bbd5cd864ea25927b420080a7fa72",
+        "previousIssueId": "0332d1ba351c6e626627ec4a46bcc0fc441132c70e066f4f798250b96893ed1d",
+        "url": "https://www.london.gov.uk/request-replacement-bus-shelter-highbury-grange",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:ab389414e6704dbb4edea97fef4d8d0763e44fb9dede24cfeff0f14e378ae16b:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:68420942547b52e69c24792b708cf7e3081bf7d2658c888f1d8f4e9db04963e0:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "ec375ef243bc9603d89d6f97e38547e2bae7080dd3cb1107388e8ea350d22368",
+        "previousIssueId": "268f188e9579a12f776c4bc2a16c0521d59f4897e2a16eb5a06e3848ea1bdfec",
+        "url": "https://www.london.gov.uk/request-restore-lost-southwark-police-officers",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:b4962cfb4006bf88507d91f15bc8ecf305698f1f1a45273e5e12bb662fc6232f:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:8fb4df0d53fa28a64222f447b15f46759246ba3fbe5c4f1f74d9c3584993f557:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "df7cd89a94f81d31c2f36d0f9734ae6b5000c5dc4095dd53f6c80169d57b7c7c",
+        "previousIssueId": "aa893e5daf31a7eef1b327271810b244d529eab66c7b5df3cb0e76a6ab800f83",
+        "url": "https://www.london.gov.uk/request-review-how-control-vehicle-speeds-clapham-common-area",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:0a6163eff6ddedd9f11a0b7b46ef78dd7f281ef9ab19b9caaa240eea4e0d3838:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:ea88f8ce57e3743d0ae87108c6d08962e0cd94ba6aa13bf896d3241d702a8cdb:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "abd5d81ba0e72a0e82a82b43f3b59c223a22a137b77d3a75c1db1a9b4bf2bf7c",
+        "previousIssueId": "3029ea74b5d46865ca94136cf2194f7227bb4ddc368dc9ff3e01f38da72f34f8",
+        "url": "https://www.london.gov.uk/request-stop-conversion-premier-house",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:63b901e5c2fe45b490a7d70a851caca31686e833a4d48bed8add9270b33bf0d1:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:e4620ce2d3584514eaa9c2567a76ca0c327d62dae0d08df485f9096cf43a2e6d:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "09e37f61e129034e26efce8e6c364c95e6acf04cbfbcea0e50fa9ccb444760ed",
+        "previousIssueId": "aed5d7fe37217bb2cebd094fd076a095729cdefbf06487cee5d42c369b433945",
+        "url": "https://www.london.gov.uk/request-traffic-lights-charterhouse-street-junction",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:4da997846903701bf2668f2547203069361335fa7e50c609d982bd313404e269:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:8868f0d6b2ec1e8aa06c93ee3df9ed226ecdf9acd0a1f971609892d5483d4420:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "7f455114e18c6148b9308608bb6e05769dd2becb3fd51b54e1d705fcc554ff08",
+        "previousIssueId": "3f3e88b9d919d84a9bc63f7aa3b980c0a36fdb1dc9786f1b49b72e17c2122de3",
+        "url": "https://www.london.gov.uk/request-traffic-safety-measures-and-around-redbridge-roundabout",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:9382564c6bac057544f9a757497222f3b52a1e9842650edee1123b057f222c6a:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:11930fedcbdf0075aba98516af9ab249e60c533ed9ea6ea7d05575ff9a479403:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "bb0ada70ca312138cb0f883030f53e4749b5c957a3da81f4b081aebd6989b181",
+        "previousIssueId": "09dd531c8a8f7d8436e40a0f496058019ea7559b1cff3c8cceb7738022e67937",
+        "url": "https://www.london.gov.uk/safer-roads-request-chiswick",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:ee2f977a428745b362a4d23d6432b863ea3d940a161c1fe726a8a9e3e6dff71d:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:a3f858671b82e5490434d7d592e4e888d61b2c647fb7cf1f6c0c06c76d80872f:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "cfcf05bc654c0a8d53ef9192398748b87c3f94a6389d02722e7e9edd2663c80b",
+        "previousIssueId": "125dfae5a996e34246ec45e3491ed2a7caff8b13303034c3035c5763cb1bb67d",
+        "url": "https://www.london.gov.uk/step-free-access-rayners-lane-tube-station-request",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:9dc42f6b0ca632dc91f7f0dfef37abab2d622781951e1fc46b7da4c8703d4937:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:6286e7710433d2e659d86ceb3affa23d6026db99e1ed0aea888a386840e658a3:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d87071933de82336e8336fdc3a0095c851e3b43ba54bd77fd79b28bbd5993278",
+        "previousIssueId": "30db5e82c9c82396af6885fe4b11bba8c3605369608e590dced51cb2fe1c14c6",
+        "url": "https://www.london.gov.uk/traffic-review-request-junction-a20-and-a205-following-safety-concerns",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:9a262f618ce507cb4969ae6d900976b6b142c07037c79078c9de402e48fd7e95:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:5bd76ed61898acc7696f778359360debbd8b6f2259fc00ee72f42b2f8ec4426b:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "5bded6aa2cfede3baf10c4cbe5776dd76879961a0a83b80a921ff95abfe6ae91",
+        "previousIssueId": "d0f492037a305bb8485f20ab177fcba0cd46847e516cb605af3882384c95ed89",
+        "url": "https://www.london.gov.uk/who-we-are/city-halls-buildings-and-squares/accessibility-city-hall",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:2cc2406cbffeeec19c591712db4dfa6f4b98473aa2fc2ae9d709249f74d25908:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:1c81a00e45d9e469351f635741778af11905850344a510c9a4bd55d94545ee2d:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "0f53059afafbd2b014dd95fc2d9a6d52ab9e3d1aa9ef66a2ad1cb4a0b53fa1a3",
+        "previousIssueId": "a3c383586ffd541015959af596162104a41e90570455a4412478c7f7884bb5de",
+        "url": "https://www.london.gov.uk/who-we-are/city-halls-buildings-and-squares/how-find-city-hall",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:09e15de6604a234cf6ec0e77efb91bff580fd1dbb6676533f88d3de9f7edc43e:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:9a8e0954cc4f8f085b867f24d8fca54a7a960f6e2a5dd34e3d8aecbe1ace0eeb:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d8faed6266bcc22be810109777a86d1cbfdfefe7b1cb8648d86681ff844d301d",
+        "previousIssueId": "f7e5ee3bd18cbb68ac1331974c5344d22a07c14e9c6458971ab1e49451254b67",
+        "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/assembly-members/publications-tom-copley/centre-stage-report-supporting",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:9c447e53de271217b4ee416bd35ae0f525d4c56793142daf6168fab5f652c2d7:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:a5edf2539f925a12bf110e20579c2e9a6324343a8e5aca7676f4f8783aac76d8:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "5e87b06f82532cd432c50afe6e29fda63616e9b7062df6b5dd86b2c3265b1f85",
+        "previousIssueId": "c1fd2674deab27c470334e12cf23a83594439387f10526d4903f1816a7db32fe",
+        "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-publications/london-stalling-reducing-traffic-congestion",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:aacebcd49e60f3e5599e9d6445d56246128792b4827f9ab4b9d5c78c9f2e3ce8:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:bb0d03ef3377c9206b716de9639b40177f6150819425306326594c7059e59468:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d237e9b683558f5acc672c43a517a5e92f9bf96f71647a6a4e58bea214ee98f7",
+        "previousIssueId": "97fe3a7dfc428dde09b40f2a1d38bbcea440712ebea8c8aae3fe698ac3dc2842",
+        "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/questions-mayor/accessibility-statement-mayors-question-time",
+        "family": "act:7d6734",
+        "previousTargetId": "dom:v1:3ffd98caeefc853087b80a757dc662f68023dbca7b56dc14453bf154d759aa8e:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "targetId": "dom:v1:182c164cb63bfc327c4a360f8c27e40e41cca67563834f8d3a0d3b7be630fd1a:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      }
+    ],
+    "new": [
+      {
+        "correlatedIssueId": "4c34d4b381e83f5c96adac39a3b3964c5ce0e25b5bde941ebb099185abdb994b",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:452b144f9ce15cd4082032e0866d45e32036b603cff77bb26633d2c1dda0ff60:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "aadea30904c594b4bbb7eb38d2362c51cdc685aeb21bd158ff3ee5807db1834b",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:452b144f9ce15cd4082032e0866d45e32036b603cff77bb26633d2c1dda0ff60:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "cd274bfe0df89f3f7a0bea8a2b67db6f66885215c766733152b3233d4d5f233e",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:452b144f9ce15cd4082032e0866d45e32036b603cff77bb26633d2c1dda0ff60:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[3]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "fa32c491ab89efd31361c0903dfbf038791e1f8b1cb7d224d241a68ec41383e0",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:452b144f9ce15cd4082032e0866d45e32036b603cff77bb26633d2c1dda0ff60:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[4]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "69de0b51ea6b9472b9fb9f216f5c7a5f96e6d129918a106cb65f08eabfa13671",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:452b144f9ce15cd4082032e0866d45e32036b603cff77bb26633d2c1dda0ff60:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[5]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "2648e4145f7c790bb42563026c7efb2f4e4f23f3869cea3d92d17f687e132325",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:452b144f9ce15cd4082032e0866d45e32036b603cff77bb26633d2c1dda0ff60:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[6]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "e5e11c7f6a0069665716f6e3776d876d377969472a5033f96fe0d2740d65713c",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:452b144f9ce15cd4082032e0866d45e32036b603cff77bb26633d2c1dda0ff60:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[7]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "8e18b12b0f64b398f359bd85d2e9187035daef5ddd286e64295d36eb5e4121c7",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:452b144f9ce15cd4082032e0866d45e32036b603cff77bb26633d2c1dda0ff60:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[8]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "e97128503921e2d7d2818bbb29d66c2fb19d974ee6b79523bb6712bd0e4de00e",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:452b144f9ce15cd4082032e0866d45e32036b603cff77bb26633d2c1dda0ff60:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[9]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "e3d218cfce0e9e142a32c0cf53283c58d4c4698013c614e2de2c1fdd2cf2708e",
+        "url": "https://london.gov.uk/programmes-strategies/accessibility-statement-talk-london",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:5c1ba77d8199fa0c562be318fb6d31138c9ff0a48c1b5d67ed9f8b3d1fac1a3a:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "499c086e0abd14290aa18d191a3fafd16bbe15524620a4d88ec8aaf5e3dd59ce",
+        "url": "https://london.gov.uk/programmes-strategies/accessibility/accessible-comms-policy",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:ad8fcda45dcff5001690e20c3423fb15f21e5f20edba1bca623525f7fe93c549:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "fac38c4bfa1c69793e2a3f53329ed4ddfdad343b1ebb70e36bb86360cb26fa7f",
+        "url": "https://london.gov.uk/programmes-strategies/accessibility",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:fdd26e651034f3026bf8538099fc4f528efa98ed46c659141ca9e9eff4507c74:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "b1d54325e150e01c92c4c90cd9ec669be0cd96355e0b9b13339362da91627f84",
+        "url": "https://london.gov.uk/programmes-strategies/arts-and-culture/find-out-whats-useful-culture-websites",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:bb34038c971d3ea52ffd7d624a25753492d6934d4682b5154b2ade8e61a45911:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "3fa43c9cb5f7580485690a92fcd9259d48ed6b4f8a600659cc1217e9dd5a89ce",
+        "url": "https://london.gov.uk/programmes-strategies/arts-and-culture/space-culture/help-resources-and-guidance/finding-building-or-land",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:cd5d958a0c4274f35500c661e3f3139d63fabe35807ca842b858249559999dd3:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "a9aceae26ce3be979281d8dbcf1b42c9e7cc29ba246652b1542e7a0314c92137",
+        "url": "https://london.gov.uk/programmes-strategies/arts-and-culture/space-culture/help-resources-and-guidance/space-register",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:131f1e74c2b5725c7dbd6786819c97775fe22c3cddf6d08221201e513b6b3186:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "fe29903a3aed4929dec13c3bdfcd49c615190b224b9a0ca9917549af626729d5",
+        "url": "https://london.gov.uk/programmes-strategies/communities-and-social-justice/european-londoners-hub/advice-and-support-services",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:d58d34f6f28e2e4e3326c107f923aa8cbbbe7d468d0d29eee76de9e4c3b3dc37:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "030ef385741b2c24a756dcd621f59b548c83358efd0e558712e7038cb6d620fe",
+        "url": "https://london.gov.uk/programmes-strategies/communities-and-social-justice/help-cost-living/income-and-budgeting/debt-help/where-find-debt-advice",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:bf0a87a790b81e1cd0b93bf4947a5e3ba527948cc6655b90a4f8a2e81ed4be8f:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "a2c52c5b9cf37c342d263aaf0752a063304a5eceb41e54ffbb39edc6e28d5ded",
+        "url": "https://london.gov.uk/programmes-strategies/education-and-youth/healthy-early-years-london-and-healthy-schools-london/accessibility-statement-healthy-early-years-london-and-healthy-schools-london",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:2141fe56a68259797e72c5bca0e998f7baf5acd46f387daf54f74b0d1d91a36e:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "abc9992992c66671c316fb7f9bbb5ff51198c6894130b9c6696e6c1f394ac8b2",
+        "url": "https://london.gov.uk/programmes-strategies/education-and-youth/young-londoners/new-deal-young-people/find-resources-mentoring-programmes/mentoring-and-mental-health-support-programme-funding-2026-27",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:4038223a3b365ebb61bca735e4241a3541b558e07ebc1ef3193f61cf6bc3c853:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "e7b20393472eb6596094a0a3264ebb55b31be4972665dd4a6e6872f13ae67fd9",
+        "url": "https://london.gov.uk/programmes-strategies/mayors-office-policing-and-crime/services-we-fund/supporting-victims-and-witnesses",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:ad17d0f3f1403e3a3cef84dfc19e36f9df3c63c38336c22cf7e724508aaf7b07:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "3066a948672f6128aeaeede9e0f84f19b9c95aeedb7e63b358aa819efa97ed5f",
+        "url": "https://www.london.gov.uk/programmes-strategies/communities-and-social-justice/european-londoners-hub/advice-and-support-services",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:0858f74fff46eee9718d2595aec2ab7e6e7b704bdeae29cf3982cdaa07f9882d:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "699f7bad1431317db69e40f6891d865ce8c3ac9cf439bac25311fc63861d72d3",
+        "url": "https://www.london.gov.uk/programmes-strategies/education-and-youth/preparing-young-people-workplace/register-your-interest-businesses",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:7b5cfbbb95ef6615b5de2847b989c007c737d9d790c31ba7e7c0b11eafffe7b5:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "151d381424961235a0942360643c46eb8bc7c127d76b30e39a201ffcc76aeb5d",
+        "url": "https://www.london.gov.uk/programmes-strategies/education-and-youth/preparing-young-people-workplace/register-your-interest-schools",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:f122ac4312b17e214ae10087342e38e0b24409ce788384f021b6aa506a09df85:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "75f78998bf5bc82539422f5d77fcd9f0787f7e157b6cd38423b215314f65ca47",
+        "url": "https://www.london.gov.uk/programmes-strategies/education-and-youth/schools-success/schools-success-mapped",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:9dd0cd150c4b11b0c8aa15a60a23c8808d89da96d95c84b21aca9e665a5aeec6:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "b045ab57de7b4c025dfd16e0e19ad8893f6c6c54bc8924a2de0766f65f7c0d8e",
+        "url": "https://www.london.gov.uk/programmes-strategies/environment-and-climate-change/net-zero-energy/warm-homes-local-grant",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:a3171420cd27fc68bd9547ed3e58a856d8d38bc12c0e7679351139061cfbc7ea:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "be7640fc22f714947830ce1e4caae79c7f304a2dc40cf88f6a64c0435def83d7",
+        "url": "https://www.london.gov.uk/programmes-strategies/health-and-wellbeing/coronavirus-updates-and-guidance",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:4b77140f3b4e72fe990bccb0ae76c09cb891defc7cf70fe82a21914acf89c6ce:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "6d0fdc1892dd4d1380e14126d92e675a5265be3cb5dea3d9482d03a06fb872c6",
+        "url": "https://www.london.gov.uk/programmes-strategies/health-and-wellbeing/london-healthy-workplace-award/about-london-healthy-workplace-award/register-your-interest-london-healthy-workplace-awards",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:7c757a92b469e87cb61648e84c4673698231e302827e55bba4fb2cff895f8c27:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "b98cbee0f801f9f7952364e22f3e669ca170e5abc29e185dea2669e8b0be85ad",
+        "url": "https://www.london.gov.uk/programmes-strategies/housing-and-land",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:44dc72e306fdd887e5900d2142ea198bd78289beabdcba082621cb6c2e487418:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "e935e99515c6304a654c6da9a123499edc99a0ef4e7993d2c74968bd77d39f07",
+        "url": "https://www.london.gov.uk/programmes-strategies/jobs-and-skills/find-adult-learning-providers-near-me",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:1ad493c913b8334702b841e23e39c326413190a0bbd3b14c55af6f19ab8160c7:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "8839403d70c4a2e52bc9f14dad9279fbc77757f6fd896a35f00ead32fb3ea7f3",
+        "url": "https://www.london.gov.uk/programmes-strategies/jobs-and-skills/mayors-construction-academy/register-interest",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:db936d583fc2ea3f50e385375d98ca22ffc1814a8c465f044e378407562f0838:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "b6758518884fff2bfb387068dd695fcea6867c057e68662b26c6562c1c03cf04",
+        "url": "https://www.london.gov.uk/programmes-strategies/mayors-office-policing-and-crime-mopac/mopac-guidance-and-resources/reporting-hate-crime",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:92e4148ffafd7b3dd44247aecfb28389ab54c0a7302328d71978765feafa3657:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "85eaf0d59290553325ce3039724c994749ef6cc3aa4af2989d716350c883acfd",
+        "url": "https://www.london.gov.uk/programmes-strategies/volunteering/resources-organisations-social-enterprises-and-charities/changes-team-london-volunteering-website-faqs",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:dd170ed7885a34a696ff08ca7dc1283a7f1fb33e5903caf1615a7ebf3c47b9b3:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "34dc7ed1bb4e5106222db831f59ee1c4723875073b742efbcddc01bf49e3acd5",
+        "url": "https://www.london.gov.uk/programmes-strategies/volunteering/search/",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:bfe645beeb3f8a49a0f09b570ae1317c583ce7e92f77447d015863a1420f9f0f:/html[1]/head[1]/meta[6]"
+      }
+    ],
+    "notObserved": [
+      {
+        "correlatedIssueId": "d5f5bfb726424375248fa41c16caab61dda38b1c20a8e0e8bbf234077d10aedd",
+        "url": "https://www.london.gov.uk/city-hall-blog/do-you-have-rogue-landlord-find-out-here",
+        "family": "act:7d6734",
+        "targetId": "dom:v1:a852eb5f642a9d28e575e5bb4d8cc9e28007630d9f8c47b2453414fd4ffb2953:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "ddd5813ded9ce257e4eb03cf36b355a73d420b23af5a3aded61281512ddf5649",
+        "url": "https://www.london.gov.uk/media-centre",
+        "family": "act:7d6734",
+        "targetId": "dom:v1:c675bc5593bc24b4405a0a0a9defcb06e9558b11df6e0e2c74994f6be6f6af58:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "d619d21b788ac5e7b8b859c6442a106bf5db0754d971a6ffa4e79a8360d4a6d7",
+        "url": "https://www.london.gov.uk/request-increase-number-bus-countdown-indicators-greyhound-lane-and-streatham-vale",
+        "family": "act:7d6734",
+        "targetId": "dom:v1:36da2e687c12db25e8833db69bbad74b86fd2219d3247b16830b908d059a7561:/html[1]/body[1]/div[4]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/a[1]/div[1]/svg[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      }
+    ]
+  },
+  "attribution": []
+}
