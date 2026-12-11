@@ -410,11 +410,13 @@ export function createAuditStore(root) {
    * Clear an expired lease left behind by a cancelled or killed worker.
    * Returns the reconciled manifest, or null when nothing needed changing.
    */
-  function reconcileLease(auditId, { now = new Date() } = {}) {
+  function reconcileLease(auditId, { now = new Date(), force = false } = {}) {
     const current = read(auditId);
     if (!current || !current.lease) return null;
     const at = now instanceof Date ? now : new Date(now);
-    if (Date.parse(current.lease.expiresAt) > at.getTime()) return null;
+    // `force` is for a verified completed/cancelled run, where the lease is
+    // still unexpired but no worker can legitimately hold it any more.
+    if (!force && Date.parse(current.lease.expiresAt) > at.getTime()) return null;
     return update(auditId, (manifest) => {
       manifest.lease = null;
       if (manifest.status === "running") manifest.status = "queued";

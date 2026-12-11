@@ -88,7 +88,7 @@ export function reconcileLeasesWithRuns({
     }
 
     try {
-      store.reconcileLease(audit.auditId, { now });
+      store.reconcileLease(audit.auditId, { now, force: true });
       released.push({ auditId: audit.auditId, runId, reason: decision.reason });
       log(`[dispatcher] released lease for ${audit.auditId}: ${decision.reason}`);
     } catch (error) {

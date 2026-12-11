@@ -165,6 +165,26 @@ test("an expired lease is reconciled back to queued", () => {
   });
 });
 
+test("an unexpired lease is only cleared when the run status is verified", () => {
+  withStore((store) => {
+    const created = store.createIfAbsent(sampleManifest()).manifest;
+    store.reserve(created.auditId, {
+      attemptId: "attempt-1",
+      workerId: "github-run-1",
+      ttlMs: 180 * 60_000,
+      now: new Date("2026-11-22T00:20:00Z")
+    });
+
+    assert.equal(store.reconcileLease(created.auditId, { now: new Date("2026-11-22T00:30:00Z") }), null);
+    const forced = store.reconcileLease(created.auditId, {
+      now: new Date("2026-11-22T00:30:00Z"),
+      force: true
+    });
+    assert.equal(forced.status, "queued");
+    assert.equal(forced.lease, null);
+  });
+});
+
 test("finalize records partial coverage and schedules a bounded retry", () => {
   withStore((store) => {
     const created = store.createIfAbsent(sampleManifest()).manifest;

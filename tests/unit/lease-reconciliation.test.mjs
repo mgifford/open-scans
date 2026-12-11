@@ -58,8 +58,9 @@ test("the TTL is still a fallback and an unavailable API keeps the lease", () =>
 test("reconciliation releases completed runs and keeps active runs", () => {
   const released = [];
   const store = {
-    reconcileLease(auditId, { now }) {
-      released.push({ auditId, now });
+    reconcileLease(auditId, { now, force }) {
+      released.push({ auditId, now, force });
+      return { auditId };
     }
   };
   const audits = [
@@ -84,6 +85,7 @@ test("reconciliation releases completed runs and keeps active runs", () => {
 
   assert.deepEqual(result.released.map((item) => item.auditId), ["audit-done", "audit-expired"]);
   assert.deepEqual(released.map((item) => item.auditId), ["audit-done", "audit-expired"]);
+  assert.ok(released.every((item) => item.force === true), "verified completed runs must override an unexpired lease");
   assert.deepEqual(result.kept.map((item) => item.auditId).sort(), ["audit-live", "audit-no-run"]);
   assert.deepEqual(result.errors, []);
 });
