@@ -31,8 +31,10 @@ schemas or tests.
 
 ### 2026-12-11 (conforming controls, published manifest and false-positive investigation)
 
-- **Branch:** prepared for maintainer review; not merged. No production scan,
-  upstream issue or Goose repository change.
+- **Branch:** `feat/goose-controls`, open as
+  [PR #491](https://github.com/mgifford/open-scans/pull/491) for maintainer
+  review; not merged. No production scan, upstream issue or Goose repository
+  change.
 - **Purpose:** consume the now-published `known-controls-published/1` manifest,
   investigate engine behaviour against conforming controls and keep potential
   false positives separate from confirmed ones.
