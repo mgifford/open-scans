@@ -148,6 +148,37 @@ is met across scheduled audits. It does establish that the scheduler, lease,
 frozen configuration, scope, worker, checkpoint, publication, comment and state
 commit work together under real GitHub Actions.
 
+### 1.4 First scheduled production run and cancellation recovery (2026-12-11)
+
+The first hourly schedule under the merged scheduler
+([run 48774570249](https://github.com/mgifford/open-scans/actions/runs/48774570249))
+dispatched two audits at `capacity=2/2`:
+
+- #189 `SUNDAY:` completed 45/45 URL evaluations in 30m21s and published.
+- #68 `WEEKLY:` scanned 100/100 URLs; 99 completed and 1 failed. The audit is
+  `partial`, published a partial report, released its lease and scheduled a
+  retry after the backoff. It was not counted as complete.
+- Post-scan phases stayed bounded at 100 URLs: summary 2.2 s, Markdown/HTML
+  1.0 s, cleanup 92 ms. Peak RSS for the 100-URL audit was about 1.04 GB.
+
+The Stage B cancellation test:
+
+1. [Run 48677438816](https://github.com/mgifford/open-scans/actions/runs/48677438816)
+   was cancelled after 10m29s with 3 acknowledged segments / 6 URL results.
+2. The next dispatch released the lease from the run status, re-reserved the
+   same audit as attempt 2, restored the segments and resumed.
+3. [Run 48679772416](https://github.com/mgifford/open-scans/actions/runs/48679772416)
+   completed 50/50 with `reusedEvaluations: 6`, `attempts: 2`, `failures: 0`,
+   coverage and publication `complete`, lease `null`, `checkpointRef` `null`,
+   and no checkpoint files left in the tree. Attempt 2 took 31m25s.
+4. Segment results from attempt 2 contain none of the six acknowledged URLs.
+
+Storage for this audit: 31 segment commits / 199,976 compressed bytes in Git
+history; the last acknowledged raw checkpoint offset was 1,267,487 bytes. Git
+history still contains the segment blobs after the tree deletion, so segment
+publishing bounds *loss* but does not bound *history* growth. A dedicated state
+branch, content-addressed segments or periodic compaction is Stage D work.
+
 ## 2. Architecture assessment
 
 ### 2.1 Existing functionality reused
@@ -640,11 +671,13 @@ Migration and rollback:
    not included in the regenerated report. The audit stays partial and visible;
    the evidence is not deleted.
 8. Acknowledged checkpoints are committed to the run branch every 60 s. A hard
-   runner cancellation can lose at most the work completed since the last
-   successful push (one interval plus push latency), not the whole attempt. A
-   live GitHub Actions runner-cancellation test has not been run; the push,
-   fresh-clone restore and stale-attempt rejection are covered by a local git
-   integration test.
+   runner cancellation loses at most the work completed since the last
+   successful push (one interval plus push latency), not the whole attempt. This
+   was verified by cancelling a real worker after 3 segments / 6 results and
+   resuming to 50/50. Git history retains one commit and one compressed blob
+   per interval (31 / ~200 KB for the 50-URL test); deleting the tree at
+   finalize does not remove them from history. Bounding that growth needs a
+   dedicated state branch, content-addressed segments or compaction (Stage D).
 9. Git is the coordination layer between jobs. Local revision guards and lease
    checks prevent stale writes, but two successful pushes to the same manifest
    are settled by rebase/retry, not by a distributed compare-and-swap. A failed

@@ -18,7 +18,11 @@ verified from what was not.
 **PR:** #483, merged as `c4642e2d`. The lease guard, replay script and
 verification evidence are in follow-up PR #484. **Operational status:** the
 first production dispatch of #480 failed before any worker ran; the cause is
-fixed and verified by a controlled run of the full workflow.
+fixed. The first hourly scheduled run on `main`
+([48774570249](https://github.com/mgifford/open-scans/actions/runs/48774570249))
+then completed two audits concurrently — #189 at 45/45 complete and #68 at
+99/100 with a queued partial retry — proving the global/per-origin capacity and
+publication path at scheduled scale.
 
 **Production evidence.** [Run 48658576640](https://github.com/mgifford/open-scans/actions/runs/48658576640)
 created and pushed a manual audit for issue #401 with a lease, then the scan job
@@ -96,8 +100,32 @@ segment; results are de-duplicated by URL on restore.
 
 **Verified locally:** a bare-repository integration test pushes a segment,
 clones the repository fresh and restores both results through
-`audit-worker prepare`; a stale attempt publishes nothing. The full suite is
-green. **Not verified:** a real GitHub Actions runner cancellation mid-scan.
+`audit-worker prepare`; a stale attempt publishes nothing.
+
+**Verified in GitHub Actions (2026-12-11):**
+
+- [Run 48677438816](https://github.com/mgifford/open-scans/actions/runs/48677438816)
+  was cancelled after 10m29s. It had already pushed **3 acknowledged segments
+  containing 6 URL results** to the run branch.
+- The next dispatch released the cancelled run's lease via the Actions API
+  (`released=1`, `run-cancelled`), resumed the same audit as attempt 2 and
+  restored the segments. The final manifest records `reusedEvaluations: 6`,
+  `attempts: 2`, `failures: 0`, `coverage: complete`, `publication: complete`,
+  50/50 URL evaluations, lease `null`, `checkpointRef: null`.
+- Segments published during attempt 2 start after the six acknowledged URLs;
+  none of them were re-evaluated.
+- [Run 48679772416](https://github.com/mgifford/open-scans/actions/runs/48679772416)
+  finished in 31m25s after resuming; `[audit-worker] audit complete and
+  published; removed recovery checkpoints` confirms the checkpoint tree was
+  removed.
+- Storage for this 50-URL audit: **31 segment commits / 199,976 compressed
+  bytes**; the consolidated checkpoint at the last acknowledgement was 1,267,487
+  raw bytes. Git history retains those 31 blobs after the tree deletion (see
+  limitations); the current tree is clean.
+
+A hard **runner loss** (machine disappears without cancellation acknowledgement)
+was not simulated; ordinary job cancellation was. Both rely on the same pushed
+segment plus run-status reconciliation.
 
 ## What changed
 
