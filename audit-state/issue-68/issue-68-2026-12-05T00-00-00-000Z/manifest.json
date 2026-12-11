@@ -8,7 +8,7 @@
   "scheduledFor": "2026-12-05T00:00:00.000Z",
   "deadlineAt": "2026-12-06T00:00:00.000Z",
   "createdAt": "2026-12-11T11:36:41.549Z",
-  "status": "running",
+  "status": "queued",
   "recovered": true,
   "recoveredAt": "2026-12-11T11:36:41.549Z",
   "scope": {
@@ -144,34 +144,54 @@
     "completedEvaluations": 99,
     "failedEvaluations": 1,
     "pendingEvaluations": 0,
-    "reusedEvaluations": 0,
+    "reusedEvaluations": 99,
     "attempts": 2,
-    "failures": 1,
+    "failures": 2,
     "maxAttempts": 3,
     "lastAttemptAt": "2026-12-11T19:28:18.709Z",
-    "notBefore": "2026-12-11T19:28:18.709Z",
+    "notBefore": "2026-12-11T19:56:33.766Z",
     "coverage": "partial",
     "excludedEvaluations": 0
   },
   "publication": {
     "status": "partial",
-    "reportPath": "reports/issues/issue-68/2026-12-11T12-24-30-523Z/report.html",
-    "publishedAt": "2026-12-11T12:24:51.643Z"
+    "reportPath": "reports/issues/issue-68/2026-12-11T19-31-14-907Z/report.html",
+    "publishedAt": "2026-12-11T19:31:45.671Z"
   },
-  "lease": {
-    "attemptId": "48858407727-issue-68-2026-12-05T00-00-00-000Z",
-    "workerId": "github-run-48858407727",
-    "acquiredAt": "2026-12-11T19:28:18.709Z",
-    "expiresAt": "2026-12-11T22:28:18.709Z"
-  },
+  "lease": null,
   "terminalReason": null,
-  "revision": 3,
-  "updatedAt": "2026-12-11T19:28:18.709Z",
+  "revision": 4,
+  "updatedAt": "2026-12-11T19:31:45.671Z",
   "completedAt": null,
   "checkpointRef": {
     "path": "checkpoints/checkpoint.ndjson.gz",
     "encoding": "gzip",
-    "sha256": "5da64f27dd71f1e6ce32d068eaba75b72e563e3158fb9b2a8bce5d2f7e8b329e",
-    "recordedAt": "2026-12-11T12:24:51.642Z"
+    "sha256": "5597dd5040aa672e7b99e44852110da0a9603965b94967088e2bfc548353cea1",
+    "recordedAt": "2026-12-11T19:31:45.653Z"
+  },
+  "engineCoverage": {
+    "axe": {
+      "planned": 100,
+      "completed": 98,
+      "retryPending": 1,
+      "terminalFailures": 0,
+      "excluded": 0,
+      "unsupported": 1
+    },
+    "alfa": {
+      "planned": 100,
+      "completed": 99,
+      "retryPending": 1,
+      "terminalFailures": 0,
+      "excluded": 0,
+      "unsupported": 0
+    }
+  },
+  "engineVersions": {
+    "alfa": "0.84.2",
+    "equalAccess": null,
+    "accesslint": null,
+    "sa11y": "5.1.0",
+    "axe": "4.14.0"
   }
 }
