@@ -127,6 +127,41 @@ A hard **runner loss** (machine disappears without cancellation acknowledgement)
 was not simulated; ordinary job cancellation was. Both rely on the same pushed
 segment plus run-status reconciliation.
 
+## Local scheduling time, issue-edit dispatch and Node 26 (2026-12-11)
+
+**Why:** scheduling used UTC while the maintainer works in Ottawa, so a
+"Sunday" audit could feel a day or half-day off and comments displayed UTC.
+Editing a timed issue (#401, edited at 13:11 UTC) triggered only `Scan Request`
+runs, which skipped it; it did not reach the timed dispatcher until the next
+cron slot. Node 24 is now Maintenance LTS; Node 26 is the current Active LTS.
+
+**What changed:**
+
+- `scheduler.timeZone` defaults to `America/Toronto` (override with
+  `OPEN_SCANS_TIME_ZONE`). Occurrences are local midnights; manifests store
+  `timeZone` and `scheduledForLocalDate`; deadlines remain absolute instants.
+  DST is handled by converting the local calendar date to the correct instant
+  (05:00Z in EST, 04:00Z in EDT).
+- Issue comments and the scheduling-health table render the audit's zone and
+  label it. Manifests created before this change keep UTC rather than being
+  reinterpreted.
+- The dispatcher now also runs on `issues: [opened, edited, reopened]`, so a
+  timed issue edit is planned immediately; durable manifests still prevent
+  duplicate audits.
+- Node 26 is used by every workflow, `.nvmrc`, `package.json` engines and the
+  README. Node 20/24 are no longer selected.
+- A legacy `needsCrawl: false` manifest with a `crawlBaseUrl` is treated as a
+  crawl audit; that inconsistent pair came from the pre-#480 parser bug and
+  would otherwise resume as a single-URL scan.
+
+**Verified:** timezone/DST unit tests (including Toronto spring/fall
+boundaries), configuration validation, comment/health rendering, workflow
+structural tests for the issue trigger and Node 26, and the full suite.
+
+**Not verified:** a real issue-edit dispatch and a Node 26 run in GitHub Actions
+until this merges. The old #401 manual manifest predates the timezone change and
+remains a UTC audit; once resumed it will use the legacy crawl inference.
+
 ## Stage C1 (2026-12-11): independent engine retries
 
 **Status:** stacked on PR #485 (Stage B), PR #486. Not merged.
@@ -244,7 +279,7 @@ The table records the command and the real result, not an expectation.
 | Command | Result |
 | --- | --- |
 | `npm run lint` | PASS |
-| `npm test` | 1375 pass, 1 skip, 0 fail (exit 0), with `PUPPETEER_EXECUTABLE_PATH` pointing at the installed Playwright Chromium, as the scheduled workflow does. Without that variable the pre-existing `run-scan-output` test fails because `accessibility-checker` cannot find its Puppeteer browser; the report is still written and the failure is in cleanup. |
+| `npm test` | 1381 pass, 1 skip, 0 fail (exit 0), with `PUPPETEER_EXECUTABLE_PATH` pointing at the installed Playwright Chromium, as the scheduled workflow does. Without that variable the pre-existing `run-scan-output` test fails because `accessibility-checker` cannot find its Puppeteer browser; the report is still written and the failure is in cleanup. |
 | `node --test tests/unit/scope.test.mjs` | 14 pass |
 | `node --test tests/unit/scheduler-config.test.mjs` | 10 pass |
 | `node --test tests/unit/scheduled-audit.test.mjs` | 34 pass |

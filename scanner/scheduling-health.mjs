@@ -11,6 +11,8 @@
  * @module scheduling-health
  */
 
+import { formatLocalTimestamp } from "./time-zone.mjs";
+
 function escapeCell(value) {
   return String(value ?? "")
     .replace(/\|/g, "\\|")
@@ -18,10 +20,9 @@ function escapeCell(value) {
     .trim();
 }
 
-function formatTimestamp(value) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "unknown";
-  return date.toISOString().replace(".000Z", "Z");
+
+function formatTimestamp(value, timeZone) {
+  return formatLocalTimestamp(value, timeZone);
 }
 
 const MAX_ROWS = 40;
@@ -41,7 +42,8 @@ const MAX_ROWS = 40;
 export function renderSchedulingHealthMarkdown(plan = {}, {
   repository = process.env.GITHUB_REPOSITORY ?? "",
   runUrl = null,
-  maxRows = MAX_ROWS
+  maxRows = MAX_ROWS,
+  timeZone = "UTC"
 } = {}) {
   const outstanding = Array.isArray(plan.outstanding) ? plan.outstanding : [];
   const dispatched = Array.isArray(plan.dispatched) ? plan.dispatched : [];
@@ -64,7 +66,7 @@ export function renderSchedulingHealthMarkdown(plan = {}, {
   } else {
     lines.push("Outstanding audits, ordered by deadline. Status is text, not colour.");
     lines.push("");
-    lines.push("| Issue | Website | Scheduled (UTC) | Deadline (UTC) | Lifecycle | Coverage | Deadline | Recovery | Audit |");
+    lines.push(`| Issue | Website | Scheduled (${timeZone}) | Deadline (${timeZone}) | Lifecycle | Coverage | Deadline | Recovery | Audit |`);
     lines.push("| --- | --- | --- | --- | --- | --- | --- | --- | --- |");
     for (const audit of outstanding.slice(0, maxRows)) {
       const issueLink = repository
@@ -75,7 +77,7 @@ export function renderSchedulingHealthMarkdown(plan = {}, {
         ? `${audit.execution.percentage}% (${audit.execution.completed}/${audit.execution.planned})`
         : "unknown";
       lines.push(
-        `| ${issueLink} | ${website} | ${formatTimestamp(audit.scheduledFor)} | ${formatTimestamp(audit.deadlineAt)} | ` +
+        `| ${issueLink} | ${website} | ${formatTimestamp(audit.scheduledFor, timeZone)} | ${formatTimestamp(audit.deadlineAt, timeZone)} | ` +
         `${escapeCell(audit.lifecycle)} | ${escapeCell(coverage)} | ${escapeCell(audit.deadline)} | ` +
         `${escapeCell(audit.recovery)} | \`${escapeCell(audit.auditId)}\` |`
       );

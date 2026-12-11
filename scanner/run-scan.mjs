@@ -3972,7 +3972,10 @@ async function main() {
     }
     if (frozen.crawlBaseUrl) {
       parsed.crawlBaseUrl = frozen.crawlBaseUrl;
-      parsed.needsCrawl = frozen.needsCrawl === true;
+      // Manifests created before the needsCrawl fix can have crawlBaseUrl set
+      // while needsCrawl is false. A crawl base is evidence discovery was
+      // requested, so treat that combination as legacy and crawl.
+      parsed.needsCrawl = frozen.needsCrawl === true || Boolean(frozen.crawlBaseUrl);
       if (Number.isInteger(frozen.crawlPageCount)) parsed.crawlPageCount = frozen.crawlPageCount;
     }
   }

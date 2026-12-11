@@ -2,10 +2,11 @@
 
 **Status:** PR #480 (`dba5aa95`), Stage A as PR #483 (`c4642e2d`) and the
 lease/replay follow-up as PR #484 (`3db256e6`) are merged. Stage B (acknowledged
-remote checkpoints) is PR #485; Stage C1 (independent engine retries) is stacked
-on it as PR #486. The fixed scheduler completed controlled and scheduled audits
-end to end. There is not yet a multi-week series. Operational claims are
-labelled as such.
+remote checkpoints) is PR #485; Stage C1 (independent engine retries) plus
+local scheduling time, issue-edit dispatch and Node 26 are stacked on it as
+PR #486. The fixed scheduler completed controlled and scheduled audits end to
+end. There is not yet a multi-week series. Operational claims are labelled as
+such.
 **Scope:** the timed-issue workflow (`WEEKLY:`, `MONTHLY:`, `QUARTERLY:`,
 `MONDAY:` … `SUNDAY:`), the code that plans it, and the state it keeps.
 **Not changed:** the scanning engines, ACT mappings, deduplication, report
@@ -264,8 +265,10 @@ branch, content-addressed segments or periodic compaction is Stage D work.
   cancellation) releases the lease immediately; a queued/in-progress run keeps
   it. If the API is unavailable, the TTL remains the fallback. This is what
   prevents a cancelled worker from blocking its audit for three hours.
-- **Clock assumptions**: all scheduling is UTC; GitHub cron is UTC. Local
-  maintainers must not interpret deadlines in local time.
+- **Clock assumptions**: occurrences are local midnights in
+  `scheduler.timeZone`; deadlines are absolute instants. GitHub cron stays UTC
+  and may be delayed. Manifests created before time-zone support remain UTC and
+  display as UTC.
 - **First deployment**: the first hourly run may create one audit per timed
   issue that has no audit for its most recent occurrence. It does not backfill
   older occurrences.
@@ -292,17 +295,27 @@ The change set is intentionally narrower than the full target:
 
 ### 3.1 Occurrence and deadline
 
-An occurrence is the most recent UTC instant matching the issue's prefix that is
-not before the issue's creation day:
+An occurrence is the most recent **local** midnight matching the issue's prefix
+that is not before the issue's creation day, in `scheduler.timeZone`
+(default `America/Toronto`, the maintainer's zone):
 
 | Prefix | Occurrence |
 | --- | --- |
-| `SUNDAY:` … `SATURDAY:` (singular/plural) | most recent matching weekday, 00:00 UTC |
-| `WEEKLY:` | most recent 00:00 UTC on the weekday the issue was created |
-| `MONTHLY:` | most recent 1st of the month, 00:00 UTC |
-| `QUARTERLY:` | most recent 1 Jan / 1 Apr / 1 Jul / 1 Oct, 00:00 UTC |
+| `SUNDAY:` … `SATURDAY:` (singular/plural) | most recent matching local weekday, 00:00 local |
+| `WEEKLY:` | most recent 00:00 local on the local weekday the issue was created |
+| `MONTHLY:` | most recent local 1st of the month, 00:00 |
+| `QUARTERLY:` | most recent local 1 Jan / 1 Apr / 1 Jul / 1 Oct, 00:00 |
 
-- `scheduledFor` is that instant, never "when the runner started".
+- `scheduledFor` is that instant in UTC, never "when the runner started"; the
+  manifest also stores `timeZone` and `scheduledForLocalDate`.
+- `America/Toronto` observes DST. Local midnight resolves to 05:00Z in EST and
+  04:00Z in EDT; occurrence math uses local calendar dates and converts the
+  local midnight to an instant, so "Sunday" stays Sunday across a DST change.
+- GitHub cron is still UTC. It only decides when the dispatcher wakes; it does
+  not define the occurrence, and a delayed run does not move the deadline.
+- The issue comment and scheduling-health table display times in the audit's
+  zone. Audits created before time-zone support keep UTC (they have no
+  `timeZone`) rather than being reinterpreted.
 - `deadlineAt = scheduledFor + scheduler.completionWindowHours` (24 h).
 - A delayed or missed dispatch does **not** move the deadline.
 - An issue created after an occurrence waits for the next one.
@@ -570,6 +583,7 @@ Documented environment overrides:
 | --- | --- |
 | `OPEN_SCANS_SCHEDULER_CONFIG` | path to a different config file |
 | `OPEN_SCANS_SCHEDULER_ENABLED` | `scheduler.enabled` |
+| `OPEN_SCANS_TIME_ZONE` | `scheduler.timeZone` (IANA name; default `America/Toronto`) |
 | `OPEN_SCANS_DISPATCH_INTERVAL_MINUTES` | `scheduler.dispatchIntervalMinutes` |
 | `OPEN_SCANS_COMPLETION_WINDOW_HOURS` | `scheduler.completionWindowHours` |
 | `OPEN_SCANS_RECOVERY_WINDOW_HOURS` | `scheduler.recoveryWindowHours` |

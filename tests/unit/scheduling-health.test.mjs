@@ -62,6 +62,15 @@ test("outstanding audits render as an accessible text table", () => {
   assert.match(markdown, /does not establish WCAG conformance/);
 });
 
+test("scheduled and deadline columns use the configured zone", () => {
+  const markdown = renderSchedulingHealthMarkdown({
+    audits: 1,
+    outstanding: [OUTSTANDING[0]]
+  }, { repository: "mgifford/open-scans", timeZone: "America/Toronto" });
+  assert.match(markdown, /Scheduled \(America\/Toronto\)/);
+  assert.match(markdown, /Nov 21, 2026, 7:00 p\.m\. EST/);
+});
+
 test("a pipe in a website value cannot break the table", () => {
   const markdown = renderSchedulingHealthMarkdown({
     audits: 1,

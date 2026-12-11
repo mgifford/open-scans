@@ -24,6 +24,10 @@ on:
     # Hourly. GitHub does not guarantee the exact minute; a delayed dispatcher
     # still computes deadlines from the scheduled occurrence, never from now.
     - cron: "15 * * * *"
+  # A timed issue edit should not silently wait for the next cron slot. The
+  # dispatcher lists open issues and the durable manifests prevent duplicates.
+  issues:
+    types: [opened, edited, reopened]
   workflow_dispatch:
     inputs:
       issue_number:
@@ -67,7 +71,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: 26
 
       - name: Load open issues
         run: |
@@ -167,7 +171,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: 26
 
       - name: Prepare audit attempt
         id: prepare

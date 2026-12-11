@@ -26,6 +26,22 @@ schemas or tests.
 
 ---
 
+### 2026-12-11 (local time, issue-edit dispatch, Node 26)
+
+- `scheduler.timeZone` defaults to `America/Toronto`; occurrences are local
+  midnights, deadlines are absolute, DST is handled by local-date conversion.
+  `OPEN_SCANS_TIME_ZONE` overrides it. Manifests store `timeZone` and
+  `scheduledForLocalDate`; comments and health render the zone.
+- The dispatcher also runs on `issues: [opened, edited, reopened]`, so editing
+  #401 (or any timed issue) plans immediately instead of waiting for cron.
+- Node 26 is the CI runtime, `.nvmrc`, and `engines`; README updated.
+- Legacy `needsCrawl:false` + `crawlBaseUrl` manifests are treated as crawl
+  audits so the old #401 manual audit does not resume as a one-URL scan.
+- Verified: timezone/DST/config/comment/health tests, workflow structural tests,
+  full suite. Not yet verified live: issue-edit dispatch and Node 26 CI.
+
+---
+
 ### 2026-12-11 (Stage C1): independent engine retries
 
 - Stacked on PR #485 (Stage B) as PR #486. Adds `scanner/engine-retry.mjs`:

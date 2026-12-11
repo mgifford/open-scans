@@ -102,6 +102,18 @@ test("the worker lease outlives the worker job ceiling", () => {
   );
 });
 
+test("timed issue edits reach the dispatcher and Node 26 is the CI runtime", () => {
+  const workflow = readFileSync(new URL("../../.github/workflows/scheduled-scan-queue.yml", import.meta.url), "utf8");
+  assert.match(workflow, /issues:\n\s+types: \[opened, edited, reopened\]/, "editing a timed issue must dispatch");
+  assert.match(workflow, /node-version: 26/);
+  assert.doesNotMatch(workflow, /node-version: (20|24)/);
+
+  const root = new URL("../../", import.meta.url);
+  assert.equal(readFileSync(new URL(".nvmrc", root), "utf8").trim(), "26");
+  const pkg = JSON.parse(readFileSync(new URL("package.json", root), "utf8"));
+  assert.equal(pkg.engines.node, ">=26");
+});
+
 test("browser installs cannot hang the queue indefinitely", () => {
   const fs = readFileSync;
   const workflows = [

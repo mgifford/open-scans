@@ -59,11 +59,13 @@ test("the dispatcher creates, freezes and reserves a missed Sunday audit", () =>
     assert.equal(plan.dispatched.length, 1);
     assert.equal(plan.recovered[0].action, "created");
     assert.equal(plan.recovered[0].recovered, true);
-    assert.equal(plan.dispatched[0].auditId, "issue-401-2026-11-22T00:00:00.000Z");
+    assert.equal(plan.dispatched[0].auditId, "issue-401-2026-11-22T05:00:00.000Z");
+    assert.equal(plan.dispatched[0].timeZone, "America/Toronto");
+    assert.equal(plan.dispatched[0].scheduledForLocalDate, "2026-11-22");
     assert.equal(plan.dispatched[0].attempt, 1);
-    assert.equal(plan.dispatched[0].deadlineAt, "2026-11-23T00:00:00.000Z");
+    assert.equal(plan.dispatched[0].deadlineAt, "2026-11-23T05:00:00.000Z");
     assert.equal(plan.dispatched[0].resolvedBrowser, "chromium");
-    assert.match(plan.dispatched[0].artifactName, /^issue-401-2026-11-22T00-00-00-000Z$/);
+    assert.match(plan.dispatched[0].artifactName, /^issue-401-2026-11-22T05-00-00-000Z$/);
     assert.equal(plan.outstanding.length, 1);
 
     const manifest = store.read(plan.dispatched[0].auditId);
@@ -73,7 +75,7 @@ test("the dispatcher creates, freezes and reserves a missed Sunday audit", () =>
     ]);
     assert.equal(manifest.configuration.needsCrawl, true, "single-URL issues must retain crawl discovery");
     assert.equal(manifest.configuration.crawlBaseUrl, "https://mgifford.github.io/record-a-goose-sighting/");
-    assert.equal(manifest.lease.attemptId, "run-1-issue-401-2026-11-22T00-00-00-000Z");
+    assert.equal(manifest.lease.attemptId, "run-1-issue-401-2026-11-22T05-00-00-000Z");
     assert.equal(manifest.recovered, true);
   });
 });
@@ -254,7 +256,7 @@ test("the worker prepares a frozen event and finalizes honest coverage", () => {
     });
     appendResult(output, { submittedUrl: "https://mgifford.github.io/record-a-goose-sighting/steps/", normalizedUrl: "https://mgifford.github.io/record-a-goose-sighting/steps/", error: "timeout" });
     writeFileSync(join(output, "report.json"), "{}\n", "utf8");
-    const liveSegments = join(stateDirectory, "issue-401", "issue-401-2026-11-22T00-00-00-000Z", "checkpoints");
+    const liveSegments = join(stateDirectory, "issue-401", "issue-401-2026-11-22T05-00-00-000Z", "checkpoints");
     mkdirSync(liveSegments, { recursive: true });
     writeFileSync(join(liveSegments, "segment-2026-12-10T22-00-00-000Z-000-a.ndjson.gz"), "placeholder", "utf8");
 
@@ -281,7 +283,7 @@ test("the worker prepares a frozen event and finalizes honest coverage", () => {
 
     // Segment files are consolidated and removed; the consolidated checkpoint
     // remains because this attempt is partial.
-    const segmentsDirectory = join(stateDirectory, "issue-401", "issue-401-2026-11-22T00-00-00-000Z", "checkpoints");
+    const segmentsDirectory = join(stateDirectory, "issue-401", "issue-401-2026-11-22T05-00-00-000Z", "checkpoints");
     assert.equal(existsSync(join(segmentsDirectory, "segment-placeholder.ndjson.gz")), false);
 
     // A later attempt restores the checkpoint with a usable header, so the

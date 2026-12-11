@@ -21,6 +21,7 @@
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { DEFAULT_TIME_ZONE, isValidTimeZone } from "./time-zone.mjs";
 
 export const SCHEDULER_CONFIG_FILE = "scheduler.config.json";
 
@@ -32,6 +33,8 @@ export const SCHEDULER_CONFIG_FILE = "scheduler.config.json";
 export const DEFAULT_SCHEDULER_CONFIG = Object.freeze({
   scheduler: Object.freeze({
     enabled: true,
+    // Occurrences are local midnights in this zone. GitHub cron stays UTC.
+    timeZone: DEFAULT_TIME_ZONE,
     dispatchIntervalMinutes: 60,
     completionWindowHours: 24,
     recoveryWindowHours: 6,
@@ -86,6 +89,7 @@ const BOOLEAN_SETTINGS = new Set([
 
 const ENV_OVERRIDES = Object.freeze({
   OPEN_SCANS_SCHEDULER_ENABLED: "scheduler.enabled",
+  OPEN_SCANS_TIME_ZONE: "scheduler.timeZone",
   OPEN_SCANS_DISPATCH_INTERVAL_MINUTES: "scheduler.dispatchIntervalMinutes",
   OPEN_SCANS_COMPLETION_WINDOW_HOURS: "scheduler.completionWindowHours",
   OPEN_SCANS_RECOVERY_WINDOW_HOURS: "scheduler.recoveryWindowHours",
@@ -193,6 +197,11 @@ export function validateSchedulerConfig(config) {
 
   for (const path of BOOLEAN_SETTINGS) checkBoolean(path);
 
+  if (typeof config.scheduler.timeZone !== "string" || !isValidTimeZone(config.scheduler.timeZone)) {
+    errors.push(
+      `scheduler.timeZone must be a valid IANA time zone such as America/Toronto (received ${describe(config.scheduler.timeZone)})`
+    );
+  }
   checkNumber("scheduler.dispatchIntervalMinutes", { min: 5, max: 1440 });
   checkNumber("scheduler.completionWindowHours", { min: 1, max: 168 });
   checkNumber("scheduler.recoveryWindowHours", { min: 0, max: 168 });
@@ -372,6 +381,7 @@ export function formatSchedulerConfigSummary({ config, sourcePath }) {
   return [
     `config=${sourcePath ?? "built-in defaults"}`,
     `enabled=${s.enabled}`,
+    `tz=${s.timeZone}`,
     `dispatch=${s.dispatchIntervalMinutes}m`,
     `completionWindow=${s.completionWindowHours}h`,
     `recoveryWindow=${s.recoveryWindowHours}h`,

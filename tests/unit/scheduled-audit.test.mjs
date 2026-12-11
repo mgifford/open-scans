@@ -127,6 +127,32 @@ test("an issue created on the occurrence day is eligible that day", () => {
   );
 });
 
+test("occurrences are local midnights in America/Toronto", () => {
+  const occurrence = mostRecentOccurrence(issue(), MONDAY, { timeZone: "America/Toronto" });
+  assert.equal(occurrence.scheduledFor.toISOString(), "2026-11-22T05:00:00.000Z");
+  assert.equal(occurrence.scheduledForLocalDate, "2026-11-22");
+  assert.equal(occurrence.timeZone, "America/Toronto");
+
+  const next = nextOccurrence(issue(), MONDAY, { timeZone: "America/Toronto" });
+  assert.equal(next.scheduledFor.toISOString(), "2026-11-29T05:00:00.000Z");
+});
+
+test("DST boundaries resolve to the correct local midnight instant", () => {
+  const spring = issue({ createdAt: "2026-02-01T00:00:00Z" });
+  assert.equal(
+    mostRecentOccurrence(spring, new Date("2026-03-08T15:00:00Z"), { timeZone: "America/Toronto" })
+      .scheduledFor.toISOString(),
+    "2026-03-08T05:00:00.000Z"
+  );
+
+  const fall = issue({ createdAt: "2026-10-01T00:00:00Z" });
+  assert.equal(
+    mostRecentOccurrence(fall, new Date("2026-11-01T15:00:00Z"), { timeZone: "America/Toronto" })
+      .scheduledFor.toISOString(),
+    "2026-11-01T04:00:00.000Z"
+  );
+});
+
 test("WEEKLY uses the weekday the issue was created", () => {
   const createdSunday = issue({ title: "WEEKLY: London", createdAt: "2026-12-06T00:15:00Z" });
   assert.equal(
@@ -259,6 +285,29 @@ test("retryDelayMs backs off exponentially with bounded jitter", () => {
   assert.equal(retryDelayMs(2, options), Math.floor(30 * 60_000 * 0.875));
   assert.equal(retryDelayMs(10, options), Math.floor(120 * 60_000 * 0.875));
   assert.equal(retryDelayMs(1, { ...options, jitter: false }), 15 * 60_000);
+});
+
+test("the planner and manifest record the scheduling zone", () => {
+  const plan = planScheduledIssues({
+    issues: [issue()],
+    now: MONDAY,
+    schedulerConfig: { completionWindowHours: 24, timeZone: "America/Toronto" },
+    audits: []
+  });
+  assert.equal(plan.due[0].scheduledFor, "2026-11-22T05:00:00.000Z");
+  assert.equal(plan.due[0].scheduledForLocalDate, "2026-11-22");
+  assert.equal(plan.due[0].timeZone, "America/Toronto");
+
+  const manifest = createAuditManifest({
+    issue: issue(),
+    request: { requestedUrls: ["https://example.com/"] },
+    scheduledFor: "2026-11-22T05:00:00Z",
+    config: { completionWindowHours: 24, timeZone: "America/Toronto" },
+    now: MONDAY
+  });
+  assert.equal(manifest.timeZone, "America/Toronto");
+  assert.equal(manifest.scheduledForLocalDate, "2026-11-22");
+  assert.equal(manifest.deadlineAt, "2026-11-23T05:00:00.000Z");
 });
 
 test("the manifest freezes engines, browser and website scope", () => {

@@ -171,7 +171,7 @@ Contributions should preserve original observations, document uncertainty, and a
 
 Local development is intended for people who want to modify the application, develop additional testing capabilities, experiment with different configurations, or contribute code.
 
-The project requires Node.js 24 or newer and npm.
+The project requires Node.js 26 (the current Active LTS) or newer and npm.
 
 ```bash
 git clone https://github.com/mgifford/open-scans.git

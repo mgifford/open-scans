@@ -14,6 +14,7 @@ function audit(overrides = {}) {
     auditId: createAuditId(401, "2026-11-22T00:00:00Z"),
     issueNumber: 401,
     issueTitle: "SUNDAY: ALL Complete audit - Report a Goose",
+    timeZone: "UTC",
     scheduledFor: "2026-11-22T00:00:00.000Z",
     deadlineAt: "2026-11-23T00:00:00.000Z",
     createdAt: "2026-11-22T00:15:00.000Z",
