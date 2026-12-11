@@ -102,6 +102,12 @@ schemas or tests.
 - Chromium/axe validation of a synthetic Goose reference report: light/dark zero
   violations, 320px reflow, filter reduced 2 records to 1, no-JS kept both
   records visible, confirmed and unreviewed states both present.
+- Post-merge Pages deployment
+  [run 48840473264](https://github.com/mgifford/open-scans/actions/runs/48840473264):
+  success in 1m59s. Live checks returned 200 for
+  <https://mgifford.github.io/open-scans/methodology.html> (heading, charts,
+  calculator present) and <https://mgifford.github.io/open-scans/act-lab/>
+  (matrix and `insufficient-evidence` status present).
 - `npm run validate:display-preferences`: pass.
 - PR [#488](https://github.com/mgifford/open-scans/pull/488) CI passed before the
   final reference-report commit: AccessLint pass, Lint and unit tests pass,
@@ -128,16 +134,15 @@ schemas or tests.
   per-target observations.
 - The committed ACT `latest*.json` still has zero resolved targets; it is now
   labelled `insufficient-evidence` and must not be presented as an ACT outcome.
-- The public `methodology.html` and `act-lab/index.html` are new Pages paths;
-  deployment has not been verified on the live Pages URL.
+- No live production scan has exercised the new report evidence panel; the
+  issue #461 fixture and synthetic reference fixture were used instead.
 
 **Next safe step**
 
-- Verify the deployed Pages URLs
-  <https://mgifford.github.io/open-scans/methodology.html> and
-  <https://mgifford.github.io/open-scans/act-lab/> after the merge deployment.
-  Do not launch a production scan or increase scheduler frequency to test
-  presentation.
+- No further action required for this work. The merge and live Pages
+  verification are recorded. The next scheduled ACT laboratory run will replace
+  the committed `insufficient-evidence` evidence with fresh target evidence; do
+  not launch a production scan solely to test presentation.
 
 ---
 
