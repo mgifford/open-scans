@@ -14,6 +14,14 @@
  */
 
 import { deriveScope } from "./scope.mjs";
+import {
+  addLocalDays,
+  compareLocalDates,
+  localDate,
+  localToInstant,
+  localWeekday,
+  zonedDateKey
+} from "./time-zone.mjs";
 import { parseTimedPrefix, WEEKDAY_BY_PREFIX } from "./select-due-issues.mjs";
 
 // Re-exported so callers of the scheduler do not need two imports. The prefix
@@ -122,39 +130,87 @@ function nextQuarterStart(date) {
 /**
  * The most recent occurrence at or before `now` that did not predate the issue.
  *
- * An issue created on the occurrence day is eligible for that day's occurrence,
- * because the scheduled dispatch for that day may not have run yet.
+ * Occurrences are local midnights in `timeZone`; the returned `scheduledFor` is
+ * an absolute instant. An issue created on the occurrence day is eligible for
+ * that day's occurrence, because the dispatch for that day may not have run.
  *
  * @param {{title: string, createdAt: string|Date}} issue
  * @param {Date} now
- * @returns {{prefix: string, scheduledFor: Date}|null}
+ * @param {{timeZone?: string}} [options]
+ * @returns {{prefix: string, scheduledFor: Date, scheduledForLocalDate: string, timeZone: string}|null}
  */
-export function mostRecentOccurrence(issue, now = new Date()) {
+export function mostRecentOccurrence(issue, now = new Date(), { timeZone = "UTC" } = {}) {
   const prefix = parseTimedPrefix(issue?.title);
   const createdAt = toDate(issue?.createdAt);
   const at = toDate(now);
   if (!prefix || !createdAt || !at) return null;
 
-  const notBefore = startOfUtcDay(createdAt).getTime();
-  let candidate = null;
+  const createdLocal = localDate(createdAt, timeZone);
+  const nowLocal = localDate(at, timeZone);
+  let candidateLocal = null;
 
   if (prefix === "WEEKLY" || Object.hasOwn(WEEKDAY_BY_PREFIX, prefix)) {
-    const targetDay = prefix === "WEEKLY" ? createdAt.getUTCDay() : WEEKDAY_BY_PREFIX[prefix];
-    const today = startOfUtcDay(at);
-    const diff = (today.getUTCDay() - targetDay + 7) % 7;
-    candidate = new Date(today.getTime() - diff * DAY_MS);
-    if (candidate.getTime() < notBefore) return null;
+    const targetDay = prefix === "WEEKLY" ? localWeekday(createdLocal) : WEEKDAY_BY_PREFIX[prefix];
+    const diff = (localWeekday(nowLocal) - targetDay + 7) % 7;
+    candidateLocal = addLocalDays(nowLocal, -diff);
   } else if (prefix === "MONTHLY") {
-    candidate = mostRecentMonthStart(at);
-    if (candidate.getTime() < notBefore) return null;
+    candidateLocal = { year: nowLocal.year, month: nowLocal.month, day: 1 };
   } else if (prefix === "QUARTERLY") {
-    candidate = mostRecentQuarterStart(at);
-    if (candidate.getTime() < notBefore) return null;
+    const months = [1, 4, 7, 10];
+    const month = [...months].reverse().find((value) => value <= nowLocal.month);
+    candidateLocal = month === undefined
+      ? { year: nowLocal.year - 1, month: 10, day: 1 }
+      : { year: nowLocal.year, month, day: 1 };
   } else {
     return null;
   }
 
-  return { prefix, scheduledFor: candidate };
+  if (compareLocalDates(candidateLocal, createdLocal) < 0) return null;
+  const scheduledFor = localToInstant(candidateLocal, timeZone);
+  return {
+    prefix,
+    scheduledFor,
+    scheduledForLocalDate: zonedDateKey(scheduledFor, timeZone),
+    timeZone
+  };
+}
+
+function nextLocalDateFor(prefix, issue, at, timeZone) {
+  const createdLocal = localDate(toDate(issue?.createdAt), timeZone);
+  const nowLocal = localDate(at, timeZone);
+  const recent = mostRecentOccurrence(issue, at, { timeZone });
+
+  if (prefix === "WEEKLY" || Object.hasOwn(WEEKDAY_BY_PREFIX, prefix)) {
+    if (recent) return addLocalDays(localDate(recent.scheduledFor, timeZone), 7);
+    const targetDay = prefix === "WEEKLY" ? localWeekday(createdLocal) : WEEKDAY_BY_PREFIX[prefix];
+    let candidate = addLocalDays(nowLocal, (targetDay - localWeekday(nowLocal) + 7) % 7);
+    if (compareLocalDates(candidate, createdLocal) < 0) candidate = addLocalDays(candidate, 7);
+    if (compareLocalDates(candidate, nowLocal) <= 0) candidate = addLocalDays(candidate, 7);
+    return candidate;
+  }
+  if (prefix === "MONTHLY") {
+    const base = recent ? localDate(recent.scheduledFor, timeZone) : nowLocal;
+    let candidate = { year: base.year, month: base.month + 1, day: 1 };
+    if (candidate.month > 12) candidate = { year: base.year + 1, month: 1, day: 1 };
+    if (compareLocalDates(candidate, createdLocal) < 0) {
+      candidate = { year: createdLocal.year, month: createdLocal.month + 1, day: 1 };
+      if (candidate.month > 12) candidate = { year: createdLocal.year + 1, month: 1, day: 1 };
+    }
+    return candidate;
+  }
+  if (prefix === "QUARTERLY") {
+    const base = recent ? localDate(recent.scheduledFor, timeZone) : nowLocal;
+    const months = [1, 4, 7, 10];
+    const next = months.find((month) => month > base.month);
+    let candidate = next === undefined
+      ? { year: base.year + 1, month: 1, day: 1 }
+      : { year: base.year, month: next, day: 1 };
+    if (compareLocalDates(candidate, createdLocal) < 0) {
+      candidate = { year: createdLocal.year, month: 1, day: 1 };
+    }
+    return candidate;
+  }
+  return null;
 }
 
 /**
@@ -163,31 +219,22 @@ export function mostRecentOccurrence(issue, now = new Date()) {
  *
  * @param {{title: string, createdAt: string|Date}} issue
  * @param {Date} now
- * @returns {{prefix: string, scheduledFor: Date}|null}
+ * @param {{timeZone?: string}} [options]
+ * @returns {{prefix: string, scheduledFor: Date, scheduledForLocalDate: string, timeZone: string}|null}
  */
-export function nextOccurrence(issue, now = new Date()) {
+export function nextOccurrence(issue, now = new Date(), { timeZone = "UTC" } = {}) {
   const prefix = parseTimedPrefix(issue?.title);
   const at = toDate(now);
   if (!prefix || !at) return null;
-  const recent = mostRecentOccurrence(issue, at);
-
-  if (prefix === "WEEKLY" || Object.hasOwn(WEEKDAY_BY_PREFIX, prefix)) {
-    if (!recent) {
-      const createdAt = toDate(issue?.createdAt);
-      if (!createdAt) return null;
-      return mostRecentOccurrence(issue, new Date(createdAt.getTime() + 7 * DAY_MS));
-    }
-    return { prefix, scheduledFor: new Date(recent.scheduledFor.getTime() + 7 * DAY_MS) };
-  }
-  if (prefix === "MONTHLY") {
-    const base = recent ? recent.scheduledFor : startOfUtcDay(at);
-    return { prefix, scheduledFor: nextMonthStart(base) };
-  }
-  if (prefix === "QUARTERLY") {
-    const base = recent ? recent.scheduledFor : startOfUtcDay(at);
-    return { prefix, scheduledFor: nextQuarterStart(base) };
-  }
-  return null;
+  const nextLocal = nextLocalDateFor(prefix, issue, at, timeZone);
+  if (!nextLocal) return null;
+  const scheduledFor = localToInstant(nextLocal, timeZone);
+  return {
+    prefix,
+    scheduledFor,
+    scheduledForLocalDate: zonedDateKey(scheduledFor, timeZone),
+    timeZone
+  };
 }
 
 /**
@@ -326,6 +373,7 @@ export function createAuditManifest({
   const seedUrl = request.crawlBaseUrl ?? request.requestedUrls?.[0] ?? null;
   const scope = seedUrl ? deriveScope(seedUrl) : null;
   const completionWindowHours = Number(config.completionWindowHours ?? 24);
+  const timeZone = config.timeZone ?? "UTC";
 
   return {
     schemaVersion: AUDIT_SCHEMA_VERSION,
@@ -335,6 +383,8 @@ export function createAuditManifest({
     issueUrl: issue.url ?? issue.html_url ?? "",
     trigger,
     scheduledFor: occurrence.toISOString(),
+    scheduledForLocalDate: zonedDateKey(occurrence, timeZone),
+    timeZone,
     deadlineAt: deadlineFor(occurrence, completionWindowHours),
     createdAt,
     status: "queued",
@@ -542,6 +592,7 @@ export function planScheduledIssues({
   const maxWorkers = Number(schedulerConfig.maxConcurrentWorkers ?? 2);
   const perOrigin = Number(schedulerConfig.maxConcurrentWorkersPerOrigin ?? 1);
   const recoveryWindowHours = Number(schedulerConfig.recoveryWindowHours ?? 6);
+  const timeZone = schedulerConfig.timeZone ?? "UTC";
   const open = (issues ?? []).filter((issue) => issue && !issue.pull_request);
   const auditById = new Map((audits ?? []).map((audit) => [audit.auditId, audit]));
   const due = [];
@@ -585,6 +636,8 @@ export function planScheduledIssues({
       origin: audit.scope?.allowedOrigins?.[0] ?? originForIssue(issue),
       manual,
       reason,
+      timeZone: audit.timeZone ?? timeZone,
+      scheduledForLocalDate: audit.scheduledForLocalDate ?? zonedDateKey(audit.scheduledFor, audit.timeZone ?? timeZone),
       recoveryPriority: isRecoveryPriority(audit, at, recoveryWindowHours)
     };
   }
@@ -623,6 +676,8 @@ export function planScheduledIssues({
         trigger: "manual",
         triggerType: prefix,
         scheduledFor: requestedAt.toISOString(),
+        scheduledForLocalDate: zonedDateKey(requestedAt, timeZone),
+        timeZone,
         deadlineAt: deadlineFor(requestedAt, Number(schedulerConfig.completionWindowHours ?? 24)),
         origin: originForIssue(issue),
         manual: true,
@@ -639,7 +694,7 @@ export function planScheduledIssues({
 
   for (const issue of open) {
     const number = Number(issue.number);
-    const occurrence = mostRecentOccurrence(issue, at);
+    const occurrence = mostRecentOccurrence(issue, at, { timeZone });
     if (!occurrence) {
       skipped.push({ issueNumber: number, reason: "no-occurrence-yet" });
       continue;
@@ -653,6 +708,8 @@ export function planScheduledIssues({
       auditId,
       triggerType: occurrence.prefix,
       scheduledFor: occurrence.scheduledFor.toISOString(),
+      scheduledForLocalDate: existing?.scheduledForLocalDate ?? occurrence.scheduledForLocalDate,
+      timeZone,
       deadlineAt: existing?.deadlineAt ?? deadlineFor(
         occurrence.scheduledFor,
         Number(schedulerConfig.completionWindowHours ?? 24)

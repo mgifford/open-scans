@@ -127,6 +127,77 @@ A hard **runner loss** (machine disappears without cancellation acknowledgement)
 was not simulated; ordinary job cancellation was. Both rely on the same pushed
 segment plus run-status reconciliation.
 
+## Local scheduling time, issue-edit dispatch and Node 26 (2026-12-11)
+
+**Why:** scheduling used UTC while the maintainer works in Ottawa, so a
+"Sunday" audit could feel a day or half-day off and comments displayed UTC.
+Editing a timed issue (#401, edited at 13:11 UTC) triggered only `Scan Request`
+runs, which skipped it; it did not reach the timed dispatcher until the next
+cron slot. Node 24 is now Maintenance LTS; Node 26 is the current Active LTS.
+
+**What changed:**
+
+- `scheduler.timeZone` defaults to `America/Toronto` (override with
+  `OPEN_SCANS_TIME_ZONE`). Occurrences are local midnights; manifests store
+  `timeZone` and `scheduledForLocalDate`; deadlines remain absolute instants.
+  DST is handled by converting the local calendar date to the correct instant
+  (05:00Z in EST, 04:00Z in EDT).
+- Issue comments and the scheduling-health table render the audit's zone and
+  label it. Manifests created before this change keep UTC rather than being
+  reinterpreted.
+- The dispatcher now also runs on `issues: [opened, edited, reopened]`, so a
+  timed issue edit is planned immediately; durable manifests still prevent
+  duplicate audits.
+- Node 26 is used by every workflow, `.nvmrc`, `package.json` engines and the
+  README. Node 20/24 are no longer selected.
+- A legacy `needsCrawl: false` manifest with a `crawlBaseUrl` is treated as a
+  crawl audit; that inconsistent pair came from the pre-#480 parser bug and
+  would otherwise resume as a single-URL scan.
+
+**Verified:** timezone/DST unit tests (including Toronto spring/fall
+boundaries), configuration validation, comment/health rendering, workflow
+structural tests for the issue trigger and Node 26, and the full suite.
+
+**Not verified:** a real issue-edit dispatch and a Node 26 run in GitHub Actions
+until this merges. The old #401 manual manifest predates the timezone change and
+remains a UTC audit; once resumed it will use the legacy crawl inference.
+
+## Stage C1 (2026-12-11): independent engine retries
+
+**Status:** stacked on PR #485 (Stage B), PR #486. Not merged.
+
+**What changed:**
+
+- `scanner/engine-retry.mjs` classifies every engine from the existing per-URL
+  result (`completed`, `retry-pending`, `unsupported`, `not-requested`,
+  `excluded`, `missing`) and plans a retry for only the engines that failed.
+- `run-scan --resume` no longer treats a URL with one failed engine as done.
+  It fetches the page once, runs only the missing engines, and merges the new
+  engine objects with the preserved successful ones. The existing duplicate,
+  cross-engine and locator-corroboration passes run after the merge.
+- Evaluation identity (`auditId`, `urlId`, `engineId`, `browserProfileId`,
+  `configurationHash`) is recorded in the checkpoint envelope as
+  `engineOutcomes`; it is removed before report generation so the published
+  result schema is unchanged.
+- A URL with a retry-pending engine is **not** counted as a completed URL
+  evaluation. `audit-worker` derives engine coverage from the final results and
+  stores it in `manifest.engineCoverage`; the issue comment renders per-engine
+  planned/completed/retry-pending/unsupported counts.
+- No new engine, report generator or finding schema. Shared browser execution is
+  unchanged: the targeted retry uses the same one-browser-per-URL path for the
+  engines it re-runs.
+
+**Not in this PR:** real bounded URL batches and multiple logical batches per
+worker (`batch.defaultUrlCount` etc. remain inactive), an engine capability
+registry, per-engine retry budgets (the audit attempt budget still bounds the
+whole audit), and adaptive batch sizing.
+
+**Verified:** `engine-retry` unit tests (classification, selection, merge,
+identity, coverage), worker coverage persistence, comment rendering, and the
+full suite. **Not verified:** a live engine failure under GitHub Actions; the
+retry path is exercised at module level and through the checker/comment tests,
+not by forcing, for example, Equal Access to time out on a real page.
+
 ## What changed
 
 ### New modules
@@ -208,7 +279,7 @@ The table records the command and the real result, not an expectation.
 | Command | Result |
 | --- | --- |
 | `npm run lint` | PASS |
-| `npm test` | 1365 pass, 1 skip, 0 fail (exit 0), with `PUPPETEER_EXECUTABLE_PATH` pointing at the installed Playwright Chromium, as the scheduled workflow does. Without that variable the pre-existing `run-scan-output` test fails because `accessibility-checker` cannot find its Puppeteer browser; the report is still written and the failure is in cleanup. |
+| `npm test` | 1385 pass, 1 skip, 0 fail (exit 0), with `PUPPETEER_EXECUTABLE_PATH` pointing at the installed Playwright Chromium, as the scheduled workflow does. Without that variable the pre-existing `run-scan-output` test fails because `accessibility-checker` cannot find its Puppeteer browser; the report is still written and the failure is in cleanup. |
 | `node --test tests/unit/scope.test.mjs` | 14 pass |
 | `node --test tests/unit/scheduler-config.test.mjs` | 10 pass |
 | `node --test tests/unit/scheduled-audit.test.mjs` | 34 pass |
@@ -219,6 +290,8 @@ The table records the command and the real result, not an expectation.
 | `node --test tests/unit/audit-dispatch.test.mjs` | 7 pass |
 | `node --test tests/unit/scan-diagnostics.test.mjs` | 2 pass |
 | `node --test tests/unit/checkpoint-publisher.test.mjs` | 2 pass (bare-repo push, fresh-clone restore, stale attempt) |
+| `node --test tests/unit/time-zone.test.mjs` | 4 pass (Toronto DST, local dates, display, invalid zone) |
+| `node --test tests/unit/engine-retry.test.mjs` | 9 pass (outcomes, targeted selection, merge, identity, coverage) |
 | YAML parse of `.github/workflows/scheduled-scan-queue.yml` | PASS (PyYAML) |
 | PR #480 CI (Lint and unit tests, bdd-acceptance, AccessLint) | PASS (3m37s / 2m34s / review) |
 | PR #483 CI (Lint and unit tests, bdd-acceptance, AccessLint) | PASS (3m27s / 2m14s / review) |

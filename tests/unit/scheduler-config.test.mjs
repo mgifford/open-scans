@@ -51,6 +51,15 @@ test("loadSchedulerConfig merges a partial file over the defaults", () => {
   });
 });
 
+test("the scheduling time zone must be a valid IANA zone", () => {
+  const config = cloneSchedulerConfig();
+  assert.equal(config.scheduler.timeZone, "America/Toronto");
+  config.scheduler.timeZone = "Eastern Standard Time";
+  const result = validateSchedulerConfig(config);
+  assert.equal(result.ok, false);
+  assert.match(result.errors.join("\n"), /scheduler\.timeZone must be a valid IANA time zone/);
+});
+
 test("unknown settings are rejected with the full path", () => {
   const config = cloneSchedulerConfig();
   config.scheduler.dispatchIntevalMinutes = 30;

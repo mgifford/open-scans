@@ -27,6 +27,7 @@ import {
   writePublishedOffset
 } from "./scan-checkpoint.mjs";
 import { loadSchedulerConfig } from "./scheduler-config.mjs";
+import { buildEngineCoverage, planEngineRetry } from "./engine-retry.mjs";
 
 function parseArgs(argv) {
   const args = {
@@ -207,8 +208,18 @@ function collectCoverage(outputDir, manifest) {
   let failed = 0;
   let excluded = 0;
   for (const result of unique.values()) {
-    if (result.outOfScope) excluded++;
-    else if (result.error) failed++;
+    if (result.outOfScope) {
+      excluded++;
+      continue;
+    }
+    // A URL whose axe result exists but whose Alfa evaluation failed is not a
+    // completed URL evaluation. Count it as retryable so the audit cannot be
+    // marked complete while an engine is still missing.
+    const retry = planEngineRetry({
+      result,
+      engines: manifest.configuration?.engines ?? []
+    });
+    if (result.error || retry.needsRetry) failed++;
     else completed++;
   }
   return {
@@ -297,6 +308,7 @@ function finalize(args) {
     retryConfig: schedulerConfig?.retry ?? {},
     expectedRevision: revision,
     clearCheckpoint: completeAndPublished,
+    engineCoverage: buildEngineCoverage(coverage.results, manifest.configuration?.engines ?? []),
     plannedEvaluations: coverage.planned,
     completedEvaluations: coverage.completed,
     failedEvaluations: coverage.failed,

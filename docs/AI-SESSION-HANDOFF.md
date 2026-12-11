@@ -26,6 +26,41 @@ schemas or tests.
 
 ---
 
+### 2026-12-11 (local time, issue-edit dispatch, Node 26)
+
+- `scheduler.timeZone` defaults to `America/Toronto`; occurrences are local
+  midnights, deadlines are absolute, DST is handled by local-date conversion.
+  `OPEN_SCANS_TIME_ZONE` overrides it. Manifests store `timeZone` and
+  `scheduledForLocalDate`; comments and health render the zone.
+- The dispatcher also runs on `issues: [opened, edited, reopened]`, so editing
+  #401 (or any timed issue) plans immediately instead of waiting for cron.
+- Node 26 is the CI runtime, `.nvmrc`, and `engines`; README updated.
+- Legacy `needsCrawl:false` + `crawlBaseUrl` manifests are treated as crawl
+  audits so the old #401 manual audit does not resume as a one-URL scan.
+- Verified: timezone/DST/config/comment/health tests, workflow structural tests,
+  full suite. Not yet verified live: issue-edit dispatch and Node 26 CI.
+
+---
+
+### 2026-12-11 (Stage C1): independent engine retries
+
+- Stacked on PR #485 (Stage B) as PR #486. Adds `scanner/engine-retry.mjs`:
+  classify each engine from the existing result, on resume fetch once and run
+  only the failed engines, merge preserved successful results, recompute
+  duplicate/overlap/corroboration, and record evaluation identity in the
+  checkpoint envelope.
+- A URL with a retry-pending engine is no longer counted as completed; the
+  audit remains retryable. `manifest.engineCoverage` and the issue comment show
+  per-engine planned/completed/retry/unsupported counts.
+- Evaluation envelopes are stripped before report generation, so report schemas
+  are unchanged.
+- Not implemented: real bounded URL batches/multiple batches per worker, engine
+  capability registry, per-engine retry budgets.
+- Verified by unit tests and the full suite; a live forced engine failure has
+  not been run.
+
+---
+
 ### 2026-12-10 (Stage B): acknowledged remote checkpoints
 
 - Builds on Stage A (`c4642e2d`) and the lease/replay follow-up (`3db256e6`).

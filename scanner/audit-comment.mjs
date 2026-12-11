@@ -14,16 +14,14 @@
  */
 
 import { summariseAuditStatus } from "./scheduled-audit.mjs";
+import { DEFAULT_TIME_ZONE, formatLocalTimestamp } from "./time-zone.mjs";
 
 export function auditStatusMarker(auditId) {
   return `<!-- open-scans-audit-status: ${auditId} -->`;
 }
 
-function formatTimestamp(value) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "unknown";
-  const iso = date.toISOString();
-  return `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
+function formatTimestamp(value, timeZone) {
+  return formatLocalTimestamp(value, timeZone);
 }
 
 function statusHeadline(status, audit) {
@@ -70,6 +68,9 @@ export function renderAuditStatusComment({
   const lines = [];
   const execution = status.execution ?? {};
   const engines = audit?.configuration?.engines ?? [];
+  // Audits created before time-zone support used UTC midnights; do not
+  // reinterpret their stored occurrences as local time.
+  const timeZone = audit?.timeZone ?? "UTC";
   const manifestUrl = repository && audit?.auditId
     ? `https://github.com/${repository}/blob/main/audit-state/issue-${audit.issueNumber}/${String(audit.auditId).replace(/[:.]/g, "-")}/manifest.json`
     : null;
@@ -79,8 +80,8 @@ export function renderAuditStatusComment({
   lines.push("");
   lines.push(`**Status:** ${statusHeadline(status, audit)}`);
   lines.push("");
-  lines.push(`- Scheduled: ${formatTimestamp(audit.scheduledFor)}`);
-  lines.push(`- Target completion: ${formatTimestamp(audit.deadlineAt)}`);
+  lines.push(`- Scheduled: ${formatTimestamp(audit.scheduledFor, timeZone)} (${timeZone})`);
+  lines.push(`- Target completion: ${formatTimestamp(audit.deadlineAt, timeZone)} (${timeZone})`);
   lines.push(`- Audit: \`${escapeCell(audit.auditId)}\``);
   if (engines.length > 0) lines.push(`- Engines: ${engines.map((engine) => escapeCell(engine)).join(", ")}`);
   lines.push("");
@@ -101,9 +102,23 @@ export function renderAuditStatusComment({
   if (execution.excluded) lines.push(`| Excluded (out of scope) | ${escapeCell(execution.excluded)} |`);
   if (execution.reused) lines.push(`| Reused from checkpoint | ${escapeCell(execution.reused)} |`);
   if (audit?.execution?.notBefore && status.coverage !== "complete" && status.lifecycle !== "finished") {
-    lines.push(`| Next retry not before | ${formatTimestamp(audit.execution.notBefore)} |`);
+    lines.push(`| Next retry not before | ${formatTimestamp(audit.execution.notBefore, timeZone)} |`);
   }
   lines.push("");
+
+  if (audit?.engineCoverage && Object.keys(audit.engineCoverage).length > 0) {
+    lines.push("### Engine execution");
+    lines.push("");
+    lines.push("| Engine | Planned | Completed | Retry pending | Unsupported |");
+    lines.push("| --- | ---: | ---: | ---: | ---: |");
+    for (const [engine, counts] of Object.entries(audit.engineCoverage)) {
+      lines.push(
+        `| ${escapeCell(engine)} | ${counts.planned} | ${counts.completed} | ` +
+        `${counts.retryPending} | ${counts.unsupported} |`
+      );
+    }
+    lines.push("");
+  }
 
   const links = [];
   if (reportUrl) links.push(`[View the available accessibility findings](${reportUrl})`);

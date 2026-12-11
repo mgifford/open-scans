@@ -21,9 +21,16 @@ name: Scan Timed Issues (WEEKLY, MONTHLY, etc.)
 
 on:
   schedule:
-    # Hourly. GitHub does not guarantee the exact minute; a delayed dispatcher
+    # Hourly. GitHub does not guarantee the exact minute and can skip a slot
+    # when a previous run is still active, so try twice per hour. Durable
+    # manifests make the second attempt idempotent, and a delayed dispatcher
     # still computes deadlines from the scheduled occurrence, never from now.
     - cron: "15 * * * *"
+    - cron: "45 * * * *"
+  # A timed issue edit should not silently wait for the next cron slot. The
+  # dispatcher lists open issues and the durable manifests prevent duplicates.
+  issues:
+    types: [opened, edited, reopened]
   workflow_dispatch:
     inputs:
       issue_number:
@@ -67,7 +74,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: 26
 
       - name: Load open issues
         run: |
@@ -148,6 +155,7 @@ jobs:
       SCHEDULED_FOR: ${{ matrix.audit.scheduledFor }}
       DEADLINE_AT: ${{ matrix.audit.deadlineAt }}
       TRIGGER_TYPE: ${{ matrix.audit.trigger }}
+      OPEN_SCANS_ATTEMPT_ID: ${{ matrix.audit.attemptId }}
       TARGET_BRANCH: ${{ github.ref_name }}
       AUDIT_TITLE: ${{ matrix.audit.issueTitle }}
       TOTAL_SCAN_TIMEOUT_MS: "5400000"
@@ -166,7 +174,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: 26
 
       - name: Prepare audit attempt
         id: prepare

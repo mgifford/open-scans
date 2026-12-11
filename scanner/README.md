@@ -25,6 +25,8 @@ This module contains issue parsing, URL safety checks, and scan execution/report
 - `resolve-browser.mjs` - Resolves which Playwright browser (chromium/firefox/webkit) a scan issue requested.
 - `crawl-urls.mjs` - Discovers additional in-scope URLs to scan when requested (origin plus path prefix, project sitemap first).
 - `scheduler-config.mjs` - Validates `scheduler.config.json` and the documented `OPEN_SCANS_*` overrides; cross-checks the batch budget against the scanner wall clock.
+- `time-zone.mjs` - Local-midnight occurrence arithmetic, IANA zone validation and local timestamp formatting. GitHub cron stays UTC; occurrences use `scheduler.timeZone` (default `America/Toronto`).
+- `engine-retry.mjs` - Classifies per-engine outcomes from an existing URL result, selects only retry-pending engines for a targeted retry, merges preserved results, and derives engine-level execution coverage. Adds stable evaluation identity.
 - `scheduled-audit.mjs` - Occurrence and deadline rules, durable audit identity, missed-occurrence recovery, retry budget and fair dispatch ordering. Pure functions with an injectable clock.
 - `audit-state-store.mjs` - Durable per-audit manifests under `audit-state/`: atomic writes, revision guard, leases and retention.
 - `scan-checkpoint.mjs` - Per-URL checkpoints (`checkpoints/results.ndjson`) that let an interrupted scan resume without rescanning completed URLs; repairs a torn final record and a corrupted prefix, and builds/restores acknowledged segments.

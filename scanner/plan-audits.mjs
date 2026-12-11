@@ -199,6 +199,8 @@ export function planAndReserve({
       mode: item.mode,
       reason: item.reason,
       origin: item.origin,
+      timeZone: reservedManifest.timeZone ?? config.scheduler.timeZone,
+      scheduledForLocalDate: reservedManifest.scheduledForLocalDate ?? null,
       attempt: reservedManifest.execution.attempts,
       artifactName: auditStateDirName(reservedManifest.auditId),
       resolvedBrowser: reservedManifest.configuration?.resolvedBrowser ??
@@ -400,7 +402,11 @@ function main() {
       : null;
     appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,
-      renderSchedulingHealthMarkdown(plan, { repository, runUrl }),
+      renderSchedulingHealthMarkdown(plan, {
+        repository,
+        runUrl,
+        timeZone: config.scheduler.timeZone
+      }),
       "utf8"
     );
   }

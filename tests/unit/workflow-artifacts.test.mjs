@@ -51,6 +51,7 @@ test("lazy browser installs are time-bounded", () => {
 test("the scheduler dispatches bounded, recoverable worker jobs hourly", () => {
   const workflow = readFileSync(new URL("../../.github/workflows/scheduled-scan-queue.yml", import.meta.url), "utf8");
   assert.match(workflow, /cron: "15 \* \* \* \*"/, "the dispatcher must run hourly");
+  assert.match(workflow, /cron: "45 \* \* \* \*"/, "a second hourly attempt survives a skipped slot");
   assert.match(workflow, /issue_number:/, "manual dispatch must accept an issue number");
   assert.match(workflow, /node scanner\/plan-audits\.mjs/, "due-issue selection must use the tested planner");
   assert.match(workflow, /group: open-scans-dispatcher/, "dispatchers must serialise against each other");
@@ -100,6 +101,18 @@ test("the worker lease outlives the worker job ceiling", () => {
     config.scheduler.leaseTtlMinutes > Number(jobTimeout[1]),
     "a lease shorter than the job ceiling lets a slow worker lose its reservation"
   );
+});
+
+test("timed issue edits reach the dispatcher and Node 26 is the CI runtime", () => {
+  const workflow = readFileSync(new URL("../../.github/workflows/scheduled-scan-queue.yml", import.meta.url), "utf8");
+  assert.match(workflow, /issues:\n\s+types: \[opened, edited, reopened\]/, "editing a timed issue must dispatch");
+  assert.match(workflow, /node-version: 26/);
+  assert.doesNotMatch(workflow, /node-version: (20|24)/);
+
+  const root = new URL("../../", import.meta.url);
+  assert.equal(readFileSync(new URL(".nvmrc", root), "utf8").trim(), "26");
+  const pkg = JSON.parse(readFileSync(new URL("package.json", root), "utf8"));
+  assert.equal(pkg.engines.node, ">=26");
 });
 
 test("browser installs cannot hang the queue indefinitely", () => {
