@@ -102,6 +102,9 @@ schemas or tests.
 - Chromium/axe validation of `act-lab/index.html`: light/dark zero violations,
   320px reflow, no-JS matrix 37 rows, status `insufficient-evidence` visible.
 - `npm run validate:display-preferences`: pass.
+- PR [#488](https://github.com/mgifford/open-scans/pull/488) CI: AccessLint
+  pass, Lint and unit tests pass (3m10s), bdd-acceptance pass (2m1s), on commit
+  `aaf7785b`; this handoff edit does not change code.
 - New tests cover classification, deduplication preservation, original claims,
   advisory/review outcomes, ACT matrix statuses, Goose manifests/fingerprints/
   reviews/interactions, historical confounders, false-positive resolution,
