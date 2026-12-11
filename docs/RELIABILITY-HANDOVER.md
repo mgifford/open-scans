@@ -18,7 +18,11 @@ verified from what was not.
 **PR:** #483, merged as `c4642e2d`. The lease guard, replay script and
 verification evidence are in follow-up PR #484. **Operational status:** the
 first production dispatch of #480 failed before any worker ran; the cause is
-fixed and verified by a controlled run of the full workflow.
+fixed. The first hourly scheduled run on `main`
+([48774570249](https://github.com/mgifford/open-scans/actions/runs/48774570249))
+then completed two audits concurrently — #189 at 45/45 complete and #68 at
+99/100 with a queued partial retry — proving the global/per-origin capacity and
+publication path at scheduled scale.
 
 **Production evidence.** [Run 48658576640](https://github.com/mgifford/open-scans/actions/runs/48658576640)
 created and pushed a manual audit for issue #401 with a lease, then the scan job
@@ -60,6 +64,68 @@ stages took ~170 ms of computation plus file writes; see
 [SCHEDULING-ARCHITECTURE.md](./SCHEDULING-ARCHITECTURE.md#11-post-scan-replay-2026-12-10).
 Remote checkpoint acknowledgement, engine-level retries, real batches and the
 public dashboard remain Stage B–D.
+
+## Stage B (2026-12-10): acknowledged remote checkpoints
+
+**Status:** in review. Builds on Stage A (`c4642e2d`) and the lease follow-up
+(`3db256e6`).
+
+**What changed:**
+
+- `scanner/publish-checkpoint.mjs` runs beside the scan. Every
+  `batch.checkpointIntervalSeconds` it copies new **complete** lines into an
+  immutable `segment-<timestamp>-<attempt>.ndjson.gz` under the audit's
+  `checkpoints/` directory, commits it and confirms a push to the run branch.
+- The byte offset advances only after a successful push; a failed push is
+  retried with the pending segment before new work is copied.
+- After each `git pull --rebase`, the publisher re-reads the manifest and stops
+  if the lease no longer belongs to its attempt, so stale work is not published.
+- `audit-worker prepare` restores acknowledged segments in filename order into
+  the local checkpoint and records the acknowledged offset, so run-scan's
+  `--resume` reuses them.
+- `finalize` consolidates segments into `checkpoint.ndjson.gz`, deletes the
+  segments, and removes the whole checkpoint directory once the audit is
+  complete **and** published. `checkpointRef` is cleared in that case.
+- `batch.checkpointIntervalSeconds` is now operational; the workflow starts the
+  publisher in the scan step and stops it before the final commit.
+- The dispatcher reconciles every active lease against its Actions run
+  (`actions: read`): a completed run — including a cancellation — releases the
+  lease immediately; an in-progress run keeps it. The TTL is the fallback when
+  the API is unavailable. Without this, a cancelled worker would block its audit
+  for the full 180-minute lease.
+
+**Maximum loss:** one checkpoint interval (60 s default) plus the push latency.
+A crash after a push but before the offset write can create one duplicate
+segment; results are de-duplicated by URL on restore.
+
+**Verified locally:** a bare-repository integration test pushes a segment,
+clones the repository fresh and restores both results through
+`audit-worker prepare`; a stale attempt publishes nothing.
+
+**Verified in GitHub Actions (2026-12-11):**
+
+- [Run 48677438816](https://github.com/mgifford/open-scans/actions/runs/48677438816)
+  was cancelled after 10m29s. It had already pushed **3 acknowledged segments
+  containing 6 URL results** to the run branch.
+- The next dispatch released the cancelled run's lease via the Actions API
+  (`released=1`, `run-cancelled`), resumed the same audit as attempt 2 and
+  restored the segments. The final manifest records `reusedEvaluations: 6`,
+  `attempts: 2`, `failures: 0`, `coverage: complete`, `publication: complete`,
+  50/50 URL evaluations, lease `null`, `checkpointRef: null`.
+- Segments published during attempt 2 start after the six acknowledged URLs;
+  none of them were re-evaluated.
+- [Run 48679772416](https://github.com/mgifford/open-scans/actions/runs/48679772416)
+  finished in 31m25s after resuming; `[audit-worker] audit complete and
+  published; removed recovery checkpoints` confirms the checkpoint tree was
+  removed.
+- Storage for this 50-URL audit: **31 segment commits / 199,976 compressed
+  bytes**; the consolidated checkpoint at the last acknowledgement was 1,267,487
+  raw bytes. Git history retains those 31 blobs after the tree deletion (see
+  limitations); the current tree is clean.
+
+A hard **runner loss** (machine disappears without cancellation acknowledgement)
+was not simulated; ordinary job cancellation was. Both rely on the same pushed
+segment plus run-status reconciliation.
 
 ## What changed
 
@@ -142,16 +208,17 @@ The table records the command and the real result, not an expectation.
 | Command | Result |
 | --- | --- |
 | `npm run lint` | PASS |
-| `npm test` | 1353 pass, 1 skip, 0 fail (exit 0), with `PUPPETEER_EXECUTABLE_PATH` pointing at the installed Playwright Chromium, as the scheduled workflow does. Without that variable the pre-existing `run-scan-output` test fails because `accessibility-checker` cannot find its Puppeteer browser; the report is still written and the failure is in cleanup. |
+| `npm test` | 1365 pass, 1 skip, 0 fail (exit 0), with `PUPPETEER_EXECUTABLE_PATH` pointing at the installed Playwright Chromium, as the scheduled workflow does. Without that variable the pre-existing `run-scan-output` test fails because `accessibility-checker` cannot find its Puppeteer browser; the report is still written and the failure is in cleanup. |
 | `node --test tests/unit/scope.test.mjs` | 14 pass |
 | `node --test tests/unit/scheduler-config.test.mjs` | 10 pass |
 | `node --test tests/unit/scheduled-audit.test.mjs` | 34 pass |
-| `node --test tests/unit/audit-state-store.test.mjs` | 16 pass |
-| `node --test tests/unit/scan-checkpoint.test.mjs` | 17 pass |
+| `node --test tests/unit/audit-state-store.test.mjs` | 17 pass |
+| `node --test tests/unit/scan-checkpoint.test.mjs` | 20 pass |
 | `node --test tests/unit/audit-comment.test.mjs` | 8 pass |
 | `node --test tests/unit/scheduling-health.test.mjs` | 4 pass |
 | `node --test tests/unit/audit-dispatch.test.mjs` | 7 pass |
 | `node --test tests/unit/scan-diagnostics.test.mjs` | 2 pass |
+| `node --test tests/unit/checkpoint-publisher.test.mjs` | 2 pass (bare-repo push, fresh-clone restore, stale attempt) |
 | YAML parse of `.github/workflows/scheduled-scan-queue.yml` | PASS (PyYAML) |
 | PR #480 CI (Lint and unit tests, bdd-acceptance, AccessLint) | PASS (3m37s / 2m34s / review) |
 | PR #483 CI (Lint and unit tests, bdd-acceptance, AccessLint) | PASS (3m27s / 2m14s / review) |
@@ -163,9 +230,9 @@ The table records the command and the real result, not an expectation.
 
 - No multi-week operational series; the 24-hour completion objective is not
   demonstrated. There is one successful controlled run.
-- No hard runner-cancellation test with remote checkpoint acknowledgement.
-  Checkpoint durability after a scanner kill is tested at module level; remote
-  acknowledgement is Stage B.
+- No hard runner-cancellation test in GitHub Actions. Remote acknowledgement is
+  covered by a local bare-repository push/fresh-clone/restore integration test;
+  the Actions runner-loss path is not exercised.
 - No engine-level retry test (one engine failing while others succeed); coverage
   is still URL-level. Stage C.
 - No bounded-batch scheduling test; one audit is one worker job. Stage C.

@@ -15,12 +15,17 @@
  */
 
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { gunzipSync, gzipSync } from "node:zlib";
 
 import { createAuditStore, manifestPath } from "./audit-state-store.mjs";
-import { readCheckpoint } from "./scan-checkpoint.mjs";
+import {
+  checkpointPath,
+  readCheckpoint,
+  restoreCheckpointSegments,
+  writePublishedOffset
+} from "./scan-checkpoint.mjs";
 import { loadSchedulerConfig } from "./scheduler-config.mjs";
 
 function parseArgs(argv) {
@@ -85,7 +90,22 @@ function prepare(args) {
   }
 
   let restored = false;
-  if (manifest.checkpointRef?.path) {
+  // Acknowledged segments are the newest durable evidence. Prefer them over the
+  // consolidated checkpoint, which is written only at finalize.
+  const segmentRestore = restoreCheckpointSegments({
+    auditDir: dirname(manifestPath(args.state, args.audit)),
+    outputDir: args.output,
+    issueNumber: manifest.issueNumber,
+    auditId: manifest.auditId
+  });
+  if (segmentRestore.restored) {
+    restored = true;
+    console.error(
+      `[audit-worker] restored ${segmentRestore.results} result(s) from ${segmentRestore.segments} acknowledged segment(s)`
+    );
+  }
+
+  if (!restored && manifest.checkpointRef?.path) {
     const reference = join(dirname(manifestPath(args.state, args.audit)), manifest.checkpointRef.path);
     if (existsSync(reference)) {
       try {
@@ -123,6 +143,7 @@ function prepare(args) {
         }
         mkdirSync(join(args.output, "checkpoints"), { recursive: true });
         writeFileSync(join(args.output, "checkpoints", "results.ndjson"), text, "utf8");
+        writePublishedOffset(args.output, Buffer.byteLength(text, "utf8"));
         restored = true;
         console.error(`[audit-worker] restored previous checkpoint from ${reference}`);
       } catch (error) {
@@ -268,10 +289,14 @@ function finalize(args) {
   }
 
   const before = store.read(args.audit);
+  const completeAndPublished = coverage.planned > 0 &&
+    coverage.completed + coverage.excluded === coverage.planned &&
+    published;
   const finalizeWithRevision = (revision) => store.finalize(args.audit, {
     attemptId: args.attempt,
     retryConfig: schedulerConfig?.retry ?? {},
     expectedRevision: revision,
+    clearCheckpoint: completeAndPublished,
     plannedEvaluations: coverage.planned,
     completedEvaluations: coverage.completed,
     failedEvaluations: coverage.failed,
@@ -303,6 +328,23 @@ function finalize(args) {
     }
   }
 
+  // Segments are consolidated into checkpoint.ndjson.gz above. Once the audit
+  // is complete and published, the recovery data is redundant: keep the report
+  // and remove the whole checkpoint directory to bound repository growth.
+  const auditDirectory = dirname(manifestPath(args.state, args.audit));
+  const segmentsDirectory = join(auditDirectory, "checkpoints");
+  if (existsSync(segmentsDirectory)) {
+    for (const name of readdirSync(segmentsDirectory)) {
+      if (name.startsWith("segment-") && name.endsWith(".ndjson.gz")) {
+        unlinkSync(join(segmentsDirectory, name));
+      }
+    }
+    if (finalized.completedAt) {
+      rmSync(segmentsDirectory, { recursive: true, force: true });
+      console.error("[audit-worker] audit complete and published; removed recovery checkpoints");
+    }
+  }
+
   const summary = {
     auditId: finalized.auditId,
     issueNumber: finalized.issueNumber,
@@ -319,7 +361,7 @@ function finalize(args) {
     attempts: finalized.execution.attempts,
     failures: finalized.execution.failures,
     published,
-    checkpointRef: checkpointRef?.path ?? null
+    checkpointRef: finalized.checkpointRef?.path ?? null
   };
   console.log(JSON.stringify(summary, null, 2));
   if (args.summaryPath) {

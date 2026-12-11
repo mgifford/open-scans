@@ -1,8 +1,8 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-10
-**Open Scans checkpoint:** `c4642e2d` on `main` (Stage A merged as PR #483);
-the lease guard, replay tooling and verification docs are in follow-up PR #484.
+**Open Scans checkpoint:** `d9631a91` on `main` (Stage A and the lease/replay
+follow-up merged). Stage B is open as PR #485.
 There is one successful controlled run, but no multi-week evidence for the
 24-hour objective yet. See `docs/RELIABILITY-HANDOVER.md`.
 **Previous checkpoint:** `3fadcf1b` on `main` (PR #481 merged); before that
@@ -23,6 +23,38 @@ was verified, not the full requirement set.
 This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests.
+
+---
+
+### 2026-12-10 (Stage B): acknowledged remote checkpoints
+
+- Builds on Stage A (`c4642e2d`) and the lease/replay follow-up (`3db256e6`).
+- `scanner/publish-checkpoint.mjs` publishes immutable checkpoint segments
+  every `batch.checkpointIntervalSeconds` (60 s), commits and confirms a push
+  before advancing its offset. Segments are `audit-state/.../checkpoints/
+  segment-<timestamp>-<attempt>.ndjson.gz` and contain the header plus only new
+  complete result lines.
+- `audit-worker prepare` restores acknowledged segments; `finalize`
+  consolidates/deletes them and removes the checkpoint directory after complete
+  publication. Stale attempts stop after re-reading the manifest following a
+  rebase.
+- Maximum work at risk: one interval plus push latency. Duplicate segments are
+  harmless (URL de-duplication).
+- The dispatcher reconciles active leases against their Actions run status: a
+  completed/cancelled run releases immediately; an in-progress run keeps its
+  lease; the 180-minute TTL is only a fallback.
+- Verified locally with a bare-repository push → fresh-clone → prepare restore
+  test and a stale-attempt test.
+- **Verified in Actions:** run 48677438816 was cancelled after 3 segments / 6
+  results; the next dispatch released the lease from the run status, re-reserved
+  the same audit as attempt 2, restored the segments and completed 50/50 with
+  `reusedEvaluations: 6`, `failures: 0`; checkpoint tree removed. Run
+  48679772416 took 31m25s for the resume.
+- First hourly scheduled run on main (48774570249): #189 45/45 complete; #68
+  99/100 partial with a queued retry; capacity 2/2.
+- Storage: 31 segment commits / 199,976 compressed bytes for the 50-URL audit;
+  Git history retains them. Stage D must bound history growth.
+- Full suite: 1359 pass / 1 skip / 0 fail (pending final CI).
 
 ---
 

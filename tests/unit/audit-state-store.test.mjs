@@ -165,6 +165,26 @@ test("an expired lease is reconciled back to queued", () => {
   });
 });
 
+test("an unexpired lease is only cleared when the run status is verified", () => {
+  withStore((store) => {
+    const created = store.createIfAbsent(sampleManifest()).manifest;
+    store.reserve(created.auditId, {
+      attemptId: "attempt-1",
+      workerId: "github-run-1",
+      ttlMs: 180 * 60_000,
+      now: new Date("2026-11-22T00:20:00Z")
+    });
+
+    assert.equal(store.reconcileLease(created.auditId, { now: new Date("2026-11-22T00:30:00Z") }), null);
+    const forced = store.reconcileLease(created.auditId, {
+      now: new Date("2026-11-22T00:30:00Z"),
+      force: true
+    });
+    assert.equal(forced.status, "queued");
+    assert.equal(forced.lease, null);
+  });
+});
+
 test("finalize records partial coverage and schedules a bounded retry", () => {
   withStore((store) => {
     const created = store.createIfAbsent(sampleManifest()).manifest;
@@ -311,6 +331,29 @@ test("finalize refuses to apply against a stale revision", () => {
       }),
       (error) => error instanceof AuditStateConflictError && /expected revision 0, found 1/.test(error.message)
     );
+  });
+});
+
+test("clearCheckpoint drops the reference on complete publication", () => {
+  withStore((store) => {
+    const created = store.createIfAbsent(sampleManifest({
+      checkpointRef: { path: "checkpoints/checkpoint.ndjson.gz", encoding: "gzip" }
+    })).manifest;
+    store.reserve(created.auditId, {
+      attemptId: "attempt-1",
+      workerId: "run-1",
+      now: new Date("2026-11-22T00:20:00Z")
+    });
+    const finalized = store.finalize(created.auditId, {
+      attemptId: "attempt-1",
+      plannedEvaluations: 10,
+      completedEvaluations: 10,
+      published: true,
+      clearCheckpoint: true,
+      now: new Date("2026-11-22T00:50:00Z")
+    });
+    assert.equal(finalized.completedAt, "2026-11-22T00:50:00.000Z");
+    assert.equal(finalized.checkpointRef, null);
   });
 });
 

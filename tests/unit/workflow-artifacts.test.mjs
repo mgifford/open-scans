@@ -76,6 +76,12 @@ test("the scheduler dispatches bounded, recoverable worker jobs hourly", () => {
     "the scan invocation needs a hard wrapper below the job ceiling"
   );
   assert.match(workflow, /--resume/, "an interrupted scan must resume from checkpoints");
+  assert.match(
+    workflow,
+    /node scanner\/publish-checkpoint\.mjs[\s\S]{0,300}--interval|node scanner\/publish-checkpoint\.mjs[\s\S]{0,300}--branch/,
+    "the worker must publish acknowledged checkpoints during the scan"
+  );
+  assert.match(workflow, /trap stop_checkpointer EXIT/, "the publisher must be stopped before the final commit");
   assert.match(workflow, /actions\/upload-artifact@v4/, "evidence must be uploaded even when the scan fails");
   assert.match(workflow, /renderAuditStatusComment/, "the issue comment body comes from the tested renderer");
   assert.match(workflow, /updateComment/, "an existing audit comment must be updated in place");

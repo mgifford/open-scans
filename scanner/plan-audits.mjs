@@ -19,6 +19,7 @@
  * @module plan-audits
  */
 
+import { spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
@@ -37,6 +38,7 @@ import {
 } from "./scheduler-config.mjs";
 import { DEFAULT_SCAN_POLICY } from "./scan-policy.mjs";
 import { renderSchedulingHealthMarkdown } from "./scheduling-health.mjs";
+import { reconcileLeasesWithRuns } from "./lease-reconciliation.mjs";
 
 const DEFAULT_LEASE_TTL_MINUTES = 180;
 
@@ -255,6 +257,21 @@ export function writePlanOutputs(plan, { planPath, outputFile = process.env.GITH
   }
 }
 
+function fetchRunStatus(runId) {
+  const repository = process.env.GITHUB_REPOSITORY;
+  if (!repository) return null;
+  const result = spawnSync("gh", [
+    "api",
+    `repos/${repository}/actions/runs/${runId}`,
+    "--jq",
+    "{databaseId:.id,status:.status,conclusion:.conclusion}"
+  ], { encoding: "utf8" });
+  if (result.status !== 0) {
+    throw new Error(result.stderr?.trim() || `gh api failed for run ${runId}`);
+  }
+  return JSON.parse(result.stdout);
+}
+
 function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!args.manualIssue) {
@@ -323,6 +340,24 @@ function main() {
   const store = createAuditStore(args.state);
   const now = new Date();
   const runId = String(process.env.GITHUB_RUN_ID ?? now.getTime());
+
+  // A cancelled or failed run must not hold its lease for the full TTL. The
+  // Actions API is authoritative; an unavailable API falls back to the TTL.
+  const beforeReconcile = store.list();
+  const reconciliation = reconcileLeasesWithRuns({
+    store,
+    audits: beforeReconcile.audits,
+    now,
+    fetchRun: fetchRunStatus
+  });
+  if (reconciliation.released.length || reconciliation.kept.length || reconciliation.errors.length) {
+    console.error(
+      `[dispatcher] leases: released=${reconciliation.released.length} kept=${reconciliation.kept.length} errors=${reconciliation.errors.length}`
+    );
+  }
+  for (const error of reconciliation.errors) {
+    console.error(`[dispatcher] lease reconcile failed for ${error.auditId} (run ${error.runId}): ${error.error}`);
+  }
 
   try {
     store.prune({ maxAgeDays: config.scheduler.maxAuditStateAgeDays, now });
