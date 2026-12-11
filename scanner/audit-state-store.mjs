@@ -341,6 +341,7 @@ export function createAuditStore(root) {
     published = false,
     checkpointRef = null,
     clearCheckpoint = false,
+    engineCoverage = null,
     expectedRevision = null,
     now = new Date(),
     retryConfig = {}
@@ -381,6 +382,7 @@ export function createAuditStore(root) {
         reportPath: reportPath ?? manifest.publication?.reportPath ?? null,
         publishedAt: published ? at.toISOString() : manifest.publication?.publishedAt ?? null
       };
+      if (engineCoverage) manifest.engineCoverage = engineCoverage;
       if (clearCheckpoint) manifest.checkpointRef = null;
       else if (checkpointRef) manifest.checkpointRef = checkpointRef;
       manifest.lease = null;
