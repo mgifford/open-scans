@@ -8,7 +8,7 @@
   "scheduledFor": "2026-12-05T00:00:00.000Z",
   "deadlineAt": "2026-12-06T00:00:00.000Z",
   "createdAt": "2026-12-11T11:36:41.549Z",
-  "status": "queued",
+  "status": "running",
   "recovered": true,
   "recoveredAt": "2026-12-11T11:36:41.549Z",
   "scope": {
@@ -145,11 +145,11 @@
     "failedEvaluations": 1,
     "pendingEvaluations": 0,
     "reusedEvaluations": 0,
-    "attempts": 1,
+    "attempts": 2,
     "failures": 1,
     "maxAttempts": 3,
-    "lastAttemptAt": "2026-12-11T11:36:41.549Z",
-    "notBefore": "2026-12-11T12:37:08.117Z",
+    "lastAttemptAt": "2026-12-11T19:28:18.709Z",
+    "notBefore": "2026-12-11T19:28:18.709Z",
     "coverage": "partial",
     "excludedEvaluations": 0
   },
@@ -158,10 +158,15 @@
     "reportPath": "reports/issues/issue-68/2026-12-11T12-24-30-523Z/report.html",
     "publishedAt": "2026-12-11T12:24:51.643Z"
   },
-  "lease": null,
+  "lease": {
+    "attemptId": "48858407727-issue-68-2026-12-05T00-00-00-000Z",
+    "workerId": "github-run-48858407727",
+    "acquiredAt": "2026-12-11T19:28:18.709Z",
+    "expiresAt": "2026-12-11T22:28:18.709Z"
+  },
   "terminalReason": null,
-  "revision": 2,
-  "updatedAt": "2026-12-11T12:24:51.643Z",
+  "revision": 3,
+  "updatedAt": "2026-12-11T19:28:18.709Z",
   "completedAt": null,
   "checkpointRef": {
     "path": "checkpoints/checkpoint.ndjson.gz",

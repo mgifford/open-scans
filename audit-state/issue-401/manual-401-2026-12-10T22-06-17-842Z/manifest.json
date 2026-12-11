@@ -8,7 +8,7 @@
   "scheduledFor": "2026-12-10T22:06:17.842Z",
   "deadlineAt": "2026-12-11T22:06:17.842Z",
   "createdAt": "2026-12-10T22:06:17.842Z",
-  "status": "running",
+  "status": "queued",
   "recovered": false,
   "recoveredAt": null,
   "scope": {
@@ -49,7 +49,7 @@
     "failures": 0,
     "maxAttempts": 3,
     "lastAttemptAt": "2026-12-10T22:06:17.842Z",
-    "notBefore": "2026-12-10T22:06:17.842Z",
+    "notBefore": "2026-12-11T19:28:18.709Z",
     "coverage": "none"
   },
   "publication": {
@@ -57,14 +57,9 @@
     "reportPath": null,
     "publishedAt": null
   },
-  "lease": {
-    "attemptId": "48658576640-manual-401-2026-12-10T22-06-17-842Z",
-    "workerId": "github-run-48658576640",
-    "acquiredAt": "2026-12-10T22:06:17.842Z",
-    "expiresAt": "2026-12-11T00:16:17.842Z"
-  },
+  "lease": null,
   "terminalReason": null,
-  "revision": 1,
-  "updatedAt": "2026-12-10T22:06:17.842Z",
+  "revision": 2,
+  "updatedAt": "2026-12-11T19:28:18.709Z",
   "completedAt": null
 }
