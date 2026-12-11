@@ -1,0 +1,586 @@
+{
+  "schemaVersion": "known-controls-published/1",
+  "registryVersion": "known-controls/1",
+  "siteUrl": "https://mgifford.github.io/record-a-goose-sighting/",
+  "description": "Canonical machine-readable registry of curated conforming controls, false-positive candidates, derived ACT conforming examples and comparison controls. Generated from authoritative records; not a defect list and not a conformance claim.",
+  "sources": [
+    {
+      "path": "data/controls/kestrel-inactive-receipt.json",
+      "kind": "control-record",
+      "description": "Hand-authored conforming control or false-positive candidate.",
+      "sha256": "3f35cc18261d74eff90ac4c77a128548647e483d377509cf5c39a04ae824ccb2"
+    },
+    {
+      "path": "data/controls/resources-decorative-goose.json",
+      "kind": "control-record",
+      "description": "Hand-authored conforming control or false-positive candidate.",
+      "sha256": "0db7c628f18ebf4011ad04be5169a835449a429ecf652faca891d877c2641ad3"
+    },
+    {
+      "path": "data/controls/resources-filter-status.json",
+      "kind": "control-record",
+      "description": "Hand-authored conforming control or false-positive candidate.",
+      "sha256": "028f728dd235789e573f086dff80aaa6f983ea1fb211076cf676fb2f2172141d"
+    },
+    {
+      "path": "data/controls/resources-inline-resource-link.json",
+      "kind": "control-record",
+      "description": "Hand-authored conforming control or false-positive candidate.",
+      "sha256": "7592689e75f67ad923997597f8dc17c1f7060bf6f1df7937ec5575bc5515583d"
+    },
+    {
+      "path": "data/controls/resources-labelled-filter.json",
+      "kind": "control-record",
+      "description": "Hand-authored conforming control or false-positive candidate.",
+      "sha256": "8ba27fa2620083cc2677873d9cd0eccbaff1bf65b8f4adf4dd446d1db458dc83"
+    },
+    {
+      "path": "data/controls/resources-native-disclosure.json",
+      "kind": "control-record",
+      "description": "Hand-authored conforming control or false-positive candidate.",
+      "sha256": "8d974b4186d52ce82c281d2c73e1cd2dfba6031a509ea6e7853d8383bda47244"
+    },
+    {
+      "path": "data/resources.json",
+      "kind": "resource-catalogue",
+      "description": "Authoritative external resource catalogue used by the resources page.",
+      "sha256": "d88270a1b2ac0308e8bf74520477b7f28faaa378e41ae6c7ac7479070a454609"
+    },
+    {
+      "path": "services/lab/fixtures.json",
+      "kind": "act-fixture-manifest",
+      "description": "ACT fixture manifest; passed and inapplicable cases become derived conforming examples.",
+      "sha256": "0066f64fedf2b6bf4f57af7689436256d7388099d8c7fc85ac6835c667b386a0"
+    },
+    {
+      "path": "data/known-defects.json",
+      "kind": "defect-registry",
+      "description": "Generated defect registry; comparison-control relationships are derived from it, not re-entered.",
+      "sha256": "dec2ef49545497ed5b3781b77cba07711cbce8304545b867d8dc00b9f4d0dda6"
+    },
+    {
+      "path": "data/schemas/known-controls.schema.json",
+      "kind": "schema",
+      "description": "JSON Schema for this control registry.",
+      "sha256": "64f8f1e0040f0c67f3882328462284a7060412d7c4cdeea4548d14208893a57b"
+    }
+  ],
+  "counts": {
+    "curated": 6,
+    "actExamples": 3,
+    "comparisonControls": 2,
+    "byKind": {
+      "conforming-control": 6
+    },
+    "byService": {
+      "kestrel": 1,
+      "goose": 5
+    },
+    "byOutcome": {
+      "inapplicable": 1,
+      "passed": 8
+    }
+  },
+  "controls": [
+    {
+      "id": "kestrel-inactive-receipt",
+      "title": "Inactive receipt download on the booking confirmation",
+      "kind": "conforming-control",
+      "service": "kestrel",
+      "url": "kestrel/confirmation.html",
+      "component": "Booking confirmation actions",
+      "description": "The receipt download is genuinely unavailable until the visit has taken place. It is implemented as a native disabled button with muted styling.",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#download-receipt",
+          "note": "The native disabled attribute makes the control inactive and removes it from the tab order."
+        }
+      ],
+      "expectations": [
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "1.4.3",
+          "level": "AA",
+          "outcome": "inapplicable",
+          "rationale": "The text is part of an inactive user interface component, so the contrast requirement does not apply. The control is genuinely unavailable rather than merely styled to look disabled."
+        },
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "4.1.2",
+          "level": "A",
+          "outcome": "passed",
+          "rationale": "The native button exposes its disabled state and accessible name."
+        }
+      ],
+      "actRules": [],
+      "reviewStatus": {
+        "lifecycle": "implemented",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright test checks the disabled state, the accessible name and that the control is not in the tab order. The contrast exception is documented here, not beside the control."
+      },
+      "observations": [],
+      "evidence": {
+        "assertions": [
+          "The receipt button is a native disabled button.",
+          "The button is not keyboard focusable and has a non-empty name."
+        ],
+        "tests": [
+          "tests/kestrel-controls.spec.js: keeps the receipt genuinely inactive"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/kestrel-controls.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.4.3: Contrast (Minimum)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum"
+        }
+      ],
+      "introducedIn": "resources-page@2026-12-11",
+      "lastVerified": "2026-12-11",
+      "notApplicable": [],
+      "interactionSteps": [],
+      "environment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/controls/kestrel-inactive-receipt.json"
+        ],
+        "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
+      }
+    },
+    {
+      "id": "resources-decorative-goose",
+      "title": "Decorative goose illustration on the resources page",
+      "kind": "conforming-control",
+      "service": "goose",
+      "url": "resources/",
+      "component": "Resources page introduction",
+      "description": "A small goose illustration repeats the page heading and adds no information. It is marked with an empty alt attribute so assistive technology can ignore it.",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#resources-hero-illustration",
+          "note": "The image is adjacent to the page heading and is genuinely decorative."
+        }
+      ],
+      "expectations": [
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "1.1.1",
+          "level": "A",
+          "outcome": "passed",
+          "rationale": "The image is pure decoration and is implemented so that assistive technology can ignore it. An empty alt attribute is the correct implementation, not an automated-check shortcut."
+        }
+      ],
+      "actRules": [],
+      "reviewStatus": {
+        "lifecycle": "implemented",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright test checks that the image has an empty alt attribute and is not the only source of nearby information."
+      },
+      "observations": [],
+      "evidence": {
+        "assertions": [
+          "The decorative illustration has alt=\"\".",
+          "The adjacent heading carries the information a visitor needs."
+        ],
+        "tests": [
+          "tests/resources.spec.js: keeps the decorative illustration out of the accessibility tree"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/resources.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+        }
+      ],
+      "introducedIn": "resources-page@2026-12-11",
+      "lastVerified": "2026-12-11",
+      "notApplicable": [],
+      "interactionSteps": [],
+      "environment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/controls/resources-decorative-goose.json"
+        ],
+        "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
+      }
+    },
+    {
+      "id": "resources-filter-status",
+      "title": "Filter result count announced as a status message",
+      "kind": "conforming-control",
+      "service": "goose",
+      "url": "resources/",
+      "component": "Find a resource",
+      "description": "The visible result count uses role=status and aria-live=polite, so filtering updates are announced without moving focus.",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#resource-filter-status",
+          "note": "The status region is always present and its text changes after filtering."
+        }
+      ],
+      "expectations": [
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "4.1.3",
+          "level": "AA",
+          "outcome": "passed",
+          "rationale": "The result count is a polite status message that is present before the update and does not require focus to be announced."
+        }
+      ],
+      "actRules": [],
+      "reviewStatus": {
+        "lifecycle": "implemented",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright test checks the live-region attributes and the updated text. This is not a screen-reader observation."
+      },
+      "observations": [],
+      "evidence": {
+        "assertions": [
+          "The status region is present before filtering.",
+          "Filtering updates the text without moving focus."
+        ],
+        "tests": [
+          "tests/resources.spec.js: announces the filter count without moving focus"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/resources.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 4.1.3: Status Messages",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+        }
+      ],
+      "introducedIn": "resources-page@2026-12-11",
+      "lastVerified": "2026-12-11",
+      "notApplicable": [],
+      "interactionSteps": [
+        "Type a term into #resource-filter and observe the status message."
+      ],
+      "environment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/controls/resources-filter-status.json"
+        ],
+        "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
+      }
+    },
+    {
+      "id": "resources-inline-resource-link",
+      "title": "Inline resource links satisfy the target-size inline exception",
+      "kind": "conforming-control",
+      "service": "goose",
+      "url": "resources/",
+      "component": "Resource descriptions",
+      "description": "Resource links inside sentences are inline text targets. They can measure less than 24 by 24 CSS pixels, and the WCAG 2.2 target-size inline exception applies. A small inline link is not automatically a failure, and the exact rendered height varies with line-height.",
+      "locators": [
+        {
+          "type": "css",
+          "value": ".resource-inline-link",
+          "note": "The link sits inside a sentence and has no adjacent target that would make it hard to activate."
+        }
+      ],
+      "expectations": [
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "2.5.8",
+          "level": "AA",
+          "outcome": "passed",
+          "rationale": "The target is inline in a sentence, so the inline exception applies. This is an exception, not a reason to prefer small targets."
+        }
+      ],
+      "actRules": [],
+      "reviewStatus": {
+        "lifecycle": "implemented",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright test checks the inline context and the rendered target size. The exception is recorded deliberately."
+      },
+      "observations": [],
+      "evidence": {
+        "assertions": [
+          "The inline link is part of a sentence.",
+          "The link has no adjacent interactive target that would defeat the exception."
+        ],
+        "tests": [
+          "tests/resources.spec.js: records the inline target-size exception"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/resources.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 2.5.8: Target Size (Minimum)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum"
+        }
+      ],
+      "introducedIn": "resources-page@2026-12-11",
+      "lastVerified": "2026-12-11",
+      "notApplicable": [],
+      "interactionSteps": [],
+      "environment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/controls/resources-inline-resource-link.json"
+        ],
+        "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
+      }
+    },
+    {
+      "id": "resources-labelled-filter",
+      "title": "Resource filter named with aria-labelledby",
+      "kind": "conforming-control",
+      "service": "goose",
+      "url": "resources/",
+      "component": "Find a resource",
+      "description": "The filter input takes its accessible name from a visible span through aria-labelledby. A native label would also be valid and may offer additional pointer behaviour, but its absence is not a WCAG failure.",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#resource-filter",
+          "note": "The input is a native search input with a valid aria-labelledby reference."
+        }
+      ],
+      "expectations": [
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "1.3.1",
+          "level": "A",
+          "outcome": "passed",
+          "rationale": "The visible label text and the input are programmatically associated through aria-labelledby."
+        },
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "4.1.2",
+          "level": "A",
+          "outcome": "passed",
+          "rationale": "The input exposes a native searchbox role and a non-empty accessible name."
+        }
+      ],
+      "actRules": [
+        {
+          "ruleId": "e086e5",
+          "status": "passed",
+          "ruleName": "Form field has non-empty accessible name",
+          "ruleUrl": "https://www.w3.org/WAI/standards-guidelines/act/rules/e086e5/"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "implemented",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright test reads the computed accessible name and checks that the labelled span is visible. The control is not a claim that aria-labelledby is always preferable to a native label."
+      },
+      "observations": [],
+      "evidence": {
+        "assertions": [
+          "The input's accessible name is the visible filter label.",
+          "The input is a native search input with no redundant ARIA role."
+        ],
+        "tests": [
+          "tests/resources.spec.js: names the filter through its visible label"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/resources.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.3.1: Info and Relationships",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+        }
+      ],
+      "introducedIn": "resources-page@2026-12-11",
+      "lastVerified": "2026-12-11",
+      "notApplicable": [],
+      "interactionSteps": [
+        "Type a term into #resource-filter."
+      ],
+      "environment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/controls/resources-labelled-filter.json"
+        ],
+        "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
+      }
+    },
+    {
+      "id": "resources-native-disclosure",
+      "title": "Native details disclosure on the resources page",
+      "kind": "conforming-control",
+      "service": "goose",
+      "url": "resources/",
+      "component": "How this list is maintained",
+      "description": "A native details and summary element provides disclosure semantics without custom ARIA state management.",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#resources-about",
+          "note": "The native details element exposes its own expanded state."
+        }
+      ],
+      "expectations": [
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "4.1.2",
+          "level": "A",
+          "outcome": "passed",
+          "rationale": "The browser exposes the summary as a button with an expanded state and the details content as a group. No author-managed aria-expanded state is required."
+        },
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "1.3.1",
+          "level": "A",
+          "outcome": "passed",
+          "rationale": "The relationship between the summary and the disclosed content is provided by the native element."
+        }
+      ],
+      "actRules": [],
+      "reviewStatus": {
+        "lifecycle": "implemented",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright test opens and closes the native disclosure and checks that the summary remains the only interactive control for it."
+      },
+      "observations": [],
+      "evidence": {
+        "assertions": [
+          "The disclosure uses details and summary with no custom ARIA state.",
+          "The summary is keyboard operable and exposes the expanded state."
+        ],
+        "tests": [
+          "tests/resources.spec.js: keeps the native disclosure keyboard operable"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/resources.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 4.1.2: Name, Role, Value",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+        }
+      ],
+      "introducedIn": "resources-page@2026-12-11",
+      "lastVerified": "2026-12-11",
+      "notApplicable": [],
+      "interactionSteps": [
+        "Open and close the details element with the keyboard."
+      ],
+      "environment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/controls/resources-native-disclosure.json"
+        ],
+        "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
+      }
+    }
+  ],
+  "actExamples": [
+    {
+      "id": "act-applicability-no-buttons",
+      "title": "No buttons: rule 97a4e1 inapplicable",
+      "service": "lab",
+      "url": "lab/applicability/no-buttons/",
+      "ruleId": "97a4e1",
+      "ruleName": "Button has non-empty accessible name",
+      "outcome": "inapplicable",
+      "review": "unreviewed",
+      "fixtureId": "applicability-no-buttons",
+      "target": "document"
+    },
+    {
+      "id": "act-html-button-named",
+      "title": "Button with an accessible name",
+      "service": "lab",
+      "url": "lab/names/button-named/",
+      "ruleId": "97a4e1",
+      "ruleName": "Button has non-empty accessible name",
+      "outcome": "passed",
+      "review": "unreviewed",
+      "fixtureId": "html-button-named",
+      "target": "#test-target"
+    },
+    {
+      "id": "act-link-named",
+      "title": "Link with an accessible name",
+      "service": "lab",
+      "url": "lab/names/link-named/",
+      "ruleId": "c487ae",
+      "ruleName": "Link has non-empty accessible name",
+      "outcome": "passed",
+      "review": "unreviewed",
+      "fixtureId": "link-named",
+      "target": "#target"
+    }
+  ],
+  "comparisonControls": [
+    {
+      "id": "control-busy-state-not-cleared-1",
+      "defectId": "busy-state-not-cleared",
+      "defectTitle": "Busy state is set and never cleared",
+      "purpose": "comparison-control",
+      "selector": "#results-b",
+      "note": "Clears aria-busy after rendering the results.",
+      "url": "defects/#defect-busy-state-not-cleared"
+    },
+    {
+      "id": "control-combobox-active-descendant-stale-1",
+      "defectId": "combobox-active-descendant-stale",
+      "defectTitle": "Combobox active descendant points at a filtered-out option",
+      "purpose": "comparison-control",
+      "selector": "#species-b",
+      "note": "The control moves the active descendant to the first visible option.",
+      "url": "defects/#defect-combobox-active-descendant-stale"
+    }
+  ]
+}

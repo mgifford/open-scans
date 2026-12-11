@@ -186,6 +186,10 @@ export function validateReviewEvidence(review, { observation = null, expectation
     if (typeof review.rationale !== "string" || review.rationale.trim().length < 10) {
       reasons.push("missing substantive review rationale");
     }
+    if (!review.fixtureRevision) reasons.push("missing reviewed fixture revision");
+    if (expectation?.referenceRevision && !review.referenceRevision) {
+      reasons.push("missing reviewed reference revision");
+    }
   }
 
   const reviewedObservationId = review.observationId ?? review.target?.observationId ?? null;
@@ -201,6 +205,9 @@ export function validateReviewEvidence(review, { observation = null, expectation
   }
   if (review.fixtureRevision && expectation?.fixtureRevision && review.fixtureRevision !== expectation.fixtureRevision) {
     reasons.push("review was recorded for a different fixture revision");
+  }
+  if (review.referenceRevision && expectation?.referenceRevision && review.referenceRevision !== expectation.referenceRevision) {
+    reasons.push("review was recorded against a different reference revision");
   }
   const reviewedEnvironment = review.environment ?? review.contextKey ?? null;
   const observedEnvironment = observation?.testContext?.contextKey ?? execution?.environment ?? null;
@@ -226,7 +233,7 @@ export function classifyComparison({ expectation, observation, execution, mappin
   );
   const targetReached = firstDefined(execution?.targetReached, observation?.targetReached, null);
 
-  if (executionStatus !== "executed" || targetReached === false) {
+  if (executionStatus !== "executed" || targetReached === false || execution?.requiredStateEstablished === false) {
     return "insufficient-execution-evidence";
   }
 
@@ -237,8 +244,17 @@ export function classifyComparison({ expectation, observation, execution, mappin
     return "unexpected-observation";
   }
 
+  const observed = normalizeObservedOutcome(observation);
+
+  // A declared ACT mapping must be verified. A curated control can also make a
+  // direct WCAG claim; that is recorded as a direct-wcag-verified mapping so it
+  // is never presented as ACT implementation equivalence. Execution silence has
+  // no engine rule identity, so it carries its own mapping status and can only
+  // support non-reporting evidence, never a failure claim.
   const mappingStatus = String(mapping?.status ?? "unverified").toLowerCase();
-  if (mappingStatus !== "verified") {
+  const mappingAcceptable = ["verified", "direct-wcag-verified"].includes(mappingStatus) ||
+    (mappingStatus === "derived-silence" && observed === "not-reported");
+  if (!mappingAcceptable) {
     return "mapping-review-required";
   }
 
@@ -248,15 +264,29 @@ export function classifyComparison({ expectation, observation, execution, mappin
   }
 
   const reviewStatus = String(expectation?.reviewStatus ?? "unreviewed").toLowerCase();
-  if (reviewStatus !== "reviewed" || expectedOutcome === "context-dependent" || expectedOutcome === "unresolved") {
-    return "reference-review-required";
-  }
-
-  const observed = normalizeObservedOutcome(observation);
+  const referenceNeedsReview = reviewStatus !== "reviewed" ||
+    expectedOutcome === "context-dependent" ||
+    expectedOutcome === "unresolved";
 
   if (observed === "advisory") return "advisory";
   if (observed === "needs-review") return "needs-review";
   if (observed === "unmapped") return "requires-investigation";
+
+  // An unreviewed expectation cannot support a discrepancy conclusion. It can
+  // still be consistent with a non-discrepancy, which stays labelled as such
+  // and keeps the expectation's unreviewed status visible.
+  if (referenceNeedsReview) {
+    if (observation?.ambiguity) return "requires-investigation";
+    if (observed === "reported-failure" && (expectedOutcome === "passed" || expectedOutcome === "inapplicable")) {
+      return "reference-review-required";
+    }
+    if (observed === "not-reported" && expectedOutcome === "failed") {
+      return "reference-review-required";
+    }
+    if (expectedOutcome === "context-dependent" || expectedOutcome === "unresolved") {
+      return "reference-review-required";
+    }
+  }
 
   if (observed === "reported-failure") {
     if (expectedOutcome === "failed") return "consistent-with-expectation";
@@ -306,9 +336,9 @@ const STATUS_INTERPRETATION = Object.freeze({
   "reference-review-required": "The reference expectation is unreviewed, context-dependent or unresolved.",
   advisory: "A valid advisory is not a WCAG failure merely because it is not a normative violation.",
   "needs-review": "The engine requested human review; that is not a false positive.",
-  "consistent-with-expectation": "Observation is consistent with the reviewed reference expectation.",
-  "consistent-explicit-pass": "Explicit pass evidence is consistent with the reference expectation.",
-  "consistent-non-reporting": "Silence is consistent with the reference but is not an explicit pass.",
+  "consistent-with-expectation": "Observation matches the reference expectation. The expectation's own review status is reported separately and is not established by this match.",
+  "consistent-explicit-pass": "Explicit pass evidence matches the reference expectation. This does not establish that the expectation itself is correct.",
+  "consistent-non-reporting": "Silence is consistent with the reference but is not an explicit pass and does not establish that the expectation is correct.",
   "confirmed-false-positive": "A current, bound review confirms an incorrect finding.",
   "suspected-false-positive": "A reported finding conflicts with the reference; independent review is required.",
   "confirmed-false-negative": "A current, bound review confirms a missed failure within the assessed scope.",

@@ -1,0 +1,264 @@
+{
+  "schemaVersion": "fixture-review-index/1",
+  "records": [
+    {
+      "fixtureId": "applicability-no-buttons",
+      "scenarioId": "applicability-no-buttons",
+      "status": "unreviewed",
+      "expectedOutcome": "inapplicable",
+      "path": "lab/reviews/records/applicability-no-buttons.json"
+    },
+    {
+      "fixtureId": "applicability-no-images",
+      "scenarioId": "applicability-no-images",
+      "status": "unreviewed",
+      "expectedOutcome": "inapplicable",
+      "path": "lab/reviews/records/applicability-no-images.json"
+    },
+    {
+      "fixtureId": "correlation-multi-rule-button-name",
+      "scenarioId": "single-target-two-rules",
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/correlation-multi-rule-button-name.json"
+    },
+    {
+      "fixtureId": "correlation-multi-rule-role-value",
+      "scenarioId": "single-target-two-rules",
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/correlation-multi-rule-role-value.json"
+    },
+    {
+      "fixtureId": "correlation-repeated-named-a",
+      "scenarioId": "repeated-controls",
+      "status": "unreviewed",
+      "expectedOutcome": "passed",
+      "path": "lab/reviews/records/correlation-repeated-named-a.json"
+    },
+    {
+      "fixtureId": "correlation-repeated-named-b",
+      "scenarioId": "repeated-controls",
+      "status": "unreviewed",
+      "expectedOutcome": "passed",
+      "path": "lab/reviews/records/correlation-repeated-named-b.json"
+    },
+    {
+      "fixtureId": "correlation-repeated-unnamed-a",
+      "scenarioId": "repeated-controls",
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/correlation-repeated-unnamed-a.json"
+    },
+    {
+      "fixtureId": "correlation-repeated-unnamed-b",
+      "scenarioId": "repeated-controls",
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/correlation-repeated-unnamed-b.json"
+    },
+    {
+      "fixtureId": "correlation-repeated-unnamed-c",
+      "scenarioId": "repeated-controls",
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/correlation-repeated-unnamed-c.json"
+    },
+    {
+      "fixtureId": "correlation-single-image",
+      "scenarioId": "single-image",
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/correlation-single-image.json"
+    },
+    {
+      "fixtureId": "correlation-two-images-a",
+      "scenarioId": "two-distinct-images",
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/correlation-two-images-a.json"
+    },
+    {
+      "fixtureId": "correlation-two-images-b",
+      "scenarioId": "two-distinct-images",
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/correlation-two-images-b.json"
+    },
+    {
+      "fixtureId": "correlation-two-images-control",
+      "scenarioId": "two-distinct-images",
+      "status": "unreviewed",
+      "expectedOutcome": "passed",
+      "path": "lab/reviews/records/correlation-two-images-control.json"
+    },
+    {
+      "fixtureId": "field-named",
+      "scenarioId": "field-name",
+      "status": "unreviewed",
+      "expectedOutcome": "passed",
+      "path": "lab/reviews/records/field-named.json"
+    },
+    {
+      "fixtureId": "field-unnamed",
+      "scenarioId": "field-name",
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/field-unnamed.json"
+    },
+    {
+      "fixtureId": "frame-nested-target",
+      "scenarioId": "nested-frame",
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/frame-nested-target.json"
+    },
+    {
+      "fixtureId": "frame-single-target",
+      "scenarioId": "single-frame",
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/frame-single-target.json"
+    },
+    {
+      "fixtureId": "frame-two-first",
+      "scenarioId": "two-frames",
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/frame-two-first.json"
+    },
+    {
+      "fixtureId": "frame-two-second",
+      "scenarioId": "two-frames",
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/frame-two-second.json"
+    },
+    {
+      "fixtureId": "html-button-named",
+      "scenarioId": null,
+      "status": "unreviewed",
+      "expectedOutcome": "passed",
+      "path": "lab/reviews/records/html-button-named.json"
+    },
+    {
+      "fixtureId": "html-button-unnamed",
+      "scenarioId": null,
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/html-button-unnamed.json"
+    },
+    {
+      "fixtureId": "html-invalid-role",
+      "scenarioId": null,
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/html-invalid-role.json"
+    },
+    {
+      "fixtureId": "html-valid-role",
+      "scenarioId": null,
+      "status": "unreviewed",
+      "expectedOutcome": "passed",
+      "path": "lab/reviews/records/html-valid-role.json"
+    },
+    {
+      "fixtureId": "interaction-reveal-target",
+      "scenarioId": "reveal-target",
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/interaction-reveal-target.json"
+    },
+    {
+      "fixtureId": "link-named",
+      "scenarioId": "link-name",
+      "status": "unreviewed",
+      "expectedOutcome": "passed",
+      "path": "lab/reviews/records/link-named.json"
+    },
+    {
+      "fixtureId": "link-unnamed",
+      "scenarioId": "link-name",
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/link-unnamed.json"
+    },
+    {
+      "fixtureId": "paca-invalid-closed",
+      "scenarioId": null,
+      "status": "unreviewed",
+      "expectedOutcome": null,
+      "path": "lab/reviews/records/paca-invalid-closed.json"
+    },
+    {
+      "fixtureId": "paca-invalid-open",
+      "scenarioId": null,
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/paca-invalid-open.json"
+    },
+    {
+      "fixtureId": "paca-valid-nested",
+      "scenarioId": "paca-nested-open",
+      "status": "unreviewed",
+      "expectedOutcome": "passed",
+      "path": "lab/reviews/records/paca-valid-nested.json"
+    },
+    {
+      "fixtureId": "paca-valid-open",
+      "scenarioId": null,
+      "status": "unreviewed",
+      "expectedOutcome": "passed",
+      "path": "lab/reviews/records/paca-valid-open.json"
+    },
+    {
+      "fixtureId": "react-button-async",
+      "scenarioId": "react-async",
+      "status": "unreviewed",
+      "expectedOutcome": "passed",
+      "path": "lab/reviews/records/react-button-async.json"
+    },
+    {
+      "fixtureId": "react-button-initial",
+      "scenarioId": null,
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/react-button-initial.json"
+    },
+    {
+      "fixtureId": "react-button-replaced",
+      "scenarioId": "react-replaced",
+      "status": "unreviewed",
+      "expectedOutcome": "passed",
+      "path": "lab/reviews/records/react-button-replaced.json"
+    },
+    {
+      "fixtureId": "react-button-updated",
+      "scenarioId": null,
+      "status": "unreviewed",
+      "expectedOutcome": "passed",
+      "path": "lab/reviews/records/react-button-updated.json"
+    },
+    {
+      "fixtureId": "vue-button-async",
+      "scenarioId": "vue-async",
+      "status": "unreviewed",
+      "expectedOutcome": "passed",
+      "path": "lab/reviews/records/vue-button-async.json"
+    },
+    {
+      "fixtureId": "vue-button-initial",
+      "scenarioId": null,
+      "status": "unreviewed",
+      "expectedOutcome": "failed",
+      "path": "lab/reviews/records/vue-button-initial.json"
+    },
+    {
+      "fixtureId": "vue-button-updated",
+      "scenarioId": null,
+      "status": "unreviewed",
+      "expectedOutcome": "passed",
+      "path": "lab/reviews/records/vue-button-updated.json"
+    }
+  ]
+}

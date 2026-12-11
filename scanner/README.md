@@ -23,8 +23,13 @@ This module contains issue parsing, URL safety checks, and scan execution/report
 - `observations.mjs` - Evidence-preserving normalization; retains the engine's original claim and target-resolution state.
 - `evidence-model.mjs` - Four separate evidence dimensions, comparison classification, transparent counts and the illustrative investigation-cost function.
 - `report-evidence.mjs` - Shared accessible evidence summary, finding-volume section, hypothetical SVG charts and the calculator UI.
-- `goose-reference.mjs` - Offline consumer of Record a Goose Sighting defect/fixture/review manifests with dataset digests and synthetic-control support.
-- `compare-reference.mjs` - CLI for offline reference-to-observation comparison; writes JSON plus optional accessible HTML/Markdown discrepancy reports; no network access.
+- `goose-reference.mjs` - Offline consumer of Record a Goose Sighting defect, fixture, review and published conforming-control manifests. Keeps curated controls, derived ACT examples and comparison-control relationships distinct; expands each curated WCAG expectation and preserves reference provenance.
+- `reference-snapshot.mjs` - Allowlisted HTTPS retrieval, redirect/size/timeout checks, SHA-256/ETag/Last-Modified provenance and explicit cached/unavailable/invalid states.
+- `capture-reference.mjs` - CLI that captures and validates the published reference manifests into one versioned snapshot (network access; never part of a blind evaluation).
+- `compare-reference.mjs` - CLI for offline reference-to-observation comparison; writes JSON plus optional accessible HTML/Markdown discrepancy reports; no network access when given a snapshot.
+- `control-matrix.mjs` - Accessible conforming-control outcome matrix; per-requirement cells, engines alphabetical, multiple observations preserved and linked to evidence.
+- `control-history.mjs` / `compare-control-history.mjs` - Longitudinal comparison of two existing control comparison artifacts with confounder attribution; no new archive.
+- `reference-collections.mjs` - Small adapter boundary for future educational collections that do not publish the Goose schema.
 - `false-positive-history.mjs` - Longitudinal view of reviewed incorrect findings and their resolution categories.
 - `reflow-risk.mjs` - WCAG 1.4.10 reflow check (always runs; page-level indicator, not a rule engine).
 - `semantica11y-audit.mjs` - Semantic HTML/ARIA suggestions via `semantica11y` (always runs; reuses axe's rendered HTML, no extra browser launch).

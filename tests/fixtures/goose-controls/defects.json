@@ -1,0 +1,576 @@
+{
+  "schemaVersion": "known-defects-published/1",
+  "registryVersion": "known-defects/1",
+  "siteUrl": "https://mgifford.github.io/record-a-goose-sighting/",
+  "sources": [
+    {
+      "path": "docs/original-goose-issues.json",
+      "kind": "goose-inventory",
+      "description": "Authoritative inventory of the preserved original exercise defects.",
+      "sha256": "d161c9d46e2f74fa9cc469638eeee46a785cf5b73a83b5c696128d81af54f001"
+    },
+    {
+      "path": "services/lab/fixtures.json",
+      "kind": "act-fixture-manifest",
+      "description": "Authoritative ACT fixture manifest; failed and unsupported cases become defect records.",
+      "sha256": "0066f64fedf2b6bf4f57af7689436256d7388099d8c7fc85ac6835c667b386a0"
+    },
+    {
+      "path": "data/defect-annotations.json",
+      "kind": "annotation",
+      "description": "Curated locators, expected behaviour and impact for imported records.",
+      "sha256": "7e4606251a6a74cc1fe50cba90068e8ca84abf8959ca1a864c40e6099203fb72"
+    },
+    {
+      "path": "data/defect-patterns.json",
+      "kind": "pattern",
+      "description": "Stable pattern identities used to compute a11y/pattern/v1 and a11y/occurrence/v1 fingerprints.",
+      "sha256": "e99d622000723d0157ab367b70aa8484299635f8a33b50ce5873938edf648f54"
+    },
+    {
+      "path": "data/defects/busy-state-not-cleared.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "ef87796caf4003d743cb591a779a8fa1675dae4d071e54452c90812102980752"
+    },
+    {
+      "path": "data/defects/combobox-active-descendant-stale.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "c3dc231b7f0882558e6deb7d944cfc7609077d3120bd3117cd9c171846ab3159"
+    },
+    {
+      "path": "data/defects/dark-theme-hint-contrast-in-shadow-root.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "6ea3ddc78e5a678f22ce9d33a4d486c3d60124e479b5d326e5fbdbc1d4de95eb"
+    },
+    {
+      "path": "data/defects/dark-theme-link-contrast-fails.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "06aa98468bcc1e15daa3391f11e55c542873cf81364b6adbfcc20be2e7230064"
+    },
+    {
+      "path": "data/defects/disclosure-expanded-state-stale.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "5b804d2d11289b2cdc3417db78bbb3b3133ee083d82ae625479e3eceadbf43fb"
+    },
+    {
+      "path": "data/defects/error-focus-not-moved-to-summary.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "efb0acb6a802abcb99ba801cafdeec6592e8c90afcdacba320c6be5dbd7906a3"
+    },
+    {
+      "path": "data/defects/error-not-associated-with-field.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "226ad1880fb4a7f9a64e5a3b69a44d5a7a0971583dddc2a6e40803df27b4068c"
+    },
+    {
+      "path": "data/defects/error-summary-link-broken.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "49f187f0861361c1d21f1d2d149e6d7793e4fbfe523a25f2329da21b31a350dd"
+    },
+    {
+      "path": "data/defects/focus-lost-after-item-removal.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "d7847473b0287daad2bab8e90d1502713b470baf7da5cfcf58cfa3da0e017da2"
+    },
+    {
+      "path": "data/defects/grid-row-count-stale.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "19916bfb1b7b4d9b304ddf9167c0222d135aefae7fd4b1f9e8f583efa2502197"
+    },
+    {
+      "path": "data/defects/hint-hidden-from-accessibility-tree.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "573eec73047d294eff52b2a0fa84e8c79f60693c5f99db7702b4fa04e36836d1"
+    },
+    {
+      "path": "data/defects/journey-conditional-question-unannounced.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "8f8f7aed2195e76729e94d5497f7fe44c6141c8ba916dc6b96ec35d7067ef65b"
+    },
+    {
+      "path": "data/defects/journey-progress-hidden-from-assistive-technology.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "94b425792838f33bbecc109a894b3539c700d7b1352a70d4eb3b1c28853281df"
+    },
+    {
+      "path": "data/defects/journey-state-lost-on-back.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "4024446b9f7f14061f5c8dad60d8ee11176f7d707dc7e8d45cc4acfb8f4797c2"
+    },
+    {
+      "path": "data/defects/kestrel-session-availability-colour-only.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "a504e1b2956573eb6aded4412aee665db91f6704e396c093a7eb59202489c01b"
+    },
+    {
+      "path": "data/defects/name-contradicts-visible-label.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "53d584b052da845e149dd00d9921df9827257cbb047b61371aac0d7e8f6a8422"
+    },
+    {
+      "path": "data/defects/passage-language-not-identified.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "c41dbcf22113ab66fb11f5814fd8cf8561e03ab91406e684353ff25d7495e4cf"
+    },
+    {
+      "path": "data/defects/preference-control-name-contradicts-label.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "65fdf342265bcca75e5d4dafd60db41497fff3ab704e02563bee51524e58b85d"
+    },
+    {
+      "path": "data/defects/reduced-motion-carousel-keeps-advancing.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "b5e18b25d9af6dae8ee7f810a15e5d7a684e7b10f846bc8153985e2802afde4b"
+    },
+    {
+      "path": "data/defects/required-field-not-identified.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "e4a81abc0a8558d32e243fc0ef97465464110638964a496057bf651c6f5aec6f"
+    },
+    {
+      "path": "data/defects/resources-ambiguous-more-link.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "8aefaa05a4e0d9f04c5a33467ef4e1a35d4c2fb4f132d7b0817b6b0f84b32de7"
+    },
+    {
+      "path": "data/defects/resources-misleading-illustration-alt.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "8f2492f428de18b97675ce9bc1832dc9a1c76a5e9253f5ce1486503fd9d58bd7"
+    },
+    {
+      "path": "data/defects/responsive-table-column-headers-hidden.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "02b68bfbbc8113d4a81a307c9bd5d109f589d920906eed7b87ad9c7b9fc067ca"
+    },
+    {
+      "path": "data/defects/spa-route-change-not-announced.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "39a6cd6cf3b5378d7a3cb709791ba188f327c64c553e518d837617b3a8380ab7"
+    },
+    {
+      "path": "data/defects/spa-route-title-not-updated.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "48bbc99b3872fb4662cc4d409b8a41b43bdcf2a02aa2dd1ffcd6cdfbeb416aa3"
+    },
+    {
+      "path": "data/defects/status-message-not-announced.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "9616b0506e54441902c834732290cd391aafab0ceb19c5752a80e4964053d496"
+    },
+    {
+      "path": "data/defects/switch-pointer-only.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "c68e5b41528a7bd7fc8f5a1ed082c10160d7d172ea72050397579f1977929714"
+    },
+    {
+      "path": "data/defects/system-scheme-resolved-once-in-shadow-root.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "d4adc3d677d5cb9456b385bd23e21f06464416608bb5de9a9799b60d2534f70d"
+    },
+    {
+      "path": "data/defects/table-column-headers-not-marked-up.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "3f3fa7893911b51cf89c57ce449132238e023eaf628b81628af685ff8e6b479b"
+    },
+    {
+      "path": "data/defects/table-sort-state-stale.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "b18269fff304ac74839a2fbae9469b086c5bfb7ccddf15223d84e02202cadda5"
+    },
+    {
+      "path": "data/defects/tabs-all-in-tab-order.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "e42b7e874612b7d2c361cb400d2ed668105497efcccd2b5230105f97e50c7e9e"
+    },
+    {
+      "path": "data/defects/tabs-arrow-navigation-missing.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "b505307d44aa779f148699e62f52c4732c1441bab944063cf0331141abdb5f7c"
+    },
+    {
+      "path": "data/defects/text-size-preset-truncates-theme-label.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "dee90b944359e64cb66da05d98e75e96b234ab1b6e814999a28e848aadb89095"
+    },
+    {
+      "path": "data/defects/theme-ignores-system-colour-scheme.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "5252f0bd43ea90b5926075bf1caf2419ad130489286e25fe1317c1c3f27771fe"
+    },
+    {
+      "path": "data/defects/visual-heading-not-semantic.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "77e14b011e0e106af81687f3353679713f1ed86d218812a2d1cb822db2a1ebfb"
+    },
+    {
+      "path": "data/schemas/known-defects.schema.json",
+      "kind": "schema",
+      "description": "JSON Schema for this registry.",
+      "sha256": "e662cd64b3db27b0d19fb61622b213732a7128aeb120b418372b188f65d15daf"
+    }
+  ],
+  "counts": {
+    "defects": 2,
+    "byService": {}
+  },
+  "defects": [
+    {
+      "service": "kestrel",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [
+        {
+          "action": "type",
+          "selector": "#species-a",
+          "value": "mag"
+        },
+        {
+          "action": "assert",
+          "selector": "#species-a-list",
+          "state": "visible"
+        }
+      ],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": null,
+      "lastVerified": null,
+      "notApplicable": [
+        "fixtureId",
+        "actRules"
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "macOS",
+          "browser": "Safari",
+          "assistiveTechnology": "VoiceOver",
+          "procedure": "Complete the journey and listen for the announcement or information under test.",
+          "status": "not-run"
+        }
+      ],
+      "id": "combobox-active-descendant-stale",
+      "title": "Combobox active descendant points at a filtered-out option",
+      "description": "Typing filters the suggestion list. The alpha combobox keeps aria-activedescendant on Mallard after Mallard is hidden, so assistive technology reports a suggestion that is no longer available.",
+      "component": "Species combobox (variant A)",
+      "category": "aria-state",
+      "classification": "candidate-wcag-failure",
+      "url": "lab/subtle/combobox/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#species-a"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "comparison-control",
+          "css": "#species-b",
+          "note": "The control moves the active descendant to the first visible option."
+        }
+      ],
+      "expectedBehaviour": "The active descendant always references an option that is present and visible in the list.",
+      "actualBehaviour": "The reference remains on the hidden Mallard option after filtering.",
+      "userImpact": "Screen-reader users hear the wrong suggestion and cannot tell which option they would select.",
+      "affectedCapabilities": [
+        "screen-reader",
+        "voice-control"
+      ],
+      "wcag": [
+        {
+          "criterion": "4.1.2",
+          "status": "candidate"
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "automated-keyboard-interaction",
+          "dom-inspection"
+        ],
+        "note": "The roles and names are valid; only the reference becomes stale after input.",
+        "observed": [
+          {
+            "date": "2026-11-26",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice. No violation was reported in the default state; the control on the same page or path also passes.",
+            "evidence": "tests/detection-observations.spec.js"
+          }
+        ]
+      },
+      "manualTests": [
+        "Type mag in the species field and listen to which suggestion is announced as active."
+      ],
+      "evidence": {
+        "assertions": [
+          "aria-activedescendant still references the hidden Mallard option after typing mag."
+        ],
+        "tests": [
+          "tests/subtle-widgets.spec.js: keeps the alpha active descendant on a filtered-out option"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/journey-defects.spec.js"
+        ]
+      },
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright regression test preserves the defective journey or widget behaviour and its control. That is automated reproduction, not a manual or assistive-technology observation."
+      },
+      "fragment": null,
+      "sources": [],
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/combobox-active-descendant-stale.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "a439c7edf4ee20f7e48ccf72f28a2c627221d6007444e7c41ca631d9df239d6e",
+        "displayId": "A11Y-OCC-A439C7EDF4EE",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "e2a5e54c56af4eb9ee0feeef5c6da505bdefe47444738240f002682275b06f83",
+          "displayId": "A11Y-PAT-E2A5E54C56AF",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "aria-active-descendant-stale"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#species-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/combobox/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "lab",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [
+        {
+          "action": "click",
+          "selector": "#check-a"
+        },
+        {
+          "action": "waitFor",
+          "selector": "#results-a",
+          "note": "Text becomes 4 sessions available in the next seven days."
+        },
+        {
+          "action": "assert",
+          "selector": "#results-a",
+          "note": "aria-busy remains true."
+        }
+      ],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": null,
+      "lastVerified": null,
+      "notApplicable": [
+        "fixtureId",
+        "actRules"
+      ],
+      "id": "busy-state-not-cleared",
+      "title": "Busy state is set and never cleared",
+      "description": "The availability check marks its status region aria-busy=true before the update and never removes the attribute. The visible results are correct, but assistive technology may keep treating the region as still updating and withhold the new content.",
+      "component": "Availability result region (variant A)",
+      "category": "dynamic-content",
+      "classification": "candidate-wcag-failure",
+      "url": "lab/subtle/status/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#results-a"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "comparison-control",
+          "css": "#results-b",
+          "note": "Clears aria-busy after rendering the results."
+        }
+      ],
+      "expectedBehaviour": "A busy state is cleared once the update is complete, so the new content can be announced.",
+      "actualBehaviour": "aria-busy=true remains on the status region after the results have rendered.",
+      "userImpact": "Screen-reader users may never hear the result count even though it is visible on screen.",
+      "affectedCapabilities": [
+        "screen-reader"
+      ],
+      "wcag": [
+        {
+          "criterion": "4.1.3",
+          "status": "candidate",
+          "note": "A status update may be withheld because the region is marked busy indefinitely."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "dom-inspection",
+          "mutation-observation"
+        ],
+        "observed": [
+          {
+            "date": "2026-11-26",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice. No violation was reported for this page in its default state; the control on the same page also passes.",
+            "evidence": "tests/detection-observations.spec.js"
+          }
+        ],
+        "note": "The attribute is only observable after the asynchronous update."
+      },
+      "manualTests": [
+        "Activate Check availability with a screen reader running and listen for the result count."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "macOS",
+          "browser": "Safari",
+          "assistiveTechnology": "VoiceOver",
+          "procedure": "Navigate to the target with the VoiceOver rotor and confirm what is announced.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "aria-busy remains true after the results text is rendered."
+        ],
+        "tests": [
+          "tests/subtle-defects.spec.js: keeps the busy state set in variant A"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/subtle-defects.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WAI-ARIA 1.2: aria-busy",
+          "url": "https://www.w3.org/TR/wai-aria-1.2/#aria-busy"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright regression test preserves the defective behaviour and its control. That is automated reproduction, not a manual or assistive-technology observation."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/busy-state-not-cleared.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "8c9894d9093ca5a1fea64f07737379b917d8a3a02353bf55ea8fbe62ecd45b00",
+        "displayId": "A11Y-OCC-8C9894D9093C",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "ac80b14082d1af32a2aaf386ab4b4e074c4e7fed8ab31501e9581949430d1cbc",
+          "displayId": "A11Y-PAT-AC80B14082D1",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "aria-busy-stale"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#results-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/status/"
+        },
+        "test_profile": null
+      }
+    }
+  ]
+}

@@ -88,6 +88,7 @@ function reviewedReview(overrides = {}) {
     reviewedAt: "2026-12-11",
     rationale: "The button receives its accessible name from a labelled reference in the captured DOM.",
     evidenceRefs: ["report.json#/results/0/axe/failures/0"],
+    fixtureRevision: "b".repeat(64),
     ...overrides
   };
 }
@@ -116,7 +117,7 @@ test("unknown schema versions and malformed fingerprints fail closed", () => {
   );
 });
 
-test("an unreviewed reference with a reported failure requires reference review, not a false-positive verdict", () => {
+test("an unreviewed matching failure is consistent, not a false-positive verdict", () => {
   const data = loadReferenceData({ defectManifest: manifest(), siteRoot: SITE });
   const comparison = buildReferenceComparison({
     reference: data.reference,
@@ -126,10 +127,11 @@ test("an unreviewed reference with a reported failure requires reference review,
 
   assert.equal(comparison.schemaVersion, GOOSE_REFERENCE_SCHEMA_VERSION);
   assert.equal(comparison.comparisons.length, 1);
-  assert.equal(comparison.comparisons[0].status, "reference-review-required");
+  assert.equal(comparison.comparisons[0].status, "consistent-with-expectation");
+  assert.equal(comparison.comparisons[0].expectation.reviewStatus, "unreviewed");
   assert.equal(comparison.summary.suspectedFalsePositives, 0);
   assert.equal(comparison.summary.notIndependentlyReviewed, true);
-  assert.match(comparison.comparisons[0].interpretation, /unreviewed/i);
+  assert.match(comparison.comparisons[0].interpretation, /review status is reported separately/i);
 });
 
 test("a reviewed expectation is bound to fixture revision and evidence", () => {
@@ -184,7 +186,10 @@ test("a conforming control reported as failing is suspected until reviewed, then
     reference: data.reference,
     expectations: data.expectations,
     observationsArtifact: artifact(),
-    reviews: [reviewedReview()]
+    reviews: [reviewedReview({
+      referenceRevision: data.reference.referenceDigest,
+      fixtureRevision: unreviewed.comparisons[0].fixtureRevision
+    })]
   });
   assert.equal(confirmed.comparisons[0].status, "confirmed-false-positive");
   assert.equal(confirmed.summary.confirmedFalsePositives, 1);
@@ -211,7 +216,7 @@ test("stale review evidence does not confirm a control false positive", () => {
     reference: data.reference,
     expectations: data.expectations,
     observationsArtifact: artifact(),
-    reviews: [reviewedReview({ engineVersion: "4.13.0" })]
+    reviews: [reviewedReview({ engineVersion: "4.13.0", referenceRevision: data.reference.referenceDigest })]
   });
   assert.equal(comparison.comparisons[0].status, "review-provenance-required");
 });
@@ -302,7 +307,8 @@ test("a full fingerprint match is used before locator fallback", () => {
   });
   assert.equal(comparison.comparisons.length, 1);
   assert.equal(comparison.comparisons[0].match.kind, "full-fingerprint");
-  assert.equal(comparison.comparisons[0].status, "reference-review-required");
+  assert.equal(comparison.comparisons[0].status, "consistent-with-expectation");
+  assert.equal(comparison.comparisons[0].expectation.reviewStatus, "unreviewed");
 });
 
 test("a short display id is not accepted as a full reference fingerprint", () => {
@@ -379,7 +385,10 @@ test("confirmed false positives are visually and semantically distinct in the di
     reference: data.reference,
     expectations: data.expectations,
     observationsArtifact: artifact(),
-    reviews: [reviewedReview()]
+    reviews: [reviewedReview({
+      referenceRevision: data.reference.referenceDigest,
+      fixtureRevision: "control:named-button-control"
+    })]
   });
   const html = renderReferenceComparisonHtml(comparison);
   assert.match(html, /Confirmed false positive/);

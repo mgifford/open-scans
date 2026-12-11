@@ -3,8 +3,9 @@
 **Last updated:** 2026-12-11
 **Open Scans checkpoint:** `d9631a91` on `main` (Stage A and the lease/replay
 follow-up merged). Stage B is open as PR #485; Stage C1 is on
-`feat/engine-retries`, and this accessibility-evidence work is on
-`feat/accessibility-evidence` for maintainer review.
+`feat/engine-retries`, and the accessibility-evidence work merged as #488.
+The conforming-control integration in this handoff is on `feat/goose-controls`
+for maintainer review.
 There is one successful controlled run, but no multi-week evidence for the
 24-hour objective yet. See `docs/RELIABILITY-HANDOVER.md`.
 **Previous checkpoint:** `3fadcf1b` on `main` (PR #481 merged); before that
@@ -27,6 +28,112 @@ known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests.
 
 ---
+
+### 2026-12-11 (conforming controls, published manifest and false-positive investigation)
+
+- **Branch:** `feat/goose-controls`, open as
+  [PR #491](https://github.com/mgifford/open-scans/pull/491) for maintainer
+  review; not merged. No production scan, upstream issue or Goose repository
+  change.
+- **Purpose:** consume the now-published `known-controls-published/1` manifest,
+  investigate engine behaviour against conforming controls and keep potential
+  false positives separate from confirmed ones.
+- **Contract verification:** the control manifest was not available when the
+  previous session merged. It is now published. All seven endpoints returned
+  200 on 2026-12-11 and were validated: control manifest
+  `3aad232d345d…`, canonical registry `797e8cf8f5d7…`, control schema
+  `64f8f1e0040f…`, defect manifest `27bfbee31595…`, fixtures
+  `66c7c4e7c470…`, provenance `1f2ec22ca086…`, reviews `ce199ee667fb…`.
+  The actual counts are 6 curated controls, 9 curated expectations, 16 derived
+  ACT examples and 36 comparison-control relationships.
+- **Ingestion:** `scanner/goose-reference.mjs` now validates the published
+  control manifest, expands each curated WCAG expectation into its own
+  comparison (`control:<id>:<criterion>`), reuses ACT fixture expectations by
+  `fixtureId` instead of executing them twice, and preserves comparison-control
+  relationships without counting them as independent controls.
+- **Snapshots:** `scanner/reference-snapshot.mjs` and
+  `scanner/capture-reference.mjs` retrieve the documented endpoints through an
+  HTTPS origin/path allowlist, validate redirects, cap response size and time,
+  and record URL, HTTP status, ETag/Last-Modified, retrieval time, SHA-256,
+  schema version, validation status and counts. Cached data is used only when
+  explicitly supplied and stays labelled `previously-cached`.
+- **Comparison:** execution records are explicit. A "not reported" observation
+  is derived only when the engine executed, the target was reached and the
+  required state was established. Natural-language interaction instructions are
+  not executed. Direct WCAG claims are labelled separately from ACT mappings.
+  Ambiguous locators, frame/shadow context mismatches and unverified mappings
+  require investigation rather than becoming false positives.
+- **Reporting:** `scanner/control-matrix.mjs` adds the accessible
+  **Conforming controls and potential false positives** matrix, with engines
+  alphabetical, per-requirement cells, preserved multiple observations and
+  links to the supporting comparison. The report now carries the exact heading
+  **Reporting more errors does not mean an accessibility engine is better.**
+  A zero confirmed count is shown as **None established**, never as validation.
+  Synthetic observation artifacts are labelled **Illustrative observations**.
+- **Review and history:** reviews must name the reference revision and engine
+  version. `scanner/control-history.mjs` compares two comparison artifacts and
+  attributes change to reference/engine/environment/mapping/interaction
+  confounders. A resolved false positive needs a bound review and comparable
+  retest.
+- **External collections:** `scanner/reference-collections.mjs` is a small
+  adapter boundary; `docs/ADDING-EDUCATIONAL-COLLECTIONS.md` explains how the
+  next collection is added without duplicating comparison logic. No external
+  collection is configured or scanned.
+
+**Verified**
+
+- `npm run lint`: pass.
+- PR [#491](https://github.com/mgifford/open-scans/pull/491) CI: AccessLint
+  pass, `bdd-acceptance` pass in 1m56s, `Lint and unit tests` pass in 3m28s.
+- `npm test`: 1,506 pass / 1 skip / 0 fail, exit 0 (duration 63.2 s). One
+  earlier full run had a live-network failure in the known-flaky
+  `run-scan-output` test; the test passed in isolation (`2 pass / 0 fail`). The
+  failure is in the external page fetch, not in the new reference code.
+- Live reference snapshot captured on 2026-12-11 with all documents
+  `retrieved-valid` and `usableForReferenceComparison: true`.
+- Reported preview generated from the published snapshot and a synthetic
+  observation artifact. The reviewed-fixture preview (`scanner/compare-reference.mjs`)
+  produced 6/6/6 controls available/reached/evaluated, 2 potential false
+  positives, 0 confirmed false positives, and the **None established** wording.
+- `npm run validate:remediation-report -- --report=.tmp/report-preview/issue-461.html --browser=chromium`:
+  pass after regenerating the fixture with the new heading. The fixture is
+  2,098,042 bytes in 58.2 ms.
+- Chromium/axe validation of the preview: light and dark zero WCAG A/AA
+  violations, 320px reflow (`scrollWidth === clientWidth`), forced-colours
+  emulation, no-JS path with 6 matrix rows and 45 comparison records, and the
+  engine filter reducing the visible records.
+- New tests cover ingestion, unsupported schema, duplicate ids, unsafe URLs,
+  missing optional collections, ACT de-duplication, comparison relationships,
+  exact/ambiguous locators, frame context, environment mismatch, verified and
+  unverified mappings, expected pass/inapplicable/failure outcomes, explicit
+  pass, execution silence, unsupported interaction, execution error, target not
+  reached, review binding/staleness/contradiction, matrix semantics, no-JS and
+  screen-reader-facing table markup, snapshot provenance, cache, digest change
+  and historical control evidence.
+
+**Unverified / known gaps**
+
+- No production Goose control comparison. The preview observations are
+  synthetic and the report says so.
+- The six curated controls are not independently reviewed upstream, so a
+  reported failure is a reference-review requirement, not a confirmed false
+  positive.
+- No screen-reader, Firefox or WebKit verification of the new report. The
+  browser check used Chromium and axe; this is not a screen-reader pass.
+- Natural-language interaction instructions for the filter and disclosure
+  controls are not executed. Those expectations stay
+  `insufficient-execution-evidence` unless a future execution records the state.
+- `role` and `text` reference locators cannot be resolved from an engine
+  locator alone and remain unmatched or unsupported.
+- No multi-week issue #401 evidence was added. The existing 24-hour objective
+  remains unverified over a series.
+
+**Next safe step**
+
+- Review the ingestion and report contract. If approved, capture a reference
+  snapshot and run the existing #401 audit, then compare the captured
+  observations rather than launching a new workflow. Do not merge or run a
+  production workflow without maintainer approval.
 
 ### 2026-12-11 (accessibility evidence, false positives and ACT alignment)
 

@@ -88,9 +88,40 @@ test("unverified mappings require mapping review before any engine conclusion", 
   assert.equal(classify({ mapping: { status: "unmapped" } }), "mapping-review-required");
 });
 
-test("unreviewed and context-dependent references require review", () => {
-  assert.equal(classify({ expectation: { ...expectation, reviewStatus: "unreviewed" } }), "reference-review-required");
+test("an unreviewed discrepancy and a context-dependent reference require review", () => {
+  // A reported failure that conflicts with an unreviewed expectation is a
+  // discrepancy and cannot be concluded without review.
+  assert.equal(
+    classify({ expectation: { ...expectation, outcome: "passed", reviewStatus: "unreviewed" } }),
+    "reference-review-required"
+  );
   assert.equal(classify({ expectation: { ...expectation, outcome: "context-dependent" } }), "reference-review-required");
+});
+
+test("a match with an unreviewed expectation stays consistent and keeps review visible", () => {
+  // A matching failure is not a discrepancy. It is reported as consistent, and
+  // the comparison output separately carries the unreviewed status.
+  assert.equal(
+    classify({ expectation: { ...expectation, reviewStatus: "unreviewed" } }),
+    "consistent-with-expectation"
+  );
+});
+
+test("an expected failure outside the engine scope does not become a missed failure", () => {
+  assert.equal(
+    classify({
+      observation: { ...observation, outcome: "not-reported", kind: "not-reported" },
+      execution: { status: "executed", targetReached: true, withinEngineScope: false }
+    }),
+    "scope-review-required"
+  );
+});
+
+test("a required interaction state that was not established is insufficient evidence", () => {
+  assert.equal(
+    classify({ execution: { status: "executed", targetReached: true, requiredStateEstablished: false } }),
+    "insufficient-execution-evidence"
+  );
 });
 
 test("advisories and engine review requests are not false positives", () => {

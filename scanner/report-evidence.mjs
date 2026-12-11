@@ -133,7 +133,7 @@ const VOLUME_FACTORS = Object.freeze([
 
 export function renderFindingVolumeHtml({ detailed = false, methodologyUrl = OPEN_SCANS_METHODOLOGY_URL } = {}) {
   return `<section id="finding-volume" class="finding-volume" aria-labelledby="finding-volume-heading">
-    <h2 id="finding-volume-heading">More findings do not necessarily mean better testing</h2>
+    <h2 id="finding-volume-heading">Reporting more errors does not mean an accessibility engine is better.</h2>
     <p>Finding volume is not a quality score. Engines differ in scope, rule implementation,
     configuration and reporting policy. A difference in the number of findings is not, by itself,
     evidence that one engine provides better accessibility evidence.</p>
@@ -147,7 +147,7 @@ export function renderFindingVolumeHtml({ detailed = false, methodologyUrl = OPE
 
 export function renderFindingVolumeMarkdown({ detailed = false, methodologyUrl = OPEN_SCANS_METHODOLOGY_URL } = {}) {
   const lines = [
-    "## More findings do not necessarily mean better testing",
+    "## Reporting more errors does not mean an accessibility engine is better.",
     "",
     "Finding volume is not a quality score. Engines differ in scope, rule implementation, configuration",
     "and reporting policy. A difference in the number of findings is not, by itself, evidence that one",
