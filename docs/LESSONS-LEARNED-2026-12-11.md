@@ -137,6 +137,35 @@ unreviewed expectation can support “investigate”, not “confirmed”.
 Keep “suspected”, “confirmed”, “not observed” and “none established” distinct.
 The wording is the evidence model, not decoration.
 
+## 13. A checkpoint with nothing to wrap up still needs a defined exit
+
+The weekday checkpoint ran against a clean `main`: no uncommitted files,
+nothing ahead of `origin/main`, no stashes, no open PRs. The reminder prompt
+had a step for that case; `docs/SESSION-WRAP-UP.md` did not. Its numbered steps
+assume a diff — run tests, commit, push, write a handoff entry — and the
+wrap-up script prints a handoff skeleton even when the skeleton has nothing to
+say. An agent reading only the repository file would either run the full suite
+for an empty diff or commit a handoff entry describing work that did not
+happen.
+
+Put the no-op exit in the repository protocol (now step 0), not only in the
+scheduler prompt: clean tree, not ahead, no stashes, no workstream PRs means
+report and stop. Say plainly that nothing was verified, because an empty diff
+proves nothing.
+
+## 14. `main` is a moving target because automation writes to it
+
+The scan workflow commits `chore(checkpoint): …ndjson.gz` to `main` roughly
+every minute, and an audit commit followed the last handoff merge. The
+handoff's checkpoint `6cd130e5` (PR #491) was more than ten commits behind head
+`624e026c`, with no human work in between, while `git status` still read
+"ahead 0; behind 0" — because that line is only true as of the last fetch.
+
+Fetch immediately before reporting ahead/behind, and read the handoff
+checkpoint as the last handoff-relevant merge rather than the current head.
+Never push to `main` from a wrap-up: the push either races the workflow or
+muddles the audit trail.
+
 ## Preventive actions
 
 - Fetch and prune before branching or opening a PR; rebase onto current `main`.
@@ -149,3 +178,6 @@ The wording is the evidence model, not decoration.
 - Use synthetic contracts only when clearly labelled and upstream-independent.
 - Regenerate committed generated artifacts and record the measurements.
 - Delete merged local branches and verify no workstream PR remains open.
+- Define the no-op wrap-up exit in the protocol, not only in the tool trigger.
+- Fetch before reporting ahead/behind; expect automated checkpoint commits on
+  `main` and never push to it from a wrap-up.
