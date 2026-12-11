@@ -30,9 +30,11 @@ schemas or tests.
 
 ### 2026-12-11 (accessibility evidence, false positives and ACT alignment)
 
-- **Branch:** `feat/accessibility-evidence`, based on `feat/engine-retries`.
-  Changes are prepared for maintainer review; nothing was merged, no production
-  workflow was launched and no upstream issue was submitted.
+- **Branch:** `feat/accessibility-evidence`, based on `origin/main` after
+  `36084239`. Draft PR
+  [#488](https://github.com/mgifford/open-scans/pull/488). Changes are prepared
+  for maintainer review; nothing was merged, no production workflow was launched
+  and no upstream issue was submitted.
 - **Purpose:** extend Open Scans so finding volume is distinguishable from
   testing quality, without ranking engines or collapsing evidence dimensions.
 - **New evidence model:** `scanner/evidence-model.mjs` defines reference
