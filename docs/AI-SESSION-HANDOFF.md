@@ -30,11 +30,10 @@ schemas or tests.
 
 ### 2026-12-11 (accessibility evidence, false positives and ACT alignment)
 
-- **Branch:** `feat/accessibility-evidence`, based on `origin/main` after
-  `36084239`. Draft PR
-  [#488](https://github.com/mgifford/open-scans/pull/488). Changes are prepared
-  for maintainer review; nothing was merged, no production workflow was launched
-  and no upstream issue was submitted.
+- **Branch:** merged as PR
+  [#488](https://github.com/mgifford/open-scans/pull/488) (squash commit
+  `0694652e`) on 2026-12-11. No production workflow was launched and no upstream
+  issue was submitted.
 - **Purpose:** extend Open Scans so finding volume is distinguishable from
   testing quality, without ranking engines or collapsing evidence dimensions.
 - **New evidence model:** `scanner/evidence-model.mjs` defines reference
@@ -134,10 +133,11 @@ schemas or tests.
 
 **Next safe step**
 
-- Review the diff, then merge through the normal maintainer PR. After deployment,
-  check <https://mgifford.github.io/open-scans/methodology.html> and
-  <https://mgifford.github.io/open-scans/act-lab/>. Do not launch a production
-  scan or increase scheduler frequency to test presentation.
+- Verify the deployed Pages URLs
+  <https://mgifford.github.io/open-scans/methodology.html> and
+  <https://mgifford.github.io/open-scans/act-lab/> after the merge deployment.
+  Do not launch a production scan or increase scheduler frequency to test
+  presentation.
 
 ---
 
