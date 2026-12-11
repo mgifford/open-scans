@@ -45,6 +45,7 @@ import {
 } from "./scan-checkpoint.mjs";
 import { createPhaseDiagnostics } from "./scan-diagnostics.mjs";
 import {
+  PAGE_INDICATOR_KEYS,
   buildEvaluationEnvelopes,
   configurationHashFor,
   mergeEngineResults,
@@ -1814,12 +1815,12 @@ async function scanOneUrl(
 
   // Determine which scanners to run. A targeted retry executes only the
   // engines named in retryKeys; the rest are merged from the preserved result.
-  const scannersToRun = options.scannersToRun ?? determineScannersToRun(engines);
-  const retryKeys = new Set(options.retryKeys ?? []);
+  let scannersToRun = options.scannersToRun ?? determineScannersToRun(engines);
+  let retryKeys = new Set(options.retryKeys ?? []);
   const preserved = options.preservedResult ?? null;
   const allEngineKeys = options.allEngineKeys ?? requestedEngineKeys(engines);
-  const shouldRunReflow = !preserved || retryKeys.has("reflowRisk");
-  const shouldRunSemantica11y = !preserved || retryKeys.has("semantica11y");
+  let shouldRunReflow = !preserved || retryKeys.has("reflowRisk");
+  let shouldRunSemantica11y = !preserved || retryKeys.has("semantica11y");
 
   // Create a promise that rejects on per-URL timeout
   const timeoutPromise = new Promise((_, reject) => {
@@ -1843,6 +1844,7 @@ async function scanOneUrl(
       const fetchMs = Date.now() - fetchStarted;
 
       const finalUrl = response.url;
+      let contentFingerprint = null;
 
       // A discovered URL that redirects into another website would otherwise be
       // scanned under this audit. Stop before any engine runs and record the
@@ -1860,6 +1862,24 @@ async function scanOneUrl(
       if (contentType.includes("text/html")) {
         const html = await response.text();
         pageTitle = extractHtmlTitle(html);
+        contentFingerprint = createHash("sha256").update(html).digest("hex");
+      }
+
+      // Engine results from different page content must not be merged as if
+      // they were comparable. If the content changed since the preserved
+      // result, re-run every requested engine instead of only the failures.
+      if (
+        preserved?.contentFingerprint &&
+        contentFingerprint &&
+        preserved.contentFingerprint !== contentFingerprint
+      ) {
+        console.error(
+          `[resume] content changed for ${finalUrl}; re-running all engines instead of merging stale evidence`
+        );
+        scannersToRun = determineScannersToRun(engines);
+        retryKeys = new Set([...allEngineKeys, ...PAGE_INDICATOR_KEYS]);
+        shouldRunReflow = true;
+        shouldRunSemantica11y = true;
       }
 
       // Skip browser-based scanners for non-HTML content (e.g., PDFs, images).
@@ -1969,6 +1989,7 @@ async function scanOneUrl(
         ok: response.ok,
         contentType,
         pageTitle,
+        contentFingerprint,
         elapsedMs: Date.now() - started,
         error: null,
         scanContext,

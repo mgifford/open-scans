@@ -479,6 +479,12 @@ the published report schema is unchanged. A URL with a pending engine is not a
 completed URL evaluation; the manifest stores per-engine coverage and the issue
 comment reports it separately from WCAG conformance.
 
+Each new result stores a SHA-256 of the fetched HTML. When a targeted retry
+finds different content from the preserved result, it re-runs **all** requested
+engines rather than merging evidence from two page states. Results written
+before this field existed have no fingerprint; for those, targeted retry cannot
+detect a content change, which is a documented legacy limitation.
+
 Real bounded URL batches are not implemented yet: `batch.defaultUrlCount`,
 `batch.minUrlCount`, `batch.maxUrlCount` and `batch.maxDurationMinutes` remain
 inactive. One worker job still scans all remaining URLs up to its budget, with
