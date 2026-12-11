@@ -26,6 +26,10 @@ import { getEngineExecution, formatEngineExecution } from "./engine-execution.mj
 import { buildObservationArtifact, classifyLocator, isSpecificLocator } from "./observations.mjs";
 import { correlateObservations } from "./correlation.mjs";
 import { buildActCoverage, renderActCoverageMarkdown } from "./act-coverage.mjs";
+import { summarizeEvidence } from "./evidence-model.mjs";
+import { applyReviews, loadReviewDecisions } from "./reviews.mjs";
+import { buildRemediationGroups } from "./remediation-priority.mjs";
+import { renderEvidenceSummaryMarkdown, renderFindingVolumeMarkdown } from "./report-evidence.mjs";
 import { loadCatalogue } from "./assessment/catalogue.mjs";
 import { buildAssessmentCoverage, buildReportIdentity, formatAssessmentCoverageMarkdown } from "./assessment/coverage.mjs";
 import { maybeRunAssistedCollectors, resolveScanArgs } from "./assessment/collectors/capture.mjs";
@@ -959,6 +963,7 @@ async function runAlfaAudit(url) {
   const counts = earl.counts;
   const failures = earl.failures.map((failure) => ({
     ...failure,
+    originalRuleId: failure.rule,
     rule: normalizeRuleReference(failure.rule)
   }));
 
@@ -1163,7 +1168,7 @@ export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = bui
 
         const { AxeBuilder } = axe;
         const results = await new AxeBuilder({ page })
-          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"])
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa", "best-practice"])
           .analyze();
 
         // Process violations (failures)
@@ -1188,6 +1193,7 @@ export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = bui
             const targetPath = Array.isArray(node.target) ? node.target : [];
             allResults.failures.push({
               rule: violation.id,
+              originalRuleId: violation.id,
               ruleUrl: violation.helpUrl,
               impact: violation.impact,
               wcagSc,
@@ -2678,6 +2684,11 @@ export function toMarkdownReport(summary, axeVersion = "4.11") {
   if (summary.engines && Array.isArray(summary.engines)) {
     lines.push(...formatEngineExecution(summary));
   }
+
+  if (summary.evidenceSummary) {
+    lines.push(renderEvidenceSummaryMarkdown(summary.evidenceSummary));
+  }
+  lines.push(renderFindingVolumeMarkdown());
 
   // Add timing information
   if (summary.totalElapsedMs !== undefined) {
@@ -4587,6 +4598,30 @@ async function main() {
     ...actCoverageArtifact.summary
   };
 
+  // Reviews are separate from evidence. They never mutate observations or
+  // correlation; applying them here only lets the report state whether any
+  // conclusion was independently reviewed.
+  let reviewStatus = null;
+  try {
+    const decisions = loadReviewDecisions(join(process.cwd(), "reviews", "decisions.json"));
+    reviewStatus = applyReviews(correlationArtifact, decisions);
+    summary.reviewSummary = {
+      artifact: "review-status.json",
+      ...reviewStatus.summary
+    };
+  } catch (error) {
+    console.error(`[reviews] review decisions were not applied: ${error instanceof Error ? error.message : String(error)}`);
+  }
+
+  const preliminaryGroups = buildRemediationGroups(enhancedData.consolidatedFailures);
+  summary.evidenceSummary = summarizeEvidence({
+    observationsArtifact: observationArtifact,
+    correlation: correlationArtifact,
+    reviewStatus,
+    remediationGroupCount: preliminaryGroups.length,
+    scanSummary: summary
+  });
+
   // Assessment coverage: which criteria have automated evidence, which do not,
   // and what automation cannot establish. Derived from the artifacts above, so
   // an automated-only scan pays no additional browser or network cost.
@@ -4721,6 +4756,9 @@ async function main() {
   writeFileSync(observationsPath, JSON.stringify(observationArtifact, null, 2) + "\n", "utf8");
   writeFileSync(correlationPath, JSON.stringify(correlationArtifact, null, 2) + "\n", "utf8");
   writeFileSync(actCoveragePath, JSON.stringify(actCoverageArtifact, null, 2) + "\n", "utf8");
+  if (reviewStatus) {
+    writeFileSync(join(outputDir, "review-status.json"), JSON.stringify(reviewStatus, null, 2) + "\n", "utf8");
+  }
   writeFileSync(assessmentCoveragePath, JSON.stringify(summary.assessmentCoverage, null, 2) + "\n", "utf8");
   if (historyComparison) {
     writeFileSync(join(outputDir, "history-comparison.json"), JSON.stringify(historyComparison, null, 2) + "\n", "utf8");
@@ -4753,6 +4791,7 @@ async function main() {
 
   writeFileSync(markdownPath, markdownContent, "utf8");
   writeFileSync(htmlPath, generateInteractiveHtml(summary, remediationResult, trendData, {
+    historyComparison,
     correlation: correlationArtifact,
     observations: observationArtifact,
     actCoverage: actCoverageArtifact

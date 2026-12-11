@@ -143,6 +143,7 @@ export function compareRuns({ previous = null, current }) {
       previous: null,
       current: summarize(current),
       comparable: false,
+      comparability: assessComparability(previous, current),
       reason: "no previous correlation artifact",
       counts: null,
       changes: { persisting: [], changed: [], new: [], notObserved: [] },
@@ -209,6 +210,7 @@ export function compareRuns({ previous = null, current }) {
     previous: summarize(previous),
     current: summarize(current),
     comparable: true,
+    comparability: assessComparability(previous, current),
     comparisonId: correlationDigest(
       JSON.stringify([
         HISTORY_COMPARISON_VERSION,
@@ -265,6 +267,179 @@ export function compareRuns({ previous = null, current }) {
       }))
     },
     attribution: metadataDifferences
+  };
+}
+
+const CONDITION_FIELDS = Object.freeze(["browser", "viewport", "colorScheme", "operatingSystem", "userPreferences", "interactionProcedure"]);
+
+/**
+ * Decide whether two correlation artifacts are sufficiently comparable and
+ * name every condition that changed. A condition change is a confounder, not
+ * an explanation of a finding-count difference.
+ */
+export function assessComparability(previous, current, {
+  previousReference = null,
+  currentReference = null,
+  previousScannerIntegration = null,
+  currentScannerIntegration = null
+} = {}) {
+  if (!previous) {
+    return {
+      status: "no-previous-evidence",
+      comparable: false,
+      confounders: [],
+      reasons: ["no previous correlation artifact"]
+    };
+  }
+
+  const left = previous?.scan?.scanContext ?? null;
+  const right = current?.scan?.scanContext ?? null;
+  const confounders = [];
+  const reasons = [];
+
+  if (!left || !right) {
+    reasons.push("one execution has no recorded scan context");
+  } else {
+    for (const field of CONDITION_FIELDS) {
+      const previousValue = left[field] ?? null;
+      const currentValue = right[field] ?? null;
+      if (previousValue === null || currentValue === null) {
+        reasons.push(`${field} is not recorded in both executions`);
+      } else if (JSON.stringify(previousValue) !== JSON.stringify(currentValue)) {
+        confounders.push({ kind: "execution-condition-change", field, previous: previousValue, current: currentValue });
+      }
+    }
+  }
+
+  const previousEngines = previous?.scan?.engineVersions ?? null;
+  const currentEngines = current?.scan?.engineVersions ?? null;
+  if (previousEngines && currentEngines) {
+    for (const engine of new Set([...Object.keys(previousEngines), ...Object.keys(currentEngines)])) {
+      if (previousEngines[engine] !== currentEngines[engine]) {
+        confounders.push({
+          kind: "engine-version-change",
+          field: engine,
+          previous: previousEngines[engine] ?? null,
+          current: currentEngines[engine] ?? null
+        });
+      }
+    }
+  } else {
+    reasons.push("engine versions are not recorded in both executions");
+  }
+
+  if (previousReference?.datasetDigest && currentReference?.datasetDigest &&
+      previousReference.datasetDigest !== currentReference.datasetDigest) {
+    confounders.push({
+      kind: "fixture-expectation-change",
+      field: "reference-dataset",
+      previous: previousReference.datasetDigest,
+      current: currentReference.datasetDigest
+    });
+  }
+  if (previousReference?.reviewDigest && currentReference?.reviewDigest &&
+      previousReference.reviewDigest !== currentReference.reviewDigest) {
+    confounders.push({
+      kind: "reference-review-change",
+      field: "reference-review",
+      previous: previousReference.reviewDigest,
+      current: currentReference.reviewDigest
+    });
+  }
+  if (previousScannerIntegration && currentScannerIntegration &&
+      previousScannerIntegration !== currentScannerIntegration) {
+    confounders.push({
+      kind: "scanner-integration-change",
+      field: "scanner-integration",
+      previous: previousScannerIntegration,
+      current: currentScannerIntegration
+    });
+  }
+
+  const status = confounders.length > 0
+    ? "comparable-with-confounders"
+    : reasons.length > 0
+      ? "comparable-with-unknown-conditions"
+      : "comparable";
+
+  return {
+    status,
+    comparable: true,
+    confounders,
+    reasons
+  };
+}
+
+/**
+ * Name a longitudinal change without implying that a difference in volume is
+ * an improvement, a regression or a fix.
+ *
+ * @param {object} input
+ * @returns {string}
+ */
+export function classifyLongitudinalChange({
+  change = "unknown",
+  attribution = [],
+  comparability = null,
+  reviewConclusion = null,
+  fixtureExpectationChanged = false,
+  mappingChanged = false,
+  scannerIntegrationChanged = false,
+  ruleCoverageChanged = false
+} = {}) {
+  if (comparability?.status === "incomparable") return "incomparable-results";
+  if (scannerIntegrationChanged) return "changed-scanner-integration";
+  if (fixtureExpectationChanged) return "changed-fixture-expectations";
+  if (mappingChanged) return "changed-rule-coverage";
+  if (ruleCoverageChanged) return "changed-rule-coverage";
+  if (change === "new") {
+    if (reviewConclusion === "confirmed-failure") return "confirmed-new-detection-capability";
+    if (reviewConclusion === "confirmed-false-positive") return "newly-observed-potential-false-positive";
+    return "newly-reported-finding";
+  }
+  if (change === "not-observed") {
+    if (reviewConclusion === "confirmed-false-positive") return "confirmed-false-positive-resolution";
+    if (reviewConclusion === "confirmed-failure") return "confirmed-detection-regression";
+    return "no-longer-reported";
+  }
+  if (change === "changed") {
+    const kinds = new Set(attribution.map((reason) => reason.kind));
+    if (kinds.has(ATTRIBUTIONS.executionConditions)) return "changed-applicability";
+    return "changed-evidence";
+  }
+  if (change === "persisting") return "detection-preserved";
+  return "unresolved-longitudinal-change";
+}
+
+/**
+ * Only make the stronger, evidence-supported narrative when every condition
+ * is satisfied. Otherwise use neutral language.
+ */
+export function buildLongitudinalNarrative(comparison, {
+  reviewedGenuineFailuresPreserved = false,
+  reviewedIncorrectFindingsResolved = false,
+  detectionRegression = false,
+  sourcePageChanged = false
+} = {}) {
+  const comparability = comparison?.comparability;
+  if (comparability?.status === "incomparable" || comparability?.status === "no-previous-evidence") {
+    return {
+      evidenceSupported: false,
+      narrative: "Finding volume changed between these executions. The cause has not been independently established."
+    };
+  }
+  if (reviewedIncorrectFindingsResolved && reviewedGenuineFailuresPreserved && !detectionRegression && !sourcePageChanged) {
+    return {
+      evidenceSupported: true,
+      narrative:
+        "The newer engine version reports fewer findings against the unchanged fixture collection. " +
+        "Reviewed evidence identifies several previously incorrect findings that are no longer reported. " +
+        "Detection of the reviewed genuine failures has been preserved."
+    };
+  }
+  return {
+    evidenceSupported: false,
+    narrative: "Finding volume changed between these executions. The cause has not been independently established."
   };
 }
 
@@ -334,6 +509,16 @@ export function renderHistoryMarkdown(comparison) {
   }
 
   const { counts } = comparison;
+  if (comparison.comparability) {
+    lines.push(`- Comparability: ${comparison.comparability.status}`);
+    for (const confounder of comparison.comparability.confounders ?? []) {
+      lines.push(`- Confounding change: ${confounder.kind} (${confounder.field})`);
+    }
+    for (const reason of comparison.comparability.reasons ?? []) {
+      lines.push(`- Condition uncertainty: ${reason}`);
+    }
+    lines.push("");
+  }
   lines.push(`- Previous correlated issues: ${counts.previousIssues}`);
   lines.push(`- Current correlated issues: ${counts.currentIssues}`);
   lines.push(`- Persisting: ${counts.persisting}`);
@@ -374,4 +559,45 @@ export function renderHistoryMarkdown(comparison) {
   }
 
   return lines.join("\n");
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+/**
+ * HTML fragment for the history comparison. It never turns a disappearance
+ * into a fix and names confounders before any change narrative.
+ */
+export function renderHistoryHtml(comparison) {
+  if (!comparison) return "";
+  if (!comparison.comparable) {
+    return `<div class="history-comparison"><h3>Comparison with the previous run</h3><p>No comparison was made: ${escapeHtml(comparison.reason)}.</p></div>`;
+  }
+  const counts = comparison.counts;
+  const confounders = (comparison.comparability?.confounders ?? [])
+    .map((entry) => `<li>${escapeHtml(entry.kind)} (${escapeHtml(entry.field)}): ${escapeHtml(entry.previous)} → ${escapeHtml(entry.current)}</li>`)
+    .join("");
+  const uncertainties = (comparison.comparability?.reasons ?? [])
+    .map((reason) => `<li>${escapeHtml(reason)}</li>`)
+    .join("");
+  return `<div class="history-comparison">
+    <h3>Comparison with the previous run</h3>
+    <p>Finding volume changed between these executions. A change in finding volume does not establish that accessibility has improved or deteriorated. The cause has not been independently established.</p>
+    <dl class="scan-summary">
+      <div><dt>Persisting</dt><dd>${counts.persisting}</dd></div>
+      <div><dt>Changed evidence</dt><dd>${counts.changed}</dd></div>
+      <div><dt>Newly observed</dt><dd>${counts.new}</dd></div>
+      <div><dt>Not observed</dt><dd>${counts.notObserved}</dd></div>
+    </dl>
+    <p><strong>Comparability:</strong> ${escapeHtml(comparison.comparability?.status ?? "unknown")}.</p>
+    ${confounders ? `<p>Changed conditions:</p><ul>${confounders}</ul>` : ""}
+    ${uncertainties ? `<p>Condition uncertainty:</p><ul>${uncertainties}</ul>` : ""}
+    <p>Not observed is not the same as fixed. The page, engine, rules, mapping, configuration or execution environment may have changed. <a href="#changes">Review the change details</a>.</p>
+  </div>`;
 }

@@ -100,7 +100,7 @@ export function validateFixtureManifest (manifest, siteRoot) {
     ids.add(entry.id)
 
     if (!/^[a-z0-9]{6}$/.test(entry?.act?.ruleId || '')) errors.push(`${where}: invalid ACT rule id`)
-    if (!['passed', 'failed', 'inapplicable', null].includes(entry?.expected)) {
+    if (!['passed', 'failed', 'inapplicable', 'context-dependent', 'unresolved', null].includes(entry?.expected)) {
       errors.push(`${where}: invalid expected outcome`)
     }
     if (!['unreviewed', 'reviewed', 'disputed'].includes(entry?.review)) {

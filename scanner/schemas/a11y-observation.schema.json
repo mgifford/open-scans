@@ -283,6 +283,60 @@
             },
             "ruleId": {
               "type": "string"
+            },
+            "originalRuleId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "originalOutcome": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "originalSeverity": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "originalMessage": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "documentationUrl": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "standardsReferences": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "confidence": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "nativeClassification": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "engineConfiguration": {
+              "type": [
+                "object",
+                "null"
+              ]
             }
           }
         },
@@ -293,7 +347,8 @@
             "passed",
             "cantTell",
             "inapplicable",
-            "untested"
+            "untested",
+            "advisory"
           ]
         },
         "nativeOutcome": {
@@ -519,6 +574,36 @@
                 "unmapped",
                 "inferred"
               ]
+            },
+            "actRuleIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "verifiedActRuleIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "candidateActRuleIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "versionAligned": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "provenance": {
+              "type": [
+                "object",
+                "null"
+              ]
             }
           }
         },
@@ -624,6 +709,88 @@
               ]
             }
           }
+        },
+        "normalizedOutcome": {
+          "type": "string",
+          "enum": [
+            "reported-failure",
+            "advisory",
+            "needs-review"
+          ]
+        },
+        "normalizedClassification": {
+          "type": "string",
+          "enum": [
+            "reported-failure",
+            "advisory",
+            "needs-review"
+          ]
+        },
+        "fingerprints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "legacy": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "occurrence": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "displayId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "pattern": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "displayId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "firstSeenAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastSeenAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "interactionState": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       }
     }

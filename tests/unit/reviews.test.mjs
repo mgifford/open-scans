@@ -134,3 +134,34 @@ test("a later decision supersedes an earlier one for the same target", () => {
 test("invalid documents throw instead of producing a partial status", () => {
   assert.throws(() => applyReviews(correlation, documentWith([decision({ rationale: "short" })])), /Invalid review decisions/);
 });
+
+test("reviewed conclusions are mapped without promoting correlation decisions", () => {
+  const status = applyReviews(
+    correlation,
+    documentWith([
+      decision({ reviewId: "RV-FP", decision: "confirmed-false-positive", target: { kind: "correlated-issue", id: "issue-image" } }),
+      decision({ reviewId: "RV-SAME", decision: "confirmed-equivalent", target: { kind: "correlated-issue", id: "issue-title" } })
+    ])
+  );
+  assert.equal(status.summary.byConclusion["confirmed-false-positive"], 1);
+  assert.equal(status.statuses.find((entry) => entry.reviewId === "RV-FP").reviewedConclusion, "confirmed-false-positive");
+  assert.equal(status.statuses.find((entry) => entry.reviewId === "RV-SAME").reviewedConclusion, null);
+});
+
+test("new reviewed-conclusion vocabulary validates", () => {
+  for (const value of [
+    "confirmed-failure",
+    "confirmed-false-positive",
+    "confirmed-false-negative",
+    "appropriate-non-reporting",
+    "valid-advisory",
+    "incorrect-reference-expectation",
+    "incorrect-act-mapping",
+    "incorrect-wcag-mapping",
+    "scanner-integration-problem",
+    "documented-reporting-policy-difference",
+    "unresolved-interpretation"
+  ]) {
+    assert.equal(validateReviewDecisions(documentWith([decision({ decision: value })])).ok, true, value);
+  }
+});

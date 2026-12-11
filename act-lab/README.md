@@ -4,6 +4,12 @@ This is a dedicated weekly workflow, not an issue-driven scan. It has no issue
 title syntax and always runs every operational engine; do not use `SCAN:` or a
 timed issue prefix to request it.
 
+`index.html` is a static, accessible outcome report generated from
+`latest.json` by `npm run build:act-lab-report`. The matrix treats expected
+passes and expected inapplicable cases as evidence, not as footnotes to failed
+cases. It never collapses unsupported, not executed, execution error, explicit
+pass and non-reporting into a single percentage.
+
 `state.json` is the cohort of the last successful weekly comparison. The
 weekly workflow compares it with a freshly computed cohort and skips the scan
 when every component is unchanged.
@@ -29,8 +35,9 @@ A missing finding is never converted into `passed`. Engine upgrades are not
 applied automatically: a new engine version changes the cohort, triggers a
 fresh comparison, and is reviewed separately.
 
-This directory is deliberately outside `reports/` so that committing weekly
-state does not trigger the Pages deployment or the Pages accessibility scan.
+This directory is deliberately outside `reports/` so its JSON evidence is not
+subject to the report JSON exclusion. `index.html` is a small published page;
+only changes to that file trigger the Pages deployment, not the raw JSON.
 
 ## Keeping engines and rules current
 
@@ -111,12 +118,56 @@ unreviewed hypotheses until a human records their evidence.
   separately from ACT outcomes. Engine-specific findings are useful evidence,
   but they are not ACT outcomes and must not be counted as rule coverage.
 
+## Outcome matrix
+
+`scanner/act-lab/outcome-matrix.mjs` derives one cell per fixture and engine.
+Each cell records one or more of:
+
+- expected failed, observed failure;
+- expected passed, observed failure;
+- expected inapplicable, observed failure;
+- expected failed, not reported;
+- explicit pass (page-level, not target-attributed);
+- consistent non-reporting (not a pass);
+- unsupported;
+- not executed;
+- execution error;
+- target not reached;
+- mapping review required;
+- unmapped;
+- needs review.
+
+An engine-declared implementation, an independently established mapping and a
+candidate mapping are separate. A candidate mapping cannot establish ACT
+implementation. A discrepancy is not automatically an engine defect: it may
+originate in the rule mapping, applicability, fixture implementation, engine
+configuration, scanner integration, reporting policy, standards interpretation
+or the engine implementation.
+
 ## Engine execution is part of the evidence
 
 A null ACT outcome is only meaningful when the engine actually ran. Each
 observation records `execution` (`executed`, `notRun`, `unsupported`, `error`)
 and the workflow refuses to update `state.json` when an engine did not run or
 errored. A later run retries the same cohort.
+
+A run with no resolved fixture targets is labelled `insufficient-evidence`, not
+`complete`, and does not become the baseline. Missing target evidence is not an
+ACT outcome.
+
+The committed 2026-12-11 `latest*.json` files were produced before this rule.
+Their existing evidence was re-labelled `insufficient-evidence` without changing
+any result or count, because `targetStatuses.resolved` is zero. The cohort state
+was not advanced.
+
+## Reference expectations
+
+The published Goose fixture manifest currently uses `act-lab-fixture/2`.
+`expected` accepts `passed`, `failed`, `inapplicable`, `context-dependent`,
+`unresolved` and `null`. An unreviewed expectation is a hypothesis. For ACT
+reporting, the expected and observed dimensions remain separate. The separate
+Goose defect registry is consumed by `scanner/goose-reference.mjs`, not by this
+workflow, because it describes broader application-level observations.
 
 This matters because a multi-engine scan can silently lose an engine: for
 example, a random browser that was not installed makes the Playwright-based

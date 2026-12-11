@@ -432,3 +432,28 @@ test("the on-disk manifest keeps the canonical audit id", () => {
     assert.equal(raw.auditId, "issue-401-2026-11-22T00:00:00.000Z");
   });
 });
+
+test("finalize records engine coverage and installed versions", () => {
+  withStore((store) => {
+    const created = store.createIfAbsent(sampleManifest()).manifest;
+    store.reserve(created.auditId, {
+      attemptId: "attempt-1",
+      workerId: "run-1",
+      now: new Date("2026-11-22T00:20:00Z")
+    });
+    const finalized = store.finalize(created.auditId, {
+      attemptId: "attempt-1",
+      plannedEvaluations: 1,
+      completedEvaluations: 1,
+      published: true,
+      engineCoverage: {
+        axe: { planned: 1, completed: 1, retryPending: 0, terminalFailures: 0, excluded: 0 },
+        sa11y: { planned: 1, completed: 1, retryPending: 0, terminalFailures: 0, excluded: 0 }
+      },
+      engineVersions: { axe: "4.14.0", sa11y: "5.1.0" },
+      now: new Date("2026-11-22T00:50:00Z")
+    });
+    assert.deepEqual(finalized.engineVersions, { axe: "4.14.0", sa11y: "5.1.0" });
+    assert.equal(finalized.engineCoverage.sa11y.completed, 1);
+  });
+});

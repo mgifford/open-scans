@@ -186,3 +186,58 @@ test("a family rename keeps continuity when the ACT rule is unchanged", () => {
   assert.equal(comparison.counts.notObserved, 0, "a renamed family must not look resolved");
   assert.equal(comparison.counts.changed, 1);
 });
+
+test("comparability names changed execution conditions instead of inferring a cause", () => {
+  const previous = artifact({ issues: [], scanContext: { browser: "chromium", viewport: { width: 1280, height: 800 }, colorScheme: "light" } });
+  const current = artifact({ issues: [], scanContext: { browser: "firefox", viewport: { width: 390, height: 844 }, colorScheme: "dark" } });
+  const comparability = compareRuns({ previous, current }).comparability;
+  assert.equal(comparability.status, "comparable-with-confounders");
+  assert.ok(comparability.confounders.some((entry) => entry.field === "browser"));
+  assert.ok(comparability.confounders.some((entry) => entry.field === "viewport"));
+  assert.ok(comparability.confounders.some((entry) => entry.field === "colorScheme"));
+});
+
+test("longitudinal classification keeps resolution categories separate", async () => {
+  const { classifyLongitudinalChange, buildLongitudinalNarrative } = await import("../../scanner/history-compare.mjs");
+  assert.equal(classifyLongitudinalChange({ change: "not-observed", reviewConclusion: "confirmed-false-positive" }), "confirmed-false-positive-resolution");
+  assert.equal(classifyLongitudinalChange({ change: "not-observed", reviewConclusion: "confirmed-failure" }), "confirmed-detection-regression");
+  assert.equal(classifyLongitudinalChange({ change: "new", reviewConclusion: "confirmed-failure" }), "confirmed-new-detection-capability");
+  assert.equal(classifyLongitudinalChange({ change: "new", reviewConclusion: "confirmed-false-positive" }), "newly-observed-potential-false-positive");
+  assert.equal(classifyLongitudinalChange({ change: "new", fixtureExpectationChanged: true }), "changed-fixture-expectations");
+  assert.equal(classifyLongitudinalChange({ change: "new", mappingChanged: true }), "changed-rule-coverage");
+  assert.equal(classifyLongitudinalChange({ change: "new", scannerIntegrationChanged: true }), "changed-scanner-integration");
+  assert.equal(classifyLongitudinalChange({ collapse: true, comparability: { status: "incomparable" } }), "incomparable-results");
+
+  const neutral = buildLongitudinalNarrative({ comparability: { status: "comparable" } });
+  assert.equal(neutral.evidenceSupported, false);
+  assert.match(neutral.narrative, /cause has not been independently established/);
+
+  const supported = buildLongitudinalNarrative(
+    { comparability: { status: "comparable" } },
+    { reviewedGenuineFailuresPreserved: true, reviewedIncorrectFindingsResolved: true }
+  );
+  assert.equal(supported.evidenceSupported, true);
+  assert.match(supported.narrative, /previously incorrect findings/);
+});
+
+test("HTML history comparison names confounders and never says a disappearance is fixed", async () => {
+  const { renderHistoryHtml } = await import("../../scanner/history-compare.mjs");
+  const previous = artifact({
+    issues: [issue({ id: "gone" })],
+    engineVersions: { axe: "4.11.0" },
+    scanContext: { browser: "chromium", viewport: { width: 1280, height: 800 }, colorScheme: "light" }
+  });
+  const current = artifact({
+    issues: [],
+    engineVersions: { axe: "4.14.0" },
+    scanContext: { browser: "firefox", viewport: { width: 390, height: 844 }, colorScheme: "dark" }
+  });
+  const html = renderHistoryHtml(compareRuns({ previous, current }));
+  assert.match(html, /Comparison with the previous run/);
+  assert.match(html, /Finding volume changed/);
+  assert.match(html, /cause has not been independently established/);
+  assert.match(html, /Not observed is not the same as fixed/);
+  assert.match(html, /engine-version-change/);
+  assert.match(html, /execution-condition-change/);
+  assert.doesNotMatch(html, /has been fixed/i);
+});

@@ -146,6 +146,7 @@ jobs:
             act-lab/latest-desktop.json \
             act-lab/latest-tablet-portrait.json \
             act-lab/latest-mobile-portrait.json
+          node scanner/act-lab/render-report.mjs act-lab/latest.json act-lab/index.html
         env:
           FETCH_TIMEOUT_MS: "30000"
           PER_URL_TIMEOUT_MS: "120000"

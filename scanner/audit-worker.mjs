@@ -265,6 +265,13 @@ function finalize(args) {
 
   const coverage = collectCoverage(args.output, manifest);
   const reused = Number(meta?.reusedEvaluations ?? 0);
+  let engineVersions = null;
+  try {
+    const observations = JSON.parse(readFileSync(join(args.output, "observations.json"), "utf8"));
+    engineVersions = observations?.scan?.engineVersions ?? null;
+  } catch {
+    // Older or compact runs may not include observations.json.
+  }
 
   let checkpointRef = null;
   if (coverage.results.length > 0) {
@@ -309,6 +316,7 @@ function finalize(args) {
     expectedRevision: revision,
     clearCheckpoint: completeAndPublished,
     engineCoverage: buildEngineCoverage(coverage.results, manifest.configuration?.engines ?? []),
+    engineVersions,
     plannedEvaluations: coverage.planned,
     completedEvaluations: coverage.completed,
     failedEvaluations: coverage.failed,

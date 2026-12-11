@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="site-preferences.js"></script>
   <noscript><style>.theme-preference { display: none !important; }</style></noscript>
-  <title>Open Scans - Free Automated Accessibility Scanning</title>
-  <meta name="description" content="Open Scans is a free, open-source tool that checks websites for accessibility issues using multiple scanning engines. Submit up to 500 URLs and get detailed WCAG 2.2 compliance reports.">
+  <title>Open Scans — accessibility evidence, not a compliance score</title>
+  <meta name="description" content="Open Scans is an open source accessibility evaluation and research project. It runs multiple testing engines, preserves evidence and investigates false positives, ACT alignment and changes over time. It does not establish WCAG conformance.">
 
 
 <!-- Project visual identity -->
@@ -23,7 +23,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mgifford.github.io/open-scans/">
   <meta property="og:title" content="Open Scans - Free Automated Accessibility Scanning">
-  <meta property="og:description" content="Open Scans is a free, open-source tool that checks websites for accessibility issues using multiple scanning engines. Submit up to 500 URLs and get detailed WCAG 2.2 compliance reports.">
+  <meta property="og:description" content="Open Scans runs multiple accessibility testing engines and preserves evidence. More findings do not necessarily mean better testing. Open Scans does not establish WCAG conformance.">
 <meta property="og:image" content="https://mgifford.github.io/open-scans/brand/social.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -657,6 +657,12 @@
       outline-offset: 2px;
     }
 
+    .intro-note {
+      border-left: 4px solid var(--color-primary);
+      background: var(--color-surface);
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+    }
     .share-section {
       margin-top: 1rem;
     }
@@ -696,6 +702,7 @@
           <a href="index.html">Submit URLs</a>
           <a href="reports.html">View Reports</a>
           <a href="trends.html">Trends</a>
+          <a href="methodology.html">Methodology</a>
         </nav>
         <div class="theme-preference">
           <label for="theme-select">Theme</label>
@@ -715,7 +722,8 @@
       <!-- ── Project intro ──────────────────────────────────────────── -->
       <section class="intro-section" aria-labelledby="intro-heading">
         <h1 id="intro-heading">Open Scans</h1>
-        <p>A free, open-source tool that automatically checks websites for accessibility issues using multiple WCAG 2.2 scanning engines. No sign-up required.</p>
+        <p>An open source accessibility evaluation and research project. Run multiple testing engines against public URLs and inspect reproducible evidence. Open Scans does not establish WCAG conformance, and more reported findings do not necessarily mean better testing.</p>
+        <p class="intro-note"><strong>WCAG 2.2 Level AA is the primary target.</strong> Automatic findings are potential barriers that need interpretation and, where necessary, human review. <a href="methodology.html">Read the methodology and its limitations</a>.</p>
 
         <div class="how-it-works" role="list" aria-label="How it works">
           <div class="how-step" role="listitem">
@@ -726,7 +734,7 @@
           <div class="how-step" role="listitem">
             <span class="step-num" aria-hidden="true">2</span>
             <strong>CI scans</strong>
-            GitHub Actions runs axe, ALFA, Equal Access, and AccessLint on every URL.
+            GitHub Actions runs the selected accessibility engines on every URL and records execution and version evidence.
           </div>
           <div class="how-step" role="listitem">
             <span class="step-num" aria-hidden="true">3</span>
@@ -743,6 +751,7 @@
         <nav class="intro-links" aria-label="View results">
           <a href="reports.html" class="btn-link">📄 View all reports</a>
           <a href="trends.html" class="btn-link">📊 View trends</a>
+          <a href="methodology.html" class="btn-link">📋 Methodology</a>
           <a href="https://github.com/mgifford/open-scans" class="btn-link" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
         </nav>
       </section>
@@ -851,7 +860,7 @@
     </main>
 
     <footer>
-      <a href="https://github.com/mgifford/open-scans">Join our GitHub Community</a>
+      <p><a href="methodology.html">Methodology</a> · <a href="reports.html">Reports</a> · <a href="https://github.com/mgifford/open-scans">Join our GitHub Community</a></p>
       <div class="share-section">
         <a
           href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmgifford.github.io%2Fopen-scans%2F"

@@ -507,10 +507,41 @@ evidence resolves without rerunning a browser.
 
 | P6 | Manual review format, unresolved-match UX | P4 |
 
+## 5b. Evidence dimensions and false-positive reporting
+
+`scanner/evidence-model.mjs` names four separate dimensions: reference
+expectation, execution status, observed outcome and reviewed conclusion. It does
+not replace the observation or correlation schemas; it adds a shared vocabulary,
+a comparison classifier, transparent report counts and the illustrative
+cost/summary data used by the public methodology page.
+
+`scanner/observations.mjs` now preserves the engine's original rule id, outcome,
+severity, message, documentation URL, standards references, confidence, native
+classification, configuration and mapping provenance alongside the normalized
+classification. Advisory observations are not normalized into violations, and a
+review request remains `needs-review`.
+
+`scanner/report-evidence.mjs` renders the evidence summary, the "More findings do
+not necessarily mean better testing" section and accessible, clearly labelled
+hypothetical charts. The charts and the investigation-cost calculator are on
+<https://mgifford.github.io/open-scans/methodology.html>, not in every ordinary
+report.
+
+`scanner/false-positive-history.mjs` is a longitudinal view over reviewed
+incorrect findings. It distinguishes an upstream engine correction, an Open Scans
+integration correction, a mapping correction, a fixture-expectation correction, a
+reporting-policy change and an unresolved discrepancy. It does not call every
+closed discrepancy an engine bug fix.
+
 ## 6. Boundaries
 
 - Record a Goose owns fixtures and expectations; Open Scans consumes
-  `lab/fixtures.json` as external data and hardcodes nothing about it.
+  `lab/fixtures.json` as external data and hardcodes nothing about it. The
+  separate defect registry is consumed offline by `scanner/goose-reference.mjs`.
 - No AI decides equivalence. Correlation must be deterministic and traceable.
 - QualWeb stays disabled until a security review.
 - Counts are never collapsed into an accessibility score.
+- A difference in finding volume is not a ranking and does not establish a
+  cause.
+- Unsupported, not executed, explicit pass and non-reporting are not
+  interchangeable.

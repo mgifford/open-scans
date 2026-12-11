@@ -342,6 +342,7 @@ export function createAuditStore(root) {
     checkpointRef = null,
     clearCheckpoint = false,
     engineCoverage = null,
+    engineVersions = null,
     expectedRevision = null,
     now = new Date(),
     retryConfig = {}
@@ -383,6 +384,7 @@ export function createAuditStore(root) {
         publishedAt: published ? at.toISOString() : manifest.publication?.publishedAt ?? null
       };
       if (engineCoverage) manifest.engineCoverage = engineCoverage;
+      if (engineVersions) manifest.engineVersions = engineVersions;
       if (clearCheckpoint) manifest.checkpointRef = null;
       else if (checkpointRef) manifest.checkpointRef = checkpointRef;
       manifest.lease = null;

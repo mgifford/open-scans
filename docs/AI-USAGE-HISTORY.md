@@ -105,6 +105,25 @@ These records preserve the original model/tool names, reported activities, and d
 | Claude Code (claude-sonnet-5) | Versioned cross-project accessibility fingerprints and replacement of misleading resolved-issue terminology with `notObserved` semantics | July 2026 |
 | big-pickle (opencode) | Secret redaction in scan artifacts, regression tests, and GitHub push-protection safeguards | September 2026 |
 
+### December 2026: accessibility evidence, false positives and ACT alignment
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Evidence model | Four separate evidence dimensions, comparison classification, review-provenance validation and transparent report counts |
+| Report language | Purpose statement, automated-finding limitations, finding-volume explanation and methodology links |
+| Methodology page | False-positive and false-negative explanations, public test collection limitations, accessible hypothetical charts and an investigation-cost calculator |
+| Original claim preservation | Engine rule, outcome, severity, message, documentation, standards references, confidence, native classification and mapping provenance retained in observations |
+| ACT laboratory | Outcome matrix, expected inapplicable comparison, mapping provenance, explicit-pass/non-reporting separation and insufficient-evidence status |
+| Goose Sighting integration | Offline defect/fixture/review consumer, dataset digests, synthetic control contract and comparison CLI |
+| History and collaboration | Comparability confounders, change classification, false-positive resolution history, engine profiles and upstream workflow |
+| Verification | Unit tests, lint, Chromium/axe report validation, methodology/ACT page validation and no-JS checks |
+
+Limitations are recorded in the session handoff. No production scan or upstream
+issue submission was performed.
+
 ### November 2026: Accessibility comparison and reporting
 
 The following development was attributed to DeepSeek Harness (`deepseek-flash`).

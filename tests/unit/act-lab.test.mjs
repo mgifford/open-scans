@@ -349,3 +349,87 @@ test("merging viewports preserves per-target comparisons from every viewport", (
   assert.deepEqual(merged.targetStatuses, { resolved: 2, unresolved: 0, ambiguous: 0, unsupported: 0 });
   assert.equal(merged.pageLevelFindings, 3);
 });
+
+test("expected inapplicable is compared without turning silence into a pass", () => {
+  const prepared = {
+    siteRoot: SITE,
+    manifestUrl: `${SITE}lab/fixtures.json`,
+    cohort: { key: "cohort" },
+    cases: [{
+      id: "no-buttons",
+      url: fixtureUrl(SITE, "lab/applicability/no-buttons/"),
+      ruleId: "674b10",
+      expected: "inapplicable",
+      review: "unreviewed",
+      target: { scope: "light-dom", selector: "#target" }
+    }]
+  };
+  const summary = summarise(prepared, {
+    results: [{
+      submittedUrl: prepared.cases[0].url,
+      finalUrl: prepared.cases[0].url,
+      axe: { failures: [], passes: [], renderedHtml: '<html><body><div id="target"></div></body></html>' }
+    }]
+  });
+  assert.equal(summary.comparisons[0].status, "consistent-non-reporting");
+  assert.match(summary.comparisons[0].note, /not an explicit inapplicable verdict/);
+  const axe = summary.results.find((entry) => entry.engine === "axe");
+  assert.equal(axe.status, "notReported");
+  assert.equal(axe.mappingEvidence.status, "verified");
+});
+
+test("expected pass with an observed failure is an unexpected failure, not a confirmed engine defect", () => {
+  const prepared = {
+    siteRoot: SITE,
+    manifestUrl: `${SITE}lab/fixtures.json`,
+    cohort: { key: "cohort" },
+    cases: [{
+      id: "valid-role",
+      url: fixtureUrl(SITE, "lab/aria/role-valid/"),
+      ruleId: "674b10",
+      expected: "passed",
+      review: "reviewed",
+      target: { scope: "light-dom", selector: "#target" }
+    }]
+  };
+  const summary = summarise(prepared, {
+    results: [{
+      submittedUrl: prepared.cases[0].url,
+      finalUrl: prepared.cases[0].url,
+      axe: { failures: [{ rule: "aria-roles", selector: "#target" }], renderedHtml: '<html><body><button id="target" role="bogus">x</button></body></html>' }
+    }]
+  });
+  assert.equal(summary.comparisons[0].status, "unexpected-failure");
+  assert.match(summary.comparisons[0].note, /expects a pass/);
+});
+
+test("a scan with no resolved target is insufficient evidence, not complete", () => {
+  const prepared = {
+    siteRoot: SITE,
+    manifestUrl: `${SITE}lab/fixtures.json`,
+    cohort: { key: "cohort" },
+    cases: [{
+      id: "role-valid",
+      url: fixtureUrl(SITE, "lab/aria/role-valid/"),
+      ruleId: "674b10",
+      expected: "passed",
+      review: "unreviewed",
+      target: { scope: "light-dom", selector: "#target" }
+    }]
+  };
+  const summary = summarise(prepared, {
+    results: [{
+      submittedUrl: prepared.cases[0].url,
+      finalUrl: prepared.cases[0].url,
+      axe: { failures: [], renderedHtml: null }
+    }]
+  });
+  assert.equal(summary.status, "insufficient-evidence");
+  assert.match(summary.evidenceStatusReason, /No fixture target could be resolved/);
+});
+
+test("fixture validation accepts new evidence-model expectations", () => {
+  const entry = manifest();
+  entry.cases[0].expected = "context-dependent";
+  assert.deepEqual(validateFixtureManifest(entry, SITE), []);
+});
