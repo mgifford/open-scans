@@ -24,7 +24,7 @@ This module contains issue parsing, URL safety checks, and scan execution/report
 - `evidence-model.mjs` - Four separate evidence dimensions, comparison classification, transparent counts and the illustrative investigation-cost function.
 - `report-evidence.mjs` - Shared accessible evidence summary, finding-volume section, hypothetical SVG charts and the calculator UI.
 - `goose-reference.mjs` - Offline consumer of Record a Goose Sighting defect/fixture/review manifests with dataset digests and synthetic-control support.
-- `compare-reference.mjs` - CLI for offline reference-to-observation comparison; no network access.
+- `compare-reference.mjs` - CLI for offline reference-to-observation comparison; writes JSON plus optional accessible HTML/Markdown discrepancy reports; no network access.
 - `false-positive-history.mjs` - Longitudinal view of reviewed incorrect findings and their resolution categories.
 - `reflow-risk.mjs` - WCAG 1.4.10 reflow check (always runs; page-level indicator, not a rule engine).
 - `semantica11y-audit.mjs` - Semantic HTML/ARIA suggestions via `semantica11y` (always runs; reuses axe's rendered HTML, no extra browser launch).

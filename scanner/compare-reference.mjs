@@ -16,12 +16,19 @@
  *     [--reviews path/reviews.json] \
     [--evidence-reviews path/reviewed-observations.json] \
  *     [--controls path/synthetic-controls.json] \
- *     --out path/reference-comparison.json
+ *     --out path/reference-comparison.json \
+ *     [--html path/reference-comparison.html] \
+ *     [--markdown path/reference-comparison.md]
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 
-import { buildReferenceComparison, loadReferenceFiles } from "./goose-reference.mjs";
+import {
+  buildReferenceComparison,
+  loadReferenceFiles,
+  renderReferenceComparisonDocument,
+  renderReferenceComparisonMarkdown
+} from "./goose-reference.mjs";
 
 function parseArgs(argv) {
   const args = {};
@@ -38,7 +45,7 @@ function parseArgs(argv) {
 function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!args.observations || !args.defects || !args.out) {
-    console.error("Usage: node scanner/compare-reference.mjs --observations <json> --defects <json> --out <json> [--fixtures <json>] [--provenance <json>] [--reviews <json>] [--evidence-reviews <json>] [--controls <json>]");
+    console.error("Usage: node scanner/compare-reference.mjs --observations <json> --defects <json> --out <json> [--fixtures <json>] [--provenance <json>] [--reviews <json>] [--evidence-reviews <json>] [--controls <json>] [--html <html>] [--markdown <md>]");
     process.exit(2);
   }
 
@@ -65,6 +72,14 @@ function main() {
 
   mkdirSync(dirname(resolve(args.out)), { recursive: true });
   writeFileSync(resolve(args.out), JSON.stringify(comparison, null, 2) + "\n");
+  if (args.html) {
+    writeFileSync(resolve(args.html), renderReferenceComparisonDocument(comparison, {
+      title: args.title ?? "Record a Goose Sighting reference comparison"
+    }));
+  }
+  if (args.markdown) {
+    writeFileSync(resolve(args.markdown), renderReferenceComparisonMarkdown(comparison) + "\n");
+  }
 
   console.log(`Wrote ${args.out}`);
   console.log(`- reference expectations: ${comparison.summary.referenceExpectations}`);

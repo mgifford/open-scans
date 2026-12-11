@@ -87,8 +87,7 @@ schemas or tests.
 **Verified**
 
 - `npm run lint`: pass.
-- `npm test`: 1,448 pass / 1 skip / 0 fail across 1,394 test cases, exit 0
-  (duration 67.0 s). One earlier full run had a live `run-scan-output` network
+- `npm test`: 1,450 pass / 1 skip / 0 fail, exit 0 (duration 63.6 s). One earlier full run had a live `run-scan-output` network
   failure; the isolated test passed on rerun, and the final full run passed.
 - `node scripts/render-report-fixture.mjs` for issue #461 produced 2,098,024
   bytes in 86.1 ms.
@@ -101,10 +100,14 @@ schemas or tests.
   3.125 / 2,500 and JS update to 200 / 100 / 12.5 / 12,000.
 - Chromium/axe validation of `act-lab/index.html`: light/dark zero violations,
   320px reflow, no-JS matrix 37 rows, status `insufficient-evidence` visible.
+- Chromium/axe validation of a synthetic Goose reference report: light/dark zero
+  violations, 320px reflow, filter reduced 2 records to 1, no-JS kept both
+  records visible, confirmed and unreviewed states both present.
 - `npm run validate:display-preferences`: pass.
-- PR [#488](https://github.com/mgifford/open-scans/pull/488) CI: AccessLint
-  pass, Lint and unit tests pass (3m10s), bdd-acceptance pass (2m1s), on commit
-  `aaf7785b`; this handoff edit does not change code.
+- PR [#488](https://github.com/mgifford/open-scans/pull/488) CI passed before the
+  final reference-report commit: AccessLint pass, Lint and unit tests pass,
+  bdd-acceptance pass. The final code run is 1,450 pass / 1 skip / 0 fail; the
+  PR checks re-run after the last commit.
 - New tests cover classification, deduplication preservation, original claims,
   advisory/review outcomes, ACT matrix statuses, Goose manifests/fingerprints/
   reviews/interactions, historical confounders, false-positive resolution,

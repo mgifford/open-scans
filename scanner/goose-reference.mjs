@@ -681,3 +681,233 @@ export function loadReferenceFiles({
   });
   return data;
 }
+
+const STATUS_LABELS = Object.freeze({
+  "consistent-with-expectation": "Consistent with expectation",
+  "consistent-explicit-pass": "Consistent explicit pass",
+  "consistent-non-reporting": "Consistent non-reporting (not a pass)",
+  "suspected-false-positive": "Suspected false positive / applicability discrepancy",
+  "confirmed-false-positive": "Confirmed false positive",
+  "potential-missed-failure": "Potential missed failure",
+  "confirmed-false-negative": "Confirmed false negative",
+  "mapping-review-required": "Mapping review required",
+  "reference-review-required": "Reference review required",
+  "review-provenance-required": "Review provenance required",
+  "insufficient-execution-evidence": "Insufficient execution evidence",
+  "scope-review-required": "Scope review required",
+  advisory: "Advisory",
+  "needs-review": "Needs review",
+  "requires-investigation": "Requires investigation",
+  "unexpected-observation": "Unexpected observation"
+});
+
+function esc(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function optionList(values) {
+  return [...new Set(values.filter(Boolean))].sort()
+    .map((value) => `<option value="${esc(value)}">${esc(value)}</option>`)
+    .join("");
+}
+
+function comparisonCards(comparison) {
+  const cards = [];
+
+  for (const item of comparison.comparisons ?? []) {
+    const label = STATUS_LABELS[item.status] ?? item.status;
+    const confirmed = item.status === "confirmed-false-positive" || item.status === "confirmed-false-negative";
+    const requirement = item.expectation.requirement;
+    cards.push(`<article class="reference-comparison" data-engine="${esc(item.observation.engine?.name)}" data-act-rule="${esc(requirement.actRuleIds.join(" "))}" data-wcag="${esc(requirement.wcagCriteria.join(" "))}" data-review="${esc(item.reviewStatus)}" data-status="${esc(item.status)}" data-fixture="${esc(item.expectation.id)}" data-resolution="${esc(item.reviewedConclusion ?? "not-recorded")}">
+      <h3>${esc(item.expectation.title)} <span class="evidence-state ${confirmed ? "confirmed" : "unconfirmed"}">${esc(label)}</span></h3>
+      <dl>
+        <div><dt>Reference expectation</dt><dd>${esc(item.expectation.expected)} (${esc(item.expectation.reviewStatus)})</dd></div>
+        <div><dt>Relevant requirement</dt><dd>ACT ${esc(requirement.actRuleIds.join(", ") || "none")}; WCAG ${esc(requirement.wcagCriteria.join(", ") || "none")}</dd></div>
+        <div><dt>Engine observation</dt><dd>${esc(item.observation.engine?.label ?? item.observation.engine?.name)} ${esc(item.observation.outcome)}; rule <code>${esc(item.observation.engine?.ruleId)}</code></dd></div>
+        <div><dt>Original engine message</dt><dd>${esc(item.observation.message ?? "not recorded")}</dd></div>
+        <div><dt>Target</dt><dd><a href="${esc(item.observation.url)}">${esc(item.observation.url)}</a><br><code>${esc(item.observation.target?.nativeLocator ?? "no locator")}</code></dd></div>
+        <div><dt>Engine and mapping</dt><dd>${esc(item.observation.engine?.version ?? "unknown version")}; mapping ${esc(item.match.mappingStatus)} (${esc(item.match.kind)})</dd></div>
+        <div><dt>Fixture revision</dt><dd><code>${esc(item.fixtureRevision)}</code></dd></div>
+        <div><dt>Reference dataset</dt><dd><code>${esc(item.referenceDatasetDigest)}</code></dd></div>
+        <div><dt>Review status</dt><dd>${esc(item.reviewStatus)}${item.reviewEvidence?.rationale ? ` — ${esc(item.reviewEvidence.rationale)}` : ""}</dd></div>
+        <div><dt>Reproduction</dt><dd>${item.observation.rawEvidenceRef ? `<code>${esc(item.observation.rawEvidenceRef)}</code>` : "raw evidence pointer not recorded"}</dd></div>
+      </dl>
+      <p>${esc(item.interpretation)}</p>
+    </article>`);
+  }
+
+  for (const item of comparison.unmatchedObservations ?? []) {
+    cards.push(`<article class="reference-comparison" data-engine="${esc(item.engine?.name)}" data-act-rule="" data-wcag="" data-review="not-independently-reviewed" data-status="unexpected-observation" data-fixture="" data-resolution="not-recorded">
+      <h3>Unexpected observation <span class="evidence-state unconfirmed">Unexpected, not automatically a false positive</span></h3>
+      <dl>
+        <div><dt>Engine</dt><dd>${esc(item.engine?.label ?? item.engine?.name)} ${esc(item.engine?.version ?? "unknown version")}; rule <code>${esc(item.engine?.ruleId)}</code></dd></div>
+        <div><dt>Target</dt><dd><a href="${esc(item.url)}">${esc(item.url)}</a><br><code>${esc(item.target?.nativeLocator ?? "no locator")}</code></dd></div>
+        <div><dt>Message</dt><dd>${esc(item.message ?? "not recorded")}</dd></div>
+      </dl>
+      <p>${esc(item.interpretation)}</p>
+    </article>`);
+  }
+
+  for (const item of comparison.unobservedExpectations ?? []) {
+    cards.push(`<article class="reference-comparison" data-engine="" data-act-rule="${esc(item.requirement.actRuleIds.join(" "))}" data-wcag="${esc(item.requirement.wcagCriteria.join(" "))}" data-review="${esc(item.reviewStatus)}" data-status="not-observed" data-fixture="${esc(item.id)}" data-resolution="not-recorded">
+      <h3>Not observed <span class="evidence-state unconfirmed">Not a confirmed false negative</span></h3>
+      <dl>
+        <div><dt>Reference</dt><dd>${esc(item.id)}; expected ${esc(item.expected)}; review ${esc(item.reviewStatus)}</dd></div>
+        <div><dt>Requirement</dt><dd>ACT ${esc(item.requirement.actRuleIds.join(", ") || "none")}; WCAG ${esc(item.requirement.wcagCriteria.join(", ") || "none")}</dd></div>
+        <div><dt>Target URL</dt><dd><a href="${esc(item.url)}">${esc(item.url)}</a></dd></div>
+      </dl>
+      <p>${esc(item.interpretation)}</p>
+    </article>`);
+  }
+
+  return cards;
+}
+
+export function renderReferenceComparisonMarkdown(comparison) {
+  const lines = [
+    "## Potential incorrect findings and applicability discrepancies",
+    "",
+    comparison.note,
+    "",
+    `- Reference expectations: ${comparison.summary.referenceExpectations}`,
+    `- Matched observations: ${comparison.summary.matchedObservations}`,
+    `- Unmatched observations: ${comparison.summary.unmatchedObservations}`,
+    `- Unobserved expectations: ${comparison.summary.unobservedExpectations}`,
+    `- Suspected false positives: ${comparison.summary.suspectedFalsePositives}`,
+    `- Confirmed false positives: ${comparison.summary.confirmedFalsePositives}`,
+    ""
+  ];
+
+  if (comparison.summary.notIndependentlyReviewed) {
+    lines.push("**Not independently reviewed.** The number of confirmed false positives and false negatives is therefore unknown. An absence of confirmed false positives is not evidence that none exist.");
+    lines.push("");
+  }
+
+  for (const item of comparison.comparisons) {
+    lines.push(`### ${item.expectation.title} — ${STATUS_LABELS[item.status] ?? item.status}`);
+    lines.push("");
+    lines.push(`- Expectation: ${item.expectation.expected} (${item.expectation.reviewStatus})`);
+    lines.push(`- Requirement: ACT ${item.expectation.requirement.actRuleIds.join(", ") || "none"}; WCAG ${item.expectation.requirement.wcagCriteria.join(", ") || "none"}`);
+    lines.push(`- Engine: ${item.observation.engine?.name} ${item.observation.engine?.version ?? "unknown version"}; rule ${item.observation.engine?.ruleId}`);
+    lines.push(`- Target: ${item.observation.url} (${item.observation.target?.nativeLocator ?? "no locator"})`);
+    lines.push(`- Mapping: ${item.match.mappingStatus} (${item.match.kind})`);
+    lines.push(`- Fixture revision: ${item.fixtureRevision}`);
+    lines.push(`- Reproduce: ${item.observation.rawEvidenceRef ?? "raw evidence pointer not recorded"}`);
+    lines.push(`- Interpretation: ${item.interpretation}`);
+    lines.push("");
+  }
+  return lines.join("\n");
+}
+
+export function renderReferenceComparisonHtml(comparison) {
+  const cards = comparisonCards(comparison);
+  const engines = comparison.comparisons.map((item) => item.observation.engine?.name);
+  const actRules = comparison.comparisons.flatMap((item) => item.expectation.requirement.actRuleIds);
+  const wcag = comparison.comparisons.flatMap((item) => item.expectation.requirement.wcagCriteria);
+  const fixtures = comparison.comparisons.map((item) => item.expectation.id);
+  const statuses = [...new Set((comparison.comparisons ?? []).map((item) => item.status))];
+
+  return `<section id="reference-discrepancies" aria-labelledby="reference-discrepancies-heading">
+    <h2 id="reference-discrepancies-heading">Potential incorrect findings and applicability discrepancies</h2>
+    <p>${esc(comparison.note)}</p>
+    <p><strong>Reference dataset:</strong> ${esc(comparison.reference.registryVersion)} · <code>${esc(comparison.reference.datasetDigest)}</code>.
+    <strong>Control manifest:</strong> ${esc(comparison.reference.controlManifestStatus)}.</p>
+    ${comparison.summary.notIndependentlyReviewed ? `<p class="evidence-note" role="note"><strong>Not independently reviewed.</strong> The number of confirmed false positives and false negatives is unknown. An absence of confirmed false positives is not evidence that none exist.</p>` : ""}
+    <p>Reference expectations, execution, observations and reviewed conclusions are separate. An unmatched observation is not automatically a false positive. An unobserved expectation is not a confirmed false negative. A discrepancy is not automatically an engine defect.</p>
+    <form id="reference-filters" class="reference-filters">
+      <fieldset>
+        <legend>Filter discrepancies</legend>
+        <label for="reference-filter-engine">Engine</label>
+        <select id="reference-filter-engine"><option value="">All engines</option>${optionList(engines)}</select>
+        <label for="reference-filter-act">ACT rule</label>
+        <select id="reference-filter-act"><option value="">All ACT rules</option>${optionList(actRules)}</select>
+        <label for="reference-filter-wcag">WCAG criterion</label>
+        <select id="reference-filter-wcag"><option value="">All WCAG criteria</option>${optionList(wcag)}</select>
+        <label for="reference-filter-status">Discrepancy type</label>
+        <select id="reference-filter-status"><option value="">All types</option>${optionList(statuses)}</select>
+        <label for="reference-filter-fixture">Fixture</label>
+        <select id="reference-filter-fixture"><option value="">All fixtures</option>${optionList(fixtures)}</select>
+        <label for="reference-filter-review">Review status</label>
+        <select id="reference-filter-review"><option value="">All review states</option><option value="reviewed">Reviewed</option><option value="unreviewed">Unreviewed</option><option value="not-independently-reviewed">Not independently reviewed</option></select>
+        <label for="reference-filter-resolution">Resolution</label>
+        <select id="reference-filter-resolution"><option value="">All resolutions</option><option value="not-recorded">Not recorded</option><option value="confirmed-false-positive">Confirmed false positive</option><option value="confirmed-false-negative">Confirmed false negative</option><option value="unresolved-interpretation">Unresolved interpretation</option></select>
+        <p id="reference-filter-count" class="data-note" role="status" aria-live="polite">Showing all ${cards.length} records.</p>
+      </fieldset>
+    </form>
+    <div id="reference-results">${cards.join("\n")}</div>
+    <p class="data-note">Filters are enhancements. Every record remains visible without JavaScript.</p>
+    <script>
+      (function () {
+        document.documentElement.classList.add('js');
+        var form = document.getElementById('reference-filters');
+        var results = document.getElementById('reference-results');
+        if (!form || !results) return;
+        var controls = ['engine','act','wcag','status','fixture','review','resolution'];
+        function apply() {
+          var shown = 0;
+          results.querySelectorAll('.reference-comparison').forEach(function (card) {
+            var ok = true;
+            controls.forEach(function (name) {
+              var value = document.getElementById('reference-filter-' + name).value;
+              if (!value) return;
+              var attribute = { engine: 'data-engine', act: 'data-act-rule', wcag: 'data-wcag', status: 'data-status', fixture: 'data-fixture', review: 'data-review', resolution: 'data-resolution' }[name];
+              if (name === 'act' || name === 'wcag') {
+                if (!(card.getAttribute(attribute) || '').split(/\\s+/).includes(value)) ok = false;
+              } else if (card.getAttribute(attribute) !== value) ok = false;
+            });
+            card.hidden = !ok;
+            if (ok) shown += 1;
+          });
+          document.getElementById('reference-filter-count').textContent = 'Showing ' + shown + ' of ' + results.querySelectorAll('.reference-comparison').length + ' records.';
+        }
+        controls.forEach(function (name) { document.getElementById('reference-filter-' + name).addEventListener('change', apply); });
+      }());
+    </script>
+  </section>`;
+}
+
+export function renderReferenceComparisonDocument(comparison, { title = "Reference comparison" } = {}) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${esc(title)} — Open Scans</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#f6f8fa; --surface:#fff; --text:#24292f; --muted:#57606a; --border:#d0d7de; --link:#0550ae; --accent:#0969da; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --surface:#161b22; --text:#e6edf3; --muted:#8b949e; --border:#30363d; --link:#79c0ff; --accent:#58a6ff; } }
+    @media (prefers-contrast: custom) { :root { --bg:Canvas; --surface:Canvas; --text:CanvasText; --muted:CanvasText; --border:CanvasText; --link:LinkText; --accent:LinkText; } }
+    * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--text); font:1rem/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+    main { max-width:72rem; margin:0 auto; padding:1.25rem; background:var(--surface); border:1px solid var(--border); }
+    a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+    .skip-link { position:absolute; left:-9999px; top:0; background:var(--surface); color:var(--text); padding:0.75rem; z-index:10; }
+    .skip-link:focus { left:0.75rem; top:0.75rem; outline:3px solid var(--accent); }
+    h1,h2,h3 { line-height:1.25; } h1 { font-size:clamp(1.6rem,4vw,2.2rem); }
+    .reference-filters fieldset { display:grid; grid-template-columns:repeat(auto-fit,minmax(12rem,1fr)); gap:0.75rem; border:1px solid var(--border); padding:1rem; }
+    .reference-filters label { display:block; font-weight:600; } .reference-filters select { width:100%; min-height:44px; padding:0.35rem; background:var(--surface); color:var(--text); border:1px solid var(--border); }
+    .reference-comparison { border:1px solid var(--border); padding:1rem; margin:1rem 0; }
+    .evidence-state { display:inline-block; border:1px solid currentColor; border-radius:3px; padding:0.05rem 0.4rem; font-size:0.85rem; }
+    .evidence-state.confirmed { border-left-width:5px; } .evidence-state.unconfirmed { border-style:dashed; }
+    dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); gap:0.75rem; }
+    dt { font-weight:700; font-size:0.85rem; } dd { margin:0; overflow-wrap:anywhere; }
+    code { overflow-wrap:anywhere; } .data-note { color:var(--muted); }
+    @media (max-width:40rem) { main { border-left:0; border-right:0; padding:0.75rem; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content">
+    <p><a href="https://mgifford.github.io/open-scans/">Open Scans</a> / reference comparison</p>
+    <h1>${esc(title)}</h1>
+    <p>This page is generated from a local reference dataset and a captured observation artifact. It does not run a scan or fetch the answer key during evaluation.</p>
+    ${renderReferenceComparisonHtml(comparison)}
+    <p><a href="https://mgifford.github.io/open-scans/methodology.html">Read the methodology</a>.</p>
+  </main>
+</body>
+</html>`;
+}

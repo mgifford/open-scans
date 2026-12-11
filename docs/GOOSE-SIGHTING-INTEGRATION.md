@@ -129,8 +129,20 @@ node scanner/compare-reference.mjs \
   --fixtures /path/to/fixtures.json \
   --provenance /path/to/provenance.json \
   --reviews /path/to/reviews/index.json \
-  --out report/reference-comparison.json
+  --out report/reference-comparison.json \
+  --html report/reference-comparison.html \
+  --markdown report/reference-comparison.md
 ```
+
+The HTML report is a dedicated **Potential incorrect findings and applicability
+discrepancies** view. It shows reference expectation, requirement, engine
+observation, original message, target and locator, engine version, fixture
+revision, dataset digest, review status and reproduction pointer. It distinguishes
+suspected and confirmed false positives semantically and visually, supports
+filtering by engine, ACT rule, WCAG criterion, discrepancy type, fixture, review
+status and resolution, and keeps every record visible without JavaScript. If no
+independent review exists, the page says so; it does not present zero confirmed
+false positives as validation.
 
 `--controls` accepts the synthetic control fixture and is for tests or a future
 approved upstream contract. `--evidence-reviews` accepts a JSON document with a

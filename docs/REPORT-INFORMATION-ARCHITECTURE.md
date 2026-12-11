@@ -589,10 +589,10 @@ zero violations (2 incomplete contrast checks in each mode), 320px
 This is Chromium + axe verification. It is not screen-reader, Firefox or WebKit
 verification.
 
-The new methodology page and ACT outcome page were also checked in Chromium:
-light/dark axe zero violations, 320px reflow, forced-colours emulation, no-JS
-matrix and no-JS calculator fallback. Those checks are recorded in
-`docs/AI-SESSION-HANDOFF.md`.
+The new methodology page, ACT outcome page and synthetic Goose reference report
+were also checked in Chromium: light/dark axe zero violations, 320px reflow,
+forced-colours emulation, no-JS matrix/calculator and no-JS discrepancy records.
+Those checks are recorded in `docs/AI-SESSION-HANDOFF.md`.
 
 ### Historical-report caveat
 

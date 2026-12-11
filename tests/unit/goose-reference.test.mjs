@@ -312,3 +312,78 @@ test("a short display id is not accepted as a full reference fingerprint", () =>
     /Reference data is not usable/
   );
 });
+
+test("the discrepancy report distinguishes suspected, confirmed and unreviewed states with filters", async () => {
+  const {
+    renderReferenceComparisonDocument,
+    renderReferenceComparisonHtml,
+    renderReferenceComparisonMarkdown
+  } = await import("../../scanner/goose-reference.mjs");
+  const controlManifest = {
+    schemaVersion: SYNTHETIC_CONTROL_SCHEMA_VERSION,
+    controls: [{
+      id: "named-button-control",
+      title: "Button with an accessible name",
+      urlPath: "lab/button/",
+      target: { selector: "#test-target" },
+      requirement: { type: "act", id: "97a4e1" },
+      expected: "passed",
+      reviewStatus: "reviewed"
+    }]
+  };
+  const base = manifest();
+  base.defects[0].url = "lab/unrelated/";
+  const data = loadReferenceData({ defectManifest: base, siteRoot: SITE, controlManifest });
+  const comparison = buildReferenceComparison({
+    reference: data.reference,
+    expectations: data.expectations,
+    observationsArtifact: artifact()
+  });
+  const html = renderReferenceComparisonHtml(comparison);
+  assert.match(html, /Potential incorrect findings and applicability discrepancies/);
+  assert.match(html, /id="reference-filter-engine"/);
+  assert.match(html, /id="reference-filter-act"/);
+  assert.match(html, /id="reference-filter-wcag"/);
+  assert.match(html, /id="reference-filter-review"/);
+  assert.match(html, /id="reference-filter-status"/);
+  assert.match(html, /id="reference-filter-fixture"/);
+  assert.match(html, /id="reference-filter-resolution"/);
+  assert.match(html, /Suspected false positive/);
+  assert.match(html, /Not independently reviewed/);
+  assert.doesNotMatch(html, /Confirmed false positives<\/dt><dd>0/);
+  const doc = renderReferenceComparisonDocument(comparison);
+  assert.match(doc, /<main id="main-content">/);
+  assert.match(doc, /href="#main-content"/);
+  const markdown = renderReferenceComparisonMarkdown(comparison);
+  assert.match(markdown, /## Potential incorrect findings and applicability discrepancies/);
+  assert.match(markdown, /Not independently reviewed/);
+});
+
+test("confirmed false positives are visually and semantically distinct in the discrepancy report", async () => {
+  const { renderReferenceComparisonHtml } = await import("../../scanner/goose-reference.mjs");
+  const controlManifest = {
+    schemaVersion: SYNTHETIC_CONTROL_SCHEMA_VERSION,
+    controls: [{
+      id: "named-button-control",
+      urlPath: "lab/button/",
+      target: { selector: "#test-target" },
+      requirement: { type: "act", id: "97a4e1" },
+      expected: "passed",
+      reviewStatus: "reviewed"
+    }]
+  };
+  const base = manifest();
+  base.defects[0].url = "lab/unrelated/";
+  const data = loadReferenceData({ defectManifest: base, siteRoot: SITE, controlManifest });
+  const comparison = buildReferenceComparison({
+    reference: data.reference,
+    expectations: data.expectations,
+    observationsArtifact: artifact(),
+    reviews: [reviewedReview()]
+  });
+  const html = renderReferenceComparisonHtml(comparison);
+  assert.match(html, /Confirmed false positive/);
+  assert.match(html, /class="evidence-state confirmed"/);
+  assert.match(html, /data-status="confirmed-false-positive"/);
+  assert.doesNotMatch(html, /class="evidence-state unconfirmed">Confirmed false positive/);
+});
