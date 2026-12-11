@@ -74,7 +74,8 @@ consider them.
 
 ### 2026-12-11 (wrap-up protocol: explicit no-op exit)
 
-- **Branch:** `wrap-up/2026-12-11` (draft PR, docs only). Checkpoint commit
+- **Branch:** `wrap-up/2026-12-11` (draft PR
+  [#499](https://github.com/mgifford/open-scans/pull/499), docs only). Checkpoint commit
   `7a15863c`, plus this handoff entry. No code, scan or upstream change.
 - **Trigger:** the weekday checkpoint found `main` clean at `624e026c` (0
   uncommitted, 0 ahead/behind after fetch, 0 stashes, 0 open PRs), so there was
@@ -96,7 +97,8 @@ consider them.
   remains a convention rather than an enforced check. The pre-existing
   `generate-reports-html` ISO-week timezone failure and the optional
   `chrome-headless-shell` network-scan failure were not exercised.
-- **Next safe step:** review and merge the draft PR, then delete
+- **Next safe step:** review and merge draft PR
+  [#499](https://github.com/mgifford/open-scans/pull/499), then delete
   `wrap-up/2026-12-11`; a future quiet checkpoint should take the new step 0
   path.
 
