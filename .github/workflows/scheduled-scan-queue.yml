@@ -21,9 +21,12 @@ name: Scan Timed Issues (WEEKLY, MONTHLY, etc.)
 
 on:
   schedule:
-    # Hourly. GitHub does not guarantee the exact minute; a delayed dispatcher
+    # Hourly. GitHub does not guarantee the exact minute and can skip a slot
+    # when a previous run is still active, so try twice per hour. Durable
+    # manifests make the second attempt idempotent, and a delayed dispatcher
     # still computes deadlines from the scheduled occurrence, never from now.
     - cron: "15 * * * *"
+    - cron: "45 * * * *"
   # A timed issue edit should not silently wait for the next cron slot. The
   # dispatcher lists open issues and the durable manifests prevent duplicates.
   issues:

@@ -51,6 +51,7 @@ test("lazy browser installs are time-bounded", () => {
 test("the scheduler dispatches bounded, recoverable worker jobs hourly", () => {
   const workflow = readFileSync(new URL("../../.github/workflows/scheduled-scan-queue.yml", import.meta.url), "utf8");
   assert.match(workflow, /cron: "15 \* \* \* \*"/, "the dispatcher must run hourly");
+  assert.match(workflow, /cron: "45 \* \* \* \*"/, "a second hourly attempt survives a skipped slot");
   assert.match(workflow, /issue_number:/, "manual dispatch must accept an issue number");
   assert.match(workflow, /node scanner\/plan-audits\.mjs/, "due-issue selection must use the tested planner");
   assert.match(workflow, /group: open-scans-dispatcher/, "dispatchers must serialise against each other");

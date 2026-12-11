@@ -313,6 +313,9 @@ that is not before the issue's creation day, in `scheduler.timeZone`
   local midnight to an instant, so "Sunday" stays Sunday across a DST change.
 - GitHub cron is still UTC. It only decides when the dispatcher wakes; it does
   not define the occurrence, and a delayed run does not move the deadline.
+  The workflow has two cron attempts per hour (`:15`, `:45`) because GitHub can
+  delay or skip a slot; durable manifests make the extra attempt idempotent.
+  Timed issue edits also dispatch directly.
 - The issue comment and scheduling-health table display times in the audit's
   zone. Audits created before time-zone support keep UTC (they have no
   `timeZone`) rather than being reinterpreted.
