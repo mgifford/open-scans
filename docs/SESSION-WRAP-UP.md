@@ -19,11 +19,23 @@ or revert it and say so.
 
 ## The protocol
 
-1. **Stop and assess.** Run:
+0. **Decide whether there is anything to wrap up.** Run `npm run wrap-up` and
+   read the state before doing anything else. If the tree is clean, the branch
+   is not ahead of `origin/main`, and there are no stashes or open workstream
+   pull requests, say "nothing to wrap up", report the branch and checkpoint,
+   and stop. Do not run the full suite against an empty diff, and do not write
+   a handoff entry or create an empty commit or PR for work that did not
+   happen. A no-op checkpoint verifies nothing; report that rather than
+   implying that checks passed.
+1. **Stop and assess.** Fetch first, then run:
    ```bash
+   git fetch --prune
    npm run wrap-up          # human-readable state + checklist + handoff skeleton
    npm run wrap-up -- --json
    ```
+   Ahead/behind is only true for the moment you fetched: the scheduled scan
+   workflow commits checkpoint artifacts to `main` on its own. The handoff's
+   checkpoint names the last handoff-relevant merge, not the current head.
 2. **Know the test state.** Run `npm run lint` and the tests relevant to the
    change. Do not leave a red tree without saying exactly what is red and why.
 3. **Commit in small, meaningful commits.** Each commit should say what changed
@@ -93,6 +105,8 @@ A good wrap-up session leaves:
 - a PR with a description of what changed, what was preserved, tests run, what
   is unverified, and an AI disclosure;
 - a handoff entry that the next session can trust without re-reading the diff;
+- a one-line no-op report when the tree was already clean, instead of
+  manufactured work;
 - no invented test results and no claims stronger than the evidence.
 
 A wrap-up is a checkpoint, not a summary of everything the session did.
@@ -100,7 +114,8 @@ A wrap-up is a checkpoint, not a summary of everything the session did.
 ## Safety
 
 - Never auto-merge; a human reviews.
-- Never force-push `main` or a shared branch.
+- Never force-push `main` or a shared branch, and never push to `main` from a
+  wrap-up: the scan workflow also commits checkpoint artifacts there.
 - Do not commit secrets, credentials, or runtime artifacts.
 - If tests fail, say so and stop rather than committing a broken tree.
 - If work is half-finished, commit it on a branch with a `WIP:` prefix and say

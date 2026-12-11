@@ -3,6 +3,8 @@
 **Last updated:** 2026-12-11
 **Current checkpoint:** `6cd130e5` on `main` (conforming-control integration,
 PR #491). Merged in this workstream: #485, #487, #488, #489, #490 and #491.
+The scan workflow also commits checkpoint artifacts to `main`, so this names
+the last handoff-relevant merge, not the current head.
 Stale local branches from the merged workstream have been removed.
 There is one successful controlled run, but no multi-week evidence for the
 24-hour objective yet. See `docs/RELIABILITY-HANDOVER.md`.
@@ -67,6 +69,38 @@ consider them.
 - [ ] **ACT laboratory refresh.** The committed `latest*.json` has zero resolved
   targets and is labelled `insufficient-evidence`; the next scheduled ACT run
   should replace it with fresh target evidence.
+
+---
+
+### 2026-12-11 (wrap-up protocol: explicit no-op exit)
+
+- **Branch:** `wrap-up/2026-12-11` (draft PR
+  [#499](https://github.com/mgifford/open-scans/pull/499), docs only). Checkpoint commit
+  `7a15863c`, plus this handoff entry. No code, scan or upstream change.
+- **Trigger:** the weekday checkpoint found `main` clean at `624e026c` (0
+  uncommitted, 0 ahead/behind after fetch, 0 stashes, 0 open PRs), so there was
+  nothing to wrap up. `npm run wrap-up`, `git worktree list` and the
+  merge/rebase markers confirmed it.
+- **Changed:** `docs/SESSION-WRAP-UP.md` gains step 0 — when there is nothing
+  to wrap up, report and stop, and do not run the suite against an empty diff
+  or manufacture a commit or handoff entry. It now also states that the scan
+  workflow commits checkpoint artifacts to `main`, so ahead/behind is only true
+  as of the last fetch and the checkpoint below names the last
+  handoff-relevant merge, not the current head.
+  `docs/LESSONS-LEARNED-2026-12-11.md` gains lessons 13 and 14 and two
+  preventive actions.
+- **Verified:** `npm run lint` — pass, exit 0. `npm run wrap-up` at
+  2026-12-11T21:30Z — `main`, 0 uncommitted, 0 ahead/behind, 0 stashes, 0 open
+  PRs. One worktree only; no in-progress merge/rebase; no conflict markers.
+- **Not verified:** no unit tests run (docs-only change, no code touched); the
+  new step 0 has not yet been exercised by a later cleanup, and "no empty PR"
+  remains a convention rather than an enforced check. The pre-existing
+  `generate-reports-html` ISO-week timezone failure and the optional
+  `chrome-headless-shell` network-scan failure were not exercised.
+- **Next safe step:** review and merge draft PR
+  [#499](https://github.com/mgifford/open-scans/pull/499), then delete
+  `wrap-up/2026-12-11`; a future quiet checkpoint should take the new step 0
+  path.
 
 ---
 
