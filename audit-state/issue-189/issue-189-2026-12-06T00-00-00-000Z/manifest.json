@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "auditId": "issue-189-2026-12-06T00:00:00.000Z",
+  "issueNumber": 189,
+  "issueTitle": "SUNDAY: CivicActions.com - AXE ALFA REMEDIATE",
+  "issueUrl": "https://github.com/mgifford/open-scans/issues/189",
+  "trigger": "schedule",
+  "scheduledFor": "2026-12-06T00:00:00.000Z",
+  "deadlineAt": "2026-12-07T00:00:00.000Z",
+  "createdAt": "2026-12-11T11:36:41.549Z",
+  "status": "running",
+  "recovered": true,
+  "recoveredAt": "2026-12-11T11:36:41.549Z",
+  "scope": {
+    "seedUrl": "https://civicactions.com/",
+    "allowedOrigins": [
+      "https://civicactions.com"
+    ],
+    "allowedPathPrefixes": [
+      "/"
+    ]
+  },
+  "configuration": {
+    "engines": [
+      "axe",
+      "alfa"
+    ],
+    "browser": "chromium",
+    "resolvedBrowser": "chromium",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "colorScheme": "both",
+    "requestedUrls": [
+      "https://civicactions.com/",
+      "https://civicactions.com/accessibility-statement/",
+      "https://civicactions.com/press/2022-04-21-civicactions-announces-Ryerson-partnership-digital-accessibility/",
+      "https://civicactions.com/services/",
+      "https://civicactions.com/services2/",
+      "https://civicactions.com/case-studies/cms-web-experience-services/",
+      "https://civicactions.com/contact/",
+      "https://civicactions.com/press/2024-01-16-CivicActions-Announces-Impact-Report/",
+      "https://civicactions.com/services/ditap/",
+      "https://civicactions.com/services/ditap/register/",
+      "https://civicactions.com/case-studies/globalnet-platform-support/",
+      "https://civicactions.com/careers/",
+      "https://civicactions.com/case-studies/",
+      "https://civicactions.com/contracting/",
+      "https://civicactions.com/feedback/",
+      "https://civicactions.com/licensing/",
+      "https://civicactions.com/press/",
+      "https://civicactions.com/privacy/",
+      "https://civicactions.com/styles/",
+      "https://civicactions.com/sustainability/",
+      "https://civicactions.com/team/",
+      "https://civicactions.com/case-studies/cms-design-challenge-mvp/",
+      "https://civicactions.com/case-studies/cybergeek/",
+      "https://civicactions.com/case-studies/dept-of-education-system-lifecycle-development-management/",
+      "https://civicactions.com/case-studies/Drupal-10/",
+      "https://civicactions.com/case-studies/fcc-website-modernization/",
+      "https://civicactions.com/case-studies/georgia-workforce-open-data/",
+      "https://civicactions.com/case-studies/nsf-website-redesign/",
+      "https://civicactions.com/press/2/",
+      "https://civicactions.com/press/2020-03-02-civicactions-wins-cms-contract/",
+      "https://civicactions.com/press/2020-08-14-civicactions-certified-to-deliver-ditap/",
+      "https://civicactions.com/press/2020-11-09-civicactions-acquires-openconcept/",
+      "https://civicactions.com/press/2021-05-03-civicactions-wins-nsf-recompete/",
+      "https://civicactions.com/press/2021-05-11-civicactions-wins-department-of-ed-recompete/",
+      "https://civicactions.com/press/2021-07-08-gsa-engages-civicactions-to-modernize-vpat/",
+      "https://civicactions.com/case-studies/nyc-metro-transit-digital-clocks/",
+      "https://civicactions.com/press/2022-01-05-civicactions-named-govtech-100-top-government-technology-companies-list/",
+      "https://civicactions.com/press/2021-07-19-civicactions-announces-va-ditap-graduation/",
+      "https://civicactions.com/press/2024-07-09-CivicActions-Appoints-Mike-Gifford/",
+      "https://civicactions.com/case-studies/va-alt-text/",
+      "https://civicactions.com/case-studies/va-cms-modernization/",
+      "https://civicactions.com/press/2021-09-08-civicactions-announces-ditap-grads-across-federal-agencies/",
+      "https://civicactions.com/press/3/",
+      "https://civicactions.com/case-studies/open-acr/",
+      "https://civicactions.com/press/2024-01-05-CivicActions-Partners-with-aamdsif/"
+    ],
+    "needsCrawl": false,
+    "crawlBaseUrl": null,
+    "crawlPageCount": null
+  },
+  "execution": {
+    "unit": "url-evaluation",
+    "plannedEvaluations": 0,
+    "completedEvaluations": 0,
+    "failedEvaluations": 0,
+    "pendingEvaluations": 0,
+    "reusedEvaluations": 0,
+    "attempts": 1,
+    "failures": 0,
+    "maxAttempts": 3,
+    "lastAttemptAt": "2026-12-11T11:36:41.549Z",
+    "notBefore": "2026-12-11T11:36:41.549Z",
+    "coverage": "none"
+  },
+  "publication": {
+    "status": "none",
+    "reportPath": null,
+    "publishedAt": null
+  },
+  "lease": {
+    "attemptId": "48774570249-issue-189-2026-12-06T00-00-00-000Z",
+    "workerId": "github-run-48774570249",
+    "acquiredAt": "2026-12-11T11:36:41.549Z",
+    "expiresAt": "2026-12-11T14:36:41.549Z"
+  },
+  "terminalReason": null,
+  "revision": 1,
+  "updatedAt": "2026-12-11T11:36:41.549Z",
+  "completedAt": null
+}
