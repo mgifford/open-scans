@@ -1,0 +1,4584 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2026-12-11T12:06:24.837Z",
+  "issueNumber": 189,
+  "scanTitle": "CivicActions.com -",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 180,
+    "repeatedObservations": 0,
+    "correlatedObservations": 135,
+    "singleEngineObservations": 45,
+    "insufficientEvidenceObservations": 0,
+    "notComparableObservations": 0,
+    "correlatedIssues": 45,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 45,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 45,
+    "relatedFindings": 0,
+    "targetDisagreements": 0
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 180,
+    "rawObservations": 180,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [
+    {
+      "url": "https://civicactions.com/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:82fa1bfc9372905298733a1174079a743760ebb186e9d2e609d74ef72daae76a:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "63237e0cb4328d49c109ae86fe45d2c25156be97a4322b3aacb813c6079b58bf",
+        "bb92ba6313bdecdc450013f6cf4e8edbd5b0bf7b4c917bf4ea98e209bcf2cb2c",
+        "d4c02944fc75d31e924f51ba520c467effc52aac641a7567b2467a5e5aebb567"
+      ],
+      "observations": [
+        {
+          "observationId": "63237e0cb4328d49c109ae86fe45d2c25156be97a4322b3aacb813c6079b58bf",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/0"
+        },
+        {
+          "observationId": "bb92ba6313bdecdc450013f6cf4e8edbd5b0bf7b4c917bf4ea98e209bcf2cb2c",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/0"
+        },
+        {
+          "observationId": "d4c02944fc75d31e924f51ba520c467effc52aac641a7567b2467a5e5aebb567",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "648098d97cbc026dc61dcb80601eba720d1280d9838401622715148a44920159",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/accessibility-statement/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:a8a9cbcb1cd94b322d57be2123a2a70baab5810e2fad47cc720123dc15df0163:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "14c06474685a165406555f27d9e2e9488208124e125c0ca700462375a8bd9385",
+        "22546b61070b0f32828d1c3861546aae3884223492b923ead61760922534d6d2",
+        "c395f44d665362e3014ba7f021ae80d3bfab79f2d00861e9960a3ce6f64a6b87"
+      ],
+      "observations": [
+        {
+          "observationId": "14c06474685a165406555f27d9e2e9488208124e125c0ca700462375a8bd9385",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/axe/failures/0"
+        },
+        {
+          "observationId": "22546b61070b0f32828d1c3861546aae3884223492b923ead61760922534d6d2",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/axe/failures/1"
+        },
+        {
+          "observationId": "c395f44d665362e3014ba7f021ae80d3bfab79f2d00861e9960a3ce6f64a6b87",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/alfa/failures/0"
+        }
+      ],
+      "correlatedIssueId": "a98a6ef2719d13f608b95ca8931b9b33113997c75304e6201a1ffd06f4ec6320",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/careers/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:cff523b53e46c52866452cc2294e89c5e096c358c3a24558dced4fb01d365d8b:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "32aa59aaded66a64190c2353175c06609d36664b92afebe2a42c53b9696a3149",
+        "7f4287cdba2dd2b55a52517ce1871a67d0a26027a35a9fcd49fd3d194e550e60",
+        "e1cc80f268fd02fe1de3d4be2d7869f1d774e9617508f6b2764c11ad09558efe"
+      ],
+      "observations": [
+        {
+          "observationId": "32aa59aaded66a64190c2353175c06609d36664b92afebe2a42c53b9696a3149",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/11/axe/failures/0"
+        },
+        {
+          "observationId": "7f4287cdba2dd2b55a52517ce1871a67d0a26027a35a9fcd49fd3d194e550e60",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/11/alfa/failures/0"
+        },
+        {
+          "observationId": "e1cc80f268fd02fe1de3d4be2d7869f1d774e9617508f6b2764c11ad09558efe",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/11/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "85b0df0b0dbc0fd4234caedcf81c25ab6bd5560ee1b27cd2c60e97bf6ede228a",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:d60d1510705a2cc4e30b580176bb6484601de065cbcb4de37ae772b2450e0905:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "147e3e37e464256de6251500ac6b227e5857921f54a3b23419c8adf744dce362",
+        "8beb99aa266b640540f1778041390cfe6836c7b5a76f1c4350ac9d24fc86e3bd",
+        "e9a60cbfde81bf94cd4d552fe2f736b6eabd8211a3dd3bfde7a32ae915f44b3e"
+      ],
+      "observations": [
+        {
+          "observationId": "147e3e37e464256de6251500ac6b227e5857921f54a3b23419c8adf744dce362",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/12/axe/failures/1"
+        },
+        {
+          "observationId": "8beb99aa266b640540f1778041390cfe6836c7b5a76f1c4350ac9d24fc86e3bd",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/12/alfa/failures/0"
+        },
+        {
+          "observationId": "e9a60cbfde81bf94cd4d552fe2f736b6eabd8211a3dd3bfde7a32ae915f44b3e",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/12/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "a76ac749e4ff5f6753f72f7972686bfc96eea2ff586145125fed38400e84b7e8",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/cms-design-challenge-mvp/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:79f0c93f5333742ca5817b9e6b2231dcd68be1931bd29a30dec8f84589ed9083:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "17764a4477c51337f55a44511c618f89594bc3c808321de88e745c2a5987f3a9",
+        "d1cf147274e9fed10f8ce9050becc3250ee04aef1890254be27f56b77ffd6782",
+        "e637da8b0a3e93638d67958346f1762042c1ca4d35da8c00932074111c0627d3"
+      ],
+      "observations": [
+        {
+          "observationId": "17764a4477c51337f55a44511c618f89594bc3c808321de88e745c2a5987f3a9",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/21/alfa/failures/0"
+        },
+        {
+          "observationId": "d1cf147274e9fed10f8ce9050becc3250ee04aef1890254be27f56b77ffd6782",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/21/axe/failures/1"
+        },
+        {
+          "observationId": "e637da8b0a3e93638d67958346f1762042c1ca4d35da8c00932074111c0627d3",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/21/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "77235d8cd6b0b7696958e0345650498070f4b2035511bcb47d7cdf0f8f661cbe",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/cms-web-experience-services/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:e33b50ff1a78be636ee91f623b336614ec65e9fbf232c8204d06ba25f7153bcb:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0a5efa6e961a77b81405ba192c87d5ce46943aca942d34bf2881144a7a5921dc",
+        "25832039df5ad1d6b0fd18a0cebfa0c8df62169a1ab11d9441ba5226887322f6",
+        "338eb0e59dc280b535c953cf1fab05496172d896b02627798441cfa61b90672a"
+      ],
+      "observations": [
+        {
+          "observationId": "0a5efa6e961a77b81405ba192c87d5ce46943aca942d34bf2881144a7a5921dc",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/1"
+        },
+        {
+          "observationId": "25832039df5ad1d6b0fd18a0cebfa0c8df62169a1ab11d9441ba5226887322f6",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/0"
+        },
+        {
+          "observationId": "338eb0e59dc280b535c953cf1fab05496172d896b02627798441cfa61b90672a",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/0"
+        }
+      ],
+      "correlatedIssueId": "1ce3572fa757126962baf25b99d502192c3a081873e7d8a90d8494db4f716454",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/cybergeek/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:41f701a2bb289635420b27d497558fec089980860c525c53e465fa3c8d0e409a:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "64fb16c7c231a025e9b367c7401b4ca75d9631e6d55e21e5249828293b27f7fa",
+        "ba16a92d6238fea94d58fd86c3abaadbff7af1916c174fd4c28a063f7afd7543",
+        "f25417682f2958b4411c8acd4826054b912add97257c72314f87b26f55681adb"
+      ],
+      "observations": [
+        {
+          "observationId": "64fb16c7c231a025e9b367c7401b4ca75d9631e6d55e21e5249828293b27f7fa",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/22/alfa/failures/0"
+        },
+        {
+          "observationId": "ba16a92d6238fea94d58fd86c3abaadbff7af1916c174fd4c28a063f7afd7543",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/22/axe/failures/0"
+        },
+        {
+          "observationId": "f25417682f2958b4411c8acd4826054b912add97257c72314f87b26f55681adb",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/22/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "bf23abbb0c9a8d12bb6d7e077bc495a8aaf0985a9f1a7cf2281893a5aa220ae9",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/dept-of-education-system-lifecycle-development-management/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:03b36724d65f6733d84ff3e498bf7df2ff450d09f51ebba784bc6c9e719595b3:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "910a25f3ebae0409eac72f7ac615c3f2febad31be31edff7350d74ace0c10a6f",
+        "c5b94fe716ab72dd33f40415bc5dda2fb5437347b98cd75cb2157d00f6ff8aa8",
+        "d20d83ee327ec0d1973c63ed3a28ec6a141b0c2c7b2f70499fc0ef12451acc99"
+      ],
+      "observations": [
+        {
+          "observationId": "910a25f3ebae0409eac72f7ac615c3f2febad31be31edff7350d74ace0c10a6f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/23/axe/failures/1"
+        },
+        {
+          "observationId": "c5b94fe716ab72dd33f40415bc5dda2fb5437347b98cd75cb2157d00f6ff8aa8",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/23/alfa/failures/0"
+        },
+        {
+          "observationId": "d20d83ee327ec0d1973c63ed3a28ec6a141b0c2c7b2f70499fc0ef12451acc99",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/23/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "480370dbf298bedc5bb05556ca9586f450ae54c06121362e6d7fadd1af4f6e34",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/Drupal-10/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:f3bac679ea78cc0937c7548be482d962aaf2e3d0825e68ecb3852cb0cb133a04:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c0ae795e4cb5ad82c1b02170b4996265852bb0154cb5a3f682f55de4a52d1d46",
+        "c2a55f6ff2d883153db922282bddfa51355db402964152299adedf525abcfccc",
+        "c9fc5bf311293d329b4878f6868291615153399f5d6085985801d13db3f62b2f"
+      ],
+      "observations": [
+        {
+          "observationId": "c0ae795e4cb5ad82c1b02170b4996265852bb0154cb5a3f682f55de4a52d1d46",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/24/alfa/failures/0"
+        },
+        {
+          "observationId": "c2a55f6ff2d883153db922282bddfa51355db402964152299adedf525abcfccc",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/24/axe/failures/0"
+        },
+        {
+          "observationId": "c9fc5bf311293d329b4878f6868291615153399f5d6085985801d13db3f62b2f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/24/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "756844f580efe4d715f4ae42b9dee595415456d4452d77856155dcbb3144388b",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/fcc-website-modernization/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:1a92daab5b2b5b5b647947bb53a225ebc49da312157c0b2819ed5877d3464b23:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c891016747ae54501d8797da3c61098f0d4e3e556523fe248e2f1374940a7e19",
+        "c969ba9bd72b2cf23b2b09bba305dbe9aa0e43ce3ad09fbf26670808af11e586",
+        "e63a3ecd692aa2326e7db095e70f8d94979afd36a657654714679149de276ddb"
+      ],
+      "observations": [
+        {
+          "observationId": "c891016747ae54501d8797da3c61098f0d4e3e556523fe248e2f1374940a7e19",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/25/axe/failures/1"
+        },
+        {
+          "observationId": "c969ba9bd72b2cf23b2b09bba305dbe9aa0e43ce3ad09fbf26670808af11e586",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/25/alfa/failures/0"
+        },
+        {
+          "observationId": "e63a3ecd692aa2326e7db095e70f8d94979afd36a657654714679149de276ddb",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/25/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "a908b749018573ffb77782df52e7615b778bca1722b0df41e67650aef70a2f8c",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/georgia-workforce-open-data/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:f13e595ae3be218bf0675384f08bf462ba661a4b8e804068fea0b3b2d2d002b5:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1ff7017809d703c62748f83627dff8a96a7a6a06db3687e09dabbddabc9e7a5d",
+        "917430c092cca614f8a2b649b0e066a380022e90863bdddd4711406acc260ab8",
+        "92dce78874df35e5396a927e08d2139f2d93bb68597ca1cd4ca00162c669df1b"
+      ],
+      "observations": [
+        {
+          "observationId": "1ff7017809d703c62748f83627dff8a96a7a6a06db3687e09dabbddabc9e7a5d",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/26/axe/failures/1"
+        },
+        {
+          "observationId": "917430c092cca614f8a2b649b0e066a380022e90863bdddd4711406acc260ab8",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/26/alfa/failures/0"
+        },
+        {
+          "observationId": "92dce78874df35e5396a927e08d2139f2d93bb68597ca1cd4ca00162c669df1b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/26/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "08a2c240410315420be20502c939f992adf5d62c654569cd7012773acc85c1c9",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/globalnet-platform-support/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:32c9fab1becec75a2b8b6047d5470ec5249972d2ca8d35283090f7f5cdec535b:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2cb2470bb29b7e6317256eaad21423cb6766d1927daa68b1b6bd2a34fbdfadc2",
+        "2ce32d1da669486a0cffcad9a554f84690b6bd8646a4be47a307ef4f07b2cb9e",
+        "6bc326f09ea8b87da645bee495a001a2112c480c613ba575241df845c6afde38"
+      ],
+      "observations": [
+        {
+          "observationId": "2cb2470bb29b7e6317256eaad21423cb6766d1927daa68b1b6bd2a34fbdfadc2",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/10/axe/failures/0"
+        },
+        {
+          "observationId": "2ce32d1da669486a0cffcad9a554f84690b6bd8646a4be47a307ef4f07b2cb9e",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/10/alfa/failures/0"
+        },
+        {
+          "observationId": "6bc326f09ea8b87da645bee495a001a2112c480c613ba575241df845c6afde38",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/10/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "8c2154680d9da1476b5c122b008844c9cd93b65480cc40dbc322c914c61adb82",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/nsf-website-redesign/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:05155fda79cb4d1c6b0a9f835e8fee32b64b5ebd2fa21935a1853539a0026f51:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "5c5db6484b1d9ae8e4566ce88dd4cabe8090942ed329b712c886577c409d385b",
+        "f33f4dffd65407cf7855f02f2938516c4a3a3e7f3d3dc0d5afaa276322e08a2a",
+        "f8598d27760ed11e59316325e5ca047237099c33e49f6fee46ac16c3bf8fffa6"
+      ],
+      "observations": [
+        {
+          "observationId": "5c5db6484b1d9ae8e4566ce88dd4cabe8090942ed329b712c886577c409d385b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/27/axe/failures/0"
+        },
+        {
+          "observationId": "f33f4dffd65407cf7855f02f2938516c4a3a3e7f3d3dc0d5afaa276322e08a2a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/27/axe/failures/1"
+        },
+        {
+          "observationId": "f8598d27760ed11e59316325e5ca047237099c33e49f6fee46ac16c3bf8fffa6",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/27/alfa/failures/0"
+        }
+      ],
+      "correlatedIssueId": "e51b4db97888d958609b996076d57baa8c2039f721e542d77b68143224eeb596",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/nyc-metro-transit-digital-clocks/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:2eeb21a760f995e6ff92da6064f9bc73a78d3fd5ec7831b3326f7270f238c222:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "06ec9c721c689e6393c176a830d5954f7ab09583122be6b7606bc23cd1e6533a",
+        "7717bf051c1d87ef7e1f1fc76d4fe92aadbb641ce7764248a71c391b77a4d6b3",
+        "da3775e51635ba972d8cb19e9b97f0e64b5cc835f91b708ed32e22bdadb7c3ee"
+      ],
+      "observations": [
+        {
+          "observationId": "06ec9c721c689e6393c176a830d5954f7ab09583122be6b7606bc23cd1e6533a",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/35/alfa/failures/0"
+        },
+        {
+          "observationId": "7717bf051c1d87ef7e1f1fc76d4fe92aadbb641ce7764248a71c391b77a4d6b3",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/35/axe/failures/1"
+        },
+        {
+          "observationId": "da3775e51635ba972d8cb19e9b97f0e64b5cc835f91b708ed32e22bdadb7c3ee",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/35/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "cbded067dbecdb733e0f95ad15d66dbbf17fe810548a5c3b71a49f817775e1d6",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/open-acr/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:536e8145838c30912f9b6a2a01112b0bd0b056746c3f87c317fec24cc873a4dd:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7caa5bf92c0c0013519ca55ee2de337b7d492c8692b30ada534e5e51e585b014",
+        "c3cd9bc98e3a0e92d1e7888d244f5bcf6155a1404dd231c2b81a9caa424e07c9",
+        "e18ced090626e1195a72b75c946275afb2799b50195defed8e5edf108eaeca34"
+      ],
+      "observations": [
+        {
+          "observationId": "7caa5bf92c0c0013519ca55ee2de337b7d492c8692b30ada534e5e51e585b014",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/alfa/failures/0"
+        },
+        {
+          "observationId": "c3cd9bc98e3a0e92d1e7888d244f5bcf6155a1404dd231c2b81a9caa424e07c9",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/axe/failures/0"
+        },
+        {
+          "observationId": "e18ced090626e1195a72b75c946275afb2799b50195defed8e5edf108eaeca34",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "3e16e1c3d3d4a4eb8fd1f4af5012ce95125f4d5c8689fe5e0369f2121b813587",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/va-alt-text/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:f2f6652180b2759db1de71b5ead6ea3eae278c09f6e3c64758c0e928e39fdaea:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "35eb07301e3e1eb255fcc5a7aa41925d76474b1fdb08c692371ca8c005c8fb60",
+        "5953ac40a883cc22458b9574871ea1e7b07ece4f39643f2128e8caf792355d4d",
+        "f8c4f73d8e9ad96ca6bfa448b274bf6149bebeac311499d74e18b06a70ad8223"
+      ],
+      "observations": [
+        {
+          "observationId": "35eb07301e3e1eb255fcc5a7aa41925d76474b1fdb08c692371ca8c005c8fb60",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/39/axe/failures/0"
+        },
+        {
+          "observationId": "5953ac40a883cc22458b9574871ea1e7b07ece4f39643f2128e8caf792355d4d",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/39/alfa/failures/0"
+        },
+        {
+          "observationId": "f8c4f73d8e9ad96ca6bfa448b274bf6149bebeac311499d74e18b06a70ad8223",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/39/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "3126a1ab36e96b4b6d0bd337218665337714ed2b5b8e77c76c192447c169688e",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/va-cms-modernization/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:3c0ac1d63d7de8f246e779a3e05eb63e1a65db576dd34a154dc2e20dc817b903:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2a53ed6aaf8261fe3ddc83f18d3ac1fc895a85e9c5df6127de3860b729426b9a",
+        "50f907aeeb4f4a87885c6ca83e5b87060a6dde1afbc0cde086063e57d0bdbf19",
+        "69f08d8e69d77c5d45c0fc39c81e87ca21e6211689c6b0895791679f770a7bc2"
+      ],
+      "observations": [
+        {
+          "observationId": "2a53ed6aaf8261fe3ddc83f18d3ac1fc895a85e9c5df6127de3860b729426b9a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/40/axe/failures/1"
+        },
+        {
+          "observationId": "50f907aeeb4f4a87885c6ca83e5b87060a6dde1afbc0cde086063e57d0bdbf19",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/40/alfa/failures/0"
+        },
+        {
+          "observationId": "69f08d8e69d77c5d45c0fc39c81e87ca21e6211689c6b0895791679f770a7bc2",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/40/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "604a707a95ad25075b1183b8a748a0c8f942df95deaf5d9e21e95db2454564ee",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/contact/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:01e06cc1788e6ba62b25c4bdad93ac2ace4951fe66e69d42192380b06942c653:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1e847926639c91f9ec583288e4ed1454c2da7527e230bd195c7da540a6e8a8e8",
+        "2be0ed98cf2cddc6d922ec80a3bea7ae4c3f82d696e793490a2ba2ec545e164b",
+        "7ff346bced750bb9de508509373132c2b55812a290f0eafb24c28562a34f9416"
+      ],
+      "observations": [
+        {
+          "observationId": "1e847926639c91f9ec583288e4ed1454c2da7527e230bd195c7da540a6e8a8e8",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/6/alfa/failures/0"
+        },
+        {
+          "observationId": "2be0ed98cf2cddc6d922ec80a3bea7ae4c3f82d696e793490a2ba2ec545e164b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/6/axe/failures/1"
+        },
+        {
+          "observationId": "7ff346bced750bb9de508509373132c2b55812a290f0eafb24c28562a34f9416",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/6/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "3c00225834ca5b90687849ea0bc43e19cb07b718b6626c33511b2e6a39a79fb8",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/contracting/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:15eb2736a1f582292e1a429a5c1c18816f1c22c80c7a11cb0a79d033833e3c57:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "07f98b713b86f49060c9b74b007056ac1a406bc20dcf5d5f66be208639e3d4bf",
+        "2d61909321926127c4ab6b99419416db7ec14f9dc6493f0cb40dd8cf30199b15",
+        "86a26a4d98ea11697f755ca92bc468e2ae41a8db7f7cb75910f420550590dcff"
+      ],
+      "observations": [
+        {
+          "observationId": "07f98b713b86f49060c9b74b007056ac1a406bc20dcf5d5f66be208639e3d4bf",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/13/axe/failures/1"
+        },
+        {
+          "observationId": "2d61909321926127c4ab6b99419416db7ec14f9dc6493f0cb40dd8cf30199b15",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/13/axe/failures/0"
+        },
+        {
+          "observationId": "86a26a4d98ea11697f755ca92bc468e2ae41a8db7f7cb75910f420550590dcff",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/13/alfa/failures/0"
+        }
+      ],
+      "correlatedIssueId": "cc671189628ca49c17c28203b07127caf4109811558ac4ab04ab134cf8ca5139",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/feedback/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:06788d4c7e9bea9b37e3b28d80da1cbc839f613fbb2189de426feae397638dbe:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "5979326d8f7796ed113347f339142c1f2768a5d49b34242beba36b4aeecbc88d",
+        "d480227ebac311797cb499794ee50da7d900c09786d0e3f7be86beced76eefba",
+        "ef6e50708c435f4a7041b88c6ca7e86f0621bf89b9a3201ddfd3badcb515c9fb"
+      ],
+      "observations": [
+        {
+          "observationId": "5979326d8f7796ed113347f339142c1f2768a5d49b34242beba36b4aeecbc88d",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/14/axe/failures/1"
+        },
+        {
+          "observationId": "d480227ebac311797cb499794ee50da7d900c09786d0e3f7be86beced76eefba",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/14/axe/failures/0"
+        },
+        {
+          "observationId": "ef6e50708c435f4a7041b88c6ca7e86f0621bf89b9a3201ddfd3badcb515c9fb",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/14/alfa/failures/0"
+        }
+      ],
+      "correlatedIssueId": "e592006ee1f099d0ed8f75cd72680e459ea6d59c34762875d8e28aaa4745bdfc",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/licensing/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:2df47efa97bd015c348a58cc3de4f27bd365fe907e326889097de182381008da:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "04300c16c9dadebd141d85e214bc9d934bd0dcf63ce6fa6638604184b51adbf5",
+        "d4cc23e82da330b05283a4d674c7dc20590e229816b8656ae584a293e05b284e",
+        "df5bbb2a225c3eef65bb8f61c0c8de9dd42f55bc70fb441edff6f37b50f5ca45"
+      ],
+      "observations": [
+        {
+          "observationId": "04300c16c9dadebd141d85e214bc9d934bd0dcf63ce6fa6638604184b51adbf5",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/alfa/failures/0"
+        },
+        {
+          "observationId": "d4cc23e82da330b05283a4d674c7dc20590e229816b8656ae584a293e05b284e",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/axe/failures/0"
+        },
+        {
+          "observationId": "df5bbb2a225c3eef65bb8f61c0c8de9dd42f55bc70fb441edff6f37b50f5ca45",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "70fc13fb26aa017be046475c1b03ed704cf9f4ae168b2ac9a59d4f78e18495ca",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/press/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:0073f9cb24a653f0a9da78d4151532f0e372505e65a664e684f2c1f6929a3793:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2a166f1ff2ddb80c862ef9164208715ff888929ffcfd10ee0f6ee8c8c6080945",
+        "97f7edac8d0456465ac88b5ef3ae6a1d8ad30b08f638a9aeaf34e1c78e2258da",
+        "d7344e8c1aae1e18dfa9307f1840c19736dd6f596548acdc1208e72f5aa72f21"
+      ],
+      "observations": [
+        {
+          "observationId": "2a166f1ff2ddb80c862ef9164208715ff888929ffcfd10ee0f6ee8c8c6080945",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/16/alfa/failures/0"
+        },
+        {
+          "observationId": "97f7edac8d0456465ac88b5ef3ae6a1d8ad30b08f638a9aeaf34e1c78e2258da",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/16/axe/failures/1"
+        },
+        {
+          "observationId": "d7344e8c1aae1e18dfa9307f1840c19736dd6f596548acdc1208e72f5aa72f21",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/16/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "35991aec201f92300d0a0cd7fefdae1cd76c16f0f53314b32fddc38a3c5a8076",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/press/2/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:c8fcdfa7f190be0edd126b872653a6a552125a6abc332781f7fed01d684285c8:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1377fb340c6a7aa83406c3999dc613ea78038b94de8e8cde19c225a2ad558548",
+        "68488590666075f65f2841fd01b8377690bbd47d22d04722504b0f544fae7b44",
+        "fdd262fe13c28bc3b066618842a50bdd993a656038f6fd11f57ea68ce501229a"
+      ],
+      "observations": [
+        {
+          "observationId": "1377fb340c6a7aa83406c3999dc613ea78038b94de8e8cde19c225a2ad558548",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/28/axe/failures/0"
+        },
+        {
+          "observationId": "68488590666075f65f2841fd01b8377690bbd47d22d04722504b0f544fae7b44",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/28/alfa/failures/0"
+        },
+        {
+          "observationId": "fdd262fe13c28bc3b066618842a50bdd993a656038f6fd11f57ea68ce501229a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/28/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "f830bd30256131b328b37894b442cf918b0b7557a7c43c7adfc78f2d905e840a",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/press/2020-03-02-civicactions-wins-cms-contract/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:a896500894f9fd66c0966a5a3eef04c52558559466a4d8b931963c3511ce6655:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "148e13f86e8c5f847469a7064099b93d1fc7ed822a1870d23c16021c4054b818",
+        "aff2e3002d422843f46723e2797321150adb928d12b20d1f6ca3745c25f1f4c9",
+        "d19cad71dae5b526f0f7ca51b433032e2739402151569066826c733fd6631758"
+      ],
+      "observations": [
+        {
+          "observationId": "148e13f86e8c5f847469a7064099b93d1fc7ed822a1870d23c16021c4054b818",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/29/axe/failures/0"
+        },
+        {
+          "observationId": "aff2e3002d422843f46723e2797321150adb928d12b20d1f6ca3745c25f1f4c9",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/29/alfa/failures/0"
+        },
+        {
+          "observationId": "d19cad71dae5b526f0f7ca51b433032e2739402151569066826c733fd6631758",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/29/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "53e0f633ecb3a9d12479b8fa4b89c9d1275e46470f7a437e095399bf53817118",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/press/2020-08-14-civicactions-certified-to-deliver-ditap/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:7097ee05e843c8550d1343a0061ca2f813952ec4ddda4ee779448cea7ac3b27e:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "09cb0b12ad88d08ac22bf3c67eac068b16bf7955d1177862e8b948327e2a5d4a",
+        "a06c31d5f9edb317fc02786040fe88cc47de77c36e9968a437240afa7fa14f89",
+        "fdb7537fcbf70ecbe7ec4df027c4fe2b54b14e8093ca2045337b695db573669f"
+      ],
+      "observations": [
+        {
+          "observationId": "09cb0b12ad88d08ac22bf3c67eac068b16bf7955d1177862e8b948327e2a5d4a",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/30/alfa/failures/0"
+        },
+        {
+          "observationId": "a06c31d5f9edb317fc02786040fe88cc47de77c36e9968a437240afa7fa14f89",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/30/axe/failures/0"
+        },
+        {
+          "observationId": "fdb7537fcbf70ecbe7ec4df027c4fe2b54b14e8093ca2045337b695db573669f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/30/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "4f4dce9a38abbc2d55784ae0090f4b9daa1d6acf553c3764ecbdc8ec2bee0cf4",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/press/2020-11-09-civicactions-acquires-openconcept/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:2917cf44cdd4b06b3560ed594b7034fe4fda3b3d31080e58685a461da2597d3f:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7eb878be40aa8e0a9d6f78f0483ca75072573ab7283327a438db2b1a05a599ec",
+        "90f2857a16d199c0fe85c92dca6d189a4431596e12749b83868a03fcbd561dca",
+        "adbd2fbc057271907e6d1d60302796fd4e87d6cdc5ecd20a9d192d776b8eca56"
+      ],
+      "observations": [
+        {
+          "observationId": "7eb878be40aa8e0a9d6f78f0483ca75072573ab7283327a438db2b1a05a599ec",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/31/axe/failures/0"
+        },
+        {
+          "observationId": "90f2857a16d199c0fe85c92dca6d189a4431596e12749b83868a03fcbd561dca",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/31/alfa/failures/0"
+        },
+        {
+          "observationId": "adbd2fbc057271907e6d1d60302796fd4e87d6cdc5ecd20a9d192d776b8eca56",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/31/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "afdbe0478c73f474f8272e8b105caa9d564a92d820dcd496b954ef5489a1d4a8",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/press/2021-05-03-civicactions-wins-nsf-recompete/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ef704b22c20738441eab67b4124d049f4a159764110565a5ee05469554ffcaeb:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4e44f8ec10abd3f0e9040f3acec20cffd8e2f21937ec802b5d931be74067dedb",
+        "deac35408c408121545ce0a946f8df28f0345b4f1a4b62343640731556e49d67",
+        "e8363a2c9876e4c06d97936e4bc371afbb5ee9786f17a152695a2deeb3beec23"
+      ],
+      "observations": [
+        {
+          "observationId": "4e44f8ec10abd3f0e9040f3acec20cffd8e2f21937ec802b5d931be74067dedb",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/alfa/failures/0"
+        },
+        {
+          "observationId": "deac35408c408121545ce0a946f8df28f0345b4f1a4b62343640731556e49d67",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/axe/failures/1"
+        },
+        {
+          "observationId": "e8363a2c9876e4c06d97936e4bc371afbb5ee9786f17a152695a2deeb3beec23",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "94a9bb1b15f954a7db8b8563901cbdd04c4c212f50dc04c44d4d74d7a2254f2e",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/press/2021-05-11-civicactions-wins-department-of-ed-recompete/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:cc34190b52c1a10b55b16ed908b4c78788ea8da2db94376ec8eff3dfaf4754a6:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "147325e4b362a55f0d5531341e49117739f7b7a95d6bd54e6f179ac0dd11b1be",
+        "43de28acde14646bb9e2a1c6f840218668f7e1ce978f4093ca6a09af7a9fe6ca",
+        "b8927fdb9cf45f9ccbb08085bf25a6126c13083eb5003d73b0f1957f7511706d"
+      ],
+      "observations": [
+        {
+          "observationId": "147325e4b362a55f0d5531341e49117739f7b7a95d6bd54e6f179ac0dd11b1be",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/33/axe/failures/1"
+        },
+        {
+          "observationId": "43de28acde14646bb9e2a1c6f840218668f7e1ce978f4093ca6a09af7a9fe6ca",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/33/axe/failures/0"
+        },
+        {
+          "observationId": "b8927fdb9cf45f9ccbb08085bf25a6126c13083eb5003d73b0f1957f7511706d",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/33/alfa/failures/0"
+        }
+      ],
+      "correlatedIssueId": "12aa31b8bfcb4bdc8bc23817bdde541934a5e1d23159aeba262e10484425bcbe",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/press/2021-07-08-gsa-engages-civicactions-to-modernize-vpat/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:f486b29155e538a0a4410df55157b9780841a4d3a90a30000e8b4704ffd5b576:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3c51affe0c5978b2de64a2f8f25a7a30042094433c2730a551465fde6d770fb0",
+        "616a3fb93434d23a847df9288598651479fa65c0ca74034c94719c1427816db2",
+        "6e85e9efbd53c8b35b7e99303d27608d47af0c2b67bc53004f957673f48ae3f2"
+      ],
+      "observations": [
+        {
+          "observationId": "3c51affe0c5978b2de64a2f8f25a7a30042094433c2730a551465fde6d770fb0",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/34/axe/failures/0"
+        },
+        {
+          "observationId": "616a3fb93434d23a847df9288598651479fa65c0ca74034c94719c1427816db2",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/34/alfa/failures/0"
+        },
+        {
+          "observationId": "6e85e9efbd53c8b35b7e99303d27608d47af0c2b67bc53004f957673f48ae3f2",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/34/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "915e0419004c36de5a33ab20d2d7e9bb9c5fb3b1d39c9618993b54a22d362562",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/press/2021-07-19-civicactions-announces-va-ditap-graduation/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:8862d2738fc57c4335c9c5196a6f3eb8cf69870b5bdbe53ed81103141ef1c1fd:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c105f0ffb1d81a664dbd0d2266117df827b390450797eab4a7c7ed0a3771bda3",
+        "d2ca8d24391f65816eb1194bc448a09f2efc46641b935d80e3fe7b89d262a2ad",
+        "ed69dff325d75bdea9b8554ebd9fdb6785e43e02822d3ed7b5e8c534174d381b"
+      ],
+      "observations": [
+        {
+          "observationId": "c105f0ffb1d81a664dbd0d2266117df827b390450797eab4a7c7ed0a3771bda3",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/37/axe/failures/1"
+        },
+        {
+          "observationId": "d2ca8d24391f65816eb1194bc448a09f2efc46641b935d80e3fe7b89d262a2ad",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/37/axe/failures/0"
+        },
+        {
+          "observationId": "ed69dff325d75bdea9b8554ebd9fdb6785e43e02822d3ed7b5e8c534174d381b",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/37/alfa/failures/0"
+        }
+      ],
+      "correlatedIssueId": "fedefa4f9de7c458180412b47e413b4399779758bca11f230f750d8f47fca78b",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/press/2021-09-08-civicactions-announces-ditap-grads-across-federal-agencies/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:66823994719f2e3b6dfd04d6de18d7c8b5911fb1e1e8cd57610b88759e5cb548:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "242bdc66cb1bcc2f39413255b75bbf8d788dd6ecc40519df09078836103d24ff",
+        "9981d160d5d55614fd4ae95cd0680c80794be747d022c3f1084339c64b1a1bb7",
+        "db32f836c9d01eb3baf86d6fb0dc874f17b821ae9a13730fd907319c5c2dd9e9"
+      ],
+      "observations": [
+        {
+          "observationId": "242bdc66cb1bcc2f39413255b75bbf8d788dd6ecc40519df09078836103d24ff",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/41/alfa/failures/0"
+        },
+        {
+          "observationId": "9981d160d5d55614fd4ae95cd0680c80794be747d022c3f1084339c64b1a1bb7",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/41/axe/failures/0"
+        },
+        {
+          "observationId": "db32f836c9d01eb3baf86d6fb0dc874f17b821ae9a13730fd907319c5c2dd9e9",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/41/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "399fce21b19b372ad511a011abe09fd15daa06eb6241acb02a591467e1608190",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/press/2022-01-05-civicactions-named-govtech-100-top-government-technology-companies-list/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:57f6e089b2392896bcef635ba9cd74c1cd2593942f77c71caff5175522102160:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6be57ff21eebb9cb5b7d82c4ba17aefe4abd21bd352078f48951acdc2dcf5b9d",
+        "880d05c0d5fe9c0a82ab573a0f2af2a4f30c2a9a994f908f222d0e84ba6f48d3",
+        "e971626b3c543e6be85532e131d23aea258361df4fe8f57e4ede1a30926701a6"
+      ],
+      "observations": [
+        {
+          "observationId": "6be57ff21eebb9cb5b7d82c4ba17aefe4abd21bd352078f48951acdc2dcf5b9d",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/36/axe/failures/0"
+        },
+        {
+          "observationId": "880d05c0d5fe9c0a82ab573a0f2af2a4f30c2a9a994f908f222d0e84ba6f48d3",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/36/axe/failures/1"
+        },
+        {
+          "observationId": "e971626b3c543e6be85532e131d23aea258361df4fe8f57e4ede1a30926701a6",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/36/alfa/failures/0"
+        }
+      ],
+      "correlatedIssueId": "61680191a93d85d81ec52cfb10c6344e624936b5d0ae574c2787d6f3204425a0",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/press/2022-04-21-civicactions-announces-Ryerson-partnership-digital-accessibility/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:317556aa62b3cab46816c50a34d5cf30ce381e61e8908195dfb264c0a0c79e30:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "567e4f6f739a69c66fab9fdf1c3ab0e592836a5f499d64b254801cfe6e2405c7",
+        "7aba5ce8e4c1887600549908ae4ed6a6fe4a5c7ce16ca7a2c5b9e93fa9e9be26",
+        "947abf85aef059bc57709322e8dd58fd974aecb6263316765e054f1c5141e062"
+      ],
+      "observations": [
+        {
+          "observationId": "567e4f6f739a69c66fab9fdf1c3ab0e592836a5f499d64b254801cfe6e2405c7",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/alfa/failures/0"
+        },
+        {
+          "observationId": "7aba5ce8e4c1887600549908ae4ed6a6fe4a5c7ce16ca7a2c5b9e93fa9e9be26",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/axe/failures/1"
+        },
+        {
+          "observationId": "947abf85aef059bc57709322e8dd58fd974aecb6263316765e054f1c5141e062",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "fafd5c4e788be259001fee7aad596ed384f71da9d76ac541cf37fdcc1f569c16",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/press/2024-01-05-CivicActions-Partners-with-aamdsif/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:f49253eea50fe2b65e6d79ad854e58df96d122dde6693ebcb21a6b8192c1dd5f:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "92a43143c8ddeac04413720ccee84152e1c5d858e3d46cd6936c9b06dbd2f169",
+        "bc8f2dcc47ba4f0e20f4e39f6bb94187820de3a603bde6944cb9414dfd6b8cb4",
+        "f33dc0929165a1a240c6c8fcfa8b4059b01c92770440bf7a391facf1b13b357f"
+      ],
+      "observations": [
+        {
+          "observationId": "92a43143c8ddeac04413720ccee84152e1c5d858e3d46cd6936c9b06dbd2f169",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/44/axe/failures/1"
+        },
+        {
+          "observationId": "bc8f2dcc47ba4f0e20f4e39f6bb94187820de3a603bde6944cb9414dfd6b8cb4",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/44/axe/failures/0"
+        },
+        {
+          "observationId": "f33dc0929165a1a240c6c8fcfa8b4059b01c92770440bf7a391facf1b13b357f",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/44/alfa/failures/0"
+        }
+      ],
+      "correlatedIssueId": "f4b32367c97d82f15ff191852b66197014507c6058f3de6a413f2bd8ff3cd123",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/press/2024-01-16-CivicActions-Announces-Impact-Report/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ed3386737f646a43807f0445f0836cf5d43f82f51c4b05c64eb9cd7478bcafce:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "886df4f96a541580f09a1cf807aec6b1ee2993bb0811934efe791b33390ebc35",
+        "c0063eb3d86851676ea71a0b1a2400aa5347d23b4da145d09f184c0ce2474cb3",
+        "e8bb0f6e7ccc749f124f46d7b77fc343562fa73105f247fcc506e20bc148f184"
+      ],
+      "observations": [
+        {
+          "observationId": "886df4f96a541580f09a1cf807aec6b1ee2993bb0811934efe791b33390ebc35",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/0"
+        },
+        {
+          "observationId": "c0063eb3d86851676ea71a0b1a2400aa5347d23b4da145d09f184c0ce2474cb3",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/0"
+        },
+        {
+          "observationId": "e8bb0f6e7ccc749f124f46d7b77fc343562fa73105f247fcc506e20bc148f184",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "eeb766235b7bb963d6e884e9169e91c6ea43bc15ea81a737d2b1a60e8549b2c6",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/press/2024-07-09-CivicActions-Appoints-Mike-Gifford/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:897f24f2890db72d8a795e902ae2c5f409a3ad2622fc0d03108ca2f2438866d8:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1c08f4af5ad6dda2ab49912fdaa2315baa95dfabba8913aa695a45eed9954958",
+        "d339dd6d638232d3b80850f68277909670c7e3e8d4d6a6dac78a5760a30e3673",
+        "edf3f4b6998f52b6ae5d41fc573209c0370d214e128371d6265717caabe09d2b"
+      ],
+      "observations": [
+        {
+          "observationId": "1c08f4af5ad6dda2ab49912fdaa2315baa95dfabba8913aa695a45eed9954958",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/38/axe/failures/0"
+        },
+        {
+          "observationId": "d339dd6d638232d3b80850f68277909670c7e3e8d4d6a6dac78a5760a30e3673",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/38/alfa/failures/0"
+        },
+        {
+          "observationId": "edf3f4b6998f52b6ae5d41fc573209c0370d214e128371d6265717caabe09d2b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/38/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "84c9af6a77d830a293952b447040758314bb2e9b30f27ecc9e11e11a2a05df7d",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/press/3/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:fd95476cceab8a805d13d6d6d45d29bdbf65269623c89402866a97ebb5ff3413:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0bd0743cc850925bc9a5aad811ba7aef5c3f368d8f2ce9121972516185e50f41",
+        "4ac095550e47991692986175dca87d729af787839890d1a40b982d0f76c21dcc",
+        "97315fb43737144f49d5ea1fb2a591c4f8a5e664a0bb5611286af7af1c5ec062"
+      ],
+      "observations": [
+        {
+          "observationId": "0bd0743cc850925bc9a5aad811ba7aef5c3f368d8f2ce9121972516185e50f41",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/42/alfa/failures/0"
+        },
+        {
+          "observationId": "4ac095550e47991692986175dca87d729af787839890d1a40b982d0f76c21dcc",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/42/axe/failures/1"
+        },
+        {
+          "observationId": "97315fb43737144f49d5ea1fb2a591c4f8a5e664a0bb5611286af7af1c5ec062",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/42/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "bfa03497c36a362b79adc74e7584e11b4ce521c118edc11b81a5025568eb8288",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/privacy/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:60fd4d5776d011a85670cb793e1f1b85e054bee655e3734ce74a57cf751b5088:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0f8106385f9d87f7d800324e9108f6b6497db5284e857832421993b4c9a01f42",
+        "3b751cf8fe91728ef6a3ae4c02545e9a549f50a9254b9555ccccdecf23594fb8",
+        "c4bb094258697ffe998cef3425d90f235139c69c7e6dc864523c81ef7e3498b4"
+      ],
+      "observations": [
+        {
+          "observationId": "0f8106385f9d87f7d800324e9108f6b6497db5284e857832421993b4c9a01f42",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/17/axe/failures/0"
+        },
+        {
+          "observationId": "3b751cf8fe91728ef6a3ae4c02545e9a549f50a9254b9555ccccdecf23594fb8",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/17/alfa/failures/0"
+        },
+        {
+          "observationId": "c4bb094258697ffe998cef3425d90f235139c69c7e6dc864523c81ef7e3498b4",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/17/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "d61174c7361368836224c8096669a53829e78f3f4c2f40bac6815205d3d2ad9f",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/services/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:e533cfcd75d2da6b36332a2d8b696c8cd77872abec6b1efa05b86a25c7ae1bdb:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "369ebe633609088d940f50262901366e2bc9511cab949e2f4fba8fb9a3224253",
+        "b312cbb6c1656be68d0c20f1ca8c70f4c49190e78fb0be64c5bf372c52b73249",
+        "d4d63b62edb2269b3282fdb99653255329a1992f62607b6c77c6705b5a143703"
+      ],
+      "observations": [
+        {
+          "observationId": "369ebe633609088d940f50262901366e2bc9511cab949e2f4fba8fb9a3224253",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/axe/failures/1"
+        },
+        {
+          "observationId": "b312cbb6c1656be68d0c20f1ca8c70f4c49190e78fb0be64c5bf372c52b73249",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/axe/failures/0"
+        },
+        {
+          "observationId": "d4d63b62edb2269b3282fdb99653255329a1992f62607b6c77c6705b5a143703",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/alfa/failures/0"
+        }
+      ],
+      "correlatedIssueId": "058e8964603ac31fba1567ccb918709e493d5fcda3a3ccd122d4db0e5bd2b8db",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/services/ditap/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:675daaa03e54d5092a844e865f52c720ab70c2933b45b98697b4fe1608462f54:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "bca6c59380df4d858b38dae2b113de713ea3f71f9eb6bc6e20ec629799727917",
+        "da73f962bb1be5b94f32956630dcb27d038319b2d665c863c4336e73049a848a",
+        "e5b1fac820b54a452136d48430a15a92e666ac6a1ec303c09dc0a4ef5e9be336"
+      ],
+      "observations": [
+        {
+          "observationId": "bca6c59380df4d858b38dae2b113de713ea3f71f9eb6bc6e20ec629799727917",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/axe/failures/0"
+        },
+        {
+          "observationId": "da73f962bb1be5b94f32956630dcb27d038319b2d665c863c4336e73049a848a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/axe/failures/1"
+        },
+        {
+          "observationId": "e5b1fac820b54a452136d48430a15a92e666ac6a1ec303c09dc0a4ef5e9be336",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/alfa/failures/0"
+        }
+      ],
+      "correlatedIssueId": "780a5ea87024d0bfc0e5dccff953fe344aa3739bd5a29eba09fd4f717837c6c1",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/services/ditap/register/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:6447b6f2ee0625c9a83db66eceb38392b4286ed482c158c96616926e63c5d529:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "426c39e04075ad73bc9bb0c470607c280b2eddbc03b1cabbe323cab1ba34b43d",
+        "8380cf04eed9d4fd984f258d400efaff553932b2069e19652293a3c11397336b",
+        "a9baf27f40844fcf19f2c3289e95cfaf74fdbe1d50d91f9e5f78442c8656f853"
+      ],
+      "observations": [
+        {
+          "observationId": "426c39e04075ad73bc9bb0c470607c280b2eddbc03b1cabbe323cab1ba34b43d",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/axe/failures/0"
+        },
+        {
+          "observationId": "8380cf04eed9d4fd984f258d400efaff553932b2069e19652293a3c11397336b",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/alfa/failures/0"
+        },
+        {
+          "observationId": "a9baf27f40844fcf19f2c3289e95cfaf74fdbe1d50d91f9e5f78442c8656f853",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "645a3deef66246cef890b2444324b9fabf2d1851f84ecf20b007bf71bf6d1462",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/services2/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:c0d5aa60581e44d88fc5520e9802f548591d03e740b14cac561f44ba71dd5993:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "5bc820a00b07d77743a48e67affc7fd4d8ae571a4b4680359d9e0b559881f867",
+        "6b0790347ad8ff29e08103612ffcc52188ca01571cc285ffcdd43a6737736209",
+        "ed38e922302ccc5f828d84c3ba8cc4c3c026253c340674f097a85d9b5099dca3"
+      ],
+      "observations": [
+        {
+          "observationId": "5bc820a00b07d77743a48e67affc7fd4d8ae571a4b4680359d9e0b559881f867",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/4/alfa/failures/0"
+        },
+        {
+          "observationId": "6b0790347ad8ff29e08103612ffcc52188ca01571cc285ffcdd43a6737736209",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/4/axe/failures/1"
+        },
+        {
+          "observationId": "ed38e922302ccc5f828d84c3ba8cc4c3c026253c340674f097a85d9b5099dca3",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/4/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "796f6b7597283f39e291927aa13484b6e7ef1c8bdf1f0cd4ed3baae23d392d3b",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/styles/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:5056862d17c2a9eca6384b88de3f0f665b6a1724dd668914c2a2253815c53c53:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1ab0b229106ce725bd0d73b9cb81f3d2f26a33ac906960c7d01b8f95e076606a",
+        "8df918ab25c39e101b52cce330aedab8c1f128fef0851279f28fe4d2c3994132",
+        "b7360b26a42d64cd5e8adb497d7fa274b1edf23cf2087fc6a74af84d0f38acd4"
+      ],
+      "observations": [
+        {
+          "observationId": "1ab0b229106ce725bd0d73b9cb81f3d2f26a33ac906960c7d01b8f95e076606a",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/alfa/failures/0"
+        },
+        {
+          "observationId": "8df918ab25c39e101b52cce330aedab8c1f128fef0851279f28fe4d2c3994132",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/axe/failures/0"
+        },
+        {
+          "observationId": "b7360b26a42d64cd5e8adb497d7fa274b1edf23cf2087fc6a74af84d0f38acd4",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "6c21e049455dfc81a22c5b41a24e43fa48122d3d0913b5b531d3c4a8060afe4a",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/sustainability/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:04ce8303a6510e06ab29908f0c043fcc9d6beddb651d5ec8cc97d22228d7c20f:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "123cc65c1a1a1c169c6dbb3aa66c3a75539ab8233e5eeeae8c72611f5138dd8d",
+        "79d4e8f93644d01ce11bfa8ff78d9fd7a188456159e173bc89d12bed658bbfae",
+        "a51b15c0b085f025238e9297a7262ce4073805ace87a609df8ccafbb305610c8"
+      ],
+      "observations": [
+        {
+          "observationId": "123cc65c1a1a1c169c6dbb3aa66c3a75539ab8233e5eeeae8c72611f5138dd8d",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/19/alfa/failures/0"
+        },
+        {
+          "observationId": "79d4e8f93644d01ce11bfa8ff78d9fd7a188456159e173bc89d12bed658bbfae",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/19/axe/failures/0"
+        },
+        {
+          "observationId": "a51b15c0b085f025238e9297a7262ce4073805ace87a609df8ccafbb305610c8",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/19/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "584339fec1ff50be609c2f57bd6753888bb34087a6fbf2c652f37fed69f807e7",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://civicactions.com/team/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:121df94f4b89728e3529ce0548a3bf0970e3d955927e81b27aa25e52f8d09bb4:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4d49c0a46499a01bd480548422892bb635b8438fa593d4eb6ab6d021dbed32c7",
+        "50d8d9029d615eaadb08c6f61ebf58baf6acec0833b563e98e9a29b045f10539",
+        "61c74434da08d5323664ee8dd54ac54757dd57f4883d7447b665fe0ad3cb5ab0"
+      ],
+      "observations": [
+        {
+          "observationId": "4d49c0a46499a01bd480548422892bb635b8438fa593d4eb6ab6d021dbed32c7",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/20/alfa/failures/0"
+        },
+        {
+          "observationId": "50d8d9029d615eaadb08c6f61ebf58baf6acec0833b563e98e9a29b045f10539",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/20/axe/failures/0"
+        },
+        {
+          "observationId": "61c74434da08d5323664ee8dd54ac54757dd57f4883d7447b665fe0ad3cb5ab0",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/20/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "3e0f6ca6840fd71bab011ff76bb7f62f0c07bc62ba42b2711252c44f7554844a",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    }
+  ],
+  "singles": [
+    {
+      "url": "https://civicactions.com/services/ditap/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:675daaa03e54d5092a844e865f52c720ab70c2933b45b98697b4fe1608462f54:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "059bf3b6eac1d8ff5fe74e4a8f15b5437ea5274ad6f37feb03b7bb5c7d618dc5"
+      ],
+      "observations": [
+        {
+          "observationId": "059bf3b6eac1d8ff5fe74e4a8f15b5437ea5274ad6f37feb03b7bb5c7d618dc5",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/cms-design-challenge-mvp/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:79f0c93f5333742ca5817b9e6b2231dcd68be1931bd29a30dec8f84589ed9083:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "05f5599776769055e27df7b696e1e85712f33959476b61d318719ac977191888"
+      ],
+      "observations": [
+        {
+          "observationId": "05f5599776769055e27df7b696e1e85712f33959476b61d318719ac977191888",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/21/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/Drupal-10/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:f3bac679ea78cc0937c7548be482d962aaf2e3d0825e68ecb3852cb0cb133a04:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "068e651b2c24eb58bc1cae5c68ec84d34f1da850dad4a50a4b943206fc040109"
+      ],
+      "observations": [
+        {
+          "observationId": "068e651b2c24eb58bc1cae5c68ec84d34f1da850dad4a50a4b943206fc040109",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/24/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/press/2020-03-02-civicactions-wins-cms-contract/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:a896500894f9fd66c0966a5a3eef04c52558559466a4d8b931963c3511ce6655:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "073305730ed289a759f6482c40aaaffd410bee9fb7e3505c61dd4e6f6a2ca7c3"
+      ],
+      "observations": [
+        {
+          "observationId": "073305730ed289a759f6482c40aaaffd410bee9fb7e3505c61dd4e6f6a2ca7c3",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/29/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/contact/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:01e06cc1788e6ba62b25c4bdad93ac2ace4951fe66e69d42192380b06942c653:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0d0afe48070d0fa5714c687bcdf019dde94dbc41944c50ad79ba8e3abdab7924"
+      ],
+      "observations": [
+        {
+          "observationId": "0d0afe48070d0fa5714c687bcdf019dde94dbc41944c50ad79ba8e3abdab7924",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/6/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/press/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:0073f9cb24a653f0a9da78d4151532f0e372505e65a664e684f2c1f6929a3793:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0d5cf7783c71a92db8d9995ae605c4e9696f68e5668396c6fc809807436c9377"
+      ],
+      "observations": [
+        {
+          "observationId": "0d5cf7783c71a92db8d9995ae605c4e9696f68e5668396c6fc809807436c9377",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/16/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/press/2022-01-05-civicactions-named-govtech-100-top-government-technology-companies-list/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:57f6e089b2392896bcef635ba9cd74c1cd2593942f77c71caff5175522102160:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1b533aad7d61d320b990c067063c9b8c11c5bd6254ff2360492f263b32c48b3c"
+      ],
+      "observations": [
+        {
+          "observationId": "1b533aad7d61d320b990c067063c9b8c11c5bd6254ff2360492f263b32c48b3c",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/36/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/team/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:121df94f4b89728e3529ce0548a3bf0970e3d955927e81b27aa25e52f8d09bb4:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "24722138461261b5a73505971adc24b17e507c3297f7c1585cbf3eb0bcbd9f56"
+      ],
+      "observations": [
+        {
+          "observationId": "24722138461261b5a73505971adc24b17e507c3297f7c1585cbf3eb0bcbd9f56",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/20/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:82fa1bfc9372905298733a1174079a743760ebb186e9d2e609d74ef72daae76a:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2b4c494e0c695b8b55ab1e8116268eb82a9c5db6174070affe2141ca73bde33c"
+      ],
+      "observations": [
+        {
+          "observationId": "2b4c494e0c695b8b55ab1e8116268eb82a9c5db6174070affe2141ca73bde33c",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/press/2021-07-19-civicactions-announces-va-ditap-graduation/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:8862d2738fc57c4335c9c5196a6f3eb8cf69870b5bdbe53ed81103141ef1c1fd:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2e611a38ce7969c969a133a0bb95c14323f1f9d53ce5edf4ba897b261b88f06d"
+      ],
+      "observations": [
+        {
+          "observationId": "2e611a38ce7969c969a133a0bb95c14323f1f9d53ce5edf4ba897b261b88f06d",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/37/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/services2/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:c0d5aa60581e44d88fc5520e9802f548591d03e740b14cac561f44ba71dd5993:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4532779cd785ec98a402df4a9b5c2266df866fbc01604d53ef26c8b82e2090ec"
+      ],
+      "observations": [
+        {
+          "observationId": "4532779cd785ec98a402df4a9b5c2266df866fbc01604d53ef26c8b82e2090ec",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/4/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/press/2021-09-08-civicactions-announces-ditap-grads-across-federal-agencies/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:66823994719f2e3b6dfd04d6de18d7c8b5911fb1e1e8cd57610b88759e5cb548:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "52d14277a2f46af10278acc36395021eeee5a1c99dc7b38c70d1ed49ee8028b5"
+      ],
+      "observations": [
+        {
+          "observationId": "52d14277a2f46af10278acc36395021eeee5a1c99dc7b38c70d1ed49ee8028b5",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/41/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/press/2021-05-03-civicactions-wins-nsf-recompete/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:ef704b22c20738441eab67b4124d049f4a159764110565a5ee05469554ffcaeb:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "55cd2a9746f9e7a3eaf7f872cb3dcaf8607db2fbbcbe727fd978093e33ede9c9"
+      ],
+      "observations": [
+        {
+          "observationId": "55cd2a9746f9e7a3eaf7f872cb3dcaf8607db2fbbcbe727fd978093e33ede9c9",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/licensing/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:2df47efa97bd015c348a58cc3de4f27bd365fe907e326889097de182381008da:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "5a5d88f99132e3499f1f868785100209978afed76f08c86810b3b5730c222fcd"
+      ],
+      "observations": [
+        {
+          "observationId": "5a5d88f99132e3499f1f868785100209978afed76f08c86810b3b5730c222fcd",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/press/2024-07-09-CivicActions-Appoints-Mike-Gifford/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:897f24f2890db72d8a795e902ae2c5f409a3ad2622fc0d03108ca2f2438866d8:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "60902fc1a4d549c65c5892f7ea72df494c4653dbe5b1d0933efacaf88c342ee8"
+      ],
+      "observations": [
+        {
+          "observationId": "60902fc1a4d549c65c5892f7ea72df494c4653dbe5b1d0933efacaf88c342ee8",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/38/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/privacy/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:60fd4d5776d011a85670cb793e1f1b85e054bee655e3734ce74a57cf751b5088:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "62edee7dd11cb87da2b88b39abe846ec2423ad2d646912ee13ae731b6565c49f"
+      ],
+      "observations": [
+        {
+          "observationId": "62edee7dd11cb87da2b88b39abe846ec2423ad2d646912ee13ae731b6565c49f",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/17/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/services/ditap/register/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:6447b6f2ee0625c9a83db66eceb38392b4286ed482c158c96616926e63c5d529:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "65ca90c6c064bbc0869d9e1ad82cce9b1b30ee3f3bceea20b0da40b84da3d0c9"
+      ],
+      "observations": [
+        {
+          "observationId": "65ca90c6c064bbc0869d9e1ad82cce9b1b30ee3f3bceea20b0da40b84da3d0c9",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/nyc-metro-transit-digital-clocks/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:2eeb21a760f995e6ff92da6064f9bc73a78d3fd5ec7831b3326f7270f238c222:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "69d927335d98c7c41d93861c00ee944c4ebca99b8ba789ae960811314deb6987"
+      ],
+      "observations": [
+        {
+          "observationId": "69d927335d98c7c41d93861c00ee944c4ebca99b8ba789ae960811314deb6987",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/35/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/press/3/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:fd95476cceab8a805d13d6d6d45d29bdbf65269623c89402866a97ebb5ff3413:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7859ee3017d8630b9e71fb7f4b7ade4315c701999f02430b50fa4b4abd8ccd5d"
+      ],
+      "observations": [
+        {
+          "observationId": "7859ee3017d8630b9e71fb7f4b7ade4315c701999f02430b50fa4b4abd8ccd5d",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/42/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/cms-web-experience-services/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:e33b50ff1a78be636ee91f623b336614ec65e9fbf232c8204d06ba25f7153bcb:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7941f60ce6f621d19ba8fac17a180002fdf270e8fb4b43acfe759b11e840fd71"
+      ],
+      "observations": [
+        {
+          "observationId": "7941f60ce6f621d19ba8fac17a180002fdf270e8fb4b43acfe759b11e840fd71",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/accessibility-statement/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:a8a9cbcb1cd94b322d57be2123a2a70baab5810e2fad47cc720123dc15df0163:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7a42bf9ebab1c3c2c79dbd01cd90e39f9678284cbac2db0ff5b2cf5ece9d7768"
+      ],
+      "observations": [
+        {
+          "observationId": "7a42bf9ebab1c3c2c79dbd01cd90e39f9678284cbac2db0ff5b2cf5ece9d7768",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/nsf-website-redesign/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:05155fda79cb4d1c6b0a9f835e8fee32b64b5ebd2fa21935a1853539a0026f51:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7dea63127f04c0dba85ad936fd867cd7ff92b5a4ee4bc090d95f25ff9d06d9cc"
+      ],
+      "observations": [
+        {
+          "observationId": "7dea63127f04c0dba85ad936fd867cd7ff92b5a4ee4bc090d95f25ff9d06d9cc",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/27/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/sustainability/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:04ce8303a6510e06ab29908f0c043fcc9d6beddb651d5ec8cc97d22228d7c20f:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "80710c801c955a5487b530acaaee24a46af92e300dccbc378801c7658756e8c2"
+      ],
+      "observations": [
+        {
+          "observationId": "80710c801c955a5487b530acaaee24a46af92e300dccbc378801c7658756e8c2",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/19/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/press/2020-11-09-civicactions-acquires-openconcept/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:2917cf44cdd4b06b3560ed594b7034fe4fda3b3d31080e58685a461da2597d3f:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8218818f991903c4ee9de52a27e2801570fdfedebb08957cdc0e5e9ecff938c0"
+      ],
+      "observations": [
+        {
+          "observationId": "8218818f991903c4ee9de52a27e2801570fdfedebb08957cdc0e5e9ecff938c0",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/31/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/fcc-website-modernization/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:1a92daab5b2b5b5b647947bb53a225ebc49da312157c0b2819ed5877d3464b23:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8500b83d7f19c9d0ccdaac86166fefe2d5c3b4ac64e2971ddcd25c9e2375ae1c"
+      ],
+      "observations": [
+        {
+          "observationId": "8500b83d7f19c9d0ccdaac86166fefe2d5c3b4ac64e2971ddcd25c9e2375ae1c",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/25/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/va-cms-modernization/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:3c0ac1d63d7de8f246e779a3e05eb63e1a65db576dd34a154dc2e20dc817b903:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "86b166b7ac422089fc2b8b67b1f4f956f677e3de529d99b590a6ef2527e3f151"
+      ],
+      "observations": [
+        {
+          "observationId": "86b166b7ac422089fc2b8b67b1f4f956f677e3de529d99b590a6ef2527e3f151",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/40/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/contracting/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:15eb2736a1f582292e1a429a5c1c18816f1c22c80c7a11cb0a79d033833e3c57:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8aef57cb72961fc9910640d39344c0fd828e9f380b20985d919fef9c65571247"
+      ],
+      "observations": [
+        {
+          "observationId": "8aef57cb72961fc9910640d39344c0fd828e9f380b20985d919fef9c65571247",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/13/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/cybergeek/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:41f701a2bb289635420b27d497558fec089980860c525c53e465fa3c8d0e409a:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "91cb8801ec316a86e2e4bfa4ff09078b410c5f226d8bd0cacc5a5fb93b7ce7c5"
+      ],
+      "observations": [
+        {
+          "observationId": "91cb8801ec316a86e2e4bfa4ff09078b410c5f226d8bd0cacc5a5fb93b7ce7c5",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/22/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/styles/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:5056862d17c2a9eca6384b88de3f0f665b6a1724dd668914c2a2253815c53c53:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "98ae92e82cde6bafbc31abfd354cc9d2cd16b1dc93020a0af214a989f881d9ef"
+      ],
+      "observations": [
+        {
+          "observationId": "98ae92e82cde6bafbc31abfd354cc9d2cd16b1dc93020a0af214a989f881d9ef",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/dept-of-education-system-lifecycle-development-management/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:03b36724d65f6733d84ff3e498bf7df2ff450d09f51ebba784bc6c9e719595b3:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "9a462ac81d9a37c48e86ee473533b7baf22a35d915f1be687472cc994c03e453"
+      ],
+      "observations": [
+        {
+          "observationId": "9a462ac81d9a37c48e86ee473533b7baf22a35d915f1be687472cc994c03e453",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/23/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/press/2024-01-05-CivicActions-Partners-with-aamdsif/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:f49253eea50fe2b65e6d79ad854e58df96d122dde6693ebcb21a6b8192c1dd5f:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "9bfa16c5b4beb2715656076f23708aa25c7e575f3586e34ba97ad256e75b0eff"
+      ],
+      "observations": [
+        {
+          "observationId": "9bfa16c5b4beb2715656076f23708aa25c7e575f3586e34ba97ad256e75b0eff",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/44/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/press/2020-08-14-civicactions-certified-to-deliver-ditap/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:7097ee05e843c8550d1343a0061ca2f813952ec4ddda4ee779448cea7ac3b27e:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b039a6f0c47114a25590147ccfd420f70ccff3a82c2c3f19505c4d94e4c8125e"
+      ],
+      "observations": [
+        {
+          "observationId": "b039a6f0c47114a25590147ccfd420f70ccff3a82c2c3f19505c4d94e4c8125e",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/30/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/va-alt-text/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:f2f6652180b2759db1de71b5ead6ea3eae278c09f6e3c64758c0e928e39fdaea:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b0db5b8771f144069445cc1e2dda25c127028f2157464de45fbf61897fc3ed90"
+      ],
+      "observations": [
+        {
+          "observationId": "b0db5b8771f144069445cc1e2dda25c127028f2157464de45fbf61897fc3ed90",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/39/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/open-acr/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:536e8145838c30912f9b6a2a01112b0bd0b056746c3f87c317fec24cc873a4dd:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b1683d6a2a5638d1d774ad38219cd0a260e9d28905a93ab7d06389899dd8be83"
+      ],
+      "observations": [
+        {
+          "observationId": "b1683d6a2a5638d1d774ad38219cd0a260e9d28905a93ab7d06389899dd8be83",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/press/2021-07-08-gsa-engages-civicactions-to-modernize-vpat/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:f486b29155e538a0a4410df55157b9780841a4d3a90a30000e8b4704ffd5b576:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b786ea9608f07a13e37d164312d252aea0c66828613a628cdc6a5dc0fc4d6d29"
+      ],
+      "observations": [
+        {
+          "observationId": "b786ea9608f07a13e37d164312d252aea0c66828613a628cdc6a5dc0fc4d6d29",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/34/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:d60d1510705a2cc4e30b580176bb6484601de065cbcb4de37ae772b2450e0905:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c1f010281e539c5fb24cd42393d6eacafd290b7d7b1d717bd15e6e8542ced6f4"
+      ],
+      "observations": [
+        {
+          "observationId": "c1f010281e539c5fb24cd42393d6eacafd290b7d7b1d717bd15e6e8542ced6f4",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/12/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/services/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:e533cfcd75d2da6b36332a2d8b696c8cd77872abec6b1efa05b86a25c7ae1bdb:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c9b438953a3dc3994d61bcb0b3552ea5ee724925e6ec77d49a6b0b50b13e6c13"
+      ],
+      "observations": [
+        {
+          "observationId": "c9b438953a3dc3994d61bcb0b3552ea5ee724925e6ec77d49a6b0b50b13e6c13",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/press/2024-01-16-CivicActions-Announces-Impact-Report/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:ed3386737f646a43807f0445f0836cf5d43f82f51c4b05c64eb9cd7478bcafce:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "e01902a1f33928a2a557bd6c0b19c4b0e66f2767ec011803fcc87fd487a1c174"
+      ],
+      "observations": [
+        {
+          "observationId": "e01902a1f33928a2a557bd6c0b19c4b0e66f2767ec011803fcc87fd487a1c174",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/careers/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:cff523b53e46c52866452cc2294e89c5e096c358c3a24558dced4fb01d365d8b:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "e09d21ed0086f462e64e6ac807af70d8a0b00d0cf1698a9cf540dc8ec25f6179"
+      ],
+      "observations": [
+        {
+          "observationId": "e09d21ed0086f462e64e6ac807af70d8a0b00d0cf1698a9cf540dc8ec25f6179",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/11/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/press/2/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:c8fcdfa7f190be0edd126b872653a6a552125a6abc332781f7fed01d684285c8:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "e0af0e4f0df19d8c318908ae5793a5a1e7af792dac4d3e6923efffe5f1e2287d"
+      ],
+      "observations": [
+        {
+          "observationId": "e0af0e4f0df19d8c318908ae5793a5a1e7af792dac4d3e6923efffe5f1e2287d",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/28/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/georgia-workforce-open-data/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:f13e595ae3be218bf0675384f08bf462ba661a4b8e804068fea0b3b2d2d002b5:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "eab5b40574aa6bb5d97720f4347f70b39f7b0041c1b8961b27b636ef3fd3a0c5"
+      ],
+      "observations": [
+        {
+          "observationId": "eab5b40574aa6bb5d97720f4347f70b39f7b0041c1b8961b27b636ef3fd3a0c5",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/26/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/press/2021-05-11-civicactions-wins-department-of-ed-recompete/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:cc34190b52c1a10b55b16ed908b4c78788ea8da2db94376ec8eff3dfaf4754a6:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "f024f37c7e623a7d02097a4bd08d7db36759a62ceecc4045155633c12b77012f"
+      ],
+      "observations": [
+        {
+          "observationId": "f024f37c7e623a7d02097a4bd08d7db36759a62ceecc4045155633c12b77012f",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/33/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/press/2022-04-21-civicactions-announces-Ryerson-partnership-digital-accessibility/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:317556aa62b3cab46816c50a34d5cf30ce381e61e8908195dfb264c0a0c79e30:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "f60104b7c0fa63f7274bac2a89bbe0b8df542a4d7f8d2423531ac36d474d9c80"
+      ],
+      "observations": [
+        {
+          "observationId": "f60104b7c0fa63f7274bac2a89bbe0b8df542a4d7f8d2423531ac36d474d9c80",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/case-studies/globalnet-platform-support/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:32c9fab1becec75a2b8b6047d5470ec5249972d2ca8d35283090f7f5cdec535b:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "f8c424ff94f77ccae4d49206dbb99ea80ede3c8c4e5abb710092d77cc67343c5"
+      ],
+      "observations": [
+        {
+          "observationId": "f8c424ff94f77ccae4d49206dbb99ea80ede3c8c4e5abb710092d77cc67343c5",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/10/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://civicactions.com/feedback/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:06788d4c7e9bea9b37e3b28d80da1cbc839f613fbb2189de426feae397638dbe:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ff7521819144e30e5767d1ce0b59528929457046e9aacda3e90913cc1c4f5978"
+      ],
+      "observations": [
+        {
+          "observationId": "ff7521819144e30e5767d1ce0b59528929457046e9aacda3e90913cc1c4f5978",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/14/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    }
+  ],
+  "related": [],
+  "disagreements": [],
+  "notComparable": []
+}

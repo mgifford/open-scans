@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "act-coverage/1",
+  "generatedAt": "2026-12-11T12:06:24.841Z",
+  "issueNumber": 189,
+  "scanTitle": "CivicActions.com -",
+  "engineExecution": {
+    "axe": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 45,
+      "failedRuns": 0
+    },
+    "alfa": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 45,
+      "failedRuns": 0
+    }
+  },
+  "summary": {
+    "actRulesObserved": 2,
+    "multipleEngines": 2,
+    "multipleEnginesWithSilence": 0,
+    "singleEngine": 0,
+    "reviewSuggested": 0
+  },
+  "rules": [
+    {
+      "actRuleId": "bc659a",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/bc659a/",
+      "title": null,
+      "ruleType": null,
+      "ruleStatus": null,
+      "wcag": [],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "meta-refresh",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r9",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "meta_refresh_delay",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "enough-time/meta-refresh",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "META_REFRESH",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint",
+        "sa11y"
+      ],
+      "enginesReporting": [
+        "axe",
+        "alfa"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "axe": 90,
+        "alfa": 45
+      },
+      "findings": 135,
+      "distinctTargets": 45,
+      "coverage": "multiple-engines",
+      "reviewSuggested": false
+    },
+    {
+      "actRuleId": "bisz58",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/bisz58/",
+      "title": null,
+      "ruleType": null,
+      "ruleStatus": null,
+      "wcag": [],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "meta-refresh",
+          "status": "verified"
+        },
+        {
+          "engine": "axe",
+          "ruleId": "meta-refresh-no-exceptions",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r96",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "enough-time/meta-refresh-no-exception",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "META_REFRESH",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "accesslint",
+        "sa11y"
+      ],
+      "enginesReporting": [
+        "axe",
+        "alfa"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "axe": 90,
+        "alfa": 45
+      },
+      "findings": 135,
+      "distinctTargets": 45,
+      "coverage": "multiple-engines",
+      "reviewSuggested": false
+    }
+  ]
+}
