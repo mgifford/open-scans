@@ -83,6 +83,8 @@ schemas or tests.
 **Verified**
 
 - `npm run lint`: pass.
+- PR [#491](https://github.com/mgifford/open-scans/pull/491) CI: AccessLint
+  pass, `bdd-acceptance` pass in 1m56s, `Lint and unit tests` pass in 3m28s.
 - `npm test`: 1,506 pass / 1 skip / 0 fail, exit 0 (duration 63.2 s). One
   earlier full run had a live-network failure in the known-flaky
   `run-scan-output` test; the test passed in isolation (`2 pass / 0 fail`). The
