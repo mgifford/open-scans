@@ -1,11 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-11
-**Open Scans checkpoint:** `d9631a91` on `main` (Stage A and the lease/replay
-follow-up merged). Stage B is open as PR #485; Stage C1 is on
-`feat/engine-retries`, and the accessibility-evidence work merged as #488.
-The conforming-control integration in this handoff is on `feat/goose-controls`
-for maintainer review.
+**Current checkpoint:** `6cd130e5` on `main` (conforming-control integration,
+PR #491). Merged in this workstream: #485, #487, #488, #489, #490 and #491.
+Stale local branches from the merged workstream have been removed.
 There is one successful controlled run, but no multi-week evidence for the
 24-hour objective yet. See `docs/RELIABILITY-HANDOVER.md`.
 **Previous checkpoint:** `3fadcf1b` on `main` (PR #481 merged); before that
@@ -25,16 +23,59 @@ was verified, not the full requirement set.
 
 This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
-schemas or tests.
+schemas or tests. Process lessons from this workstream are in
+[LESSONS-LEARNED-2026-12-11.md](LESSONS-LEARNED-2026-12-11.md).
+
+---
+
+### Open follow-ups
+
+Nothing below is approved for an unattended production run. These are the
+remaining evidence and integration tasks, in the order a future session should
+consider them.
+
+- [ ] **Multi-week #401 evidence.** The 24-hour objective has one controlled
+  all-engine audit (50/50 URLs, 35m24s), not a scheduled series. Collect
+  consecutive occurrences before claiming the objective is met.
+- [ ] **Live conforming-control comparison.** Capture a fresh reference
+  snapshot and compare the existing #401 audit evidence. Do not launch a new
+  workflow solely to exercise the comparison. Requires maintainer approval.
+- [ ] **Independent review of the six curated controls.** They remain
+  unreviewed upstream. A reported failure against a control is a
+  reference-review requirement, not a confirmed false positive.
+- [ ] **Screen-reader, Firefox and WebKit verification.** The new control and
+  evidence report surfaces were checked only in Chromium with axe; 320px,
+  forced-colours and no-JS were checked separately.
+- [ ] **Browser interaction state.** Natural-language interaction instructions
+  for the filter and disclosure controls are not executed. Those expectations
+  stay `insufficient-execution-evidence`.
+- [ ] **`role` and `text` reference locators.** They cannot be resolved from an
+  engine locator alone and remain unmatched or unsupported.
+- [ ] **Cross-project target identity.** Open Scans DOM target ids and Goose
+  occurrence fingerprints are not unified; locator matching is the fallback.
+- [ ] **Per-target manual-review retention.** Axe incomplete and Equal Access
+  potential/manual outcomes remain counts, not target-level observations.
+- [ ] **Phase 5 complementary evidence.** Guidepup/AI evidence consumption,
+  assistive-technology integration and shared evidence with Accessibility
+  Skills are assessed but not implemented. Do not add a second AI evaluation
+  framework.
+- [ ] **`ai-home` boundary.** Its public README returned 404 on 2026-12-11, so
+  no dependency was assumed. Recheck only if a public contract appears.
+- [ ] **Historical report republishing.** Existing published reports were not
+  rewritten after generator/report-language changes. Republishing is a separate
+  maintainer decision.
+- [ ] **ACT laboratory refresh.** The committed `latest*.json` has zero resolved
+  targets and is labelled `insufficient-evidence`; the next scheduled ACT run
+  should replace it with fresh target evidence.
 
 ---
 
 ### 2026-12-11 (conforming controls, published manifest and false-positive investigation)
 
-- **Branch:** `feat/goose-controls`, open as
-  [PR #491](https://github.com/mgifford/open-scans/pull/491) for maintainer
-  review; not merged. No production scan, upstream issue or Goose repository
-  change.
+- **Branch:** merged as PR
+  [#491](https://github.com/mgifford/open-scans/pull/491) (squash commit
+  `6cd130e5`) on 2026-12-11. No production scan, upstream issue or Goose
+  repository change.
 - **Purpose:** consume the now-published `known-controls-published/1` manifest,
   investigate engine behaviour against conforming controls and keep potential
   false positives separate from confirmed ones.
@@ -130,10 +171,10 @@ schemas or tests.
 
 **Next safe step**
 
-- Review the ingestion and report contract. If approved, capture a reference
-  snapshot and run the existing #401 audit, then compare the captured
-  observations rather than launching a new workflow. Do not merge or run a
-  production workflow without maintainer approval.
+- The ingestion and report contract are merged. The remaining production step
+  is to capture a fresh reference snapshot and compare an existing #401 audit,
+  rather than launching a new workflow. Obtain maintainer approval first; do not
+  run a production workflow solely to test the comparison.
 
 ### 2026-12-11 (accessibility evidence, false positives and ACT alignment)
 

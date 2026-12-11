@@ -1,6 +1,6 @@
 # Accessibility evidence capability inventory
 
-**Status:** 2026-12-11, updated on branch `feat/goose-controls`.
+**Status:** 2026-12-11, merged on `main` (#488 and #491).
 **Purpose:** identify what exists before extending it, so the work reuses one
 scanning, normalization, mapping and reporting pipeline instead of creating a
 parallel stack.
