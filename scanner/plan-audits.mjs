@@ -355,6 +355,9 @@ function main() {
       `[dispatcher] leases: released=${reconciliation.released.length} kept=${reconciliation.kept.length} errors=${reconciliation.errors.length}`
     );
   }
+  for (const error of reconciliation.errors) {
+    console.error(`[dispatcher] lease reconcile failed for ${error.auditId} (run ${error.runId}): ${error.error}`);
+  }
 
   try {
     store.prune({ maxAgeDays: config.scheduler.maxAuditStateAgeDays, now });

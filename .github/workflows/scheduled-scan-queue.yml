@@ -86,6 +86,8 @@ jobs:
         env:
           MANUAL_ISSUE_NUMBER: ${{ github.event.inputs.issue_number || '' }}
           GITHUB_RUN_ID: ${{ github.run_id }}
+          # The Actions API call for lease reconciliation needs an explicit token.
+          GH_TOKEN: ${{ github.token }}
       - name: Persist audit state before dispatch
         run: |
           mkdir -p audit-state
