@@ -2,9 +2,10 @@
 
 **Status:** PR #480 (`dba5aa95`), Stage A as PR #483 (`c4642e2d`) and the
 lease/replay follow-up as PR #484 (`3db256e6`) are merged. Stage B (acknowledged
-remote checkpoints) is in review. The fixed scheduler completed a controlled
-audit end to end. There is one successful run, not yet a multi-week series.
-Operational claims are labelled as such.
+remote checkpoints) is PR #485; Stage C1 (independent engine retries) is stacked
+on it as PR #486. The fixed scheduler completed controlled and scheduled audits
+end to end. There is not yet a multi-week series. Operational claims are
+labelled as such.
 **Scope:** the timed-issue workflow (`WEEKLY:`, `MONTHLY:`, `QUARTERLY:`,
 `MONDAY:` … `SUNDAY:`), the code that plans it, and the state it keeps.
 **Not changed:** the scanning engines, ACT mappings, deduplication, report
@@ -448,6 +449,41 @@ discovered URL that redirects outside the audit scope) is terminal: it is
 counted as `excludedEvaluations`, never as a successful evaluation, and the
 audit can finish with `coverage: partial` and no pending work.
 
+### Independent engine outcomes
+
+Each URL result already contains one object per engine (`axe`, `alfa`,
+`equalAccess`, `accesslint`, `sa11y`) plus the page-level `reflowRisk` and
+`semantica11y` indicators. `scanner/engine-retry.mjs` classifies each object:
+
+| Outcome | Meaning |
+| --- | --- |
+| `completed` | the engine executed and returned a result |
+| `retry-pending` | timeout, browser crash, engine exception, fetch failure or missing engine field |
+| `unsupported` | the page is a non-HTML document |
+| `not-requested` | the engine was not part of the frozen configuration |
+| `excluded` | the URL redirected outside the audit scope |
+| `missing` | a legacy result has no object for a requested engine |
+
+On `--resume`, a URL with a failed engine is not reused wholesale:
+
+1. Fetch the page once.
+2. Run only the `retry-pending` engines (and indicators); all other engine
+   objects are copied from the preserved result.
+3. Re-run duplicate, cross-engine and locator-corroboration passes.
+4. Checkpoint the merged result.
+
+The evaluation identity is
+`sha256(auditId, urlId, engineId, browserProfileId, configurationHash)` and is
+recorded in the checkpoint envelope. It is removed before report generation, so
+the published report schema is unchanged. A URL with a pending engine is not a
+completed URL evaluation; the manifest stores per-engine coverage and the issue
+comment reports it separately from WCAG conformance.
+
+Real bounded URL batches are not implemented yet: `batch.defaultUrlCount`,
+`batch.minUrlCount`, `batch.maxUrlCount` and `batch.maxDurationMinutes` remain
+inactive. One worker job still scans all remaining URLs up to its budget, with
+per-URL and per-engine recovery.
+
 ### Timeout layers (current values)
 
 | Layer | Value | Where |
@@ -682,11 +718,13 @@ Migration and rollback:
    checks prevent stale writes, but two successful pushes to the same manifest
    are settled by rebase/retry, not by a distributed compare-and-swap. A failed
    push leaves the previous attempt's state and the run is red. Stage A residual.
-10. Engine-level evaluation identity and retries are **not** implemented.
-    Coverage is URL-level; one failed engine marks that URL as failed and the
-    whole URL is rescanned. Stage C.
-11. Logical batches (`batch.*` settings) are validated but not used for
-    scheduling. One audit is one worker job. Stage C.
+10. Engine-level identity and targeted retries are implemented. Per-engine
+    retry budgets are not: the audit attempt budget bounds the whole audit.
+    There is no engine capability registry, so shared browser/page execution
+    compatibility is still established by the existing adapters only.
+11. Logical URL batches (`batch.defaultUrlCount`, `minUrlCount`, `maxUrlCount`,
+    `maxDurationMinutes`) are validated but not used for scheduling. One audit is
+    one worker job. Stage C2.
 12. The public scheduling dashboard, reliability metrics and resource
     measurements are not implemented. The Actions job summary is the current
     operational view. Stage D.
