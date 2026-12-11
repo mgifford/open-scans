@@ -1,0 +1,721 @@
+{
+  "schemaVersion": "history-comparison/1",
+  "generatedAt": "2026-12-11T19:56:40.421Z",
+  "previous": {
+    "generatedAt": "2026-12-11T12:06:24.837Z",
+    "issueNumber": 189,
+    "scanTitle": "CivicActions.com -",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 180,
+      "repeatedObservations": 0,
+      "correlatedObservations": 135,
+      "singleEngineObservations": 45,
+      "insufficientEvidenceObservations": 0,
+      "notComparableObservations": 0,
+      "correlatedIssues": 45,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 45,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 45,
+      "relatedFindings": 0,
+      "targetDisagreements": 0
+    }
+  },
+  "current": {
+    "generatedAt": "2026-12-11T19:56:40.396Z",
+    "issueNumber": 189,
+    "scanTitle": "CivicActions.com -",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 180,
+      "repeatedObservations": 0,
+      "correlatedObservations": 135,
+      "singleEngineObservations": 45,
+      "insufficientEvidenceObservations": 0,
+      "notComparableObservations": 0,
+      "correlatedIssues": 45,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 45,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 45,
+      "relatedFindings": 0,
+      "targetDisagreements": 0
+    }
+  },
+  "comparable": true,
+  "comparability": {
+    "status": "comparable-with-unknown-conditions",
+    "comparable": true,
+    "confounders": [],
+    "reasons": [
+      "one execution has no recorded scan context",
+      "engine versions are not recorded in both executions"
+    ]
+  },
+  "comparisonId": "a131ff62b76135f6e907fbf6bff064ba71dbf1a20555e6260fc68f3b74f1c6e2",
+  "metadataDifferences": [],
+  "counts": {
+    "previousIssues": 45,
+    "currentIssues": 45,
+    "persisting": 0,
+    "changed": 45,
+    "new": 0,
+    "notObserved": 0
+  },
+  "reconciliation": {
+    "currentAccountedFor": 45,
+    "currentIssues": 45,
+    "previousAccountedFor": 45,
+    "previousIssues": 45,
+    "complete": true
+  },
+  "changes": {
+    "persisting": [],
+    "changed": [
+      {
+        "correlatedIssueId": "3028b7924db790efc2c5b320b941e433a253de1462b17adebdd7d2bfea2ad808",
+        "previousIssueId": "648098d97cbc026dc61dcb80601eba720d1280d9838401622715148a44920159",
+        "url": "https://civicactions.com/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:82fa1bfc9372905298733a1174079a743760ebb186e9d2e609d74ef72daae76a:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:a9127540a4d5e6aac8fa36109a1371d631ce1a780a8e92ac6fd34d74421e2300:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "f41bd5ab746b9acfeaa9ea4d640b1b4cf7e0725739eb54339a1ce5858218ba9c",
+        "previousIssueId": "a98a6ef2719d13f608b95ca8931b9b33113997c75304e6201a1ffd06f4ec6320",
+        "url": "https://civicactions.com/accessibility-statement/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:a8a9cbcb1cd94b322d57be2123a2a70baab5810e2fad47cc720123dc15df0163:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:be0605dce5b154b2e82b95a0cc07959ad9fa9a61372495fa6d6fefaf0d2942e0:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "2fb35a13f4dcc526dbb87c247446510cc3b43c2c09587017934c0e1c5cf17a65",
+        "previousIssueId": "85b0df0b0dbc0fd4234caedcf81c25ab6bd5560ee1b27cd2c60e97bf6ede228a",
+        "url": "https://civicactions.com/careers/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:cff523b53e46c52866452cc2294e89c5e096c358c3a24558dced4fb01d365d8b:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:1f496f171faefc64a984bbc48be09ce149d2c080d7d0556e2d75f7d349e229e8:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "44fba04c3ec2c80020d2bbd77ec2c0b7bb1539cb1b72dc4ba913a059cd3e88b1",
+        "previousIssueId": "a76ac749e4ff5f6753f72f7972686bfc96eea2ff586145125fed38400e84b7e8",
+        "url": "https://civicactions.com/case-studies/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:d60d1510705a2cc4e30b580176bb6484601de065cbcb4de37ae772b2450e0905:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:162ca3d847f50fb1d47a0fa3fb14c233ff635534b4dddab74237864ea283b589:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "85d3ce03a10b7b9848392db79bf8872fb81f42951810766f523eff1c707c486c",
+        "previousIssueId": "77235d8cd6b0b7696958e0345650498070f4b2035511bcb47d7cdf0f8f661cbe",
+        "url": "https://civicactions.com/case-studies/cms-design-challenge-mvp/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:79f0c93f5333742ca5817b9e6b2231dcd68be1931bd29a30dec8f84589ed9083:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:c753c9d8d812f9fba52afb06292b9033df19ae94a2ece1bb768a7f99de16778d:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "40495fd4efa44eeaf2d380794b72c6465c3f7b14b47a9b57e32945dfe034af70",
+        "previousIssueId": "1ce3572fa757126962baf25b99d502192c3a081873e7d8a90d8494db4f716454",
+        "url": "https://civicactions.com/case-studies/cms-web-experience-services/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:e33b50ff1a78be636ee91f623b336614ec65e9fbf232c8204d06ba25f7153bcb:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:5b9de11bf090df893c528c656a93e88f147d5a767c8dfac060ab173fec789943:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "a8ad0cc082296446e329c1f98b06585c1e58988070501efee215538bb05c0da6",
+        "previousIssueId": "bf23abbb0c9a8d12bb6d7e077bc495a8aaf0985a9f1a7cf2281893a5aa220ae9",
+        "url": "https://civicactions.com/case-studies/cybergeek/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:41f701a2bb289635420b27d497558fec089980860c525c53e465fa3c8d0e409a:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:61c7c961182a37a83cf7360ee0f3a1ebda970d87373e991127aa49d7b987a986:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "55422e65268200f9d70cfcb38378891774037593c6536256c552629abdfeb3ed",
+        "previousIssueId": "480370dbf298bedc5bb05556ca9586f450ae54c06121362e6d7fadd1af4f6e34",
+        "url": "https://civicactions.com/case-studies/dept-of-education-system-lifecycle-development-management/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:03b36724d65f6733d84ff3e498bf7df2ff450d09f51ebba784bc6c9e719595b3:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:2bb6f88b18a0ccba422ddd968561a5d0d91e0d8c63ff42675615efdfbf4edd76:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "b5f7587644f0f6b5f03348114b57adc30418e4d65f48a43468a9cfe856b520c6",
+        "previousIssueId": "756844f580efe4d715f4ae42b9dee595415456d4452d77856155dcbb3144388b",
+        "url": "https://civicactions.com/case-studies/Drupal-10/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:f3bac679ea78cc0937c7548be482d962aaf2e3d0825e68ecb3852cb0cb133a04:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:52dddfa4d6f1233ba7e59785b1fe34aa22af870a7e34715ee208be96d7d2b897:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "a2bc776e090f318eee8810c3b0bc2c2df06978f11f09d87a9817b215f82e5eec",
+        "previousIssueId": "a908b749018573ffb77782df52e7615b778bca1722b0df41e67650aef70a2f8c",
+        "url": "https://civicactions.com/case-studies/fcc-website-modernization/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:1a92daab5b2b5b5b647947bb53a225ebc49da312157c0b2819ed5877d3464b23:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:95880bcae125df57c1fb4dabd0f475d1086bac3afe9df0fb9aed4e707643fe9a:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "377105c64e6e56cff228bb1bab00c682ab8260066b02ef434d4973c29e41a9e3",
+        "previousIssueId": "08a2c240410315420be20502c939f992adf5d62c654569cd7012773acc85c1c9",
+        "url": "https://civicactions.com/case-studies/georgia-workforce-open-data/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:f13e595ae3be218bf0675384f08bf462ba661a4b8e804068fea0b3b2d2d002b5:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:9f440af266db815e3e3389c77c2549d182dedac9ea81a63e92040306cc67417b:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "0b08024d51e13bbdd44f841b80e5082e5bd46caf6481b2f3557500e9dadf9fae",
+        "previousIssueId": "8c2154680d9da1476b5c122b008844c9cd93b65480cc40dbc322c914c61adb82",
+        "url": "https://civicactions.com/case-studies/globalnet-platform-support/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:32c9fab1becec75a2b8b6047d5470ec5249972d2ca8d35283090f7f5cdec535b:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:e4dfc40c1a5402d8da8622f26aa3558cd46eec797b34faba366e9200f30a9987:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "57e152895510c9330fda5c3669ca8013cb27c5796b63bb9cf43b5574da3555b1",
+        "previousIssueId": "e51b4db97888d958609b996076d57baa8c2039f721e542d77b68143224eeb596",
+        "url": "https://civicactions.com/case-studies/nsf-website-redesign/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:05155fda79cb4d1c6b0a9f835e8fee32b64b5ebd2fa21935a1853539a0026f51:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:49abbcdc99ec149e1b20aec152826facf879940de37e238541206106b8e6f96d:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "2605cdbe6521ea591b77cfcbbb0a8feb5220a9a5604c8b256047b952150ee386",
+        "previousIssueId": "cbded067dbecdb733e0f95ad15d66dbbf17fe810548a5c3b71a49f817775e1d6",
+        "url": "https://civicactions.com/case-studies/nyc-metro-transit-digital-clocks/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:2eeb21a760f995e6ff92da6064f9bc73a78d3fd5ec7831b3326f7270f238c222:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:fd8db2581dcbc11a4be764f2b4ac2ca3a533e41e1a50b46c22de19fdcb9b21ef:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "39b10ff98733d2db404b4ec3bdf6b7c4bb877e27c516d0f66edf33c590eee5b4",
+        "previousIssueId": "3e16e1c3d3d4a4eb8fd1f4af5012ce95125f4d5c8689fe5e0369f2121b813587",
+        "url": "https://civicactions.com/case-studies/open-acr/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:536e8145838c30912f9b6a2a01112b0bd0b056746c3f87c317fec24cc873a4dd:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:32b1be99629c59813df72830a3935bb316f1a07b1ef9548f721d6befde535f08:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "c5a0759a80d3c2bae5fff9a376c9940c91acc94f19bce5e6290e3dcdec37cb92",
+        "previousIssueId": "3126a1ab36e96b4b6d0bd337218665337714ed2b5b8e77c76c192447c169688e",
+        "url": "https://civicactions.com/case-studies/va-alt-text/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:f2f6652180b2759db1de71b5ead6ea3eae278c09f6e3c64758c0e928e39fdaea:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:8599d81bebf30a7e59f22f79e17400f56a5cca6573800c0fa1bd3448082aaa02:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "5070041f86323ef8c7823122f2da9a4cb8cd84344a8a14e1ff63d136573e6fb6",
+        "previousIssueId": "604a707a95ad25075b1183b8a748a0c8f942df95deaf5d9e21e95db2454564ee",
+        "url": "https://civicactions.com/case-studies/va-cms-modernization/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:3c0ac1d63d7de8f246e779a3e05eb63e1a65db576dd34a154dc2e20dc817b903:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:aa0e1333715badf023bb59302ed894886d8b79b72f5405e6f8acb00d3a2b2772:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "5af308bd91e45b3d24a3be2d8af5f1154ef4ae66d3f8cf8f0de2a5089cd14546",
+        "previousIssueId": "3c00225834ca5b90687849ea0bc43e19cb07b718b6626c33511b2e6a39a79fb8",
+        "url": "https://civicactions.com/contact/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:01e06cc1788e6ba62b25c4bdad93ac2ace4951fe66e69d42192380b06942c653:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:6f43ff1414cf84b4981b1bc97689d0d31975ac77deff678a421921c6f773b4e5:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "90d299fa0c4c054ddeaf330758c3eb228ab6c64202f488072c334553d3c4a5c2",
+        "previousIssueId": "cc671189628ca49c17c28203b07127caf4109811558ac4ab04ab134cf8ca5139",
+        "url": "https://civicactions.com/contracting/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:15eb2736a1f582292e1a429a5c1c18816f1c22c80c7a11cb0a79d033833e3c57:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:652c723f3aaeeba8560114a3c827853e038ff5b6ba53f1d177fec3367b012cef:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "310531e839153d8e01b4b309dabe6462f6de2b4bc2e8a6438f5adf859a460e83",
+        "previousIssueId": "e592006ee1f099d0ed8f75cd72680e459ea6d59c34762875d8e28aaa4745bdfc",
+        "url": "https://civicactions.com/feedback/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:06788d4c7e9bea9b37e3b28d80da1cbc839f613fbb2189de426feae397638dbe:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:9159c831cc75c371e6f837d304a4655291916cdfd760c52e17dbc58798f0b1b5:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "6833f757ab3e193fbad59b046fd561b616624d8b7606450d6770d1319928f32f",
+        "previousIssueId": "70fc13fb26aa017be046475c1b03ed704cf9f4ae168b2ac9a59d4f78e18495ca",
+        "url": "https://civicactions.com/licensing/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:2df47efa97bd015c348a58cc3de4f27bd365fe907e326889097de182381008da:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:170cae93c78a9f577d2a22b93661468e4f0812ac23856a1f2ae3092a4290790d:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "041fc7dbdb4a110361859f0510f9364e81c9315d7d3889ee97b5124ae66faa90",
+        "previousIssueId": "35991aec201f92300d0a0cd7fefdae1cd76c16f0f53314b32fddc38a3c5a8076",
+        "url": "https://civicactions.com/press/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:0073f9cb24a653f0a9da78d4151532f0e372505e65a664e684f2c1f6929a3793:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:eac00c98d086092d9ae550943c77ec4fad34ca9287ee9ec05deba12044b3b1b0:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d003035a976becdb3117a95fd5c803e98cdcd818ecce4294bf6688875b184a62",
+        "previousIssueId": "f830bd30256131b328b37894b442cf918b0b7557a7c43c7adfc78f2d905e840a",
+        "url": "https://civicactions.com/press/2/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:c8fcdfa7f190be0edd126b872653a6a552125a6abc332781f7fed01d684285c8:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:a7b718f168e6f0fccbd87d2359721157a90200dfd501aeaff11d10e7d33261d4:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "7850fbf9a3d4065171d80bdc477323d409808cb2a6b6859ec6d7e76b95acb661",
+        "previousIssueId": "53e0f633ecb3a9d12479b8fa4b89c9d1275e46470f7a437e095399bf53817118",
+        "url": "https://civicactions.com/press/2020-03-02-civicactions-wins-cms-contract/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:a896500894f9fd66c0966a5a3eef04c52558559466a4d8b931963c3511ce6655:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:04d102bea051eec1a18ca076743cc721a72e51fea075a0832c7bf06940aff829:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "7d0492155dc7eb1b5259d6f22c35ad301a004a638dd26b37b6cb855f839f923d",
+        "previousIssueId": "4f4dce9a38abbc2d55784ae0090f4b9daa1d6acf553c3764ecbdc8ec2bee0cf4",
+        "url": "https://civicactions.com/press/2020-08-14-civicactions-certified-to-deliver-ditap/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:7097ee05e843c8550d1343a0061ca2f813952ec4ddda4ee779448cea7ac3b27e:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:2d825f8aa397cef0d4d53145748137fb55462b08c790b5b8f0d2a7d03fa6e4ea:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "70d88d1ad1a3d7682029e9bc6947896ee1bb01fe44db9902bb5f03f98ec154e7",
+        "previousIssueId": "afdbe0478c73f474f8272e8b105caa9d564a92d820dcd496b954ef5489a1d4a8",
+        "url": "https://civicactions.com/press/2020-11-09-civicactions-acquires-openconcept/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:2917cf44cdd4b06b3560ed594b7034fe4fda3b3d31080e58685a461da2597d3f:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:773f126ad395f16d1f9880e73eba31139277be3c0d6c07831ee0f8da6a2137ce:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "c06480040441e712a398abedcf256d9c8c7afe046317a81c7b43c38b2e2982b0",
+        "previousIssueId": "94a9bb1b15f954a7db8b8563901cbdd04c4c212f50dc04c44d4d74d7a2254f2e",
+        "url": "https://civicactions.com/press/2021-05-03-civicactions-wins-nsf-recompete/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:ef704b22c20738441eab67b4124d049f4a159764110565a5ee05469554ffcaeb:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:d6989880810f4185c2d855ab58ccaf865ac24f4f16d8f1114a79a650a1c36330:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "a2bf1f34e6978c7b1bf8c8512c9fc71bb5f8d2661861b205f470cd1642337a31",
+        "previousIssueId": "12aa31b8bfcb4bdc8bc23817bdde541934a5e1d23159aeba262e10484425bcbe",
+        "url": "https://civicactions.com/press/2021-05-11-civicactions-wins-department-of-ed-recompete/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:cc34190b52c1a10b55b16ed908b4c78788ea8da2db94376ec8eff3dfaf4754a6:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:20b8caabc676f35fc905e8dca0a042dd8d891f4c04a19e22d22d104693c29edc:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "50cf98f002e2276e86d922ee8af5be5c6375fa7e1bf721adfb6191b1ca2a9d1b",
+        "previousIssueId": "915e0419004c36de5a33ab20d2d7e9bb9c5fb3b1d39c9618993b54a22d362562",
+        "url": "https://civicactions.com/press/2021-07-08-gsa-engages-civicactions-to-modernize-vpat/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:f486b29155e538a0a4410df55157b9780841a4d3a90a30000e8b4704ffd5b576:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:71c316a1ba759ad608a92dc68df3b85710bfe8d0128ee7af3a93de67e1dd1bf2:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "469437450d5fd7b72d4cc2caad125c038870bd5be8ec78f22e755a444e6b5359",
+        "previousIssueId": "fedefa4f9de7c458180412b47e413b4399779758bca11f230f750d8f47fca78b",
+        "url": "https://civicactions.com/press/2021-07-19-civicactions-announces-va-ditap-graduation/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:8862d2738fc57c4335c9c5196a6f3eb8cf69870b5bdbe53ed81103141ef1c1fd:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:056ac464ee554f4e79f348c28339b8e9e278ed0eb6b937dad9d6831399757208:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "225882559d5b576562cf7868ecf86a9ebbc9ca5f14bf4756e4eb953fd8445010",
+        "previousIssueId": "399fce21b19b372ad511a011abe09fd15daa06eb6241acb02a591467e1608190",
+        "url": "https://civicactions.com/press/2021-09-08-civicactions-announces-ditap-grads-across-federal-agencies/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:66823994719f2e3b6dfd04d6de18d7c8b5911fb1e1e8cd57610b88759e5cb548:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:69b613b7dcd58c096deeb1de37b7d03cdb5ef5d721141a837a239257beb6c3a5:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "526a312eeb909a12b0f248d54a930dbe1572ec72d323d909a396c02fc79802fd",
+        "previousIssueId": "61680191a93d85d81ec52cfb10c6344e624936b5d0ae574c2787d6f3204425a0",
+        "url": "https://civicactions.com/press/2022-01-05-civicactions-named-govtech-100-top-government-technology-companies-list/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:57f6e089b2392896bcef635ba9cd74c1cd2593942f77c71caff5175522102160:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:8d8859f7b6c038a0ded2c235c159e50a1b0e22a52662991d8b900844c2cc66e4:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "1f8b34cc824f1949c2e4e8b531bdca57d56c11d1d48a095eb20e5f0d7101d56a",
+        "previousIssueId": "fafd5c4e788be259001fee7aad596ed384f71da9d76ac541cf37fdcc1f569c16",
+        "url": "https://civicactions.com/press/2022-04-21-civicactions-announces-Ryerson-partnership-digital-accessibility/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:317556aa62b3cab46816c50a34d5cf30ce381e61e8908195dfb264c0a0c79e30:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:a373ff96659a44cd6730a76ec6b813a91f5ead3237f2affdda2fe5462e0d1297:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "cefd831a3258120f6444288307beb5eb0bac3f3d16b0a9bc3edabb9fa3d09c30",
+        "previousIssueId": "f4b32367c97d82f15ff191852b66197014507c6058f3de6a413f2bd8ff3cd123",
+        "url": "https://civicactions.com/press/2024-01-05-CivicActions-Partners-with-aamdsif/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:f49253eea50fe2b65e6d79ad854e58df96d122dde6693ebcb21a6b8192c1dd5f:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:240a0e0aa36c16205e47f96d5d44accbab337c324bf07b897cd37edef082b89b:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "78b0959a9f7603344a8fe43cc8d4fa15461cda95f6ae4d8c4eda636467c2f018",
+        "previousIssueId": "eeb766235b7bb963d6e884e9169e91c6ea43bc15ea81a737d2b1a60e8549b2c6",
+        "url": "https://civicactions.com/press/2024-01-16-CivicActions-Announces-Impact-Report/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:ed3386737f646a43807f0445f0836cf5d43f82f51c4b05c64eb9cd7478bcafce:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:6ec4bc619b16f2f6d4f52e6fba5e1f20570b1594a8b406b8d28607a775d26f2c:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "deadb062b058870203a233b81dc6df68fbf7ed9799086427006a2fa27ec18c53",
+        "previousIssueId": "84c9af6a77d830a293952b447040758314bb2e9b30f27ecc9e11e11a2a05df7d",
+        "url": "https://civicactions.com/press/2024-07-09-CivicActions-Appoints-Mike-Gifford/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:897f24f2890db72d8a795e902ae2c5f409a3ad2622fc0d03108ca2f2438866d8:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:c6ab5034b899bb3397544957dc5f1fb9a95cec615ae13521679450d89cfa6983:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "8fc0e819ba2564ef11b6bae8cb4a132c515755c435d95e30b1612e7886103826",
+        "previousIssueId": "bfa03497c36a362b79adc74e7584e11b4ce521c118edc11b81a5025568eb8288",
+        "url": "https://civicactions.com/press/3/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:fd95476cceab8a805d13d6d6d45d29bdbf65269623c89402866a97ebb5ff3413:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:3c0073191a56291ea678d39e19bfd38e8b8b348d13dde79b975c0854bdcee0e2:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "7872b9d1c5cb130c7b918b5c8e428c2f639ca8cc55edd65da6581db6fa74a6ea",
+        "previousIssueId": "d61174c7361368836224c8096669a53829e78f3f4c2f40bac6815205d3d2ad9f",
+        "url": "https://civicactions.com/privacy/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:60fd4d5776d011a85670cb793e1f1b85e054bee655e3734ce74a57cf751b5088:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:4334ac8d964e5373d69ae9dc7aa8492a56f56de1546eab440ea969134b67f591:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "ee35348fc58b21053e5b8c6f1b1b58e2d29f7fca1c773252eab87866e3c61d91",
+        "previousIssueId": "058e8964603ac31fba1567ccb918709e493d5fcda3a3ccd122d4db0e5bd2b8db",
+        "url": "https://civicactions.com/services/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:e533cfcd75d2da6b36332a2d8b696c8cd77872abec6b1efa05b86a25c7ae1bdb:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:9745aa66d65535c7d27deb2cec1cdbd55bdf13b08a24497cb1594f553415a82f:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "62843bd657a5b689da801779eb272a91463b008bd3dd93a243584b0946b62b47",
+        "previousIssueId": "780a5ea87024d0bfc0e5dccff953fe344aa3739bd5a29eba09fd4f717837c6c1",
+        "url": "https://civicactions.com/services/ditap/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:675daaa03e54d5092a844e865f52c720ab70c2933b45b98697b4fe1608462f54:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:f5ffbb660220a24908ae4005bbb8f13be718355bb5576ef01b5a8230caec22e7:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "f41a722c421ef7789fb1ad9d1b7b402cf7cacce145375f1e37a3d7874a142a3d",
+        "previousIssueId": "645a3deef66246cef890b2444324b9fabf2d1851f84ecf20b007bf71bf6d1462",
+        "url": "https://civicactions.com/services/ditap/register/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:6447b6f2ee0625c9a83db66eceb38392b4286ed482c158c96616926e63c5d529:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:1a037c2cf6510a66f290cff20ee49c482ef0593a0c4cf20e8bc0d14195b48014:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "161d29f6be48f717bd62fd2ff78ad9b040223e139376b49d80ff7dbb6a85c5b9",
+        "previousIssueId": "796f6b7597283f39e291927aa13484b6e7ef1c8bdf1f0cd4ed3baae23d392d3b",
+        "url": "https://civicactions.com/services2/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:c0d5aa60581e44d88fc5520e9802f548591d03e740b14cac561f44ba71dd5993:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:e6f8175666fa0d74c85c086b5e6b63064a01d1e5a3bd47fb3ed28be4ee744656:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "65eeab82c3f766cb974a888f258759aae30cc079ae335b20907c6bbaa03f1474",
+        "previousIssueId": "6c21e049455dfc81a22c5b41a24e43fa48122d3d0913b5b531d3c4a8060afe4a",
+        "url": "https://civicactions.com/styles/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:5056862d17c2a9eca6384b88de3f0f665b6a1724dd668914c2a2253815c53c53:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:64ad8911e11d225bc295610caf2a429a2116c495f32913a1478f74a45ade17f0:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "e196cb5fb6c1a6c236ba607dbd794c73857983cf94c1e1b91c67a6799c693c16",
+        "previousIssueId": "584339fec1ff50be609c2f57bd6753888bb34087a6fbf2c652f37fed69f807e7",
+        "url": "https://civicactions.com/sustainability/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:04ce8303a6510e06ab29908f0c043fcc9d6beddb651d5ec8cc97d22228d7c20f:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:03ac7f59cc66ac1d1e7fd1cc42cb356862930acd9966acfd4c1af21a91f7da20:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "9c3b4c9f0f970d36bea3d55c409991527a96e6411b296bb71fdb49d1d65ad5e3",
+        "previousIssueId": "3e0f6ca6840fd71bab011ff76bb7f62f0c07bc62ba42b2711252c44f7554844a",
+        "url": "https://civicactions.com/team/",
+        "family": "act:bc659a",
+        "previousTargetId": "dom:v1:121df94f4b89728e3529ce0548a3bf0970e3d955927e81b27aa25e52f8d09bb4:/html[1]/head[1]/meta[6]",
+        "targetId": "dom:v1:687d09c07437b2b456ceba1b48e57686abd21176f44e9326ef718db578f973dc:/html[1]/head[1]/meta[6]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      }
+    ],
+    "new": [],
+    "notObserved": []
+  },
+  "attribution": []
+}
