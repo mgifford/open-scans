@@ -19,13 +19,47 @@ export const REVIEW_STATUS_SCHEMA_VERSION = "a11y-review-status/1";
 
 /** Decisions a reviewer may record. */
 export const REVIEW_DECISIONS = Object.freeze([
+  // Correlation / equivalence decisions (existing vocabulary).
   "confirmed-same-target",
   "confirmed-equivalent",
   "confirmed-separate",
   "incorrect-observation",
   "insufficient-evidence",
-  "reviewed-expectation"
+  "reviewed-expectation",
+  // Reviewed conclusions about a finding, failure or mapping.
+  "confirmed-failure",
+  "confirmed-false-positive",
+  "confirmed-false-negative",
+  "appropriate-non-reporting",
+  "valid-advisory",
+  "incorrect-reference-expectation",
+  "incorrect-act-mapping",
+  "incorrect-wcag-mapping",
+  "scanner-integration-problem",
+  "documented-reporting-policy-difference",
+  "unresolved-interpretation"
 ]);
+
+/**
+ * Map the existing review vocabulary and the explicit reviewed-conclusion
+ * vocabulary onto the evidence model. Some correlation decisions do not by
+ * themselves establish a finding conclusion; those stay null rather than being
+ * promoted to one.
+ */
+export const REVIEW_CONCLUSION_BY_DECISION = Object.freeze({
+  "incorrect-observation": "confirmed-false-positive",
+  "confirmed-failure": "confirmed-failure",
+  "confirmed-false-positive": "confirmed-false-positive",
+  "confirmed-false-negative": "confirmed-false-negative",
+  "appropriate-non-reporting": "appropriate-non-reporting",
+  "valid-advisory": "valid-advisory",
+  "incorrect-reference-expectation": "incorrect-reference-expectation",
+  "incorrect-act-mapping": "incorrect-act-mapping",
+  "incorrect-wcag-mapping": "incorrect-wcag-mapping",
+  "scanner-integration-problem": "scanner-integration-problem",
+  "documented-reporting-policy-difference": "documented-reporting-policy-difference",
+  "unresolved-interpretation": "unresolved-interpretation"
+});
 
 const TARGET_KINDS = Object.freeze(["correlated-issue", "observation"]);
 
@@ -171,6 +205,7 @@ export function applyReviews(correlation, decisions) {
       targetId: issue.targetId ?? null,
       reviewStatus: "reviewed",
       decision: decision.decision,
+      reviewedConclusion: REVIEW_CONCLUSION_BY_DECISION[decision.decision] ?? null,
       rationale: decision.rationale,
       author: decision.author,
       date: decision.date,
@@ -192,8 +227,12 @@ export function applyReviews(correlation, decisions) {
     }));
 
   const byDecision = {};
+  const byConclusion = {};
   for (const status of statuses) {
     byDecision[status.decision] = (byDecision[status.decision] || 0) + 1;
+    if (status.reviewedConclusion) {
+      byConclusion[status.reviewedConclusion] = (byConclusion[status.reviewedConclusion] || 0) + 1;
+    }
   }
 
   return {
@@ -204,7 +243,8 @@ export function applyReviews(correlation, decisions) {
       reviewed: statuses.length,
       unreviewed: unreviewed.length,
       unmatchedDecisions: unmatched.length,
-      byDecision
+      byDecision,
+      byConclusion
     },
     statuses,
     unreviewed,

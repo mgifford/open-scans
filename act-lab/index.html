@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACT laboratory outcomes — Open Scans</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #24292f;
+      --muted: #57606a;
+      --border: #d0d7de;
+      --link: #0550ae;
+      --accent: #0969da;
+      --warning-bg: #fff8c5;
+      --warning-text: #4d2d00;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0d1117; --surface: #161b22; --text: #e6edf3; --muted: #8b949e; --border: #30363d; --link: #79c0ff; --accent: #58a6ff; --warning-bg: #3b2300; --warning-text: #f0d58c; }
+    }
+    @media (prefers-contrast: more) { :root { --border: #57606a; --muted: #24292f; } }
+    @media (prefers-contrast: custom) { :root { --bg: Canvas; --surface: Canvas; --text: CanvasText; --muted: CanvasText; --border: CanvasText; --link: LinkText; --accent: LinkText; --warning-bg: Canvas; --warning-text: CanvasText; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--surface); color: var(--text); padding: 0.75rem; z-index: 10; }
+    .skip-link:focus { left: 0.75rem; top: 0.75rem; outline: 3px solid var(--accent); }
+    main { max-width: 1100px; margin: 0 auto; padding: 1.25rem; }
+    h1, h2 { line-height: 1.25; }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-top: 1.5rem; }
+    h2 { font-size: 1.25rem; margin-top: 2rem; }
+    a { color: var(--link); text-underline-offset: 0.15em; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .lede { max-width: 68ch; color: var(--muted); }
+    .status { border: 1px solid var(--border); padding: 0.75rem 1rem; margin: 1rem 0; background: var(--surface); }
+    .status.partial { border-left: 5px solid var(--accent); }
+    .status.insufficient { background: var(--warning-bg); color: var(--warning-text); border-left: 5px solid currentColor; }
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; padding: 0; list-style: none; }
+    .meta div { border: 1px solid var(--border); background: var(--surface); padding: 0.65rem; }
+    .meta dt { font-size: 0.8rem; color: var(--muted); }
+    .meta dd { margin: 0.15rem 0 0; font-weight: 700; overflow-wrap: anywhere; }
+    .table-scroll { overflow-x: auto; border: 1px solid var(--border); background: var(--surface); }
+    table { border-collapse: collapse; width: 100%; min-width: 52rem; }
+    caption { text-align: left; padding: 0.75rem; font-weight: 700; }
+    th, td { border-bottom: 1px solid var(--border); padding: 0.6rem; text-align: left; vertical-align: top; }
+    thead th { background: var(--bg); position: sticky; top: 0; }
+    tbody th { min-width: 15rem; }
+    .data-note { color: var(--muted); font-size: 0.85rem; }
+    .act-cell { display: inline-block; border: 1px solid currentColor; border-radius: 3px; padding: 0.05rem 0.35rem; font-size: 0.9rem; }
+    .act-expected-passed-observed-failure, .act-expected-inapplicable-observed-failure { border-left-width: 5px; }
+    .act-unsupported, .act-not-executed, .act-execution-error, .act-target-not-reached, .act-mapping-review-required, .act-unmapped { border-style: dashed; }
+    footer { margin: 2.5rem 0 1rem; border-top: 1px solid var(--border); padding-top: 1rem; color: var(--muted); }
+    @media (max-width: 40rem) { main { padding: 0.75rem; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content">
+    <p><a href="https://mgifford.github.io/open-scans/">Open Scans</a> / ACT laboratory</p>
+    <h1>ACT laboratory outcomes</h1>
+    <p class="lede">This report compares declared ACT fixture expectations with engine observations. It keeps
+    execution, mapping provenance and reference review separate, and it does not produce an engine ranking or a
+    single ACT percentage.</p>
+
+    <div class="status insufficient" role="note">
+      <strong>Status: insufficient-evidence.</strong> This run does not provide sufficient target evidence for an ACT comparison. The cause is recorded below; no outcome is inferred from missing evidence.
+      <br>No fixture target could be resolved from the captured rendered HTML, so no outcome can be attributed to a target. This re-labels existing evidence; it does not add an outcome.
+    </div>
+
+    <dl class="meta">
+      <div><dt>Cohort</dt><dd><code>9e5a0d537ca90aacb00ae07013178d4cc6d60ebec74f826a84a21af8157fb00a</code></dd></div>
+      <div><dt>Generated</dt><dd>2026-12-06T15:56:37.744Z</dd></div>
+      <div><dt>Site</dt><dd>https://mgifford.github.io/record-a-goose-sighting/</dd></div>
+      <div><dt>Viewports</dt><dd>desktop, tablet-portrait, mobile-portrait</dd></div>
+      <div><dt>Engines</dt><dd>axe, alfa, equalAccess, accesslint, sa11y</dd></div>
+    </dl>
+
+    <h2>Status counts</h2>
+    <ul><li>Target not reached: 435</li><li>Unsupported: 120</li></ul>
+
+    <section id="act-outcome-matrix" aria-labelledby="act-outcome-matrix-heading">
+    <h2 id="act-outcome-matrix-heading">ACT outcome matrix</h2>
+    <p>Each cell reports evidence about a declared fixture target. Unsupported, not executed, execution error and
+    target not reached are not passes. Consistent non-reporting is not an explicit pass. A candidate mapping is
+    not proof of ACT implementation. A discrepancy is not automatically an engine defect. It may originate in the rule mapping, applicability, fixture implementation, engine configuration, scanner integration, reporting policy, standards interpretation or the engine implementation.</p>
+    <p><a href="https://www.w3.org/WAI/standards-guidelines/act/rules/">Read the W3C ACT rules</a>.
+    Fixture names link to the test case; rule ids link to the authoritative rule.</p>
+    <ul aria-label="Outcome status counts"><li>Target not reached: 435</li><li>Unsupported: 120</li></ul>
+    <div class="table-scroll">
+      <table>
+        <caption>ACT fixture by engine. Expected outcomes and engine observations are separate evidence dimensions.</caption>
+        <thead><tr><th scope="col">Fixture and reference expectation</th><th scope="col">axe</th><th scope="col">alfa</th><th scope="col">equalAccess</th><th scope="col">accesslint</th><th scope="col">sa11y</th></tr></thead>
+        <tbody><tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/applicability/no-buttons/">applicability-no-buttons</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: inapplicable; review: unreviewed; scope: document</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/applicability/no-images/">applicability-no-images</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/23a2a8/">W3C ACT 23a2a8</a><br>
+        <span class="data-note">Expected: inapplicable; review: unreviewed; scope: document</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/correlation/multiple-rules-one-target/">correlation-multi-rule-button-name</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/correlation/multiple-rules-one-target/">correlation-multi-rule-role-value</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/674b10/">W3C ACT 674b10</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/correlation/repeated-controls/">correlation-repeated-named-a</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: passed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/correlation/repeated-controls/">correlation-repeated-named-b</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: passed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/correlation/repeated-controls/">correlation-repeated-unnamed-a</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/correlation/repeated-controls/">correlation-repeated-unnamed-b</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/correlation/repeated-controls/">correlation-repeated-unnamed-c</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/correlation/single-image/">correlation-single-image</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/23a2a8/">W3C ACT 23a2a8</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/correlation/two-images/">correlation-two-images-a</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/23a2a8/">W3C ACT 23a2a8</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/correlation/two-images/">correlation-two-images-b</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/23a2a8/">W3C ACT 23a2a8</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/correlation/two-images/">correlation-two-images-control</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/23a2a8/">W3C ACT 23a2a8</a><br>
+        <span class="data-note">Expected: passed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/names/field-named/">field-named</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/e086e5/">W3C ACT e086e5</a><br>
+        <span class="data-note">Expected: passed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/names/field-unnamed/">field-unnamed</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/e086e5/">W3C ACT e086e5</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/frames/nested-frame/">frame-nested-target</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/frames/single-frame/">frame-single-target</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/frames/two-frames/">frame-two-first</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/frames/two-frames/">frame-two-second</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/names/button-named/">html-button-named</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: passed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/names/button-unnamed/">html-button-unnamed</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/aria/role-invalid/">html-invalid-role</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/674b10/">W3C ACT 674b10</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/aria/role-valid/">html-valid-role</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/674b10/">W3C ACT 674b10</a><br>
+        <span class="data-note">Expected: passed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/interaction/reveal-target/">interaction-reveal-target</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/names/link-named/">link-named</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/c487ae/">W3C ACT c487ae</a><br>
+        <span class="data-note">Expected: passed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/lab/names/link-unnamed/">link-unnamed</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/c487ae/">W3C ACT c487ae</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/paca/?role=invalid&amp;shadow=closed">paca-invalid-closed</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/674b10/">W3C ACT 674b10</a><br>
+        <span class="data-note">Expected: none; review: unreviewed; scope: closed-shadow</span>
+      </th>
+      <td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/paca/?role=invalid&amp;shadow=open">paca-invalid-open</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/674b10/">W3C ACT 674b10</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: open-shadow</span>
+      </th>
+      <td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/paca/?role=valid&amp;shadow=nested">paca-valid-nested</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/674b10/">W3C ACT 674b10</a><br>
+        <span class="data-note">Expected: passed; review: unreviewed; scope: open-shadow</span>
+      </th>
+      <td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/paca/?role=valid&amp;shadow=open">paca-valid-open</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/674b10/">W3C ACT 674b10</a><br>
+        <span class="data-note">Expected: passed; review: unreviewed; scope: open-shadow</span>
+      </th>
+      <td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-unsupported">Unsupported</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/hedgehog/?state=async">react-button-async</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: passed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/hedgehog/?state=initial">react-button-initial</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/hedgehog/?state=replaced">react-button-replaced</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: passed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/hedgehog/?state=updated">react-button-updated</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: passed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/wombat/?state=async">vue-button-async</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: passed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/wombat/?state=initial">vue-button-initial</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: failed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr>
+<tr>
+      <th scope="row">
+        <a href="https://mgifford.github.io/record-a-goose-sighting/wombat/?state=updated">vue-button-updated</a><br>
+        <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">W3C ACT 97a4e1</a><br>
+        <span class="data-note">Expected: passed; review: unreviewed; scope: light-dom</span>
+      </th>
+      <td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td><td><span class="act-cell act-target-not-reached">Target not reached</span><br><span class="data-note">desktop, tablet-portrait, mobile-portrait</span></td>
+    </tr></tbody>
+      </table>
+    </div>
+    <p class="data-note">No single percentage summarises this matrix. The evidence includes expected passes,
+    expected failures, expected inapplicable outcomes, silence, unsupported cases and missing execution.</p>
+  </section>
+
+    <h2>Mapping provenance</h2>
+    <p>Engine-declared ACT implementations, independently established mappings and candidate mappings are not
+    interchangeable. A mapping marked <em>candidate</em> cannot establish ACT implementation. A missing mapping is
+    a registry gap, not proof that an engine lacks support. The matrix records mapping review separately from
+    engine behaviour.</p>
+
+    <h2>Investigate a discrepancy</h2>
+    <ol>
+      <li>Open the fixture and the W3C ACT rule linked in the matrix.</li>
+      <li>Check the reference expectation's review status. Unreviewed expectations are hypotheses.</li>
+      <li>Check whether the engine executed and reached the declared target.</li>
+      <li>Check mapping provenance and version alignment. A candidate mapping is not implementation evidence.</li>
+      <li>Check whether the engine's reported claim matches the reference requirement.</li>
+      <li>Reproduce with the same browser, viewport, colour scheme and interaction state before preparing an upstream report.</li>
+    </ol>
+    <p><a href="https://github.com/mgifford/open-scans/blob/main/docs/METHODOLOGY.md">Read the Open Scans methodology</a>.</p>
+    <p><a href="https://github.com/mgifford/open-scans/blob/main/docs/UPSTREAM-COLLABORATION.md">Read the upstream collaboration workflow</a>.</p>
+
+    <footer>
+      <p>Data: <a href="./latest.json">latest.json</a> · <a href="./state.json">state.json</a> · <a href="./latest-desktop.json">desktop</a> · <a href="./latest-tablet-portrait.json">tablet</a> · <a href="./latest-mobile-portrait.json">mobile</a>.</p>
+      <p>No production scan was run to generate this page. Record a Goose Sighting reference expectations remain external data.</p>
+    </footer>
+  </main>
+</body>
+</html>

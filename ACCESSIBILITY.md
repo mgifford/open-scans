@@ -10,11 +10,15 @@ This document defines the accessibility standards, practices, and guidelines for
 
 ## 🎯 Project Purpose
 
-open-scans is an issue-driven accessibility scanning tool that uses GitHub Pages and GitHub Actions to perform automated accessibility scans. The tool helps developers identify and fix accessibility issues by:
+open-scans is an open source accessibility evaluation and research project that uses GitHub Pages and GitHub Actions to perform reproducible automated accessibility scans. It helps developers and reviewers investigate accessibility evidence by:
 
-- Scanning multiple URLs for WCAG compliance
-- Generating actionable reports using four selectable accessibility engines
-- Publishing results to GitHub Pages for easy comparison
+- Scanning multiple public URLs with selectable accessibility engines
+- Generating actionable reports that separate potential failures, advisories and review items
+- Publishing results and methodology to GitHub Pages for inspection and comparison
+
+Automated findings are evidence within a documented scope. Open Scans does **not**
+establish WCAG conformance, and more reported findings do not necessarily mean
+better testing. See [the methodology](https://mgifford.github.io/open-scans/methodology.html).
 
 ---
 
@@ -35,14 +39,18 @@ open-scans is an issue-driven accessibility scanning tool that uses GitHub Pages
 
 ### Multi-Engine Approach
 
-This project uses four selectable accessibility scanning engines (QualWeb is retired and is not selectable):
+This project uses five selectable accessibility scanning engines (QualWeb is retired and is not selectable):
 
 1. **axe-core** (`@axe-core/playwright`) - Industry-standard accessibility testing; Playwright integration for dynamic content
 2. **Siteimprove Alfa** (`@siteimprove/alfa-cli`) - Standards-first approach based on ACT rules; comprehensive WCAG 2.2 coverage; EARL report format support
 3. **IBM Equal Access Checker** (`accessibility-checker`) - IBM's comprehensive WCAG checker
-4. **AccessLint** (`@accesslint/core`) - Automated accessibility testing with WCAG rule mapping
+4. **AccessLint** (`@accesslint/core`) - Automated accessibility rule engine with WCAG 2.2 A/AA and best-practice rules
+5. **Sa11y** (`sa11y`) - Content-focused accessibility quality assurance, run headlessly
 
-Default: axe-core plus one randomly chosen engine. Use `ALL` in the issue title or `Engine: all` in the body to run all four supported engines.
+Default: axe-core plus one randomly chosen engine. Use `ALL` in the issue title or
+`Engine: all` in the body to run all supported engines. Engine profiles are
+documented in [`docs/ENGINE-PROFILES.md`](./docs/ENGINE-PROFILES.md); their
+different scopes are not a ranking.
 
 ### CI/CD Integration
 

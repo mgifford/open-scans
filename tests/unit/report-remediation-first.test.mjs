@@ -262,3 +262,35 @@ test("dialog remediation group resolves canonical repair guidance without claimi
   assert.equal(dialog.repairGuidance.canonicalReference.patternId, "dialogs");
   assert.equal(dialog.repairGuidance.verificationPlan.executed, false);
 });
+
+test("report states evidence limits and finding volume near the summary", () => {
+  const summary = makeSummary();
+  summary.observationSummary = { rawFailures: 10 };
+  summary.correlationSummary = { insufficientEvidenceObservations: 2, notComparableObservations: 0 };
+  summary.evidenceSummary = {
+    schemaVersion: "evidence-model/1",
+    available: true,
+    notIndependentlyAssessed: true,
+    reviewProvenance: "No review-status artifact was available for this report.",
+    counts: {
+      engineObservations: 10,
+      uniqueReportedOccurrences: 10,
+      uniqueRemediationOpportunities: 3,
+      reportedViolations: 10,
+      advisories: 0,
+      needsReview: 0,
+      confirmedFailures: null,
+      confirmedFalsePositives: null,
+      unresolvedObservations: 2,
+      reviewedObservations: null
+    }
+  };
+  const html = generateInteractiveHtml(summary);
+  assert.match(html, /id="evidence-summary"/);
+  assert.match(html, /Automated findings are potential accessibility issues/);
+  assert.match(html, /More reported findings do not necessarily indicate better testing/);
+  assert.match(html, /Not independently assessed/);
+  assert.doesNotMatch(html, /Confirmed false positives<\/dt><dd>0/);
+  assert.match(html, /id="finding-volume"/);
+  assert.ok(html.indexOf('id="finding-volume"') < html.indexOf('id="supporting-evidence"'));
+});

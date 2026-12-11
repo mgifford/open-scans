@@ -345,3 +345,90 @@ test("axe frame-scoped failures keep the frame path as evidence", () => {
   assert.equal(observation.target.resolution, "resolved", "the frame element itself resolves in the top document");
   assert.match(observation.target.nativeLocator, /iframe/);
 });
+
+test("the engine's original claim is preserved alongside the normalized interpretation", () => {
+  const artifact = buildObservationArtifact({
+    results: [
+      makeResult({
+        axe: {
+          failures: [
+            {
+              rule: "image-alt",
+              originalRuleId: "image-alt",
+              ruleUrl: "https://dequeuniversity.com/rules/axe/4.14/image-alt",
+              impact: "critical",
+              message: "Images must have alternative text",
+              standardsReferences: ["wcag111"],
+              confidence: "high",
+              html: '<img id="goose">',
+              selector: "#goose",
+              fingerprint: "legacyhash",
+              a11yOccurrenceFingerprint: "a".repeat(64),
+              a11yOccurrenceDisplayId: "A11Y-OCC-AAAAAAAAAAAA",
+              a11yPatternFingerprint: "b".repeat(64),
+              a11yPatternDisplayId: "A11Y-PAT-BBBBBBBBBBBB",
+              firstSeenAt: "2026-12-01T00:00:00.000Z"
+            }
+          ]
+        }
+      })
+    ]
+  });
+
+  const observation = artifact.observations[0];
+  assert.equal(observation.engine.ruleId, "image-alt");
+  assert.equal(observation.engine.originalRuleId, "image-alt");
+  assert.equal(observation.engine.originalOutcome, "failed");
+  assert.equal(observation.engine.originalSeverity, "critical");
+  assert.equal(observation.engine.documentationUrl, "https://dequeuniversity.com/rules/axe/4.14/image-alt");
+  assert.deepEqual(observation.engine.standardsReferences, ["wcag111"]);
+  assert.equal(observation.engine.confidence, "high");
+  assert.equal(observation.engine.nativeClassification, "violation");
+  assert.equal(observation.normalizedClassification, "reported-failure");
+  assert.equal(observation.mapping.verified, true);
+  assert.ok(Array.isArray(observation.mapping.provenance.verifiedActRuleIds));
+  assert.equal(observation.fingerprints.occurrence.value, "a".repeat(64));
+  assert.equal(observation.fingerprints.pattern.value, "b".repeat(64));
+  assert.equal(observation.firstSeenAt, "2026-12-01T00:00:00.000Z");
+});
+
+test("an advisory observation is not normalized into a violation", () => {
+  const artifact = buildObservationArtifact({
+    results: [
+      makeResult({
+        sa11y: {
+          failures: [
+            {
+              rule: "HEADING_EMPTY",
+              classification: "advisory",
+              message: "Empty heading",
+              selector: "h2"
+            }
+          ]
+        }
+      })
+    ]
+  });
+  const observation = artifact.observations[0];
+  assert.equal(observation.engine.nativeClassification, "advisory");
+  assert.equal(observation.normalizedClassification, "advisory");
+  assert.equal(observation.outcome, "advisory");
+  assert.equal(observation.nativeOutcome, "failed");
+});
+
+test("a manual-review request stays a review request", () => {
+  const artifact = buildObservationArtifact({
+    results: [
+      makeResult({
+        axe: {
+          failures: [
+            { rule: "color-contrast", reviewStatus: "needs-review", message: "Check contrast manually", selector: "p" }
+          ]
+        }
+      })
+    ]
+  });
+  const observation = artifact.observations[0];
+  assert.equal(observation.normalizedClassification, "needs-review");
+  assert.equal(observation.outcome, "cantTell");
+});

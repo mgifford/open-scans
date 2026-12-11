@@ -199,7 +199,9 @@ export function renderOverviewHeader(overview, esc) {
       </dl>
 
       <p class="assessment-limitation" role="note">
-        Automated findings alone cannot establish accessibility or WCAG conformance.
+        Automated findings alone cannot establish accessibility or WCAG conformance. They are potential
+        accessibility issues, not a complete assessment. More reported findings do not necessarily indicate
+        better testing. Some findings require human review, and some may be advisories or incorrect results.
         <a href="#assessment-coverage">Understand assessment coverage</a>.
       </p>
 

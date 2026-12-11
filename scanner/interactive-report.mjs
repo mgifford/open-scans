@@ -39,6 +39,13 @@ import { buildTechnologyContextMap, getTechnologyContextForPages } from "./techn
 import { loadRepairKnowledge, resolveRepairGuidance } from "./repair-guidance.mjs";
 import { readFileSync } from "node:fs";
 import { renderThemePreferenceHtml } from "./preferences.mjs";
+import { summarizeEvidence } from "./evidence-model.mjs";
+import { renderHistoryHtml } from "./history-compare.mjs";
+import {
+  REPORT_EVIDENCE_CSS,
+  renderEvidenceSummaryHtml,
+  renderFindingVolumeHtml
+} from "./report-evidence.mjs";
 
 // Inline the client script so every report stays a self-contained file.
 const SITE_PREFERENCES_SCRIPT = readFileSync(
@@ -567,6 +574,10 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
   const scanContext = buildScanContext(summary.scanContext);
   const correlationSection = correlationReport ? renderCorrelationHtml(correlationReport) : "";
   const actCoverageSection = correlationReport?.actCoverage ? renderActCoverageHtml(correlationReport.actCoverage) : "";
+  const findingVolumeHtml = renderFindingVolumeHtml({
+    detailed: Boolean(correlationReport?.actCoverage || summary.referenceComparison)
+  });
+  const historyComparisonHtml = renderHistoryHtml(options.historyComparison ?? null);
 
   // ── Assessment coverage ───────────────────────────────────────────────────
   // Derived only from artifacts the scan already produced: no extra browser
@@ -627,6 +638,17 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     return repairGuidance ? { ...group, repairGuidance } : group;
   });
   const actionableGroups = remediationGroups.filter((group) => !group.scope.excludedOnly);
+  const evidenceSummary = summary.evidenceSummary ?? (
+    summary.observationSummary || summary.correlationSummary || correlationReport?.observations
+      ? summarizeEvidence({
+          observationsArtifact: correlationReport?.observations ?? null,
+          correlation: correlationReport?.correlation ?? null,
+          remediationGroupCount: actionableGroups.length,
+          scanSummary: summary
+        })
+      : null
+  );
+  const evidenceSummaryHtml = evidenceSummary ? renderEvidenceSummaryHtml(evidenceSummary) : "";
   const priorityCounts = summarizeRemediationGroups(actionableGroups);
   const priorityFixLimit = Number.isInteger(options.priorityFixLimit) && options.priorityFixLimit > 0
     ? options.priorityFixLimit
@@ -719,6 +741,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     ["#remediation-backlog", "Remediation backlog"],
     ["#improvements", "Beyond AA"],
     ["#changes", "Changes and progress"],
+    ["#finding-volume", "Finding volume"],
     ["#manual-assessment", "Manual assessment"],
     ["#assessment-coverage", "Assessment coverage"],
     ["#supporting-evidence", "Supporting evidence"],
@@ -2574,6 +2597,7 @@ ${reflowFlagged.map((r) => {
       .secondary-section > summary { display: none !important; }
       .secondary-section > *:not(summary) { display: block !important; }
     }
+${REPORT_EVIDENCE_CSS}
 ${ASSESSMENT_CSS}
   </style>
 </head>
@@ -2581,6 +2605,7 @@ ${ASSESSMENT_CSS}
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <main class="container" id="main-content" tabindex="-1">
     ${overviewHeaderHtml}
+    ${evidenceSummaryHtml}
 
     ${renderAssessmentNoScript()}
 
@@ -2628,8 +2653,11 @@ ${engineAccordionHtml}
         <p><strong>Skipped:</strong> ${escapeHtml(String(skippedTimeout))} due to timeout, ${escapeHtml(String(skippedPageCap))} due to the URL cap, ${escapeHtml(String(skippedAborted))} due to aborted requests</p>
       </div>
       ${changeTrackingHtml}
+      ${historyComparisonHtml}
       ${trendSectionHtml}
     </section>
+
+    ${findingVolumeHtml}
 
     <section id="human-assessment" aria-label="Human assessment">
       <h2 id="human-assessment-heading" class="section-heading" tabindex="-1">

@@ -55,3 +55,21 @@ test('reports.html nav has an accessible label', () => {
   const html = readFileSync(join(rootDir, 'reports.html'), 'utf8');
   assert.ok(/<nav[^>]+aria-label=/.test(html), 'reports.html nav must have an aria-label attribute');
 });
+
+test('methodology.html has a main landmark, skip link and labelled navigation', () => {
+  const html = readFileSync(join(rootDir, 'methodology.html'), 'utf8');
+  assert.ok(/<main[\s>]/.test(html));
+  assert.ok(html.includes('id="main-content"'));
+  assert.ok(html.includes('href="#main-content"'));
+  assert.ok(/<nav[^>]+aria-label=/.test(html));
+  assert.ok(html.includes('<h1>'));
+});
+
+test('act-lab/index.html has a main landmark, skip link, caption and no percentage ranking', () => {
+  const html = readFileSync(join(rootDir, 'act-lab', 'index.html'), 'utf8');
+  assert.ok(/<main[\s>]/.test(html));
+  assert.ok(html.includes('id="main-content"'));
+  assert.ok(html.includes('href="#main-content"'));
+  assert.ok(html.includes('<caption>'));
+  assert.doesNotMatch(html, /\d+(?:\.\d+)?%\s+(?:pass|accuracy|coverage|of expected)/i);
+});

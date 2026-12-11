@@ -1,12 +1,28 @@
 # Open Scans
 
-Open-source accessibility testing and performance investigation, with transparent evidence and comparisons across multiple testing tools.
+Open-source accessibility evaluation and research infrastructure, with reproducible evidence, W3C ACT investigation and comparisons across multiple testing tools.
 
 [Open Scans](https://mgifford.github.io/open-scans/) makes it easier to investigate website accessibility without installing software or setting up testing infrastructure.
 
 Submit publicly accessible URLs, run multiple accessibility testing engines, compare their findings, and explore results through published reports.
 
 The project helps people understand not only **what accessibility problems tools identify, but also where they agree, disagree, or fail to provide enough evidence**.
+
+## Purpose
+
+Open Scans is an open source accessibility evaluation and research infrastructure project.
+
+It supports reproducible accessibility testing, investigation of W3C ACT rule implementations, comparison of observed testing behaviour and analysis of changes over time.
+
+Its purpose is to improve accessibility through transparency, shared evidence and upstream collaboration, not to rank accessibility tools or vendors.
+
+Reporting more potential accessibility issues does not necessarily improve accessibility. False positives, false assurance, incomplete coverage and misleading remediation can all undermine accessibility outcomes. Automated findings are observations that must be interpreted within their documented scope, execution conditions and limitations. Open Scans supports complementary testing methods and human review where additional evidence is required.
+
+**WCAG 2.2 Level AA remains the primary accessibility target.** AAA improvements are welcome where appropriate, but they are optional improvements, not AA requirements. Open Scans does not establish WCAG conformance.
+
+Automated findings are potential accessibility issues, not a complete assessment of WCAG conformance. More reported findings do not necessarily indicate better testing. Some findings require human review, and some may be advisories or incorrect results.
+
+Read the [public methodology](https://mgifford.github.io/open-scans/methodology.html) and [detailed methodology](docs/METHODOLOGY.md) for the evidence model, false-positive costs, public test collection limitations and quantitative-measurement constraints.
 
 Open Scans was inspired by [Oobee](https://github.com/GovTechSG/oobee), an open-source accessibility testing project from [GovTech Singapore](https://www.tech.gov.sg/).
 
@@ -17,6 +33,8 @@ You can use Open Scans directly through GitHub Pages. A GitHub account is needed
 - **[Submit an accessibility scan](https://mgifford.github.io/open-scans/)**: Request a scan of one or more publicly accessible web pages.
 - **[Explore published reports](https://mgifford.github.io/open-scans/reports.html)**: Examine accessibility findings and compare results from different testing engines.
 - **[Explore historical trends](https://mgifford.github.io/open-scans/trends.html)**: Investigate how reported accessibility problems change over time.
+- **[Read the methodology](https://mgifford.github.io/open-scans/methodology.html)**: Understand false positives, false assurance, public fixture limits, ACT alignment and why finding volume is not a ranking.
+- **[Review the ACT laboratory](https://mgifford.github.io/open-scans/act-lab/)**: Inspect expected and observed ACT outcomes, mapping provenance and execution evidence.
 
 Scan requests use GitHub Issues, testing runs through GitHub Actions, and reports are published through GitHub Pages.
 
@@ -45,14 +63,14 @@ Automated accessibility testing is valuable, but results are not always straight
 
 Open Scans helps investigate:
 
-- **True positives:** Genuine failures identified correctly.
-- **False positives:** Reported failures that do not violate the applicable requirement.
-- **False negatives:** Genuine failures that a tool does not detect.
+- **Confirmed failures:** Genuine failures established through reviewed evidence.
+- **False positives:** Reported findings that do not hold up when the requirement and context are reviewed.
+- **False negatives:** Genuine failures that were not reported or detected.
 - **Overlapping findings:** Multiple tools reporting the same underlying problem.
 - **Different interpretations:** Tools evaluating related requirements or identifying different problems on the same element.
-- **Uncertain findings:** Cases requiring additional evidence or human judgment.
+- **Advisories and uncertain findings:** Best-practice guidance, engine review requests, and cases requiring additional evidence or human judgment.
 
-A missing finding does not establish a pass. Multiple findings do not necessarily represent multiple distinct accessibility barriers.
+A missing finding does not establish a pass. Multiple findings do not necessarily represent multiple distinct accessibility barriers. Engine agreement is supporting evidence, not independent proof of a WCAG failure.
 
 ### ACT rules and reproducible test cases
 
@@ -194,7 +212,8 @@ The project supports multi-engine accessibility testing, historical comparisons,
 Important limitations include:
 
 - Automated testing cannot establish complete accessibility conformance.
-- Rule coverage varies between engines.
+- Reported findings have not necessarily been independently reviewed; reports state when confirmed false positives and false negatives are unknown.
+- Rule coverage varies between engines, and engine silence is not a pass.
 - Correlating findings across tools requires sufficient evidence about rules and targets.
 - Some findings require manual verification.
 - Assessment coverage is not accessibility coverage: a mapped rule has not evaluated a
@@ -224,6 +243,13 @@ See the [AI Usage History](docs/AI-USAGE-HISTORY.md) for historical details and 
 
 Detailed information is maintained separately to keep this README focused.
 
+- [Public methodology](https://mgifford.github.io/open-scans/methodology.html)
+- [Detailed methodology](docs/METHODOLOGY.md)
+- [Evidence and capability inventory](docs/ACCESSIBILITY-EVIDENCE-INVENTORY.md)
+- [Engine profiles](docs/ENGINE-PROFILES.md)
+- [Upstream collaboration workflow](docs/UPSTREAM-COLLABORATION.md)
+- [Record a Goose Sighting integration](docs/GOOSE-SIGHTING-INTEGRATION.md)
+- [Recurring Goose evaluation review](docs/SCHEDULED-GOOSE-EVALUATION.md)
 - [Scanner documentation](scanner/README.md)
 - [Multi-engine evidence and comparisons](docs/multi-engine-evidence.md)
 - [Assessment architecture](docs/ASSESSMENT-ARCHITECTURE.md)

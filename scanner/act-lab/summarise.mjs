@@ -29,6 +29,27 @@ function mappingExists (ruleId, engine) {
   return Boolean(loadActMapping()?.byActRuleId?.[ruleId]?.[engine]?.length)
 }
 
+function mappingEvidenceFor (ruleId, engine) {
+  const mappings = getMappingsForActRule(ruleId, engine)
+  const verified = mappings.filter((mapping) => mapping.status === 'verified')
+  const candidates = mappings.filter((mapping) => mapping.status === 'candidate')
+  return {
+    status: verified.length > 0 ? 'verified' : candidates.length > 0 ? 'candidate' : 'unmapped',
+    verifiedMappings: verified.length,
+    candidateMappings: candidates.length,
+    mappings: mappings.map((mapping) => ({
+      engine: mapping.engine,
+      ruleId: mapping.ruleId,
+      status: mapping.status,
+      source: mapping.source ?? null,
+      verifiedAt: mapping.verifiedAt ?? null,
+      engineVersion: mapping.engineVersion ?? null,
+      reportedEngineVersion: mapping.reportedEngineVersion ?? null,
+      versionAligned: mapping.versionAligned === true
+    }))
+  }
+}
+
 function findResult (meta, url) {
   const results = meta?.results || []
   return results.find((result) => result.submittedUrl === url || result.finalUrl === url) ||
@@ -42,6 +63,9 @@ function emptyOutcome (engine, status, evidence, extra = {}) {
     outcome: null,
     status,
     mapping: 'none',
+    mappingEvidence: null,
+    passObserved: false,
+    passScope: null,
     engineRuleIds: [],
     engineSpecificRules: [],
     otherActRules: [],
@@ -53,29 +77,32 @@ function emptyOutcome (engine, status, evidence, extra = {}) {
 }
 
 function outcomeFor (caseEntry, result, engine, caseResolution) {
+  const mappingEvidence = mappingEvidenceFor(caseEntry.ruleId, engine)
+
   if (caseResolution.status === 'unsupported') {
-    return emptyOutcome(engine, 'unsupported', caseResolution.reason)
+    return emptyOutcome(engine, 'unsupported', caseResolution.reason, { mappingEvidence })
   }
 
   if (!result) {
-    return emptyOutcome(engine, 'notRun', 'No result for this URL.')
+    return emptyOutcome(engine, 'notRun', 'No result for this URL.', { mappingEvidence })
   }
 
   const scanner = result[engine]
 
   if (!scanner) {
-    return emptyOutcome(engine, 'notRun', 'Engine did not run for this URL.')
+    return emptyOutcome(engine, 'notRun', 'Engine did not run for this URL.', { mappingEvidence })
   }
 
   if (scanner.error || scanner.status === 'error') {
-    return emptyOutcome(engine, 'error', String(scanner.error || 'Engine error').slice(0, 300))
+    return emptyOutcome(engine, 'error', String(scanner.error || 'Engine error').slice(0, 300), { mappingEvidence })
   }
 
   if (caseResolution.status !== 'resolved') {
     return emptyOutcome(
       engine,
       caseResolution.status === 'ambiguous' ? 'target-ambiguous' : 'target-unresolved',
-      caseResolution.reason || 'The fixture target could not be resolved; findings are not attributed.'
+      caseResolution.reason || 'The fixture target could not be resolved; findings are not attributed.',
+      { mappingEvidence }
     )
   }
 
@@ -109,6 +136,7 @@ function outcomeFor (caseEntry, result, engine, caseResolution) {
   }
 
   const shared = {
+    mappingEvidence,
     engineRuleIds,
     engineSpecificRules,
     otherActRules,
@@ -123,6 +151,8 @@ function outcomeFor (caseEntry, result, engine, caseResolution) {
       outcome: 'failed',
       status: 'failed',
       mapping: 'act-target',
+      passObserved: false,
+      passScope: null,
       ...shared,
       evidence: onTarget.map((failure) => failure.rule || failure.ruleId).join(', ')
     }
@@ -135,6 +165,8 @@ function outcomeFor (caseEntry, result, engine, caseResolution) {
       outcome: null,
       status: 'page-level-only',
       mapping: 'act-other-target',
+      passObserved: false,
+      passScope: null,
       ...shared,
       evidence: `${offTarget.length} finding(s) for this ACT rule were reported elsewhere on the page and are not attributed to the fixture target.`
     }
@@ -149,6 +181,8 @@ function outcomeFor (caseEntry, result, engine, caseResolution) {
       outcome: null,
       status: 'pass-not-attributed',
       mapping: 'act-target',
+      passObserved: true,
+      passScope: 'page-level-target-not-attributed',
       ...shared,
       evidence: 'The engine reported a pass for this rule without a target locator; a page-level pass cannot be attributed to the fixture target.'
     }
@@ -161,6 +195,8 @@ function outcomeFor (caseEntry, result, engine, caseResolution) {
       outcome: null,
       status: 'unmapped',
       mapping: otherActRules.length > 0 ? 'act-other' : 'none',
+      passObserved: false,
+      passScope: null,
       ...shared,
       evidence: 'No engine rule is mapped to this ACT rule in scanner/data/act-registry.json.'
     }
@@ -174,6 +210,8 @@ function outcomeFor (caseEntry, result, engine, caseResolution) {
     mapping: otherActRules.length > 0
       ? 'act-other'
       : engineSpecificRules.length > 0 ? 'engine-specific' : 'none',
+    passObserved: false,
+    passScope: null,
     ...shared,
     evidence: 'Engine reported no explicit ACT outcome for the target rule; silence is not a pass.'
   }
@@ -278,10 +316,22 @@ export function summarise (prepared, meta, viewport = null) {
       .map((entry) => entry.engine)
   )].sort()
 
+  const noResolvedTargets = comparisons.length > 0 && (targetStatuses.resolved ?? 0) === 0
+  const evidenceStatus = missingFixtures.length > 0 || failedEngines.length > 0
+    ? 'partial'
+    : noResolvedTargets
+      ? 'insufficient-evidence'
+      : 'complete'
+
   return {
     schemaVersion: 'act-lab-observations/2',
     generatedAt: new Date().toISOString(),
-    status: missingFixtures.length > 0 || failedEngines.length > 0 ? 'partial' : 'complete',
+    status: evidenceStatus,
+    evidenceStatusReason: evidenceStatus === 'complete'
+      ? null
+      : evidenceStatus === 'partial'
+        ? 'At least one fixture was not scanned or one engine failed.'
+        : 'No fixture target could be resolved from the captured rendered HTML, so no outcome can be attributed to a target.',
     missingFixtures,
     failedEngines,
     siteRoot: prepared.siteRoot,

@@ -1022,3 +1022,40 @@ test("toMarkdownReport omits the Duplicate Page Titles section when there are no
   const markdown = toMarkdownReport(summary);
   assert.ok(!markdown.includes("Duplicate Page Titles"));
 });
+
+test("Markdown report states evidence limits and finding volume", () => {
+  const summary = {
+    issueNumber: 9,
+    issueUrl: "https://github.com/example/repo/issues/9",
+    scanTitle: "Evidence fixture",
+    submittedBy: "tester",
+    scannedAt: "2026-12-11T00:00:00.000Z",
+    totalSubmitted: 1,
+    acceptedCount: 1,
+    rejectedCount: 0,
+    rejected: [],
+    alfaTotals: { passed: 0, failed: 0, cantTell: 0, inapplicable: 0 },
+    axeTotals: { passed: 0, failed: 0, cantTell: 0, inapplicable: 0 },
+    results: [],
+    evidenceSummary: {
+      notIndependentlyAssessed: true,
+      reviewProvenance: "No review-status artifact was available for this report.",
+      counts: {
+        engineObservations: 2,
+        uniqueReportedOccurrences: 2,
+        uniqueRemediationOpportunities: 1,
+        reportedViolations: 2,
+        advisories: 0,
+        needsReview: 0,
+        confirmedFailures: null,
+        confirmedFalsePositives: null,
+        unresolvedObservations: 0
+      }
+    }
+  };
+  const report = toMarkdownReport(summary);
+  assert.match(report, /## What these findings are/);
+  assert.match(report, /More reported findings do not necessarily indicate better testing/);
+  assert.match(report, /## More findings do not necessarily mean better testing/);
+  assert.match(report, /Not independently assessed/);
+});

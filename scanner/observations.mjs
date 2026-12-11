@@ -248,6 +248,17 @@ export function buildObservation({
   }
 
   const actRuleIds = getActRuleIds(engine, ruleId);
+  const mappingEvidence = getMappingEvidence(engine, ruleId);
+  const nativeClassification = failure?.classification
+    ?? (failure?.advisory === true ? "advisory" : "violation");
+  const normalizedClassification = nativeClassification === "advisory"
+    ? "advisory"
+    : failure?.reviewStatus === "needs-review" || failure?.needsReview === true
+      ? "needs-review"
+      : "reported-failure";
+  const normalizedOutcome = normalizedClassification === "advisory"
+    ? "advisory"
+    : normalizedClassification === "needs-review" ? "cantTell" : "reported-failure";
 
   return {
     schemaVersion: OBSERVATION_SCHEMA_VERSION,
@@ -256,10 +267,24 @@ export function buildObservation({
       name: engine,
       label: ENGINE_LABELS[engine] || engine,
       version: engineVersion,
-      ruleId
+      ruleId,
+      // Preserve the engine's own claim. Normalization must not erase it.
+      originalRuleId: failure?.originalRuleId ?? failure?.ruleId ?? failure?.rule ?? ruleId,
+      originalOutcome: failure?.outcome ?? failure?.nativeOutcome ?? "failed",
+      originalSeverity: failure?.impact ?? failure?.severity ?? null,
+      originalMessage: failure?.originalMessage ?? message,
+      documentationUrl: failure?.ruleUrl ?? failure?.helpUrl ?? failure?.documentationUrl ?? null,
+      standardsReferences: Array.isArray(failure?.standardsReferences)
+        ? [...failure.standardsReferences]
+        : Array.isArray(failure?.wcagSc) ? [...failure.wcagSc] : [],
+      confidence: failure?.confidence ?? failure?.reviewStatus ?? null,
+      nativeClassification,
+      engineConfiguration: failure?.engineConfiguration ?? null
     },
-    outcome: "failed",
-    nativeOutcome: "failed",
+    outcome: normalizedOutcome === "advisory" ? "advisory" : normalizedOutcome === "cantTell" ? "cantTell" : "failed",
+    nativeOutcome: failure?.outcome ?? failure?.nativeOutcome ?? "failed",
+    normalizedOutcome,
+    normalizedClassification,
     url,
     testContext: {
       browser: scanContext?.browser || null,
@@ -294,9 +319,28 @@ export function buildObservation({
     mapping: {
       source: "scanner/data/act-registry.json",
       status: getMappingStatus(engine, ruleId),
-      verified: getMappingEvidence(engine, ruleId).status === "verified",
-      evidence: getMappingEvidence(engine, ruleId).status
+      verified: mappingEvidence.status === "verified",
+      evidence: mappingEvidence.status,
+      actRuleIds: [...actRuleIds],
+      verifiedActRuleIds: [...mappingEvidence.verifiedActRuleIds],
+      candidateActRuleIds: [...mappingEvidence.candidateActRuleIds],
+      versionAligned: mappingEvidence.versionAligned,
+      provenance: mappingEvidence
     },
+    fingerprints: {
+      legacy: failure?.fingerprint ?? null,
+      occurrence: {
+        value: failure?.a11yOccurrenceFingerprint ?? null,
+        displayId: failure?.a11yOccurrenceDisplayId ?? null
+      },
+      pattern: {
+        value: failure?.a11yPatternFingerprint ?? null,
+        displayId: failure?.a11yPatternDisplayId ?? null
+      }
+    },
+    firstSeenAt: failure?.firstSeenAt ?? null,
+    lastSeenAt: failure?.lastSeenAt ?? null,
+    interactionState: failure?.interactionState ?? null,
     wcagSc: Array.isArray(failure?.wcagSc) ? [...failure.wcagSc] : [],
     severity: failure?.impact || null,
     rawEvidenceRef,

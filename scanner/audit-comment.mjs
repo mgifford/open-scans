@@ -84,6 +84,11 @@ export function renderAuditStatusComment({
   lines.push(`- Target completion: ${formatTimestamp(audit.deadlineAt, timeZone)} (${timeZone})`);
   lines.push(`- Audit: \`${escapeCell(audit.auditId)}\``);
   if (engines.length > 0) lines.push(`- Engines: ${engines.map((engine) => escapeCell(engine)).join(", ")}`);
+  if (audit?.engineVersions && Object.keys(audit.engineVersions).length > 0) {
+    lines.push(`- Engine versions: ${Object.entries(audit.engineVersions)
+      .map(([engine, version]) => `${escapeCell(engine)} ${escapeCell(version ?? "unknown")}`)
+      .join(", ")}`);
+  }
   lines.push("");
   lines.push(
     `Execution coverage: ${execution.completed ?? 0} of ${execution.planned ?? 0} planned URL evaluations ` +

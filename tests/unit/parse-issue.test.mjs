@@ -1562,3 +1562,21 @@ test("a title URL is not contaminated by trailing words", () => {
   assert.equal(result.crawlBaseUrl, "https://example.com/docs/");
   assert.deepEqual(result.value.requestedUrls, ["https://example.com/docs/"]);
 });
+
+test("a body 'Default' engine section does not override an explicit ALL title", () => {
+  const payload = {
+    issue: {
+      number: 401,
+      html_url: "https://github.com/mgifford/open-scans/issues/401",
+      title: "SATURDAY: ALL Complete audit - Report a Goose",
+      created_at: "2026-11-19T10:59:41Z",
+      user: { login: "mgifford" },
+      body: "### URLs\n\nhttps://mgifford.github.io/record-a-goose-sighting/\n\n### Accessibility engines\n\nDefault (axe + one random engine)\n\n### Report\n\nEngines executed: axe, ALFA, Equal Access, AccessLint"
+    }
+  };
+  const result = parseScanIssue(payload);
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.engines, ["all"]);
+  assert.equal(result.isTimedIssue, true);
+  assert.equal(result.triggerType, "SATURDAY");
+});

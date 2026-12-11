@@ -33,9 +33,19 @@ export function mergeReports (reports) {
     if (comparison.targetStatus in targetStatuses) targetStatuses[comparison.targetStatus] += 1
   }
 
+  const status = reports.every((report) => report.status === 'complete')
+    ? 'complete'
+    : reports.some((report) => report.status === 'partial')
+      ? 'partial'
+      : 'insufficient-evidence'
+
   return {
     ...reports[0],
     generatedAt: new Date().toISOString(),
+    status,
+    evidenceStatusReason: status === 'complete'
+      ? null
+      : reports.find((report) => report.evidenceStatusReason)?.evidenceStatusReason ?? 'At least one viewport report did not provide complete target evidence.',
     viewports: [...new Set(results.map((entry) => entry.viewport).filter(Boolean))],
     counts,
     comparisonCounts,

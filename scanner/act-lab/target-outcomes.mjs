@@ -182,6 +182,37 @@ export function compareExpectation({ expected, review, failedEngines = [], engin
     };
   }
 
+  if (expected === "inapplicable") {
+    if (failedEngines.length > 0) {
+      return {
+        ...base,
+        status: authoritative ? "unexpected-failure" : "provisional-unexpected-failure",
+        note: "An engine reported a failure on the target although the fixture expects the rule to be inapplicable. Investigate applicability before treating this as an engine defect."
+      };
+    }
+    return {
+      ...base,
+      status: "consistent-non-reporting",
+      note: "No engine reported a failure on the target, which is consistent with an inapplicable expectation. Silence is not an explicit inapplicable verdict."
+    };
+  }
+
+  if (expected === "context-dependent") {
+    return {
+      ...base,
+      status: "reference-review-required",
+      note: "The reference expectation is context-dependent; no automated comparison can settle it."
+    };
+  }
+
+  if (expected === "unresolved") {
+    return {
+      ...base,
+      status: "reference-review-required",
+      note: "The reference expectation is unresolved and must not be used as ground truth."
+    };
+  }
+
   return {
     ...base,
     status: "unsupported-expectation",

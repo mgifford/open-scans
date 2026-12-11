@@ -1,7 +1,7 @@
 {
   "schemaVersion": "act-lab-observations/2",
   "generatedAt": "2026-12-06T15:23:44.720Z",
-  "status": "complete",
+  "status": "insufficient-evidence",
   "missingFixtures": [],
   "failedEngines": [],
   "siteRoot": "https://mgifford.github.io/record-a-goose-sighting/",
@@ -5821,5 +5821,6 @@
       "pageLevelFailures": 0,
       "evidence": "the scan captured no rendered HTML for this page"
     }
-  ]
+  ],
+  "evidenceStatusReason": "No fixture target could be resolved from the captured rendered HTML, so no outcome can be attributed to a target. This re-labels existing evidence; it does not add an outcome."
 }

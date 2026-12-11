@@ -20,6 +20,12 @@ This module contains issue parsing, URL safety checks, and scan execution/report
 - `adapters/` - Adapters for Open Scans reports, Firefox Energy Scanner, Vital Core and Open Site Review.
 - `validate-targets.mjs` - Validates URL syntax and blocks private/internal targets.
 - `run-scan.mjs` - Fetches accepted URLs, runs the scan engines below, and generates reports.
+- `observations.mjs` - Evidence-preserving normalization; retains the engine's original claim and target-resolution state.
+- `evidence-model.mjs` - Four separate evidence dimensions, comparison classification, transparent counts and the illustrative investigation-cost function.
+- `report-evidence.mjs` - Shared accessible evidence summary, finding-volume section, hypothetical SVG charts and the calculator UI.
+- `goose-reference.mjs` - Offline consumer of Record a Goose Sighting defect/fixture/review manifests with dataset digests and synthetic-control support.
+- `compare-reference.mjs` - CLI for offline reference-to-observation comparison; no network access.
+- `false-positive-history.mjs` - Longitudinal view of reviewed incorrect findings and their resolution categories.
 - `reflow-risk.mjs` - WCAG 1.4.10 reflow check (always runs; page-level indicator, not a rule engine).
 - `semantica11y-audit.mjs` - Semantic HTML/ARIA suggestions via `semantica11y` (always runs; reuses axe's rendered HTML, no extra browser launch).
 - `resolve-browser.mjs` - Resolves which Playwright browser (chromium/firefox/webkit) a scan issue requested.
@@ -50,11 +56,14 @@ This module contains issue parsing, URL safety checks, and scan execution/report
 
 ## Scan engines
 
-Every scan runs `axe`, `alfa` (ALFA), `equalAccess`, and `accesslint` as
-rule-based engines (each with pass/fail/cantTell/inapplicable counts and its own
-Playwright/CLI process), plus two always-on page-level indicators that are kept
-separate from WCAG violation counts: `reflowRisk` and `semantica11y`. QualWeb is
-retired and is not selectable; legacy report fields remain readable.
+A scan runs the selected engines from `axe`, `alfa` (ALFA), `equalAccess`,
+`accesslint` and `sa11y` (each with pass/fail/cantTell/inapplicable counts and
+its own Playwright/CLI process), plus two always-on page-level indicators that
+are kept separate from WCAG violation counts: `reflowRisk` and `semantica11y`.
+`ALL` runs every operational engine. Scans with no engine information keep the
+historical default of axe plus one randomly selected non-axe engine. QualWeb is
+retired and is not selectable; legacy report fields remain readable. Engine
+profiles are documented in `docs/ENGINE-PROFILES.md`.
 
 ### Sa11y
 
@@ -76,8 +85,8 @@ pages and does not need Drupal, a CMS, or Editoria11y's sync layer.
   stored in the existing registry with `source` and version provenance. They are
   mapping evidence, not an Open Scans conformance claim.
 - Default rollout: `ALL` and explicit engine lists include Sa11y; scans with no
-  engine information keep the historical four-engine default until the
-  integration has been validated in production.
+  engine information keep the historical axe-plus-one-random-engine default.
+  This project does not use a production scan to test report presentation.
 
 A successful empty result (`executed: true`, zero findings) is different from an
 engine error or timeout (`executed: false`, `error` set). Warnings are retained

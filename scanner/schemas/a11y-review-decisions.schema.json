@@ -5,24 +5,52 @@
   "description": "Human review decisions recorded in version control. Reviews never modify engine evidence; they document what a person concluded about ambiguous correlation, and why.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "decisions"],
+  "required": [
+    "schemaVersion",
+    "decisions"
+  ],
   "properties": {
-    "schemaVersion": { "type": "string", "const": "a11y-review-decisions/1" },
+    "schemaVersion": {
+      "type": "string",
+      "const": "a11y-review-decisions/1"
+    },
     "decisions": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["reviewId", "target", "decision", "rationale", "author", "date"],
+        "required": [
+          "reviewId",
+          "target",
+          "decision",
+          "rationale",
+          "author",
+          "date"
+        ],
         "properties": {
-          "reviewId": { "type": "string", "minLength": 1 },
+          "reviewId": {
+            "type": "string",
+            "minLength": 1
+          },
           "target": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["kind", "id"],
+            "required": [
+              "kind",
+              "id"
+            ],
             "properties": {
-              "kind": { "type": "string", "enum": ["correlated-issue", "observation"] },
-              "id": { "type": "string", "minLength": 1 }
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "correlated-issue",
+                  "observation"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              }
             }
           },
           "decision": {
@@ -33,14 +61,41 @@
               "confirmed-separate",
               "incorrect-observation",
               "insufficient-evidence",
-              "reviewed-expectation"
+              "reviewed-expectation",
+              "confirmed-failure",
+              "confirmed-false-positive",
+              "confirmed-false-negative",
+              "appropriate-non-reporting",
+              "valid-advisory",
+              "incorrect-reference-expectation",
+              "incorrect-act-mapping",
+              "incorrect-wcag-mapping",
+              "scanner-integration-problem",
+              "documented-reporting-policy-difference",
+              "unresolved-interpretation"
             ]
           },
-          "rationale": { "type": "string", "minLength": 10 },
-          "author": { "type": "string", "minLength": 1 },
-          "date": { "type": "string", "format": "date" },
-          "evidenceRefs": { "type": "array", "items": { "type": "string" } },
-          "supersedes": { "type": "string" }
+          "rationale": {
+            "type": "string",
+            "minLength": 10
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "supersedes": {
+            "type": "string"
+          }
         }
       }
     }

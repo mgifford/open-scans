@@ -534,3 +534,69 @@ benchmarked.
    renderer rewrite; later work should demote them consistently.
 8. **Historical data.** Compact reports omit pattern/change data; the before/after
    fixture is honest about that. A full-evidence rerun would exercise those paths.
+
+## Evidence and finding-volume additions (2026-12-11)
+
+The report now adds two things without changing the remediation-first reading
+order:
+
+1. A compact **What these findings are** panel immediately after the overview
+   header (`#evidence-summary`). It states that automated findings are potential
+   issues, not a conformance assessment; shows engine observations, unique
+   reported occurrences, unique remediation opportunities, potential failures,
+   advisories, review items and unresolved observations; and says **Not
+   independently assessed** for confirmed failures/false positives when no
+   review exists. It does not print "0 confirmed false positives" as if every
+   finding had been validated.
+2. A short **More findings do not necessarily mean better testing** section
+   (`#finding-volume`) between Changes and Human assessment. Ordinary reports
+   get the short explanation and a methodology link; reports with ACT/educational
+   evidence get the fuller factor list. The accessible charts and calculator
+   live on the public methodology page, not in every report.
+
+The Changes section also renders a compact history-comparison fragment when a
+previous correlation artifact exists. It names comparability confounders and
+says that not observed is not fixed.
+
+### Fixture measurement
+
+Fixture: issue #461, `reports/issues/issue-461/2026-12-07T17-54-56-766Z`.
+
+| Measure | Previous action-first baseline | Current |
+| :--- | ---: | ---: |
+| HTML bytes | 2,057,864 | 2,098,024 |
+| HTML gzip bytes | 189,298 | 194,850 |
+| DOM elements | 14,016 | 14,230 |
+| Inline JavaScript bytes | 111,562 | 114,468 |
+| Generation time | not recorded for this fixture | 86.1 ms |
+
+The fixture was regenerated with:
+
+```bash
+node scripts/render-report-fixture.mjs \
+  --report-dir=reports/issues/issue-461/2026-12-07T17-54-56-766Z \
+  --out=.tmp/report-preview/issue-461.html
+```
+
+### Browser validation
+
+`node scripts/validate-remediation-report.mjs --report=.tmp/report-preview/issue-461.html --browser=chromium`
+passed: 25 backlog cards, five labelled filters, filter and URL-state checks,
+JSON/Markdown downloads, no-JS backlog visibility, light and dark axe runs with
+zero violations (2 incomplete contrast checks in each mode), 320px
+`scrollWidth === clientWidth`, print and forced-colours checks.
+
+This is Chromium + axe verification. It is not screen-reader, Firefox or WebKit
+verification.
+
+The new methodology page and ACT outcome page were also checked in Chromium:
+light/dark axe zero violations, 320px reflow, forced-colours emulation, no-JS
+matrix and no-JS calculator fallback. Those checks are recorded in
+`docs/AI-SESSION-HANDOFF.md`.
+
+### Historical-report caveat
+
+A historical `report.json` that predates `evidenceSummary` is rendered from its
+existing observations/correlation when available. If no observation artifact
+exists, the panel reports `Unavailable` rather than inventing zeroes. Existing
+report anchors and the remediation-first order are retained.
