@@ -44,6 +44,13 @@ import {
   writeCheckpointHeader
 } from "./scan-checkpoint.mjs";
 import { createPhaseDiagnostics } from "./scan-diagnostics.mjs";
+import {
+  buildEvaluationEnvelopes,
+  configurationHashFor,
+  mergeEngineResults,
+  planEngineRetry,
+  requestedEngineKeys
+} from "./engine-retry.mjs";
 
 const alfaCliPath = fileURLToPath(new URL("../node_modules/@siteimprove/alfa-cli/bin/alfa.js", import.meta.url));
 const accessLintIifePath = fileURLToPath(new URL("../node_modules/@accesslint/core/dist/index.iife.js", import.meta.url));
@@ -1790,7 +1797,14 @@ export function analyzeDuplicateTitles(results) {
   });
 }
 
-async function scanOneUrl(target, engines = ["all"], pageLoadDelayMs = 2000, rawScanContext = {}, scope = null) {
+async function scanOneUrl(
+  target,
+  engines = ["all"],
+  pageLoadDelayMs = 2000,
+  rawScanContext = {},
+  scope = null,
+  options = {}
+) {
   const started = Date.now();
   const scanContext = buildScanContext(rawScanContext);
   const heartbeat = setInterval(() => {
@@ -1798,8 +1812,14 @@ async function scanOneUrl(target, engines = ["all"], pageLoadDelayMs = 2000, raw
     console.error(`[heartbeat] Scanning ${target.submittedUrl} (${elapsedSec}s elapsed)`);
   }, 30000);
 
-  // Determine which scanners to run
-  const scannersToRun = determineScannersToRun(engines);
+  // Determine which scanners to run. A targeted retry executes only the
+  // engines named in retryKeys; the rest are merged from the preserved result.
+  const scannersToRun = options.scannersToRun ?? determineScannersToRun(engines);
+  const retryKeys = new Set(options.retryKeys ?? []);
+  const preserved = options.preservedResult ?? null;
+  const allEngineKeys = options.allEngineKeys ?? requestedEngineKeys(engines);
+  const shouldRunReflow = !preserved || retryKeys.has("reflowRisk");
+  const shouldRunSemantica11y = !preserved || retryKeys.has("semantica11y");
 
   // Create a promise that rejects on per-URL timeout
   const timeoutPromise = new Promise((_, reject) => {
@@ -1916,18 +1936,25 @@ async function scanOneUrl(target, engines = ["all"], pageLoadDelayMs = 2000, raw
           : createScannerBaseError("Skipped (not requested)");
       // Reflow risk always runs for HTML content — it's a lightweight
       // indicator, not an opt-in rule engine (see determineScannersToRun).
-      const reflowRisk = browserSkipReason
-        ? createReflowRiskBaseError(browserSkipReason)
-        : await runReflowRiskAudit(finalUrl, scanContext, sharedPlaywrightBrowser);
+      const reflowRisk = !shouldRunReflow
+        ? createReflowRiskBaseError("Skipped (not requested)")
+        : browserSkipReason
+          ? createReflowRiskBaseError(browserSkipReason)
+          : await runReflowRiskAudit(finalUrl, scanContext, sharedPlaywrightBrowser);
 
       if (sharedPlaywrightBrowser) {
         await sharedPlaywrightBrowser.close().catch(() => {});
       }
       // Semantica11y always runs for HTML content too — it reuses the HTML
       // axe already rendered, so it costs no extra browser launch.
-      const semantica11y = browserSkipReason
-        ? createSemantica11yBaseError(browserSkipReason)
-        : await runSemantica11yAudit(axe.renderedHtml ?? null, finalUrl);
+      const semantica11y = !shouldRunSemantica11y
+        ? createSemantica11yBaseError("Skipped (not requested)")
+        : browserSkipReason
+          ? createSemantica11yBaseError(browserSkipReason)
+          : await runSemantica11yAudit(
+            axe.renderedHtml ?? preserved?.axe?.renderedHtml ?? null,
+            finalUrl
+          );
 
         const pageNavigationMs = Math.max(
           axe.timings?.navigationMs ?? 0,
@@ -1966,15 +1993,25 @@ async function scanOneUrl(target, engines = ["all"], pageLoadDelayMs = 2000, raw
         }
       };
 
+      mergeEngineResults(result, preserved, [...retryKeys], allEngineKeys);
       addDuplicateMetadata(result);
       computeCrossEngineWcagOverlap(result);
       computeLocatorCorroboration(result);
+      result.engineOutcomes = buildEvaluationEnvelopes({
+        result,
+        engines,
+        auditId: options.auditId ?? "audit",
+        urlId: target.normalizedUrl,
+        browserProfileId: options.browserProfileId ?? scanContext.browser,
+        configurationHash: options.configurationHash ?? "default",
+        attemptId: options.attemptId ?? "attempt"
+      });
       return result;
     } catch (error) {
       // Handle errors from fetch or audits
       const baseErrorResult = createScannerBaseError(error.name === "AbortError" ? "Request timed out" : "Skipped because initial URL fetch failed");
 
-      return {
+      const failureResult = {
         submittedUrl: target.submittedUrl,
         finalUrl: error?.finalUrl ?? target.normalizedUrl,
         redirected: false,
@@ -2006,6 +2043,7 @@ async function scanOneUrl(target, engines = ["all"], pageLoadDelayMs = 2000, raw
           }
         }
       };
+      return mergeEngineResults(failureResult, preserved, [...retryKeys], allEngineKeys);
     }
   })();
 
@@ -2016,7 +2054,7 @@ async function scanOneUrl(target, engines = ["all"], pageLoadDelayMs = 2000, raw
     // Handle per-URL timeout
     const baseErrorResult = createScannerBaseError("URL scan timeout exceeded");
 
-    return {
+    const timeoutResult = {
       submittedUrl: target.submittedUrl,
       finalUrl: target.normalizedUrl,
       redirected: false,
@@ -2046,6 +2084,7 @@ async function scanOneUrl(target, engines = ["all"], pageLoadDelayMs = 2000, raw
         }
       }
     };
+    return mergeEngineResults(timeoutResult, preserved, [...retryKeys], allEngineKeys);
   } finally {
     clearInterval(heartbeat);
   }
@@ -4053,14 +4092,51 @@ async function main() {
 
     const reusable = reusableResults.get(String(target.normalizedUrl)) ??
       reusableResults.get(String(target.submittedUrl));
+    const adaptivePageLoadDelayMs = computeAdaptivePageLoadDelayMs(recentPageNavigationMs, pageLoadDelayMs);
     if (reusable) {
-      results.push(reusable);
-      reusedCount++;
-      console.error(`[resume] [${results.length}/${scanTargets.length}] Reused checkpoint for ${target.submittedUrl} (not rescanned)`);
+      const retryPlan = planEngineRetry({ result: reusable, engines });
+      if (!retryPlan.needsRetry) {
+        results.push(reusable);
+        reusedCount++;
+        console.error(`[resume] [${results.length}/${scanTargets.length}] Reused checkpoint for ${target.submittedUrl} (not rescanned)`);
+        continue;
+      }
+      console.error(
+        `[resume] [${results.length + 1}/${scanTargets.length}] Retrying only ${retryPlan.retry.join(", ")} for ${target.submittedUrl}`
+      );
+      const retried = await scanOneUrl(
+        target,
+        engines,
+        adaptivePageLoadDelayMs,
+        scanContext,
+        scopeForRedirects,
+        {
+          preservedResult: reusable,
+          retryKeys: retryPlan.retry,
+          allEngineKeys: retryPlan.keys,
+          scannersToRun: {
+            runAxe: retryPlan.retry.includes("axe"),
+            runAlfa: retryPlan.retry.includes("alfa"),
+            runEqualAccess: retryPlan.retry.includes("equalAccess"),
+            runAccesslint: retryPlan.retry.includes("accesslint"),
+            runSa11y: retryPlan.retry.includes("sa11y"),
+            runQualWeb: retryPlan.retry.includes("qualweb")
+          },
+          auditId: auditId ?? "audit",
+          attemptId: process.env.OPEN_SCANS_ATTEMPT_ID || "attempt",
+          browserProfileId: scanContext.browser,
+          configurationHash: configurationHashFor(auditManifest?.configuration)
+        }
+      );
+      results.push(retried);
+      try {
+        appendResult(outputDir, retried, target);
+      } catch (error) {
+        console.error(`[checkpoint] Failed to record ${target.submittedUrl}: ${error.message}`);
+      }
       continue;
     }
 
-    const adaptivePageLoadDelayMs = computeAdaptivePageLoadDelayMs(recentPageNavigationMs, pageLoadDelayMs);
     const delayNote = recentPageNavigationMs.length > 0
       ? ` (adaptive from last ${recentPageNavigationMs.length} pages, cap ${PAGE_LOAD_DELAY_CAP_MS}ms)`
       : " (baseline)";
@@ -4071,7 +4147,13 @@ async function main() {
       engines,
       adaptivePageLoadDelayMs,
       scanContext,
-      scopeForRedirects
+      scopeForRedirects,
+      {
+        auditId: auditId ?? "audit",
+        attemptId: process.env.OPEN_SCANS_ATTEMPT_ID || "attempt",
+        browserProfileId: scanContext.browser,
+        configurationHash: configurationHashFor(auditManifest?.configuration)
+      }
     );
     results.push(result);
     try {
@@ -4136,6 +4218,12 @@ async function main() {
       // Reset consecutive counter on a successful (or non-ERR_ABORTED) scan
       consecutiveErrAbortedCount = 0;
     }
+  }
+
+  // Evaluation envelopes are recovery metadata: keep them in the checkpoint
+  // (written above) but do not add them to the published report result schema.
+  for (const result of results) {
+    if (result && Object.hasOwn(result, "engineOutcomes")) delete result.engineOutcomes;
   }
 
   try {

@@ -105,6 +105,20 @@ export function renderAuditStatusComment({
   }
   lines.push("");
 
+  if (audit?.engineCoverage && Object.keys(audit.engineCoverage).length > 0) {
+    lines.push("### Engine execution");
+    lines.push("");
+    lines.push("| Engine | Planned | Completed | Retry pending | Unsupported |");
+    lines.push("| --- | ---: | ---: | ---: | ---: |");
+    for (const [engine, counts] of Object.entries(audit.engineCoverage)) {
+      lines.push(
+        `| ${escapeCell(engine)} | ${counts.planned} | ${counts.completed} | ` +
+        `${counts.retryPending} | ${counts.unsupported} |`
+      );
+    }
+    lines.push("");
+  }
+
   const links = [];
   if (reportUrl) links.push(`[View the available accessibility findings](${reportUrl})`);
   if (runUrl) links.push(`[Workflow run](${runUrl})`);

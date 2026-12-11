@@ -238,7 +238,20 @@ test("the worker prepares a frozen event and finalizes honest coverage", () => {
         "https://mgifford.github.io/record-a-goose-sighting/steps/"
       ]
     });
-    appendResult(output, { submittedUrl: "https://mgifford.github.io/record-a-goose-sighting/", normalizedUrl: "https://mgifford.github.io/record-a-goose-sighting/", error: null });
+    const completeEngine = { executed: true, error: null, counts: { failed: 0 } };
+    appendResult(output, {
+      submittedUrl: "https://mgifford.github.io/record-a-goose-sighting/",
+      normalizedUrl: "https://mgifford.github.io/record-a-goose-sighting/",
+      error: null,
+      axe: completeEngine,
+      alfa: completeEngine,
+      equalAccess: completeEngine,
+      accesslint: completeEngine,
+      sa11y: completeEngine,
+      qualweb: completeEngine,
+      reflowRisk: { executed: true, error: null, result: "passed" },
+      semantica11y: { executed: true, error: null }
+    });
     appendResult(output, { submittedUrl: "https://mgifford.github.io/record-a-goose-sighting/steps/", normalizedUrl: "https://mgifford.github.io/record-a-goose-sighting/steps/", error: "timeout" });
     writeFileSync(join(output, "report.json"), "{}\n", "utf8");
     const liveSegments = join(stateDirectory, "issue-401", "issue-401-2026-11-22T00-00-00-000Z", "checkpoints");
@@ -261,6 +274,8 @@ test("the worker prepares a frozen event and finalizes honest coverage", () => {
     assert.equal(manifest.execution.completedEvaluations, 1);
     assert.equal(manifest.execution.failedEvaluations, 1);
     assert.equal(manifest.execution.failures, 1);
+    assert.equal(manifest.engineCoverage.axe.planned, 2);
+    assert.equal(manifest.engineCoverage.axe.retryPending, 1);
     assert.equal(manifest.lease, null);
     assert.match(manifest.checkpointRef.path, /checkpoint\.ndjson\.gz$/);
 

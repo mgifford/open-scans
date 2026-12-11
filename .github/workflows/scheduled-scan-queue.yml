@@ -148,6 +148,7 @@ jobs:
       SCHEDULED_FOR: ${{ matrix.audit.scheduledFor }}
       DEADLINE_AT: ${{ matrix.audit.deadlineAt }}
       TRIGGER_TYPE: ${{ matrix.audit.trigger }}
+      OPEN_SCANS_ATTEMPT_ID: ${{ matrix.audit.attemptId }}
       TARGET_BRANCH: ${{ github.ref_name }}
       AUDIT_TITLE: ${{ matrix.audit.issueTitle }}
       TOTAL_SCAN_TIMEOUT_MS: "5400000"

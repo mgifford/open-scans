@@ -134,6 +134,25 @@ test("an invalid configuration is reported as not run", () => {
   assert.match(body, /\| Recovery \| not-applicable \|/);
 });
 
+test("engine-level execution coverage is reported separately from WCAG", () => {
+  const value = audit({
+    engineCoverage: {
+      axe: { planned: 100, completed: 100, retryPending: 0, terminalFailures: 0, excluded: 0, unsupported: 0 },
+      alfa: { planned: 100, completed: 95, retryPending: 5, terminalFailures: 0, excluded: 0, unsupported: 0 },
+      accesslint: { planned: 100, completed: 80, retryPending: 15, terminalFailures: 5, excluded: 0, unsupported: 0 }
+    }
+  });
+  const body = renderAuditStatusComment({
+    audit: value,
+    status: summariseAuditStatus(value, new Date("2026-11-23T09:00:00Z"))
+  });
+  assert.match(body, /### Engine execution/);
+  assert.match(body, /\| axe \| 100 \| 100 \| 0 \| 0 \|/);
+  assert.match(body, /\| alfa \| 100 \| 95 \| 5 \| 0 \|/);
+  assert.match(body, /\| accesslint \| 100 \| 80 \| 15 \| 0 \|/);
+  assert.match(body, /does not establish WCAG conformance/);
+});
+
 test("the status comment is found by marker, not by author or position", () => {
   const id = createAuditId(401, "2026-11-22T00:00:00Z");
   const comments = [
