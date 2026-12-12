@@ -265,7 +265,7 @@ function createTimeoutSignal(timeoutMs) {
   return controller.signal;
 }
 
-function runCommand(command, args, timeoutMs = 120000) {
+export function runCommand(command, args, timeoutMs = 120000, { killGraceMs = 5000 } = {}) {
   return new Promise((resolve) => {
     const child = spawn(command, args, {
       stdio: ["ignore", "pipe", "pipe"]
@@ -274,10 +274,27 @@ function runCommand(command, args, timeoutMs = 120000) {
     let stdout = "";
     let stderr = "";
     let timedOut = false;
+    let killTimer = null;
+
+    const finish = (result) => {
+      clearTimeout(timer);
+      if (killTimer) clearTimeout(killTimer);
+      resolve(result);
+    };
 
     const timer = setTimeout(() => {
       timedOut = true;
       child.kill("SIGTERM");
+      // A stuck browser/ALFA child can ignore SIGTERM. Without a hard kill the
+      // promise never settles and the scan keeps the job alive to its wrapper
+      // timeout (observed as exit 124 after 95 minutes).
+      killTimer = setTimeout(() => {
+        try {
+          child.kill("SIGKILL");
+        } catch {
+          // already gone
+        }
+      }, killGraceMs);
     }, timeoutMs);
 
     child.stdout.on("data", (chunk) => {
@@ -289,13 +306,11 @@ function runCommand(command, args, timeoutMs = 120000) {
     });
 
     child.on("close", (code) => {
-      clearTimeout(timer);
-      resolve({ code, stdout, stderr, timedOut });
+      finish({ code, stdout, stderr, timedOut });
     });
 
     child.on("error", (error) => {
-      clearTimeout(timer);
-      resolve({
+      finish({
         code: 1,
         stdout,
         stderr: `${stderr}\n${error instanceof Error ? error.message : String(error)}`,
