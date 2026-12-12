@@ -34,6 +34,14 @@ This document tracks primary software components used by `open-scans`, including
 | `semantica11y` | `^1.0.1` | `1.0.1` | MIT |
 | `@playwright/test` | `^1.64.1` | `1.64.1` | Apache-2.0 |
 
+### AccessLint licence
+
+The AccessLint maintainer confirmed on 2026-12-12 that the project remains
+**MIT-licensed**, and that the LICENSE file will be added to both the upstream
+repository and the npm package. `@accesslint/core` remains a supported Open
+Scans engine. Re-check `https://github.com/AccessLint/accesslint` and the npm
+tarball after that release; update this note when the files are present.
+
 QualWeb is not a current dependency and is not selectable. Historical report
 fields may still contain QualWeb data, which remains readable.
 
