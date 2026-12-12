@@ -3,43 +3,6 @@
   "diffs": [
     {
       "from": {
-        "scannedAt": "2026-10-26T05:09:58.122Z",
-        "totals": {
-          "alfa": 0,
-          "axe": 303,
-          "equalAccess": 2829,
-          "qualweb": 0,
-          "accesslint": 0,
-          "combined": 3132,
-          "scannedAt": "2026-10-26T05:09:58.122Z",
-          "scannedCount": 70
-        }
-      },
-      "to": {
-        "scannedAt": "2026-11-02T06:24:46.998Z",
-        "totals": {
-          "alfa": 0,
-          "axe": 301,
-          "equalAccess": 0,
-          "qualweb": 971,
-          "accesslint": 0,
-          "combined": 1272,
-          "scannedAt": "2026-11-02T06:24:46.998Z",
-          "scannedCount": 70
-        }
-      },
-      "change": -1860,
-      "trend": "improving",
-      "perScanner": {
-        "alfa": 0,
-        "axe": -2,
-        "equalAccess": -2829,
-        "qualweb": 971,
-        "accesslint": 0
-      }
-    },
-    {
-      "from": {
         "scannedAt": "2026-11-02T06:24:46.998Z",
         "totals": {
           "alfa": 0,
@@ -148,23 +111,47 @@
         "qualweb": 0,
         "accesslint": 0
       }
+    },
+    {
+      "from": {
+        "scannedAt": "2026-11-30T08:37:39.774Z",
+        "totals": {
+          "alfa": 0,
+          "axe": 307,
+          "equalAccess": 2864,
+          "qualweb": 0,
+          "accesslint": 0,
+          "combined": 3171,
+          "scannedAt": "2026-11-30T08:37:39.774Z",
+          "scannedCount": 70
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-12T07:32:08.846Z",
+        "totals": {
+          "alfa": 0,
+          "axe": 388,
+          "equalAccess": 2574,
+          "qualweb": 0,
+          "accesslint": 0,
+          "combined": 2962,
+          "scannedAt": "2026-12-12T07:32:08.846Z",
+          "scannedCount": 70
+        }
+      },
+      "change": -209,
+      "trend": "improving",
+      "perScanner": {
+        "alfa": 0,
+        "axe": 81,
+        "equalAccess": -290,
+        "qualweb": 0,
+        "accesslint": 0
+      }
     }
   ],
   "latestDiff": {
     "from": {
-      "scannedAt": "2026-11-16T06:52:01.605Z",
-      "totals": {
-        "alfa": 3554,
-        "axe": 355,
-        "equalAccess": 0,
-        "qualweb": 0,
-        "accesslint": 0,
-        "combined": 3909,
-        "scannedAt": "2026-11-16T06:52:01.605Z",
-        "scannedCount": 70
-      }
-    },
-    "to": {
       "scannedAt": "2026-11-30T08:37:39.774Z",
       "totals": {
         "alfa": 0,
@@ -177,12 +164,25 @@
         "scannedCount": 70
       }
     },
-    "change": -738,
+    "to": {
+      "scannedAt": "2026-12-12T07:32:08.846Z",
+      "totals": {
+        "alfa": 0,
+        "axe": 388,
+        "equalAccess": 2574,
+        "qualweb": 0,
+        "accesslint": 0,
+        "combined": 2962,
+        "scannedAt": "2026-12-12T07:32:08.846Z",
+        "scannedCount": 70
+      }
+    },
+    "change": -209,
     "trend": "improving",
     "perScanner": {
-      "alfa": -3554,
-      "axe": -48,
-      "equalAccess": 2864,
+      "alfa": 0,
+      "axe": 81,
+      "equalAccess": -290,
       "qualweb": 0,
       "accesslint": 0
     }
@@ -192,22 +192,22 @@
   "worseningCount": 1,
   "latestTotals": {
     "alfa": 0,
-    "axe": 307,
-    "equalAccess": 2864,
+    "axe": 388,
+    "equalAccess": 2574,
     "qualweb": 0,
     "accesslint": 0,
-    "combined": 3171,
-    "scannedAt": "2026-11-30T08:37:39.774Z",
+    "combined": 2962,
+    "scannedAt": "2026-12-12T07:32:08.846Z",
     "scannedCount": 70
   },
   "baselineTotals": {
     "alfa": 0,
-    "axe": 303,
-    "equalAccess": 2829,
-    "qualweb": 0,
+    "axe": 301,
+    "equalAccess": 0,
+    "qualweb": 971,
     "accesslint": 0,
-    "combined": 3132,
-    "scannedAt": "2026-10-26T05:09:58.122Z",
+    "combined": 1272,
+    "scannedAt": "2026-11-02T06:24:46.998Z",
     "scannedCount": 70
   },
   "latestSystemicPatterns": [
@@ -229,7 +229,7 @@
     },
     {
       "ruleId": "axe:label-content-name-mismatch",
-      "pageCount": 13,
+      "pageCount": 14,
       "pages": [
         "https://www.galway.ie/en",
         "https://www.gedling.gov.uk/",
@@ -239,23 +239,24 @@
         "https://www.hart.gov.uk/",
         "https://www.wokingham.gov.uk/",
         "https://www.knowsley.gov.uk/",
-        "https://www.sheffield.gov.uk/",
-        "https://www.croydon.gov.uk/"
+        "https://new.calderdale.gov.uk/",
+        "https://www.sheffield.gov.uk/"
       ]
     },
     {
       "ruleId": "axe:color-contrast",
-      "pageCount": 9,
+      "pageCount": 11,
       "pages": [
         "https://www.clarecoco.ie/",
         "https://www.staffordshire.gov.uk/",
+        "https://schools.essex.gov.uk/",
         "https://laois.ie/",
         "https://www.northumberland.gov.uk/",
         "https://www.havant.gov.uk/",
         "https://www.wirral.gov.uk/",
         "https://www.sstaffs.gov.uk/",
-        "https://www.milton-keynes.gov.uk/",
-        "https://www.brighton-hove.gov.uk/"
+        "https://new.calderdale.gov.uk/",
+        "https://www.milton-keynes.gov.uk/"
       ]
     },
     {
@@ -287,6 +288,18 @@
       ]
     },
     {
+      "ruleId": "axe:landmark-no-duplicate-contentinfo",
+      "pageCount": 6,
+      "pages": [
+        "https://schools.essex.gov.uk/",
+        "https://www.canterbury.gov.uk/",
+        "https://www.essex.gov.uk/",
+        "https://www.wokingham.gov.uk/",
+        "https://www.knowsley.gov.uk/",
+        "https://www.croydon.gov.uk/"
+      ]
+    },
+    {
       "ruleId": "axe:page-has-heading-one",
       "pageCount": 6,
       "pages": [
@@ -299,24 +312,13 @@
       ]
     },
     {
-      "ruleId": "axe:aria-dialog-name",
+      "ruleId": "axe:landmark-unique",
       "pageCount": 5,
       "pages": [
-        "https://www.erewash.gov.uk/",
-        "https://www.havant.gov.uk/",
-        "https://www.sstaffs.gov.uk/",
-        "https://www.bedford.gov.uk/",
-        "https://www.croydon.gov.uk/"
-      ]
-    },
-    {
-      "ruleId": "axe:landmark-no-duplicate-contentinfo",
-      "pageCount": 5,
-      "pages": [
-        "https://schools.essex.gov.uk/",
-        "https://www.canterbury.gov.uk/",
-        "https://www.essex.gov.uk/",
-        "https://www.knowsley.gov.uk/",
+        "https://haringey.gov.uk/",
+        "https://www.lbhf.gov.uk/",
+        "https://www.wokingham.gov.uk/",
+        "https://www.elmbridge.gov.uk/",
         "https://www.croydon.gov.uk/"
       ]
     },
@@ -331,13 +333,13 @@
       ]
     },
     {
-      "ruleId": "axe:landmark-unique",
+      "ruleId": "axe:aria-dialog-name",
       "pageCount": 4,
       "pages": [
-        "https://haringey.gov.uk/",
-        "https://www.lbhf.gov.uk/",
-        "https://www.elmbridge.gov.uk/",
-        "https://www.croydon.gov.uk/"
+        "https://www.erewash.gov.uk/",
+        "https://www.havant.gov.uk/",
+        "https://www.sstaffs.gov.uk/",
+        "https://www.bedford.gov.uk/"
       ]
     },
     {
@@ -355,7 +357,7 @@
       "pageCount": 3,
       "pages": [
         "https://www.staffordshire.gov.uk/",
-        "https://www.havant.gov.uk/",
+        "https://new.calderdale.gov.uk/",
         "https://www.milton-keynes.gov.uk/"
       ]
     },
@@ -366,6 +368,15 @@
         "https://www.staffordshire.gov.uk/",
         "https://www.southkesteven.gov.uk/",
         "https://www.knowsley.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "axe:target-size",
+      "pageCount": 3,
+      "pages": [
+        "https://www.gedling.gov.uk/",
+        "https://www.southwark.gov.uk/",
+        "https://www.lbhf.gov.uk/"
       ]
     },
     {
