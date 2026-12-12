@@ -31,6 +31,12 @@ on:
   # dispatcher lists open issues and the durable manifests prevent duplicates.
   issues:
     types: [opened, edited, reopened]
+  # Cron delivery for this repository is frequently hours late. After a report
+  # commit the Pages deployment is a real "publication finished" signal, so use
+  # it to plan the next due audit/retry instead of waiting for the next tick.
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       issue_number:
@@ -44,6 +50,11 @@ permissions:
 jobs:
   prepare:
     name: Plan due audits
+    # Pages also runs for cancelled checkpoint pushes; only a successful
+    # deployment means a report is live.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Serialise dispatchers with each other only. A long scan must not block
