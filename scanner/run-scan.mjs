@@ -4177,7 +4177,7 @@ async function main() {
       : " (baseline)";
     console.error(`Page load delay: ${adaptivePageLoadDelayMs}ms${delayNote}`);
 
-    const result = await scanOneUrl(
+    let result = await scanOneUrl(
       target,
       engines,
       adaptivePageLoadDelayMs,
@@ -4190,6 +4190,43 @@ async function main() {
         configurationHash: configurationHashFor(auditManifest?.configuration)
       }
     );
+
+    // One immediate retry keeps a transient engine/URL failure from waiting
+    // hours for the next dispatcher. The overall scan budget still bounds it;
+    // a failed retry is checkpointed and counted as a failed evaluation.
+    const engineRetry = planEngineRetry({ result, engines });
+    const retryBudgetAvailable = Date.now() - scanStartTime < scanBudgetMs - 60_000;
+    if (!shutdownRequested && retryBudgetAvailable && engineRetry.needsRetry && !engineRetry.excluded) {
+      const retryKeys = result.error ? engineRetry.keys : engineRetry.retry;
+      console.error(
+        `[retry] ${target.submittedUrl}: retrying ${retryKeys.join(", ")} once within this run`
+      );
+      result = await scanOneUrl(
+        target,
+        engines,
+        adaptivePageLoadDelayMs,
+        scanContext,
+        scopeForRedirects,
+        {
+          preservedResult: result.error ? null : result,
+          retryKeys,
+          allEngineKeys: engineRetry.keys,
+          scannersToRun: {
+            runAxe: retryKeys.includes("axe"),
+            runAlfa: retryKeys.includes("alfa"),
+            runEqualAccess: retryKeys.includes("equalAccess"),
+            runAccesslint: retryKeys.includes("accesslint"),
+            runSa11y: retryKeys.includes("sa11y"),
+            runQualWeb: retryKeys.includes("qualweb")
+          },
+          auditId: auditId ?? "audit",
+          attemptId: process.env.OPEN_SCANS_ATTEMPT_ID || "attempt",
+          browserProfileId: scanContext.browser,
+          configurationHash: configurationHashFor(auditManifest?.configuration)
+        }
+      );
+    }
+
     results.push(result);
     try {
       appendResult(outputDir, result, target);
