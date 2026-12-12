@@ -67,15 +67,15 @@ const SCANNER_ORDER = ["axe", "alfa", "equalAccess", "accesslint", "sa11y", "qua
  * @returns {Object} Object with boolean flags for each scanner
  */
 export function determineScannersToRun(engines) {
-  // With no engine information at all, keep the historical four-engine
-  // behaviour so existing scheduled scans do not silently grow. An explicit
-  // "all" (the issue template's ALL option) includes Sa11y.
+  // AccessLint is retired for new/default scans because its upstream licence is
+  // unresolved. It remains selectable explicitly so existing timed issues can
+  // finish without changing their frozen engine set.
   if (!engines || engines.length === 0) {
     return {
       runAxe: true,
       runAlfa: true,
       runEqualAccess: true,
-      runAccesslint: true,
+      runAccesslint: false,
       runSa11y: false,
       runQualWeb: false
     };
@@ -86,7 +86,7 @@ export function determineScannersToRun(engines) {
       runAxe: true,
       runAlfa: true,
       runEqualAccess: true,
-      runAccesslint: true,
+      runAccesslint: false,
       runSa11y: true,
       runQualWeb: false
     };

@@ -196,7 +196,8 @@ describe("Dual-Scanner Integration Tests", () => {
     assert.strictEqual(result.runAxe, true);
     assert.strictEqual(result.runAlfa, true);
     assert.strictEqual(result.runEqualAccess, true);
-    assert.strictEqual(result.runAccesslint, true);
+    // AccessLint is retired for new/default scans; explicit requests still run.
+    assert.strictEqual(result.runAccesslint, false);
     assert.strictEqual(result.runQualWeb, false);
   });
 
@@ -205,7 +206,7 @@ describe("Dual-Scanner Integration Tests", () => {
     assert.strictEqual(result.runAxe, true);
     assert.strictEqual(result.runAlfa, true);
     assert.strictEqual(result.runEqualAccess, true);
-    assert.strictEqual(result.runAccesslint, true);
+    assert.strictEqual(result.runAccesslint, false);
     assert.strictEqual(result.runQualWeb, false);
   });
 

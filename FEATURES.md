@@ -98,7 +98,7 @@ Open Scans integrates **four independent, selectable accessibility engines** (Qu
 | **axe-core** | `@axe-core/playwright` | WCAG 2.0/2.1/2.2, best practices | Playwright + Chromium |
 | **Siteimprove ALFA** | `@siteimprove/alfa-cli` | WCAG 2.0/2.1/2.2, ACT rules | CLI subprocess |
 | **IBM Equal Access** | `accessibility-checker` | WCAG 2.1, IBM Accessibility | Puppeteer + Chromium |
-| **AccessLint** | `@accesslint/core` | WCAG 2.x | Browser API (iife bundle) |
+| **AccessLint** | `@accesslint/core` | WCAG 2.x | Browser API (iife bundle). **Legacy:** licensing unresolved; not in the default or `ALL` set. |
 
 ### 2.2 Engine Selection
 
@@ -122,7 +122,7 @@ Engine: axe, accesslint
 
 **Priority 3 – Issue form dropdown** (`### Accessibility engines` section in issue template).
 
-**Default behavior**: axe-core plus one randomly selected non-axe engine from `[alfa, equalaccess, accesslint]`.
+**Default behavior**: axe-core plus one randomly selected non-axe engine from `[alfa, equalaccess]`. AccessLint is opt-in only for legacy issues.
 
 > **Note**: axe-core always runs regardless of engine selection, as it serves as the reference baseline for cross-engine overlap calculations.
 
@@ -336,7 +336,7 @@ Extracts structured scan configuration from raw GitHub issue payloads.
 | `validateScanRequest(request)` | JSON Schema validation of parsed request |
 | `getDefaultEngines()` | Returns `["axe", <random non-axe engine>]` |
 | `extractPageCount(body)` | Extracts `Page: N` crawl count from issue body |
-| `NON_AXE_ENGINES` | `["alfa", "equalaccess", "accesslint"]` |
+| `NON_AXE_ENGINES` | `["alfa", "equalaccess"]` (AccessLint remains an explicit legacy option) |
 
 **URL extraction methods** (applied in order, all unique results merged):
 1. Plain text URLs (one per line or comma-separated)

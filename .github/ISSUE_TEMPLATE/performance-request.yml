@@ -8,7 +8,7 @@ body:
       value: |
         ## Performance investigation request
 
-        This request is **separate** from `SCAN:`. It never starts axe, ALFA, IBM Equal Access or AccessLint unless you explicitly choose **combined** mode and name the engines.
+        This request is **separate** from `SCAN:`. It never starts axe, ALFA or IBM Equal Access unless you explicitly choose **combined** mode and name the engines. AccessLint is retired for new scans.
 
         Start with **reuse** whenever you already have evidence. `reuse` performs no browser measurement.
 
@@ -177,7 +177,6 @@ body:
         - axe
         - alfa
         - equalaccess
-        - accesslint
         - all
       default: 0
     validations:

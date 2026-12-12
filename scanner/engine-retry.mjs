@@ -84,7 +84,8 @@ export function classifyEngineOutcome(engineResult) {
 export function requestedEngineKeys(engines = []) {
   const list = Array.isArray(engines) ? engines : [];
   if (list.length === 0 || list.includes("all")) {
-    return ["axe", "alfa", "equalAccess", "accesslint", ...(list.includes("all") ? ["sa11y"] : [])];
+    // AccessLint is legacy/opt-in only; default and "all" match the scanner.
+    return ["axe", "alfa", "equalAccess", ...(list.includes("all") ? ["sa11y"] : [])];
   }
   const keys = new Set(["axe"]);
   for (const engine of list) {

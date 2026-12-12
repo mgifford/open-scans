@@ -43,8 +43,8 @@ test("engine outcomes distinguish success, retry, unsupported and not-requested"
 });
 
 test("requested engine keys follow the existing all/default semantics", () => {
-  assert.deepEqual(requestedEngineKeys([]), ["axe", "alfa", "equalAccess", "accesslint"]);
-  assert.deepEqual(requestedEngineKeys(["all"]), ["axe", "alfa", "equalAccess", "accesslint", "sa11y"]);
+  assert.deepEqual(requestedEngineKeys([]), ["axe", "alfa", "equalAccess"]);
+  assert.deepEqual(requestedEngineKeys(["all"]), ["axe", "alfa", "equalAccess", "sa11y"]);
   assert.deepEqual(requestedEngineKeys(["alfa", "accesslint"]), ["axe", "alfa", "accesslint"]);
 });
 
@@ -63,7 +63,7 @@ test("a fully completed URL needs no retry; an out-of-scope URL is terminal", ()
   assert.equal(planEngineRetry({ result: result(), engines: ["all"] }).needsRetry, false);
   assert.deepEqual(
     planEngineRetry({ result: result({ outOfScope: true, axe: failed }), engines: ["all"] }),
-    { keys: requestedEngineKeys(["all"]), outcomes: { axe: "excluded", alfa: "excluded", equalAccess: "excluded", accesslint: "excluded", sa11y: "excluded", reflowRisk: "excluded", semantica11y: "excluded" }, retry: [], needsRetry: false, excluded: true }
+    { keys: requestedEngineKeys(["all"]), outcomes: { axe: "excluded", alfa: "excluded", equalAccess: "excluded", sa11y: "excluded", reflowRisk: "excluded", semantica11y: "excluded" }, retry: [], needsRetry: false, excluded: true }
   );
 });
 

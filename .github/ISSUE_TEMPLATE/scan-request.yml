@@ -47,7 +47,6 @@ body:
         - axe
         - alfa
         - equalaccess
-        - accesslint
         - sa11y
       default: 0
     validations:
@@ -57,7 +56,9 @@ body:
     attributes:
       value: |
         ---
-        **Supported engines:** axe-core · Siteimprove ALFA · IBM Equal Access Checker · AccessLint · Sa11y
+        **Supported engines:** axe-core · Siteimprove ALFA · IBM Equal Access Checker · Sa11y
+
+        AccessLint is retired for new scans because its upstream licensing is unresolved. Existing reports remain readable; see [the licensing review](https://github.com/mgifford/open-scans/blob/main/docs/ACCESSLINT-REVIEW.md).
 
         Once this issue is saved the scan starts automatically. Results will be posted as a comment on this issue and published to [GitHub Pages](https://mgifford.github.io/open-scans/reports.html).
 

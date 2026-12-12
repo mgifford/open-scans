@@ -11,7 +11,7 @@ const scanRequestSchema = JSON.parse(readFileSync(schemaPath, "utf8"));
  */
 // QualWeb has been removed from the supported engine list because the upstream
 // dependency chain has recurring audit issues and is not a secure default.
-export const NON_AXE_ENGINES = ["alfa", "equalaccess", "accesslint"];
+export const NON_AXE_ENGINES = ["alfa", "equalaccess"];
 
 /** All valid engine names accepted by the scanner (including the "all" alias). */
 const KNOWN_ENGINES = new Set(["axe", "alfa", "equalaccess", "accesslint", "sa11y", "all"]);

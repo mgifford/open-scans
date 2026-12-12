@@ -116,6 +116,18 @@ test("timed issue edits reach the dispatcher and Node 26 is the CI runtime", () 
   assert.equal(pkg.engines.node, ">=26");
 });
 
+test("the scheduled issue template documents cadences and omits retired AccessLint", () => {
+  const template = readFileSync(new URL("../../.github/ISSUE_TEMPLATE/scheduled-scan.yml", import.meta.url), "utf8");
+  assert.match(template, /title: "WEEKLY: "/);
+  assert.match(template, /`MONTHLY:`/);
+  assert.match(template, /`QUARTERLY:`/);
+  assert.match(template, /`MONDAY:` … `SUNDAY:`/);
+  assert.doesNotMatch(template, /^\s+- accesslint$/m, "AccessLint must not be an option for new scheduled scans");
+
+  const scanTemplate = readFileSync(new URL("../../.github/ISSUE_TEMPLATE/scan-request.yml", import.meta.url), "utf8");
+  assert.doesNotMatch(scanTemplate, /^\s+- accesslint$/m);
+});
+
 test("browser installs cannot hang the queue indefinitely", () => {
   const fs = readFileSync;
   const workflows = [

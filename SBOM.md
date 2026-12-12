@@ -13,7 +13,7 @@ This document tracks primary software components used by `open-scans`, including
 
 | Component | Version / Constraint | Purpose | License | Source |
 |---|---|---|---|---|
-| Node.js | `>=24` | JavaScript runtime for scanner and tests | Node.js license terms | `package.json` |
+| Node.js | `>=26` | JavaScript runtime for scanner and tests | Node.js license terms | `package.json` |
 | Python | `>=3.11` | Tooling runtime for `.kittify/scripts` | PSF license terms | `pyproject.toml` |
 | uv | current (installer-managed) | Python dependency management | Apache-2.0 / MIT | `README.md`, `pyproject.toml` |
 
@@ -21,7 +21,7 @@ This document tracks primary software components used by `open-scans`, including
 
 | Package | Requested | Resolved | License |
 |---|---|---|---|
-| `@accesslint/core` | `^0.17.0` | `0.17.0` | MIT |
+| `@accesslint/core` | `^0.17.0` | `0.17.0` | MIT in npm metadata only — see caveat |
 | `@axe-core/playwright` | `^4.14.0` | `4.14.0` | MPL-2.0 |
 | `@cucumber/cucumber` | `^13.3.0` | `13.3.0` | MIT |
 | `@siteimprove/alfa-cli` | `^0.84.2` | `0.84.2` | MIT |
@@ -33,6 +33,24 @@ This document tracks primary software components used by `open-scans`, including
 | `sa11y` | `5.1.0` | `5.1.0` | GPL-2.0-or-later |
 | `semantica11y` | `^1.0.1` | `1.0.1` | MIT |
 | `@playwright/test` | `^1.64.1` | `1.64.1` | Apache-2.0 |
+
+QualWeb is not a current dependency and is not selectable. Historical report
+fields may still contain QualWeb data, which remains readable.
+
+### AccessLint licensing caveat
+
+`@accesslint/core@0.17.0` declares `MIT` in its npm package metadata, but the
+upstream [AccessLint/accesslint](https://github.com/AccessLint/accesslint)
+repository had **no LICENSE file** and GitHub's licence API returned 404 on
+2026-12-12. A published metadata field is not a substitute for a source
+repository licence grant, so this dependency is **not** treated as verified
+open source.
+
+AccessLint is retired from the default/`ALL` engine set and from new issue
+templates. Existing reports remain readable, and explicitly frozen old issues
+can still run it until the engine is removed. See
+[docs/ACCESSLINT-REVIEW.md](docs/ACCESSLINT-REVIEW.md), including how to
+uninstall the GitHub App PR check and the scope of full removal.
 
 QualWeb is not a current dependency and is not selectable. Historical report
 fields may still contain QualWeb data, which remains readable.
