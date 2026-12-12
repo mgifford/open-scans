@@ -38,6 +38,43 @@ You can use Open Scans directly through GitHub Pages. A GitHub account is needed
 
 Scan requests use GitHub Issues, testing runs through GitHub Actions, and reports are published through GitHub Pages.
 
+## Run a scan on a schedule
+
+Create an issue whose **title starts with a cadence prefix**. The prefix controls
+when the scan runs; the rest of the title is the report title.
+
+| Prefix | When it runs |
+| --- | --- |
+| `SCAN:` | Once, as soon as possible |
+| `WEEKLY:` | Weekly, on the weekday the issue was created |
+| `MONDAY:` … `SUNDAY:` | Weekly, on that weekday |
+| `MONTHLY:` | Monthly, on the 1st |
+| `QUARTERLY:` | Quarterly, on 1 January, 1 April, 1 July or 1 October |
+
+Examples:
+
+```text
+WEEKLY: CivicActions homepage
+MONTHLY: LocalGov Drupal
+QUARTERLY: GSA.gov
+SATURDAY: Report a Goose
+```
+
+Occurrences are **local midnight in `America/Toronto`** by default (override
+`scheduler.timeZone` / `OPEN_SCANS_TIME_ZONE`). Each audit has a 24-hour target
+window from that occurrence. GitHub Actions is not an exact scheduler: a run may
+start late, but the occurrence and deadline do not move. A delayed run still
+plans the most recent missed occurrence.
+
+Scheduled issues use the same body options as a `SCAN:` issue: URLs, engines,
+viewport, browser, colour scheme and the optional assisted inventory. Add the
+URLs to the issue body. A timed issue that is closed stops new occurrences; an
+audit already in progress is allowed to finish.
+
+[Create a scheduled scan](https://github.com/mgifford/open-scans/issues/new?template=scheduled-scan.yml)
+or read the [scheduling architecture](docs/SCHEDULING-ARCHITECTURE.md) for the
+planner, deadlines, retries and recovery rules.
+
 ## What can you investigate?
 
 ### Accessibility across multiple testing engines
@@ -47,7 +84,7 @@ Open Scans supports several open-source accessibility testing engines:
 - [axe-core](https://github.com/dequelabs/axe-core)
 - [Siteimprove ALFA](https://github.com/Siteimprove/alfa)
 - [IBM Equal Access](https://github.com/IBMa/equal-access)
-- [AccessLint](https://github.com/marketplace/actions/accesslint)
+- [AccessLint](https://github.com/AccessLint/accesslint)
 - [Sa11y](https://sa11y.netlify.app/) — the checking technology shared with [Editoria11y](https://editoria11y.com/)
 
 Sa11y is run as a headless content-focused checker on the same public pages as the

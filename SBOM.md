@@ -13,7 +13,7 @@ This document tracks primary software components used by `open-scans`, including
 
 | Component | Version / Constraint | Purpose | License | Source |
 |---|---|---|---|---|
-| Node.js | `>=24` | JavaScript runtime for scanner and tests | Node.js license terms | `package.json` |
+| Node.js | `>=26` | JavaScript runtime for scanner and tests | Node.js license terms | `package.json` |
 | Python | `>=3.11` | Tooling runtime for `.kittify/scripts` | PSF license terms | `pyproject.toml` |
 | uv | current (installer-managed) | Python dependency management | Apache-2.0 / MIT | `README.md`, `pyproject.toml` |
 
@@ -33,6 +33,19 @@ This document tracks primary software components used by `open-scans`, including
 | `sa11y` | `5.1.0` | `5.1.0` | GPL-2.0-or-later |
 | `semantica11y` | `^1.0.1` | `1.0.1` | MIT |
 | `@playwright/test` | `^1.64.1` | `1.64.1` | Apache-2.0 |
+
+### AccessLint licence
+
+The AccessLint maintainer confirmed on 2026-12-12 that the project remains
+**MIT-licensed**. The published npm tarball already contains the MIT LICENSE:
+both `@accesslint/core@0.17.0` (the resolved Open Scans dependency) and
+`0.21.0` include a `LICENSE` file (Copyright (c) 2026 AccessLint). The upstream
+GitHub repository still has no LICENSE file at the time of writing; the
+maintainer has said one will be added. Until then, the npm tarball is the
+durable licence evidence for this dependency.
+
+`@accesslint/core` remains a supported Open Scans engine. Re-check the
+repository after the LICENSE file is added and update this note when present.
 
 QualWeb is not a current dependency and is not selectable. Historical report
 fields may still contain QualWeb data, which remains readable.

@@ -118,6 +118,16 @@ test("timed issue edits reach the dispatcher and Node 26 is the CI runtime", () 
   assert.equal(pkg.engines.node, ">=26");
 });
 
+test("the scheduled issue template documents every supported cadence", () => {
+  const template = readFileSync(new URL("../../.github/ISSUE_TEMPLATE/scheduled-scan.yml", import.meta.url), "utf8");
+  assert.match(template, /title: "WEEKLY: "/);
+  assert.match(template, /`MONTHLY:`/);
+  assert.match(template, /`QUARTERLY:`/);
+  assert.match(template, /`MONDAY:` … `SUNDAY:`/);
+  assert.match(template, /America\/Toronto/);
+  assert.match(template, /mgifford\.github\.io\/open-scans\/reports\.html/);
+});
+
 test("browser installs cannot hang the queue indefinitely", () => {
   const fs = readFileSync;
   const workflows = [
