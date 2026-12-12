@@ -151,7 +151,7 @@ async function main() {
       if (add.status !== 0) {
         log(`git add failed: ${add.stderr.trim()}`);
       }
-      const commit = git(["commit", "-m", `chore(checkpoint): ${args.audit} ${pending.name}`], cwd);
+      const commit = git(["commit", "-m", `chore(checkpoint): ${args.audit} ${pending.name} [skip ci]`], cwd);
       if (commit.status !== 0) {
         log(`git commit failed: ${commit.stderr.trim()}`);
       }
