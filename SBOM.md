@@ -13,7 +13,7 @@ This document tracks primary software components used by `open-scans`, including
 
 | Component | Version / Constraint | Purpose | License | Source |
 |---|---|---|---|---|
-| Node.js | `>=24` | JavaScript runtime for scanner and tests | Node.js license terms | `package.json` |
+| Node.js | `>=26` | JavaScript runtime for scanner and tests | Node.js license terms | `package.json` |
 | Python | `>=3.11` | Tooling runtime for `.kittify/scripts` | PSF license terms | `pyproject.toml` |
 | uv | current (installer-managed) | Python dependency management | Apache-2.0 / MIT | `README.md`, `pyproject.toml` |
 

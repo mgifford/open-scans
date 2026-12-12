@@ -1,0 +1,71 @@
+name: Scheduled Scan
+description: Run an accessibility scan weekly, monthly, quarterly, or on a specific weekday.
+title: "WEEKLY: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Scheduled accessibility scan
+
+        The title prefix decides the cadence. Keep `WEEKLY:` or change it to one of:
+
+        | Prefix | Cadence |
+        | --- | --- |
+        | `WEEKLY:` | Weekly, on the weekday this issue is created |
+        | `MONDAY:` … `SUNDAY:` | Weekly, on that weekday |
+        | `MONTHLY:` | Monthly, on the 1st |
+        | `QUARTERLY:` | 1 January, 1 April, 1 July or 1 October |
+
+        Occurrences are local midnight in **America/Toronto** by default, with a
+        24-hour target window. GitHub may start a run late; the deadline does not
+        move. Add a short report title after the prefix, for example
+        `WEEKLY: CivicActions homepage`.
+
+        The scan uses the same limits and body options as a one-time scan. Add the
+        URLs below. To choose viewport, browser or colour scheme, edit the issue
+        body after creating it (for example `Viewport: 390x844`).
+
+  - type: textarea
+    id: urls
+    attributes:
+      label: URLs
+      description: >
+        Enter one public URL per line. Up to 500 may be submitted; a run scans at
+        most 100. Split larger lists into separate issues.
+      placeholder: |
+        https://www.example.gov/
+        https://www.example.gov/about
+    validations:
+      required: true
+
+  - type: dropdown
+    id: engines
+    attributes:
+      label: Accessibility engines
+      description: Choose the engines for this issue. You can change this later.
+      options:
+        - Default (axe + one random engine)
+        - ALL
+        - axe
+        - alfa
+        - equalaccess
+        - accesslint
+        - sa11y
+      default: 0
+    validations:
+      required: false
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        **Supported engines:** axe-core · Siteimprove ALFA · IBM Equal Access Checker · AccessLint · Sa11y
+
+        The first occurrence is planned by the timed dispatcher. If the most recent
+        matching occurrence predates this issue, the first run waits for the next one.
+        Results are posted as a comment and published to
+        [GitHub Pages](https://mgifford.github.io/open-scans/reports.html).
+
+        Keep the issue body's `URLs` field up to date: the first attempt freezes the
+        scope, so later edits do not silently change an audit already in progress.
