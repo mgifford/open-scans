@@ -1,0 +1,295 @@
+{
+  "schemaVersion": "history-comparison/1",
+  "generatedAt": "2026-12-12T22:19:29.073Z",
+  "previous": {
+    "generatedAt": "2026-12-12T18:58:11.425Z",
+    "issueNumber": 68,
+    "scanTitle": "London DARKMODE",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 7476,
+      "repeatedObservations": 12,
+      "correlatedObservations": 92,
+      "singleEngineObservations": 4501,
+      "insufficientEvidenceObservations": 2871,
+      "notComparableObservations": 0,
+      "correlatedIssues": 34,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 34,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 4501,
+      "relatedFindings": 0,
+      "targetDisagreements": 69
+    }
+  },
+  "current": {
+    "generatedAt": "2026-12-12T22:19:28.850Z",
+    "issueNumber": 68,
+    "scanTitle": "London DARKMODE",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 7476,
+      "repeatedObservations": 12,
+      "correlatedObservations": 92,
+      "singleEngineObservations": 4501,
+      "insufficientEvidenceObservations": 2871,
+      "notComparableObservations": 0,
+      "correlatedIssues": 34,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 34,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 4501,
+      "relatedFindings": 0,
+      "targetDisagreements": 69
+    }
+  },
+  "comparable": true,
+  "comparability": {
+    "status": "comparable-with-unknown-conditions",
+    "comparable": true,
+    "confounders": [],
+    "reasons": [
+      "one execution has no recorded scan context",
+      "engine versions are not recorded in both executions"
+    ]
+  },
+  "comparisonId": "fe301f2a9e2dfd61985bb04b29ffce6f7547e347597764b6c6e139eb2f4f0996",
+  "metadataDifferences": [],
+  "counts": {
+    "previousIssues": 34,
+    "currentIssues": 34,
+    "persisting": 34,
+    "changed": 0,
+    "new": 0,
+    "notObserved": 0
+  },
+  "reconciliation": {
+    "currentAccountedFor": 34,
+    "currentIssues": 34,
+    "previousAccountedFor": 34,
+    "previousIssues": 34,
+    "complete": true
+  },
+  "changes": {
+    "persisting": [
+      {
+        "correlatedIssueId": "db59a82112542212dddd84b90ecc223a18b381c9db5eb0b62e2c40699cfe8f82",
+        "url": "https://consultations.tfl.gov.uk/buses/436-452",
+        "family": "text-alternative",
+        "targetId": "dom:v1:33e6d95ff4c7b12d14badc5ac71785bf1546609ec76765f74d1c397435eb9000:/html[1]/body[1]/div[1]/div[1]/img[1]"
+      },
+      {
+        "correlatedIssueId": "86b5eff336d852132c5cb7a4cac7ae967a67d84925ae62e254fabca96722dca6",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:1ad167f11a30efdc36e3cb4a631cb80a1b1fa039f2f14f03b2b64640b978977a:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "2c2d9ac63ab5a10ff5992014640d3395244ad41de23164ef981d84d9d927bd47",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:1ad167f11a30efdc36e3cb4a631cb80a1b1fa039f2f14f03b2b64640b978977a:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "323a7e0aab98f4eb1b741ea5a3c507f2647af94e68f489258c5820b376bf766b",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:1ad167f11a30efdc36e3cb4a631cb80a1b1fa039f2f14f03b2b64640b978977a:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[3]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "7d55c17290b1fcb741332c62ec58379bbe129e706c4b042e55ee7619372d9b39",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:1ad167f11a30efdc36e3cb4a631cb80a1b1fa039f2f14f03b2b64640b978977a:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[4]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "62ec79be352b22defe554666c35c06e5182027fd3f1cfc0bb906b86fbc570694",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:1ad167f11a30efdc36e3cb4a631cb80a1b1fa039f2f14f03b2b64640b978977a:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[5]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "5e6d54d1cbb4a2ffa279e8e3fe016b87013bb6b8969b2a2aa9f7bb57f1f68533",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:1ad167f11a30efdc36e3cb4a631cb80a1b1fa039f2f14f03b2b64640b978977a:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[6]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "0f644f12758e3e22cd86c2fe27dc6dad12289caf1d446df12be044fb0ee99e6f",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:1ad167f11a30efdc36e3cb4a631cb80a1b1fa039f2f14f03b2b64640b978977a:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[7]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "51af43e6f6393b4c61c5b55004de6ce65da1f4399fabe88518639cd6529bbee1",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:1ad167f11a30efdc36e3cb4a631cb80a1b1fa039f2f14f03b2b64640b978977a:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[8]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "2b3b65f2e742e04919cf7b059e1fff702032f37ae7a81f42b36391fe20fdc3b5",
+        "url": "https://homes.london.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:1ad167f11a30efdc36e3cb4a631cb80a1b1fa039f2f14f03b2b64640b978977a:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[9]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "bd8a1cb772ab656141461a1235e38bf89eb9119326daa020f1d585d40598a3a5",
+        "url": "https://london.gov.uk/programmes-strategies/accessibility-statement-talk-london",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:236df02b97d59dec848e0492a483a91b1a3666e573fdb483bcfe6f18c68d857d:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "488572a8498354ce52c211b5733728cd80aa153b94732533a7933cce3e7c1e6d",
+        "url": "https://london.gov.uk/programmes-strategies/accessibility/accessible-comms-policy",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:54abed9fbfb7026994c6128f5cb0e0319d3a217f187cc5241269315b0a03012e:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "e4dcf4dd5107dee39c6c2808fcd8f132a6c2db44e7f35c27546850768c0eea2f",
+        "url": "https://london.gov.uk/programmes-strategies/accessibility",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:57e0afbeefa3b080b1464687c294f4290bdb2bdd6888b49f98799141fba87b53:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "08a249d04d1ff8e01e4cab27ecb81bf840df158c613a68663cea6367e714d673",
+        "url": "https://london.gov.uk/programmes-strategies/arts-and-culture/find-out-whats-useful-culture-websites",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:423b32e847a7d7c00379008b012f8834e12c789064553f351743f3e0ae91544b:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "47cab5dd05e99cf664823bc8e9f81f1a7f156e5e5015d21fe72576b068d067f3",
+        "url": "https://london.gov.uk/programmes-strategies/arts-and-culture/space-culture/help-resources-and-guidance/finding-building-or-land",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:762e84e494c4d5ac84d6434268d6709e11422289cd800b2be99d7ad402239371:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "847b21fbc6b7bd394e88c045ebf8b77e2cd3c6892490e078c460ed0c639af3d7",
+        "url": "https://london.gov.uk/programmes-strategies/arts-and-culture/space-culture/help-resources-and-guidance/space-register",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:e51f8937a7717405b7b7409d1cb1d915ef06c3f5e2583a576f3ed3553b73fafc:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "aa4f158973aaa1b80b603acd42a113764f1c23c0c7bdf1e04289312985aad136",
+        "url": "https://london.gov.uk/programmes-strategies/communities-and-social-justice/european-londoners-hub/advice-and-support-services",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:5a8969eea14c45775385465610164f4a7026bdf07cb12c3e67ad4b541b9f331b:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "f2a7df892a463e61d59d8d4b4f0d1fe83ff92706ad21a64fb6224a80d095b5c0",
+        "url": "https://london.gov.uk/programmes-strategies/communities-and-social-justice/help-cost-living/income-and-budgeting/debt-help/where-find-debt-advice",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:6cb8ee059f7bd9e45c4e41782218141f16e0a80c4f6e94146071729943b03694:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "b1a072346d2d7d9456ff3031033e01077bf387d1deb90a5011e41e640f7132c1",
+        "url": "https://london.gov.uk/programmes-strategies/education-and-youth/healthy-early-years-london-and-healthy-schools-london/accessibility-statement-healthy-early-years-london-and-healthy-schools-london",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:64acd4ccd9e02edde89bfe671c16cc0b4662ac9aac230986a1697811561c25ac:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "b1d68046239dd268f8698ee2344815c910f3d2a1f2e2186481bfba974016cd59",
+        "url": "https://london.gov.uk/programmes-strategies/education-and-youth/young-londoners/new-deal-young-people/find-resources-mentoring-programmes/mentoring-and-mental-health-support-programme-funding-2026-27",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:10a2675c85386d5f688bbd21f5de63e8362d25d7fc88ea904ba9d31d9b8d3231:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "86fb30b25e51ad7a2e586ff482b397126eb2c10024d5597ba12e0504727365cd",
+        "url": "https://london.gov.uk/programmes-strategies/mayors-office-policing-and-crime/services-we-fund/supporting-victims-and-witnesses",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:5c42c1fea6c1f6cc9ca5841af061b52c902b83d87ae007676e121bdaae5cc1fe:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "e452ac938d17a1fc593e7dedc82307aee8aba811d1f2ca1d02a3a1d54de54c3a",
+        "url": "https://www.london.gov.uk/programmes-strategies/communities-and-social-justice/european-londoners-hub/advice-and-support-services",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:61a7a6a1cd248558bf91e6568239b7238f2614decdcba2bb1ff2ebd65539858b:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "0b1e2170bd7ff96422fb992bab06a9dc65fc1bdb50dd70b648766e1b857aa97f",
+        "url": "https://www.london.gov.uk/programmes-strategies/education-and-youth/preparing-young-people-workplace/register-your-interest-businesses",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:1caf5cdc73bd78d980bfda017727c0db8ca4456286656c1203510754a5895a5f:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "25646d2fb81b4c250b82dc02c3f0bdb29caf98abba36f76362132e123cc1b6cd",
+        "url": "https://www.london.gov.uk/programmes-strategies/education-and-youth/preparing-young-people-workplace/register-your-interest-schools",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:f42fd1fe8ae0a60eb314b5c6a75a1b95c53d88380cb8d2a793b5a1a9efd61c3e:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "cf06b277ba071180067ecb9d57c836522941fa5032e80428b707a79fa302ad6d",
+        "url": "https://www.london.gov.uk/programmes-strategies/education-and-youth/schools-success/schools-success-mapped",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:66c31f028f386e0a6ff0ad43bb1f84efdc39cc659f5b7d688d5f3898b6aa68a6:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "5e8d08efe9bea70b1153db6954e28b8272b6a2a519ae0fd4df9fae8a9308b2d1",
+        "url": "https://www.london.gov.uk/programmes-strategies/environment-and-climate-change/net-zero-energy/warm-homes-local-grant",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:9911a55e8037a31d0573ced9afe77a5008161635c6e0d716c3b01f0a4c17d36b:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "e67ea0aa018113e625e9d596b7452689571867d660390140a1e9e939849a81f3",
+        "url": "https://www.london.gov.uk/programmes-strategies/health-and-wellbeing/coronavirus-updates-and-guidance",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:ec4ae8d2784b2599a30aad7bc6d35d97443ee32ccfe5570ea90b6dd41e1bdcc0:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "9336311bb0404abb120027b4f0a19de74c39ee8859d70adb1dd23b0962bdca6d",
+        "url": "https://www.london.gov.uk/programmes-strategies/health-and-wellbeing/london-healthy-workplace-award/about-london-healthy-workplace-award/register-your-interest-london-healthy-workplace-awards",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:5fe59b401bed062c30cad2ec846ca8d54e09b35b5ae6e43efaf67c5fab420fad:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "c673af6cfb64a8546fd9e65ca3498c8a4c62c33448fe4c8dca5354c86e59eb61",
+        "url": "https://www.london.gov.uk/programmes-strategies/housing-and-land",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:65da11f5714065ecf68b2383f050696aa9c929ab6a0fd1b6f002aa2a67b0de4c:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "26513bf5f4ce69f98361249564427e91554fd68ad6c712326e52eb4b639cf276",
+        "url": "https://www.london.gov.uk/programmes-strategies/jobs-and-skills/find-adult-learning-providers-near-me",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:324e5728c33744bdc83bb146bcb8d26a8aa84c9045676d9b430aa084c930ea7f:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "7c6192c45a170dad4f14cd34a1abd8f201b982bca7e6581977355946785e6dfe",
+        "url": "https://www.london.gov.uk/programmes-strategies/jobs-and-skills/mayors-construction-academy/register-interest",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:62dcc93f6bb41fca4f231fe62b6abeca81d92f2f88da851b17137671460843b8:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "457cb47235981c698f253f8f111fec20e93833d1735c6738ed0336a8df345fdf",
+        "url": "https://www.london.gov.uk/programmes-strategies/mayors-office-policing-and-crime-mopac/mopac-guidance-and-resources/reporting-hate-crime",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:eac3149adfbf22fabc30bcca845cc89a54365621eeb0a3636f6060718a2ca4d1:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "9367aebae4c7618e499f2371d0043957877ad028585d37884300f2b87ff0f025",
+        "url": "https://www.london.gov.uk/programmes-strategies/volunteering/resources-organisations-social-enterprises-and-charities/changes-team-london-volunteering-website-faqs",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:4e0df4c648666c5f76bf5809a5f0ecfd251ffac83d36463dc9065a59a50c90b5:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "0125d66a88cdad94f7fb54ffa0094a5de25b04896c4b1505efbcff92dcf7820c",
+        "url": "https://www.london.gov.uk/programmes-strategies/volunteering/search/",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:13ddf4d61a764bd3a796abab712d5adefa461c250e01a1a80333cf698b53bfcd:/html[1]/head[1]/meta[6]"
+      }
+    ],
+    "changed": [],
+    "new": [],
+    "notObserved": []
+  },
+  "attribution": []
+}
