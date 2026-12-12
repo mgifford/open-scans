@@ -97,6 +97,8 @@ test("an acknowledged segment is pushed, survives a fresh clone and is restored"
 
     const segmentPath = git(work, ["ls-tree", "-r", "--name-only", "origin/main", "audit-state"]);
     assert.match(segmentPath, /checkpoints\/segment-.*\.ndjson\.gz/);
+    // A checkpoint commit must not trigger Pages/CI for every 60-second segment.
+    assert.match(git(work, ["log", "-1", "--format=%s", "origin/main"]), /\[skip ci\]/);
 
     const restored = join(root, "restored");
     git(root, ["clone", origin, restored]);

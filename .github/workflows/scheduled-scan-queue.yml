@@ -105,7 +105,7 @@ jobs:
             echo "No audit-state changes to commit."
             exit 0
           fi
-          git commit -m "chore(scheduler): plan audits for run ${{ github.run_id }}"
+          git commit -m "chore(scheduler): plan audits for run ${{ github.run_id }} [skip ci]"
 
           PUSH_SUCCESS=false
           for attempt in 1 2 3; do
