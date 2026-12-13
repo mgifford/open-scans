@@ -97,6 +97,19 @@ test("an engine upgrade excludes that engine but keeps unchanged axe comparison"
   assert.match(summary.comparison.limitations.join(" "), /ALFA version changed/);
 });
 
+test("a changed fingerprint or grouping version blocks comparison", () => {
+  const previous = report({
+    reportSummary: {
+      assessmentConfiguration: { fingerprintVersion: "legacy-finding-fingerprint/v0" }
+    }
+  });
+  const summary = buildReportSummary({ report: report(), previousReport: previous });
+  assert.equal(summary.comparison.status, "not-comparable");
+  assert.match(summary.comparison.limitations.join(" "), /fingerprint version changed/i);
+  assert.equal(summary.assessmentConfiguration.fingerprintVersion, "legacy-finding-fingerprint/v1");
+  assert.equal(summary.assessmentConfiguration.remediationGroupingVersion, "1.0.0");
+});
+
 test("engine inventory omits unknown versions and keeps stable order", () => {
   const summary = buildReportSummary({
     report: report({ engineVersions: { axe: "4.14.0", alfa: "unknown", equalAccess: null } })
