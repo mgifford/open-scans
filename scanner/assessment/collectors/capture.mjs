@@ -39,6 +39,7 @@ export function resolveScanArgs(argv = process.argv.slice(2), env = process.env)
   let fullEvidenceFlag = false;
   let resumeFlag = false;
   let auditManifestPath = null;
+  let previousReportPath = null;
 
   for (const raw of argv ?? []) {
     const value = String(raw);
@@ -48,6 +49,12 @@ export function resolveScanArgs(argv = process.argv.slice(2), env = process.env)
       fullEvidenceFlag = true;
     } else if (value === "--resume") {
       resumeFlag = true;
+    } else if (value.startsWith("--previous-report=")) {
+      previousReportPath = value.slice("--previous-report=".length);
+      if (!previousReportPath) {
+        warnings.push("--previous-report= needs a path; the flag was ignored");
+        previousReportPath = null;
+      }
     } else if (value.startsWith("--audit-manifest=")) {
       auditManifestPath = value.slice("--audit-manifest=".length);
       if (!auditManifestPath) {
@@ -75,6 +82,7 @@ export function resolveScanArgs(argv = process.argv.slice(2), env = process.env)
     fullEvidenceSource: fullEvidenceFlag ? "flag" : fullEvidenceEnv ? "env" : null,
     resume: resumeFlag,
     auditManifestPath,
+    previousReportPath,
     warnings
   };
 }

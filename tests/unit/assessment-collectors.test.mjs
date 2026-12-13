@@ -592,6 +592,7 @@ test("resolveScanArgs keeps positional arguments and gates on flag or environmen
     fullEvidenceSource: null,
     resume: false,
     auditManifestPath: null,
+    previousReportPath: null,
     warnings: []
   });
   assert.equal(resolveScanArgs(["event.json", "out", "--assisted"], {}).assisted, true);

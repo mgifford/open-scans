@@ -1,0 +1,307 @@
+/**
+ * Canonical, renderer-neutral summary for GitHub comments and reports.
+ *
+ * It derives everything from the existing report data: remediation groups,
+ * observations, engine execution, scan context and fingerprints. Renderers must
+ * not recalculate these values.
+ *
+ * @module report-summary
+ */
+
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+
+import { buildRemediationGroups } from "./remediation-priority.mjs";
+import { collectFindingFingerprints } from "./finding-keys.mjs";
+import { OBSERVATION_ENGINES, ENGINE_LABELS } from "./observations.mjs";
+
+export const REPORT_SUMMARY_SCHEMA = "open-scans-report-summary/1";
+
+const ENGINE_ORDER = OBSERVATION_ENGINES;
+const SUPPORTED_ENGINES = ENGINE_ORDER.filter((engine) => engine !== "qualweb");
+const ENGINE_ALIASES = Object.freeze({ equalaccess: "equalAccess" });
+const TOTALS_KEYS = Object.freeze({
+  axe: "axeTotals",
+  alfa: "alfaTotals",
+  equalAccess: "equalAccessTotals",
+  accesslint: "accesslintTotals",
+  sa11y: "sa11yTotals"
+});
+
+function canonicalEngine(value) {
+  return ENGINE_ALIASES[String(value ?? "").toLowerCase()] ?? value;
+}
+
+function executionMap(report) {
+  const map = {};
+  for (const [engine, info] of Object.entries(report?.engineExecution ?? {})) {
+    map[canonicalEngine(engine)] = info;
+  }
+  return map;
+}
+
+function hasTotals(report, engine) {
+  const totals = report?.[TOTALS_KEYS[engine]];
+  return Boolean(totals) && ["passed", "failed", "uniqueFailed", "cantTell", "warnings"]
+    .some((key) => Number(totals[key] ?? 0) > 0);
+}
+
+function numberOrNull(value) {
+  return Number.isFinite(value) ? value : null;
+}
+
+function requestedEngines(report) {
+  const requested = (Array.isArray(report?.engines) ? report.engines : []).map(canonicalEngine);
+  const execution = executionMap(report);
+  if (requested.includes("all")) return [...SUPPORTED_ENGINES];
+  if (requested.length === 0) return ["axe", "alfa", "equalAccess"];
+  return SUPPORTED_ENGINES.filter((engine) => requested.includes(engine));
+}
+
+export function formatEngineInventory(engines = []) {
+  return engines
+    .filter((engine) => engine.executed)
+    .map((engine) => {
+      const versions = [...new Set((engine.observedVersions ?? []).map((v) => String(v ?? "").trim()).filter(Boolean))];
+      if (versions.length > 1) return `${engine.name} (${versions.join(", ")})`;
+      const version = versions[0] ?? String(engine.version ?? "").trim();
+      return version && !/^(unknown|n\/a|null|undefined)$/i.test(version)
+        ? `${engine.name} ${version}`
+        : engine.name;
+    })
+    .join(", ");
+}
+
+function engineInventory(report, audit) {
+  const requested = new Set(requestedEngines(report));
+  const execution = executionMap(report);
+  const versions = { ...(report?.engineVersions ?? {}), ...(audit?.engineVersions ?? {}) };
+  return ENGINE_ORDER
+    .filter((engine) => requested.has(engine) || execution[engine]?.status === "executed" || hasTotals(report, engine))
+    .map((engine) => {
+      const run = execution[engine] ?? {};
+      const executedRuns = numberOrNull(run.executedRuns);
+      const executed = run.status === "executed" || executedRuns > 0 || hasTotals(report, engine);
+      const version = versions[engine];
+      return {
+        id: engine,
+        name: ENGINE_LABELS[engine] ?? engine,
+        version: version && !/^(unknown|n\/a|null|undefined)$/i.test(String(version)) ? String(version) : undefined,
+        observedVersions: version ? [String(version)] : [],
+        requested: requested.has(engine),
+        executed,
+        assessedPages: executed
+          ? (executedRuns > 0 ? executedRuns : numberOrNull(report?.scannedCount))
+          : 0,
+        plannedPages: numberOrNull(report?.acceptedCount)
+      };
+    });
+}
+
+function actionableGroups(report) {
+  return buildRemediationGroups(report?.enhanced?.consolidatedFailures ?? [])
+    .filter((group) => !group.scope?.excludedOnly);
+}
+
+function metricsFor(report, actionable = actionableGroups(report)) {
+  return {
+    remediationOpportunities: actionable.length,
+    reportedOccurrences: numberOrNull(report?.observationSummary?.rawFailures),
+    reflowRisks: numberOrNull(report?.reflowRiskTotals?.failed),
+    advisoryFindings: numberOrNull(report?.sa11yTotals?.warnings),
+    semanticFindings: (report?.results ?? []).reduce(
+      (sum, result) => sum + (result?.semantica11y?.issues?.length ?? 0),
+      0
+    )
+  };
+}
+
+function comparability(current, previous) {
+  if (!previous) return { status: "baseline", limitations: [] };
+  const limitations = [];
+  const currentEngines = requestedEngines(current).join(",");
+  const previousEngines = requestedEngines(previous).join(",");
+  if (currentEngines !== previousEngines) limitations.push("Engine set changed");
+  for (const key of ["browser", "colorScheme"]) {
+    if ((current?.scanContext?.[key] ?? null) !== (previous?.scanContext?.[key] ?? null)) {
+      limitations.push(`${key} configuration changed`);
+    }
+  }
+  const currentViewport = current?.scanContext?.viewport;
+  const previousViewport = previous?.scanContext?.viewport;
+  if (currentViewport?.width !== previousViewport?.width || currentViewport?.height !== previousViewport?.height) {
+    limitations.push("Viewport configuration changed");
+  }
+  return { status: limitations.length ? "partially-comparable" : "comparable", limitations };
+}
+
+function compareFindings(current, previous) {
+  if (!previous) return { status: "baseline", limitations: [] };
+  const comparabilityResult = comparability(current, previous);
+  if (comparabilityResult.status !== "comparable") {
+    return {
+      ...comparabilityResult,
+      newlyDetected: undefined,
+      noLongerDetected: undefined,
+      persistent: undefined
+    };
+  }
+  const currentKeys = collectFindingFingerprints(current?.results ?? []);
+  const previousKeys = collectFindingFingerprints(previous?.results ?? []);
+  let persistent = 0;
+  for (const key of currentKeys) if (previousKeys.has(key)) persistent += 1;
+  return {
+    status: "comparable",
+    limitations: [],
+    newlyDetected: [...currentKeys].filter((key) => !previousKeys.has(key)).length,
+    noLongerDetected: [...previousKeys].filter((key) => !currentKeys.has(key)).length,
+    persistent
+  };
+}
+
+function historyEntry(report, period) {
+  return {
+    period: period ?? report?.scannedAt ?? null,
+    assessmentId: report?.assessmentId ?? report?.auditId ?? null,
+    comparable: true,
+    metrics: metricsFor(report)
+  };
+}
+
+/**
+ * @param {object} options
+ * @param {object} options.report - parsed report.json
+ * @param {object|null} [options.audit] - audit manifest, when available
+ * @param {object|null} [options.previousReport] - previous comparable report.json
+ * @param {object[]} [options.historyReports] - previous reports, oldest first
+ * @param {string|null} [options.htmlUrl]
+ * @param {string|null} [options.markdownUrl]
+ */
+export function buildReportSummary({
+  report,
+  audit = null,
+  previousReport = null,
+  historyReports = [],
+  htmlUrl = null,
+  markdownUrl = null
+}) {
+  const actionable = actionableGroups(report);
+  const metrics = metricsFor(report, actionable);
+  const comparison = compareFindings(report, previousReport);
+  const engines = engineInventory(report, audit);
+  const history = historyReports
+    .map((entry) => historyEntry(entry.report ?? entry, entry.period ?? entry.report?.scannedAt))
+    .filter((entry) => entry.period);
+  history.push(historyEntry(report, audit?.scheduledFor ?? report?.scannedAt));
+
+  const highlights = [];
+  if (comparison.newlyDetected > 0) {
+    highlights.push({
+      category: "new",
+      message: `${comparison.newlyDetected} remediation finding(s) newly detected`,
+      evidenceIds: []
+    });
+  }
+  if (comparison.noLongerDetected > 0) {
+    highlights.push({
+      category: "resolved",
+      message: `${comparison.noLongerDetected} finding(s) no longer detected (not verified as fixed)`,
+      evidenceIds: []
+    });
+  }
+  for (const group of actionable.slice(0, 3)) {
+    if (!group.actionTitle) continue;
+    highlights.push({
+      category: "priority",
+      message: group.actionTitle,
+      evidenceIds: group.evidenceRefs ?? []
+    });
+  }
+  if (comparison.status === "partially-comparable") {
+    highlights.push({
+      category: "limitation",
+      message: `Comparison is limited: ${comparison.limitations.join("; ")}`,
+      evidenceIds: []
+    });
+  }
+
+  const operationalNotes = [];
+  if (report?.skippedDueToTimeout > 0) operationalNotes.push(`${report.skippedDueToTimeout} URL(s) skipped at the time limit`);
+  if (report?.skippedDueToPageCap > 0) operationalNotes.push(`${report.skippedDueToPageCap} URL(s) skipped at the URL cap`);
+  if (report?.interrupted) operationalNotes.push("The scan was interrupted; coverage is partial");
+
+  return {
+    schemaVersion: REPORT_SUMMARY_SCHEMA,
+    assessmentType: audit ? "audit" : "scan",
+    assessmentId: audit?.auditId ?? report?.auditId ?? null,
+    scheduledPeriod: audit?.scheduledFor ?? null,
+    coverage: {
+      plannedPages: numberOrNull(report?.acceptedCount),
+      assessedPages: numberOrNull(report?.scannedCount),
+      plannedEvaluations: numberOrNull(report?.totalSubmitted),
+      completedEvaluations: numberOrNull(report?.scannedCount),
+      complete: !report?.interrupted &&
+        Number(report?.skippedDueToTimeout ?? 0) === 0 &&
+        Number(report?.skippedDueToPageCap ?? 0) === 0
+    },
+    engines,
+    metrics,
+    comparison,
+    history,
+    highlights,
+    operationalNotes,
+    links: { html: htmlUrl, markdown: markdownUrl }
+  };
+}
+
+export function summarizeReportMetrics(report) {
+  return metricsFor(report);
+}
+
+/**
+ * Previous completed, non-manual audits for one issue, oldest first.
+ * It reads the durable manifests rather than guessing from publication times,
+ * so retries and recovered checkpoints do not become extra weekly periods.
+ */
+export function loadAuditHistory({
+  issueNumber,
+  stateDir = "audit-state",
+  reportsRoot = "reports",
+  excludeAuditId = null,
+  limit = 4
+} = {}) {
+  const issueDir = `${stateDir}/issue-${issueNumber}`;
+  let entries = [];
+  try {
+    entries = readdirSync(issueDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => `${issueDir}/${entry.name}/manifest.json`)
+      .filter((path) => existsSync(path))
+      .map((path) => {
+        try { return JSON.parse(readFileSync(path, "utf8")); } catch { return null; }
+      })
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+
+  return entries
+    .filter((audit) => audit.auditId !== excludeAuditId)
+    .filter((audit) => audit.trigger !== "manual")
+    .filter((audit) => audit.execution?.coverage === "complete")
+    .filter((audit) => audit.publication?.status === "complete" && audit.publication?.reportPath)
+    .sort((a, b) => String(a.scheduledFor).localeCompare(String(b.scheduledFor)))
+    .slice(-Math.max(0, limit))
+    .map((audit) => {
+      const reportPath = audit.publication.reportPath.replace(/^\.?\//, "").replace(/report\.html$/, "report.json");
+      try {
+        return {
+          period: audit.scheduledFor,
+          auditId: audit.auditId,
+          report: JSON.parse(readFileSync(reportPath, "utf8"))
+        };
+      } catch {
+        return null;
+      }
+    })
+    .filter(Boolean);
+}

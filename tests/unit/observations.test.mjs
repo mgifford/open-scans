@@ -6,8 +6,7 @@ import {
   OBSERVATION_SCHEMA_VERSION,
   buildObservationArtifact,
   classifyLocator,
-  isSpecificLocator
-} from "../../scanner/observations.mjs";
+  isSpecificLocator, getInstalledEngineVersions } from "../../scanner/observations.mjs";
 
 const ISSUE_398_REPORT = new URL(
   "../../reports/issues/issue-398/2026-11-19T11-41-22-579Z/report.json",
@@ -31,6 +30,13 @@ function makeResult(overrides = {}) {
 const R111 = "https://alfa.siteimprove.com/rules/sia-r111";
 const R66 = "https://alfa.siteimprove.com/rules/sia-r66";
 const R73 = "https://alfa.siteimprove.com/rules/sia-r73";
+
+test("installed engine versions include engines with package export maps", () => {
+  const versions = getInstalledEngineVersions();
+  for (const engine of ["axe", "alfa", "equalAccess", "accesslint", "sa11y"]) {
+    assert.match(versions[engine] ?? "", /^\d+\.\d+\.\d+/, `${engine} should report its installed version`);
+  }
+});
 
 test("classifyLocator separates xpath, css, html and missing locators", () => {
   assert.equal(classifyLocator({ xpath: "/a[@class='x']" }).locatorType, "xpath");

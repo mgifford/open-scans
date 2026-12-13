@@ -13,11 +13,22 @@ export const ENGINE_DISPLAY_NAMES = Object.freeze({
   sa11y: 'Sa11y'
 })
 
+const ENGINE_ALIASES = Object.freeze({
+  equalaccess: 'equalAccess',
+  accesslint: 'accesslint',
+  qualweb: 'qualweb'
+})
+
+function canonicalEngine (engine) {
+  const value = String(engine ?? '').trim()
+  return ENGINE_ALIASES[value.toLowerCase()] || value
+}
+
 export function getEngineExecution (summary) {
   const results = Array.isArray(summary?.results) ? summary.results : []
   const requested = summary?.engines?.includes('all')
     ? Object.keys(ENGINE_DISPLAY_NAMES)
-    : (summary?.engines || [])
+    : (summary?.engines || []).map(canonicalEngine)
 
   const execution = {}
 
@@ -54,7 +65,7 @@ export function formatEngineExecution (summary) {
 
   const requested = summary?.engines?.includes('all')
     ? 'all supported engines'
-    : (summary?.engines || []).map((engine) => ENGINE_DISPLAY_NAMES[engine] || engine).join(', ')
+    : (summary?.engines || []).map((engine) => ENGINE_DISPLAY_NAMES[canonicalEngine(engine)] || engine).join(', ')
 
   const executed = Object.entries(execution)
     .filter(([, info]) => info.status === 'executed' || info.status === 'partial')

@@ -102,11 +102,18 @@ jobs:
       - name: Run issue scan
         run: |
           mkdir -p .scan-output
-          node scanner/run-scan.mjs .tmp/issue-event.json .scan-output > .scan-output/meta.json
+          PREVIOUS_REPORT=$(find "reports/issues/issue-${ISSUE_NUMBER}" -mindepth 2 -maxdepth 2 -name report.json -print 2>/dev/null | sort | tail -n 1)
+          EXTRA_ARGS=()
+          if [ -n "$PREVIOUS_REPORT" ]; then
+            EXTRA_ARGS+=("--previous-report=$PREVIOUS_REPORT")
+            echo "Comparing with $PREVIOUS_REPORT"
+          fi
+          node scanner/run-scan.mjs .tmp/issue-event.json .scan-output "${EXTRA_ARGS[@]}" > .scan-output/meta.json
         # GITHUB_TOKEN is provided so that the REMEDIATE keyword can call GitHub Models API.
         # Additional timeout environment variables can be added inside the env block below:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
           TOTAL_SCAN_TIMEOUT_MS: "7200000"       # 2h hard scan ceiling
           TOTAL_SCAN_TIMEOUT_BUFFER_MS: "900000" # stop new URLs with 15min left
           MAX_URLS_PER_SCAN: "100"               # hard URL cap; split larger lists
@@ -289,85 +296,34 @@ jobs:
             fi
           fi
 
+      - name: Prepare issue comment
+        run: |
+          CURRENT_REPORT_DIR="${{ steps.meta.outputs.report_dir }}"
+          PREVIOUS_REPORT=$(find "reports/issues/issue-${ISSUE_NUMBER}" -mindepth 2 -maxdepth 2 -name report.json -print 2>/dev/null | grep -v "^${CURRENT_REPORT_DIR}/" | sort | tail -n 1)
+          EXTRA_ARGS=()
+          if [ -n "$PREVIOUS_REPORT" ]; then
+            EXTRA_ARGS+=("--previous-report=$PREVIOUS_REPORT")
+            echo "Comparing with $PREVIOUS_REPORT"
+          fi
+          node scanner/render-issue-comment.mjs \
+            --type=scan \
+            --report="${{ steps.meta.outputs.summary_path }}" \
+            --html-url="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/${{ steps.meta.outputs.html_path }}" \
+            --markdown-url="https://github.com/${{ github.repository }}/blob/main/${{ steps.meta.outputs.markdown_path }}" \
+            "${EXTRA_ARGS[@]}" \
+            --output=.tmp/scan-comment.md
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+
       - name: Comment report link
         uses: actions/github-script@v8
         with:
           script: |
             const fs = require('node:fs');
+            const commentBody = fs.readFileSync('.tmp/scan-comment.md', 'utf8');
             const issueNumber = context.payload.issue.number;
-            const owner = context.repo.owner;
-            const repo = context.repo.repo;
-            const markdownPath = process.env.MARKDOWN_PATH;
-            const htmlPath = process.env.HTML_PATH;
-            const csvPath = process.env.CSV_PATH;
-            const patternsCsvPath = process.env.PATTERNS_CSV_PATH;
-            const accessibilityContextPath = process.env.ACCESSIBILITY_CONTEXT_PATH;
-            const overlapMarkdownPath = process.env.OVERLAP_MARKDOWN_PATH;
-            const acceptedCount = process.env.ACCEPTED_COUNT;
-            const rejectedCount = process.env.REJECTED_COUNT;
-            const pagesUrl = `https://${owner}.github.io/${repo}/${htmlPath}`;
-            const csvPagesUrl = `https://${owner}.github.io/${repo}/${csvPath}`;
-            const patternsCsvPagesUrl = `https://${owner}.github.io/${repo}/${patternsCsvPath}`;
-            const overlapPagesUrl = `https://${owner}.github.io/${repo}/${overlapMarkdownPath}`;
-            const blobUrl = `https://github.com/${owner}/${repo}/blob/main/${markdownPath}`;
-            const csvBlobUrl = `https://github.com/${owner}/${repo}/blob/main/${csvPath}`;
-            const patternsCsvBlobUrl = `https://github.com/${owner}/${repo}/blob/main/${patternsCsvPath}`;
-            const accessibilityContextBlobUrl = `https://github.com/${owner}/${repo}/blob/main/${accessibilityContextPath}`;
-            const overlapBlobUrl = `https://github.com/${owner}/${repo}/blob/main/${overlapMarkdownPath}`;
+            const { owner, repo } = context.repo;
 
-            const body = [
-              `Scan complete for **${process.env.SCAN_TITLE || context.payload.issue.title}**.`,
-              "",
-              `- Accepted URLs: ${acceptedCount}`,
-              `- Scanned URLs: ${process.env.SCANNED_COUNT || acceptedCount}`,
-            ];
-            
-            // Add warning if some URLs were skipped
-            if (process.env.SKIPPED_DUE_TO_PAGE_CAP && parseInt(process.env.SKIPPED_DUE_TO_PAGE_CAP) > 0) {
-              body.push(`- ⚠️ **${process.env.SKIPPED_DUE_TO_PAGE_CAP} accepted URLs were not scanned** (the per-scan URL cap was reached)`);
-              body.push(``);
-              body.push(`**💡 Tip for large URL lists:** Split the list into smaller scan issues.`);
-              body.push(``);
-            }
-            if (process.env.SKIPPED_DUE_TO_TIMEOUT && parseInt(process.env.SKIPPED_DUE_TO_TIMEOUT) > 0) {
-              body.push(`- ⚠️ **${process.env.SKIPPED_DUE_TO_TIMEOUT} URLs skipped due to timeout** (scan exceeded time limit)`);
-              body.push(``);
-              body.push(`**💡 Tip for large URL lists:** Consider splitting into smaller batches:`);
-              body.push(`- Create multiple scan issues with fewer URLs each, OR`);
-              body.push(`- Increase the timeout by setting TOTAL_SCAN_TIMEOUT_MS in the workflow`);
-              body.push(``);
-            }
-            
-            // Add recommendation if only 1 URL was scanned
-            if (parseInt(acceptedCount) === 1) {
-              body.push(``);
-              body.push(`💡 **Only 1 URL was scanned.** Open Scans works best with multiple URLs. To generate a list of related URLs for a more thorough accessibility scan, try the [Top Task Finder](https://mgifford.github.io/top-task-finder/). You can edit this issue to add more URLs and reopen it to trigger a new scan.`);
-              body.push(``);
-            }
-            
-            body.push(
-              `- Rejected URLs: ${rejectedCount}`,
-              "",
-              `Report (Pages): ${pagesUrl}`,
-              `Fallback (GitHub): ${blobUrl}`,
-              `CSV (Pages): ${csvPagesUrl}`,
-              `CSV Fallback (GitHub): ${csvBlobUrl}`,
-              `Patterns CSV (Pages): ${patternsCsvPagesUrl}`,
-              `Patterns CSV Fallback (GitHub): ${patternsCsvBlobUrl}`
-            );
-            if (fs.existsSync(accessibilityContextPath)) {
-              body.push(
-                `Accessibility context (GitHub): ${accessibilityContextBlobUrl}`
-              );
-            }
-            body.push(
-              `Scanner Overlap (Pages): ${overlapPagesUrl}`,
-              `Scanner Overlap Fallback (GitHub): ${overlapBlobUrl}`
-            );
-            
-            const commentBody = body.join("\n");
-
-            // Retry posting comment with exponential backoff
             for (let attempt = 0; attempt < 3; attempt++) {
               try {
                 await github.rest.issues.createComment({
@@ -376,32 +332,17 @@ jobs:
                   issue_number: issueNumber,
                   body: commentBody
                 });
-                console.log(`Comment posted successfully`);
+                console.log('Comment posted successfully');
                 break;
               } catch (error) {
                 console.warn(`Attempt ${attempt + 1} failed to post comment:`, error.message);
                 if (attempt < 2) {
-                  const delay = Math.pow(2, attempt) * 1000; // 1s, 2s
-                  console.log(`Retrying in ${delay}ms...`);
-                  await new Promise(resolve => setTimeout(resolve, delay));
+                  await new Promise((resolve) => setTimeout(resolve, Math.pow(2, attempt) * 1000));
                 } else {
-                  throw error; // Re-throw on final attempt to fail the workflow
+                  throw error;
                 }
               }
             }
-        env:
-          MARKDOWN_PATH: ${{ steps.meta.outputs.markdown_path }}
-          HTML_PATH: ${{ steps.meta.outputs.html_path }}
-          CSV_PATH: ${{ steps.meta.outputs.csv_path }}
-          PATTERNS_CSV_PATH: ${{ steps.meta.outputs.patterns_csv_path }}
-          ACCESSIBILITY_CONTEXT_PATH: ${{ steps.meta.outputs.accessibility_context_path }}
-          OVERLAP_MARKDOWN_PATH: ${{ steps.meta.outputs.overlap_markdown_path }}
-          ACCEPTED_COUNT: ${{ steps.meta.outputs.accepted_count }}
-          SCANNED_COUNT: ${{ steps.meta.outputs.scanned_count }}
-          SKIPPED_DUE_TO_TIMEOUT: ${{ steps.meta.outputs.skipped_due_to_timeout }}
-          SKIPPED_DUE_TO_PAGE_CAP: ${{ steps.meta.outputs.skipped_due_to_page_cap }}
-          REJECTED_COUNT: ${{ steps.meta.outputs.rejected_count }}
-          SCAN_TITLE: ${{ steps.meta.outputs.scan_title }}
 
       - name: Update issue with discovered URLs
         if: steps.meta.outputs.discovered_urls != ''

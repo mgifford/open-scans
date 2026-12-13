@@ -23,7 +23,8 @@ import { isUrlInScope } from "./scope.mjs";
 import { computeA11yPatternFingerprint, computeA11yOccurrenceFingerprint } from "./fingerprint-core.mjs";
 import { redactStringsDeep } from "./redact-secrets.mjs";
 import { getEngineExecution, formatEngineExecution } from "./engine-execution.mjs";
-import { buildObservationArtifact, classifyLocator, isSpecificLocator } from "./observations.mjs";
+import { buildObservationArtifact, classifyLocator, getInstalledEngineVersions, isSpecificLocator } from "./observations.mjs";
+import { collectFindingFingerprints } from "./finding-keys.mjs";
 import { correlateObservations } from "./correlation.mjs";
 import { buildActCoverage, renderActCoverageMarkdown } from "./act-coverage.mjs";
 import { summarizeEvidence } from "./evidence-model.mjs";
@@ -869,20 +870,44 @@ export function annotateWithFingerprints(store, results, scanMeta) {
  * @param {object[]} results - Array of per-URL scan result objects
  * @returns {Set<string>} Set of fingerprint strings
  */
-export function collectFingerprintsFromResults(results) {
-  const keys = new Set();
-  for (const result of results) {
+/**
+ * Seed the fingerprint store from a previous report so change tracking has a
+ * real baseline. Without this, every scan starts with an empty store and calls
+ * every current finding "new".
+ */
+export function seedFingerprintStoreFromReport(store, report) {
+  const scannedAt = report?.scannedAt ?? report?.generatedAt ?? null;
+  for (const result of report?.results ?? []) {
     for (const scannerName of SCANNER_ORDER) {
-      for (const failure of result[scannerName]?.failures ?? []) {
-        if (failure.fingerprint) keys.add(failure.fingerprint);
+      for (const failure of result?.[scannerName]?.failures ?? []) {
+        if (!failure?.fingerprint || store[failure.fingerprint]) continue;
+        store[failure.fingerprint] = {
+          fingerprint: failure.fingerprint,
+          firstSeenAt: failure.firstSeenAt ?? scannedAt,
+          lastSeenAt: scannedAt,
+          url: result.finalUrl ?? result.submittedUrl ?? null,
+          ruleKey: failure.ruleId ?? failure.rule ?? null,
+          engine: scannerName
+        };
       }
     }
-    for (const issue of result.semantica11y?.issues ?? []) {
-      if (issue.fingerprint) keys.add(issue.fingerprint);
+    for (const issue of result?.semantica11y?.issues ?? []) {
+      if (!issue?.fingerprint || store[issue.fingerprint]) continue;
+      store[issue.fingerprint] = {
+        fingerprint: issue.fingerprint,
+        firstSeenAt: issue.firstSeenAt ?? scannedAt,
+        lastSeenAt: scannedAt,
+        url: result.finalUrl ?? result.submittedUrl ?? null,
+        ruleKey: issue.ruleId ?? issue.rule ?? null,
+        engine: "semantica11y"
+      };
     }
-    if (result.reflowRisk?.fingerprint) keys.add(result.reflowRisk.fingerprint);
   }
-  return keys;
+  return store;
+}
+
+export function collectFingerprintsFromResults(results) {
+  return collectFindingFingerprints(results);
 }
 
 /**
@@ -4519,6 +4544,16 @@ async function main() {
   const fingerprintStorePath = join(outputDir, "..", "fingerprints.json");
   const fingerprintStore = loadFingerprintStore(fingerprintStorePath);
 
+  if (scanArgs.previousReportPath) {
+    try {
+      const previousReport = JSON.parse(readFileSync(scanArgs.previousReportPath, "utf8"));
+      seedFingerprintStoreFromReport(fingerprintStore, previousReport);
+      console.error(`[history] Seeded fingerprints from ${scanArgs.previousReportPath}`);
+    } catch (error) {
+      console.error(`[history] Could not read previous report ${scanArgs.previousReportPath}: ${error.message}`);
+    }
+  }
+
   // Snapshot the fingerprint keys that existed BEFORE this scan so we can
   // compute new-vs-resolved changes.
   const prevFingerprintKeys = new Set(Object.keys(fingerprintStore));
@@ -4602,6 +4637,7 @@ async function main() {
       artifact: "accessibility-context.json"
     },
     changeTracking,
+    engineVersions: getInstalledEngineVersions(),
     engineExecution: getEngineExecution({ results, engines })
   };
 

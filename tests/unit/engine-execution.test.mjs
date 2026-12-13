@@ -23,6 +23,15 @@ test("reports failed engines instead of counting them as clean", () => {
   assert.equal(execution.equalAccess.status, "executed");
 });
 
+test("lowercase issue engine names map to result keys", () => {
+  const execution = getEngineExecution({
+    engines: ["axe", "equalaccess"],
+    results: [{ axe: { executed: true }, equalAccess: { executed: true, error: null } }]
+  });
+  assert.equal(execution.equalAccess.status, "executed");
+  assert.equal(execution.equalaccess, undefined);
+});
+
 test("markdown lists only engines that executed and warns about failures", () => {
   const lines = formatEngineExecution(summary).join("\n");
   assert.match(lines, /Engines requested: all supported engines/);
