@@ -25,6 +25,7 @@ import { redactStringsDeep } from "./redact-secrets.mjs";
 import { getEngineExecution, formatEngineExecution } from "./engine-execution.mjs";
 import { buildObservationArtifact, classifyLocator, getInstalledEngineVersions, isSpecificLocator } from "./observations.mjs";
 import { collectFindingFingerprints } from "./finding-keys.mjs";
+import { buildReportSummary, formatEngineInventory } from "./report-summary.mjs";
 import { correlateObservations } from "./correlation.mjs";
 import { buildActCoverage, renderActCoverageMarkdown } from "./act-coverage.mjs";
 import { summarizeEvidence } from "./evidence-model.mjs";
@@ -2712,6 +2713,19 @@ function buildEnhancedSummary(summary) {
 
 
 
+/**
+ * The evidence summary counts observation-level advisories; Sa11y warnings are
+ * an additional editorial class. Merge the canonical warning count so HTML,
+ * Markdown and comments do not report "Advisories: 0" next to 100 warnings.
+ */
+export function applyCanonicalAdvisories(summary) {
+  if (!summary?.evidenceSummary || !summary?.reportSummary?.metrics) return summary;
+  const warnings = Number(summary.reportSummary.metrics.advisoryFindings ?? 0);
+  if (!Number.isFinite(warnings) || warnings <= 0) return summary;
+  summary.evidenceSummary.advisories = Number(summary.evidenceSummary.advisories ?? 0) + warnings;
+  return summary;
+}
+
 export function toMarkdownReport(summary, axeVersion = "4.11") {
   const lines = [];
   lines.push(`# Scan Report: ${summary.scanTitle || `Issue #${summary.issueNumber}`}`);
@@ -2723,6 +2737,12 @@ export function toMarkdownReport(summary, axeVersion = "4.11") {
   // Add engine information with explicit execution status.
   if (summary.engines && Array.isArray(summary.engines)) {
     lines.push(...formatEngineExecution(summary));
+  }
+  if (summary.reportSummary?.engines) {
+    const executed = summary.reportSummary.engines.filter((engine) => engine.executed);
+    if (executed.length > 0) {
+      lines.push(`- Observed engine versions: ${formatEngineInventory(executed)}`);
+    }
   }
 
   if (summary.evidenceSummary) {
@@ -4545,9 +4565,11 @@ async function main() {
   const fingerprintStorePath = join(outputDir, "..", "fingerprints.json");
   const fingerprintStore = loadFingerprintStore(fingerprintStorePath);
 
+  let previousReportData = null;
   if (scanArgs.previousReportPath) {
     try {
       const previousReport = JSON.parse(readFileSync(scanArgs.previousReportPath, "utf8"));
+      previousReportData = previousReport;
       seedFingerprintStoreFromReport(fingerprintStore, previousReport);
       console.error(`[history] Seeded fingerprints from ${scanArgs.previousReportPath}`);
     } catch (error) {
@@ -4650,6 +4672,12 @@ async function main() {
   redactStringsDeep(summary, redactionStats);
   if (redactionStats.changed > 0) {
     console.error(`[redact] Sanitized ${redactionStats.changed} string(s) containing potential secrets in report data`);
+  }
+
+  try {
+    summary.reportSummary = buildReportSummary({ report: summary, previousReport: previousReportData });
+  } catch (error) {
+    console.error(`[report] Could not build the canonical summary: ${error.message}`);
   }
 
   // Normalized observation artifact: every failed native observation is kept,

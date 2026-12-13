@@ -164,6 +164,20 @@ test("generateInteractiveHtml shows ACT alignment for shared rules", () => {
 
 // ── Anchor links ──────────────────────────────────────────────────────────────
 
+test("the report header uses the canonical engine inventory", () => {
+  const summary = makeSummary({
+    reportSummary: {
+      engines: [
+        { id: "axe", name: "axe", version: "4.14.0", observedVersions: ["4.14.0"], executed: true },
+        { id: "equalAccess", name: "Equal Access", version: "4.0.30", observedVersions: ["4.0.30"], executed: true }
+      ]
+    }
+  });
+  const html = generateInteractiveHtml(summary);
+  assert.match(html, /class="report-engines"/);
+  assert.match(html, /Engines:<\/strong> axe 4\.14\.0, Equal Access 4\.0\.30/);
+});
+
 test("generateInteractiveHtml includes a skip-to-main-content link", () => {
   const html = generateInteractiveHtml(makeSummary());
   assert.ok(

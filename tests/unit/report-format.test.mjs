@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { escapeMarkdown, extractRuleId, formatFirstSeenDate, toMarkdownReport, markdownToHtml, normalizeTitle, analyzeDuplicateTitles } from "../../scanner/run-scan.mjs";
+import { applyCanonicalAdvisories, escapeMarkdown, extractRuleId, formatFirstSeenDate, toMarkdownReport, markdownToHtml, normalizeTitle, analyzeDuplicateTitles } from "../../scanner/run-scan.mjs";
 
 test("Enhanced report format includes priority sections", () => {
   // Test data matching the structure from run-scan.mjs
@@ -1058,4 +1058,41 @@ test("Markdown report states evidence limits and finding volume", () => {
   assert.match(report, /More reported findings do not necessarily indicate better testing/);
   assert.match(report, /## Reporting more errors does not mean an accessibility engine is better\./);
   assert.match(report, /Not independently assessed/);
+});
+
+
+test("canonical advisories and engine versions reach the Markdown report", () => {
+  const summary = {
+    issueNumber: 1,
+    issueUrl: "https://github.com/example/repo/issues/1",
+    issueTitle: "SCAN: Test Site",
+    scanTitle: "Test Site",
+    submittedBy: "testuser",
+    scannedAt: "2026-12-13T00:00:00.000Z",
+    totalSubmitted: 1,
+    acceptedCount: 1,
+    scannedCount: 1,
+    rejectedCount: 0,
+    rejected: [],
+    engines: ["axe"],
+    scanContext: { browser: "chromium", viewport: { width: 1280, height: 800 }, colorScheme: "light" },
+    axeTotals: { passed: 1, failed: 0, cantTell: 0, inapplicable: 0, uniqueFailed: 0, duplicates: 0 },
+    alfaTotals: { passed: 1, failed: 0, cantTell: 0, inapplicable: 0, uniqueFailed: 0, duplicates: 0 },
+    equalAccessTotals: { passed: 1, failed: 0, cantTell: 0, inapplicable: 0, uniqueFailed: 0, duplicates: 0 },
+    accesslintTotals: { passed: 1, failed: 0, cantTell: 0, inapplicable: 0, uniqueFailed: 0, duplicates: 0 },
+    sa11yTotals: { passed: 1, failed: 0, cantTell: 0, inapplicable: 0, uniqueFailed: 0, duplicates: 0 },
+    results: [],
+    evidenceSummary: { advisories: 0 },
+    reportSummary: {
+      metrics: { advisoryFindings: 101 },
+      engines: [
+        { id: "axe", name: "axe", observedVersions: ["4.14.0", "4.15.0"], executed: true },
+        { id: "sa11y", name: "Sa11y", observedVersions: ["5.1.0"], executed: true }
+      ]
+    }
+  };
+  applyCanonicalAdvisories(summary);
+  assert.equal(summary.evidenceSummary.advisories, 101);
+  const markdown = toMarkdownReport(summary);
+  assert.match(markdown, /Observed engine versions: axe \(4\.14\.0, 4\.15\.0\), Sa11y 5\.1\.0/);
 });

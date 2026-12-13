@@ -32,6 +32,14 @@ function sampleSummary() {
   };
 }
 
+test("the compact profile keeps the canonical report summary", () => {
+  const { summary } = buildReportProfile({
+    results: [],
+    reportSummary: { schemaVersion: "open-scans-report-summary/1", metrics: { remediationOpportunities: 1 } }
+  });
+  assert.equal(summary.reportSummary.schemaVersion, "open-scans-report-summary/1");
+});
+
 test("compact profile removes DOM and derived projections without mutating the source", () => {
   const source = sampleSummary();
   const { profile, summary, domSnapshots, domBytes } = buildReportProfile(source);

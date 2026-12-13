@@ -4,6 +4,7 @@ import { getActRuleIds } from "./act-mapping.mjs";
 import { getEqualAccessRuleName } from "./equalaccess-rule-metadata.mjs";
 import { buildScanContext, formatViewportSummary, formatViewportToken } from "../scan-context.js";
 import { renderCorrelationHtml } from "./correlation-report.mjs";
+import { formatEngineInventory } from "./report-summary.mjs";
 import { renderActCoverageHtml } from "./act-coverage.mjs";
 import { loadCatalogue } from "./assessment/catalogue.mjs";
 import { buildAssessmentCoverage, buildReportIdentity } from "./assessment/coverage.mjs";
@@ -813,6 +814,10 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
   const priorityMetricsAvailable = reliablePages === null
     ? actionableGroups.length > 0
     : reliablePages > 0 || actionableGroups.length > 0;
+  const canonicalSummary = summary?.reportSummary ?? null;
+  const enginesText = canonicalSummary
+    ? formatEngineInventory((canonicalSummary.engines ?? []).filter((engine) => engine.executed))
+    : null;
   const overviewHeaderHtml = renderOverviewHeader({
     scanTitle: scanTitle || `Issue #${issueNumber}`,
     siteUrl,
@@ -832,7 +837,8 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     navEntries: reportNavEntries,
     scanContextHtml: scanDetailsHtml,
     modeSummaryHtml,
-    themePreferenceHtml
+    themePreferenceHtml,
+    enginesText
   }, escapeHtml);
 
   const priorityFixesHtml = renderPriorityFixes(
