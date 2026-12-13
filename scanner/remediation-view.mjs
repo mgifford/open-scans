@@ -178,6 +178,7 @@ export function renderOverviewHeader(overview, esc) {
         Scan date: <time datetime="${esc(overview.isoDate)}">${esc(overview.formattedDate)}</time>
         · ${esc(overview.targetLabel)}
       </p>
+      ${overview.enginesText ? `<p class="report-engines"><strong>Engines:</strong> ${esc(overview.enginesText)}</p>` : ""}
 
       <dl class="scan-summary">
         <div>

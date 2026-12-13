@@ -25,6 +25,7 @@ import { redactStringsDeep } from "./redact-secrets.mjs";
 import { getEngineExecution, formatEngineExecution } from "./engine-execution.mjs";
 import { buildObservationArtifact, classifyLocator, getInstalledEngineVersions, isSpecificLocator } from "./observations.mjs";
 import { collectFindingFingerprints } from "./finding-keys.mjs";
+import { buildReportSummary } from "./report-summary.mjs";
 import { correlateObservations } from "./correlation.mjs";
 import { buildActCoverage, renderActCoverageMarkdown } from "./act-coverage.mjs";
 import { summarizeEvidence } from "./evidence-model.mjs";
@@ -4544,9 +4545,11 @@ async function main() {
   const fingerprintStorePath = join(outputDir, "..", "fingerprints.json");
   const fingerprintStore = loadFingerprintStore(fingerprintStorePath);
 
+  let previousReportData = null;
   if (scanArgs.previousReportPath) {
     try {
       const previousReport = JSON.parse(readFileSync(scanArgs.previousReportPath, "utf8"));
+      previousReportData = previousReport;
       seedFingerprintStoreFromReport(fingerprintStore, previousReport);
       console.error(`[history] Seeded fingerprints from ${scanArgs.previousReportPath}`);
     } catch (error) {
@@ -4649,6 +4652,12 @@ async function main() {
   redactStringsDeep(summary, redactionStats);
   if (redactionStats.changed > 0) {
     console.error(`[redact] Sanitized ${redactionStats.changed} string(s) containing potential secrets in report data`);
+  }
+
+  try {
+    summary.reportSummary = buildReportSummary({ report: summary, previousReport: previousReportData });
+  } catch (error) {
+    console.error(`[report] Could not build the canonical summary: ${error.message}`);
   }
 
   // Normalized observation artifact: every failed native observation is kept,
