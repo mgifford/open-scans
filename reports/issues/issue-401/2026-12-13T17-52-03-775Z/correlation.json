@@ -1,0 +1,2367 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2026-12-13T17:51:46.295Z",
+  "issueNumber": 401,
+  "scanTitle": "Complete audit - Report a Goose",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 2076,
+    "repeatedObservations": 1,
+    "correlatedObservations": 98,
+    "singleEngineObservations": 7,
+    "insufficientEvidenceObservations": 1970,
+    "notComparableObservations": 0,
+    "correlatedIssues": 23,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 23,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 7,
+    "relatedFindings": 1,
+    "targetDisagreements": 4
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 2076,
+    "rawObservations": 2076,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/correlation/multiple-rules-one-target/",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:8083378303a3d3bcaa6800bb6b17e5951fcd37e197369b7d8a4ee2f02531bdee:/html[1]/body[1]/main[1]/section[1]/button[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "37a52d93ed68fdf6c27aaed5087c6a1e5663d78577183851d6300db1e3744bfd",
+        "5f1f4782cf224a7fe617841b5b0670463188cd48d817a969208d60f254a8f6c1",
+        "6c5b2398c4738d91b570ebbc7fb3076be090f410531fe595317f0e50f9d289af",
+        "aef1a20e1445ed70faa238c926418768b870d3aabe1cacf5120f9ef22239490c",
+        "cf2be1e1f8da75f21f9185ecc8aa4b248d50504b058ddb71e32b877ea421cff6"
+      ],
+      "observations": [
+        {
+          "observationId": "37a52d93ed68fdf6c27aaed5087c6a1e5663d78577183851d6300db1e3744bfd",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r12",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/31/alfa/failures/6"
+        },
+        {
+          "observationId": "5f1f4782cf224a7fe617841b5b0670463188cd48d817a969208d60f254a8f6c1",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/button-name",
+          "nativeLocator": "#target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/31/accesslint/failures/0"
+        },
+        {
+          "observationId": "6c5b2398c4738d91b570ebbc7fb3076be090f410531fe595317f0e50f9d289af",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "button-name",
+          "nativeLocator": "#target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/31/axe/failures/1"
+        },
+        {
+          "observationId": "aef1a20e1445ed70faa238c926418768b870d3aabe1cacf5120f9ef22239490c",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "BTN_EMPTY",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/31/sa11y/failures/0"
+        },
+        {
+          "observationId": "cf2be1e1f8da75f21f9185ecc8aa4b248d50504b058ddb71e32b877ea421cff6",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/31/equalAccess/failures/4"
+        }
+      ],
+      "correlatedIssueId": "f7993d1e069cbc8483de8dc588e28ee958c82862f18845d25af520ff30d43d6b",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/correlation/repeated-controls/",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:b6c4c162ad9938a08c4878d15ffab7af8f2126e3fcfc103709af8c0418b8c759:/html[1]/body[1]/main[1]/section[1]/p[1]/button[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "579a878dbaedf2af5ce78dbe47850de035d0e33bd06c45eb7fe358b18aee5648",
+        "8ebc4177a89f7738b6e4dd5d588f34848bec1ab2f77a9d3a00996b6d1ced69e8",
+        "98f292e0693bfc086b15a4ba85a597112c48ba3fdacc02f07b3e5c62434b1952",
+        "cb3e1c8982b12fcc4f198bbd8eab36ab1a814ebf7446e3871870ab743ff65b73",
+        "d584d9bc8efb8bda521aeaeb2a364bfe57f4734216749e128fc96be0c8ca81ba"
+      ],
+      "observations": [
+        {
+          "observationId": "579a878dbaedf2af5ce78dbe47850de035d0e33bd06c45eb7fe358b18aee5648",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r12",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/p[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/alfa/failures/5"
+        },
+        {
+          "observationId": "8ebc4177a89f7738b6e4dd5d588f34848bec1ab2f77a9d3a00996b6d1ced69e8",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "BTN_EMPTY",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/p[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/sa11y/failures/0"
+        },
+        {
+          "observationId": "98f292e0693bfc086b15a4ba85a597112c48ba3fdacc02f07b3e5c62434b1952",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/button-name",
+          "nativeLocator": "#unnamed-a",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/accesslint/failures/0"
+        },
+        {
+          "observationId": "cb3e1c8982b12fcc4f198bbd8eab36ab1a814ebf7446e3871870ab743ff65b73",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/p[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/equalAccess/failures/3"
+        },
+        {
+          "observationId": "d584d9bc8efb8bda521aeaeb2a364bfe57f4734216749e128fc96be0c8ca81ba",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "button-name",
+          "nativeLocator": "#unnamed-a",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "ea28c5f6bb20b0148838b331d1f3625484fd3e6b5fb86eef8e48ce5f253b83bc",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/correlation/repeated-controls/",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:b6c4c162ad9938a08c4878d15ffab7af8f2126e3fcfc103709af8c0418b8c759:/html[1]/body[1]/main[1]/section[1]/p[1]/button[2]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2a66baa018885bccceabc91c01002e86a98790c9225b38adb3e06c4e01903fd4",
+        "7583aa8e84ef32f61f347383d0f83b1f578b47e42e1b003269645f1d7fd25fa2",
+        "b148367847c5a95b6c0e344f329c3d5e6649b37d3ccfff942fd897008ccecb85",
+        "e7993d6191e58a60731350afe82bf7b1cb326d97da470dd85c0314a10b9a0dbb",
+        "fa2efd6140d6b16b7fbfa2b59185c469af212cc2c9762ddcb2e840918efaa1de"
+      ],
+      "observations": [
+        {
+          "observationId": "2a66baa018885bccceabc91c01002e86a98790c9225b38adb3e06c4e01903fd4",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "BTN_EMPTY",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/p[1]/button[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/sa11y/failures/1"
+        },
+        {
+          "observationId": "7583aa8e84ef32f61f347383d0f83b1f578b47e42e1b003269645f1d7fd25fa2",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r12",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/p[1]/button[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/alfa/failures/6"
+        },
+        {
+          "observationId": "b148367847c5a95b6c0e344f329c3d5e6649b37d3ccfff942fd897008ccecb85",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "button-name",
+          "nativeLocator": "#unnamed-b",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/axe/failures/1"
+        },
+        {
+          "observationId": "e7993d6191e58a60731350afe82bf7b1cb326d97da470dd85c0314a10b9a0dbb",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/p[1]/button[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/equalAccess/failures/5"
+        },
+        {
+          "observationId": "fa2efd6140d6b16b7fbfa2b59185c469af212cc2c9762ddcb2e840918efaa1de",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/button-name",
+          "nativeLocator": "#unnamed-b",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/accesslint/failures/1"
+        }
+      ],
+      "correlatedIssueId": "879e8b7c0588fee8ee6a417de64945153eb06699799b976fe72673cb49a74db7",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/correlation/repeated-controls/",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:b6c4c162ad9938a08c4878d15ffab7af8f2126e3fcfc103709af8c0418b8c759:/html[1]/body[1]/main[1]/section[1]/p[1]/button[3]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "34df3d6e626f4a545788f3428acc0544368560a819455ea56e16ab63e46f6171",
+        "5017a17525a5389752da9f9a35d2368887fed403b00e636761a71f843193fd1d",
+        "581ff112731faf3bc08a9a314a24632ac9a72c2ee4869624044f9969a752db60",
+        "b32310f8afc59c555d1379212aabec3a972149ac3bc226e7de0bc63913721885",
+        "f93bbfcd527cbc5d4877a9c0b813bdd3ff46a96cf15bc8d78a00f7a075275460"
+      ],
+      "observations": [
+        {
+          "observationId": "34df3d6e626f4a545788f3428acc0544368560a819455ea56e16ab63e46f6171",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/button-name",
+          "nativeLocator": "#unnamed-c",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/accesslint/failures/2"
+        },
+        {
+          "observationId": "5017a17525a5389752da9f9a35d2368887fed403b00e636761a71f843193fd1d",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/p[1]/button[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/equalAccess/failures/7"
+        },
+        {
+          "observationId": "581ff112731faf3bc08a9a314a24632ac9a72c2ee4869624044f9969a752db60",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r12",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/p[1]/button[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/alfa/failures/7"
+        },
+        {
+          "observationId": "b32310f8afc59c555d1379212aabec3a972149ac3bc226e7de0bc63913721885",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "button-name",
+          "nativeLocator": "#unnamed-c",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/axe/failures/2"
+        },
+        {
+          "observationId": "f93bbfcd527cbc5d4877a9c0b813bdd3ff46a96cf15bc8d78a00f7a075275460",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "BTN_EMPTY",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/p[1]/button[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/sa11y/failures/2"
+        }
+      ],
+      "correlatedIssueId": "424f45f99b51a6722b61b475ef8420aae15870227e6d6f9694d336bfe399f65e",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/correlation/single-image/",
+      "family": "act:23a2a8",
+      "familyLabel": "ACT 23a2a8",
+      "targetId": "dom:v1:583ee9e5f31f0a5c01c97a6a7514e6d2f5f97d167a4fcfd8353137d44e5f3015:/html[1]/body[1]/main[1]/section[1]/img[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "63fe8f2b7f159c824fbf83a172d84ff634d18427da93a1af894f65bc9ab9d10c",
+        "aa0d699320bc523527fc53a0cd86b51447bef4d7646c80c62228032427d7fa23",
+        "b612cd8fbcdcb5259bb6d472504798627b43c5ac49f820f7be7c152ac07a349b",
+        "db4baccccb081e54f663ad33f9795440b872bdad1bba988bfac3e3a2cc308ce9",
+        "f5b270d0c82f7bd4be6709164fb546221d89b45fba9f34a889475b0fa2bb06e4"
+      ],
+      "observations": [
+        {
+          "observationId": "63fe8f2b7f159c824fbf83a172d84ff634d18427da93a1af894f65bc9ab9d10c",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": "#missing-alt",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/30/axe/failures/0"
+        },
+        {
+          "observationId": "aa0d699320bc523527fc53a0cd86b51447bef4d7646c80c62228032427d7fa23",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "text-alternatives/img-alt",
+          "nativeLocator": "#missing-alt",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/30/accesslint/failures/0"
+        },
+        {
+          "observationId": "b612cd8fbcdcb5259bb6d472504798627b43c5ac49f820f7be7c152ac07a349b",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/30/alfa/failures/5"
+        },
+        {
+          "observationId": "db4baccccb081e54f663ad33f9795440b872bdad1bba988bfac3e3a2cc308ce9",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "MISSING_ALT",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/30/sa11y/failures/0"
+        },
+        {
+          "observationId": "f5b270d0c82f7bd4be6709164fb546221d89b45fba9f34a889475b0fa2bb06e4",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "img_alt_valid",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/30/equalAccess/failures/2"
+        }
+      ],
+      "correlatedIssueId": "a30d165c463d69eb485121a6586ad185f8b2da5e8bf13214a2bdd19266d28b87",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/correlation/two-images/",
+      "family": "act:23a2a8",
+      "familyLabel": "ACT 23a2a8",
+      "targetId": "dom:v1:5902db9591809f6ed9f1f3ca52802a9d437f206a602937e4aa7c9b424785f57a:/html[1]/body[1]/main[1]/section[1]/img[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "11fc0a22a48346a79561a06efc23bc0787b23a6652bc76c37151b64b100fb44f",
+        "21b37677bacaa397bef90a904675f757ab5ceca88146fd517af9cb2bd94e1a8c",
+        "b4aed8300487710526d71371ace142268cad6d06e2c3bb2b40a0697b694ab8da",
+        "b72a96f3be4a0c7db7806380b41d52a3621ff63f2d2824410e6bed8500ce5f86",
+        "fd9a81c0709fe8cc52c5eebdfe26e87bdcaf4e6ac23edf758fcd2d6d02ef4ac7"
+      ],
+      "observations": [
+        {
+          "observationId": "11fc0a22a48346a79561a06efc23bc0787b23a6652bc76c37151b64b100fb44f",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "MISSING_ALT",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/29/sa11y/failures/0"
+        },
+        {
+          "observationId": "21b37677bacaa397bef90a904675f757ab5ceca88146fd517af9cb2bd94e1a8c",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "text-alternatives/img-alt",
+          "nativeLocator": "#missing-alt-a",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/29/accesslint/failures/0"
+        },
+        {
+          "observationId": "b4aed8300487710526d71371ace142268cad6d06e2c3bb2b40a0697b694ab8da",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": "#missing-alt-a",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/29/axe/failures/0"
+        },
+        {
+          "observationId": "b72a96f3be4a0c7db7806380b41d52a3621ff63f2d2824410e6bed8500ce5f86",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/29/alfa/failures/5"
+        },
+        {
+          "observationId": "fd9a81c0709fe8cc52c5eebdfe26e87bdcaf4e6ac23edf758fcd2d6d02ef4ac7",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "img_alt_valid",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/29/equalAccess/failures/2"
+        }
+      ],
+      "correlatedIssueId": "f2f3c599482d3fd04c64ee4683de3582952175e80d4f4e85e08d59ec359bb0d8",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/correlation/two-images/",
+      "family": "act:23a2a8",
+      "familyLabel": "ACT 23a2a8",
+      "targetId": "dom:v1:5902db9591809f6ed9f1f3ca52802a9d437f206a602937e4aa7c9b424785f57a:/html[1]/body[1]/main[1]/section[1]/img[2]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0c42d91d74f6962ab272d42302504bc5b828ee9a3b8e38881ad6e3a05b97ba65",
+        "5777abf5d3427abc33dabf433caa0389e0da805f1727174f011de9194c02c459",
+        "5e6e11cebe7f47092a454ae8a69c57e0f2cbe7ed8aca70e43b9989f480582e10",
+        "786b8b92fa6885fb1268281e4dc193c06079b04b72611c78391242e25e03fe10",
+        "d2f29972dd94799f0b765c954db15567e6e26c84d69002be039ef1f5afe4079a"
+      ],
+      "observations": [
+        {
+          "observationId": "0c42d91d74f6962ab272d42302504bc5b828ee9a3b8e38881ad6e3a05b97ba65",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": "#missing-alt-b",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/29/axe/failures/1"
+        },
+        {
+          "observationId": "5777abf5d3427abc33dabf433caa0389e0da805f1727174f011de9194c02c459",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "MISSING_ALT",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/img[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/29/sa11y/failures/1"
+        },
+        {
+          "observationId": "5e6e11cebe7f47092a454ae8a69c57e0f2cbe7ed8aca70e43b9989f480582e10",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "text-alternatives/img-alt",
+          "nativeLocator": "#missing-alt-b",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/29/accesslint/failures/1"
+        },
+        {
+          "observationId": "786b8b92fa6885fb1268281e4dc193c06079b04b72611c78391242e25e03fe10",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/img[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/29/alfa/failures/6"
+        },
+        {
+          "observationId": "d2f29972dd94799f0b765c954db15567e6e26c84d69002be039ef1f5afe4079a",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "img_alt_valid",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/img[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/29/equalAccess/failures/3"
+        }
+      ],
+      "correlatedIssueId": "18292bc3af25c0701f150435579e9bb4053d24cd896427a10c26c008a63d2c05",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/names/button-unnamed/",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:f106beb7872548235adb453d8ab1db016e8fefe8939164cf64cee4a9382c5563:/html[1]/body[1]/main[1]/div[1]/button[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "37571deed66f9b4c6f9bda1a6ee9ea540c9816fb171523c6c14f1dbc1e80a9ce",
+        "51ba39505c75bd0a6323dbd6ff8ad95afb92f0e53f9f8ad09dabd8120816cb2b",
+        "522970908419be5224a7d85e32ad4d298cd120a576724abf7c0bc49fa6904000",
+        "aff5ab5e91b5cc0e1eba83bf5b569ae35014d38fa1e6134e00a2774343f25264",
+        "f509d5222c028c167e4573abb8a73a57eccff063440df3cfaa15909607489204"
+      ],
+      "observations": [
+        {
+          "observationId": "37571deed66f9b4c6f9bda1a6ee9ea540c9816fb171523c6c14f1dbc1e80a9ce",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/button-name",
+          "nativeLocator": "#test-target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/accesslint/failures/0"
+        },
+        {
+          "observationId": "51ba39505c75bd0a6323dbd6ff8ad95afb92f0e53f9f8ad09dabd8120816cb2b",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/main[1]/div[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/equalAccess/failures/3"
+        },
+        {
+          "observationId": "522970908419be5224a7d85e32ad4d298cd120a576724abf7c0bc49fa6904000",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "button-name",
+          "nativeLocator": "#test-target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/axe/failures/0"
+        },
+        {
+          "observationId": "aff5ab5e91b5cc0e1eba83bf5b569ae35014d38fa1e6134e00a2774343f25264",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "BTN_EMPTY",
+          "nativeLocator": "/html[1]/body[1]/main[1]/div[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/sa11y/failures/0"
+        },
+        {
+          "observationId": "f509d5222c028c167e4573abb8a73a57eccff063440df3cfaa15909607489204",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r12",
+          "nativeLocator": "/html[1]/body[1]/main[1]/div[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/alfa/failures/2"
+        }
+      ],
+      "correlatedIssueId": "8947393a0ab2507975789a0b0979e20274ed72175446f6798bdcbd28629f9269",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/names/link-unnamed/",
+      "family": "act:c487ae",
+      "familyLabel": "ACT c487ae",
+      "targetId": "dom:v1:70bf7a32e96c074b967a068503172a3ae17f576e4e2b89aeb98eda63523e47f1:/html[1]/body[1]/main[1]/section[1]/p[1]/a[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "20382b8ca87b4ad579b2209052657441c6bef920555b9f5c1ea6ad99f99bf12d",
+        "466be8afc778df72e5480e56cf460e5b6a9c3c3ad68a956a9b24efc4f0624bab",
+        "52f593e39a1b2915830a13d70c1e9d1e11e813c36b1de8e42a1353a6d8debbc5",
+        "9ce822c2fa1a7b30b72efa536938c2852fba42acdbe676c957139901ac6c9a20",
+        "af8487107b729df72f0e76d56b8d6a108d28666dcb263d1beecfbce6cee7d7f7"
+      ],
+      "observations": [
+        {
+          "observationId": "20382b8ca87b4ad579b2209052657441c6bef920555b9f5c1ea6ad99f99bf12d",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "link-name",
+          "nativeLocator": "#target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/24/axe/failures/0"
+        },
+        {
+          "observationId": "466be8afc778df72e5480e56cf460e5b6a9c3c3ad68a956a9b24efc4f0624bab",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_EMPTY",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/p[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/24/sa11y/failures/0"
+        },
+        {
+          "observationId": "52f593e39a1b2915830a13d70c1e9d1e11e813c36b1de8e42a1353a6d8debbc5",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "a_text_purpose",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/p[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/24/equalAccess/failures/2"
+        },
+        {
+          "observationId": "9ce822c2fa1a7b30b72efa536938c2852fba42acdbe676c957139901ac6c9a20",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "navigable/link-name",
+          "nativeLocator": "#target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/24/accesslint/failures/0"
+        },
+        {
+          "observationId": "af8487107b729df72f0e76d56b8d6a108d28666dcb263d1beecfbce6cee7d7f7",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r11",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/p[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/24/alfa/failures/0"
+        }
+      ],
+      "correlatedIssueId": "784c2138ccc1a72d60f0d1a85da0a2b844f3ddbc14374cbb15a0a3465d54f1e8",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/steps/end/",
+      "family": "act:23a2a8",
+      "familyLabel": "ACT 23a2a8",
+      "targetId": "dom:v1:e21669e848a8db8741bbadbbcaaefa716f0b4d0def62cd851f2e4cdbe78abd04:/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/img[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "521fac5198552df666cae1f205f6962ee44e131172dfd5338a633c13c069f763",
+        "72f026759d93ff68806f0ffce7d02fc16bba5925dabf492e5fc4d362ca01440e",
+        "be1218de8c70645d454aae2531e18e129e369418dea1d87d8861f2a7c28c33c2",
+        "d8df90ded8a3b6d2bec2e37ec48c94ab58f6015cfbd979f6decf2596addac703",
+        "f306eb331f485c01be2453b08b00398d87b1a08d940925e375cf7c0b1b102600"
+      ],
+      "observations": [
+        {
+          "observationId": "521fac5198552df666cae1f205f6962ee44e131172dfd5338a633c13c069f763",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "text-alternatives/img-alt",
+          "nativeLocator": "#main-content > div > div > img",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/43/accesslint/failures/1"
+        },
+        {
+          "observationId": "72f026759d93ff68806f0ffce7d02fc16bba5925dabf492e5fc4d362ca01440e",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "img_alt_valid",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/43/equalAccess/failures/8"
+        },
+        {
+          "observationId": "be1218de8c70645d454aae2531e18e129e369418dea1d87d8861f2a7c28c33c2",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": ".govuk-grid-column-two-thirds > img",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/axe/failures/1"
+        },
+        {
+          "observationId": "d8df90ded8a3b6d2bec2e37ec48c94ab58f6015cfbd979f6decf2596addac703",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/alfa/failures/5"
+        },
+        {
+          "observationId": "f306eb331f485c01be2453b08b00398d87b1a08d940925e375cf7c0b1b102600",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "MISSING_ALT",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/sa11y/failures/2"
+        }
+      ],
+      "correlatedIssueId": "fd0c16955aff258679f68a77d591acbe30b3cd371b9040efcf38579967edd075",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/steps/end/",
+      "family": "act:23a2a8",
+      "familyLabel": "ACT 23a2a8",
+      "targetId": "dom:v1:e21669e848a8db8741bbadbbcaaefa716f0b4d0def62cd851f2e4cdbe78abd04:/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/p[2]/img[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0993cf697eace567e50bb1ac5e42548a71b7a67fcaf734f2a34db3d13c50fedf",
+        "101d7bde6102c3ae3ebaaba82bda80335621854a8d0f3fa729e726616cd4ffba",
+        "25d40411c0627b089f9302b06d3e33ccafeb172ff8659f13c2346e101d24d4ef",
+        "abb25e0b01d7c46b82c481f0393067e386b718aa782ce12da7795de6025c7844",
+        "e044f1ee81b77728b445cd7437dfb8c7c0947529239f87b125cbc36bf3076c19"
+      ],
+      "observations": [
+        {
+          "observationId": "0993cf697eace567e50bb1ac5e42548a71b7a67fcaf734f2a34db3d13c50fedf",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": ".app-inline-flag",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/axe/failures/0"
+        },
+        {
+          "observationId": "101d7bde6102c3ae3ebaaba82bda80335621854a8d0f3fa729e726616cd4ffba",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "MISSING_ALT",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/p[2]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/sa11y/failures/1"
+        },
+        {
+          "observationId": "25d40411c0627b089f9302b06d3e33ccafeb172ff8659f13c2346e101d24d4ef",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/p[2]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/alfa/failures/4"
+        },
+        {
+          "observationId": "abb25e0b01d7c46b82c481f0393067e386b718aa782ce12da7795de6025c7844",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "text-alternatives/img-alt",
+          "nativeLocator": "#thank-you-count > img",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/43/accesslint/failures/0"
+        },
+        {
+          "observationId": "e044f1ee81b77728b445cd7437dfb8c7c0947529239f87b125cbc36bf3076c19",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "img_alt_valid",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/p[2]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/43/equalAccess/failures/7"
+        }
+      ],
+      "correlatedIssueId": "33e25257cfd8fde04dfa237f0efc7763977c86b614824f5949e5c536d6493439",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/steps/end/",
+      "family": "act:c487ae",
+      "familyLabel": "ACT c487ae",
+      "targetId": "dom:v1:e21669e848a8db8741bbadbbcaaefa716f0b4d0def62cd851f2e4cdbe78abd04:/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/div[2]/p[1]/a[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "436f314bfef324f35b153ec21710a7e57babe08cc4914aade7c81ca89a6f28c2",
+        "a06d57b9b960be0c3730a27c0f8bf00ee9ad1857929ec6a78b9a51b94e5f69ac",
+        "c929386acf59ba0d182258649a8ce52f347f0479890d27e07cc5d5bc3d4f28de",
+        "e5263eb3eb33e6edb39cb9ce31c4287b7d053b5ded7017d371ae72833baacbfd",
+        "f854508942758fb27d5c4fa45afa19d618b9780332ad54885d0f00ab4d67bd61"
+      ],
+      "observations": [
+        {
+          "observationId": "436f314bfef324f35b153ec21710a7e57babe08cc4914aade7c81ca89a6f28c2",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r11",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/div[2]/p[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/alfa/failures/0"
+        },
+        {
+          "observationId": "a06d57b9b960be0c3730a27c0f8bf00ee9ad1857929ec6a78b9a51b94e5f69ac",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_EMPTY_NO_LABEL",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/div[2]/p[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/sa11y/failures/0"
+        },
+        {
+          "observationId": "c929386acf59ba0d182258649a8ce52f347f0479890d27e07cc5d5bc3d4f28de",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "navigable/link-name",
+          "nativeLocator": "p > a[href=\"https://en.wikipedia.org/wiki/Canada_goose\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/accesslint/failures/3"
+        },
+        {
+          "observationId": "e5263eb3eb33e6edb39cb9ce31c4287b7d053b5ded7017d371ae72833baacbfd",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "a_text_purpose",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/div[2]/p[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/equalAccess/failures/9"
+        },
+        {
+          "observationId": "f854508942758fb27d5c4fa45afa19d618b9780332ad54885d0f00ab4d67bd61",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "link-name",
+          "nativeLocator": ".app-icon-link",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/axe/failures/2"
+        }
+      ],
+      "correlatedIssueId": "dc1054d39c8eee783ee9b2db7ff0c9111483f3e56df1d7dcb238057675357e7e",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/hedgehog/?state=initial",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:64e8ce8f0aa7593af968172dd413afdd4c8383f6f2ff6723f3c1a07843c24c55:/html[1]/body[1]/main[1]/div[1]/section[1]/button[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "43dee1e33318dfd7cb9c38fa219d7eb8a13ab75fb5e86bb546f81cb4a7d7ecdd",
+        "503a8d3b5d6ef42b4596be5bbaf87fbcf210f5f52251c737e8049f3de49d68e6",
+        "5806017b2b8075c756751cac1a29fa57d112840fd0cf326243125a00dd23d8e5",
+        "5eb8e711dc58eadcebcc57b818aa7c3f60b893b3cad3203a0fb0384eb1cad81a"
+      ],
+      "observations": [
+        {
+          "observationId": "43dee1e33318dfd7cb9c38fa219d7eb8a13ab75fb5e86bb546f81cb4a7d7ecdd",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r12",
+          "nativeLocator": "/html[1]/body[1]/main[1]/div[1]/section[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/16/alfa/failures/2"
+        },
+        {
+          "observationId": "503a8d3b5d6ef42b4596be5bbaf87fbcf210f5f52251c737e8049f3de49d68e6",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/button-name",
+          "nativeLocator": "#test-target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/16/accesslint/failures/0"
+        },
+        {
+          "observationId": "5806017b2b8075c756751cac1a29fa57d112840fd0cf326243125a00dd23d8e5",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "button-name",
+          "nativeLocator": "#test-target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/16/axe/failures/0"
+        },
+        {
+          "observationId": "5eb8e711dc58eadcebcc57b818aa7c3f60b893b3cad3203a0fb0384eb1cad81a",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "BTN_EMPTY",
+          "nativeLocator": "/html[1]/body[1]/main[1]/div[1]/section[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/16/sa11y/failures/0"
+        }
+      ],
+      "correlatedIssueId": "32339c00df79f63746df2f071884230b4a96b07c8a650994a630614bd06a3689",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/hedgehog/?state=replaced",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:c7a6396f1b865d1e4e5fb6b1c042732d5635a07b2ca84e5eeec77fa2522b9b26:/html[1]/body[1]/main[1]/div[1]/section[1]/button[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "08425d75b963ef3ce716b526b56c921b2a9efd2bfd80da2c2396cc64a3590dad",
+        "1479666071e31de41282dbc77384815f14b214c496e276bd5d41e4d06827f563",
+        "41d34d76d598860cc13e854489c72c364dc077fbdc12cf8f85d6d295f961aa75",
+        "63145809f6795107d4f9e9ae4c460b6d746b75284a5911d7750c86e2b9164753"
+      ],
+      "observations": [
+        {
+          "observationId": "08425d75b963ef3ce716b526b56c921b2a9efd2bfd80da2c2396cc64a3590dad",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "BTN_EMPTY",
+          "nativeLocator": "/html[1]/body[1]/main[1]/div[1]/section[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/37/sa11y/failures/0"
+        },
+        {
+          "observationId": "1479666071e31de41282dbc77384815f14b214c496e276bd5d41e4d06827f563",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "button-name",
+          "nativeLocator": "#test-target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/37/axe/failures/0"
+        },
+        {
+          "observationId": "41d34d76d598860cc13e854489c72c364dc077fbdc12cf8f85d6d295f961aa75",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/button-name",
+          "nativeLocator": "#test-target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/37/accesslint/failures/0"
+        },
+        {
+          "observationId": "63145809f6795107d4f9e9ae4c460b6d746b75284a5911d7750c86e2b9164753",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r12",
+          "nativeLocator": "/html[1]/body[1]/main[1]/div[1]/section[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/37/alfa/failures/2"
+        }
+      ],
+      "correlatedIssueId": "a628b98d41e4295bad92e271e35266d43bc24b108ed952616a1183cbdadc1a28",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/hedgehog/",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:64e8ce8f0aa7593af968172dd413afdd4c8383f6f2ff6723f3c1a07843c24c55:/html[1]/body[1]/main[1]/div[1]/section[1]/button[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "68fe33e96867aba56d993dea310cab96e6794e59ece67510d64057ebad8493d7",
+        "830fd5a9ef8a6983a2170b1d5ede5f89df8259fe4f5e1c31dd754baa941edc2a",
+        "bdaf710c5d506654f7cd532e587ed6fbc32e0fd76929e23918cb6519f492355e",
+        "bf5d0dcb38e78524307427aa3515131eff989ee40ad883a5514b8493b9c02194"
+      ],
+      "observations": [
+        {
+          "observationId": "68fe33e96867aba56d993dea310cab96e6794e59ece67510d64057ebad8493d7",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "button-name",
+          "nativeLocator": "#test-target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/axe/failures/0"
+        },
+        {
+          "observationId": "830fd5a9ef8a6983a2170b1d5ede5f89df8259fe4f5e1c31dd754baa941edc2a",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r12",
+          "nativeLocator": "/html[1]/body[1]/main[1]/div[1]/section[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/alfa/failures/2"
+        },
+        {
+          "observationId": "bdaf710c5d506654f7cd532e587ed6fbc32e0fd76929e23918cb6519f492355e",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "BTN_EMPTY",
+          "nativeLocator": "/html[1]/body[1]/main[1]/div[1]/section[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/sa11y/failures/0"
+        },
+        {
+          "observationId": "bf5d0dcb38e78524307427aa3515131eff989ee40ad883a5514b8493b9c02194",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/button-name",
+          "nativeLocator": "#test-target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/accesslint/failures/0"
+        }
+      ],
+      "correlatedIssueId": "6409ea2310164af488a7f4ddf5ea3e1f38febd5f0fa73998610b9b49252a8aef",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/names/field-unnamed/",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:af0453d8a42588bfa3b72837c2a319e914e12554ef528ecfec61ef4bcc0ae918:/html[1]/body[1]/main[1]/section[1]/p[1]/input[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0edf82084b040122d8498f6721cbb34756525dfaaceb58136171efb383d53419",
+        "5f9476f6047a43cf43437f8edd8a959663561161cf09b4898a9e6062779e3747",
+        "6a18a2375fa45c789e65534a0af7af2fd39de70f51503961ebfc1d148fcb5efd",
+        "fa80873e968a529df0cd40e2f47c5b9bb58fa70c6e405b7d5688ddd21c037e10"
+      ],
+      "observations": [
+        {
+          "observationId": "0edf82084b040122d8498f6721cbb34756525dfaaceb58136171efb383d53419",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/p[1]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/26/alfa/failures/6"
+        },
+        {
+          "observationId": "5f9476f6047a43cf43437f8edd8a959663561161cf09b4898a9e6062779e3747",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/form-label",
+          "nativeLocator": "#target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/26/accesslint/failures/0"
+        },
+        {
+          "observationId": "6a18a2375fa45c789e65534a0af7af2fd39de70f51503961ebfc1d148fcb5efd",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "#target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/26/axe/failures/0"
+        },
+        {
+          "observationId": "fa80873e968a529df0cd40e2f47c5b9bb58fa70c6e405b7d5688ddd21c037e10",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/p[1]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/26/equalAccess/failures/3"
+        }
+      ],
+      "correlatedIssueId": "e9cf18af7f3e0b18c1ae7f5e5a887f4350864235dc3b5ff2724089ba6ee6490b",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/wombat/?state=initial",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:9d8725732d1b725f10a2b6f81bcb7835f4727b4bff30d44ead5eb85db3793adc:/html[1]/body[1]/main[1]/div[1]/section[1]/button[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3ae7071065d59d0471d96f0171bcd400f72e9d2f4f36f95edcf879a9fded23e7",
+        "665d1b7ac9772d3c7966850eda2ed95995f3069916b2382ddaf6adbac7d65d73",
+        "6ad43b7328f89bc9475e4630d8936d3cb4c37765557bbadda603f2e1ce621ac6",
+        "95d999221f105950fd590ce5fb5a17bae1218c52fe43da17c9b7fe1742c52afc"
+      ],
+      "observations": [
+        {
+          "observationId": "3ae7071065d59d0471d96f0171bcd400f72e9d2f4f36f95edcf879a9fded23e7",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "button-name",
+          "nativeLocator": "#test-target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/axe/failures/0"
+        },
+        {
+          "observationId": "665d1b7ac9772d3c7966850eda2ed95995f3069916b2382ddaf6adbac7d65d73",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "BTN_EMPTY",
+          "nativeLocator": "/html[1]/body[1]/main[1]/div[1]/section[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/sa11y/failures/0"
+        },
+        {
+          "observationId": "6ad43b7328f89bc9475e4630d8936d3cb4c37765557bbadda603f2e1ce621ac6",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r12",
+          "nativeLocator": "/html[1]/body[1]/main[1]/div[1]/section[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/alfa/failures/2"
+        },
+        {
+          "observationId": "95d999221f105950fd590ce5fb5a17bae1218c52fe43da17c9b7fe1742c52afc",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/button-name",
+          "nativeLocator": "#test-target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/accesslint/failures/0"
+        }
+      ],
+      "correlatedIssueId": "42868a01ca7fa05cb54f65213aa7eac42462e10999b4ddee26fdceafa0726115",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/wombat/",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:9d8725732d1b725f10a2b6f81bcb7835f4727b4bff30d44ead5eb85db3793adc:/html[1]/body[1]/main[1]/div[1]/section[1]/button[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "02e77377e8247d37c78ea926b66f65cf96a6dfe744d29ce649f7c167f56ca342",
+        "4e8dcdb952b663f9704d0104e8e48c06589b417c55c0516bf83c81663b8b5548",
+        "766d4ba8653299d2b0859e945e32595ce2decb2994a19126fc173e7a63c19c55",
+        "a78e188627356a9c6d0b58f6e1dc25de088b9a9b28355f6e41a376a48cf95007"
+      ],
+      "observations": [
+        {
+          "observationId": "02e77377e8247d37c78ea926b66f65cf96a6dfe744d29ce649f7c167f56ca342",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r12",
+          "nativeLocator": "/html[1]/body[1]/main[1]/div[1]/section[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/4/alfa/failures/2"
+        },
+        {
+          "observationId": "4e8dcdb952b663f9704d0104e8e48c06589b417c55c0516bf83c81663b8b5548",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "button-name",
+          "nativeLocator": "#test-target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/4/axe/failures/0"
+        },
+        {
+          "observationId": "766d4ba8653299d2b0859e945e32595ce2decb2994a19126fc173e7a63c19c55",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/button-name",
+          "nativeLocator": "#test-target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/4/accesslint/failures/0"
+        },
+        {
+          "observationId": "a78e188627356a9c6d0b58f6e1dc25de088b9a9b28355f6e41a376a48cf95007",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "BTN_EMPTY",
+          "nativeLocator": "/html[1]/body[1]/main[1]/div[1]/section[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/4/sa11y/failures/0"
+        }
+      ],
+      "correlatedIssueId": "2084a49e8151b1aa044d6ade5191a5b917081880854d581ac0b45f0ba24507fd",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/aria/role-invalid/",
+      "family": "act:674b10",
+      "familyLabel": "ACT 674b10",
+      "targetId": "dom:v1:97a3225b3c69e993b5802364c30a1c4f64e2b2346f8aa22c5ef2e3a367eae0c8:/html[1]/body[1]/main[1]/div[1]/span[1]",
+      "engines": [
+        "accesslint",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "674b10"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "536502b83bb5ee6d4fb9987473ec1f75945aa8a3eb9ec0705cea5a126307bbf6",
+        "aee753a17ef70f82366e6fee8d4ce88940e29e7367a2592f037724dc4ad51f7f",
+        "fbf7a4ab0c2d0d7ef9eaa665d184b50846b033e2b8e9a6e2f402f1328755b188"
+      ],
+      "observations": [
+        {
+          "observationId": "536502b83bb5ee6d4fb9987473ec1f75945aa8a3eb9ec0705cea5a126307bbf6",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "aria/aria-roles",
+          "nativeLocator": "#test-target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/13/accesslint/failures/0"
+        },
+        {
+          "observationId": "aee753a17ef70f82366e6fee8d4ce88940e29e7367a2592f037724dc4ad51f7f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "aria-roles",
+          "nativeLocator": "#test-target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/13/axe/failures/0"
+        },
+        {
+          "observationId": "fbf7a4ab0c2d0d7ef9eaa665d184b50846b033e2b8e9a6e2f402f1328755b188",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "aria_role_allowed",
+          "nativeLocator": "/html[1]/body[1]/main[1]/div[1]/span[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/13/equalAccess/failures/2"
+        }
+      ],
+      "correlatedIssueId": "a0820ff18f1a25d090ef52a29074cf7aad9d81b7ba48624a4da81befe706f765",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/correlation/multiple-rules-one-target/",
+      "family": "act:674b10",
+      "familyLabel": "ACT 674b10",
+      "targetId": "dom:v1:8083378303a3d3bcaa6800bb6b17e5951fcd37e197369b7d8a4ee2f02531bdee:/html[1]/body[1]/main[1]/section[1]/button[1]",
+      "engines": [
+        "accesslint",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "674b10"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7a9652f0ac199018ce906b5e74d9e70eb0216fd06094c319b07158d4c55ccdd9",
+        "bcea8ce1f97efe0d635c6ab8a85715a5f7a86e1e8d493463c77deb5f96906a87",
+        "ef6e67670af238f08dd6299ab4b3827e647835556e6e102ba7a089ada8fbc5ad"
+      ],
+      "observations": [
+        {
+          "observationId": "7a9652f0ac199018ce906b5e74d9e70eb0216fd06094c319b07158d4c55ccdd9",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "aria_role_allowed",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/31/equalAccess/failures/2"
+        },
+        {
+          "observationId": "bcea8ce1f97efe0d635c6ab8a85715a5f7a86e1e8d493463c77deb5f96906a87",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "aria/aria-roles",
+          "nativeLocator": "#target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/31/accesslint/failures/1"
+        },
+        {
+          "observationId": "ef6e67670af238f08dd6299ab4b3827e647835556e6e102ba7a089ada8fbc5ad",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "aria-roles",
+          "nativeLocator": "#target",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/31/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "2170fe5906e47984204253e1fac42c70a234bb983c419bdfd7434b3b1b0f7007",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/steps/geese-liked/",
+      "family": "act:2779a5",
+      "familyLabel": "ACT 2779a5",
+      "targetId": "dom:v1:a662fa22ed0b9195e285df970f48348679644fc331b3c1ab87451afe004e3d70:/html[1]",
+      "engines": [
+        "accesslint",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "2779a5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "65e8be73e4a0a3fc8692e4187c642e941bcefcab990a8d0f600f1abb70d66221",
+        "a1f3f66f0390ee839b93c37786e7138f448adf37d000c8ecfba09a2ae7d699be",
+        "da0933ee8b7c9f53d813e46e89e3025d1c425398ad93f8b2b36adc8155348338"
+      ],
+      "observations": [
+        {
+          "observationId": "65e8be73e4a0a3fc8692e4187c642e941bcefcab990a8d0f600f1abb70d66221",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "page_title_exists",
+          "nativeLocator": "/html[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/42/equalAccess/failures/0"
+        },
+        {
+          "observationId": "a1f3f66f0390ee839b93c37786e7138f448adf37d000c8ecfba09a2ae7d699be",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "document-title",
+          "nativeLocator": "html",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/42/axe/failures/1"
+        },
+        {
+          "observationId": "da0933ee8b7c9f53d813e46e89e3025d1c425398ad93f8b2b36adc8155348338",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "navigable/document-title",
+          "nativeLocator": "html",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/42/accesslint/failures/1"
+        }
+      ],
+      "correlatedIssueId": "a19871ebd4be01c3db8a9258b2d8991db3257552bef1da252b686e5867adc644",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/steps/geese-liked/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:a662fa22ed0b9195e285df970f48348679644fc331b3c1ab87451afe004e3d70:/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/form[1]/div[1]/fieldset[1]/div[1]",
+      "engines": [
+        "accesslint",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2022b4211122571148e01010fd3136c3f3da8f1a8e24d2cb9d4e017762b891c3",
+        "3886be15645c419a7f1cad280f91c830ec4be94b945ac3399bf3c35df246b4f5",
+        "38be83508aae2297e11bdd09602c205d41e862679e16ad98fd54fbd278d6959c"
+      ],
+      "observations": [
+        {
+          "observationId": "2022b4211122571148e01010fd3136c3f3da8f1a8e24d2cb9d4e017762b891c3",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": "#geese-liked-hint",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/42/axe/failures/0"
+        },
+        {
+          "observationId": "3886be15645c419a7f1cad280f91c830ec4be94b945ac3399bf3c35df246b4f5",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "distinguishable/color-contrast",
+          "nativeLocator": "#geese-liked-hint",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/42/accesslint/failures/0"
+        },
+        {
+          "observationId": "38be83508aae2297e11bdd09602c205d41e862679e16ad98fd54fbd278d6959c",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/form[1]/div[1]/fieldset[1]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/42/equalAccess/failures/10"
+        }
+      ],
+      "correlatedIssueId": "19949415fcf98cdf6849fc6a06305f051a714a1ce42df33bc50ec0a7a45ed438",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/steps/end/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:e21669e848a8db8741bbadbbcaaefa716f0b4d0def62cd851f2e4cdbe78abd04:/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/p[10]",
+      "engines": [
+        "accesslint",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "68a83a3dd9fb0d7c19b400e00cbcfc0becbb7be707066e0a9c6552f3bbbbee18",
+        "ce654b9c8cd082f67a25b2dc8f8b984a20a7736e6a47bea54cacb1c6b3d662c3"
+      ],
+      "observations": [
+        {
+          "observationId": "68a83a3dd9fb0d7c19b400e00cbcfc0becbb7be707066e0a9c6552f3bbbbee18",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "distinguishable/color-contrast",
+          "nativeLocator": "#goose-whisper",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/accesslint/failures/2"
+        },
+        {
+          "observationId": "ce654b9c8cd082f67a25b2dc8f8b984a20a7736e6a47bea54cacb1c6b3d662c3",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/p[10]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/equalAccess/failures/10"
+        }
+      ],
+      "correlatedIssueId": "0ab2ff93683378208f9744a419c92345a766f691fb7a50d84dfad0baba3a5967",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    }
+  ],
+  "singles": [
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/frames/two-frames/",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:f483e9a86a41d1714683c8678a2609a4b51ce94733d7feb28091ad42afa50180:/html[1]/body[1]/main[1]/div[1]/iframe[2]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0674734e0a5daa260f6c8a2f829f9beba2cc19b6d2d4acbfcd148bb90244b457"
+      ],
+      "observations": [
+        {
+          "observationId": "0674734e0a5daa260f6c8a2f829f9beba2cc19b6d2d4acbfcd148bb90244b457",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "button-name",
+          "nativeLocator": "iframe[src$=\"second.html\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": [
+            "iframe[src$=\"second.html\"]",
+            "#target"
+          ],
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/35/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/steps/start/",
+      "family": "act:5effbb",
+      "familyLabel": "ACT 5effbb",
+      "targetId": "dom:v1:dd752c1ae42c4b418c72a82f985a869d2a6a33fa98dd6e3eb7b66e33512afea0:/html[1]/body[1]/div[1]/main[1]/div[1]/div[2]/aside[1]/nav[1]/ul[1]/li[2]/a[1]",
+      "engines": [
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "5effbb"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "16e54f901f0adc735fc724e18c4ca0c048a9ebf3c64fff63059401dfda4183e1"
+      ],
+      "observations": [
+        {
+          "observationId": "16e54f901f0adc735fc724e18c4ca0c048a9ebf3c64fff63059401dfda4183e1",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_STOPWORD",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/div[2]/aside[1]/nav[1]/ul[1]/li[2]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/sa11y/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/frames/nested-frame/",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:e9702f8e50c4aa9cf3c73176db3055f3060e5aef2530122357418f55a8018957:/html[1]/body[1]/main[1]/iframe[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7c074b6aa8fd9891b12bc0ae0f83e1a1a32ebcb6c273da774239882d9ae0e00c"
+      ],
+      "observations": [
+        {
+          "observationId": "7c074b6aa8fd9891b12bc0ae0f83e1a1a32ebcb6c273da774239882d9ae0e00c",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "button-name",
+          "nativeLocator": "iframe",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": [
+            "iframe",
+            "iframe",
+            "#target"
+          ],
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/34/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/interaction/reveal-target/",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:929be598022fbee18635114b9d5b54eeac03783e53f869dc99bd5ee097fa357d:/html[1]/body[1]/main[1]/section[1]/div[1]/button[1]",
+      "engines": [
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b3963c01a19c91e7ab44977467ed34bb63f8ac358e4817e4fbde2175e6ba5fb1"
+      ],
+      "observations": [
+        {
+          "observationId": "b3963c01a19c91e7ab44977467ed34bb63f8ac358e4817e4fbde2175e6ba5fb1",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "BTN_EMPTY",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/div[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/40/sa11y/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/resources/",
+      "family": "act:5effbb",
+      "familyLabel": "ACT 5effbb",
+      "targetId": "dom:v1:98b78e2467c5b634bbaecd2f232ba44bc60045671da638b4add7ca84bb4ace4c:/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/section[1]/p[5]/a[1]",
+      "engines": [
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "5effbb"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "e8ce4f8f31e61610394372a61c37a1cdd0a4e8718fdb1eb3c5e11ed7953b7538"
+      ],
+      "observations": [
+        {
+          "observationId": "e8ce4f8f31e61610394372a61c37a1cdd0a4e8718fdb1eb3c5e11ed7953b7538",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_STOPWORD",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/section[1]/p[5]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/sa11y/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/frames/single-frame/",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:73ca2aa52f2fb7859228ce9b9fb205e63509ed97ca0d81de81de064ef83fc157:/html[1]/body[1]/main[1]/iframe[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ebfcdd197ce80820f4d4ad080874902872bc030dde2a7f8e58500eaea894623f"
+      ],
+      "observations": [
+        {
+          "observationId": "ebfcdd197ce80820f4d4ad080874902872bc030dde2a7f8e58500eaea894623f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "button-name",
+          "nativeLocator": "iframe",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": [
+            "iframe",
+            "#target"
+          ],
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/33/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/frames/two-frames/",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:f483e9a86a41d1714683c8678a2609a4b51ce94733d7feb28091ad42afa50180:/html[1]/body[1]/main[1]/div[1]/iframe[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "fdfcd18de51411b1a0d312f8de4fe466f53d7b5c3262b276b526dd3a1835541b"
+      ],
+      "observations": [
+        {
+          "observationId": "fdfcd18de51411b1a0d312f8de4fe466f53d7b5c3262b276b526dd3a1835541b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "button-name",
+          "nativeLocator": "iframe[src$=\"first.html\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": [
+            "iframe[src$=\"first.html\"]",
+            "#target"
+          ],
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/35/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    }
+  ],
+  "related": [
+    {
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/correlation/multiple-rules-one-target/",
+      "targetId": "dom:v1:8083378303a3d3bcaa6800bb6b17e5951fcd37e197369b7d8a4ee2f02531bdee:/html[1]/body[1]/main[1]/section[1]/button[1]",
+      "families": [
+        "act:674b10",
+        "act:97a4e1"
+      ],
+      "correlatedIssueIds": [
+        "2170fe5906e47984204253e1fac42c70a234bb983c419bdfd7434b3b1b0f7007",
+        "f7993d1e069cbc8483de8dc588e28ee958c82862f18845d25af520ff30d43d6b"
+      ],
+      "note": "Distinct failure mechanisms on one target. Shown as related, never merged."
+    }
+  ],
+  "disagreements": [
+    {
+      "classification": "target-disagreement",
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/frames/two-frames/",
+      "family": "act:97a4e1",
+      "targets": [
+        {
+          "targetId": "dom:v1:f483e9a86a41d1714683c8678a2609a4b51ce94733d7feb28091ad42afa50180:/html[1]/body[1]/main[1]/div[1]/iframe[1]",
+          "observationIds": [
+            "fdfcd18de51411b1a0d312f8de4fe466f53d7b5c3262b276b526dd3a1835541b"
+          ]
+        },
+        {
+          "targetId": "dom:v1:f483e9a86a41d1714683c8678a2609a4b51ce94733d7feb28091ad42afa50180:/html[1]/body[1]/main[1]/div[1]/iframe[2]",
+          "observationIds": [
+            "0674734e0a5daa260f6c8a2f829f9beba2cc19b6d2d4acbfcd148bb90244b457"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://mgifford.github.io/record-a-goose-sighting/steps/end/",
+      "family": "act:23a2a8",
+      "targets": [
+        {
+          "targetId": "dom:v1:e21669e848a8db8741bbadbbcaaefa716f0b4d0def62cd851f2e4cdbe78abd04:/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/img[1]",
+          "observationIds": [
+            "521fac5198552df666cae1f205f6962ee44e131172dfd5338a633c13c069f763",
+            "72f026759d93ff68806f0ffce7d02fc16bba5925dabf492e5fc4d362ca01440e",
+            "be1218de8c70645d454aae2531e18e129e369418dea1d87d8861f2a7c28c33c2",
+            "d8df90ded8a3b6d2bec2e37ec48c94ab58f6015cfbd979f6decf2596addac703",
+            "f306eb331f485c01be2453b08b00398d87b1a08d940925e375cf7c0b1b102600"
+          ]
+        },
+        {
+          "targetId": "dom:v1:e21669e848a8db8741bbadbbcaaefa716f0b4d0def62cd851f2e4cdbe78abd04:/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/p[2]/img[1]",
+          "observationIds": [
+            "0993cf697eace567e50bb1ac5e42548a71b7a67fcaf734f2a34db3d13c50fedf",
+            "101d7bde6102c3ae3ebaaba82bda80335621854a8d0f3fa729e726616cd4ffba",
+            "25d40411c0627b089f9302b06d3e33ccafeb172ff8659f13c2346e101d24d4ef",
+            "abb25e0b01d7c46b82c481f0393067e386b718aa782ce12da7795de6025c7844",
+            "e044f1ee81b77728b445cd7437dfb8c7c0947529239f87b125cbc36bf3076c19"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/correlation/two-images/",
+      "family": "act:23a2a8",
+      "targets": [
+        {
+          "targetId": "dom:v1:5902db9591809f6ed9f1f3ca52802a9d437f206a602937e4aa7c9b424785f57a:/html[1]/body[1]/main[1]/section[1]/img[1]",
+          "observationIds": [
+            "11fc0a22a48346a79561a06efc23bc0787b23a6652bc76c37151b64b100fb44f",
+            "21b37677bacaa397bef90a904675f757ab5ceca88146fd517af9cb2bd94e1a8c",
+            "b4aed8300487710526d71371ace142268cad6d06e2c3bb2b40a0697b694ab8da",
+            "b72a96f3be4a0c7db7806380b41d52a3621ff63f2d2824410e6bed8500ce5f86",
+            "fd9a81c0709fe8cc52c5eebdfe26e87bdcaf4e6ac23edf758fcd2d6d02ef4ac7"
+          ]
+        },
+        {
+          "targetId": "dom:v1:5902db9591809f6ed9f1f3ca52802a9d437f206a602937e4aa7c9b424785f57a:/html[1]/body[1]/main[1]/section[1]/img[2]",
+          "observationIds": [
+            "0c42d91d74f6962ab272d42302504bc5b828ee9a3b8e38881ad6e3a05b97ba65",
+            "5777abf5d3427abc33dabf433caa0389e0da805f1727174f011de9194c02c459",
+            "5e6e11cebe7f47092a454ae8a69c57e0f2cbe7ed8aca70e43b9989f480582e10",
+            "786b8b92fa6885fb1268281e4dc193c06079b04b72611c78391242e25e03fe10",
+            "d2f29972dd94799f0b765c954db15567e6e26c84d69002be039ef1f5afe4079a"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://mgifford.github.io/record-a-goose-sighting/lab/correlation/repeated-controls/",
+      "family": "act:97a4e1",
+      "targets": [
+        {
+          "targetId": "dom:v1:b6c4c162ad9938a08c4878d15ffab7af8f2126e3fcfc103709af8c0418b8c759:/html[1]/body[1]/main[1]/section[1]/p[1]/button[1]",
+          "observationIds": [
+            "579a878dbaedf2af5ce78dbe47850de035d0e33bd06c45eb7fe358b18aee5648",
+            "8ebc4177a89f7738b6e4dd5d588f34848bec1ab2f77a9d3a00996b6d1ced69e8",
+            "98f292e0693bfc086b15a4ba85a597112c48ba3fdacc02f07b3e5c62434b1952",
+            "cb3e1c8982b12fcc4f198bbd8eab36ab1a814ebf7446e3871870ab743ff65b73",
+            "d584d9bc8efb8bda521aeaeb2a364bfe57f4734216749e128fc96be0c8ca81ba"
+          ]
+        },
+        {
+          "targetId": "dom:v1:b6c4c162ad9938a08c4878d15ffab7af8f2126e3fcfc103709af8c0418b8c759:/html[1]/body[1]/main[1]/section[1]/p[1]/button[2]",
+          "observationIds": [
+            "2a66baa018885bccceabc91c01002e86a98790c9225b38adb3e06c4e01903fd4",
+            "7583aa8e84ef32f61f347383d0f83b1f578b47e42e1b003269645f1d7fd25fa2",
+            "b148367847c5a95b6c0e344f329c3d5e6649b37d3ccfff942fd897008ccecb85",
+            "e7993d6191e58a60731350afe82bf7b1cb326d97da470dd85c0314a10b9a0dbb",
+            "fa2efd6140d6b16b7fbfa2b59185c469af212cc2c9762ddcb2e840918efaa1de"
+          ]
+        },
+        {
+          "targetId": "dom:v1:b6c4c162ad9938a08c4878d15ffab7af8f2126e3fcfc103709af8c0418b8c759:/html[1]/body[1]/main[1]/section[1]/p[1]/button[3]",
+          "observationIds": [
+            "34df3d6e626f4a545788f3428acc0544368560a819455ea56e16ab63e46f6171",
+            "5017a17525a5389752da9f9a35d2368887fed403b00e636761a71f843193fd1d",
+            "581ff112731faf3bc08a9a314a24632ac9a72c2ee4869624044f9969a752db60",
+            "b32310f8afc59c555d1379212aabec3a972149ac3bc226e7de0bc63913721885",
+            "f93bbfcd527cbc5d4877a9c0b813bdd3ff46a96cf15bc8d78a00f7a075275460"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    }
+  ],
+  "notComparable": []
+}

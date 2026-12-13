@@ -3,43 +3,6 @@
   "diffs": [
     {
       "from": {
-        "scannedAt": "2026-11-19T13:24:51.178Z",
-        "totals": {
-          "alfa": 140,
-          "axe": 6,
-          "equalAccess": 86,
-          "qualweb": 0,
-          "accesslint": 5,
-          "combined": 237,
-          "scannedAt": "2026-11-19T13:24:51.178Z",
-          "scannedCount": 10
-        }
-      },
-      "to": {
-        "scannedAt": "2026-11-22T06:57:24.882Z",
-        "totals": {
-          "alfa": 773,
-          "axe": 0,
-          "equalAccess": 316,
-          "qualweb": 0,
-          "accesslint": 24,
-          "combined": 1113,
-          "scannedAt": "2026-11-22T06:57:24.882Z",
-          "scannedCount": 49
-        }
-      },
-      "change": 876,
-      "trend": "worsening",
-      "perScanner": {
-        "alfa": 633,
-        "axe": -6,
-        "equalAccess": 230,
-        "qualweb": 0,
-        "accesslint": 19
-      }
-    },
-    {
-      "from": {
         "scannedAt": "2026-11-22T06:57:24.882Z",
         "totals": {
           "alfa": 773,
@@ -148,23 +111,47 @@
         "qualweb": 0,
         "accesslint": 0
       }
+    },
+    {
+      "from": {
+        "scannedAt": "2026-12-13T10:33:08.024Z",
+        "totals": {
+          "alfa": 1183,
+          "axe": 34,
+          "equalAccess": 435,
+          "qualweb": 0,
+          "accesslint": 21,
+          "combined": 1673,
+          "scannedAt": "2026-12-13T10:33:08.024Z",
+          "scannedCount": 50
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-13T17:51:45.677Z",
+        "totals": {
+          "alfa": 1605,
+          "axe": 34,
+          "equalAccess": 389,
+          "qualweb": 0,
+          "accesslint": 24,
+          "combined": 2052,
+          "scannedAt": "2026-12-13T17:51:45.677Z",
+          "scannedCount": 50
+        }
+      },
+      "change": 379,
+      "trend": "worsening",
+      "perScanner": {
+        "alfa": 422,
+        "axe": 0,
+        "equalAccess": -46,
+        "qualweb": 0,
+        "accesslint": 3
+      }
     }
   ],
   "latestDiff": {
     "from": {
-      "scannedAt": "2026-12-12T14:49:09.104Z",
-      "totals": {
-        "alfa": 1183,
-        "axe": 34,
-        "equalAccess": 435,
-        "qualweb": 0,
-        "accesslint": 21,
-        "combined": 1673,
-        "scannedAt": "2026-12-12T14:49:09.104Z",
-        "scannedCount": 50
-      }
-    },
-    "to": {
       "scannedAt": "2026-12-13T10:33:08.024Z",
       "totals": {
         "alfa": 1183,
@@ -177,43 +164,56 @@
         "scannedCount": 50
       }
     },
-    "change": 0,
-    "trend": "stable",
+    "to": {
+      "scannedAt": "2026-12-13T17:51:45.677Z",
+      "totals": {
+        "alfa": 1605,
+        "axe": 34,
+        "equalAccess": 389,
+        "qualweb": 0,
+        "accesslint": 24,
+        "combined": 2052,
+        "scannedAt": "2026-12-13T17:51:45.677Z",
+        "scannedCount": 50
+      }
+    },
+    "change": 379,
+    "trend": "worsening",
     "perScanner": {
-      "alfa": 0,
+      "alfa": 422,
       "axe": 0,
-      "equalAccess": 0,
+      "equalAccess": -46,
       "qualweb": 0,
-      "accesslint": 0
+      "accesslint": 3
     }
   },
-  "overallTrend": "stable",
+  "overallTrend": "worsening",
   "improvingCount": 0,
   "worseningCount": 2,
   "latestTotals": {
-    "alfa": 1183,
+    "alfa": 1605,
     "axe": 34,
-    "equalAccess": 435,
+    "equalAccess": 389,
     "qualweb": 0,
-    "accesslint": 21,
-    "combined": 1673,
-    "scannedAt": "2026-12-13T10:33:08.024Z",
+    "accesslint": 24,
+    "combined": 2052,
+    "scannedAt": "2026-12-13T17:51:45.677Z",
     "scannedCount": 50
   },
   "baselineTotals": {
-    "alfa": 140,
-    "axe": 6,
-    "equalAccess": 86,
+    "alfa": 773,
+    "axe": 0,
+    "equalAccess": 316,
     "qualweb": 0,
-    "accesslint": 5,
-    "combined": 237,
-    "scannedAt": "2026-11-19T13:24:51.178Z",
-    "scannedCount": 10
+    "accesslint": 24,
+    "combined": 1113,
+    "scannedAt": "2026-11-22T06:57:24.882Z",
+    "scannedCount": 49
   },
   "latestSystemicPatterns": [
     {
       "ruleId": "https://alfa.siteimprove.com/rules/sia-r66",
-      "pageCount": 50,
+      "pageCount": 49,
       "pages": [
         "https://mgifford.github.io/record-a-goose-sighting/",
         "https://mgifford.github.io/record-a-goose-sighting/lab/catalogue/",
@@ -277,7 +277,7 @@
     },
     {
       "ruleId": "https://alfa.siteimprove.com/rules/sia-r73",
-      "pageCount": 8,
+      "pageCount": 9,
       "pages": [
         "https://mgifford.github.io/record-a-goose-sighting/",
         "https://mgifford.github.io/record-a-goose-sighting/resources/",
@@ -286,6 +286,7 @@
         "https://mgifford.github.io/record-a-goose-sighting/steps/keyboard-practice/",
         "https://mgifford.github.io/record-a-goose-sighting/steps/answers/",
         "https://mgifford.github.io/record-a-goose-sighting/blind-spots/",
+        "https://mgifford.github.io/record-a-goose-sighting/steps/geese-liked/",
         "https://mgifford.github.io/record-a-goose-sighting/steps/end/"
       ]
     },
