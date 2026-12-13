@@ -101,6 +101,27 @@ function actionableGroups(report) {
     .filter((group) => !group.scope?.excludedOnly);
 }
 
+function advisoryPatterns(report) {
+  const patterns = new Map();
+  for (const result of report?.results ?? []) {
+    for (const warning of result?.sa11y?.warnings ?? []) {
+      const rule = String(warning?.rule ?? "").trim();
+      if (!rule) continue;
+      const entry = patterns.get(rule) ?? {
+        rule,
+        engine: "Sa11y",
+        count: 0,
+        message: warning?.message ?? null,
+        exampleUrl: result.finalUrl ?? result.submittedUrl ?? null,
+        developer: warning?.developer === true
+      };
+      entry.count += 1;
+      patterns.set(rule, entry);
+    }
+  }
+  return [...patterns.values()].sort((a, b) => b.count - a.count);
+}
+
 function metricsFor(report, actionable = actionableGroups(report)) {
   return {
     remediationOpportunities: actionable.length,
@@ -332,7 +353,8 @@ export function buildReportSummary({
       previous: previousMetrics?.advisoryFindings ?? null,
       change: previousMetrics?.advisoryFindings != null && metrics.advisoryFindings != null
         ? metrics.advisoryFindings - previousMetrics.advisoryFindings
-        : null
+        : null,
+      patterns: advisoryPatterns(report).slice(0, 3)
     },
     history,
     highlights,

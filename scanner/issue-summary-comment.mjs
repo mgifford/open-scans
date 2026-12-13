@@ -105,9 +105,11 @@ function changeBullets(summary) {
     bullets.push(`Comparison not available: ${comparison.limitations.join("; ")}.`);
   }
   if (summary.advisories?.change) {
+    const largest = summary.advisories.patterns?.[0];
     bullets.push(
       `Editorial/advisory findings ${summary.advisories.change > 0 ? "increased" : "decreased"} ` +
-      `from ${n(summary.advisories.previous)} to ${n(summary.advisories.current)}; these are not WCAG failures.`
+      `from ${n(summary.advisories.previous)} to ${n(summary.advisories.current)}; these are not WCAG failures.` +
+      (largest ? ` Largest pattern: ${n(largest.count)} × ${largest.rule}.` : "")
     );
   }
   for (const note of summary.operationalNotes ?? []) bullets.push(note);
@@ -116,10 +118,17 @@ function changeBullets(summary) {
 
 function priorityBullets(summary) {
   const priorities = summary.highlights ?? [];
-  return priorities
+  const messages = priorities
     .filter((item) => item.category === "priority")
     .slice(0, 3)
     .map((item) => item.message);
+  const advisory = summary.advisories?.patterns?.[0];
+  if (advisory?.count) {
+    messages.push(
+      `Editorial advisory: ${n(advisory.count)} × ${advisory.rule} warrant review; this is not a WCAG failure.`
+    );
+  }
+  return messages;
 }
 
 function linksLine(summary) {

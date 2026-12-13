@@ -133,6 +133,30 @@ test("baseline and improving audit comments are concise and include report links
   assert.match(improvedBody, /No individual finding changes/);
 });
 
+test("repeated advisory warnings are grouped by native rule", () => {
+  const withWarnings = report({
+    results: [
+      {
+        submittedUrl: "https://example.com/",
+        finalUrl: "https://example.com/",
+        sa11y: {
+          warnings: [
+            { rule: "LINK_IDENTICAL_NAME", message: "Identical link name" },
+            { rule: "LINK_IDENTICAL_NAME", message: "Identical link name" },
+            { rule: "EMBED_GENERAL", message: "Embed" }
+          ]
+        }
+      }
+    ]
+  });
+  const summary = buildReportSummary({ report: withWarnings, htmlUrl: "H", markdownUrl: "M" });
+  assert.equal(summary.advisories.patterns[0].rule, "LINK_IDENTICAL_NAME");
+  assert.equal(summary.advisories.patterns[0].count, 2);
+  const body = renderScanSummaryComment({ summary, scanTitle: "Example" });
+  assert.match(body, /Editorial advisory: 2 × LINK_IDENTICAL_NAME/);
+  assert.match(body, /not a WCAG failure/);
+});
+
 test("advisory changes are reported without becoming WCAG failure counts", () => {
   const previous = report({ sa11yTotals: { warnings: 80 } });
   const current = report({ sa11yTotals: { warnings: 96 } });
