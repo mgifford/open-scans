@@ -86,6 +86,12 @@ function trendTable(summary, timeZone) {
 function changeBullets(summary) {
   const bullets = [];
   const comparison = summary.comparison ?? {};
+  for (const change of comparison.engineVersionChanges ?? []) {
+    bullets.push(
+      `Engine update: ${change.name} ${change.from.join(", ")} → ${change.to.join(", ")}. ` +
+      `${change.name} findings are excluded from the comparison.`
+    );
+  }
   if (comparison.status === "baseline") {
     bullets.push("This is the first comparable baseline; findings are not described as newly introduced.");
   } else if (comparison.status === "comparable") {

@@ -190,11 +190,27 @@ function compareFindings(current, previous, currentAudit = null) {
   if (!previous) return { status: "baseline", limitations: [] };
 
   const limitations = [];
+  const engineVersionChanges = [];
+  for (const engine of SUPPORTED_ENGINES) {
+    const currentVersion = versionFor(current, currentAudit, engine);
+    const previousVersion = versionFor(previous, null, engine);
+    if (currentVersion.length > 0 && previousVersion.length > 0 &&
+      currentVersion.join(",") !== previousVersion.join(",")) {
+      engineVersionChanges.push({
+        engine,
+        name: ENGINE_LABELS[engine] ?? engine,
+        from: previousVersion,
+        to: currentVersion
+      });
+    }
+  }
+
   for (const key of ["browser", "colorScheme"]) {
     if ((current?.scanContext?.[key] ?? null) !== (previous?.scanContext?.[key] ?? null)) {
       return {
         status: "not-comparable",
         limitations: [`${key} configuration changed; no comparable subset`],
+        engineVersionChanges,
         newlyDetected: undefined,
         noLongerDetected: undefined,
         persistent: undefined
@@ -207,6 +223,7 @@ function compareFindings(current, previous, currentAudit = null) {
     return {
       status: "not-comparable",
       limitations: ["Viewport configuration changed; no comparable subset"],
+      engineVersionChanges,
       newlyDetected: undefined,
       noLongerDetected: undefined,
       persistent: undefined
@@ -218,6 +235,7 @@ function compareFindings(current, previous, currentAudit = null) {
     return {
       status: "not-comparable",
       limitations: [`Finding fingerprint version changed (${previousConfig.fingerprintVersion} to ${FINDING_FINGERPRINT_VERSION})`],
+      engineVersionChanges,
       newlyDetected: undefined,
       noLongerDetected: undefined,
       persistent: undefined
@@ -228,6 +246,7 @@ function compareFindings(current, previous, currentAudit = null) {
     return {
       status: "not-comparable",
       limitations: [`Remediation grouping version changed (${previousConfig.remediationGroupingVersion} to ${REMEDIATION_GROUPING_VERSION})`],
+      engineVersionChanges,
       newlyDetected: undefined,
       noLongerDetected: undefined,
       persistent: undefined
@@ -257,9 +276,6 @@ function compareFindings(current, previous, currentAudit = null) {
     const previousVersion = versionFor(previous, null, engine);
     if (currentVersion.length > 0 && previousVersion.length > 0 &&
       currentVersion.join(",") !== previousVersion.join(",")) {
-      limitations.push(
-        `${ENGINE_LABELS[engine] ?? engine} version changed (${previousVersion.join(", ")} to ${currentVersion.join(", ")})`
-      );
       continue;
     }
     if (currentVersion.length === 0 || previousVersion.length === 0) {
@@ -281,6 +297,7 @@ function compareFindings(current, previous, currentAudit = null) {
     return {
       status: "not-comparable",
       limitations: limitations.length ? limitations : ["No engine was executed in both assessments"],
+      engineVersionChanges,
       newlyDetected: undefined,
       noLongerDetected: undefined,
       persistent: undefined
@@ -288,8 +305,9 @@ function compareFindings(current, previous, currentAudit = null) {
   }
 
   return {
-    status: limitations.length ? "partially-comparable" : "comparable",
+    status: (limitations.length || engineVersionChanges.length) ? "partially-comparable" : "comparable",
     limitations,
+    engineVersionChanges,
     comparableEngines,
     newlyDetected,
     noLongerDetected,

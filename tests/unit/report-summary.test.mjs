@@ -94,7 +94,13 @@ test("an engine upgrade excludes that engine but keeps unchanged axe comparison"
   assert.ok(!summary.comparison.comparableEngines.includes("alfa"));
   assert.equal(summary.comparison.persistent, 1);
   assert.equal(summary.comparison.newlyDetected, 0);
-  assert.match(summary.comparison.limitations.join(" "), /ALFA version changed/);
+  assert.equal(summary.comparison.engineVersionChanges[0].engine, "alfa");
+  assert.deepEqual(summary.comparison.engineVersionChanges[0].from, ["0.84.2"]);
+  assert.deepEqual(summary.comparison.engineVersionChanges[0].to, ["0.85.0"]);
+
+  const body = renderAuditSummaryComment({ summary, audit: { scheduledFor: "2026-12-13T05:00:00.000Z", timeZone: "America/Toronto" } });
+  assert.match(body, /Engine update: ALFA 0\.84\.2 → 0\.85\.0/);
+  assert.match(body, /ALFA findings are excluded from the comparison/);
 });
 
 test("a changed fingerprint or grouping version blocks comparison", () => {
@@ -198,6 +204,22 @@ test("advisory changes are reported without becoming WCAG failure counts", () =>
   const body = renderAuditSummaryComment({ summary, audit: { scheduledFor: "2026-12-13T05:00:00.000Z", timeZone: "America/Toronto" } });
   assert.match(summary.advisories.change.toString(), /^16$/);
   assert.match(body, /Editorial\/advisory findings increased from 80 to 96; these are not WCAG failures/);
+});
+
+test("engine updates are noted even when another configuration change blocks comparison", () => {
+  const previous = report({
+    engineVersions: { axe: "4.14.0", alfa: "0.84.2", equalAccess: "4.0.30", accesslint: "0.17.0", sa11y: "5.1.0" },
+    scanContext: { browser: "chromium", viewport: { width: 1280, height: 800 }, colorScheme: "both" }
+  });
+  const current = report({
+    engineVersions: { axe: "4.15.0", alfa: "0.84.2", equalAccess: "4.0.30", accesslint: "0.17.0", sa11y: "5.1.0" },
+    scanContext: { browser: "webkit", viewport: { width: 1280, height: 800 }, colorScheme: "both" }
+  });
+  const summary = buildReportSummary({ report: current, previousReport: previous });
+  assert.equal(summary.comparison.status, "not-comparable");
+  assert.equal(summary.comparison.engineVersionChanges[0].engine, "axe");
+  const body = renderAuditSummaryComment({ summary, audit: { scheduledFor: "2026-12-13T05:00:00.000Z", timeZone: "America/Toronto" } });
+  assert.match(body, /Engine update: axe 4\.14\.0 → 4\.15\.0/);
 });
 
 test("manual audits are not labelled weekly and advisory deltas require a valid comparison", () => {
