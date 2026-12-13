@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { generateInteractiveHtml, getPriorityTableUniqueTotal } from "../../scanner/interactive-report.mjs";
+import { generateInteractiveHtml, getPriorityTableUniqueTotal, getSiteUrl } from "../../scanner/interactive-report.mjs";
 
 /** Minimal summary fixture for testing the HTML report */
 function makeSummary(overrides = {}) {
@@ -59,6 +59,22 @@ function makeSummary(overrides = {}) {
     ...overrides,
   };
 }
+
+test("the report site URL keeps a scoped crawl path", () => {
+  const project = getSiteUrl([
+    { submittedUrl: "https://mgifford.github.io/record-a-goose-sighting/" },
+    { submittedUrl: "https://mgifford.github.io/record-a-goose-sighting/defects/" },
+    { submittedUrl: "https://mgifford.github.io/record-a-goose-sighting/lab/" }
+  ]);
+  assert.equal(project, "https://mgifford.github.io/record-a-goose-sighting/");
+
+  assert.equal(getSiteUrl([
+    { submittedUrl: "https://example.com/" },
+    { submittedUrl: "https://example.com/about/" }
+  ]), "https://example.com/");
+  assert.equal(getSiteUrl([{ submittedUrl: "https://example.com/report.html" }]), "https://example.com/");
+  assert.equal(getSiteUrl([]), null);
+});
 
 test("generateInteractiveHtml produces a valid HTML document", () => {
   const html = generateInteractiveHtml(makeSummary());

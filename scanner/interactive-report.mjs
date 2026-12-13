@@ -470,15 +470,39 @@ function classifyReliability(results) {
   return { challenge, error, nonHtml, excluded };
 }
 
-function getSiteOrigin(results) {
-  const first = (results ?? []).find((result) => result?.submittedUrl || result?.finalUrl);
-  const raw = first?.submittedUrl || first?.finalUrl;
-  if (!raw) return null;
+export function getSiteUrl(results) {
+  const rawUrls = (results ?? [])
+    .map((result) => result?.submittedUrl || result?.finalUrl)
+    .filter(Boolean);
+  if (rawUrls.length === 0) return null;
+
+  let parsed;
   try {
-    return `${new URL(raw).origin}/`;
+    parsed = rawUrls.map((raw) => new URL(raw));
   } catch {
-    return raw;
+    return rawUrls[0];
   }
+
+  // A crawl scoped to a project path should show that path, not just the
+  // origin. Use the common path prefix across the scanned pages; a site-wide
+  // scan (root plus other paths) still resolves to the origin.
+  const origin = parsed[0].origin;
+  const sameOrigin = parsed.filter((url) => url.origin === origin);
+  if (sameOrigin.length === 0) return `${origin}/`;
+  let prefix = sameOrigin[0].pathname.split("/").filter(Boolean);
+  for (const url of sameOrigin.slice(1)) {
+    const segments = url.pathname.split("/").filter(Boolean);
+    let shared = 0;
+    while (shared < prefix.length && shared < segments.length && prefix[shared] === segments[shared]) {
+      shared += 1;
+    }
+    prefix = prefix.slice(0, shared);
+    if (prefix.length === 0) break;
+  }
+  if (prefix.length > 0 && prefix[prefix.length - 1].includes(".")) {
+    prefix.pop();
+  }
+  return prefix.length === 0 ? `${origin}/` : `${origin}/${prefix.join("/")}/`;
 }
 
 const MANUAL_PRIORITY_CATEGORIES = Object.freeze([
@@ -675,7 +699,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
   const skippedTimeout = summary.skippedDueToTimeout ?? 0;
   const skippedPageCap = summary.skippedDueToPageCap ?? 0;
   const skippedAborted = summary.skippedDueToErrAborted ?? 0;
-  const siteUrl = getSiteOrigin(resultList);
+  const siteUrl = getSiteUrl(resultList);
   const target = summary.assessmentCoverage?.conformanceTarget;
   const targetLabel = target?.wcagVersion && target?.level
     ? `WCAG ${target.wcagVersion} ${target.level} target`
