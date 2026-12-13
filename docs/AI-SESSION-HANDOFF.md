@@ -1,8 +1,10 @@
 # AI session handoff and learnings
 
-**Last updated:** 2026-12-11
-**Current checkpoint:** `6cd130e5` on `main` (conforming-control integration,
-PR #491). Merged in this workstream: #485, #487, #488, #489, #490 and #491.
+**Last updated:** 2026-12-13
+**Current checkpoint:** `8d1d023a` on `main` — reporting consolidation
+(#507–#514). The scan workflow also commits checkpoint artifacts to `main`, so
+this names the last handoff-relevant merge, not necessarily the current head.
+**Previous checkpoint:** `6cd130e5` (conforming-control integration, PR #491).
 The scan workflow also commits checkpoint artifacts to `main`, so this names
 the last handoff-relevant merge, not the current head.
 Stale local branches from the merged workstream have been removed.
@@ -29,6 +31,36 @@ schemas or tests. Process lessons from this workstream are in
 [LESSONS-LEARNED-2026-12-11.md](LESSONS-LEARNED-2026-12-11.md).
 
 ---
+
+## 2026-12-13 reporting consolidation
+
+Merged #507–#514:
+
+- Shared report summary and comment renderers (`scanner/report-summary.mjs`,
+  `scanner/issue-summary-comment.mjs`, `scanner/finding-keys.mjs`).
+- Historical comparison now uses prior-report fingerprints, per-engine
+  comparable subsets, and fingerprint/grouping version guards.
+- Real engine versions are collected (including Equal Access and AccessLint);
+  mixed versions across checkpoint recovery are retained as
+  `engineVersionsObserved`.
+- SCAN and AUDIT comments share metrics/trends and only HTML + GitHub Markdown
+  report links; audit comments deduplicate by marker.
+- `report.json` carries `reportSummary`; HTML/Markdown use canonical engine
+  versions and advisory counts, and HTML/Markdown gained grouped advisory
+  sections.
+- AccessLint remains MIT-licensed and supported.
+
+**Verified:** live #401 audit finished 50/50 with real engine versions and the
+new comment format; `npm test` on `main` 2026-12-13: **1539 pass, 1 skip,
+0 fail**; Playwright Chromium validation of the #401 report with the canonical
+summary passed (no axe violations light/dark, 320px reflow, no-JS, print,
+forced colours; `color-contrast` incomplete, not a pass).
+
+**Unverified / follow-ups:** broader HTML/Markdown section reordering and
+disclosure tuning; a reusable before/after fixture carrying `reportSummary`;
+cross-browser/screen-reader validation; historical comment/report migration
+(not rewritten by design). The recurring `SATURDAY:` issue #401 remains open and
+should stay open for future occurrences.
 
 ### Open follow-ups
 

@@ -538,6 +538,19 @@ remain responsible for review, cross-browser/AT verification and acceptance.
 AI assistance implemented the mapping and definitions; maintainers remain
 responsible for review of the public-health wording and the mapping choices.
 
+### December 2026: consolidated issue reporting and report summary
+
+DeepSeek Harness (`deepseek-flash`) assisted with a multi-PR reporting
+consolidation: a shared report summary model, fingerprint-based historical
+comparison, real and mixed engine-version capture, concise SCAN/AUDIT issue
+comments with trends, canonical report artifacts, grouped editorial advisories,
+and the supporting tests, fixtures and documentation.
+
+Verification was recorded in the pull requests and in `npm test` on
+`main` (1539 pass, 1 skip, 0 fail on 2026-12-13), plus a Chromium Playwright
+validation of the #401 report. The work did not establish WCAG conformance, and
+screen-reader/cross-browser verification was not performed.
+
 ## Accountability and verification
 
 AI-generated content must be treated as proposed work rather than authoritative evidence.
