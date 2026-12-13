@@ -104,7 +104,9 @@ function changeBullets(summary) {
   } else if (comparison.limitations?.length) {
     bullets.push(`Comparison not available: ${comparison.limitations.join("; ")}.`);
   }
-  if (summary.advisories?.change) {
+  if (summary.advisories?.change &&
+    summary.comparison?.status !== "not-comparable" &&
+    summary.comparison?.status !== "baseline") {
     const largest = summary.advisories.patterns?.[0];
     bullets.push(
       `Editorial/advisory findings ${summary.advisories.change > 0 ? "increased" : "decreased"} ` +
@@ -146,7 +148,8 @@ export function renderAuditSummaryComment({
 }) {
   const lines = [];
   if (marker) lines.push(marker);
-  lines.push(`### Weekly accessibility audit | ${shortDate(summary.scheduledPeriod ?? audit?.scheduledFor, timeZone)}`);
+  const auditLabel = audit?.trigger === "manual" ? "Accessibility audit" : "Weekly accessibility audit";
+  lines.push(`### ${auditLabel} | ${shortDate(summary.scheduledPeriod ?? audit?.scheduledFor, timeZone)}`);
   lines.push("");
   lines.push(`**Status:** ${comparisonStatus(summary)}`);
   const sentence = statusSentence(summary);
@@ -211,6 +214,13 @@ export function renderScanSummaryComment({
   lines.push(`| Reported occurrences | ${n(summary.metrics.reportedOccurrences)} |`);
   lines.push(`| Semantic findings | ${n(summary.metrics.semanticFindings)} |`);
   lines.push(`| Reflow risks | ${n(summary.metrics.reflowRisks)} |`);
+  const trend = summary.comparison?.status === "partially-comparable" || summary.comparison?.status === "not-comparable"
+    ? []
+    : trendTable(summary, timeZone);
+  if (trend.length) {
+    lines.push("");
+    lines.push(...trend);
+  }
   const priorities = priorityBullets(summary);
   if (priorities.length) {
     lines.push("");

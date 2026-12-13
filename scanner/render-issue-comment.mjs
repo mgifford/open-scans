@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 
-import { buildReportSummary } from "./report-summary.mjs";
+import { buildReportSummary, loadScanHistory } from "./report-summary.mjs";
 import { renderScanSummaryComment, renderAuditSummaryComment } from "./issue-summary-comment.mjs";
 
 function parseArgs(argv) {
@@ -40,8 +40,20 @@ if (!report) {
   process.exit(1);
 }
 
-const previousReport = readJson(args["previous-report"]);
-const historyReports = previousReport ? [{ report: previousReport, period: previousReport.scannedAt }] : [];
+let previousReport = readJson(args["previous-report"]);
+let historyReports = previousReport ? [{ report: previousReport, period: previousReport.scannedAt }] : [];
+if (args.type !== "audit" && report.issueNumber) {
+  const history = loadScanHistory({
+    issueNumber: report.issueNumber,
+    excludeReportPath: args.report,
+    before: report.scannedAt ?? null,
+    limit: 4
+  });
+  if (history.length > 0) {
+    historyReports = history;
+    previousReport = previousReport ?? history[history.length - 1].report;
+  }
+}
 const summary = buildReportSummary({
   report,
   previousReport,

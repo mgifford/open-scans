@@ -166,6 +166,19 @@ test("advisory changes are reported without becoming WCAG failure counts", () =>
   assert.match(body, /Editorial\/advisory findings increased from 80 to 96; these are not WCAG failures/);
 });
 
+test("manual audits are not labelled weekly and advisory deltas require a valid comparison", () => {
+  const previous = report({ scanContext: { browser: "chromium", viewport: { width: 1280, height: 800 }, colorScheme: "both" }, sa11yTotals: { warnings: 80 } });
+  const current = report({ scanContext: { browser: "webkit", viewport: { width: 1280, height: 800 }, colorScheme: "both" }, sa11yTotals: { warnings: 96 } });
+  const summary = buildReportSummary({ report: current, previousReport: previous });
+  const body = renderAuditSummaryComment({
+    summary,
+    audit: { trigger: "manual", scheduledFor: "2026-12-13T17:14:44.852Z", timeZone: "America/Toronto" }
+  });
+  assert.match(body, /### Accessibility audit \|/);
+  assert.doesNotMatch(body, /Weekly accessibility audit/);
+  assert.doesNotMatch(body, /advisory findings increased/);
+});
+
 test("incomplete assessments cannot claim improvement", () => {
   const previous = report({ results: [result("a")] });
   const current = report({
@@ -178,6 +191,24 @@ test("incomplete assessments cannot claim improvement", () => {
   assert.match(body, /Status:\*\* Incomplete/);
   assert.match(body, /skipped at the time limit/);
   assert.doesNotMatch(body, /Status:\*\* Improving/);
+});
+
+test("scan comments show a multi-period trend when comparison is comparable", () => {
+  const older = report({ scannedAt: "2026-12-01T00:00:00.000Z", results: [result("a")] });
+  const previous = report({ scannedAt: "2026-12-08T00:00:00.000Z", results: [result("a")] });
+  const summary = buildReportSummary({
+    report: report({ results: [result("a")] }),
+    previousReport: previous,
+    historyReports: [
+      { report: older, period: older.scannedAt },
+      { report: previous, period: previous.scannedAt }
+    ],
+    htmlUrl: "H",
+    markdownUrl: "M"
+  });
+  const body = renderScanSummaryComment({ summary, scanTitle: "Example", scannedAt: "2026-12-13T10:33:08.024Z" });
+  assert.match(body, /\| Trend \|/);
+  assert.match(body, /Remediation opportunities/);
 });
 
 test("scan comments prioritize current findings and use only HTML/Markdown links", () => {

@@ -9,6 +9,7 @@
  */
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { resolve } from "node:path";
 
 import { buildRemediationGroups } from "./remediation-priority.mjs";
 import { OBSERVATION_ENGINES, ENGINE_LABELS } from "./observations.mjs";
@@ -414,4 +415,48 @@ export function loadAuditHistory({
       }
     })
     .filter(Boolean);
+}
+
+/**
+ * Previous completed reports for a SCAN issue, oldest first. Unlike scheduled
+ * audits there is no manifest history, so this reads the report artifacts and
+ * excludes partial/interrupted scans.
+ */
+export function loadScanHistory({
+  issueNumber,
+  reportsRoot = "reports",
+  excludeReportPath = null,
+  before = null,
+  limit = 4
+} = {}) {
+  const issueDir = `${reportsRoot}/issues/issue-${issueNumber}`;
+  const excluded = excludeReportPath ? resolve(excludeReportPath) : null;
+  let entries = [];
+  try {
+    entries = readdirSync(issueDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => `${issueDir}/${entry.name}/report.json`)
+      .filter((path) => existsSync(path))
+      .filter((path) => !excluded || resolve(path) !== excluded)
+      .map((path) => {
+        try {
+          const report = JSON.parse(readFileSync(path, "utf8"));
+          const complete = !report.interrupted &&
+            Number(report.skippedDueToTimeout ?? 0) === 0 &&
+            Number(report.skippedDueToPageCap ?? 0) === 0;
+          return complete ? { period: report.scannedAt ?? null, path, report } : null;
+        } catch {
+          return null;
+        }
+      })
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+  const cutoff = before ? String(before) : null;
+  return entries
+    .filter((entry) => entry.period)
+    .filter((entry) => !cutoff || String(entry.period) < cutoff)
+    .sort((a, b) => String(a.period).localeCompare(String(b.period)))
+    .slice(-Math.max(0, limit));
 }
