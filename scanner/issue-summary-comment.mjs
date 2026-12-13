@@ -40,6 +40,7 @@ export function comparisonStatus(summary) {
   if (!summary.coverage?.complete) return "Incomplete";
   const comparison = summary.comparison ?? {};
   if (comparison.status === "baseline") return "Baseline assessment";
+  if (comparison.status === "not-comparable") return "Not comparable";
   if (comparison.status !== "comparable") return "Partially comparable";
   if (comparison.newlyDetected > 0 && comparison.noLongerDetected > 0) return "Mixed change";
   if (comparison.newlyDetected > 0) return "Deteriorating";
@@ -93,8 +94,15 @@ function changeBullets(summary) {
     if (comparison.newlyDetected === 0 && comparison.noLongerDetected === 0) {
       bullets.push("No individual finding changes were detected in the comparable scope.");
     }
+  } else if (comparison.status === "partially-comparable") {
+    const newCount = comparison.newlyDetected ?? 0;
+    const goneCount = comparison.noLongerDetected ?? 0;
+    if (newCount || goneCount) {
+      bullets.push(`Within comparable engines: ${n(newCount)} newly detected, ${n(goneCount)} no longer detected.`);
+    }
+    if (comparison.limitations?.length) bullets.push(`Comparison limited: ${comparison.limitations.join("; ")}.`);
   } else if (comparison.limitations?.length) {
-    bullets.push(`Comparison limited: ${comparison.limitations.join("; ")}.`);
+    bullets.push(`Comparison not available: ${comparison.limitations.join("; ")}.`);
   }
   for (const note of summary.operationalNotes ?? []) bullets.push(note);
   return bullets;
@@ -131,7 +139,9 @@ export function renderAuditSummaryComment({
     lines.push("");
     lines.push(sentence);
   }
-  const trend = trendTable(summary, timeZone);
+  const trend = summary.comparison?.status === "partial" || summary.comparison?.status === "partially-comparable" || summary.comparison?.status === "not-comparable"
+    ? []
+    : trendTable(summary, timeZone);
   if (trend.length) {
     lines.push("");
     lines.push(...trend);

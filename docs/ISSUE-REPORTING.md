@@ -103,8 +103,10 @@ count and get no permanent table row.
 
 - Only completed, non-manual scheduled audits are used for the weekly history.
   Manual scans do not reset or populate the weekly trend.
-- Comparison is all-or-nothing for the whole assessment when configuration
-  changes; compatible engine subsets are not yet calculated.
+- Comparison is per engine, so an unchanged engine can still be compared after
+  another engine upgrades. Browser, viewport or colour-scheme changes make the
+  whole assessment not comparable; rule-set changes are not yet tracked.
+- Unknown engine versions allow comparison but are recorded as a limitation.
 - SCAN comments compare with the previous report for the issue, but do not
   build a four-period trend.
 - Existing published comments and reports are not rewritten.

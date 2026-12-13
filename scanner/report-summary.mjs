@@ -11,7 +11,6 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 
 import { buildRemediationGroups } from "./remediation-priority.mjs";
-import { collectFindingFingerprints } from "./finding-keys.mjs";
 import { OBSERVATION_ENGINES, ENGINE_LABELS } from "./observations.mjs";
 
 export const REPORT_SUMMARY_SCHEMA = "open-scans-report-summary/1";
@@ -115,45 +114,126 @@ function metricsFor(report, actionable = actionableGroups(report)) {
   };
 }
 
-function comparability(current, previous) {
+function engineVersionsFor(report, audit) {
+  return { ...(report?.engineVersions ?? {}), ...(audit?.engineVersions ?? {}) };
+}
+
+function versionFor(report, audit, engine) {
+  const value = engineVersionsFor(report, audit)[engine];
+  return value && !/^(unknown|n\/a|null|undefined)$/i.test(String(value)) ? String(value) : null;
+}
+
+function findingsByEngine(report) {
+  const map = new Map();
+  for (const engine of SUPPORTED_ENGINES) {
+    const keys = new Set();
+    for (const result of report?.results ?? []) {
+      for (const failure of result?.[engine]?.failures ?? []) {
+        if (failure?.fingerprint) keys.add(failure.fingerprint);
+      }
+    }
+    map.set(engine, keys);
+  }
+  return map;
+}
+
+function executionStatus(report) {
+  const execution = executionMap(report);
+  const map = new Map();
+  for (const engine of SUPPORTED_ENGINES) {
+    const run = execution[engine];
+    map.set(engine, Boolean(run?.status === "executed" || Number(run?.executedRuns ?? 0) > 0 || hasTotals(report, engine)));
+  }
+  return map;
+}
+
+/**
+ * Compare only the engine subsets that share the same assessment conditions.
+ * An ALFA upgrade excludes ALFA, not the unchanged axe results.
+ */
+function compareFindings(current, previous, currentAudit = null) {
   if (!previous) return { status: "baseline", limitations: [] };
+
   const limitations = [];
-  const currentEngines = requestedEngines(current).join(",");
-  const previousEngines = requestedEngines(previous).join(",");
-  if (currentEngines !== previousEngines) limitations.push("Engine set changed");
   for (const key of ["browser", "colorScheme"]) {
     if ((current?.scanContext?.[key] ?? null) !== (previous?.scanContext?.[key] ?? null)) {
-      limitations.push(`${key} configuration changed`);
+      return {
+        status: "not-comparable",
+        limitations: [`${key} configuration changed; no comparable subset`],
+        newlyDetected: undefined,
+        noLongerDetected: undefined,
+        persistent: undefined
+      };
     }
   }
   const currentViewport = current?.scanContext?.viewport;
   const previousViewport = previous?.scanContext?.viewport;
   if (currentViewport?.width !== previousViewport?.width || currentViewport?.height !== previousViewport?.height) {
-    limitations.push("Viewport configuration changed");
-  }
-  return { status: limitations.length ? "partially-comparable" : "comparable", limitations };
-}
-
-function compareFindings(current, previous) {
-  if (!previous) return { status: "baseline", limitations: [] };
-  const comparabilityResult = comparability(current, previous);
-  if (comparabilityResult.status !== "comparable") {
     return {
-      ...comparabilityResult,
+      status: "not-comparable",
+      limitations: ["Viewport configuration changed; no comparable subset"],
       newlyDetected: undefined,
       noLongerDetected: undefined,
       persistent: undefined
     };
   }
-  const currentKeys = collectFindingFingerprints(current?.results ?? []);
-  const previousKeys = collectFindingFingerprints(previous?.results ?? []);
+
+  const currentSet = requestedEngines(current).join(",");
+  const previousSet = requestedEngines(previous).join(",");
+  if (currentSet !== previousSet) {
+    limitations.push(`Engine set changed (${previousSet || "none"} to ${currentSet || "none"})`);
+  }
+
+  const currentExecuted = executionStatus(current);
+  const previousExecuted = executionStatus(previous);
+  const currentFindings = findingsByEngine(current);
+  const previousFindings = findingsByEngine(previous);
+  const comparableEngines = [];
+  let newlyDetected = 0;
+  let noLongerDetected = 0;
   let persistent = 0;
-  for (const key of currentKeys) if (previousKeys.has(key)) persistent += 1;
+
+  for (const engine of SUPPORTED_ENGINES) {
+    if (!currentExecuted.get(engine) || !previousExecuted.get(engine)) {
+      continue;
+    }
+    const currentVersion = versionFor(current, currentAudit, engine);
+    const previousVersion = versionFor(previous, null, engine);
+    if (currentVersion && previousVersion && currentVersion !== previousVersion) {
+      limitations.push(`${ENGINE_LABELS[engine] ?? engine} version changed (${previousVersion} to ${currentVersion})`);
+      continue;
+    }
+    if (!currentVersion || !previousVersion) {
+      limitations.push(`${ENGINE_LABELS[engine] ?? engine} version metadata is incomplete`);
+    }
+    comparableEngines.push(engine);
+    const currentKeys = currentFindings.get(engine) ?? new Set();
+    const previousKeys = previousFindings.get(engine) ?? new Set();
+    for (const key of currentKeys) {
+      if (previousKeys.has(key)) persistent += 1;
+      else newlyDetected += 1;
+    }
+    for (const key of previousKeys) {
+      if (!currentKeys.has(key)) noLongerDetected += 1;
+    }
+  }
+
+  if (comparableEngines.length === 0) {
+    return {
+      status: "not-comparable",
+      limitations: limitations.length ? limitations : ["No engine was executed in both assessments"],
+      newlyDetected: undefined,
+      noLongerDetected: undefined,
+      persistent: undefined
+    };
+  }
+
   return {
-    status: "comparable",
-    limitations: [],
-    newlyDetected: [...currentKeys].filter((key) => !previousKeys.has(key)).length,
-    noLongerDetected: [...previousKeys].filter((key) => !currentKeys.has(key)).length,
+    status: limitations.length ? "partially-comparable" : "comparable",
+    limitations,
+    comparableEngines,
+    newlyDetected,
+    noLongerDetected,
     persistent
   };
 }
@@ -186,7 +266,7 @@ export function buildReportSummary({
 }) {
   const actionable = actionableGroups(report);
   const metrics = metricsFor(report, actionable);
-  const comparison = compareFindings(report, previousReport);
+  const comparison = compareFindings(report, previousReport, audit);
   const engines = engineInventory(report, audit);
   const history = historyReports
     .map((entry) => historyEntry(entry.report ?? entry, entry.period ?? entry.report?.scannedAt))

@@ -70,8 +70,31 @@ test("changed engine configuration limits comparison", () => {
   const current = report({ engines: ["all"] });
   const summary = buildReportSummary({ report: current, previousReport: previous });
   assert.equal(summary.comparison.status, "partially-comparable");
-  assert.equal(summary.comparison.newlyDetected, undefined);
+  assert.equal(summary.comparison.newlyDetected, 0);
+  assert.equal(summary.comparison.noLongerDetected, 0);
   assert.match(summary.highlights.map((item) => item.message).join(" "), /Comparison is limited/);
+});
+
+test("an engine upgrade excludes that engine but keeps unchanged axe comparison", () => {
+  const previous = report({
+    engineVersions: { axe: "4.14.0", alfa: "0.84.2", equalAccess: "4.0.30", accesslint: "0.17.0", sa11y: "5.1.0" },
+    results: [
+      { finalUrl: "https://example.com/", axe: { failures: [{ fingerprint: "axe-1" }] }, alfa: { failures: [{ fingerprint: "alfa-1" }] } }
+    ]
+  });
+  const current = report({
+    engineVersions: { axe: "4.14.0", alfa: "0.85.0", equalAccess: "4.0.30", accesslint: "0.17.0", sa11y: "5.1.0" },
+    results: [
+      { finalUrl: "https://example.com/", axe: { failures: [{ fingerprint: "axe-1" }] }, alfa: { failures: [{ fingerprint: "alfa-2" }] } }
+    ]
+  });
+  const summary = buildReportSummary({ report: current, previousReport: previous });
+  assert.equal(summary.comparison.status, "partially-comparable");
+  assert.ok(summary.comparison.comparableEngines.includes("axe"));
+  assert.ok(!summary.comparison.comparableEngines.includes("alfa"));
+  assert.equal(summary.comparison.persistent, 1);
+  assert.equal(summary.comparison.newlyDetected, 0);
+  assert.match(summary.comparison.limitations.join(" "), /ALFA version changed/);
 });
 
 test("engine inventory omits unknown versions and keeps stable order", () => {
