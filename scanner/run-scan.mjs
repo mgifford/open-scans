@@ -25,7 +25,7 @@ import { redactStringsDeep } from "./redact-secrets.mjs";
 import { getEngineExecution, formatEngineExecution } from "./engine-execution.mjs";
 import { buildObservationArtifact, classifyLocator, getInstalledEngineVersions, isSpecificLocator } from "./observations.mjs";
 import { collectFindingFingerprints } from "./finding-keys.mjs";
-import { buildReportSummary } from "./report-summary.mjs";
+import { buildReportSummary, formatEngineInventory } from "./report-summary.mjs";
 import { correlateObservations } from "./correlation.mjs";
 import { buildActCoverage, renderActCoverageMarkdown } from "./act-coverage.mjs";
 import { summarizeEvidence } from "./evidence-model.mjs";
@@ -2713,6 +2713,19 @@ function buildEnhancedSummary(summary) {
 
 
 
+/**
+ * The evidence summary counts observation-level advisories; Sa11y warnings are
+ * an additional editorial class. Merge the canonical warning count so HTML,
+ * Markdown and comments do not report "Advisories: 0" next to 100 warnings.
+ */
+export function applyCanonicalAdvisories(summary) {
+  if (!summary?.evidenceSummary || !summary?.reportSummary?.metrics) return summary;
+  const warnings = Number(summary.reportSummary.metrics.advisoryFindings ?? 0);
+  if (!Number.isFinite(warnings) || warnings <= 0) return summary;
+  summary.evidenceSummary.advisories = Number(summary.evidenceSummary.advisories ?? 0) + warnings;
+  return summary;
+}
+
 export function toMarkdownReport(summary, axeVersion = "4.11") {
   const lines = [];
   lines.push(`# Scan Report: ${summary.scanTitle || `Issue #${summary.issueNumber}`}`);
@@ -2724,6 +2737,12 @@ export function toMarkdownReport(summary, axeVersion = "4.11") {
   // Add engine information with explicit execution status.
   if (summary.engines && Array.isArray(summary.engines)) {
     lines.push(...formatEngineExecution(summary));
+  }
+  if (summary.reportSummary?.engines) {
+    const executed = summary.reportSummary.engines.filter((engine) => engine.executed);
+    if (executed.length > 0) {
+      lines.push(`- Observed engine versions: ${formatEngineInventory(executed)}`);
+    }
   }
 
   if (summary.evidenceSummary) {
