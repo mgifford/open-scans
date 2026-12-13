@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "auditId": "issue-401-2026-12-12T05:00:00.000Z",
+  "issueNumber": 401,
+  "issueTitle": "SATURDAY: ALL Complete audit - Report a Goose",
+  "issueUrl": "https://github.com/mgifford/open-scans/issues/401",
+  "trigger": "schedule",
+  "scheduledFor": "2026-12-12T05:00:00.000Z",
+  "scheduledForLocalDate": "2026-12-12",
+  "timeZone": "America/Toronto",
+  "deadlineAt": "2026-12-13T05:00:00.000Z",
+  "createdAt": "2026-12-13T10:00:44.636Z",
+  "status": "running",
+  "recovered": true,
+  "recoveredAt": "2026-12-13T10:00:44.636Z",
+  "scope": {
+    "seedUrl": "https://mgifford.github.io/record-a-goose-sighting/",
+    "allowedOrigins": [
+      "https://mgifford.github.io"
+    ],
+    "allowedPathPrefixes": [
+      "/record-a-goose-sighting/"
+    ]
+  },
+  "configuration": {
+    "engines": [
+      "all"
+    ],
+    "browser": "webkit",
+    "resolvedBrowser": "webkit",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "colorScheme": "both",
+    "requestedUrls": [
+      "https://mgifford.github.io/record-a-goose-sighting/"
+    ],
+    "needsCrawl": true,
+    "crawlBaseUrl": "https://mgifford.github.io/record-a-goose-sighting/",
+    "crawlPageCount": 50
+  },
+  "execution": {
+    "unit": "url-evaluation",
+    "plannedEvaluations": 0,
+    "completedEvaluations": 0,
+    "failedEvaluations": 0,
+    "pendingEvaluations": 0,
+    "reusedEvaluations": 0,
+    "attempts": 1,
+    "failures": 0,
+    "maxAttempts": 3,
+    "lastAttemptAt": "2026-12-13T10:00:44.636Z",
+    "notBefore": "2026-12-13T10:00:44.636Z",
+    "coverage": "none"
+  },
+  "publication": {
+    "status": "none",
+    "reportPath": null,
+    "publishedAt": null
+  },
+  "lease": {
+    "attemptId": "49095715506-issue-401-2026-12-12T05-00-00-000Z",
+    "workerId": "github-run-49095715506",
+    "acquiredAt": "2026-12-13T10:00:44.636Z",
+    "expiresAt": "2026-12-13T13:00:44.636Z"
+  },
+  "terminalReason": null,
+  "revision": 1,
+  "updatedAt": "2026-12-13T10:00:44.636Z",
+  "completedAt": null
+}
