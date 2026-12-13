@@ -897,7 +897,11 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
   );
   const beyondAaHtml = renderBeyondAa(beyondAaGroups, { limit: beyondAaLimit }, escapeHtml);
   const advisoriesHtml = hasAdvisories
-    ? renderAdvisories({ patterns: advisoryPatterns, change: canonicalSummary?.advisories?.change }, escapeHtml)
+    ? renderAdvisories({
+      patterns: advisoryPatterns,
+      change: canonicalSummary?.advisories?.change,
+      hasNativeWarnings: hasWarnings
+    }, escapeHtml)
     : "";
   const manualPrioritiesHtml = renderManualPriorities(
     buildManualPriorities(actionableGroups, resultList),
