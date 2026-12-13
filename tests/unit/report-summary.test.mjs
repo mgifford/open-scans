@@ -131,6 +131,15 @@ test("baseline and improving audit comments are concise and include report links
   assert.match(improvedBody, /No individual finding changes/);
 });
 
+test("advisory changes are reported without becoming WCAG failure counts", () => {
+  const previous = report({ sa11yTotals: { warnings: 80 } });
+  const current = report({ sa11yTotals: { warnings: 96 } });
+  const summary = buildReportSummary({ report: current, previousReport: previous });
+  const body = renderAuditSummaryComment({ summary, audit: { scheduledFor: "2026-12-13T05:00:00.000Z", timeZone: "America/Toronto" } });
+  assert.match(summary.advisories.change.toString(), /^16$/);
+  assert.match(body, /Editorial\/advisory findings increased from 80 to 96; these are not WCAG failures/);
+});
+
 test("incomplete assessments cannot claim improvement", () => {
   const previous = report({ results: [result("a")] });
   const current = report({

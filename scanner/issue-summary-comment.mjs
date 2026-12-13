@@ -104,6 +104,12 @@ function changeBullets(summary) {
   } else if (comparison.limitations?.length) {
     bullets.push(`Comparison not available: ${comparison.limitations.join("; ")}.`);
   }
+  if (summary.advisories?.change) {
+    bullets.push(
+      `Editorial/advisory findings ${summary.advisories.change > 0 ? "increased" : "decreased"} ` +
+      `from ${n(summary.advisories.previous)} to ${n(summary.advisories.current)}; these are not WCAG failures.`
+    );
+  }
   for (const note of summary.operationalNotes ?? []) bullets.push(note);
   return bullets;
 }

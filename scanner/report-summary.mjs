@@ -266,6 +266,7 @@ export function buildReportSummary({
 }) {
   const actionable = actionableGroups(report);
   const metrics = metricsFor(report, actionable);
+  const previousMetrics = previousReport ? metricsFor(previousReport) : null;
   const comparison = compareFindings(report, previousReport, audit);
   const engines = engineInventory(report, audit);
   const history = historyReports
@@ -326,6 +327,13 @@ export function buildReportSummary({
     engines,
     metrics,
     comparison,
+    advisories: {
+      current: metrics.advisoryFindings,
+      previous: previousMetrics?.advisoryFindings ?? null,
+      change: previousMetrics?.advisoryFindings != null && metrics.advisoryFindings != null
+        ? metrics.advisoryFindings - previousMetrics.advisoryFindings
+        : null
+    },
     history,
     highlights,
     operationalNotes,
