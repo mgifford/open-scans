@@ -1,14 +1,15 @@
 {
   "schemaVersion": "act-lab-observations/2",
-  "generatedAt": "2026-12-06T15:23:44.720Z",
+  "generatedAt": "2026-12-13T21:07:39.219Z",
   "status": "insufficient-evidence",
+  "evidenceStatusReason": "No fixture target could be resolved from the captured rendered HTML, so no outcome can be attributed to a target.",
   "missingFixtures": [],
   "failedEngines": [],
   "siteRoot": "https://mgifford.github.io/record-a-goose-sighting/",
   "manifestUrl": "https://mgifford.github.io/record-a-goose-sighting/lab/fixtures.json",
   "cohort": {
     "cohortVersion": "act-lab-cohort/1",
-    "key": "9e5a0d537ca90aacb00ae07013178d4cc6d60ebec74f826a84a21af8157fb00a",
+    "key": "c46b9f4be7193446b5d4dfa1c0a0a5b41faeba0153cd3318591ce917417f9981",
     "components": {
       "cohortVersion": "act-lab-cohort/1",
       "fixtures": "e6d983026d1e0ef06db73cdebb2163b4f1dd0972a0be495c1cd781bb846c5d06",
@@ -21,7 +22,7 @@
       },
       "actMapping": "5f3d19683b7fb20d5653738fc254f4aec17e542368256b8d3b3b04b09ed11d6f",
       "actRegistry": "0f83b126fbae45ebbe5cccb15829b8ef0688f0c1416769fa2f6deb63b5293fa3",
-      "actRules": "49051da603afa6d28b94ef3e758146dafcbe72bade7202a24636bab3ea4c0036",
+      "actRules": "1f9310fad58e424486d87e8a256d0405291c6d2757682c9ca800cbe6851b325e",
       "browser": "chromium",
       "siteRoot": "https://mgifford.github.io/record-a-goose-sighting/",
       "targetResolution": "target-resolution/1",
@@ -30,7 +31,7 @@
     }
   },
   "trigger": [
-    "act-registry-changed"
+    "act-rules-changed"
   ],
   "engines": [
     "axe",
@@ -50,7 +51,7 @@
     "cannot-confirm-pass": 14,
     "provisional-no-failure": 20,
     "no-expectation": 1,
-    "unsupported-expectation": 2
+    "consistent-non-reporting": 2
   },
   "targetStatuses": {
     "resolved": 0,
@@ -561,8 +562,8 @@
       "authoritative": false,
       "failedEngines": [],
       "engineCount": 5,
-      "status": "unsupported-expectation",
-      "note": "Expected outcome 'inapplicable' is not compared here."
+      "status": "consistent-non-reporting",
+      "note": "No engine reported a failure on the target, which is consistent with an inapplicable expectation. Silence is not an explicit inapplicable verdict."
     },
     {
       "fixtureId": "applicability-no-images",
@@ -576,8 +577,8 @@
       "authoritative": false,
       "failedEngines": [],
       "engineCount": 5,
-      "status": "unsupported-expectation",
-      "note": "Expected outcome 'inapplicable' is not compared here."
+      "status": "consistent-non-reporting",
+      "note": "No engine reported a failure on the target, which is consistent with an inapplicable expectation. Silence is not an explicit inapplicable verdict."
     },
     {
       "fixtureId": "link-named",
@@ -662,6 +663,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-roles",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -690,6 +710,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r110",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/alfa/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.118.0",
+            "versionAligned": false
+          },
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r21",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -718,6 +767,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "aria_role_allowed",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -746,6 +814,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "aria/aria-roles",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -774,6 +861,14 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "unmapped",
+        "verifiedMappings": 0,
+        "candidateMappings": 0,
+        "mappings": []
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -802,6 +897,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-roles",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -830,6 +944,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r110",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/alfa/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.118.0",
+            "versionAligned": false
+          },
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r21",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -858,6 +1001,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "aria_role_allowed",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -886,6 +1048,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "aria/aria-roles",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -914,6 +1095,14 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "unmapped",
+        "verifiedMappings": 0,
+        "candidateMappings": 0,
+        "mappings": []
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -942,6 +1131,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -970,6 +1188,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -998,6 +1235,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1026,6 +1282,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1054,6 +1329,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1082,6 +1386,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1110,6 +1443,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1138,6 +1490,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1166,6 +1537,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1194,6 +1584,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1222,6 +1641,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1250,6 +1698,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1278,6 +1745,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1306,6 +1792,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1334,6 +1839,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1362,6 +1896,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1390,6 +1953,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1418,6 +2000,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1446,6 +2047,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1474,6 +2094,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1502,6 +2151,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1530,6 +2208,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1558,6 +2255,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1586,6 +2302,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1614,6 +2349,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1642,6 +2406,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1670,6 +2463,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1698,6 +2510,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1726,6 +2557,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1754,6 +2604,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1782,6 +2661,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-roles",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1810,6 +2708,35 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r110",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/alfa/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.118.0",
+            "versionAligned": false
+          },
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r21",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1838,6 +2765,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "aria_role_allowed",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1866,6 +2812,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "aria/aria-roles",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1894,6 +2859,14 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "unmapped",
+        "verifiedMappings": 0,
+        "candidateMappings": 0,
+        "mappings": []
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1922,6 +2895,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-roles",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1950,6 +2942,35 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r110",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/alfa/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.118.0",
+            "versionAligned": false
+          },
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r21",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -1978,6 +2999,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "aria_role_allowed",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2006,6 +3046,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "aria/aria-roles",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2034,6 +3093,14 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "unmapped",
+        "verifiedMappings": 0,
+        "candidateMappings": 0,
+        "mappings": []
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2062,6 +3129,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-roles",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2090,6 +3176,35 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r110",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/alfa/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.118.0",
+            "versionAligned": false
+          },
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r21",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2118,6 +3233,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "aria_role_allowed",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2146,6 +3280,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "aria/aria-roles",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2174,6 +3327,14 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "unmapped",
+        "verifiedMappings": 0,
+        "candidateMappings": 0,
+        "mappings": []
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2202,6 +3363,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "image-alt",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "role-img-alt",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2230,6 +3420,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r2",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2258,6 +3467,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "img_alt_valid",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2286,6 +3514,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "text-alternatives/img-alt",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2314,6 +3561,65 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 5,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "ALT_UNPRONOUNCEABLE",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "LINK_ALT_UNPRONOUNCEABLE",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "MISSING_ALT",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "MISSING_ALT_LINK",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "MISSING_ALT_LINK_HAS_TEXT",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2342,6 +3648,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "image-alt",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "role-img-alt",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2370,6 +3705,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r2",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2398,6 +3752,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "img_alt_valid",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2426,6 +3799,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "text-alternatives/img-alt",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2454,6 +3846,65 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 5,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "ALT_UNPRONOUNCEABLE",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "LINK_ALT_UNPRONOUNCEABLE",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "MISSING_ALT",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "MISSING_ALT_LINK",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "MISSING_ALT_LINK_HAS_TEXT",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2482,6 +3933,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "image-alt",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "role-img-alt",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2510,6 +3990,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r2",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2538,6 +4037,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "img_alt_valid",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2566,6 +4084,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "text-alternatives/img-alt",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2594,6 +4131,65 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 5,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "ALT_UNPRONOUNCEABLE",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "LINK_ALT_UNPRONOUNCEABLE",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "MISSING_ALT",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "MISSING_ALT_LINK",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "MISSING_ALT_LINK_HAS_TEXT",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2622,6 +4218,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "image-alt",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "role-img-alt",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2650,6 +4275,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r2",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2678,6 +4322,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "img_alt_valid",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2706,6 +4369,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "text-alternatives/img-alt",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2734,6 +4416,65 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 5,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "ALT_UNPRONOUNCEABLE",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "LINK_ALT_UNPRONOUNCEABLE",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "MISSING_ALT",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "MISSING_ALT_LINK",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "MISSING_ALT_LINK_HAS_TEXT",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2762,6 +4503,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2790,6 +4560,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2818,6 +4607,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2846,6 +4654,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2874,6 +4701,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2902,6 +4758,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-roles",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2930,6 +4805,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r110",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/alfa/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.118.0",
+            "versionAligned": false
+          },
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r21",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2958,6 +4862,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "aria_role_allowed",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -2986,6 +4909,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "aria/aria-roles",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3014,6 +4956,14 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "unmapped",
+        "verifiedMappings": 0,
+        "candidateMappings": 0,
+        "mappings": []
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3042,6 +4992,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3070,6 +5049,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3098,6 +5096,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3126,6 +5143,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3154,6 +5190,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3182,6 +5247,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3210,6 +5304,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3238,6 +5351,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3266,6 +5398,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3294,6 +5445,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3322,6 +5502,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3350,6 +5559,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3378,6 +5606,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3406,6 +5653,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3434,6 +5700,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3462,6 +5757,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3490,6 +5814,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3518,6 +5861,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3546,6 +5908,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3574,6 +5955,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3602,6 +6012,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3630,6 +6069,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3658,6 +6116,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3686,6 +6163,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3714,6 +6210,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3742,6 +6267,35 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3770,6 +6324,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3798,6 +6371,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3826,6 +6418,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3854,6 +6465,35 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3882,6 +6522,35 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3910,6 +6579,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3938,6 +6626,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3966,6 +6673,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -3994,6 +6720,35 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4022,6 +6777,35 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4050,6 +6834,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4078,6 +6881,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4106,6 +6928,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4134,6 +6975,35 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4162,6 +7032,35 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4190,6 +7089,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4218,6 +7136,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4246,6 +7183,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4274,6 +7230,35 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4302,6 +7287,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4330,6 +7344,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4358,6 +7391,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4386,6 +7438,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4414,6 +7485,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4442,6 +7542,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4470,6 +7599,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4498,6 +7646,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4526,6 +7693,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4554,6 +7740,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4582,6 +7797,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4610,6 +7854,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4638,6 +7901,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4666,6 +7948,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4694,6 +7995,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4722,6 +8052,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-roles",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4750,6 +8099,35 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r110",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/alfa/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.118.0",
+            "versionAligned": false
+          },
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r21",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4778,6 +8156,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "aria_role_allowed",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4806,6 +8203,25 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "aria/aria-roles",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4834,6 +8250,14 @@
       "outcome": null,
       "status": "unsupported",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "unmapped",
+        "verifiedMappings": 0,
+        "candidateMappings": 0,
+        "mappings": []
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4862,6 +8286,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4890,6 +8343,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4918,6 +8390,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4946,6 +8437,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -4974,6 +8484,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5002,6 +8541,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-command-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "button-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5030,6 +8598,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r12",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5058,6 +8645,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5086,6 +8692,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/button-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5114,6 +8739,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "BTN_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5142,6 +8796,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "image-alt",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "role-img-alt",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5170,6 +8853,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r2",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5198,6 +8900,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "img_alt_valid",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5226,6 +8947,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "text-alternatives/img-alt",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5254,6 +8994,65 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 5,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "ALT_UNPRONOUNCEABLE",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "LINK_ALT_UNPRONOUNCEABLE",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "MISSING_ALT",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "MISSING_ALT_LINK",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "MISSING_ALT_LINK_HAS_TEXT",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5282,6 +9081,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "area-alt",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "link-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5310,6 +9138,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r11",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5338,6 +9185,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "a_text_purpose",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5366,6 +9232,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "navigable/link-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5394,6 +9279,65 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 5,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "LINK_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "LINK_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "LINK_EMPTY_NO_LABEL",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "LINK_IMAGE_NO_ALT_TEXT",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "LINK_UNPRONOUNCEABLE",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5422,6 +9366,35 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 2,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "area-alt",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "link-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5450,6 +9423,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r11",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5478,6 +9470,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "a_text_purpose",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5506,6 +9517,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "navigable/link-name",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5534,6 +9564,65 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 5,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "sa11y",
+            "ruleId": "LINK_EMPTY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "LINK_EMPTY_LABELLEDBY",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "LINK_EMPTY_NO_LABEL",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "LINK_IMAGE_NO_ALT_TEXT",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          },
+          {
+            "engine": "sa11y",
+            "ruleId": "LINK_UNPRONOUNCEABLE",
+            "status": "verified",
+            "source": "https://github.com/ryersondmp/sa11y/blob/master/conformance/mapping/act-rule-mapping.js",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "5.1.0",
+            "reportedEngineVersion": null,
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5562,6 +9651,45 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 3,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-input-field-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "label",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "select-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5590,6 +9718,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r8",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5618,6 +9765,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5646,6 +9812,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/form-label",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5674,6 +9859,14 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "unmapped",
+        "verifiedMappings": 0,
+        "candidateMappings": 0,
+        "mappings": []
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5702,6 +9895,45 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 3,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "axe",
+            "ruleId": "aria-input-field-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "label",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          },
+          {
+            "engine": "axe",
+            "ruleId": "select-name",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "4.12.1",
+            "reportedEngineVersion": "4.10.2",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5730,6 +9962,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "alfa",
+            "ruleId": "sia-r8",
+            "status": "verified",
+            "source": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+            "verifiedAt": "2026-06-01",
+            "engineVersion": "0.84.2",
+            "reportedEngineVersion": "0.111.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5758,6 +10009,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "equalAccess",
+            "ruleId": "input_label_exists",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "4.0.30",
+            "reportedEngineVersion": "3.1.42-rc.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5786,6 +10056,25 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "verified",
+        "verifiedMappings": 1,
+        "candidateMappings": 0,
+        "mappings": [
+          {
+            "engine": "accesslint",
+            "ruleId": "labels-and-names/form-label",
+            "status": "verified",
+            "source": "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/",
+            "verifiedAt": "2026-11-20",
+            "engineVersion": "0.17.0",
+            "reportedEngineVersion": "0.21.0",
+            "versionAligned": false
+          }
+        ]
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5814,6 +10103,14 @@
       "outcome": null,
       "status": "target-unresolved",
       "mapping": "none",
+      "mappingEvidence": {
+        "status": "unmapped",
+        "verifiedMappings": 0,
+        "candidateMappings": 0,
+        "mappings": []
+      },
+      "passObserved": false,
+      "passScope": null,
       "engineRuleIds": [],
       "engineSpecificRules": [],
       "otherActRules": [],
@@ -5821,6 +10118,5 @@
       "pageLevelFailures": 0,
       "evidence": "the scan captured no rendered HTML for this page"
     }
-  ],
-  "evidenceStatusReason": "No fixture target could be resolved from the captured rendered HTML, so no outcome can be attributed to a target. This re-labels existing evidence; it does not add an outcome."
+  ]
 }
