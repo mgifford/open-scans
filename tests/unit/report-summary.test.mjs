@@ -166,6 +166,19 @@ test("advisory changes are reported without becoming WCAG failure counts", () =>
   assert.match(body, /Editorial\/advisory findings increased from 80 to 96; these are not WCAG failures/);
 });
 
+test("manual audits are not labelled weekly and advisory deltas require a valid comparison", () => {
+  const previous = report({ scanContext: { browser: "chromium", viewport: { width: 1280, height: 800 }, colorScheme: "both" }, sa11yTotals: { warnings: 80 } });
+  const current = report({ scanContext: { browser: "webkit", viewport: { width: 1280, height: 800 }, colorScheme: "both" }, sa11yTotals: { warnings: 96 } });
+  const summary = buildReportSummary({ report: current, previousReport: previous });
+  const body = renderAuditSummaryComment({
+    summary,
+    audit: { trigger: "manual", scheduledFor: "2026-12-13T17:14:44.852Z", timeZone: "America/Toronto" }
+  });
+  assert.match(body, /### Accessibility audit \|/);
+  assert.doesNotMatch(body, /Weekly accessibility audit/);
+  assert.doesNotMatch(body, /advisory findings increased/);
+});
+
 test("incomplete assessments cannot claim improvement", () => {
   const previous = report({ results: [result("a")] });
   const current = report({
