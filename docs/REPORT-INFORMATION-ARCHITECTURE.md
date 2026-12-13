@@ -607,3 +607,27 @@ A historical `report.json` that predates `evidenceSummary` is rendered from its
 existing observations/correlation when available. If no observation artifact
 exists, the panel reports `Unavailable` rather than inventing zeroes. Existing
 report anchors and the remediation-first order are retained.
+
+
+## Advisory section validation (2026-12-13)
+
+The Phase 4 advisory section was validated against the real #401 report with
+the canonical summary attached:
+
+- Generated HTML: 2,369,069 bytes, 67 remediation cards.
+- Playwright Chromium: no axe violations in light or dark themes
+  (`color-contrast` remained incomplete, not a pass).
+- 320px reflow: `scrollWidth = clientWidth = 320`.
+- No-JavaScript fallback: 67 cards and 67 Markdown group links.
+- Filters, combined filters, JSON/Markdown downloads, copy feedback, print
+  filters hidden, and forced-colours checks passed.
+- The advisory table is wrapped in `.table-wrapper` so long native rule names
+  scroll inside the table instead of widening the page.
+
+The command used was:
+
+```sh
+node scripts/validate-remediation-report.mjs   --report=/tmp/open-scans-401-advisories.html   --browser=chromium
+```
+
+This validates Chromium only; no screen-reader or cross-browser claim is made.

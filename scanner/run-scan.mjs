@@ -3301,6 +3301,20 @@ export function toMarkdownReport(summary, axeVersion = "4.11") {
     lines.push("");
   }
 
+  const markdownAdvisories = summary.reportSummary?.advisories?.patterns ?? [];
+  if (markdownAdvisories.length > 0) {
+    lines.push("");
+    lines.push("## Editorial, semantic and usability advisories");
+    lines.push("");
+    lines.push("Native engine warnings that need human judgment. They are not WCAG failures or remediation opportunities.");
+    lines.push("");
+    lines.push("| Rule | Engine | Instances |");
+    lines.push("| --- | --- | ---: |");
+    for (const pattern of markdownAdvisories.slice(0, 8)) {
+      lines.push(`| ${escapeMarkdown(pattern.rule)} | ${escapeMarkdown(pattern.engine ?? "Sa11y")} | ${Number(pattern.count ?? 0).toLocaleString("en-US")} |`);
+    }
+  }
+
   lines.push("## 📊 Detailed Results");
   lines.push("");
   lines.push("Complete scan results for all tested pages:");

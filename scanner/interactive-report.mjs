@@ -31,6 +31,7 @@ import {
   renderOverviewHeader,
   renderPriorityFixes,
   renderSharedFixes,
+  renderAdvisories,
   renderBeyondAa,
   renderManualPriorities,
   renderRemediationBacklog
@@ -757,6 +758,13 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
   const hasTopPageData = (results ?? []).some((result) => (
     ['axe', 'alfa', 'equalAccess', 'accesslint', 'sa11y'].some((engine) => (result?.[engine]?.failures?.length ?? 0) > 0)
   ));
+  const canonicalSummary = summary?.reportSummary ?? null;
+  const enginesText = canonicalSummary
+    ? formatEngineInventory((canonicalSummary.engines ?? []).filter((engine) => engine.executed))
+    : null;
+  const canonicalMetrics = canonicalSummary?.metrics ?? null;
+  const advisoryPatterns = canonicalSummary?.advisories?.patterns ?? [];
+  const hasAdvisories = advisoryPatterns.length > 0;
   const reportNavEntries = [
     ["#priority-fixes", "Priority fixes"],
     ...(hasReliableAxeFinding ? [["#most-common-issues", "Most common issues"]] : []),
@@ -765,6 +773,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     ["#issues", "Native findings"],
     ["#remediation-backlog", "Remediation backlog"],
     ["#improvements", "Beyond AA"],
+    ...(hasAdvisories ? [["#advisories", "Advisories"]] : []),
     ["#changes", "Changes and progress"],
     ["#finding-volume", "Finding volume"],
     ["#manual-assessment", "Manual assessment"],
@@ -814,10 +823,6 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
   const priorityMetricsAvailable = reliablePages === null
     ? actionableGroups.length > 0
     : reliablePages > 0 || actionableGroups.length > 0;
-  const canonicalSummary = summary?.reportSummary ?? null;
-  const enginesText = canonicalSummary
-    ? formatEngineInventory((canonicalSummary.engines ?? []).filter((engine) => engine.executed))
-    : null;
   const overviewHeaderHtml = renderOverviewHeader({
     scanTitle: scanTitle || `Issue #${issueNumber}`,
     siteUrl,
@@ -838,7 +843,8 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     scanContextHtml: scanDetailsHtml,
     modeSummaryHtml,
     themePreferenceHtml,
-    enginesText
+    enginesText,
+    canonicalMetrics
   }, escapeHtml);
 
   const priorityFixesHtml = renderPriorityFixes(
@@ -890,6 +896,13 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     escapeHtml
   );
   const beyondAaHtml = renderBeyondAa(beyondAaGroups, { limit: beyondAaLimit }, escapeHtml);
+  const advisoriesHtml = hasAdvisories
+    ? renderAdvisories({
+      patterns: advisoryPatterns,
+      change: canonicalSummary?.advisories?.change,
+      hasNativeWarnings: hasWarnings
+    }, escapeHtml)
+    : "";
   const manualPrioritiesHtml = renderManualPriorities(
     buildManualPriorities(actionableGroups, resultList),
     escapeHtml
@@ -2663,6 +2676,7 @@ ${engineAccordionHtml}
 
     ${remediationBacklogHtml}
     ${beyondAaHtml}
+    ${advisoriesHtml}
 
     <section id="changes" aria-labelledby="changes-heading">
       <h2 id="changes-heading" class="section-heading" tabindex="-1">
