@@ -1085,6 +1085,11 @@ test("canonical advisories and engine versions reach the Markdown report", () =>
     evidenceSummary: { advisories: 0 },
     reportSummary: {
       metrics: { advisoryFindings: 101 },
+      advisories: {
+        patterns: [
+          { rule: "LINK_IDENTICAL_NAME", engine: "Sa11y", count: 83, message: "Warning" }
+        ]
+      },
       engines: [
         { id: "axe", name: "axe", observedVersions: ["4.14.0", "4.15.0"], executed: true },
         { id: "sa11y", name: "Sa11y", observedVersions: ["5.1.0"], executed: true }
@@ -1095,4 +1100,6 @@ test("canonical advisories and engine versions reach the Markdown report", () =>
   assert.equal(summary.evidenceSummary.advisories, 101);
   const markdown = toMarkdownReport(summary);
   assert.match(markdown, /Observed engine versions: axe \(4\.14\.0, 4\.15\.0\), Sa11y 5\.1\.0/);
+  assert.match(markdown, /## Editorial, semantic and usability advisories/);
+  assert.match(markdown, /\| LINK_IDENTICAL_NAME \| Sa11y \| 83 \|/);
 });

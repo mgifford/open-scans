@@ -180,6 +180,21 @@ export function renderOverviewHeader(overview, esc) {
       </p>
       ${overview.enginesText ? `<p class="report-engines"><strong>Engines:</strong> ${esc(overview.enginesText)}</p>` : ""}
 
+      ${overview.canonicalMetrics ? `<dl class="scan-summary canonical-summary">
+        <div>
+          <dt>Remediation opportunities</dt>
+          <dd>${overview.canonicalMetrics.remediationOpportunities == null ? "Unavailable" : Number(overview.canonicalMetrics.remediationOpportunities).toLocaleString("en-US")}</dd>
+        </div>
+        <div>
+          <dt>Reported occurrences</dt>
+          <dd>${overview.canonicalMetrics.reportedOccurrences == null ? "Unavailable" : Number(overview.canonicalMetrics.reportedOccurrences).toLocaleString("en-US")}</dd>
+        </div>
+        <div>
+          <dt>Editorial advisories</dt>
+          <dd>${overview.canonicalMetrics.advisoryFindings == null ? "Unavailable" : Number(overview.canonicalMetrics.advisoryFindings).toLocaleString("en-US")}</dd>
+        </div>
+      </dl>` : ""}
+
       <dl class="scan-summary">
         <div>
           <dt>Pages reliably assessed</dt>
@@ -390,6 +405,38 @@ export function renderBeyondAa(groups, { limit = 5 } = {}, esc) {
     </p>
     ${items}
   </details>`;
+}
+
+/**
+ * Editorial/semantic advisories grouped by native rule. These are not WCAG
+ * failure counts and are not added to remediation opportunities.
+ */
+export function renderAdvisories({ patterns = [], change = null } = {}, esc = String) {
+  if (!patterns.length) return "";
+  const rows = patterns.slice(0, 8).map((pattern) => `<tr>
+    <th scope="row">${esc(pattern.rule)}</th>
+    <td>${esc(pattern.engine ?? "Sa11y")}</td>
+    <td>${Number(pattern.count ?? 0).toLocaleString("en-US")}</td>
+    <td>${esc(pattern.message ?? "")}</td>
+  </tr>`).join("\n");
+  const changeText = Number.isFinite(change) && change !== 0
+    ? `Advisory instances ${change > 0 ? "increased" : "decreased"} by ${Math.abs(change).toLocaleString("en-US")} since the previous comparable assessment.`
+    : "";
+  return `<section id="advisories" class="remediation-workspace" aria-labelledby="advisories-heading">
+    <h2 id="advisories-heading" class="section-heading" tabindex="-1">Editorial, semantic and usability advisories
+      <a href="#advisories" class="anchor-link" aria-label="Link to Advisories section"><span aria-hidden="true">#</span></a>
+    </h2>
+    <p class="section-intro">
+      Native engine warnings and suggestions that need human judgment. They are not counted as
+      WCAG failures or remediation opportunities, and an unchanged pattern is not repeated as a
+      new issue. ${esc(changeText)}
+    </p>
+    <table class="common-issues-table">
+      <caption>Advisory patterns grouped by native rule</caption>
+      <thead><tr><th scope="col">Rule</th><th scope="col">Engine</th><th scope="col">Instances</th><th scope="col">Example message</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </section>`;
 }
 
 /**
