@@ -3,43 +3,6 @@
   "diffs": [
     {
       "from": {
-        "scannedAt": "2026-03-27T10:40:14.946Z",
-        "totals": {
-          "alfa": 3068,
-          "axe": 12,
-          "equalAccess": 0,
-          "qualweb": 0,
-          "accesslint": 0,
-          "combined": 3080,
-          "scannedAt": "2026-03-27T10:40:14.946Z",
-          "scannedCount": 45
-        }
-      },
-      "to": {
-        "scannedAt": "2026-08-26T19:16:09.980Z",
-        "totals": {
-          "alfa": 3057,
-          "axe": 12,
-          "equalAccess": 0,
-          "qualweb": 0,
-          "accesslint": 0,
-          "combined": 3069,
-          "scannedAt": "2026-08-26T19:16:09.980Z",
-          "scannedCount": 45
-        }
-      },
-      "change": -11,
-      "trend": "improving",
-      "perScanner": {
-        "alfa": -11,
-        "axe": 0,
-        "equalAccess": 0,
-        "qualweb": 0,
-        "accesslint": 0
-      }
-    },
-    {
-      "from": {
         "scannedAt": "2026-08-26T19:16:09.980Z",
         "totals": {
           "alfa": 3057,
@@ -148,23 +111,47 @@
         "qualweb": 0,
         "accesslint": 0
       }
+    },
+    {
+      "from": {
+        "scannedAt": "2026-12-11T19:56:40.251Z",
+        "totals": {
+          "alfa": 90,
+          "axe": 90,
+          "equalAccess": 0,
+          "qualweb": 0,
+          "accesslint": 0,
+          "combined": 180,
+          "scannedAt": "2026-12-11T19:56:40.251Z",
+          "scannedCount": 45
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-13T10:29:57.067Z",
+        "totals": {
+          "alfa": 90,
+          "axe": 90,
+          "equalAccess": 0,
+          "qualweb": 0,
+          "accesslint": 0,
+          "combined": 180,
+          "scannedAt": "2026-12-13T10:29:57.067Z",
+          "scannedCount": 45
+        }
+      },
+      "change": 0,
+      "trend": "stable",
+      "perScanner": {
+        "alfa": 0,
+        "axe": 0,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": 0
+      }
     }
   ],
   "latestDiff": {
     "from": {
-      "scannedAt": "2026-12-11T12:06:24.627Z",
-      "totals": {
-        "alfa": 90,
-        "axe": 90,
-        "equalAccess": 0,
-        "qualweb": 0,
-        "accesslint": 0,
-        "combined": 180,
-        "scannedAt": "2026-12-11T12:06:24.627Z",
-        "scannedCount": 45
-      }
-    },
-    "to": {
       "scannedAt": "2026-12-11T19:56:40.251Z",
       "totals": {
         "alfa": 90,
@@ -174,6 +161,19 @@
         "accesslint": 0,
         "combined": 180,
         "scannedAt": "2026-12-11T19:56:40.251Z",
+        "scannedCount": 45
+      }
+    },
+    "to": {
+      "scannedAt": "2026-12-13T10:29:57.067Z",
+      "totals": {
+        "alfa": 90,
+        "axe": 90,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": 0,
+        "combined": 180,
+        "scannedAt": "2026-12-13T10:29:57.067Z",
         "scannedCount": 45
       }
     },
@@ -188,7 +188,7 @@
     }
   },
   "overallTrend": "stable",
-  "improvingCount": 3,
+  "improvingCount": 2,
   "worseningCount": 0,
   "latestTotals": {
     "alfa": 90,
@@ -197,17 +197,17 @@
     "qualweb": 0,
     "accesslint": 0,
     "combined": 180,
-    "scannedAt": "2026-12-11T19:56:40.251Z",
+    "scannedAt": "2026-12-13T10:29:57.067Z",
     "scannedCount": 45
   },
   "baselineTotals": {
-    "alfa": 3068,
+    "alfa": 3057,
     "axe": 12,
     "equalAccess": 0,
     "qualweb": 0,
     "accesslint": 0,
-    "combined": 3080,
-    "scannedAt": "2026-03-27T10:40:14.946Z",
+    "combined": 3069,
+    "scannedAt": "2026-08-26T19:16:09.980Z",
     "scannedCount": 45
   },
   "latestSystemicPatterns": [
