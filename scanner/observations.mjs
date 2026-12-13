@@ -23,6 +23,8 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { getActRuleIds, getMappingStatus } from "./act-mapping.mjs";
 import { getMappingEvidence } from "./act-registry.mjs";
@@ -53,6 +55,23 @@ const ENGINE_PACKAGES = Object.freeze({
 });
 
 const require = createRequire(import.meta.url);
+const PACKAGE_ROOT = fileURLToPath(new URL("..", import.meta.url));
+
+function readPackageVersion(packageName) {
+  try {
+    const { version } = require(`${packageName}/package.json`);
+    if (typeof version === "string" && version.trim()) return version;
+  } catch {
+    // Packages with an exports map can block package.json; fall through to
+    // the installed package file, which is the actual runtime version.
+  }
+  try {
+    const pkg = JSON.parse(readFileSync(join(PACKAGE_ROOT, "node_modules", packageName, "package.json"), "utf8"));
+    return typeof pkg.version === "string" && pkg.version.trim() ? pkg.version : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Read the installed version of each engine package.
@@ -63,12 +82,7 @@ const require = createRequire(import.meta.url);
 export function getInstalledEngineVersions() {
   const versions = {};
   for (const [engine, packageName] of Object.entries(ENGINE_PACKAGES)) {
-    try {
-      const { version } = require(`${packageName}/package.json`);
-      versions[engine] = typeof version === "string" ? version : null;
-    } catch {
-      versions[engine] = null;
-    }
+    versions[engine] = readPackageVersion(packageName);
   }
   return versions;
 }

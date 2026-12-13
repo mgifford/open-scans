@@ -264,10 +264,17 @@ jobs:
           }
           trap stop_checkpointer EXIT
 
+          PREVIOUS_REPORT=$(find "reports/issues/issue-${ISSUE_NUMBER}" -mindepth 2 -maxdepth 2 -name report.json -print 2>/dev/null | sort | tail -n 1)
+          EXTRA_ARGS=()
+          if [ -n "$PREVIOUS_REPORT" ]; then
+            EXTRA_ARGS+=("--previous-report=$PREVIOUS_REPORT")
+            echo "Comparing with $PREVIOUS_REPORT"
+          fi
           timeout --signal=TERM --kill-after=45s 95m \
             node scanner/run-scan.mjs .tmp/audit-issue-event.json .scan-output \
               --audit-manifest="$MANIFEST_PATH" \
               --resume \
+              "${EXTRA_ARGS[@]}" \
             > .scan-output/meta.json
 
       - name: Publish available results from checkpoints
@@ -280,10 +287,16 @@ jobs:
         env:
           MANIFEST_PATH: ${{ steps.prepare.outputs.manifest_path }}
         run: |
+          PREVIOUS_REPORT=$(find "reports/issues/issue-${ISSUE_NUMBER}" -mindepth 2 -maxdepth 2 -name report.json -print 2>/dev/null | sort | tail -n 1)
+          EXTRA_ARGS=()
+          if [ -n "$PREVIOUS_REPORT" ]; then
+            EXTRA_ARGS+=("--previous-report=$PREVIOUS_REPORT")
+          fi
           timeout --signal=TERM --kill-after=30s 20m \
             node scanner/run-scan.mjs .tmp/audit-issue-event.json .scan-output \
               --audit-manifest="$MANIFEST_PATH" \
               --resume \
+              "${EXTRA_ARGS[@]}" \
             > .scan-output/meta.publish.json
 
       - name: Persist report and trends
@@ -433,6 +446,8 @@ jobs:
           import { createAuditStore } from './scanner/audit-state-store.mjs';
           import { summariseAuditStatus } from './scanner/scheduled-audit.mjs';
           import { renderAuditStatusComment } from './scanner/audit-comment.mjs';
+          import { renderAuditSummaryComment } from './scanner/issue-summary-comment.mjs';
+          import { buildReportSummary, loadAuditHistory } from './scanner/report-summary.mjs';
           import { loadSchedulerConfig } from './scanner/scheduler-config.mjs';
 
           let recoveryWindowHours = 6;
@@ -457,13 +472,45 @@ jobs:
           }
           const runUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
 
-          const body = renderAuditStatusComment({
-            audit,
-            status: summariseAuditStatus(audit, new Date(), { recoveryWindowHours }),
-            reportUrl,
-            runUrl,
-            repository: process.env.GITHUB_REPOSITORY
-          });
+          let body = null;
+          if (audit.publication?.reportPath) {
+            const reportPath = audit.publication.reportPath.replace(/^\.?\//, '').replace(/report\.html$/, 'report.json');
+            try {
+              const report = JSON.parse(readFileSync(reportPath, 'utf8'));
+              const history = loadAuditHistory({
+                issueNumber: audit.issueNumber,
+                excludeAuditId: auditId,
+                limit: 4
+              });
+              const summary = buildReportSummary({
+                report,
+                audit,
+                previousReport: history.length ? history[history.length - 1].report : null,
+                historyReports: history,
+                htmlUrl: reportUrl,
+                markdownUrl: audit.publication.reportPath
+                  ? `https://github.com/${process.env.GITHUB_REPOSITORY}/blob/main/${audit.publication.reportPath.replace(/^\.?\//, '').replace(/report\.html$/, 'report.md')}`
+                  : null
+              });
+              body = renderAuditSummaryComment({
+                summary,
+                audit,
+                marker: `<!-- open-scans-audit-status: ${auditId} -->`
+              });
+            } catch (error) {
+              console.log(`Could not build the summary comment: ${error.message}`);
+            }
+          }
+
+          if (!body) {
+            body = renderAuditStatusComment({
+              audit,
+              status: summariseAuditStatus(audit, new Date(), { recoveryWindowHours }),
+              reportUrl,
+              runUrl,
+              repository: process.env.GITHUB_REPOSITORY
+            });
+          }
           writeFileSync('.tmp/audit-comment.md', body, 'utf8');
           console.log(`Prepared ${body.split('\n')[0]}`);
           NODE
@@ -491,11 +538,17 @@ jobs:
               issue_number,
               per_page: 100
             });
-            const existing = comments.find((comment) => (comment.body || '').includes(marker));
+            const existing = comments.filter((comment) => (comment.body || '').includes(marker));
 
-            if (existing) {
-              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
-              core.info(`Updated audit status comment ${existing.id}.`);
+            if (existing.length > 0) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing[0].id, body });
+              core.info(`Updated audit status comment ${existing[0].id}.`);
+              // A concurrent or older workflow may have created a duplicate for
+              // the same audit id. Keep one authoritative comment.
+              for (const duplicate of existing.slice(1)) {
+                await github.rest.issues.deleteComment({ owner, repo, comment_id: duplicate.id });
+                core.info(`Deleted duplicate audit status comment ${duplicate.id}.`);
+              }
             } else {
               await github.rest.issues.createComment({ owner, repo, issue_number, body });
               core.info('Created the audit status comment.');

@@ -36,16 +36,12 @@ This document tracks primary software components used by `open-scans`, including
 
 ### AccessLint licence
 
-The AccessLint maintainer confirmed on 2026-12-12 that the project remains
-**MIT-licensed**. The published npm tarball already contains the MIT LICENSE:
-both `@accesslint/core@0.17.0` (the resolved Open Scans dependency) and
-`0.21.0` include a `LICENSE` file (Copyright (c) 2026 AccessLint). The upstream
-GitHub repository still has no LICENSE file at the time of writing; the
-maintainer has said one will be added. Until then, the npm tarball is the
-durable licence evidence for this dependency.
+AccessLint is **MIT-licensed**. On 2026-12-13 GitHub reported the recognised
+licence for `AccessLint/accesslint` as MIT, and the published npm tarballs for
+`@accesslint/core@0.17.0` (the resolved Open Scans dependency) and `0.21.0`
+both include the MIT `LICENSE` file (Copyright (c) 2026 AccessLint).
 
-`@accesslint/core` remains a supported Open Scans engine. Re-check the
-repository after the LICENSE file is added and update this note when present.
+`@accesslint/core` remains a supported Open Scans engine.
 
 QualWeb is not a current dependency and is not selectable. Historical report
 fields may still contain QualWeb data, which remains readable.
