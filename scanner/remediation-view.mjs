@@ -411,7 +411,7 @@ export function renderBeyondAa(groups, { limit = 5 } = {}, esc) {
  * Editorial/semantic advisories grouped by native rule. These are not WCAG
  * failure counts and are not added to remediation opportunities.
  */
-export function renderAdvisories({ patterns = [], change = null } = {}, esc = String) {
+export function renderAdvisories({ patterns = [], change = null, hasNativeWarnings = false } = {}, esc = String) {
   if (!patterns.length) return "";
   const rows = patterns.slice(0, 8).map((pattern) => `<tr>
     <th scope="row">${esc(pattern.rule)}</th>
@@ -430,12 +430,15 @@ export function renderAdvisories({ patterns = [], change = null } = {}, esc = St
       Native engine warnings and suggestions that need human judgment. They are not counted as
       WCAG failures or remediation opportunities, and an unchanged pattern is not repeated as a
       new issue. ${esc(changeText)}
+      ${hasNativeWarnings ? 'Raw rule-level warning evidence remains in <a href="#engine-warnings">native warning evidence</a> below.' : ""}
     </p>
-    <table class="common-issues-table">
-      <caption>Advisory patterns grouped by native rule</caption>
-      <thead><tr><th scope="col">Rule</th><th scope="col">Engine</th><th scope="col">Instances</th><th scope="col">Example message</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
+    <div class="table-wrapper">
+      <table class="common-issues-table">
+        <caption>Advisory patterns grouped by native rule</caption>
+        <thead><tr><th scope="col">Rule</th><th scope="col">Engine</th><th scope="col">Instances</th><th scope="col">Example message</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
   </section>`;
 }
 

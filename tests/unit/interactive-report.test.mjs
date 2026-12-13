@@ -166,6 +166,11 @@ test("generateInteractiveHtml shows ACT alignment for shared rules", () => {
 
 test("canonical metrics and grouped advisories appear in the report", () => {
   const summary = makeSummary({
+    results: [{
+      submittedUrl: "https://example.com/",
+      finalUrl: "https://example.com/",
+      sa11y: { warnings: [{ rule: "LINK_IDENTICAL_NAME", message: "Warning" }] }
+    }],
     reportSummary: {
       metrics: { remediationOpportunities: 67, reportedOccurrences: 1705, advisoryFindings: 101 },
       engines: [],
@@ -185,6 +190,8 @@ test("canonical metrics and grouped advisories appear in the report", () => {
   assert.match(html, /LINK_IDENTICAL_NAME/);
   assert.match(html, /href="#advisories"/);
   assert.match(html, /not counted as\s+WCAG failures/);
+  assert.match(html, /class="table-wrapper"[\s\S]*Advisory patterns grouped by native rule/);
+  assert.match(html, /href="#engine-warnings"/);
 });
 
 test("the report header uses the canonical engine inventory", () => {
