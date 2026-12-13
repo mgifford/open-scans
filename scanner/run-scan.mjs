@@ -2748,19 +2748,6 @@ export function toMarkdownReport(summary, axeVersion = "4.11") {
   if (summary.evidenceSummary) {
     lines.push(renderEvidenceSummaryMarkdown(summary.evidenceSummary));
   }
-  const advisoryPatterns = summary.reportSummary?.advisories?.patterns ?? [];
-  if (advisoryPatterns.length > 0) {
-    lines.push("");
-    lines.push("## Editorial, semantic and usability advisories");
-    lines.push("");
-    lines.push("Native engine warnings that need human judgment. They are not WCAG failures or remediation opportunities.");
-    lines.push("");
-    lines.push("| Rule | Engine | Instances |");
-    lines.push("| --- | --- | ---: |");
-    for (const pattern of advisoryPatterns.slice(0, 8)) {
-      lines.push(`| ${escapeMarkdown(pattern.rule)} | ${escapeMarkdown(pattern.engine ?? "Sa11y")} | ${Number(pattern.count ?? 0).toLocaleString("en-US")} |`);
-    }
-  }
   lines.push(renderFindingVolumeMarkdown());
 
   // Add timing information
@@ -3312,6 +3299,20 @@ export function toMarkdownReport(summary, axeVersion = "4.11") {
       lines.push("", `_Showing the first 20 of ${inventory.patterns.length} patterns; see \`patterns.csv\` for all rows._`);
     }
     lines.push("");
+  }
+
+  const markdownAdvisories = summary.reportSummary?.advisories?.patterns ?? [];
+  if (markdownAdvisories.length > 0) {
+    lines.push("");
+    lines.push("## Editorial, semantic and usability advisories");
+    lines.push("");
+    lines.push("Native engine warnings that need human judgment. They are not WCAG failures or remediation opportunities.");
+    lines.push("");
+    lines.push("| Rule | Engine | Instances |");
+    lines.push("| --- | --- | ---: |");
+    for (const pattern of markdownAdvisories.slice(0, 8)) {
+      lines.push(`| ${escapeMarkdown(pattern.rule)} | ${escapeMarkdown(pattern.engine ?? "Sa11y")} | ${Number(pattern.count ?? 0).toLocaleString("en-US")} |`);
+    }
   }
 
   lines.push("## 📊 Detailed Results");

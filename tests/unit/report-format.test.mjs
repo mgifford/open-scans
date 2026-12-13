@@ -1102,4 +1102,8 @@ test("canonical advisories and engine versions reach the Markdown report", () =>
   assert.match(markdown, /Observed engine versions: axe \(4\.14\.0, 4\.15\.0\), Sa11y 5\.1\.0/);
   assert.match(markdown, /## Editorial, semantic and usability advisories/);
   assert.match(markdown, /\| LINK_IDENTICAL_NAME \| Sa11y \| 83 \|/);
+  assert.ok(
+    markdown.indexOf("## Editorial, semantic and usability advisories") < markdown.indexOf("## 📊 Detailed Results"),
+    "advisories should precede detailed evidence"
+  );
 });
