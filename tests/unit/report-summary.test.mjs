@@ -112,7 +112,9 @@ test("baseline and improving audit comments are concise and include report links
     htmlUrl: "https://example.test/report.html",
     markdownUrl: "https://example.test/report.md"
   });
-  const baselineBody = renderAuditSummaryComment({ summary: baseline, audit: { scheduledFor: "2026-12-13T05:00:00.000Z", timeZone: "America/Toronto" } });
+  const marker = "<!-- open-scans-audit-status: issue-401-2026-12-12T05:00:00.000Z -->";
+  const baselineBody = renderAuditSummaryComment({ summary: baseline, audit: { scheduledFor: "2026-12-13T05:00:00.000Z", timeZone: "America/Toronto" }, marker });
+  assert.equal(baselineBody.split("\n")[0], marker);
   assert.match(baselineBody, /### Weekly accessibility audit/);
   assert.match(baselineBody, /Baseline assessment/);
   assert.match(baselineBody, /\[HTML report\]/);
