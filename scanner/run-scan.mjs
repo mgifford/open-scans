@@ -4130,6 +4130,7 @@ async function main() {
       issueNumber: request.issueNumber,
       auditId,
       engines,
+      engineVersions: getInstalledEngineVersions(),
       targets: targetKeys
     });
   } catch (error) {

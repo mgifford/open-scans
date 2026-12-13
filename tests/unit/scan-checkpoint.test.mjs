@@ -40,6 +40,21 @@ function result(url, overrides = {}) {
   };
 }
 
+test("the checkpoint header preserves installed engine versions", () => {
+  withDirectory((root) => {
+    const directory = join(root, ".scan-output");
+    const created = writeCheckpointHeader(directory, {
+      issueNumber: 401,
+      auditId: "audit-1",
+      engines: ["all"],
+      engineVersions: { axe: "4.14.0", alfa: "0.84.2", equalAccess: null }
+    });
+    assert.deepEqual(created.header.engineVersions, { axe: "4.14.0", alfa: "0.84.2" });
+    const read = readCheckpoint(directory);
+    assert.deepEqual(read.header.engineVersions, { axe: "4.14.0", alfa: "0.84.2" });
+  });
+});
+
 test("the header is written once and identifies the audit", () => {
   withDirectory((directory) => {
     const first = writeCheckpointHeader(directory, {

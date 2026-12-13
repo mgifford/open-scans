@@ -106,6 +106,27 @@ test("engine inventory omits unknown versions and keeps stable order", () => {
   assert.doesNotMatch(formatEngineInventory(summary.engines), /unknown|undefined|null|N\/A/i);
 });
 
+test("mixed engine versions are shown together and excluded from comparison", () => {
+  const current = report({
+    engineVersions: { axe: "4.15.0", alfa: "0.84.2", equalAccess: "4.0.30", accesslint: "0.17.0", sa11y: "5.1.0" },
+    results: [{ finalUrl: "https://example.com/", axe: { failures: [{ fingerprint: "axe-1" }] } }]
+  });
+  const previous = report({
+    engineVersions: { axe: "4.14.0", alfa: "0.84.2", equalAccess: "4.0.30", accesslint: "0.17.0", sa11y: "5.1.0" },
+    results: [{ finalUrl: "https://example.com/", axe: { failures: [{ fingerprint: "axe-1" }] } }]
+  });
+  const summary = buildReportSummary({
+    report: current,
+    previousReport: previous,
+    audit: { engineVersions: { axe: "4.15.0" }, engineVersionsObserved: { axe: ["4.14.0", "4.15.0"] } }
+  });
+  const axe = summary.engines.find((engine) => engine.id === "axe");
+  assert.deepEqual(axe.observedVersions, ["4.14.0", "4.15.0"]);
+  assert.equal(formatEngineInventory(summary.engines), "axe (4.14.0, 4.15.0), ALFA 0.84.2, Equal Access 4.0.30, AccessLint 0.17.0, Sa11y 5.1.0");
+  assert.equal(summary.comparison.status, "partially-comparable");
+  assert.ok(!summary.comparison.comparableEngines.includes("axe"));
+});
+
 test("baseline and improving audit comments are concise and include report links", () => {
   const baseline = buildReportSummary({
     report: report(),
