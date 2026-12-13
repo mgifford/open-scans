@@ -11,10 +11,14 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { buildRemediationGroups } from "./remediation-priority.mjs";
+import { buildRemediationGroups, REMEDIATION_GROUPING_VERSION } from "./remediation-priority.mjs";
 import { OBSERVATION_ENGINES, ENGINE_LABELS } from "./observations.mjs";
 
 export const REPORT_SUMMARY_SCHEMA = "open-scans-report-summary/1";
+// The comment comparison uses the legacy finding fingerprints already attached
+// to each result. Record the algorithm and grouping versions so a future change
+// cannot silently compare incompatible history.
+export const FINDING_FINGERPRINT_VERSION = "legacy-finding-fingerprint/v1";
 
 const ENGINE_ORDER = OBSERVATION_ENGINES;
 const SUPPORTED_ENGINES = ENGINE_ORDER.filter((engine) => engine !== "qualweb");
@@ -209,6 +213,27 @@ function compareFindings(current, previous, currentAudit = null) {
     };
   }
 
+  const previousConfig = previous?.reportSummary?.assessmentConfiguration ?? null;
+  if (previousConfig?.fingerprintVersion && previousConfig.fingerprintVersion !== FINDING_FINGERPRINT_VERSION) {
+    return {
+      status: "not-comparable",
+      limitations: [`Finding fingerprint version changed (${previousConfig.fingerprintVersion} to ${FINDING_FINGERPRINT_VERSION})`],
+      newlyDetected: undefined,
+      noLongerDetected: undefined,
+      persistent: undefined
+    };
+  }
+  if (previousConfig?.remediationGroupingVersion &&
+    previousConfig.remediationGroupingVersion !== REMEDIATION_GROUPING_VERSION) {
+    return {
+      status: "not-comparable",
+      limitations: [`Remediation grouping version changed (${previousConfig.remediationGroupingVersion} to ${REMEDIATION_GROUPING_VERSION})`],
+      newlyDetected: undefined,
+      noLongerDetected: undefined,
+      persistent: undefined
+    };
+  }
+
   const currentSet = requestedEngines(current).join(",");
   const previousSet = requestedEngines(previous).join(",");
   if (currentSet !== previousSet) {
@@ -359,6 +384,15 @@ export function buildReportSummary({
         Number(report?.skippedDueToPageCap ?? 0) === 0
     },
     engines,
+    assessmentConfiguration: {
+      fingerprintVersion: FINDING_FINGERPRINT_VERSION,
+      remediationGroupingVersion: REMEDIATION_GROUPING_VERSION,
+      engines: requestedEngines(report),
+      browser: report?.scanContext?.browser ?? null,
+      viewport: report?.scanContext?.viewport ?? null,
+      colorScheme: report?.scanContext?.colorScheme ?? null,
+      maxUrls: report?.scanUrlCap ?? null
+    },
     metrics,
     comparison,
     advisories: {
