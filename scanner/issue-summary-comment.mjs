@@ -211,6 +211,13 @@ export function renderScanSummaryComment({
   lines.push(`| Reported occurrences | ${n(summary.metrics.reportedOccurrences)} |`);
   lines.push(`| Semantic findings | ${n(summary.metrics.semanticFindings)} |`);
   lines.push(`| Reflow risks | ${n(summary.metrics.reflowRisks)} |`);
+  const trend = summary.comparison?.status === "partially-comparable" || summary.comparison?.status === "not-comparable"
+    ? []
+    : trendTable(summary, timeZone);
+  if (trend.length) {
+    lines.push("");
+    lines.push(...trend);
+  }
   const priorities = priorityBullets(summary);
   if (priorities.length) {
     lines.push("");

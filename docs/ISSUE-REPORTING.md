@@ -107,8 +107,8 @@ count and get no permanent table row.
   another engine upgrades. Browser, viewport or colour-scheme changes make the
   whole assessment not comparable; rule-set changes are not yet tracked.
 - Unknown engine versions allow comparison but are recorded as a limitation.
-- SCAN comments compare with the previous report for the issue, but do not
-  build a four-period trend.
+- SCAN comments build a trend from up to four earlier completed reports for the
+  issue. Partial/interrupted reports are excluded.
 - Existing published comments and reports are not rewritten.
 - Engine versions are recorded for new runs; historical reports without the
   metadata show engine names only.
@@ -127,7 +127,11 @@ correctly shows both axe and Equal Access as executed.
 ## Tests
 
 - `tests/unit/report-summary.test.mjs` — metrics, fingerprints, baseline,
-  stable, incomplete, engine formatting, comment links.
+  stable, incomplete, engine formatting, advisory grouping, SCAN trend,
+  comment links.
+- `tests/unit/report-fixtures.test.mjs` — the real #401 and #473 reports:
+  expected metrics, five/executed engines, the 82 LINK_IDENTICAL_NAME
+  advisories, and SCAN history bounded to earlier reports.
 - `tests/unit/change-tracking.test.mjs` — previous-report seeding.
 - `tests/unit/engine-execution.test.mjs` — lowercase engine normalization.
 - `tests/unit/observations.test.mjs` — installed engine versions with package

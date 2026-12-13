@@ -180,6 +180,24 @@ test("incomplete assessments cannot claim improvement", () => {
   assert.doesNotMatch(body, /Status:\*\* Improving/);
 });
 
+test("scan comments show a multi-period trend when comparison is comparable", () => {
+  const older = report({ scannedAt: "2026-12-01T00:00:00.000Z", results: [result("a")] });
+  const previous = report({ scannedAt: "2026-12-08T00:00:00.000Z", results: [result("a")] });
+  const summary = buildReportSummary({
+    report: report({ results: [result("a")] }),
+    previousReport: previous,
+    historyReports: [
+      { report: older, period: older.scannedAt },
+      { report: previous, period: previous.scannedAt }
+    ],
+    htmlUrl: "H",
+    markdownUrl: "M"
+  });
+  const body = renderScanSummaryComment({ summary, scanTitle: "Example", scannedAt: "2026-12-13T10:33:08.024Z" });
+  assert.match(body, /\| Trend \|/);
+  assert.match(body, /Remediation opportunities/);
+});
+
 test("scan comments prioritize current findings and use only HTML/Markdown links", () => {
   const summary = buildReportSummary({
     report: report(),
