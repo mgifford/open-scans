@@ -130,6 +130,27 @@ occurrences, 3 reflow risks, 96 Sa11y warnings and 50/50 page coverage. The #473
 report yields 39 remediation opportunities and 1,030 occurrences, and now
 correctly shows both axe and Equal Access as executed.
 
+## Compatibility and migration
+
+The new reporting data is additive. Existing artifacts are not rewritten.
+
+- **Existing AUDIT comments** keep their marker. A retry or later action on the
+  same audit updates that comment in place; a finished comment is left as the
+  historical record. Duplicate markers are reduced to one primary comment.
+- **Existing SCAN comments** have no stable marker and are not edited. The next
+  scan creates a new comment in the new format.
+- **Existing reports** do not contain `reportSummary`, `engineVersionsObserved`
+  or the new Markdown engine line. They remain readable; reports are not
+  backfilled.
+- **Comparison metadata** is enforced only when the previous report carries it.
+  An old report with no fingerprint/grouping version does not automatically
+  block comparison; the version guard starts once both sides carry the data.
+- **Engine versions** appear for new runs. Historical reports without versions
+  show engine names only.
+- **Rollback** is renderer-only: remove the new comment/report rendering and the
+  additive fields are ignored by older consumers. No migration writes to
+  existing report files.
+
 ## Tests
 
 - `tests/unit/report-summary.test.mjs` — metrics, fingerprints, baseline,

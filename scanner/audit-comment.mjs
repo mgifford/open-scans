@@ -172,6 +172,20 @@ export function renderAuditStatusComment({
  * @returns {{id: number, body?: string}|null}
  */
 export function findAuditStatusComment(comments, auditId) {
+  return selectAuditStatusComments(comments, auditId).primary;
+}
+
+/**
+ * Select the authoritative comment for an audit and any duplicates a
+ * concurrent run may have created. The first comment is kept; the workflow
+ * updates it and deletes the rest.
+ */
+export function selectAuditStatusComments(comments, auditId) {
   const marker = auditStatusMarker(auditId);
-  return (comments ?? []).find((comment) => String(comment?.body ?? "").includes(marker)) ?? null;
+  const matches = (comments ?? []).filter((comment) => String(comment?.body ?? "").includes(marker));
+  return {
+    marker,
+    primary: matches[0] ?? null,
+    duplicates: matches.slice(1)
+  };
 }

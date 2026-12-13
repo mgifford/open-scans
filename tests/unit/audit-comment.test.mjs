@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import {
   auditStatusMarker,
   findAuditStatusComment,
-  renderAuditStatusComment
+  renderAuditStatusComment,
+  selectAuditStatusComments
 } from "../../scanner/audit-comment.mjs";
 import { createAuditId, summariseAuditStatus } from "../../scanner/scheduled-audit.mjs";
 
@@ -152,6 +153,20 @@ test("engine-level execution coverage is reported separately from WCAG", () => {
   assert.match(body, /\| alfa \| 100 \| 95 \| 5 \| 0 \|/);
   assert.match(body, /\| accesslint \| 100 \| 80 \| 15 \| 0 \|/);
   assert.match(body, /does not establish WCAG conformance/);
+});
+
+test("duplicate comments for one audit are reduced to one primary", () => {
+  const id = "issue-401-2026-12-13T05:00:00.000Z";
+  const marker = auditStatusMarker(id);
+  const comments = [
+    { id: 1, body: `intro\n${marker}\nfirst` },
+    { id: 2, body: "unrelated" },
+    { id: 3, body: `${marker}\nsecond` }
+  ];
+  const selected = selectAuditStatusComments(comments, id);
+  assert.equal(selected.primary.id, 1);
+  assert.deepEqual(selected.duplicates.map((comment) => comment.id), [3]);
+  assert.equal(selected.marker, marker);
 });
 
 test("the status comment is found by marker, not by author or position", () => {
