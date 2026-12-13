@@ -72,6 +72,11 @@ non-zero totals is treated as executed even if the old `engineExecution` says
 Versions are omitted from comments when unknown; placeholder strings are never
 rendered. The manifest and structured metadata retain missing values.
 
+Checkpoint headers and the manifest keep every engine version observed across
+recovery attempts (`engineVersionsObserved`). A mixed-version audit renders both
+versions, for example `axe (4.14.0, 4.15.0)`, and excludes that engine from the
+comparison rather than presenting the assessment as a single build.
+
 ## Comment lifecycle
 
 - One AUDIT comment per assessment, updated in place using the existing
@@ -111,7 +116,8 @@ count and get no permanent table row.
   issue. Partial/interrupted reports are excluded.
 - Existing published comments and reports are not rewritten.
 - Engine versions are recorded for new runs; historical reports without the
-  metadata show engine names only.
+  metadata show engine names only. Mixed versions are preserved when they are
+  present in the manifest or checkpoint header.
 - The full HTML/Markdown report ordering was not changed in this phase.
 
 ## Fixtures used

@@ -88,6 +88,12 @@ export function writeCheckpointHeader(outputDir, header) {
     auditId: header.auditId ?? null,
     startedAt: header.startedAt ?? new Date().toISOString(),
     engines: Array.isArray(header.engines) ? header.engines : [],
+    engineVersions: header.engineVersions && typeof header.engineVersions === "object"
+      ? Object.fromEntries(
+        Object.entries(header.engineVersions)
+          .filter(([, version]) => typeof version === "string" && version.trim())
+      )
+      : {},
     targets: Array.isArray(header.targets) ? header.targets : []
   };
   atomicWrite(path, `${JSON.stringify(value)}\n`);

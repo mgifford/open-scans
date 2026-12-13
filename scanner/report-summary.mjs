@@ -81,12 +81,12 @@ function engineInventory(report, audit) {
       const run = execution[engine] ?? {};
       const executedRuns = numberOrNull(run.executedRuns);
       const executed = run.status === "executed" || executedRuns > 0 || hasTotals(report, engine);
-      const version = versions[engine];
+      const observedVersions = observedVersionsFor(report, audit, engine);
       return {
         id: engine,
         name: ENGINE_LABELS[engine] ?? engine,
-        version: version && !/^(unknown|n\/a|null|undefined)$/i.test(String(version)) ? String(version) : undefined,
-        observedVersions: version ? [String(version)] : [],
+        version: observedVersions[0],
+        observedVersions,
         requested: requested.has(engine),
         executed,
         assessedPages: executed
@@ -140,9 +140,18 @@ function engineVersionsFor(report, audit) {
   return { ...(report?.engineVersions ?? {}), ...(audit?.engineVersions ?? {}) };
 }
 
-function versionFor(report, audit, engine) {
+function observedVersionsFor(report, audit, engine) {
+  const observed = audit?.engineVersionsObserved?.[engine] ??
+    report?.engineVersionsObserved?.[engine] ?? null;
+  if (Array.isArray(observed) && observed.length > 0) {
+    return [...new Set(observed.map(String).filter((value) => value.trim() && !/^(unknown|n\/a|null|undefined)$/i.test(value)))];
+  }
   const value = engineVersionsFor(report, audit)[engine];
-  return value && !/^(unknown|n\/a|null|undefined)$/i.test(String(value)) ? String(value) : null;
+  return value && !/^(unknown|n\/a|null|undefined)$/i.test(String(value)) ? [String(value)] : [];
+}
+
+function versionFor(report, audit, engine) {
+  return observedVersionsFor(report, audit, engine);
 }
 
 function findingsByEngine(report) {
@@ -221,11 +230,14 @@ function compareFindings(current, previous, currentAudit = null) {
     }
     const currentVersion = versionFor(current, currentAudit, engine);
     const previousVersion = versionFor(previous, null, engine);
-    if (currentVersion && previousVersion && currentVersion !== previousVersion) {
-      limitations.push(`${ENGINE_LABELS[engine] ?? engine} version changed (${previousVersion} to ${currentVersion})`);
+    if (currentVersion.length > 0 && previousVersion.length > 0 &&
+      currentVersion.join(",") !== previousVersion.join(",")) {
+      limitations.push(
+        `${ENGINE_LABELS[engine] ?? engine} version changed (${previousVersion.join(", ")} to ${currentVersion.join(", ")})`
+      );
       continue;
     }
-    if (!currentVersion || !previousVersion) {
+    if (currentVersion.length === 0 || previousVersion.length === 0) {
       limitations.push(`${ENGINE_LABELS[engine] ?? engine} version metadata is incomplete`);
     }
     comparableEngines.push(engine);

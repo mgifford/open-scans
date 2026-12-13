@@ -273,6 +273,27 @@ function finalize(args) {
     // Older or compact runs may not include observations.json.
   }
 
+  // A recovered audit can combine results from several attempts. Keep every
+  // version observed, not just the last one, so the report does not claim a
+  // mixed-version assessment used a single engine build.
+  const before = store.read(args.audit);
+  const observedVersions = {};
+  for (const source of [
+    before?.engineVersionsObserved,
+    before?.engineVersions,
+    coverage.header?.engineVersions,
+    engineVersions
+  ]) {
+    for (const [engine, version] of Object.entries(source ?? {})) {
+      if (typeof version !== "string" || !version.trim()) continue;
+      const list = observedVersions[engine] ?? (observedVersions[engine] = []);
+      if (!list.includes(version)) list.push(version);
+    }
+  }
+  const engineVersionsObserved = Object.fromEntries(
+    Object.entries(observedVersions).filter(([, versions]) => versions.length > 0)
+  );
+
   let checkpointRef = null;
   if (coverage.results.length > 0) {
     const directory = dirname(manifestPath(args.state, args.audit));
@@ -306,7 +327,6 @@ function finalize(args) {
     console.error(`[audit-worker] Using default retry settings: ${error.message}`);
   }
 
-  const before = store.read(args.audit);
   const completeAndPublished = coverage.planned > 0 &&
     coverage.completed + coverage.excluded === coverage.planned &&
     published;
@@ -317,6 +337,7 @@ function finalize(args) {
     clearCheckpoint: completeAndPublished,
     engineCoverage: buildEngineCoverage(coverage.results, manifest.configuration?.engines ?? []),
     engineVersions,
+    engineVersionsObserved,
     plannedEvaluations: coverage.planned,
     completedEvaluations: coverage.completed,
     failedEvaluations: coverage.failed,
