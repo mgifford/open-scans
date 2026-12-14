@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "auditId": "issue-493-2026-12-14T05:00:00.000Z",
+  "issueNumber": 493,
+  "issueTitle": "MONDAY: ALL Complete audit - W3C Before and After Demonstration",
+  "issueUrl": "https://github.com/mgifford/open-scans/issues/493",
+  "trigger": "schedule",
+  "scheduledFor": "2026-12-14T05:00:00.000Z",
+  "scheduledForLocalDate": "2026-12-14",
+  "timeZone": "America/Toronto",
+  "deadlineAt": "2026-12-15T05:00:00.000Z",
+  "createdAt": "2026-12-14T17:31:32.019Z",
+  "status": "running",
+  "recovered": true,
+  "recoveredAt": "2026-12-14T17:31:32.019Z",
+  "scope": {
+    "seedUrl": "https://www.w3.org/WAI/demos/bad/Overview.html",
+    "allowedOrigins": [
+      "https://www.w3.org"
+    ],
+    "allowedPathPrefixes": [
+      "/WAI/demos/bad/"
+    ]
+  },
+  "configuration": {
+    "engines": [
+      "all"
+    ],
+    "browser": "chromium",
+    "resolvedBrowser": "chromium",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "colorScheme": "both",
+    "requestedUrls": [
+      "https://www.w3.org/WAI/demos/bad/Overview.html",
+      "https://www.w3.org/WAI/demos/bad/"
+    ],
+    "needsCrawl": false,
+    "crawlBaseUrl": null,
+    "crawlPageCount": null
+  },
+  "execution": {
+    "unit": "url-evaluation",
+    "plannedEvaluations": 0,
+    "completedEvaluations": 0,
+    "failedEvaluations": 0,
+    "pendingEvaluations": 0,
+    "reusedEvaluations": 0,
+    "attempts": 1,
+    "failures": 0,
+    "maxAttempts": 3,
+    "lastAttemptAt": "2026-12-14T17:31:32.019Z",
+    "notBefore": "2026-12-14T17:31:32.019Z",
+    "coverage": "none"
+  },
+  "publication": {
+    "status": "none",
+    "reportPath": null,
+    "publishedAt": null
+  },
+  "lease": {
+    "attemptId": "49348623204-issue-493-2026-12-14T05-00-00-000Z",
+    "workerId": "github-run-49348623204",
+    "acquiredAt": "2026-12-14T17:31:32.019Z",
+    "expiresAt": "2026-12-14T20:31:32.019Z"
+  },
+  "terminalReason": null,
+  "revision": 1,
+  "updatedAt": "2026-12-14T17:31:32.019Z",
+  "completedAt": null
+}
