@@ -10,7 +10,7 @@
   "timeZone": "America/Toronto",
   "deadlineAt": "2026-12-15T05:00:00.000Z",
   "createdAt": "2026-12-14T17:31:32.019Z",
-  "status": "running",
+  "status": "finished",
   "recovered": true,
   "recoveredAt": "2026-12-14T17:31:32.019Z",
   "scope": {
@@ -43,8 +43,8 @@
   },
   "execution": {
     "unit": "url-evaluation",
-    "plannedEvaluations": 0,
-    "completedEvaluations": 0,
+    "plannedEvaluations": 2,
+    "completedEvaluations": 2,
     "failedEvaluations": 0,
     "pendingEvaluations": 0,
     "reusedEvaluations": 0,
@@ -53,21 +53,84 @@
     "maxAttempts": 3,
     "lastAttemptAt": "2026-12-14T17:31:32.019Z",
     "notBefore": "2026-12-14T17:31:32.019Z",
-    "coverage": "none"
+    "coverage": "complete",
+    "excludedEvaluations": 0
   },
   "publication": {
-    "status": "none",
-    "reportPath": null,
-    "publishedAt": null
+    "status": "complete",
+    "reportPath": "reports/issues/issue-493/2026-12-14T17-34-32-490Z/report.html",
+    "publishedAt": "2026-12-14T17:34:44.678Z"
   },
-  "lease": {
-    "attemptId": "49348623204-issue-493-2026-12-14T05-00-00-000Z",
-    "workerId": "github-run-49348623204",
-    "acquiredAt": "2026-12-14T17:31:32.019Z",
-    "expiresAt": "2026-12-14T20:31:32.019Z"
-  },
+  "lease": null,
   "terminalReason": null,
-  "revision": 1,
-  "updatedAt": "2026-12-14T17:31:32.019Z",
-  "completedAt": null
+  "revision": 2,
+  "updatedAt": "2026-12-14T17:34:44.678Z",
+  "completedAt": "2026-12-14T17:34:44.678Z",
+  "engineCoverage": {
+    "axe": {
+      "planned": 2,
+      "completed": 2,
+      "retryPending": 0,
+      "terminalFailures": 0,
+      "excluded": 0,
+      "unsupported": 0
+    },
+    "alfa": {
+      "planned": 2,
+      "completed": 2,
+      "retryPending": 0,
+      "terminalFailures": 0,
+      "excluded": 0,
+      "unsupported": 0
+    },
+    "equalAccess": {
+      "planned": 2,
+      "completed": 2,
+      "retryPending": 0,
+      "terminalFailures": 0,
+      "excluded": 0,
+      "unsupported": 0
+    },
+    "accesslint": {
+      "planned": 2,
+      "completed": 2,
+      "retryPending": 0,
+      "terminalFailures": 0,
+      "excluded": 0,
+      "unsupported": 0
+    },
+    "sa11y": {
+      "planned": 2,
+      "completed": 2,
+      "retryPending": 0,
+      "terminalFailures": 0,
+      "excluded": 0,
+      "unsupported": 0
+    }
+  },
+  "engineVersions": {
+    "alfa": "0.84.2",
+    "equalAccess": "4.0.30",
+    "accesslint": "0.17.0",
+    "sa11y": "5.1.0",
+    "axe": "4.14.0"
+  },
+  "engineVersionsObserved": {
+    "alfa": [
+      "0.84.2"
+    ],
+    "equalAccess": [
+      "4.0.30"
+    ],
+    "accesslint": [
+      "0.17.0"
+    ],
+    "sa11y": [
+      "5.1.0"
+    ],
+    "axe": [
+      "4.14.0"
+    ]
+  },
+  "checkpointRef": null
 }
