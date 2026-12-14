@@ -1,0 +1,2597 @@
+{
+  "schemaVersion": "a11y-observation/1",
+  "generatedAt": "2026-12-14T18:04:50.611Z",
+  "issueNumber": 516,
+  "scanTitle": "AMDL",
+  "scan": {
+    "scannedAt": "2026-12-14T18:04:50.537Z",
+    "scanContext": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "viewportPreset": "desktop",
+      "colorScheme": "both",
+      "browser": "webkit"
+    },
+    "enginesRequested": [
+      "axe",
+      "accesslint"
+    ],
+    "engineExecution": {
+      "axe": {
+        "status": "executed",
+        "error": null,
+        "executedRuns": 1,
+        "failedRuns": 0
+      },
+      "accesslint": {
+        "status": "executed",
+        "error": null,
+        "executedRuns": 1,
+        "failedRuns": 0
+      }
+    },
+    "engineVersions": {
+      "alfa": "0.84.2",
+      "equalAccess": "4.0.30",
+      "accesslint": "0.17.0",
+      "sa11y": "5.1.0",
+      "axe": "4.14.0"
+    }
+  },
+  "documents": [
+    {
+      "url": "https://amdlcircle.com/",
+      "available": true,
+      "documentHash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+      "nodes": 681
+    }
+  ],
+  "counts": {
+    "rawFailures": 25,
+    "observations": 25,
+    "repeatedWithinEngine": 0,
+    "crossEngineEquivalent": 0,
+    "relatedFindings": 0,
+    "provisionalIssues": 25,
+    "unknownRuleObservations": 0,
+    "unknownRuleByEngine": {},
+    "resolvedObservations": 15,
+    "distinctResolvedTargets": 13,
+    "unresolvedTargets": 0,
+    "ambiguousLocators": 1,
+    "byEngine": {
+      "axe": 8,
+      "accesslint": 17
+    },
+    "byLocatorType": {
+      "xpath": 0,
+      "css": 25,
+      "html": 0,
+      "none": 0
+    }
+  },
+  "reconciliation": {
+    "rawFailuresEqualObservations": true,
+    "groupingPreservesObservations": true,
+    "crossEngineEquivalentVerified": false,
+    "note": "Cross-engine equivalents stay at zero until target resolution and rule-semantics checks prove them. A shared locator string, WCAG criterion or ACT rule is not proof."
+  },
+  "observations": [
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "31b20afc50d329e93cbd2b7650ff46bdedfbf6e27e5eede9ba8d94960e6af3b5",
+      "engine": {
+        "name": "axe",
+        "label": "axe",
+        "version": "4.14.0",
+        "ruleId": "aria-required-parent",
+        "originalRuleId": "aria-required-parent",
+        "originalOutcome": "failed",
+        "originalSeverity": "critical",
+        "originalMessage": "Certain ARIA roles must be contained by particular parents",
+        "documentationUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-parent?application=playwright",
+        "standardsReferences": [
+          "wcag2a",
+          "wcag131"
+        ],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": ".elementor-sticky--active > .elementor-container.elementor-column-gap-default > .elementor-element-0704b33.elementor-top-column[data-id=\"0704b33\"] > .elementor-widget-wrap.elementor-element-populated > .elementor-element-419c374.elementor-widget-wpml-language-switcher[data-id=\"419c374\"] > .elementor-widget-container > .wpml-elementor-ls > .wpml-ls-statics-shortcode_actions.wpml-ls.wpml-ls-legacy-list-horizontal > ul[role=\"menu\"] > .wpml-ls-item-it.wpml-ls-current-language.wpml-ls-first-item > .wpml-ls-link[href$=\"amdlcircle.com/\"][role=\"menuitem\"] > .wpml-ls-native[role=\"menuitem\"]",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "matchedElements": 1,
+        "resolvedTargetId": "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/header[1]/section[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/ul[1]/li[1]/a[1]/span[1]",
+        "candidates": [
+          "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/header[1]/section[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/ul[1]/li[1]/a[1]/span[1]"
+        ],
+        "confidence": "high",
+        "ambiguity": null,
+        "framePath": null,
+        "note": null
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<span class=\"wpml-ls-native\" role=\"menuitem\">IT</span>",
+      "message": "Certain ARIA roles must be contained by particular parents",
+      "actRuleIds": [
+        "ff89c9"
+      ],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "mapped",
+        "verified": true,
+        "evidence": "verified",
+        "actRuleIds": [
+          "ff89c9"
+        ],
+        "verifiedActRuleIds": [
+          "ff89c9"
+        ],
+        "candidateActRuleIds": [],
+        "versionAligned": false,
+        "provenance": {
+          "status": "verified",
+          "actRuleIds": [
+            "ff89c9"
+          ],
+          "verifiedActRuleIds": [
+            "ff89c9"
+          ],
+          "candidateActRuleIds": [],
+          "versionAligned": false
+        }
+      },
+      "fingerprints": {
+        "legacy": "f5a6509da384",
+        "occurrence": {
+          "value": "cd4ac8edeb3e1df3db850b3108d00d69e82315bb6d710ae63f4b19813972e0a2",
+          "displayId": "A11Y-OCC-CD4AC8EDEB3E"
+        },
+        "pattern": {
+          "value": "8455c8963fc23fbf2784bdacd45ef8bb2fd76ecc1da16d245f1e0538b48e8eb2",
+          "displayId": "A11Y-PAT-8455C8963FC2"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [
+        "wcag2a",
+        "wcag131"
+      ],
+      "severity": "critical",
+      "rawEvidenceRef": "report.json#/results/0/axe/failures/0",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "c12685cd8b35fbc0a7f1bcea0a7a7cbab661740014bc4dd7710fa22394946a4f",
+      "engine": {
+        "name": "axe",
+        "label": "axe",
+        "version": "4.14.0",
+        "ruleId": "button-name",
+        "originalRuleId": "button-name",
+        "originalOutcome": "failed",
+        "originalSeverity": "critical",
+        "originalMessage": "Buttons must have discernible text",
+        "documentationUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+        "standardsReferences": [
+          "wcag2a",
+          "wcag412"
+        ],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": ".elementor-sticky--active > .elementor-container.elementor-column-gap-default > .elementor-element-1a574ad.elementor-top-column[data-id=\"1a574ad\"] > .elementor-widget-wrap.elementor-element-populated > .elementor-element-d9db1fc.elementor-widget-shortcode[data-id=\"d9db1fc\"] > .elementor-widget-container > .side_tab > .header > .exit.nav_btn",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "matchedElements": 1,
+        "resolvedTargetId": "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/header[1]/section[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/button[1]",
+        "candidates": [
+          "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/header[1]/section[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/button[1]"
+        ],
+        "confidence": "high",
+        "ambiguity": null,
+        "framePath": null,
+        "note": null
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<button class=\"close_nav exit nav_btn\"></button>",
+      "message": "Buttons must have discernible text",
+      "actRuleIds": [
+        "97a4e1",
+        "m6b1q3"
+      ],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "multi-mapped",
+        "verified": true,
+        "evidence": "verified",
+        "actRuleIds": [
+          "97a4e1",
+          "m6b1q3"
+        ],
+        "verifiedActRuleIds": [
+          "97a4e1",
+          "m6b1q3"
+        ],
+        "candidateActRuleIds": [],
+        "versionAligned": false,
+        "provenance": {
+          "status": "verified",
+          "actRuleIds": [
+            "97a4e1",
+            "m6b1q3"
+          ],
+          "verifiedActRuleIds": [
+            "97a4e1",
+            "m6b1q3"
+          ],
+          "candidateActRuleIds": [],
+          "versionAligned": false
+        }
+      },
+      "fingerprints": {
+        "legacy": "66d4581a6261",
+        "occurrence": {
+          "value": "8c2e6de5ef210ac737aa20741d2e047490d42213a9a3f90c266797ee6a639f59",
+          "displayId": "A11Y-OCC-8C2E6DE5EF21"
+        },
+        "pattern": {
+          "value": "c366ce2ce6ac3269fa6df0010e84dc0e0e7c7ea01710e0a23f01857193c646b0",
+          "displayId": "A11Y-PAT-C366CE2CE6AC"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "severity": "critical",
+      "rawEvidenceRef": "report.json#/results/0/axe/failures/1",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "44f64e705ecbef11dc4de7cd39d2685d9174ac418741d2326d9b36bb7c9a4f06",
+      "engine": {
+        "name": "axe",
+        "label": "axe",
+        "version": "4.14.0",
+        "ruleId": "heading-order",
+        "originalRuleId": "heading-order",
+        "originalOutcome": "failed",
+        "originalSeverity": "moderate",
+        "originalMessage": "Heading levels should only increase by one",
+        "documentationUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=playwright",
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": ".elementor-element-7a49e8c > .elementor-widget-container > h4",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "matchedElements": 1,
+        "resolvedTargetId": "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/main[1]/div[1]/div[1]/section[2]/div[1]/div[2]/div[1]/div[1]/div[1]/h4[1]",
+        "candidates": [
+          "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/main[1]/div[1]/div[1]/section[2]/div[1]/div[2]/div[1]/div[1]/div[1]/h4[1]"
+        ],
+        "confidence": "high",
+        "ambiguity": null,
+        "framePath": null,
+        "note": null
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<h4 class=\"elementor-heading-title elementor-size-default\">Siamo uno studio creativo multidisciplinare, sviluppiamo progetti per favorire le relazioni umane</h4>",
+      "message": "Heading levels should only increase by one",
+      "actRuleIds": [],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "unmapped",
+        "verified": false,
+        "evidence": "unmapped",
+        "actRuleIds": [],
+        "verifiedActRuleIds": [],
+        "candidateActRuleIds": [],
+        "versionAligned": null,
+        "provenance": {
+          "status": "unmapped",
+          "actRuleIds": [],
+          "verifiedActRuleIds": [],
+          "candidateActRuleIds": [],
+          "versionAligned": null
+        }
+      },
+      "fingerprints": {
+        "legacy": "446e02638900",
+        "occurrence": {
+          "value": "a4508250e659f92bb43482a9fe08aea3040f113d3e583a6a5f4b1e55f551a412",
+          "displayId": "A11Y-OCC-A4508250E659"
+        },
+        "pattern": {
+          "value": "774bc8278c0e697d7d1f9c74782c088c85e7fe784988595bbc2c5bd401f4fee7",
+          "displayId": "A11Y-PAT-774BC8278C0E"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "moderate",
+      "rawEvidenceRef": "report.json#/results/0/axe/failures/2",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "5aaabe0335ccae3a9db3bce1c5e29789a49b4140f34d69feca54e7d191056041",
+      "engine": {
+        "name": "axe",
+        "label": "axe",
+        "version": "4.14.0",
+        "ruleId": "landmark-unique",
+        "originalRuleId": "landmark-unique",
+        "originalOutcome": "failed",
+        "originalSeverity": "moderate",
+        "originalMessage": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+        "documentationUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-unique?application=playwright",
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": ".elementor-sticky--active > .elementor-container.elementor-column-gap-default > .elementor-element-1a574ad.elementor-top-column[data-id=\"1a574ad\"] > .elementor-widget-wrap.elementor-element-populated > .elementor-element-827e653.elementor-hidden-tablet.elementor-hidden-phone > .elementor-widget-container > .elementor-nav-menu--main.elementor-nav-menu--layout-horizontal.e--pointer-underline",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "matchedElements": 1,
+        "resolvedTargetId": "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/header[1]/section[1]/div[1]/div[1]/div[1]/div[1]/div[1]/nav[1]",
+        "candidates": [
+          "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/header[1]/section[1]/div[1]/div[1]/div[1]/div[1]/div[1]/nav[1]"
+        ],
+        "confidence": "high",
+        "ambiguity": null,
+        "framePath": null,
+        "note": null
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<nav aria-label=\"Menu\" class=\"elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-underline e--animation-fade\">",
+      "message": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+      "actRuleIds": [],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "unmapped",
+        "verified": false,
+        "evidence": "unmapped",
+        "actRuleIds": [],
+        "verifiedActRuleIds": [],
+        "candidateActRuleIds": [],
+        "versionAligned": null,
+        "provenance": {
+          "status": "unmapped",
+          "actRuleIds": [],
+          "verifiedActRuleIds": [],
+          "candidateActRuleIds": [],
+          "versionAligned": null
+        }
+      },
+      "fingerprints": {
+        "legacy": "1a6f8eeed68d",
+        "occurrence": {
+          "value": "4e467c5db9d86c7daa4ed8d1ebc88e5001901aca24a542779c79af07f16ca578",
+          "displayId": "A11Y-OCC-4E467C5DB9D8"
+        },
+        "pattern": {
+          "value": "87d25cd13647094c320099c45b344ae4f5851e6024d83157da6a21d6c7efcc7b",
+          "displayId": "A11Y-PAT-87D25CD13647"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "moderate",
+      "rawEvidenceRef": "report.json#/results/0/axe/failures/3",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "38ff5271d7d689b8448ba07be947a00643fea6c1dc32726118fa973dc5d863bf",
+      "engine": {
+        "name": "axe",
+        "label": "axe",
+        "version": "4.14.0",
+        "ruleId": "link-name",
+        "originalRuleId": "link-name",
+        "originalOutcome": "failed",
+        "originalSeverity": "serious",
+        "originalMessage": "Links must have discernible text",
+        "documentationUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=playwright",
+        "standardsReferences": [
+          "wcag2a",
+          "wcag244",
+          "wcag412"
+        ],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": ".elementor-sticky--active > .elementor-container.elementor-column-gap-default > .elementor-element-1a574ad.elementor-top-column[data-id=\"1a574ad\"] > .elementor-widget-wrap.elementor-element-populated > .elementor-element-d9db1fc.elementor-widget-shortcode[data-id=\"d9db1fc\"] > .elementor-widget-container > .side_tab > .footer > .social_links > .from-bottom.anim:nth-child(1)",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "unverified",
+        "resolutionMethod": "css",
+        "matchedElements": 0,
+        "resolvedTargetId": null,
+        "candidates": [],
+        "confidence": "none",
+        "ambiguity": "unverified-locator",
+        "framePath": null,
+        "note": "the locator matched no element in this snapshot"
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<a class=\"anim from-bottom\" href=\"https://www.instagram.com/amdlcircle/\"><div class=\"instagram\"></div></a>",
+      "message": "Links must have discernible text",
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "mapped",
+        "verified": true,
+        "evidence": "verified",
+        "actRuleIds": [
+          "c487ae"
+        ],
+        "verifiedActRuleIds": [
+          "c487ae"
+        ],
+        "candidateActRuleIds": [],
+        "versionAligned": false,
+        "provenance": {
+          "status": "verified",
+          "actRuleIds": [
+            "c487ae"
+          ],
+          "verifiedActRuleIds": [
+            "c487ae"
+          ],
+          "candidateActRuleIds": [],
+          "versionAligned": false
+        }
+      },
+      "fingerprints": {
+        "legacy": "d0f59a6184de",
+        "occurrence": {
+          "value": "08303af6b4fb3e76d1a134ed1582fc381045688c3d68c557d9769f1b8be9ebae",
+          "displayId": "A11Y-OCC-08303AF6B4FB"
+        },
+        "pattern": {
+          "value": "b4d5a7c44d4d334398e57205fc1ada0e4dc345347334521c590f8410ec9475f9",
+          "displayId": "A11Y-PAT-B4D5A7C44D4D"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [
+        "wcag2a",
+        "wcag244",
+        "wcag412"
+      ],
+      "severity": "serious",
+      "rawEvidenceRef": "report.json#/results/0/axe/failures/4",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "09f1d03ed1c22fc794b3e9b29cddec3d0ec2006dc8ae47b3eeb4b0729c29e991",
+      "engine": {
+        "name": "axe",
+        "label": "axe",
+        "version": "4.14.0",
+        "ruleId": "link-name",
+        "originalRuleId": "link-name",
+        "originalOutcome": "failed",
+        "originalSeverity": "serious",
+        "originalMessage": "Links must have discernible text",
+        "documentationUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=playwright",
+        "standardsReferences": [
+          "wcag2a",
+          "wcag244",
+          "wcag412"
+        ],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": ".elementor-sticky--active > .elementor-container.elementor-column-gap-default > .elementor-element-1a574ad.elementor-top-column[data-id=\"1a574ad\"] > .elementor-widget-wrap.elementor-element-populated > .elementor-element-d9db1fc.elementor-widget-shortcode[data-id=\"d9db1fc\"] > .elementor-widget-container > .side_tab > .footer > .social_links > .from-bottom.anim:nth-child(2)",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "unverified",
+        "resolutionMethod": "css",
+        "matchedElements": 0,
+        "resolvedTargetId": null,
+        "candidates": [],
+        "confidence": "none",
+        "ambiguity": "unverified-locator",
+        "framePath": null,
+        "note": "the locator matched no element in this snapshot"
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<a class=\"anim from-bottom\" href=\"https://www.pinterest.it/amdlcircle/_created/\"><div class=\"pinterest\"></div></a>",
+      "message": "Links must have discernible text",
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "mapped",
+        "verified": true,
+        "evidence": "verified",
+        "actRuleIds": [
+          "c487ae"
+        ],
+        "verifiedActRuleIds": [
+          "c487ae"
+        ],
+        "candidateActRuleIds": [],
+        "versionAligned": false,
+        "provenance": {
+          "status": "verified",
+          "actRuleIds": [
+            "c487ae"
+          ],
+          "verifiedActRuleIds": [
+            "c487ae"
+          ],
+          "candidateActRuleIds": [],
+          "versionAligned": false
+        }
+      },
+      "fingerprints": {
+        "legacy": "f43ddb1c48ce",
+        "occurrence": {
+          "value": "9153c3fc10ebd82b4f2f99a7487b2426a6838ba49a2bc4c917c2b5ed56e3eb63",
+          "displayId": "A11Y-OCC-9153C3FC10EB"
+        },
+        "pattern": {
+          "value": "8275a0be95b4b0b59f87c5f2ee80e5400afe97ee6da540a745b14ca417974999",
+          "displayId": "A11Y-PAT-8275A0BE95B4"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [
+        "wcag2a",
+        "wcag244",
+        "wcag412"
+      ],
+      "severity": "serious",
+      "rawEvidenceRef": "report.json#/results/0/axe/failures/5",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "486e48d249c9a254c955be619def467c021cef0bab571b89e20654cf3da164f7",
+      "engine": {
+        "name": "axe",
+        "label": "axe",
+        "version": "4.14.0",
+        "ruleId": "link-name",
+        "originalRuleId": "link-name",
+        "originalOutcome": "failed",
+        "originalSeverity": "serious",
+        "originalMessage": "Links must have discernible text",
+        "documentationUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=playwright",
+        "standardsReferences": [
+          "wcag2a",
+          "wcag244",
+          "wcag412"
+        ],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": ".elementor-sticky--active > .elementor-container.elementor-column-gap-default > .elementor-element-1a574ad.elementor-top-column[data-id=\"1a574ad\"] > .elementor-widget-wrap.elementor-element-populated > .elementor-element-d9db1fc.elementor-widget-shortcode[data-id=\"d9db1fc\"] > .elementor-widget-container > .side_tab > .footer > .social_links > .from-bottom.anim:nth-child(3)",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "unverified",
+        "resolutionMethod": "css",
+        "matchedElements": 0,
+        "resolvedTargetId": null,
+        "candidates": [],
+        "confidence": "none",
+        "ambiguity": "unverified-locator",
+        "framePath": null,
+        "note": "the locator matched no element in this snapshot"
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<a class=\"anim from-bottom\" href=\"https://www.linkedin.com/company/amdlcircle/\"><div class=\"linkedin\"></div></a>",
+      "message": "Links must have discernible text",
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "mapped",
+        "verified": true,
+        "evidence": "verified",
+        "actRuleIds": [
+          "c487ae"
+        ],
+        "verifiedActRuleIds": [
+          "c487ae"
+        ],
+        "candidateActRuleIds": [],
+        "versionAligned": false,
+        "provenance": {
+          "status": "verified",
+          "actRuleIds": [
+            "c487ae"
+          ],
+          "verifiedActRuleIds": [
+            "c487ae"
+          ],
+          "candidateActRuleIds": [],
+          "versionAligned": false
+        }
+      },
+      "fingerprints": {
+        "legacy": "7cf82c3e9e97",
+        "occurrence": {
+          "value": "1c0d60e8dc2bb7b51c9bd6d59a1795f52577ee65a8966e2f2f61d16b48e2c3fe",
+          "displayId": "A11Y-OCC-1C0D60E8DC2B"
+        },
+        "pattern": {
+          "value": "6da50fe23a5e578b3817022b32bc070c1f6f2218a98044d2b97741c2caeab83c",
+          "displayId": "A11Y-PAT-6DA50FE23A5E"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [
+        "wcag2a",
+        "wcag244",
+        "wcag412"
+      ],
+      "severity": "serious",
+      "rawEvidenceRef": "report.json#/results/0/axe/failures/6",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "1d6cf1945e847f3aa4716edec849fcad8f97fd8906f2febb141ccd5540eab391",
+      "engine": {
+        "name": "axe",
+        "label": "axe",
+        "version": "4.14.0",
+        "ruleId": "page-has-heading-one",
+        "originalRuleId": "page-has-heading-one",
+        "originalOutcome": "failed",
+        "originalSeverity": "moderate",
+        "originalMessage": "Page should contain a level-one heading",
+        "documentationUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=playwright",
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "html",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "matchedElements": 1,
+        "resolvedTargetId": "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]",
+        "candidates": [
+          "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]"
+        ],
+        "confidence": "high",
+        "ambiguity": null,
+        "framePath": null,
+        "note": null
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<html lang=\"it-IT\">",
+      "message": "Page should contain a level-one heading",
+      "actRuleIds": [],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "unmapped",
+        "verified": false,
+        "evidence": "unmapped",
+        "actRuleIds": [],
+        "verifiedActRuleIds": [],
+        "candidateActRuleIds": [],
+        "versionAligned": null,
+        "provenance": {
+          "status": "unmapped",
+          "actRuleIds": [],
+          "verifiedActRuleIds": [],
+          "candidateActRuleIds": [],
+          "versionAligned": null
+        }
+      },
+      "fingerprints": {
+        "legacy": "508cb3ea0484",
+        "occurrence": {
+          "value": "698ca60fc4ca5c49801fc59d9b308b01ce7f0c6b758ae828e6f080ebb934a96e",
+          "displayId": "A11Y-OCC-698CA60FC4CA"
+        },
+        "pattern": {
+          "value": "76485cefeff86b21b45eb2b4242764cd86842df990e55745a903c2ac7c2c2bd8",
+          "displayId": "A11Y-PAT-76485CEFEFF8"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "moderate",
+      "rawEvidenceRef": "report.json#/results/0/axe/failures/7",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "760c4f4b1d2cbcbbf40722833fbff53eb86e0612aca2dfdf6388601d021f0db9",
+      "engine": {
+        "name": "accesslint",
+        "label": "AccessLint",
+        "version": "0.17.0",
+        "ruleId": "keyboard-accessible/nested-interactive",
+        "originalRuleId": "keyboard-accessible/nested-interactive",
+        "originalOutcome": "failed",
+        "originalSeverity": "serious",
+        "originalMessage": "Interactive element <span> is nested inside <a>.",
+        "documentationUrl": null,
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "#header-col--right > div > div[data-id=\"419c374\"] > div > div > div > ul > li:nth-of-type(1) > a[href=\"https://amdlcircle.com/\"] > span",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "unverified",
+        "resolutionMethod": "css",
+        "matchedElements": 0,
+        "resolvedTargetId": null,
+        "candidates": [],
+        "confidence": "none",
+        "ambiguity": "unverified-locator",
+        "framePath": null,
+        "note": "the locator matched no element in this snapshot"
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<span class=\"wpml-ls-native\" role=\"menuitem\">IT</span>",
+      "message": "Interactive element <span> is nested inside <a>.",
+      "actRuleIds": [],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "unmapped",
+        "verified": false,
+        "evidence": "unmapped",
+        "actRuleIds": [],
+        "verifiedActRuleIds": [],
+        "candidateActRuleIds": [],
+        "versionAligned": null,
+        "provenance": {
+          "status": "unmapped",
+          "actRuleIds": [],
+          "verifiedActRuleIds": [],
+          "candidateActRuleIds": [],
+          "versionAligned": null
+        }
+      },
+      "fingerprints": {
+        "legacy": "aa4887f73e09",
+        "occurrence": {
+          "value": "0fd05e81777648a7b7c18c20efa9d0a85dd80eecf6af59130487627dd173a06e",
+          "displayId": "A11Y-OCC-0FD05E817776"
+        },
+        "pattern": {
+          "value": "7f7037fc0eff6655f493b854470e37308431ddd6f4e14466822b50efab181e69",
+          "displayId": "A11Y-PAT-7F7037FC0EFF"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "serious",
+      "rawEvidenceRef": "report.json#/results/0/accesslint/failures/0",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "068e44709b50ba4a3100f8d260530a1890c3eb1d054d27d0aefca5a0943fa535",
+      "engine": {
+        "name": "accesslint",
+        "label": "AccessLint",
+        "version": "0.17.0",
+        "ruleId": "keyboard-accessible/nested-interactive",
+        "originalRuleId": "keyboard-accessible/nested-interactive",
+        "originalOutcome": "failed",
+        "originalSeverity": "serious",
+        "originalMessage": "Interactive element <span> is nested inside <a>.",
+        "documentationUrl": null,
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "#header-col--right > div > div[data-id=\"419c374\"] > div > div > div > ul > li:nth-of-type(1) > a[href=\"https://amdlcircle.com/\"] > span",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "unverified",
+        "resolutionMethod": "css",
+        "matchedElements": 0,
+        "resolvedTargetId": null,
+        "candidates": [],
+        "confidence": "none",
+        "ambiguity": "unverified-locator",
+        "framePath": null,
+        "note": "the locator matched no element in this snapshot"
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<span class=\"wpml-ls-native\" role=\"menuitem\">IT</span>",
+      "message": "Interactive element <span> is nested inside <a>.",
+      "actRuleIds": [],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "unmapped",
+        "verified": false,
+        "evidence": "unmapped",
+        "actRuleIds": [],
+        "verifiedActRuleIds": [],
+        "candidateActRuleIds": [],
+        "versionAligned": null,
+        "provenance": {
+          "status": "unmapped",
+          "actRuleIds": [],
+          "verifiedActRuleIds": [],
+          "candidateActRuleIds": [],
+          "versionAligned": null
+        }
+      },
+      "fingerprints": {
+        "legacy": "aa4887f73e09",
+        "occurrence": {
+          "value": "0fd05e81777648a7b7c18c20efa9d0a85dd80eecf6af59130487627dd173a06e",
+          "displayId": "A11Y-OCC-0FD05E817776"
+        },
+        "pattern": {
+          "value": "7f7037fc0eff6655f493b854470e37308431ddd6f4e14466822b50efab181e69",
+          "displayId": "A11Y-PAT-7F7037FC0EFF"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "serious",
+      "rawEvidenceRef": "report.json#/results/0/accesslint/failures/1",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "3e4d6a2780fc940979ea6672f9ae8667b1da1969a66662e55463f6f24211dae4",
+      "engine": {
+        "name": "accesslint",
+        "label": "AccessLint",
+        "version": "0.17.0",
+        "ruleId": "navigable/page-has-heading-one",
+        "originalRuleId": "navigable/page-has-heading-one",
+        "originalOutcome": "failed",
+        "originalSeverity": "moderate",
+        "originalMessage": "Page does not contain a level-one heading.",
+        "documentationUrl": null,
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "html",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "matchedElements": 1,
+        "resolvedTargetId": "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]",
+        "candidates": [
+          "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]"
+        ],
+        "confidence": "high",
+        "ambiguity": null,
+        "framePath": null,
+        "note": null
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<html>",
+      "message": "Page does not contain a level-one heading.",
+      "actRuleIds": [],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "unmapped",
+        "verified": false,
+        "evidence": "unmapped",
+        "actRuleIds": [],
+        "verifiedActRuleIds": [],
+        "candidateActRuleIds": [],
+        "versionAligned": null,
+        "provenance": {
+          "status": "unmapped",
+          "actRuleIds": [],
+          "verifiedActRuleIds": [],
+          "candidateActRuleIds": [],
+          "versionAligned": null
+        }
+      },
+      "fingerprints": {
+        "legacy": "0a8b977cae6f",
+        "occurrence": {
+          "value": "e7b13541f6d679300ce047c3994adfe1a95934eecd08aebc439387b5cd581395",
+          "displayId": "A11Y-OCC-E7B13541F6D6"
+        },
+        "pattern": {
+          "value": "a86bfdfa0010f0dde779ca5397aa4676a54da74adfeef5fb8d96b572d6aa5a52",
+          "displayId": "A11Y-PAT-A86BFDFA0010"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "moderate",
+      "rawEvidenceRef": "report.json#/results/0/accesslint/failures/2",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "221194577bb8e8c6ed630061555df8e65a4165e9f550641d9c974b3864abac75",
+      "engine": {
+        "name": "accesslint",
+        "label": "AccessLint",
+        "version": "0.17.0",
+        "ruleId": "navigable/heading-order",
+        "originalRuleId": "navigable/heading-order",
+        "originalOutcome": "failed",
+        "originalSeverity": "moderate",
+        "originalMessage": "Heading level 4 skipped from level 2. Use h3 instead.",
+        "documentationUrl": null,
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "div[data-id=\"7a49e8c\"] > div > h4",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "matchedElements": 1,
+        "resolvedTargetId": "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/main[1]/div[1]/div[1]/section[2]/div[1]/div[2]/div[1]/div[1]/div[1]/h4[1]",
+        "candidates": [
+          "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/main[1]/div[1]/div[1]/section[2]/div[1]/div[2]/div[1]/div[1]/div[1]/h4[1]"
+        ],
+        "confidence": "high",
+        "ambiguity": null,
+        "framePath": null,
+        "note": null
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<h4 class=\"elementor-heading-title elementor-size-default\">Siamo uno studio creativo multidisciplinare, sviluppiamo progetti per favorire le relazioni umane</h4>",
+      "message": "Heading level 4 skipped from level 2. Use h3 instead.",
+      "actRuleIds": [],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "unmapped",
+        "verified": false,
+        "evidence": "unmapped",
+        "actRuleIds": [],
+        "verifiedActRuleIds": [],
+        "candidateActRuleIds": [],
+        "versionAligned": null,
+        "provenance": {
+          "status": "unmapped",
+          "actRuleIds": [],
+          "verifiedActRuleIds": [],
+          "candidateActRuleIds": [],
+          "versionAligned": null
+        }
+      },
+      "fingerprints": {
+        "legacy": "93655b6f4d52",
+        "occurrence": {
+          "value": "2936c9d94511145a8ffecad07025df5abaf97bafc4fa7206e3f81a612ffd09f1",
+          "displayId": "A11Y-OCC-2936C9D94511"
+        },
+        "pattern": {
+          "value": "398ea695912e61d975e61cf925ca4e8782a58b391c1c9f3ea51efc7a82ccbdeb",
+          "displayId": "A11Y-PAT-398EA695912E"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "moderate",
+      "rawEvidenceRef": "report.json#/results/0/accesslint/failures/3",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "e444a016c803a792b949d309a5da184a69209f180b08aee036bada47be66d18c",
+      "engine": {
+        "name": "accesslint",
+        "label": "AccessLint",
+        "version": "0.17.0",
+        "ruleId": "navigable/heading-order",
+        "originalRuleId": "navigable/heading-order",
+        "originalOutcome": "failed",
+        "originalSeverity": "moderate",
+        "originalMessage": "Heading level 4 skipped from level 2. Use h3 instead.",
+        "documentationUrl": null,
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "div[data-id=\"af4555a\"] > div > h4",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "matchedElements": 1,
+        "resolvedTargetId": "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/main[1]/div[1]/div[1]/section[4]/div[1]/div[1]/div[1]/div[4]/div[1]/h4[1]",
+        "candidates": [
+          "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/main[1]/div[1]/div[1]/section[4]/div[1]/div[1]/div[1]/div[4]/div[1]/h4[1]"
+        ],
+        "confidence": "high",
+        "ambiguity": null,
+        "framePath": null,
+        "note": null
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<h4 class=\"elementor-heading-title elementor-size-default\">Nei nostri progetti confluiscono competenze di architettura, design, grafica e arte<br> \nper creare ambienti fluidi e accoglienti</h4>",
+      "message": "Heading level 4 skipped from level 2. Use h3 instead.",
+      "actRuleIds": [],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "unmapped",
+        "verified": false,
+        "evidence": "unmapped",
+        "actRuleIds": [],
+        "verifiedActRuleIds": [],
+        "candidateActRuleIds": [],
+        "versionAligned": null,
+        "provenance": {
+          "status": "unmapped",
+          "actRuleIds": [],
+          "verifiedActRuleIds": [],
+          "candidateActRuleIds": [],
+          "versionAligned": null
+        }
+      },
+      "fingerprints": {
+        "legacy": "302f7b6abb7b",
+        "occurrence": {
+          "value": "103f17b618b8effbc2c14e230747b7d511d1622c046175aec0b7e825fadeba36",
+          "displayId": "A11Y-OCC-103F17B618B8"
+        },
+        "pattern": {
+          "value": "ed00c59fc070f38d1a1bc6bf5f719bb6428cd2a9acf6141049fd40f9baf92c0f",
+          "displayId": "A11Y-PAT-ED00C59FC070"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "moderate",
+      "rawEvidenceRef": "report.json#/results/0/accesslint/failures/4",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "07acc433feaaa66176789a9fe13ce39539027fa591ed7847390597eee7d82453",
+      "engine": {
+        "name": "accesslint",
+        "label": "AccessLint",
+        "version": "0.17.0",
+        "ruleId": "navigable/empty-heading",
+        "originalRuleId": "navigable/empty-heading",
+        "originalOutcome": "failed",
+        "originalSeverity": "minor",
+        "originalMessage": "Heading is empty. Add text content or remove the heading element.",
+        "documentationUrl": null,
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "div[data-id=\"ed960ec\"] > div > h2",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "matchedElements": 1,
+        "resolvedTargetId": "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/main[1]/div[1]/div[1]/section[3]/div[1]/div[2]/div[1]/section[1]/div[1]/div[1]/div[1]/div[1]/div[1]/h2[1]",
+        "candidates": [
+          "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/main[1]/div[1]/div[1]/section[3]/div[1]/div[2]/div[1]/section[1]/div[1]/div[1]/div[1]/div[1]/div[1]/h2[1]"
+        ],
+        "confidence": "high",
+        "ambiguity": null,
+        "framePath": null,
+        "note": null
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<h2 class=\"elementor-heading-title elementor-size-default\"><a href=\"/projects?filter=ARCHITECTURE\">Architettura</a></h2>",
+      "message": "Heading is empty. Add text content or remove the heading element.",
+      "actRuleIds": [],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "unmapped",
+        "verified": false,
+        "evidence": "unmapped",
+        "actRuleIds": [],
+        "verifiedActRuleIds": [],
+        "candidateActRuleIds": [],
+        "versionAligned": null,
+        "provenance": {
+          "status": "unmapped",
+          "actRuleIds": [],
+          "verifiedActRuleIds": [],
+          "candidateActRuleIds": [],
+          "versionAligned": null
+        }
+      },
+      "fingerprints": {
+        "legacy": "229028b01333",
+        "occurrence": {
+          "value": "3a5e6c5f27fdf77600319f3bf80e1bb95d6d42d65a8853f279e054a418dd1401",
+          "displayId": "A11Y-OCC-3A5E6C5F27FD"
+        },
+        "pattern": {
+          "value": "b02de5ba6a0aec821f4ff0f2e2fd46b4852caac19464325adadf727c5e262b8f",
+          "displayId": "A11Y-PAT-B02DE5BA6A0A"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "minor",
+      "rawEvidenceRef": "report.json#/results/0/accesslint/failures/5",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "e1ec07f48a6ff18aec91e73937227437ada291a0eda8a10e266be79e3eabba3c",
+      "engine": {
+        "name": "accesslint",
+        "label": "AccessLint",
+        "version": "0.17.0",
+        "ruleId": "navigable/empty-heading",
+        "originalRuleId": "navigable/empty-heading",
+        "originalOutcome": "failed",
+        "originalSeverity": "minor",
+        "originalMessage": "Heading is empty. Add text content or remove the heading element.",
+        "documentationUrl": null,
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "div[data-id=\"24af53a\"] > div > h2",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "matchedElements": 1,
+        "resolvedTargetId": "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/main[1]/div[1]/div[1]/section[3]/div[1]/div[2]/div[1]/section[2]/div[1]/div[1]/div[1]/div[1]/div[1]/h2[1]",
+        "candidates": [
+          "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/main[1]/div[1]/div[1]/section[3]/div[1]/div[2]/div[1]/section[2]/div[1]/div[1]/div[1]/div[1]/div[1]/h2[1]"
+        ],
+        "confidence": "high",
+        "ambiguity": null,
+        "framePath": null,
+        "note": null
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<h2 class=\"elementor-heading-title elementor-size-default\"><a href=\"/projects?filter=INTERIORS\">Interni</a></h2>",
+      "message": "Heading is empty. Add text content or remove the heading element.",
+      "actRuleIds": [],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "unmapped",
+        "verified": false,
+        "evidence": "unmapped",
+        "actRuleIds": [],
+        "verifiedActRuleIds": [],
+        "candidateActRuleIds": [],
+        "versionAligned": null,
+        "provenance": {
+          "status": "unmapped",
+          "actRuleIds": [],
+          "verifiedActRuleIds": [],
+          "candidateActRuleIds": [],
+          "versionAligned": null
+        }
+      },
+      "fingerprints": {
+        "legacy": "85b108386972",
+        "occurrence": {
+          "value": "ceb0a36ffaf835957e346883c6b3a6a65aa487c71a9c300e30f9bc696e7e7f70",
+          "displayId": "A11Y-OCC-CEB0A36FFAF8"
+        },
+        "pattern": {
+          "value": "c81e0346ed4fa7cc82585563ffdf2b41e9fe27e9b3d701f8488841e7c09d0c98",
+          "displayId": "A11Y-PAT-C81E0346ED4F"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "minor",
+      "rawEvidenceRef": "report.json#/results/0/accesslint/failures/6",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "89ec606cd4aa243ffb136036286779650f1c79191d0a723f7d203a5fcb5b3ad9",
+      "engine": {
+        "name": "accesslint",
+        "label": "AccessLint",
+        "version": "0.17.0",
+        "ruleId": "navigable/empty-heading",
+        "originalRuleId": "navigable/empty-heading",
+        "originalOutcome": "failed",
+        "originalSeverity": "minor",
+        "originalMessage": "Heading is empty. Add text content or remove the heading element.",
+        "documentationUrl": null,
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "div[data-id=\"c6fba22\"] > div > h2",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "matchedElements": 1,
+        "resolvedTargetId": "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/main[1]/div[1]/div[1]/section[3]/div[1]/div[2]/div[1]/section[3]/div[1]/div[1]/div[1]/div[1]/div[1]/h2[1]",
+        "candidates": [
+          "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/main[1]/div[1]/div[1]/section[3]/div[1]/div[2]/div[1]/section[3]/div[1]/div[1]/div[1]/div[1]/div[1]/h2[1]"
+        ],
+        "confidence": "high",
+        "ambiguity": null,
+        "framePath": null,
+        "note": null
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<h2 class=\"elementor-heading-title elementor-size-default\"><a href=\"/projects?filter=DESIGN\">Design</a></h2>",
+      "message": "Heading is empty. Add text content or remove the heading element.",
+      "actRuleIds": [],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "unmapped",
+        "verified": false,
+        "evidence": "unmapped",
+        "actRuleIds": [],
+        "verifiedActRuleIds": [],
+        "candidateActRuleIds": [],
+        "versionAligned": null,
+        "provenance": {
+          "status": "unmapped",
+          "actRuleIds": [],
+          "verifiedActRuleIds": [],
+          "candidateActRuleIds": [],
+          "versionAligned": null
+        }
+      },
+      "fingerprints": {
+        "legacy": "814331e851e5",
+        "occurrence": {
+          "value": "1118c772ad34701b8fb62d2f2cad23cb3d8b87ff1078614432bb7fdda5c26ab2",
+          "displayId": "A11Y-OCC-1118C772AD34"
+        },
+        "pattern": {
+          "value": "02bc6a76abbd0903f2effad7d3760801c6554c6911722cffc7a8740ffa0502ee",
+          "displayId": "A11Y-PAT-02BC6A76ABBD"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "minor",
+      "rawEvidenceRef": "report.json#/results/0/accesslint/failures/7",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "97a00ea71fd8394e80b79b596a02de65fa25e04a1c6b47a85ad9f221b34c6975",
+      "engine": {
+        "name": "accesslint",
+        "label": "AccessLint",
+        "version": "0.17.0",
+        "ruleId": "navigable/empty-heading",
+        "originalRuleId": "navigable/empty-heading",
+        "originalOutcome": "failed",
+        "originalSeverity": "minor",
+        "originalMessage": "Heading is empty. Add text content or remove the heading element.",
+        "documentationUrl": null,
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "div[data-id=\"a5aa1bb\"] > div > h2",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "matchedElements": 1,
+        "resolvedTargetId": "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/main[1]/div[1]/div[1]/section[3]/div[1]/div[2]/div[1]/section[4]/div[1]/div[1]/div[1]/div[1]/div[1]/h2[1]",
+        "candidates": [
+          "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/main[1]/div[1]/div[1]/section[3]/div[1]/div[2]/div[1]/section[4]/div[1]/div[1]/div[1]/div[1]/div[1]/h2[1]"
+        ],
+        "confidence": "high",
+        "ambiguity": null,
+        "framePath": null,
+        "note": null
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<h2 class=\"elementor-heading-title elementor-size-default\"><a href=\"/projects?filter=GRAPHICS\">Grafica</a></h2>",
+      "message": "Heading is empty. Add text content or remove the heading element.",
+      "actRuleIds": [],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "unmapped",
+        "verified": false,
+        "evidence": "unmapped",
+        "actRuleIds": [],
+        "verifiedActRuleIds": [],
+        "candidateActRuleIds": [],
+        "versionAligned": null,
+        "provenance": {
+          "status": "unmapped",
+          "actRuleIds": [],
+          "verifiedActRuleIds": [],
+          "candidateActRuleIds": [],
+          "versionAligned": null
+        }
+      },
+      "fingerprints": {
+        "legacy": "0e7ebec4ecb7",
+        "occurrence": {
+          "value": "eac7c73bd83a4da70dca01fe7add1501860f70a47e25f64c37c66c6c1fd53d5b",
+          "displayId": "A11Y-OCC-EAC7C73BD83A"
+        },
+        "pattern": {
+          "value": "77b985c05ddd9c09e948530d6c618b648323cd8460a72948bfd7dbfd80f61b8c",
+          "displayId": "A11Y-PAT-77B985C05DDD"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "minor",
+      "rawEvidenceRef": "report.json#/results/0/accesslint/failures/8",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "5f2457fdd4e4cef8a6044d4833d3482cd317601b0222e0badee096c3f9012221",
+      "engine": {
+        "name": "accesslint",
+        "label": "AccessLint",
+        "version": "0.17.0",
+        "ruleId": "navigable/empty-heading",
+        "originalRuleId": "navigable/empty-heading",
+        "originalOutcome": "failed",
+        "originalSeverity": "minor",
+        "originalMessage": "Heading is empty. Add text content or remove the heading element.",
+        "documentationUrl": null,
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "div[data-id=\"a076c07\"] > div > h2",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "matchedElements": 1,
+        "resolvedTargetId": "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/main[1]/div[1]/div[1]/section[3]/div[1]/div[2]/div[1]/section[5]/div[1]/div[1]/div[1]/div[1]/div[1]/h2[1]",
+        "candidates": [
+          "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/main[1]/div[1]/div[1]/section[3]/div[1]/div[2]/div[1]/section[5]/div[1]/div[1]/div[1]/div[1]/div[1]/h2[1]"
+        ],
+        "confidence": "high",
+        "ambiguity": null,
+        "framePath": null,
+        "note": null
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<h2 class=\"elementor-heading-title elementor-size-default\"><a href=\"/projects?filter=ART\">Arte</a></h2>",
+      "message": "Heading is empty. Add text content or remove the heading element.",
+      "actRuleIds": [],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "unmapped",
+        "verified": false,
+        "evidence": "unmapped",
+        "actRuleIds": [],
+        "verifiedActRuleIds": [],
+        "candidateActRuleIds": [],
+        "versionAligned": null,
+        "provenance": {
+          "status": "unmapped",
+          "actRuleIds": [],
+          "verifiedActRuleIds": [],
+          "candidateActRuleIds": [],
+          "versionAligned": null
+        }
+      },
+      "fingerprints": {
+        "legacy": "27b0939793b2",
+        "occurrence": {
+          "value": "bfb53ae3c885e4597253585ac16202493453d33cd27207f857670c63b1faf8b4",
+          "displayId": "A11Y-OCC-BFB53AE3C885"
+        },
+        "pattern": {
+          "value": "f4125372d09d0d64f46fd2149ee797e55276456b94afe5b6162c708fe54f1991",
+          "displayId": "A11Y-PAT-F4125372D09D"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "minor",
+      "rawEvidenceRef": "report.json#/results/0/accesslint/failures/9",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "a17eb7792379e31eccd933c9445acd273e3d63ecc763d710e31b4f3686f95ad6",
+      "engine": {
+        "name": "accesslint",
+        "label": "AccessLint",
+        "version": "0.17.0",
+        "ruleId": "navigable/link-name",
+        "originalRuleId": "navigable/link-name",
+        "originalOutcome": "failed",
+        "originalSeverity": "serious",
+        "originalMessage": "Link has no discernible text.",
+        "documentationUrl": null,
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "#side_nav > div:nth-of-type(3) > div:nth-of-type(1) > a[href=\"https://www.instagram.com/amdlcircle/\"]",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "unverified",
+        "resolutionMethod": "css",
+        "matchedElements": 0,
+        "resolvedTargetId": null,
+        "candidates": [],
+        "confidence": "none",
+        "ambiguity": "unverified-locator",
+        "framePath": null,
+        "note": "the locator matched no element in this snapshot"
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<a class=\"anim from-bottom\" href=\"https://www.instagram.com/amdlcircle/\"><div class=\"instagram\"></div></a>",
+      "message": "Link has no discernible text.",
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "mapped",
+        "verified": true,
+        "evidence": "verified",
+        "actRuleIds": [
+          "c487ae"
+        ],
+        "verifiedActRuleIds": [
+          "c487ae"
+        ],
+        "candidateActRuleIds": [],
+        "versionAligned": false,
+        "provenance": {
+          "status": "verified",
+          "actRuleIds": [
+            "c487ae"
+          ],
+          "verifiedActRuleIds": [
+            "c487ae"
+          ],
+          "candidateActRuleIds": [],
+          "versionAligned": false
+        }
+      },
+      "fingerprints": {
+        "legacy": "89e447dc14fb",
+        "occurrence": {
+          "value": "2b2569bf85c24eb21a8b7a6ecb6f7a8a26321a846e267f16b3fd41f995b2fd61",
+          "displayId": "A11Y-OCC-2B2569BF85C2"
+        },
+        "pattern": {
+          "value": "778f1c7293017d46336d9f8647597ba7b2472dde6cb947c05bd51a4bc4a4406a",
+          "displayId": "A11Y-PAT-778F1C729301"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "serious",
+      "rawEvidenceRef": "report.json#/results/0/accesslint/failures/10",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "2723b11bc4c93f282c732b2295fa533598cbde4fc7b32d16603cecbc9e03fc05",
+      "engine": {
+        "name": "accesslint",
+        "label": "AccessLint",
+        "version": "0.17.0",
+        "ruleId": "navigable/link-name",
+        "originalRuleId": "navigable/link-name",
+        "originalOutcome": "failed",
+        "originalSeverity": "serious",
+        "originalMessage": "Link has no discernible text.",
+        "documentationUrl": null,
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "#side_nav > div:nth-of-type(3) > div:nth-of-type(1) > a[href=\"https://www.pinterest.it/amdlcircle/_created/\"]",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "unverified",
+        "resolutionMethod": "css",
+        "matchedElements": 0,
+        "resolvedTargetId": null,
+        "candidates": [],
+        "confidence": "none",
+        "ambiguity": "unverified-locator",
+        "framePath": null,
+        "note": "the locator matched no element in this snapshot"
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<a class=\"anim from-bottom\" href=\"https://www.pinterest.it/amdlcircle/_created/\"><div class=\"pinterest\"></div></a>",
+      "message": "Link has no discernible text.",
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "mapped",
+        "verified": true,
+        "evidence": "verified",
+        "actRuleIds": [
+          "c487ae"
+        ],
+        "verifiedActRuleIds": [
+          "c487ae"
+        ],
+        "candidateActRuleIds": [],
+        "versionAligned": false,
+        "provenance": {
+          "status": "verified",
+          "actRuleIds": [
+            "c487ae"
+          ],
+          "verifiedActRuleIds": [
+            "c487ae"
+          ],
+          "candidateActRuleIds": [],
+          "versionAligned": false
+        }
+      },
+      "fingerprints": {
+        "legacy": "26d7fb0976b6",
+        "occurrence": {
+          "value": "a892e15bcd2dafcd864118bd8020433c9a0ad1f699a3b95c2fd2a106afef068f",
+          "displayId": "A11Y-OCC-A892E15BCD2D"
+        },
+        "pattern": {
+          "value": "da3a6211888054ad54cd9a5648196a32e94da473a6e2ac2ce3f66e51e133e6a7",
+          "displayId": "A11Y-PAT-DA3A62118880"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "serious",
+      "rawEvidenceRef": "report.json#/results/0/accesslint/failures/11",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "0c8c11ef8e47765cd1b09f183eee9a1c13fae65ede04825c756ec259ca81145c",
+      "engine": {
+        "name": "accesslint",
+        "label": "AccessLint",
+        "version": "0.17.0",
+        "ruleId": "navigable/link-name",
+        "originalRuleId": "navigable/link-name",
+        "originalOutcome": "failed",
+        "originalSeverity": "serious",
+        "originalMessage": "Link has no discernible text.",
+        "documentationUrl": null,
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "#side_nav > div:nth-of-type(3) > div:nth-of-type(1) > a[href=\"https://www.linkedin.com/company/amdlcircle/\"]",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "unverified",
+        "resolutionMethod": "css",
+        "matchedElements": 0,
+        "resolvedTargetId": null,
+        "candidates": [],
+        "confidence": "none",
+        "ambiguity": "unverified-locator",
+        "framePath": null,
+        "note": "the locator matched no element in this snapshot"
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<a class=\"anim from-bottom\" href=\"https://www.linkedin.com/company/amdlcircle/\"><div class=\"linkedin\"></div></a>",
+      "message": "Link has no discernible text.",
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "mapped",
+        "verified": true,
+        "evidence": "verified",
+        "actRuleIds": [
+          "c487ae"
+        ],
+        "verifiedActRuleIds": [
+          "c487ae"
+        ],
+        "candidateActRuleIds": [],
+        "versionAligned": false,
+        "provenance": {
+          "status": "verified",
+          "actRuleIds": [
+            "c487ae"
+          ],
+          "verifiedActRuleIds": [
+            "c487ae"
+          ],
+          "candidateActRuleIds": [],
+          "versionAligned": false
+        }
+      },
+      "fingerprints": {
+        "legacy": "536ef6b9c99e",
+        "occurrence": {
+          "value": "9c9a77c7ed5e9505dd6d98c43b409b782caf4be403de25483bb1587ceb31c698",
+          "displayId": "A11Y-OCC-9C9A77C7ED5E"
+        },
+        "pattern": {
+          "value": "adc84bb421bdd7e1847d06cc7d69947bda26e777e36ad3a8ef7a9bb4261b314a",
+          "displayId": "A11Y-PAT-ADC84BB421BD"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "serious",
+      "rawEvidenceRef": "report.json#/results/0/accesslint/failures/12",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "868b7998cd786b6d59271b23820b69f295cd334204f4ff33e7635649e115a987",
+      "engine": {
+        "name": "accesslint",
+        "label": "AccessLint",
+        "version": "0.17.0",
+        "ruleId": "landmarks/landmark-unique",
+        "originalRuleId": "landmarks/landmark-unique",
+        "originalOutcome": "failed",
+        "originalSeverity": "moderate",
+        "originalMessage": "Multiple navigation landmarks have the same label \"menu\".",
+        "documentationUrl": null,
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "body > header > section[data-id=\"281ba0f\"] > div > div[data-id=\"1a574ad\"] > div > div[data-id=\"827e653\"] > div > nav[aria-label=\"Menu\"]",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "ambiguous",
+        "resolutionMethod": "css",
+        "matchedElements": 2,
+        "resolvedTargetId": null,
+        "candidates": [
+          "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/header[1]/section[1]/div[1]/div[1]/div[1]/div[1]/div[1]/nav[1]",
+          "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/header[1]/section[2]/div[1]/div[1]/div[1]/div[1]/div[1]/nav[1]"
+        ],
+        "confidence": "low",
+        "ambiguity": "ambiguous-or-shared-locator",
+        "framePath": null,
+        "note": "the locator matched 2 elements; it does not identify one target"
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<nav aria-label=\"Menu\" class=\"elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-underline e--animation-fade\">\n\t\t\t\t<ul id=\"menu-1-827e653\" class=\"e...",
+      "message": "Multiple navigation landmarks have the same label \"menu\".",
+      "actRuleIds": [],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "unmapped",
+        "verified": false,
+        "evidence": "unmapped",
+        "actRuleIds": [],
+        "verifiedActRuleIds": [],
+        "candidateActRuleIds": [],
+        "versionAligned": null,
+        "provenance": {
+          "status": "unmapped",
+          "actRuleIds": [],
+          "verifiedActRuleIds": [],
+          "candidateActRuleIds": [],
+          "versionAligned": null
+        }
+      },
+      "fingerprints": {
+        "legacy": "f0a7659dcbb7",
+        "occurrence": {
+          "value": "2f6ad3c101791986bd9b7b81c756ffb5d9ec4e2897cc09bc48af0be514f772d4",
+          "displayId": "A11Y-OCC-2F6AD3C10179"
+        },
+        "pattern": {
+          "value": "38dccb6f74cd5ad6c1066dc9651a61bbde7c188989eefbcb2d37115d273e0acb",
+          "displayId": "A11Y-PAT-38DCCB6F74CD"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "moderate",
+      "rawEvidenceRef": "report.json#/results/0/accesslint/failures/13",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "8f38c3aadb0d2f2a279fa843940c587c3aad3315ccd7468044b3017136c4532d",
+      "engine": {
+        "name": "accesslint",
+        "label": "AccessLint",
+        "version": "0.17.0",
+        "ruleId": "landmarks/landmark-unique",
+        "originalRuleId": "landmarks/landmark-unique",
+        "originalOutcome": "failed",
+        "originalSeverity": "moderate",
+        "originalMessage": "Multiple navigation landmarks have the same label \"menu\".",
+        "documentationUrl": null,
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "div[data-id=\"7f9b4db\"] > div > nav[aria-label=\"Menu\"]",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "matchedElements": 1,
+        "resolvedTargetId": "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/footer[1]/section[1]/div[1]/div[2]/div[1]/div[1]/div[1]/nav[1]",
+        "candidates": [
+          "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/footer[1]/section[1]/div[1]/div[2]/div[1]/div[1]/div[1]/nav[1]"
+        ],
+        "confidence": "high",
+        "ambiguity": null,
+        "framePath": null,
+        "note": null
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<nav aria-label=\"Menu\" class=\"elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-underline e--animation-fade\">\n\t\t\t\t<ul id=\"menu-1-7f9b4db\" class=\"e...",
+      "message": "Multiple navigation landmarks have the same label \"menu\".",
+      "actRuleIds": [],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "unmapped",
+        "verified": false,
+        "evidence": "unmapped",
+        "actRuleIds": [],
+        "verifiedActRuleIds": [],
+        "candidateActRuleIds": [],
+        "versionAligned": null,
+        "provenance": {
+          "status": "unmapped",
+          "actRuleIds": [],
+          "verifiedActRuleIds": [],
+          "candidateActRuleIds": [],
+          "versionAligned": null
+        }
+      },
+      "fingerprints": {
+        "legacy": "f77cdc59db6d",
+        "occurrence": {
+          "value": "bf5741db8d37e612e178cb76d2591b007a53380b53f00edfc6ae7088a9510fa6",
+          "displayId": "A11Y-OCC-BF5741DB8D37"
+        },
+        "pattern": {
+          "value": "b3cfa831eec9c31919582b2fa4d7ff7c7c597d373c060741d7981f69dd3508f2",
+          "displayId": "A11Y-PAT-B3CFA831EEC9"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "moderate",
+      "rawEvidenceRef": "report.json#/results/0/accesslint/failures/14",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "2bd75e3c3d77f21af4c3cd24a105784f1c63de7aaeea4fa3cf52a4527c1e10b7",
+      "engine": {
+        "name": "accesslint",
+        "label": "AccessLint",
+        "version": "0.17.0",
+        "ruleId": "landmarks/region",
+        "originalRuleId": "landmarks/region",
+        "originalOutcome": "failed",
+        "originalSeverity": "moderate",
+        "originalMessage": "Content is not contained within a landmark region.",
+        "documentationUrl": null,
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "#iubenda-cs-banner",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": true,
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "matchedElements": 1,
+        "resolvedTargetId": "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/div[1]",
+        "candidates": [
+          "dom:v1:c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57:/html[1]/body[1]/div[1]"
+        ],
+        "confidence": "high",
+        "ambiguity": null,
+        "framePath": null,
+        "note": null
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<div id=\"iubenda-cs-banner\" style=\"z-index:99999998 !important;\" class=\"iubenda-cs-default-floating iubenda-cs-top iubenda-cs-center iubenda-cs-slidein iubenda-cs-visible iubenda-cs-scrollable\"><div c...",
+      "message": "Content is not contained within a landmark region.",
+      "actRuleIds": [],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "unmapped",
+        "verified": false,
+        "evidence": "unmapped",
+        "actRuleIds": [],
+        "verifiedActRuleIds": [],
+        "candidateActRuleIds": [],
+        "versionAligned": null,
+        "provenance": {
+          "status": "unmapped",
+          "actRuleIds": [],
+          "verifiedActRuleIds": [],
+          "candidateActRuleIds": [],
+          "versionAligned": null
+        }
+      },
+      "fingerprints": {
+        "legacy": "3fc98a2b3a4f",
+        "occurrence": {
+          "value": "0a9452f77dc5e586d6b8a68b5d94a2cd52492e8672b9badddbfcb7bff08e454f",
+          "displayId": "A11Y-OCC-0A9452F77DC5"
+        },
+        "pattern": {
+          "value": "c55efc1b018e7d6f5e05562e972720e9c63ea04b6a98a08850a6b24a03fcdef6",
+          "displayId": "A11Y-PAT-C55EFC1B018E"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "moderate",
+      "rawEvidenceRef": "report.json#/results/0/accesslint/failures/15",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    },
+    {
+      "schemaVersion": "a11y-observation/1",
+      "observationId": "aafc0614d70f09afd1def1d87c0bf01b77d390a89ca296fbbecf7dd1c9fa817d",
+      "engine": {
+        "name": "accesslint",
+        "label": "AccessLint",
+        "version": "0.17.0",
+        "ruleId": "labels-and-names/button-name",
+        "originalRuleId": "labels-and-names/button-name",
+        "originalOutcome": "failed",
+        "originalSeverity": "critical",
+        "originalMessage": "Button has no discernible text.",
+        "documentationUrl": null,
+        "standardsReferences": [],
+        "confidence": null,
+        "nativeClassification": "violation",
+        "engineConfiguration": null
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "normalizedOutcome": "reported-failure",
+      "normalizedClassification": "reported-failure",
+      "url": "https://amdlcircle.com/",
+      "testContext": {
+        "browser": "webkit",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "both",
+        "contextKey": "webkit|1280x800|both"
+      },
+      "target": {
+        "nativeLocator": "#side_nav > div:nth-of-type(1) > button",
+        "nativeLocatorField": "xpath",
+        "locatorType": "css",
+        "specificLocator": false,
+        "resolution": "unverified",
+        "resolutionMethod": "css",
+        "matchedElements": 0,
+        "resolvedTargetId": null,
+        "candidates": [],
+        "confidence": "none",
+        "ambiguity": "unverified-locator",
+        "framePath": null,
+        "note": "the locator matched no element in this snapshot"
+      },
+      "document": {
+        "hash": "c940d437f5065aa4c7dffb1626558579a7a509670a9c7250c6a4976754673f57",
+        "available": true,
+        "source": "axe.renderedHtml",
+        "comparableAcrossEngines": "unverified"
+      },
+      "htmlEvidence": "<button class=\"close_nav exit nav_btn\"></button>",
+      "message": "Button has no discernible text.",
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "mapping": {
+        "source": "scanner/data/act-registry.json",
+        "status": "mapped",
+        "verified": true,
+        "evidence": "verified",
+        "actRuleIds": [
+          "97a4e1"
+        ],
+        "verifiedActRuleIds": [
+          "97a4e1"
+        ],
+        "candidateActRuleIds": [],
+        "versionAligned": false,
+        "provenance": {
+          "status": "verified",
+          "actRuleIds": [
+            "97a4e1"
+          ],
+          "verifiedActRuleIds": [
+            "97a4e1"
+          ],
+          "candidateActRuleIds": [],
+          "versionAligned": false
+        }
+      },
+      "fingerprints": {
+        "legacy": "b93df70e3928",
+        "occurrence": {
+          "value": "e035cb2e0cb2f0114d091a0fbcedd240db7c8e7fa038b4cdec166eae5545c57b",
+          "displayId": "A11Y-OCC-E035CB2E0CB2"
+        },
+        "pattern": {
+          "value": "9c1efb97ea7e1491a6d82fa69d60a6c4a4553b7d1aa823bbf4a78d204010fd67",
+          "displayId": "A11Y-PAT-9C1EFB97EA7E"
+        }
+      },
+      "firstSeenAt": "2026-12-14T18:04:50.537Z",
+      "lastSeenAt": null,
+      "interactionState": null,
+      "wcagSc": [],
+      "severity": "critical",
+      "rawEvidenceRef": "report.json#/results/0/accesslint/failures/16",
+      "executionStatus": "executed",
+      "fixtureId": null,
+      "relations": []
+    }
+  ]
+}
