@@ -10,7 +10,7 @@
   "timeZone": "America/Toronto",
   "deadlineAt": "2026-12-15T05:00:00.000Z",
   "createdAt": "2026-12-14T17:31:32.019Z",
-  "status": "running",
+  "status": "queued",
   "recovered": true,
   "recoveredAt": "2026-12-14T17:31:32.019Z",
   "scope": {
@@ -112,31 +112,75 @@
   },
   "execution": {
     "unit": "url-evaluation",
-    "plannedEvaluations": 0,
-    "completedEvaluations": 0,
-    "failedEvaluations": 0,
+    "plannedEvaluations": 70,
+    "completedEvaluations": 62,
+    "failedEvaluations": 8,
     "pendingEvaluations": 0,
     "reusedEvaluations": 0,
     "attempts": 1,
-    "failures": 0,
+    "failures": 1,
     "maxAttempts": 3,
     "lastAttemptAt": "2026-12-14T17:31:32.019Z",
-    "notBefore": "2026-12-14T17:31:32.019Z",
-    "coverage": "none"
+    "notBefore": "2026-12-14T18:31:04.990Z",
+    "coverage": "partial",
+    "excludedEvaluations": 0
   },
   "publication": {
-    "status": "none",
-    "reportPath": null,
-    "publishedAt": null
+    "status": "partial",
+    "reportPath": "reports/issues/issue-38/2026-12-14T18-18-48-759Z/report.html",
+    "publishedAt": "2026-12-14T18:19:12.860Z"
   },
-  "lease": {
-    "attemptId": "49348623204-issue-38-2026-12-14T05-00-00-000Z",
-    "workerId": "github-run-49348623204",
-    "acquiredAt": "2026-12-14T17:31:32.019Z",
-    "expiresAt": "2026-12-14T20:31:32.019Z"
-  },
+  "lease": null,
   "terminalReason": null,
-  "revision": 1,
-  "updatedAt": "2026-12-14T17:31:32.019Z",
-  "completedAt": null
+  "revision": 2,
+  "updatedAt": "2026-12-14T18:19:12.860Z",
+  "completedAt": null,
+  "engineCoverage": {
+    "axe": {
+      "planned": 70,
+      "completed": 66,
+      "retryPending": 4,
+      "terminalFailures": 0,
+      "excluded": 0,
+      "unsupported": 0
+    },
+    "accesslint": {
+      "planned": 70,
+      "completed": 62,
+      "retryPending": 8,
+      "terminalFailures": 0,
+      "excluded": 0,
+      "unsupported": 0
+    }
+  },
+  "engineVersions": {
+    "alfa": "0.84.2",
+    "equalAccess": "4.0.30",
+    "accesslint": "0.17.0",
+    "sa11y": "5.1.0",
+    "axe": "4.14.0"
+  },
+  "engineVersionsObserved": {
+    "alfa": [
+      "0.84.2"
+    ],
+    "equalAccess": [
+      "4.0.30"
+    ],
+    "accesslint": [
+      "0.17.0"
+    ],
+    "sa11y": [
+      "5.1.0"
+    ],
+    "axe": [
+      "4.14.0"
+    ]
+  },
+  "checkpointRef": {
+    "path": "checkpoints/checkpoint.ndjson.gz",
+    "encoding": "gzip",
+    "sha256": "72125a830ed5265c22575a0f6db4e2d96e3ad71bda49b77028e90f9d1429a8ef",
+    "recordedAt": "2026-12-14T18:19:12.846Z"
+  }
 }
