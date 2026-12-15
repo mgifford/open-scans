@@ -521,13 +521,12 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const path = '.tmp/audit-comment.md';
-            if (!fs.existsSync(path)) {
+            const commentPath = '.tmp/audit-comment.md';
+            if (!fs.existsSync(commentPath)) {
               core.info('No audit comment body was produced.');
               return;
             }
-            const body = fs.readFileSync(path, 'utf8');
-            const marker = body.split('\n')[0].trim();
+            const body = fs.readFileSync(commentPath, 'utf8');
             const owner = context.repo.owner;
             const repo = context.repo.repo;
             const issue_number = Number(process.env.ISSUE_NUMBER);

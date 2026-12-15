@@ -128,6 +128,13 @@ test("the scheduled issue template documents every supported cadence", () => {
   assert.match(template, /mgifford\.github\.io\/open-scans\/reports\.html/);
 });
 
+test("the audit comment step does not shadow its comment file path", () => {
+  const workflow = readFileSync(new URL("../../.github/workflows/scheduled-scan-queue.yml", import.meta.url), "utf8");
+  assert.doesNotMatch(workflow, /const path = '\.tmp\/audit-comment\.md'/);
+  assert.match(workflow, /const commentPath = '\.tmp\/audit-comment\.md'/);
+  assert.match(workflow, /selectAuditStatusComments\(comments, process\.env\.AUDIT_ID\)/);
+});
+
 test("browser installs cannot hang the queue indefinitely", () => {
   const fs = readFileSync;
   const workflows = [
