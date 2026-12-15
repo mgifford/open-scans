@@ -1,0 +1,3393 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2026-12-15T14:03:08.472Z",
+  "issueNumber": 494,
+  "scanTitle": "Complete audit - Accessible University Before",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 572,
+    "repeatedObservations": 0,
+    "correlatedObservations": 105,
+    "singleEngineObservations": 17,
+    "insufficientEvidenceObservations": 450,
+    "notComparableObservations": 0,
+    "correlatedIssues": 35,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 35,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 17,
+    "relatedFindings": 1,
+    "targetDisagreements": 7
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 572,
+    "rawObservations": 572,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:23a2a8",
+      "familyLabel": "ACT 23a2a8",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[1]/a[1]/img[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "353991e13ed1f226783db252bccac592f2be971a87375ed1bddd97a09ae4a743",
+        "83818eedff77cf1d3936855755f24e6906924221316da1a9fc0b73d818b88fa5",
+        "f263c75ca160b1838baeb6d3f4221d36a2442cf367512640e5579bd7a233834b",
+        "f8c9cad90f50b571b683f57741c62ccd76e72114a211ef8a0a018acee660fc9f",
+        "fd24bc876030ed9fd817995f5f82ea7d122266c196650370d6715243c63cccbc"
+      ],
+      "observations": [
+        {
+          "observationId": "353991e13ed1f226783db252bccac592f2be971a87375ed1bddd97a09ae4a743",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/a[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/22"
+        },
+        {
+          "observationId": "83818eedff77cf1d3936855755f24e6906924221316da1a9fc0b73d818b88fa5",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "MISSING_ALT_LINK",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/a[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/sa11y/failures/27"
+        },
+        {
+          "observationId": "f263c75ca160b1838baeb6d3f4221d36a2442cf367512640e5579bd7a233834b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": "#logo",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/24"
+        },
+        {
+          "observationId": "f8c9cad90f50b571b683f57741c62ccd76e72114a211ef8a0a018acee660fc9f",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "img_alt_valid",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/a[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/7"
+        },
+        {
+          "observationId": "fd24bc876030ed9fd817995f5f82ea7d122266c196650370d6715243c63cccbc",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "text-alternatives/img-alt",
+          "nativeLocator": "#logo",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/0/accesslint/failures/0"
+        }
+      ],
+      "correlatedIssueId": "0565584921b3910d23a6b4f8e01c08b0908eb3de39b94740dc1bd63ff2323e1f",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:23a2a8",
+      "familyLabel": "ACT 23a2a8",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[1]/a[1]/img[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "92e276a5425d9354d7dce724c46368f7fd3a59a13450d78766d3ba3c41d2025b",
+        "aaa57513023bafc5a5285abdc93c04da198a1f768f4f94cd6b61ac2d4f661f0c",
+        "d1adba2f1e1b3bd8b64cf4de251c31b7eebcc81ead9daa8d7171687592e63232",
+        "e0d8108282daa2b7a5a28626bdd41f1440767142a9376dd9554c7604c74b7eb5",
+        "fa7fc1c222402e4176336ea337d372f6a15992c330ebf2030f5fd920c2faef29"
+      ],
+      "observations": [
+        {
+          "observationId": "92e276a5425d9354d7dce724c46368f7fd3a59a13450d78766d3ba3c41d2025b",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "text-alternatives/img-alt",
+          "nativeLocator": "a[href=\"somepage.html?ref=Slide%201\"] > img",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/0/accesslint/failures/1"
+        },
+        {
+          "observationId": "aaa57513023bafc5a5285abdc93c04da198a1f768f4f94cd6b61ac2d4f661f0c",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": "a[href=\"somepage.html?ref=Slide%201\"] > img",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/25"
+        },
+        {
+          "observationId": "d1adba2f1e1b3bd8b64cf4de251c31b7eebcc81ead9daa8d7171687592e63232",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[1]/a[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/23"
+        },
+        {
+          "observationId": "e0d8108282daa2b7a5a28626bdd41f1440767142a9376dd9554c7604c74b7eb5",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "img_alt_valid",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[1]/a[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/12"
+        },
+        {
+          "observationId": "fa7fc1c222402e4176336ea337d372f6a15992c330ebf2030f5fd920c2faef29",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "MISSING_ALT_LINK",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[1]/a[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/sa11y/failures/28"
+        }
+      ],
+      "correlatedIssueId": "bc7111697966f30cd14cf0095cc69adbb7f8177e0e8e0de65b1dc31dcf873903",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:23a2a8",
+      "familyLabel": "ACT 23a2a8",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[6]/img[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3ef229c6f477115cf2f88cd3b8e4bf5de7f822d9eb11df5b4fd001b4dc68bce5",
+        "60226b4f3f61bfe174b136323b74bc5ca7b4b0354bee1a6fc7294f5d5c1a7c15",
+        "848b9d528dc00844a921c4b8ba76cf4e9072a01480c4c547f041b46da18d6cea",
+        "9d595596f0504b3a115756027718382f984a7b0d12e6b4a65a0c23f58cbbbc9a",
+        "b24a6ee26b90949f4693cef1ca16c37ffbc44498452192dab1c7618fe9dcf799"
+      ],
+      "observations": [
+        {
+          "observationId": "3ef229c6f477115cf2f88cd3b8e4bf5de7f822d9eb11df5b4fd001b4dc68bce5",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "img_alt_valid",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[6]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/58"
+        },
+        {
+          "observationId": "60226b4f3f61bfe174b136323b74bc5ca7b4b0354bee1a6fc7294f5d5c1a7c15",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[6]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/27"
+        },
+        {
+          "observationId": "848b9d528dc00844a921c4b8ba76cf4e9072a01480c4c547f041b46da18d6cea",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "MISSING_ALT",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[6]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/sa11y/failures/34"
+        },
+        {
+          "observationId": "9d595596f0504b3a115756027718382f984a7b0d12e6b4a65a0c23f58cbbbc9a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": "img[src$=\"captcha.png\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/29"
+        },
+        {
+          "observationId": "b24a6ee26b90949f4693cef1ca16c37ffbc44498452192dab1c7618fe9dcf799",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "text-alternatives/img-alt",
+          "nativeLocator": "#captcha > img",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/0/accesslint/failures/7"
+        }
+      ],
+      "correlatedIssueId": "5e8841aa764f18b79a639d7c263e528a1e05a56991a6a251f0ceca1c5db54a60",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:c487ae",
+      "familyLabel": "ACT c487ae",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/a[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7e0dbd70db32b2a58ba945c632b349a90ee0297befabdeb751c557cd3803a633",
+        "85a5fa72610164953c2bc6173319d2c0c131813625ddca49cf2f36ee27681058",
+        "8e8e7b30a3d05ad3893bcc9d2ce37c31b9190f53d38683ec0970269f0d39697e",
+        "b35793622ab69a02bf5ecaeb7dd85a7de30626a9a8f499cfa5e31814edcd51d1",
+        "f920ba019b4bd3f2f51ab2b85f66f875760eb41ed89d25ac372cb5176418c2d5"
+      ],
+      "observations": [
+        {
+          "observationId": "7e0dbd70db32b2a58ba945c632b349a90ee0297befabdeb751c557cd3803a633",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_EMPTY",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/sa11y/failures/24"
+        },
+        {
+          "observationId": "85a5fa72610164953c2bc6173319d2c0c131813625ddca49cf2f36ee27681058",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "navigable/link-name",
+          "nativeLocator": "nav > a[href=\"https://twitter.com\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/accesslint/failures/37"
+        },
+        {
+          "observationId": "8e8e7b30a3d05ad3893bcc9d2ce37c31b9190f53d38683ec0970269f0d39697e",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r11",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/3"
+        },
+        {
+          "observationId": "b35793622ab69a02bf5ecaeb7dd85a7de30626a9a8f499cfa5e31814edcd51d1",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "link-name",
+          "nativeLocator": "nav > a[href$=\"twitter.com\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/43"
+        },
+        {
+          "observationId": "f920ba019b4bd3f2f51ab2b85f66f875760eb41ed89d25ac372cb5176418c2d5",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "a_text_purpose",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/67"
+        }
+      ],
+      "correlatedIssueId": "60e833ea76dea23db45243ba2ed64b55cf60261e3ab0c89d7f9fd19057a30ea0",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:c487ae",
+      "familyLabel": "ACT c487ae",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/a[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6aed9c0539057d6bcb4053f0b90e7f74e1fed540020e294328d7c4b65881e4c8",
+        "983ad9c7099c1e6da67825e56b33459d9ed4e8f1d8ee87cfc4d5ca3b3032f099",
+        "a1bf20abd2c714d1a4e5ead0d31fe6d020fdaca78c0122837021ba276e1750c0",
+        "c0399eca2d27bb3887875c6c32bd7cbe9aa22510264acdceeb4d523390964d3d",
+        "d1f1e10c7f332a4175ac5f9500ca2a2f29d172a4faeb2cf7dc08f746f5c961dd"
+      ],
+      "observations": [
+        {
+          "observationId": "6aed9c0539057d6bcb4053f0b90e7f74e1fed540020e294328d7c4b65881e4c8",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_EMPTY",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/sa11y/failures/25"
+        },
+        {
+          "observationId": "983ad9c7099c1e6da67825e56b33459d9ed4e8f1d8ee87cfc4d5ca3b3032f099",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "navigable/link-name",
+          "nativeLocator": "ul > a[href=\"https://twitter.com\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/accesslint/failures/38"
+        },
+        {
+          "observationId": "a1bf20abd2c714d1a4e5ead0d31fe6d020fdaca78c0122837021ba276e1750c0",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r11",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/4"
+        },
+        {
+          "observationId": "c0399eca2d27bb3887875c6c32bd7cbe9aa22510264acdceeb4d523390964d3d",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "link-name",
+          "nativeLocator": ".list-unstyled > a[href$=\"twitter.com\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/44"
+        },
+        {
+          "observationId": "d1f1e10c7f332a4175ac5f9500ca2a2f29d172a4faeb2cf7dc08f746f5c961dd",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "a_text_purpose",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/70"
+        }
+      ],
+      "correlatedIssueId": "e17b093c3f050ea73d8a388d319dbdcc0a4b42b96e2e128c46cd0d6697eccaed",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:23a2a8",
+      "familyLabel": "ACT 23a2a8",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[2]/div[1]/img[1]",
+      "engines": [
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "43f1e81047a661c91b12428e21d775efd2d3ec3d2715170370bd0341a7355fc2",
+        "9332e1d94e7bf2359d1167d24792de118027b85a79e5ae3ff9b538df5bacebeb",
+        "e16e86341586614c6664633a1109d786ff57bfba105fd95af1d58cb6d9331256",
+        "f0de9e7570f95e675ca53b6f08713ebe26dae5ab354b639c371a59113e10675c"
+      ],
+      "observations": [
+        {
+          "observationId": "43f1e81047a661c91b12428e21d775efd2d3ec3d2715170370bd0341a7355fc2",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[2]/div[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/24"
+        },
+        {
+          "observationId": "9332e1d94e7bf2359d1167d24792de118027b85a79e5ae3ff9b538df5bacebeb",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "MISSING_ALT",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[2]/div[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/sa11y/failures/31"
+        },
+        {
+          "observationId": "e16e86341586614c6664633a1109d786ff57bfba105fd95af1d58cb6d9331256",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": "img[src$=\"8675309-arrow-left.png\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/26"
+        },
+        {
+          "observationId": "f0de9e7570f95e675ca53b6f08713ebe26dae5ab354b639c371a59113e10675c",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "img_alt_valid",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[2]/div[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/13"
+        }
+      ],
+      "correlatedIssueId": "a915af76fc1562820c06abb29244e7a2bcfb8c08ba11208828541d13e7c44e93",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:23a2a8",
+      "familyLabel": "ACT 23a2a8",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[2]/div[2]/img[1]",
+      "engines": [
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1a56a7614dfe6ad03abeb6504a25beace4d15b14b0f48c2cffb256292badab55",
+        "3c9ed9aee0b7172298888f1552f193537acb24ac916969f4f4d6f6a2e2edee55",
+        "dbd2723b649ea408b90305d9c6fc63f303aa277fa30994855e81a065422c3785",
+        "f34ae9f4311bfb2a00f5d24a37752f8e63f7be960dc00c5c6e4a4b3364b1e5dc"
+      ],
+      "observations": [
+        {
+          "observationId": "1a56a7614dfe6ad03abeb6504a25beace4d15b14b0f48c2cffb256292badab55",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "img_alt_valid",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[2]/div[2]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/14"
+        },
+        {
+          "observationId": "3c9ed9aee0b7172298888f1552f193537acb24ac916969f4f4d6f6a2e2edee55",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": "img[src$=\"8675309-arrow-right.png\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/27"
+        },
+        {
+          "observationId": "dbd2723b649ea408b90305d9c6fc63f303aa277fa30994855e81a065422c3785",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[2]/div[2]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/25"
+        },
+        {
+          "observationId": "f34ae9f4311bfb2a00f5d24a37752f8e63f7be960dc00c5c6e4a4b3364b1e5dc",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "MISSING_ALT",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[2]/div[2]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/sa11y/failures/32"
+        }
+      ],
+      "correlatedIssueId": "2dad1f84ecffe474a6e238878cfe2e818220755ecaf906c589478b5312f29c5b",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:23a2a8",
+      "familyLabel": "ACT 23a2a8",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/img[1]",
+      "engines": [
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1bfce3933a725621c4221aed19e33b973237fab955ebc7f79e93d35723fbb5c0",
+        "3c0b096812067e3d3215a50ac38a19de81bd60839f08846330c3e2a005542064",
+        "76342d30a19c00fc4120874ff69406f1cb00f6aaf67d541711321ae39a3dbcb5",
+        "9a9fc30f1b1134cdd9680461775c3650bbf0308890b50d49aa2199d4a0a87ca0"
+      ],
+      "observations": [
+        {
+          "observationId": "1bfce3933a725621c4221aed19e33b973237fab955ebc7f79e93d35723fbb5c0",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "img_alt_valid",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/24"
+        },
+        {
+          "observationId": "3c0b096812067e3d3215a50ac38a19de81bd60839f08846330c3e2a005542064",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": "img[src$=\"8675309-block.jpg\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/28"
+        },
+        {
+          "observationId": "76342d30a19c00fc4120874ff69406f1cb00f6aaf67d541711321ae39a3dbcb5",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/26"
+        },
+        {
+          "observationId": "9a9fc30f1b1134cdd9680461775c3650bbf0308890b50d49aa2199d4a0a87ca0",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "MISSING_ALT",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/sa11y/failures/33"
+        }
+      ],
+      "correlatedIssueId": "4dbfa657e5452f9c02fc5f6b662b15c47f6dccc9da98dd01dd96318d16d03358",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:b5c3f8",
+      "familyLabel": "ACT b5c3f8",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "b5c3f8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "409268e733148b582f3bb286b6b15b3313866dc8c7dfaef9b91e5b8dcaa7c9e4",
+        "b301c4f9607627460a58f78d35941a3e09ed4796936930141e85d8cc259236f8",
+        "b7f23d18e028ffa8b1c99915b59ef66b8b367e00fecd98d2128b70eab2f6d4c9",
+        "d888b48dde6f13168ebe1706e08c725567e9b184319089151bedd08e669dfcfb"
+      ],
+      "observations": [
+        {
+          "observationId": "409268e733148b582f3bb286b6b15b3313866dc8c7dfaef9b91e5b8dcaa7c9e4",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "html-has-lang",
+          "nativeLocator": "html",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/23"
+        },
+        {
+          "observationId": "b301c4f9607627460a58f78d35941a3e09ed4796936930141e85d8cc259236f8",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "html_lang_exists",
+          "nativeLocator": "/html[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/0"
+        },
+        {
+          "observationId": "b7f23d18e028ffa8b1c99915b59ef66b8b367e00fecd98d2128b70eab2f6d4c9",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r4",
+          "nativeLocator": "/html[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/30"
+        },
+        {
+          "observationId": "d888b48dde6f13168ebe1706e08c725567e9b184319089151bedd08e669dfcfb",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "readable/html-has-lang",
+          "nativeLocator": "html",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/accesslint/failures/43"
+        }
+      ],
+      "correlatedIssueId": "954618c57e588590f524a6242581bbd1e9cdf22b6003bb8036d8a1ded56586c6",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:c487ae",
+      "familyLabel": "ACT c487ae",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[1]/a[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0889ce2210bfcb2e47c84fbba341afd103b2cddafc4956150e3db93527656d80",
+        "0fd2577f942d03778c93d24a0bba937bf76c4216ee24a9a890fa47252599eed5",
+        "3caf2a00f1fbf64db12919fcc5749b507c7b4f18310f15b530ed55183d870b3b",
+        "4387222f9593e2b0a07e29f00b7abb601c5317f37cd98a679a07a339bb8b5bca"
+      ],
+      "observations": [
+        {
+          "observationId": "0889ce2210bfcb2e47c84fbba341afd103b2cddafc4956150e3db93527656d80",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "navigable/link-name",
+          "nativeLocator": "#banner > a[href=\"/\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/accesslint/failures/34"
+        },
+        {
+          "observationId": "0fd2577f942d03778c93d24a0bba937bf76c4216ee24a9a890fa47252599eed5",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r11",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/0"
+        },
+        {
+          "observationId": "3caf2a00f1fbf64db12919fcc5749b507c7b4f18310f15b530ed55183d870b3b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "link-name",
+          "nativeLocator": ".logo-link",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/40"
+        },
+        {
+          "observationId": "4387222f9593e2b0a07e29f00b7abb601c5317f37cd98a679a07a339bb8b5bca",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "a_text_purpose",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/6"
+        }
+      ],
+      "correlatedIssueId": "54c658a48b7a902e8bf234165e0b30a00c2e9c8c0ee50a428b22c16fe248e994",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[6]/input[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1566e4124c5ff012d1e8c9cbb6b677ca12fb6f50a58c84dfbbd1cacd2647c5b0",
+        "59ed1e3be38522597f7da9d51d8a53524445525ed1a127d6a3371095172d2251",
+        "5c69cfb5ad56a10d172bbb7b7f229657b091005eca5c863e8935a1d3769bfc35",
+        "bda47d4c4ca49c5ae0da06154d4dedc59f89c0cedbb5ef755517e98491389945"
+      ],
+      "observations": [
+        {
+          "observationId": "1566e4124c5ff012d1e8c9cbb6b677ca12fb6f50a58c84dfbbd1cacd2647c5b0",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[6]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/57"
+        },
+        {
+          "observationId": "59ed1e3be38522597f7da9d51d8a53524445525ed1a127d6a3371095172d2251",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/form-label",
+          "nativeLocator": "#captcha > input[name=\"captcha\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/accesslint/failures/52"
+        },
+        {
+          "observationId": "5c69cfb5ad56a10d172bbb7b7f229657b091005eca5c863e8935a1d3769bfc35",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "input[name=\"captcha\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/38"
+        },
+        {
+          "observationId": "bda47d4c4ca49c5ae0da06154d4dedc59f89c0cedbb5ef755517e98491389945",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[6]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/196"
+        }
+      ],
+      "correlatedIssueId": "8c0dfe105736632198a9163ec1f20b4fa69cbfe8c0c01962fb14cb60bc976a7d",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/a[1]",
+      "engines": [
+        "accesslint",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "401506c241d6baa63b5c1f102a5e0cb3fa2fc7e741c6e945af48835ef98036c0",
+        "890554b044a7b28cf6a4db949c089063f794b040ca20c1a6494a76e2d4000288",
+        "89879967ed9e30c654b55bad2d663650de3740070a176c285d068aad11f68e1d"
+      ],
+      "observations": [
+        {
+          "observationId": "401506c241d6baa63b5c1f102a5e0cb3fa2fc7e741c6e945af48835ef98036c0",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/28"
+        },
+        {
+          "observationId": "890554b044a7b28cf6a4db949c089063f794b040ca20c1a6494a76e2d4000288",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "distinguishable/color-contrast",
+          "nativeLocator": "section > a[href=\"cheatsheet.html\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/accesslint/failures/23"
+        },
+        {
+          "observationId": "89879967ed9e30c654b55bad2d663650de3740070a176c285d068aad11f68e1d",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": "a[href$=\"cheatsheet.html\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/13"
+        }
+      ],
+      "correlatedIssueId": "c387054cbbfbf70152c46cc17513b334c8378550dfc0b692b68c6b8e85cfff3d",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:b4f0c3",
+      "familyLabel": "ACT b4f0c3",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/head[1]/meta[2]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "b4f0c3"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3dee740c70644d7c3b57913817373282d134be5c5c083c8713c77f3a1c2c97b6",
+        "6686fb770ed40237817617429da4708a4719c2d53fcc8a15d6e23f5580cac0ac",
+        "7257883152a671e0f6eecfa00da3329b493c0962d7265dd1042840321f8b514a"
+      ],
+      "observations": [
+        {
+          "observationId": "3dee740c70644d7c3b57913817373282d134be5c5c083c8713c77f3a1c2c97b6",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r47",
+          "nativeLocator": "/html[1]/head[1]/meta[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/31"
+        },
+        {
+          "observationId": "6686fb770ed40237817617429da4708a4719c2d53fcc8a15d6e23f5580cac0ac",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "distinguishable/meta-viewport",
+          "nativeLocator": "head > meta[name=\"viewport\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/accesslint/failures/9"
+        },
+        {
+          "observationId": "7257883152a671e0f6eecfa00da3329b493c0962d7265dd1042840321f8b514a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-viewport",
+          "nativeLocator": "meta[name=\"viewport\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/47"
+        }
+      ],
+      "correlatedIssueId": "5c483a746548182f59260f143e8609214dcd5b609912dd2854e81543b8f90601",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:c487ae",
+      "familyLabel": "ACT c487ae",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[1]/a[1]",
+      "engines": [
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2341f28ad8c5ed8642123e5f8b7308289560e7a285572738947ffaae7acf81be",
+        "b124370e37b9c37a2e69e43dce4d0ee083ce3ef56bb4e53ebba4a24a26ce98d3",
+        "bf40a798b0b2360c814daa38b151e9971f1ab3bdfd09d3e1c7b157e580c96ee1"
+      ],
+      "observations": [
+        {
+          "observationId": "2341f28ad8c5ed8642123e5f8b7308289560e7a285572738947ffaae7acf81be",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "link-name",
+          "nativeLocator": "a[href=\"somepage.html?ref=Slide%201\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/41"
+        },
+        {
+          "observationId": "b124370e37b9c37a2e69e43dce4d0ee083ce3ef56bb4e53ebba4a24a26ce98d3",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "a_text_purpose",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/11"
+        },
+        {
+          "observationId": "bf40a798b0b2360c814daa38b151e9971f1ab3bdfd09d3e1c7b157e580c96ee1",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r11",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/1"
+        }
+      ],
+      "correlatedIssueId": "d2e49c7fab0ef3cd27d82f2d4a94c954b958640e5b3149c33d8d75c41e687778",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:c487ae",
+      "familyLabel": "ACT c487ae",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/a[1]",
+      "engines": [
+        "alfa",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "40279de055f9f1031ade406bc7ce440f1d22c5d876928130be1c37ce74d1da9d",
+        "692b3a679d2b6079919221b99750d3dcc59b675e8ebab7145809739cf7707d4a",
+        "dc1d9ac71c18f16167498303e5097635ccf4cc906642ba667ddf9bf3963afab3"
+      ],
+      "observations": [
+        {
+          "observationId": "40279de055f9f1031ade406bc7ce440f1d22c5d876928130be1c37ce74d1da9d",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "a_text_purpose",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/65"
+        },
+        {
+          "observationId": "692b3a679d2b6079919221b99750d3dcc59b675e8ebab7145809739cf7707d4a",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_EMPTY",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/sa11y/failures/23"
+        },
+        {
+          "observationId": "dc1d9ac71c18f16167498303e5097635ccf4cc906642ba667ddf9bf3963afab3",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r11",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/2"
+        }
+      ],
+      "correlatedIssueId": "4dbc0377904b944d64e8185103797641b64dd786e80c06460e572740118f10f5",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:c487ae",
+      "familyLabel": "ACT c487ae",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/li[1]/a[1]",
+      "engines": [
+        "alfa",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2ea13e40be1ca4657ee2272188bc37a37939f06f0f0a0292e69a839e7f40296a",
+        "96ea9210cdf72eddcab3b7b9096c8358578e83154db32eca8434b1bf2de98f2e",
+        "f97409b383c6ce02a917c10a2d52ee1733268b21c73542262994ee452765e8ab"
+      ],
+      "observations": [
+        {
+          "observationId": "2ea13e40be1ca4657ee2272188bc37a37939f06f0f0a0292e69a839e7f40296a",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "a_text_purpose",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/li[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/72"
+        },
+        {
+          "observationId": "96ea9210cdf72eddcab3b7b9096c8358578e83154db32eca8434b1bf2de98f2e",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r11",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/li[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/5"
+        },
+        {
+          "observationId": "f97409b383c6ce02a917c10a2d52ee1733268b21c73542262994ee452765e8ab",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_EMPTY",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/li[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/sa11y/failures/26"
+        }
+      ],
+      "correlatedIssueId": "b5ebfa466a19dfc71946abb677af8c7a6efdcd1b6be89b269e959762a4d1e332",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[2]/input[1]",
+      "engines": [
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "790971ec96b0978a494f5e81e7dcd061b991b924218df0993f670a91599e944d",
+        "81eb17105a45919fb101535f2261613a9d2c83e7523d4436b719e3f44c85f3eb",
+        "d36f8b9c5bfbe6bdbf825747567a849a3113cd75d61701e435c7625d41702087"
+      ],
+      "observations": [
+        {
+          "observationId": "790971ec96b0978a494f5e81e7dcd061b991b924218df0993f670a91599e944d",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "input[name=\"name\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/30"
+        },
+        {
+          "observationId": "81eb17105a45919fb101535f2261613a9d2c83e7523d4436b719e3f44c85f3eb",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[2]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/41"
+        },
+        {
+          "observationId": "d36f8b9c5bfbe6bdbf825747567a849a3113cd75d61701e435c7625d41702087",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[2]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/188"
+        }
+      ],
+      "correlatedIssueId": "88a6453058199c6f883f75f6275c95f83da48763a217cd9b8f9b8fdffb26d37f",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[3]/input[1]",
+      "engines": [
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0ca677373b2d1ac334d7b5a67f4fdc923dff4b181380d8394769c32c30eaeb89",
+        "119ad1af4655830d2c60062de7e22abaa077218ded53ac83c03fabd292f49f72",
+        "ad6ab620f99bcdb2b276ad71799df9dde3db88dea7a7e95083f98b539cdb85b1"
+      ],
+      "observations": [
+        {
+          "observationId": "0ca677373b2d1ac334d7b5a67f4fdc923dff4b181380d8394769c32c30eaeb89",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[3]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/43"
+        },
+        {
+          "observationId": "119ad1af4655830d2c60062de7e22abaa077218ded53ac83c03fabd292f49f72",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "input[name=\"email\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/31"
+        },
+        {
+          "observationId": "ad6ab620f99bcdb2b276ad71799df9dde3db88dea7a7e95083f98b539cdb85b1",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[3]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/189"
+        }
+      ],
+      "correlatedIssueId": "16b4cd1272fa320c9e6c611677c52a1f4936b0d341840c800d51d1bd385945cb",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[4]/input[1]",
+      "engines": [
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3c516e58dec32370b780c2956c3ec7dccec486cf3f58535b5bf869943d38d2c1",
+        "760f9532cd535e952ca46853a0c99708b95a7c82bfccff35e197415d3db662a4",
+        "ecab126eef7d2da61150fa3bc759737729d2861a9786191fc50049fd9a7559b8"
+      ],
+      "observations": [
+        {
+          "observationId": "3c516e58dec32370b780c2956c3ec7dccec486cf3f58535b5bf869943d38d2c1",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[4]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/190"
+        },
+        {
+          "observationId": "760f9532cd535e952ca46853a0c99708b95a7c82bfccff35e197415d3db662a4",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "input[name=\"country\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/32"
+        },
+        {
+          "observationId": "ecab126eef7d2da61150fa3bc759737729d2861a9786191fc50049fd9a7559b8",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[4]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/45"
+        }
+      ],
+      "correlatedIssueId": "53f9f13a7dc0a806bd3621d7b6d1cc2598ecdd6a887ffa18b87dcf048d6f5fac",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:23a2a8",
+      "familyLabel": "ACT 23a2a8",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[2]/a[1]/img[1]",
+      "engines": [
+        "accesslint",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "46318b95549e09044c3d9f3f1bb7ef6aedb0534e27049230082600f828a7f842",
+        "bf7ad6c49869f15a1aaf7dd2848cbf7f1440a69d0df0a957626a24b79686b92e"
+      ],
+      "observations": [
+        {
+          "observationId": "46318b95549e09044c3d9f3f1bb7ef6aedb0534e27049230082600f828a7f842",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "text-alternatives/img-alt",
+          "nativeLocator": "a[href=\"somepage.html?ref=Slide%202\"] > img",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/0/accesslint/failures/2"
+        },
+        {
+          "observationId": "bf7ad6c49869f15a1aaf7dd2848cbf7f1440a69d0df0a957626a24b79686b92e",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "MISSING_ALT_LINK",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[2]/a[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/sa11y/failures/29"
+        }
+      ],
+      "correlatedIssueId": "52a2957abca04b11e025a731f01c82b085ebd4f7f5436ea411be2923d599f345",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:23a2a8",
+      "familyLabel": "ACT 23a2a8",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[3]/a[1]/img[1]",
+      "engines": [
+        "accesslint",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "64aa74943d18bea7e4d06a59fac53dc4b13022360d11d26e00868662baed7bba",
+        "ad4bf07cebe97ea360bc829c679de3467ca8e47b30525984c3dfcaa9d80abcff"
+      ],
+      "observations": [
+        {
+          "observationId": "64aa74943d18bea7e4d06a59fac53dc4b13022360d11d26e00868662baed7bba",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "text-alternatives/img-alt",
+          "nativeLocator": "a[href=\"somepage.html?ref=Slide%203\"] > img",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/0/accesslint/failures/3"
+        },
+        {
+          "observationId": "ad4bf07cebe97ea360bc829c679de3467ca8e47b30525984c3dfcaa9d80abcff",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "MISSING_ALT_LINK",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[3]/a[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/sa11y/failures/30"
+        }
+      ],
+      "correlatedIssueId": "450b0b1d98f54683e9c666a3253287de22e5c9af95bc6f433da7a3ff6ebe3cfe",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:5f99a7",
+      "familyLabel": "ACT 5f99a7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[4]",
+      "engines": [
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "5f99a7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1b7976111eaed67362fabb079b7d20a08834603c5ea48254dc949ffa6abe0abc",
+        "e6d7c050eabe6d806fabc6573ae52e9ae87a93ed9b17e8f8847653d03f62a439"
+      ],
+      "observations": [
+        {
+          "observationId": "1b7976111eaed67362fabb079b7d20a08834603c5ea48254dc949ffa6abe0abc",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "aria_attribute_allowed",
+          "nativeLocator": "/html[1]/body[1]/div[4]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/83"
+        },
+        {
+          "observationId": "e6d7c050eabe6d806fabc6573ae52e9ae87a93ed9b17e8f8847653d03f62a439",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "aria-valid-attr",
+          "nativeLocator": "div[role=\"bottom\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "15e0242d070376ed8948ff03f4c3cb4b3c8547827bf7d5041dcacd68f74d5cb9",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:674b10",
+      "familyLabel": "ACT 674b10",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[4]",
+      "engines": [
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "674b10"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7395e101c6f60865bdc93904218de12718e4c64bc0a148e56f3113c6dbc3f6cd",
+        "8d38c5f81cab6e0aa6d775821d19c98c63cddcae65057a6af116409e937dc1af"
+      ],
+      "observations": [
+        {
+          "observationId": "7395e101c6f60865bdc93904218de12718e4c64bc0a148e56f3113c6dbc3f6cd",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "aria_role_allowed",
+          "nativeLocator": "/html[1]/body[1]/div[4]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/84"
+        },
+        {
+          "observationId": "8d38c5f81cab6e0aa6d775821d19c98c63cddcae65057a6af116409e937dc1af",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "aria-roles",
+          "nativeLocator": "div[role=\"bottom\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "30a94adfde6f4e8a2a0ffd1a8639f47a477f498fa97dd3aef5c33bcf2aa6c510",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[1]/nav[1]/ul[1]/li[1]/a[1]",
+      "engines": [
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "01aa0a0b82abcaddd69e1e0c301e544c069d8f14a3a71b6ddfa9f7a2cbc29ec5",
+        "72b66623411f27a725a7085f925b18e21873df7892cffa9aac25142936a6db3a"
+      ],
+      "observations": [
+        {
+          "observationId": "01aa0a0b82abcaddd69e1e0c301e544c069d8f14a3a71b6ddfa9f7a2cbc29ec5",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": "a[href$=\"before_u.html\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/2"
+        },
+        {
+          "observationId": "72b66623411f27a725a7085f925b18e21873df7892cffa9aac25142936a6db3a",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/nav[1]/ul[1]/li[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/4"
+        }
+      ],
+      "correlatedIssueId": "9d5b8f104d5631444a5902c78dcfbfa2b4fe635a0a4efb08823a92c009c7bd32",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[2]/p[1]/a[1]",
+      "engines": [
+        "accesslint",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0861d3abc014ba24c4acb9985f75ac951e92f1c8deee7febd58433fd9b913987",
+        "474fd5ff77daadb613a9c995e1abc230cce7e961506308c46dfcfd6320e056e1"
+      ],
+      "observations": [
+        {
+          "observationId": "0861d3abc014ba24c4acb9985f75ac951e92f1c8deee7febd58433fd9b913987",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[2]/p[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/18"
+        },
+        {
+          "observationId": "474fd5ff77daadb613a9c995e1abc230cce7e961506308c46dfcfd6320e056e1",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "distinguishable/color-contrast",
+          "nativeLocator": "p > a[href=\"https://www.merriam-webster.com/dictionary/fictional\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/accesslint/failures/18"
+        }
+      ],
+      "correlatedIssueId": "d7cf6296d4c8b9cfec51e5913226646c5ba7828e6d30f926907c74416a7e25b5",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[2]/p[1]/a[2]",
+      "engines": [
+        "accesslint",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "69429d4b3101272820de5d43aa6acac807bbaa970278e188dfb81d45f7cdae74",
+        "b706808b2fe54b4f1d9a4622d69e4d9f74f9f7cddc9c3edf4f2d2dbab5e457d3"
+      ],
+      "observations": [
+        {
+          "observationId": "69429d4b3101272820de5d43aa6acac807bbaa970278e188dfb81d45f7cdae74",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[2]/p[1]/a[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/19"
+        },
+        {
+          "observationId": "b706808b2fe54b4f1d9a4622d69e4d9f74f9f7cddc9c3edf4f2d2dbab5e457d3",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "distinguishable/color-contrast",
+          "nativeLocator": "p > a[href=\"https://en.wikipedia.org/wiki/University\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/accesslint/failures/19"
+        }
+      ],
+      "correlatedIssueId": "0dc0418487e016f07fcd8ee94a703327107ce8fb5472e0cd47d8f1d5582caefe",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[2]/p[1]/a[3]",
+      "engines": [
+        "accesslint",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2eb49ad3c1c8f597d337aca30f7c889abfb6ac4c429a53b56012c410cdb88a1f",
+        "7323610e9551b8190c496b09261c950c0972ce806b120928d671baf7cd310daf"
+      ],
+      "observations": [
+        {
+          "observationId": "2eb49ad3c1c8f597d337aca30f7c889abfb6ac4c429a53b56012c410cdb88a1f",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "distinguishable/color-contrast",
+          "nativeLocator": "p > a[href=\"https://www.merriam-webster.com/dictionary/problems\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/accesslint/failures/20"
+        },
+        {
+          "observationId": "7323610e9551b8190c496b09261c950c0972ce806b120928d671baf7cd310daf",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[2]/p[1]/a[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/20"
+        }
+      ],
+      "correlatedIssueId": "4ec3c0aa8a117b9f386278fde1344b76c10b98e975cbeb29ed3d566bc2c89b24",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/a[1]",
+      "engines": [
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7911b47d066d60e08c169db23324a9b58c771817abb07f7d1ff776bf82687cdc",
+        "9445b7246e24d4d7fd7c7d833ee3eb14d751230a3bfd88ae66b19790fb987c1b"
+      ],
+      "observations": [
+        {
+          "observationId": "7911b47d066d60e08c169db23324a9b58c771817abb07f7d1ff776bf82687cdc",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/26"
+        },
+        {
+          "observationId": "9445b7246e24d4d7fd7c7d833ee3eb14d751230a3bfd88ae66b19790fb987c1b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": "a[href$=\"issues.html\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/11"
+        }
+      ],
+      "correlatedIssueId": "8d7bdb4f7b70b3d2387c89db124daf1c427195b238cffab1c6a7cfcf3705212f",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[2]",
+      "engines": [
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a0291c6718759d88f4102f87702926056c624c0bc623a1d95d75e311fa77fff2",
+        "f680250d7fba8f3ee4607ba53ed4deedac9a397f62c051f814ebb74d76f4972f"
+      ],
+      "observations": [
+        {
+          "observationId": "a0291c6718759d88f4102f87702926056c624c0bc623a1d95d75e311fa77fff2",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/75"
+        },
+        {
+          "observationId": "f680250d7fba8f3ee4607ba53ed4deedac9a397f62c051f814ebb74d76f4972f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".sub-footer",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/18"
+        }
+      ],
+      "correlatedIssueId": "357fd495288949fc342347a8403fda529e827426c99ce1bddc811cc5dd20eaa6",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[2]/a[2]",
+      "engines": [
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3ce02790fe483a927c530495bc68b1d148cc05e5d7a60178be91f5fa6f58aedb",
+        "aee3441c59bbbc48457162554c7d070872233a54aa8e51de23f5a6ac149e42b3"
+      ],
+      "observations": [
+        {
+          "observationId": "3ce02790fe483a927c530495bc68b1d148cc05e5d7a60178be91f5fa6f58aedb",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[2]/a[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/80"
+        },
+        {
+          "observationId": "aee3441c59bbbc48457162554c7d070872233a54aa8e51de23f5a6ac149e42b3",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".sub-footer > a[rel=\"license\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/20"
+        }
+      ],
+      "correlatedIssueId": "dc713f2f659735b685c997ac5ec9db699287324e9ab21caa4d554b9ab04a8cdc",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[1]/input[1]",
+      "engines": [
+        "alfa",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "51af3153920d183f0eec2b91da42a618826b1dcf0a6cf97ccf36c8a3f72416c0",
+        "8f054eb648e6d045c4db3c3107778298dd8a960b2f84944ee72d1c8ba0c6fbb9"
+      ],
+      "observations": [
+        {
+          "observationId": "51af3153920d183f0eec2b91da42a618826b1dcf0a6cf97ccf36c8a3f72416c0",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[1]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/47"
+        },
+        {
+          "observationId": "8f054eb648e6d045c4db3c3107778298dd8a960b2f84944ee72d1c8ba0c6fbb9",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[1]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/191"
+        }
+      ],
+      "correlatedIssueId": "9b7cc1ef8a0acb5b0bc0d71da58e4ef23e79eeeb8b58e461d2c7f654aa3f92db",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[2]/input[1]",
+      "engines": [
+        "alfa",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "021ffb0d717287d6565ce57289a5224d1e90d3c0fdaceeebfebdcfe5523d5d27",
+        "ba2bd33205aa73c766b71360f23143fbc5a68e57159380afd7b293be7d8022e9"
+      ],
+      "observations": [
+        {
+          "observationId": "021ffb0d717287d6565ce57289a5224d1e90d3c0fdaceeebfebdcfe5523d5d27",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[2]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/49"
+        },
+        {
+          "observationId": "ba2bd33205aa73c766b71360f23143fbc5a68e57159380afd7b293be7d8022e9",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[2]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/192"
+        }
+      ],
+      "correlatedIssueId": "3f8e63c7399a9e3d2a0f281687fd164834d3a00c09ac77567faa6b18c7e64f40",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[3]/input[1]",
+      "engines": [
+        "alfa",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "46f7cbf81b4fdf26f12fc3532c68596641ccc4b9ea266786f3216bb73f5f37d1",
+        "d5b38bbf06d22b37185643cb225682af7dc9a144661238fcf9e5fad532ca0da8"
+      ],
+      "observations": [
+        {
+          "observationId": "46f7cbf81b4fdf26f12fc3532c68596641ccc4b9ea266786f3216bb73f5f37d1",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[3]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/51"
+        },
+        {
+          "observationId": "d5b38bbf06d22b37185643cb225682af7dc9a144661238fcf9e5fad532ca0da8",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[3]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/193"
+        }
+      ],
+      "correlatedIssueId": "fbfa56b5c2804f328930effa96951995f86b0e5a576946a719d356c3cfa37ba3",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[4]/input[1]",
+      "engines": [
+        "alfa",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "436e0e66823b562937c605dd33de6f11ec562a5100aeb443984fc9ffd6094a2a",
+        "d4ed40568b102b7bded8ae4ed39d00eacc51adac065488acac4015230819ba4f"
+      ],
+      "observations": [
+        {
+          "observationId": "436e0e66823b562937c605dd33de6f11ec562a5100aeb443984fc9ffd6094a2a",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[4]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/53"
+        },
+        {
+          "observationId": "d4ed40568b102b7bded8ae4ed39d00eacc51adac065488acac4015230819ba4f",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[4]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/194"
+        }
+      ],
+      "correlatedIssueId": "ca6d7c84d8ee8b94e725f62ea8b6ffe9826b7cd75ad2f65c9491ad55d77b6606",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[5]/input[1]",
+      "engines": [
+        "alfa",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a460fda54e82f455ac925bf5589efba9af1b6806474b0f0574f21773ec9e10b1",
+        "fbde47aa6c7eddc9336a46007d8915e03ab26f22f1865f6560d8b5bdee9983d9"
+      ],
+      "observations": [
+        {
+          "observationId": "a460fda54e82f455ac925bf5589efba9af1b6806474b0f0574f21773ec9e10b1",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[5]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/195"
+        },
+        {
+          "observationId": "fbde47aa6c7eddc9336a46007d8915e03ab26f22f1865f6560d8b5bdee9983d9",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[5]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/55"
+        }
+      ],
+      "correlatedIssueId": "e5a6cd323d5be7d3e6e9686b97fb51cac466aae9c70b4242a35d8957cf794959",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    }
+  ],
+  "singles": [
+    {
+      "url": "https://projects.accesscomputing.uw.edu/au/",
+      "family": "act:5effbb",
+      "familyLabel": "ACT 5effbb",
+      "targetId": "dom:v1:59881dfdb9fe334032e6b10031b7e554c1bd05a8bca9e9dd17d8cf6b91f4a17c:/html[1]/body[1]/header[1]/nav[1]/ul[1]/li[4]/a[1]",
+      "engines": [
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "5effbb"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0d34c7fac16e61f3da28a15bc2c3af3763dd82539be7a2eb8af88f47b7c5e8c8"
+      ],
+      "observations": [
+        {
+          "observationId": "0d34c7fac16e61f3da28a15bc2c3af3763dd82539be7a2eb8af88f47b7c5e8c8",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_STOPWORD",
+          "nativeLocator": "/html[1]/body[1]/header[1]/nav[1]/ul[1]/li[4]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/sa11y/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[2]/p[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "26e366c52eba862aa685b186c4619a6fd46620dce5400dcf5ab9563715228629"
+      ],
+      "observations": [
+        {
+          "observationId": "26e366c52eba862aa685b186c4619a6fd46620dce5400dcf5ab9563715228629",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[2]/p[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/81"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:5effbb",
+      "familyLabel": "ACT 5effbb",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/a[1]",
+      "engines": [
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "5effbb"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "33a783b4a6d15a8f5612ca40f8f89bb4ecdb2500afd5442a396e1e0d27f408dd"
+      ],
+      "observations": [
+        {
+          "observationId": "33a783b4a6d15a8f5612ca40f8f89bb4ecdb2500afd5442a396e1e0d27f408dd",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_STOPWORD",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/sa11y/failures/20"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/li[1]/a[2]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "653727b25b1a25add4f286c539914ead463426491dab3d9a7a5e828514ddaa8d"
+      ],
+      "observations": [
+        {
+          "observationId": "653727b25b1a25add4f286c539914ead463426491dab3d9a7a5e828514ddaa8d",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/li[1]/a[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/73"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[2]/a[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "702a9ef3bd68c0501fdc55c611fd7e7b4c47a2006a339048bff31b1581d59af4"
+      ],
+      "observations": [
+        {
+          "observationId": "702a9ef3bd68c0501fdc55c611fd7e7b4c47a2006a339048bff31b1581d59af4",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[2]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/79"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/li[2]/a[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "752676c3b24fbfc10a832dcf8706d2acca78ae913257265f25cab03adc1f7c00"
+      ],
+      "observations": [
+        {
+          "observationId": "752676c3b24fbfc10a832dcf8706d2acca78ae913257265f25cab03adc1f7c00",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/li[2]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/74"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[2]/div[1]/button[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "77a99207fca83276016e8ca696183be129daf8c7d72de11494ed192a07e4cb78"
+      ],
+      "observations": [
+        {
+          "observationId": "77a99207fca83276016e8ca696183be129daf8c7d72de11494ed192a07e4cb78",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[2]/div[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/10"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:5effbb",
+      "familyLabel": "ACT 5effbb",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/a[1]",
+      "engines": [
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "5effbb"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "79d779aaaa5f2ae0377e0181e45a3a4f8f7f271e1cc978ea69cbdc62e5f424e6"
+      ],
+      "observations": [
+        {
+          "observationId": "79d779aaaa5f2ae0377e0181e45a3a4f8f7f271e1cc978ea69cbdc62e5f424e6",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_STOPWORD",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/sa11y/failures/18"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:5effbb",
+      "familyLabel": "ACT 5effbb",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/a[2]",
+      "engines": [
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "5effbb"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8f619d022c697081130aae982b8aae6ec0dd53c1b628bc5981e9a90b8ad21c3a"
+      ],
+      "observations": [
+        {
+          "observationId": "8f619d022c697081130aae982b8aae6ec0dd53c1b628bc5981e9a90b8ad21c3a",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_STOPWORD",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/a[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/sa11y/failures/19"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://projects.accesscomputing.uw.edu/au/",
+      "family": "act:5effbb",
+      "familyLabel": "ACT 5effbb",
+      "targetId": "dom:v1:59881dfdb9fe334032e6b10031b7e554c1bd05a8bca9e9dd17d8cf6b91f4a17c:/html[1]/body[1]/main[1]/ol[2]/li[3]/a[1]",
+      "engines": [
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "5effbb"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "93367547f97b047ac70d7f288d12f4e13563636855d758fb32021a784a453c04"
+      ],
+      "observations": [
+        {
+          "observationId": "93367547f97b047ac70d7f288d12f4e13563636855d758fb32021a784a453c04",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_STOPWORD",
+          "nativeLocator": "/html[1]/body[1]/main[1]/ol[2]/li[3]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/sa11y/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/after_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:3885f12b61ea36e224cb9cc13062003af338e58461570d8fcfa32ff539b737c0:/html[1]/body[1]/div[1]/div[2]/div[1]/main[1]/div[1]/ul[1]/li[3]/a[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "9aa7408e26dd97161b5284afc18940206d5768d59ff4917b1380d51f71386a86"
+      ],
+      "observations": [
+        {
+          "observationId": "9aa7408e26dd97161b5284afc18940206d5768d59ff4917b1380d51f71386a86",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[2]/div[1]/main[1]/div[1]/ul[1]/li[3]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/equalAccess/failures/9"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[1]/h5[1]/a[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "9fc1c92ff5dded45f52f0fa40c10d74fc59a0afc76d41db6e9c5f79fb4aa2fc6"
+      ],
+      "observations": [
+        {
+          "observationId": "9fc1c92ff5dded45f52f0fa40c10d74fc59a0afc76d41db6e9c5f79fb4aa2fc6",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[1]/h5[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/35"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[1]/nav[1]/ul[1]/li[2]/a[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a8c76be766097b40f50c397e9f752e33ccbff0ee326ac070814f69ab30c9a057"
+      ],
+      "observations": [
+        {
+          "observationId": "a8c76be766097b40f50c397e9f752e33ccbff0ee326ac070814f69ab30c9a057",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/nav[1]/ul[1]/li[2]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/5"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[1]/h5[2]/a[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b5cb23f1df379d31321f25035aa359157c420e4778aaea1f08155d28326ea6bd"
+      ],
+      "observations": [
+        {
+          "observationId": "b5cb23f1df379d31321f25035aa359157c420e4778aaea1f08155d28326ea6bd",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[1]/h5[2]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/37"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/a[2]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b6f7b089e686e2ad18eff7a682547c1d2798f8f0afc0abf969fcf41b4529eb17"
+      ],
+      "observations": [
+        {
+          "observationId": "b6f7b089e686e2ad18eff7a682547c1d2798f8f0afc0abf969fcf41b4529eb17",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/a[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/27"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[2]/p[2]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "daf453b8319b08ad6e9dcd2d341778efd2358cf999a967ee2c61fe40f7bb830c"
+      ],
+      "observations": [
+        {
+          "observationId": "daf453b8319b08ad6e9dcd2d341778efd2358cf999a967ee2c61fe40f7bb830c",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[4]/div[1]/div[2]/p[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/82"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/after_u.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:3885f12b61ea36e224cb9cc13062003af338e58461570d8fcfa32ff539b737c0:/html[1]/body[1]/div[1]/div[2]/div[1]/main[1]/div[1]/ul[1]/li[2]/a[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ef69a87247cd6db14865bbb1f88809eda43397e232f330e0aaf5fdcecabda730"
+      ],
+      "observations": [
+        {
+          "observationId": "ef69a87247cd6db14865bbb1f88809eda43397e232f330e0aaf5fdcecabda730",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[2]/div[1]/main[1]/div[1]/ul[1]/li[2]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/equalAccess/failures/8"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    }
+  ],
+  "related": [
+    {
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[4]",
+      "families": [
+        "act:5f99a7",
+        "act:674b10"
+      ],
+      "correlatedIssueIds": [
+        "15e0242d070376ed8948ff03f4c3cb4b3c8547827bf7d5041dcacd68f74d5cb9",
+        "30a94adfde6f4e8a2a0ffd1a8639f47a477f498fa97dd3aef5c33bcf2aa6c510"
+      ],
+      "note": "Distinct failure mechanisms on one target. Shown as related, never merged."
+    }
+  ],
+  "disagreements": [
+    {
+      "classification": "target-disagreement",
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:afw4f7",
+      "targets": [
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[1]/nav[1]/ul[1]/li[1]/a[1]",
+          "observationIds": [
+            "01aa0a0b82abcaddd69e1e0c301e544c069d8f14a3a71b6ddfa9f7a2cbc29ec5",
+            "72b66623411f27a725a7085f925b18e21873df7892cffa9aac25142936a6db3a"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[1]/nav[1]/ul[1]/li[2]/a[1]",
+          "observationIds": [
+            "a8c76be766097b40f50c397e9f752e33ccbff0ee326ac070814f69ab30c9a057"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/a[1]",
+          "observationIds": [
+            "401506c241d6baa63b5c1f102a5e0cb3fa2fc7e741c6e945af48835ef98036c0",
+            "890554b044a7b28cf6a4db949c089063f794b040ca20c1a6494a76e2d4000288",
+            "89879967ed9e30c654b55bad2d663650de3740070a176c285d068aad11f68e1d"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[2]/p[1]/a[1]",
+          "observationIds": [
+            "0861d3abc014ba24c4acb9985f75ac951e92f1c8deee7febd58433fd9b913987",
+            "474fd5ff77daadb613a9c995e1abc230cce7e961506308c46dfcfd6320e056e1"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[2]/p[1]/a[2]",
+          "observationIds": [
+            "69429d4b3101272820de5d43aa6acac807bbaa970278e188dfb81d45f7cdae74",
+            "b706808b2fe54b4f1d9a4622d69e4d9f74f9f7cddc9c3edf4f2d2dbab5e457d3"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[2]/p[1]/a[3]",
+          "observationIds": [
+            "2eb49ad3c1c8f597d337aca30f7c889abfb6ac4c429a53b56012c410cdb88a1f",
+            "7323610e9551b8190c496b09261c950c0972ce806b120928d671baf7cd310daf"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/a[1]",
+          "observationIds": [
+            "7911b47d066d60e08c169db23324a9b58c771817abb07f7d1ff776bf82687cdc",
+            "9445b7246e24d4d7fd7c7d833ee3eb14d751230a3bfd88ae66b19790fb987c1b"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/a[2]",
+          "observationIds": [
+            "b6f7b089e686e2ad18eff7a682547c1d2798f8f0afc0abf969fcf41b4529eb17"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[1]/h5[1]/a[1]",
+          "observationIds": [
+            "9fc1c92ff5dded45f52f0fa40c10d74fc59a0afc76d41db6e9c5f79fb4aa2fc6"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[1]/h5[2]/a[1]",
+          "observationIds": [
+            "b5cb23f1df379d31321f25035aa359157c420e4778aaea1f08155d28326ea6bd"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/li[1]/a[2]",
+          "observationIds": [
+            "653727b25b1a25add4f286c539914ead463426491dab3d9a7a5e828514ddaa8d"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/li[2]/a[1]",
+          "observationIds": [
+            "752676c3b24fbfc10a832dcf8706d2acca78ae913257265f25cab03adc1f7c00"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[2]",
+          "observationIds": [
+            "a0291c6718759d88f4102f87702926056c624c0bc623a1d95d75e311fa77fff2",
+            "f680250d7fba8f3ee4607ba53ed4deedac9a397f62c051f814ebb74d76f4972f"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[2]/a[1]",
+          "observationIds": [
+            "702a9ef3bd68c0501fdc55c611fd7e7b4c47a2006a339048bff31b1581d59af4"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[2]/a[2]",
+          "observationIds": [
+            "3ce02790fe483a927c530495bc68b1d148cc05e5d7a60178be91f5fa6f58aedb",
+            "aee3441c59bbbc48457162554c7d070872233a54aa8e51de23f5a6ac149e42b3"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[2]/p[1]",
+          "observationIds": [
+            "26e366c52eba862aa685b186c4619a6fd46620dce5400dcf5ab9563715228629"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[2]/p[2]",
+          "observationIds": [
+            "daf453b8319b08ad6e9dcd2d341778efd2358cf999a967ee2c61fe40f7bb830c"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:e086e5",
+      "targets": [
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[2]/input[1]",
+          "observationIds": [
+            "790971ec96b0978a494f5e81e7dcd061b991b924218df0993f670a91599e944d",
+            "81eb17105a45919fb101535f2261613a9d2c83e7523d4436b719e3f44c85f3eb",
+            "d36f8b9c5bfbe6bdbf825747567a849a3113cd75d61701e435c7625d41702087"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[3]/input[1]",
+          "observationIds": [
+            "0ca677373b2d1ac334d7b5a67f4fdc923dff4b181380d8394769c32c30eaeb89",
+            "119ad1af4655830d2c60062de7e22abaa077218ded53ac83c03fabd292f49f72",
+            "ad6ab620f99bcdb2b276ad71799df9dde3db88dea7a7e95083f98b539cdb85b1"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[4]/input[1]",
+          "observationIds": [
+            "3c516e58dec32370b780c2956c3ec7dccec486cf3f58535b5bf869943d38d2c1",
+            "760f9532cd535e952ca46853a0c99708b95a7c82bfccff35e197415d3db662a4",
+            "ecab126eef7d2da61150fa3bc759737729d2861a9786191fc50049fd9a7559b8"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[1]/input[1]",
+          "observationIds": [
+            "51af3153920d183f0eec2b91da42a618826b1dcf0a6cf97ccf36c8a3f72416c0",
+            "8f054eb648e6d045c4db3c3107778298dd8a960b2f84944ee72d1c8ba0c6fbb9"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[2]/input[1]",
+          "observationIds": [
+            "021ffb0d717287d6565ce57289a5224d1e90d3c0fdaceeebfebdcfe5523d5d27",
+            "ba2bd33205aa73c766b71360f23143fbc5a68e57159380afd7b293be7d8022e9"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[3]/input[1]",
+          "observationIds": [
+            "46f7cbf81b4fdf26f12fc3532c68596641ccc4b9ea266786f3216bb73f5f37d1",
+            "d5b38bbf06d22b37185643cb225682af7dc9a144661238fcf9e5fad532ca0da8"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[4]/input[1]",
+          "observationIds": [
+            "436e0e66823b562937c605dd33de6f11ec562a5100aeb443984fc9ffd6094a2a",
+            "d4ed40568b102b7bded8ae4ed39d00eacc51adac065488acac4015230819ba4f"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[5]/input[1]",
+          "observationIds": [
+            "a460fda54e82f455ac925bf5589efba9af1b6806474b0f0574f21773ec9e10b1",
+            "fbde47aa6c7eddc9336a46007d8915e03ab26f22f1865f6560d8b5bdee9983d9"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[6]/input[1]",
+          "observationIds": [
+            "1566e4124c5ff012d1e8c9cbb6b677ca12fb6f50a58c84dfbbd1cacd2647c5b0",
+            "59ed1e3be38522597f7da9d51d8a53524445525ed1a127d6a3371095172d2251",
+            "5c69cfb5ad56a10d172bbb7b7f229657b091005eca5c863e8935a1d3769bfc35",
+            "bda47d4c4ca49c5ae0da06154d4dedc59f89c0cedbb5ef755517e98491389945"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:c487ae",
+      "targets": [
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[1]/a[1]",
+          "observationIds": [
+            "0889ce2210bfcb2e47c84fbba341afd103b2cddafc4956150e3db93527656d80",
+            "0fd2577f942d03778c93d24a0bba937bf76c4216ee24a9a890fa47252599eed5",
+            "3caf2a00f1fbf64db12919fcc5749b507c7b4f18310f15b530ed55183d870b3b",
+            "4387222f9593e2b0a07e29f00b7abb601c5317f37cd98a679a07a339bb8b5bca"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[1]/a[1]",
+          "observationIds": [
+            "2341f28ad8c5ed8642123e5f8b7308289560e7a285572738947ffaae7acf81be",
+            "b124370e37b9c37a2e69e43dce4d0ee083ce3ef56bb4e53ebba4a24a26ce98d3",
+            "bf40a798b0b2360c814daa38b151e9971f1ab3bdfd09d3e1c7b157e580c96ee1"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/a[1]",
+          "observationIds": [
+            "40279de055f9f1031ade406bc7ce440f1d22c5d876928130be1c37ce74d1da9d",
+            "692b3a679d2b6079919221b99750d3dcc59b675e8ebab7145809739cf7707d4a",
+            "dc1d9ac71c18f16167498303e5097635ccf4cc906642ba667ddf9bf3963afab3"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/a[1]",
+          "observationIds": [
+            "7e0dbd70db32b2a58ba945c632b349a90ee0297befabdeb751c557cd3803a633",
+            "85a5fa72610164953c2bc6173319d2c0c131813625ddca49cf2f36ee27681058",
+            "8e8e7b30a3d05ad3893bcc9d2ce37c31b9190f53d38683ec0970269f0d39697e",
+            "b35793622ab69a02bf5ecaeb7dd85a7de30626a9a8f499cfa5e31814edcd51d1",
+            "f920ba019b4bd3f2f51ab2b85f66f875760eb41ed89d25ac372cb5176418c2d5"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/a[1]",
+          "observationIds": [
+            "6aed9c0539057d6bcb4053f0b90e7f74e1fed540020e294328d7c4b65881e4c8",
+            "983ad9c7099c1e6da67825e56b33459d9ed4e8f1d8ee87cfc4d5ca3b3032f099",
+            "a1bf20abd2c714d1a4e5ead0d31fe6d020fdaca78c0122837021ba276e1750c0",
+            "c0399eca2d27bb3887875c6c32bd7cbe9aa22510264acdceeb4d523390964d3d",
+            "d1f1e10c7f332a4175ac5f9500ca2a2f29d172a4faeb2cf7dc08f746f5c961dd"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/li[1]/a[1]",
+          "observationIds": [
+            "2ea13e40be1ca4657ee2272188bc37a37939f06f0f0a0292e69a839e7f40296a",
+            "96ea9210cdf72eddcab3b7b9096c8358578e83154db32eca8434b1bf2de98f2e",
+            "f97409b383c6ce02a917c10a2d52ee1733268b21c73542262994ee452765e8ab"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://projects.accesscomputing.uw.edu/au/",
+      "family": "act:5effbb",
+      "targets": [
+        {
+          "targetId": "dom:v1:59881dfdb9fe334032e6b10031b7e554c1bd05a8bca9e9dd17d8cf6b91f4a17c:/html[1]/body[1]/header[1]/nav[1]/ul[1]/li[4]/a[1]",
+          "observationIds": [
+            "0d34c7fac16e61f3da28a15bc2c3af3763dd82539be7a2eb8af88f47b7c5e8c8"
+          ]
+        },
+        {
+          "targetId": "dom:v1:59881dfdb9fe334032e6b10031b7e554c1bd05a8bca9e9dd17d8cf6b91f4a17c:/html[1]/body[1]/main[1]/ol[2]/li[3]/a[1]",
+          "observationIds": [
+            "93367547f97b047ac70d7f288d12f4e13563636855d758fb32021a784a453c04"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:23a2a8",
+      "targets": [
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[1]/a[1]/img[1]",
+          "observationIds": [
+            "353991e13ed1f226783db252bccac592f2be971a87375ed1bddd97a09ae4a743",
+            "83818eedff77cf1d3936855755f24e6906924221316da1a9fc0b73d818b88fa5",
+            "f263c75ca160b1838baeb6d3f4221d36a2442cf367512640e5579bd7a233834b",
+            "f8c9cad90f50b571b683f57741c62ccd76e72114a211ef8a0a018acee660fc9f",
+            "fd24bc876030ed9fd817995f5f82ea7d122266c196650370d6715243c63cccbc"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[1]/a[1]/img[1]",
+          "observationIds": [
+            "92e276a5425d9354d7dce724c46368f7fd3a59a13450d78766d3ba3c41d2025b",
+            "aaa57513023bafc5a5285abdc93c04da198a1f768f4f94cd6b61ac2d4f661f0c",
+            "d1adba2f1e1b3bd8b64cf4de251c31b7eebcc81ead9daa8d7171687592e63232",
+            "e0d8108282daa2b7a5a28626bdd41f1440767142a9376dd9554c7604c74b7eb5",
+            "fa7fc1c222402e4176336ea337d372f6a15992c330ebf2030f5fd920c2faef29"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[2]/a[1]/img[1]",
+          "observationIds": [
+            "46318b95549e09044c3d9f3f1bb7ef6aedb0534e27049230082600f828a7f842",
+            "bf7ad6c49869f15a1aaf7dd2848cbf7f1440a69d0df0a957626a24b79686b92e"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[3]/a[1]/img[1]",
+          "observationIds": [
+            "64aa74943d18bea7e4d06a59fac53dc4b13022360d11d26e00868662baed7bba",
+            "ad4bf07cebe97ea360bc829c679de3467ca8e47b30525984c3dfcaa9d80abcff"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[2]/div[1]/img[1]",
+          "observationIds": [
+            "43f1e81047a661c91b12428e21d775efd2d3ec3d2715170370bd0341a7355fc2",
+            "9332e1d94e7bf2359d1167d24792de118027b85a79e5ae3ff9b538df5bacebeb",
+            "e16e86341586614c6664633a1109d786ff57bfba105fd95af1d58cb6d9331256",
+            "f0de9e7570f95e675ca53b6f08713ebe26dae5ab354b639c371a59113e10675c"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[2]/div[2]/img[1]",
+          "observationIds": [
+            "1a56a7614dfe6ad03abeb6504a25beace4d15b14b0f48c2cffb256292badab55",
+            "3c9ed9aee0b7172298888f1552f193537acb24ac916969f4f4d6f6a2e2edee55",
+            "dbd2723b649ea408b90305d9c6fc63f303aa277fa30994855e81a065422c3785",
+            "f34ae9f4311bfb2a00f5d24a37752f8e63f7be960dc00c5c6e4a4b3364b1e5dc"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/img[1]",
+          "observationIds": [
+            "1bfce3933a725621c4221aed19e33b973237fab955ebc7f79e93d35723fbb5c0",
+            "3c0b096812067e3d3215a50ac38a19de81bd60839f08846330c3e2a005542064",
+            "76342d30a19c00fc4120874ff69406f1cb00f6aaf67d541711321ae39a3dbcb5",
+            "9a9fc30f1b1134cdd9680461775c3650bbf0308890b50d49aa2199d4a0a87ca0"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[6]/img[1]",
+          "observationIds": [
+            "3ef229c6f477115cf2f88cd3b8e4bf5de7f822d9eb11df5b4fd001b4dc68bce5",
+            "60226b4f3f61bfe174b136323b74bc5ca7b4b0354bee1a6fc7294f5d5c1a7c15",
+            "848b9d528dc00844a921c4b8ba76cf4e9072a01480c4c547f041b46da18d6cea",
+            "9d595596f0504b3a115756027718382f984a7b0d12e6b4a65a0c23f58cbbbc9a",
+            "b24a6ee26b90949f4693cef1ca16c37ffbc44498452192dab1c7618fe9dcf799"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "family": "act:5effbb",
+      "targets": [
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/a[1]",
+          "observationIds": [
+            "33a783b4a6d15a8f5612ca40f8f89bb4ecdb2500afd5442a396e1e0d27f408dd"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/a[1]",
+          "observationIds": [
+            "79d779aaaa5f2ae0377e0181e45a3a4f8f7f271e1cc978ea69cbdc62e5f424e6"
+          ]
+        },
+        {
+          "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/a[2]",
+          "observationIds": [
+            "8f619d022c697081130aae982b8aae6ec0dd53c1b628bc5981e9a90b8ad21c3a"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://openassessittoolkit.github.io/accessible_u/after_u.html",
+      "family": "act:afw4f7",
+      "targets": [
+        {
+          "targetId": "dom:v1:3885f12b61ea36e224cb9cc13062003af338e58461570d8fcfa32ff539b737c0:/html[1]/body[1]/div[1]/div[2]/div[1]/main[1]/div[1]/ul[1]/li[2]/a[1]",
+          "observationIds": [
+            "ef69a87247cd6db14865bbb1f88809eda43397e232f330e0aaf5fdcecabda730"
+          ]
+        },
+        {
+          "targetId": "dom:v1:3885f12b61ea36e224cb9cc13062003af338e58461570d8fcfa32ff539b737c0:/html[1]/body[1]/div[1]/div[2]/div[1]/main[1]/div[1]/ul[1]/li[3]/a[1]",
+          "observationIds": [
+            "9aa7408e26dd97161b5284afc18940206d5768d59ff4917b1380d51f71386a86"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    }
+  ],
+  "notComparable": []
+}
