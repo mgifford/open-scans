@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "history-comparison/1",
+  "generatedAt": "2026-12-15T14:12:55.745Z",
+  "previous": {
+    "generatedAt": "2026-12-14T18:18:24.232Z",
+    "issueNumber": 38,
+    "scanTitle": "LocalGov Drupal",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 9314,
+      "repeatedObservations": 24,
+      "correlatedObservations": 18,
+      "singleEngineObservations": 164,
+      "insufficientEvidenceObservations": 9108,
+      "notComparableObservations": 0,
+      "correlatedIssues": 9,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 9,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 164,
+      "relatedFindings": 1,
+      "targetDisagreements": 21
+    }
+  },
+  "current": {
+    "generatedAt": "2026-12-15T14:12:55.708Z",
+    "issueNumber": 38,
+    "scanTitle": "LocalGov Drupal",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 9313,
+      "repeatedObservations": 26,
+      "correlatedObservations": 16,
+      "singleEngineObservations": 164,
+      "insufficientEvidenceObservations": 9107,
+      "notComparableObservations": 0,
+      "correlatedIssues": 8,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 8,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 164,
+      "relatedFindings": 1,
+      "targetDisagreements": 21
+    }
+  },
+  "comparable": true,
+  "comparability": {
+    "status": "comparable-with-unknown-conditions",
+    "comparable": true,
+    "confounders": [],
+    "reasons": [
+      "one execution has no recorded scan context",
+      "engine versions are not recorded in both executions"
+    ]
+  },
+  "comparisonId": "f57fb18f6a11bcf6c32d2535e4c8cd891dd541154022841051d541e8c304c2af",
+  "metadataDifferences": [],
+  "counts": {
+    "previousIssues": 9,
+    "currentIssues": 8,
+    "persisting": 8,
+    "changed": 0,
+    "new": 0,
+    "notObserved": 1
+  },
+  "reconciliation": {
+    "currentAccountedFor": 8,
+    "currentIssues": 8,
+    "previousAccountedFor": 9,
+    "previousIssues": 9,
+    "complete": true
+  },
+  "changes": {
+    "persisting": [
+      {
+        "correlatedIssueId": "757ddc469f6655db67c86af01e498e5f938f6120e404c1ce0043b9a7507ca190",
+        "url": "https://www.brighton-hove.gov.uk/",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:317bf7898f27fc69c860b36d5ae793ce3d6b00237d37e1536d755e328d5c1b6f:/html[1]"
+      },
+      {
+        "correlatedIssueId": "45e4b34ef495da8a9e16d375495b271fdb28223937c6202844af40d4e0e10ef9",
+        "url": "https://www.brighton-hove.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:317bf7898f27fc69c860b36d5ae793ce3d6b00237d37e1536d755e328d5c1b6f:/html[1]"
+      },
+      {
+        "correlatedIssueId": "95d1930925750280e2bdfc9cec8a4d1bdf4562f4e1e31b9450349a94d7a78009",
+        "url": "https://www.eastcambs.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:82d3edd2b884067e419a2caab78b38d42a8785821b77aa10064a0044d23d3f0a:/html[1]"
+      },
+      {
+        "correlatedIssueId": "91c0f6603e0eebeefc697c78ceeee8ab9997030b566cf42d3bd812b1c0096f76",
+        "url": "https://www.lbbd.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:82d3edd2b884067e419a2caab78b38d42a8785821b77aa10064a0044d23d3f0a:/html[1]"
+      },
+      {
+        "correlatedIssueId": "50065deae0626f92f5bdaf81a2bb36e6826add5a525347fc48614b9738af33e8",
+        "url": "https://www.northtyneside.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:f23b787e40a838ee6a3aacd6de7507bfc49e3107b469816c6dccf47c69629fd5:/html[1]"
+      },
+      {
+        "correlatedIssueId": "245547434ba8f8a3a90779a2864ba1d75276f29b6c87d04ab0812c416e5ce100",
+        "url": "https://www.redcar-cleveland.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:82d3edd2b884067e419a2caab78b38d42a8785821b77aa10064a0044d23d3f0a:/html[1]"
+      },
+      {
+        "correlatedIssueId": "99d784de7a70ba28c9f184dd4a91d7ff8f1f603a63d1fee6f78900c7b70b56cc",
+        "url": "https://www.royalgreenwich.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:024895248ad675726e3226774a09a2e11aafe2e3f57e8d7a8f2d4a453e10a537:/html[1]"
+      },
+      {
+        "correlatedIssueId": "290642e33aa1385d8f3b28d5952f9058801b3b96e5025a9f740fa710b7b72bd5",
+        "url": "https://www.woking.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:82d3edd2b884067e419a2caab78b38d42a8785821b77aa10064a0044d23d3f0a:/html[1]"
+      }
+    ],
+    "changed": [],
+    "new": [],
+    "notObserved": [
+      {
+        "correlatedIssueId": "73af0e8b0ecc5fd8fd297d1f0f250425ac9484ee67284e9195043ca381713826",
+        "url": "https://www.tamworth.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:0726c1bdfbb5695aa1c82998f773c5a7ffcd110f6e7038d554f6f0bc7922689c:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      }
+    ]
+  },
+  "attribution": []
+}

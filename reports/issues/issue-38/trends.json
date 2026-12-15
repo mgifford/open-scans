@@ -3,43 +3,6 @@
   "diffs": [
     {
       "from": {
-        "scannedAt": "2026-11-30T08:37:39.774Z",
-        "totals": {
-          "alfa": 0,
-          "axe": 307,
-          "equalAccess": 2864,
-          "qualweb": 0,
-          "accesslint": 0,
-          "combined": 3171,
-          "scannedAt": "2026-11-30T08:37:39.774Z",
-          "scannedCount": 70
-        }
-      },
-      "to": {
-        "scannedAt": "2026-12-12T07:32:08.846Z",
-        "totals": {
-          "alfa": 0,
-          "axe": 388,
-          "equalAccess": 2574,
-          "qualweb": 0,
-          "accesslint": 0,
-          "combined": 2962,
-          "scannedAt": "2026-12-12T07:32:08.846Z",
-          "scannedCount": 70
-        }
-      },
-      "change": -209,
-      "trend": "improving",
-      "perScanner": {
-        "alfa": 0,
-        "axe": 81,
-        "equalAccess": -290,
-        "qualweb": 0,
-        "accesslint": 0
-      }
-    },
-    {
-      "from": {
         "scannedAt": "2026-12-12T07:32:08.846Z",
         "totals": {
           "alfa": 0,
@@ -148,23 +111,47 @@
         "qualweb": 0,
         "accesslint": 8930
       }
+    },
+    {
+      "from": {
+        "scannedAt": "2026-12-14T18:18:21.097Z",
+        "totals": {
+          "alfa": 0,
+          "axe": 384,
+          "equalAccess": 0,
+          "qualweb": 0,
+          "accesslint": 8930,
+          "combined": 9314,
+          "scannedAt": "2026-12-14T18:18:21.097Z",
+          "scannedCount": 70
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-15T14:12:53.485Z",
+        "totals": {
+          "alfa": 0,
+          "axe": 382,
+          "equalAccess": 0,
+          "qualweb": 0,
+          "accesslint": 8931,
+          "combined": 9313,
+          "scannedAt": "2026-12-15T14:12:53.485Z",
+          "scannedCount": 70
+        }
+      },
+      "change": -1,
+      "trend": "improving",
+      "perScanner": {
+        "alfa": 0,
+        "axe": -2,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": 1
+      }
     }
   ],
   "latestDiff": {
     "from": {
-      "scannedAt": "2026-12-12T23:55:07.864Z",
-      "totals": {
-        "alfa": 0,
-        "axe": 388,
-        "equalAccess": 2837,
-        "qualweb": 0,
-        "accesslint": 0,
-        "combined": 3225,
-        "scannedAt": "2026-12-12T23:55:07.864Z",
-        "scannedCount": 70
-      }
-    },
-    "to": {
       "scannedAt": "2026-12-14T18:18:21.097Z",
       "totals": {
         "alfa": 0,
@@ -177,37 +164,50 @@
         "scannedCount": 70
       }
     },
-    "change": 6089,
-    "trend": "worsening",
+    "to": {
+      "scannedAt": "2026-12-15T14:12:53.485Z",
+      "totals": {
+        "alfa": 0,
+        "axe": 382,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": 8931,
+        "combined": 9313,
+        "scannedAt": "2026-12-15T14:12:53.485Z",
+        "scannedCount": 70
+      }
+    },
+    "change": -1,
+    "trend": "improving",
     "perScanner": {
       "alfa": 0,
-      "axe": -4,
-      "equalAccess": -2837,
+      "axe": -2,
+      "equalAccess": 0,
       "qualweb": 0,
-      "accesslint": 8930
+      "accesslint": 1
     }
   },
-  "overallTrend": "worsening",
+  "overallTrend": "improving",
   "improvingCount": 2,
   "worseningCount": 2,
   "latestTotals": {
     "alfa": 0,
-    "axe": 384,
+    "axe": 382,
     "equalAccess": 0,
     "qualweb": 0,
-    "accesslint": 8930,
-    "combined": 9314,
-    "scannedAt": "2026-12-14T18:18:21.097Z",
+    "accesslint": 8931,
+    "combined": 9313,
+    "scannedAt": "2026-12-15T14:12:53.485Z",
     "scannedCount": 70
   },
   "baselineTotals": {
     "alfa": 0,
-    "axe": 307,
-    "equalAccess": 2864,
+    "axe": 388,
+    "equalAccess": 2574,
     "qualweb": 0,
     "accesslint": 0,
-    "combined": 3171,
-    "scannedAt": "2026-11-30T08:37:39.774Z",
+    "combined": 2962,
+    "scannedAt": "2026-12-12T07:32:08.846Z",
     "scannedCount": 70
   },
   "latestSystemicPatterns": [
@@ -261,13 +261,12 @@
     },
     {
       "ruleId": "axe:landmark-one-main",
-      "pageCount": 10,
+      "pageCount": 9,
       "pages": [
         "https://www.woking.gov.uk/",
         "https://www.northtyneside.gov.uk/",
         "https://www.royalgreenwich.gov.uk/",
         "https://www.eastcambs.gov.uk/",
-        "https://www.tamworth.gov.uk/",
         "https://southhams.gov.uk/",
         "https://westdevon.gov.uk/",
         "https://www.lbbd.gov.uk/",
@@ -277,13 +276,12 @@
     },
     {
       "ruleId": "axe:html-has-lang",
-      "pageCount": 8,
+      "pageCount": 7,
       "pages": [
         "https://www.woking.gov.uk/",
         "https://www.northtyneside.gov.uk/",
         "https://www.royalgreenwich.gov.uk/",
         "https://www.eastcambs.gov.uk/",
-        "https://www.tamworth.gov.uk/",
         "https://www.lbbd.gov.uk/",
         "https://www.redcar-cleveland.gov.uk/",
         "https://www.brighton-hove.gov.uk/"
