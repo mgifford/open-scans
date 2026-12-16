@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "auditId": "manual-495-2026-12-16T18:03:45.447Z",
+  "issueNumber": 495,
+  "issueTitle": "TUESDAY: ALL Complete audit - Accessible University After",
+  "issueUrl": "https://github.com/mgifford/open-scans/issues/495",
+  "trigger": "manual",
+  "scheduledFor": "2026-12-16T18:03:45.447Z",
+  "scheduledForLocalDate": "2026-12-16",
+  "timeZone": "America/Toronto",
+  "deadlineAt": "2026-12-17T18:03:45.447Z",
+  "createdAt": "2026-12-16T18:03:45.447Z",
+  "status": "running",
+  "recovered": false,
+  "recoveredAt": null,
+  "scope": {
+    "seedUrl": "https://openassessittoolkit.github.io/accessible_u/after_u.html",
+    "allowedOrigins": [
+      "https://openassessittoolkit.github.io"
+    ],
+    "allowedPathPrefixes": [
+      "/accessible_u/"
+    ]
+  },
+  "configuration": {
+    "engines": [
+      "all"
+    ],
+    "browser": "chromium",
+    "resolvedBrowser": "chromium",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "colorScheme": "both",
+    "requestedUrls": [
+      "https://openassessittoolkit.github.io/accessible_u/after_u.html",
+      "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "https://projects.accesscomputing.uw.edu/au/"
+    ],
+    "needsCrawl": false,
+    "crawlBaseUrl": null,
+    "crawlPageCount": null
+  },
+  "execution": {
+    "unit": "url-evaluation",
+    "plannedEvaluations": 0,
+    "completedEvaluations": 0,
+    "failedEvaluations": 0,
+    "pendingEvaluations": 0,
+    "reusedEvaluations": 0,
+    "attempts": 1,
+    "failures": 0,
+    "maxAttempts": 3,
+    "lastAttemptAt": "2026-12-16T18:03:45.447Z",
+    "notBefore": "2026-12-16T18:03:45.447Z",
+    "coverage": "none"
+  },
+  "publication": {
+    "status": "none",
+    "reportPath": null,
+    "publishedAt": null
+  },
+  "lease": {
+    "attemptId": "49866556193-manual-495-2026-12-16T18-03-45-447Z",
+    "workerId": "github-run-49866556193",
+    "acquiredAt": "2026-12-16T18:03:45.447Z",
+    "expiresAt": "2026-12-16T21:03:45.447Z"
+  },
+  "terminalReason": null,
+  "revision": 1,
+  "updatedAt": "2026-12-16T18:03:45.447Z",
+  "completedAt": null
+}
