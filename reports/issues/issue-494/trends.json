@@ -1,7 +1,95 @@
 {
-  "error": "Insufficient history",
-  "message": "At least 2 scans are required for trend analysis",
+  "scansAnalysed": 2,
+  "diffs": [
+    {
+      "from": {
+        "scannedAt": "2026-12-15T14:03:08.255Z",
+        "totals": {
+          "alfa": 247,
+          "axe": 77,
+          "equalAccess": 115,
+          "qualweb": 0,
+          "accesslint": 56,
+          "combined": 495,
+          "scannedAt": "2026-12-15T14:03:08.255Z",
+          "scannedCount": 3
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-16T18:07:50.672Z",
+        "totals": {
+          "alfa": 247,
+          "axe": 77,
+          "equalAccess": 115,
+          "qualweb": 0,
+          "accesslint": 56,
+          "combined": 495,
+          "scannedAt": "2026-12-16T18:07:50.672Z",
+          "scannedCount": 3
+        }
+      },
+      "change": 0,
+      "trend": "stable",
+      "perScanner": {
+        "alfa": 0,
+        "axe": 0,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": 0
+      }
+    }
+  ],
+  "latestDiff": {
+    "from": {
+      "scannedAt": "2026-12-15T14:03:08.255Z",
+      "totals": {
+        "alfa": 247,
+        "axe": 77,
+        "equalAccess": 115,
+        "qualweb": 0,
+        "accesslint": 56,
+        "combined": 495,
+        "scannedAt": "2026-12-15T14:03:08.255Z",
+        "scannedCount": 3
+      }
+    },
+    "to": {
+      "scannedAt": "2026-12-16T18:07:50.672Z",
+      "totals": {
+        "alfa": 247,
+        "axe": 77,
+        "equalAccess": 115,
+        "qualweb": 0,
+        "accesslint": 56,
+        "combined": 495,
+        "scannedAt": "2026-12-16T18:07:50.672Z",
+        "scannedCount": 3
+      }
+    },
+    "change": 0,
+    "trend": "stable",
+    "perScanner": {
+      "alfa": 0,
+      "axe": 0,
+      "equalAccess": 0,
+      "qualweb": 0,
+      "accesslint": 0
+    }
+  },
+  "overallTrend": "stable",
+  "improvingCount": 0,
+  "worseningCount": 0,
   "latestTotals": {
+    "alfa": 247,
+    "axe": 77,
+    "equalAccess": 115,
+    "qualweb": 0,
+    "accesslint": 56,
+    "combined": 495,
+    "scannedAt": "2026-12-16T18:07:50.672Z",
+    "scannedCount": 3
+  },
+  "baselineTotals": {
     "alfa": 247,
     "axe": 77,
     "equalAccess": 115,
