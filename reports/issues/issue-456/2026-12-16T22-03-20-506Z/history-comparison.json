@@ -1,0 +1,3648 @@
+{
+  "schemaVersion": "history-comparison/1",
+  "generatedAt": "2026-12-16T22:02:39.328Z",
+  "previous": {
+    "generatedAt": "2026-12-01T00:53:46.344Z",
+    "issueNumber": 456,
+    "scanTitle": "https://depa.or.th",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 1946,
+      "repeatedObservations": 22,
+      "correlatedObservations": 604,
+      "singleEngineObservations": 37,
+      "insufficientEvidenceObservations": 1283,
+      "notComparableObservations": 0,
+      "correlatedIssues": 302,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 302,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 37,
+      "relatedFindings": 97,
+      "targetDisagreements": 6
+    }
+  },
+  "current": {
+    "generatedAt": "2026-12-16T22:02:39.267Z",
+    "issueNumber": 456,
+    "scanTitle": "https://depa.or.th",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 1548,
+      "repeatedObservations": 8,
+      "correlatedObservations": 412,
+      "singleEngineObservations": 115,
+      "insufficientEvidenceObservations": 1013,
+      "notComparableObservations": 0,
+      "correlatedIssues": 206,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 206,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 115,
+      "relatedFindings": 0,
+      "targetDisagreements": 5
+    }
+  },
+  "comparable": true,
+  "comparability": {
+    "status": "comparable-with-unknown-conditions",
+    "comparable": true,
+    "confounders": [],
+    "reasons": [
+      "one execution has no recorded scan context",
+      "engine versions are not recorded in both executions"
+    ]
+  },
+  "comparisonId": "b243eb322a2747fa4494f95c782c91f29d1745ef43f71a9a74e06726ff0584b4",
+  "metadataDifferences": [],
+  "counts": {
+    "previousIssues": 302,
+    "currentIssues": 206,
+    "persisting": 0,
+    "changed": 205,
+    "new": 1,
+    "notObserved": 97
+  },
+  "reconciliation": {
+    "currentAccountedFor": 206,
+    "currentIssues": 206,
+    "previousAccountedFor": 302,
+    "previousIssues": 302,
+    "complete": true
+  },
+  "changes": {
+    "persisting": [],
+    "changed": [
+      {
+        "correlatedIssueId": "cfce063ef49dc3687926d0512e1c9d228e9698436c32f0d14b85c86d696159bb",
+        "previousIssueId": "76188065893d450fce6b1a37553c0345ee7bf93f7b50cc76330b8007a26dad53",
+        "url": "https://depa.or.th/th/about-depa/background",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:b928fa3234d42452c17f2c465d056da521b747073fcf41a7bc16598900cf1b29:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:232909667ae6a930432dd2e032d51266ba5cbcd8ee697f6c7e6d06fe20fd230a:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "e1b1ad9c05b7b13377147bba49aa80a8fa44d4a02b5d9fb92899710e7b53db71",
+        "previousIssueId": "3be2dc2a9e0817fbadcdc52c437d9e4be244724d7f9fbc6cb5eb24b68547d2bc",
+        "url": "https://depa.or.th/th/about-depa/digital-economy-act",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:255be16c35837910215791b10259fbea5231b7ce5380ffe3ddead2143ebe51a7:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:b44224ddb77a9595c60eea6be4992f7482390a1310f4174ac911988e25539f2c:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "90a51c0b73ac35d7333037207e1192015c7c350e1d3b3ed0eba5fbf27df1c5f1",
+        "previousIssueId": "2c5b58b0e6407d5315faa255c89b543b8d08e6162538c0094a773d735c6265a6",
+        "url": "https://depa.or.th/th/about-depa/vision-mission-and-core-value",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:3c52646d03ac11ce1b7d0ecbef2f77ce36672312cfcc396c019b4670ed033e32:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:af11a22cfe290b2178eff4006151000e5b429a2d478ccbc65934f6e7a8576b72:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "43bfd07fa440076ab402de7c2b8d02bf66ab06ab86e6465c29c55d4ec7626500",
+        "previousIssueId": "b33d617fae2d726fac66b910de3b55014b7da494acd5417107f8a32a6c6d42f1",
+        "url": "https://depa.or.th/th/all-album",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:0c7371dd48727a47d739d66d51931cdb479a59b3a972d568c23965c9bfe379a1:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:3474c5e690c30414c990752a07f5dcc0eafec6b5ccb8cfd6e4b5ffd9ba201747:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "85354f11b27abd03e2485fb48ee155a6d774883bb48871a5c9d52c306c1c6726",
+        "previousIssueId": "5bfda0e78479103201bf7639ef678ad934416904a715dc164add6e8a7d710b61",
+        "url": "https://depa.or.th/th/all-media/career",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:42ea3c0a06a22f16e8f7c5b01674f672a4a6e747c2b730d1e04d732dccd7a75d:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:0ffe64f1d5a5423d1701213e6e44bea5ec049dbd613896ca9c95b99625c2d089:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "fd2cc0995465d3527015d993768f8dcae5e58e3b902846ab893c74cd3e60e615",
+        "previousIssueId": "b858aa833c1085fa4313f36c52769093fae14df48d0f00902efdd38fb0f0b478",
+        "url": "https://depa.or.th/th/all-news/activities",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:4d14d769c2b05815d3a6974cfd569a689f46319a4880f4aa605881c763c67768:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:09ba23cbaa602c5c8b8b86f58454e9a11e49fc8147c1197ae16d7cbb71031257:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "89aa18090d24d8598d735b60e38159a8eb7493581c8239fc403f29b90b416e32",
+        "previousIssueId": "ab3b6e16574c50522311882746b9350a3a79f9f4ae52a1f80bd11b9f57ec0152",
+        "url": "https://depa.or.th/th/all-news/activity",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:f5c91fdb4e74de7d0ed98ff30a6bc7e7456e987f27004e970ad8a50979b7a672:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:ea1254d09f2ecd2266deec8033fc1b9f66c53e2d45bd9f4e76c304ac5efd2e2c:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "ac2c0462ca81c18270d7c754c17290e46e93476c3490657aed458c3ee75b3d75",
+        "previousIssueId": "678c661f1ae94fd97639af8ff6feb9d93f98eea5d25ce4e6ef69707a11b1e9d0",
+        "url": "https://depa.or.th/th/all-news/all",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:1bbf02a0a81c3d2711f81921f201430ffbc557c3ec8ab613ea18a8352517d298:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:e5ed23f9a10829bcdc675b4c9b16946b442de47f893530044e9dd1196f06c8b9:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "4e0efbf5d2e8b00d78ab138650b6611a08cdd4acbaa3e078b018d39aa28ecb78",
+        "previousIssueId": "6aaeaf95f886b7dd197c6096166ff7da39955f01d038c68a402d84c3ef1b1a16",
+        "url": "https://depa.or.th/th/all-news/announcement",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:2062f52f22115cc1ef10e9cdfae62f7ad2e6b984f4f004593e067aa0ec767b32:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:89ec6a32ee4ee94b00a8f73d09b62076569f9f15196fd307eef86be7d1887123:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "f0899c8c9bb51d0dfac0962d4c5f1106345acbdddbdc7d44008a3afa8a418dd9",
+        "previousIssueId": "24c0647a81dd45329afa9707ca896e92ec39121f5caf357a900fb8a40875c14b",
+        "url": "https://depa.or.th/th/all-news/fund",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:3d273d622196c577e73301fdfa2300c94fd6bee6aca2185f9014af649581fdfc:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:73dbb01cd57702ebc90b08f19bec75f28513b67d3fcb68a6030e0647acebfbc7:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "77f83bcf4d5646208e91022e7e35273852847d47c1f5233c1fe25a522536976e",
+        "previousIssueId": "69e5802ad4435bc43917610c83fe3edb86fa3c7fce8f164d0bcaa2203a8d4b44",
+        "url": "https://depa.or.th/th/alliance",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:1ce9a00dc91c7a8b66839b62a8de0749f94750e956df3239161b3de0a79cc2b8:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:d6155637bbab15e41169f056550dd6822a6e04d24ff3ea124b92d2f8cd351ce8:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "a744b96369ab18e95499c64aa680aae0b4f27f1e8e70f53a89d187a91a83e132",
+        "previousIssueId": "92cf5b08c67d1667bbe02b9518e73be12857488c9408b87e49ed5d3e606fc22c",
+        "url": "https://depa.or.th/th/annualreport-and-docs",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:178898c2e6c36a33b0dbdcdecf82b24190e663263f25f40534722ead30e92c02:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:f98f156f4e8819f45308c08954562514939d0defa87828df9d80bcda82c68ac6:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d1d96d392302add784a73e19f8fc72a7405797f2b8a8c64fe5657dc936e1420d",
+        "previousIssueId": "c40ba349e4d8757b8fbdd3ae32313f5a8408b0e2b59415dab9c21acd7c47518d",
+        "url": "https://depa.or.th/th/article-view/5g-digital-skill-for-thai",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:dd819ff45b56b6f2e0f424b7df5428214c41ab2758a86417261a68df2e363469:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:1d296490d5ecea0c2b4a4a3463208fea8e105ba0ffd2cc8bd2363843011c0899:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "3df9b3929b43743e2574fdcc1d4dcff3dd2024bafbc2db2d9354fa8c591a9754",
+        "previousIssueId": "92b8b3029364c9624b66982d1b0c56dac687a62433311ce77af83e6cafead6fd",
+        "url": "https://depa.or.th/th/article-view/dsure-digital-66",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:ce0bb72bdc44c7287bda5792a201d7950e6c778191840b1d3bd848cf2644fbe5:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:43327fbd13a36f004027d74180281014ca00b8b702b9e95ef595964436c1b0fb:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "0fa2f1e7a2a7a2a68d5c07a14631743607a37c1da505133e30d3a2a8ac2697ab",
+        "previousIssueId": "150ef26af1307cc1508c58bdbc79c949411c5e971709bfa9f25b10ff96e92c4e",
+        "url": "https://depa.or.th/th/article-view/ex-08110-2565",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:aa82fd1056f29547dd28d11a2108d1994f1c6ed1e34c02aaf5a0416a88457dde:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:e442421170d759daa866e874d5316de71e8f7170527f6560c67b8493d56f6459:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "97288de4d4700a83eb149ca23511d0c0382e41c5574186a4ab2caf8eb67dc4cb",
+        "previousIssueId": "880140dc8b9cecef493e84b55cc27acf4c87bc58d1b79dbf3e16f526be08c967",
+        "url": "https://depa.or.th/th/article-view/IN-05911-2569",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:b604e72a860ea86d92069a400b616e5b1c311c7df7180c9a294d94bac634c815:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:2ba3ced35cf4009797bba34199f2ca6f1a138185ca18fc03ba5ff97a34fee641:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "e3335c8f5b276c7fdf05aacd4dc2a05fb84c71ba759af29e369b9e5b231f66d6",
+        "previousIssueId": "d5b79112a2e94a11730e96310948b739b7b4a9fc8c45b92b6452a8e6e04333be",
+        "url": "https://depa.or.th/th/boardofcommissioners",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:7b624599b93e521ac282edf6c3ddd052d515bb4fbfece691e374bafc61d6aeaa:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:f91a8705a00a127e8b6e9ad35a9f223a47cadd1dea2cb0c4d1706716a67192a6:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "5f8b38ac2c3bb2d809da0d025b28dae050c1517ddadefb9b821c9399e872957b",
+        "previousIssueId": "387134d359abecf3a67a6ca69a56f7265b8c9d4f51767b72a92751945bce9340",
+        "url": "https://depa.or.th/th/complain-form",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:79e6a339e0cb33c984c839ccd8bafb6c885f7b35b2af5a81ef9cb8c0d7c43936:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:296628b6563f48bb6b779d165ed31ba8999a40f57553060726e117d5d7f88e31:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "44ef39aac7b34456bd7b4d6665b238b054fde7e5bfcd7a1372a873b52d831cf9",
+        "previousIssueId": "3c3a085a1d8e2199a61fc473f9b42b9fd12fd1fdf1758f563899f3991bb6818f",
+        "url": "https://depa.or.th/th/depa-ci",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:ef607289be7492f5988a6aba0a44f73093932e4e28f015712e045592510359fb:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:efdf9c269c9edc6bbbefce8284871c0828d3e3826a0ecd7cc98616439da68898:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d04e0b97653a15083abda4693c077f8b1f66cf0c31b3888fe07d5a24111e42dc",
+        "previousIssueId": "1130b8a385cfa0dd9b9e5a1f6050cbc7b8e84c633c0c8420a7b60ebfe70c0050",
+        "url": "https://depa.or.th/th/depakm/articles",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:73cbebfafe14196788c845334a32a579eb82b0fb31fb7bc4348e27b83651cb08:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:e6e9d317377f6e6599b6a22ef56ee9585cfafa83b9a6067ad2df3f025d0d3ce5:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "720721224681df6660274bbd00b134eb12d5e01a5356888e0d79207559d32a99",
+        "previousIssueId": "aff2c7d54f9232ca5bb79840b9fddd3158385b2951b76861d848815fd5dfe466",
+        "url": "https://depa.or.th/th/depakm/documents",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:f72c166c324686b243e7ffefec8302fa9e71eefbe56fd8ad1d00fc906a51445f:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:60c74718637d8637ef445156ecb38bef94d4b414884a37ba8e552bd1e5bdc779:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "3a3edbabddf9d926a549066246ba961a1fc8780d61ba97a03571bb3ad5be7382",
+        "previousIssueId": "4328a5ee69e48a7b595e7b71a0153c6c6bc939ac2883beddeab872297b7f2b48",
+        "url": "https://depa.or.th/th/depakm/multimedia",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:05e348a7d98f06fff7546b7bb04822e422726aace2f71e06fa08d2d9722e46a3:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:95c1d65d4238604e07bd6f90c14a744f19ed1d899a20e01509d4659b5e88714c:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "113d31f88aecd2b652d3f99b8c776b0a57d4b6c0c34c3efdb1095dfc3da277de",
+        "previousIssueId": "f7dce25df90176228de619e1b8a593e6c45c5445ef4e498c4215ef60b71340b9",
+        "url": "https://depa.or.th/th/depakm/publications",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:f4e2e28f4372389e3ad61a219cab74999a9209e1c3c2c33c98909b8901c9c701:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:620a403a732b172b0efa3141398d71d73f7e48e61ffe7644b110a4ad4e528f01:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "79fca0e4ad2a874acf76cd406c8b30f0d106451dd3721acddf5eb8d52471be6c",
+        "previousIssueId": "c3f9eedeb17554e088050441ddecbedfac1e0fbbbe7dc82d8f50a14225e23cfb",
+        "url": "https://depa.or.th/th/digital-thailand-big-bang",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:b17b7c7b8cb60cd5f8c158e06af1037a78e7f63aab97c42dc290d0f2843c6e78:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:9768c18e8971bb5c863ecd66594e85dfe2156fcbe249265079885f0773c3b0d1:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "0d25c6b63e69ef30c8ec8ba8d64971911295c2594aa566bcc9bcbcbe2ae1cfeb",
+        "previousIssueId": "ede1f73e3112cc4f2d7d660bae898c3d4bfa2ee1ef0fb2fceb7cfa139d8b56b1",
+        "url": "https://depa.or.th/th/digitalceo",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:e60ac6b1cb8c07631388eaf71b85daba479fb25da691b705a9a2cf0e5a9002fa:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:8c0730c913d679c5b5821cabdb6acdb1c6e713535fff51342f1ada3289a05a60:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "61d41c044e63e902d2b7ed4d251d15f08068b4bbde406eacebec8795ee569c40",
+        "previousIssueId": "192c1153723dbade28dbec770e7029a8a8e2a6bdd14567c4862bc4bb341688bf",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund/investment-benefits",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:9eb563d3fb8602c7cf3e8e78514d84e36aeda8f01931218d94061cad327af8be:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:21aefccdc2faf0c0cf1bc962e5187400cc3a87ff75b00f790fb72762ebbde285:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "41c10bdb7b6b80a6a3a0889636e1d0dcb06f86cf470a2a97308f8d802971a903",
+        "previousIssueId": "4e677708e281dc3da5fdce919558017a52a261238762755eb5c2e9a9463e160f",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund/investment-type",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:1604a54f26515af81a7a085a669be745a6f3df4d7528ec7c339ffa243bd5aff5:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:fa24b817a06102c8755821d6f7d6835d5bfae898821c2f891d0e0f01a9d56468:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "65d30b384a1215aa78c4f22fd5b629913ffcb4dda1b756b0ff784d3f180a7130",
+        "previousIssueId": "993ee7b381953247ad08b4f4b31638dfc95157bd8cddef23185ef857b7da3eaf",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund/promotion-tools",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:132d39a0b4ce173b3dfe87a182d74c620771ccfa5fc9a276c28f5235b85416c5:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:de45b5f2d00c47879f619d9e16d4cac1ac7e92dc3175b8fd4978a04cfd9dcccb:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d5bd9eff9ba124db9123d267c76e58d151cce959f37e9fc39a5909c0b5926b68",
+        "previousIssueId": "f90c4cd254519cf3d7c431be464950ffe324e73cf0ce3f617fcff35e168d4cfb",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund/support-and-areas",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:6d8a687d70b782bd7213840a704b0ed681527570de09ed9012046ec3b3cb146b:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:078eaa2f8718a320d7e38da3ce7ff23cefdcc67bbf4c332d5b47d3ab05418d1c:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "a1cbccdb5634681f904c3d79a6a51f83ba9821ac3a45d5c022b71290277d6608",
+        "previousIssueId": "299d30c03867c4b7d29f15543fd35c5db768c935e06835914a3e17450401a73e",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund/tax-benefits",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:c61416410fda1656826530942005ea4dc06a2e1e8ac214e8b1e111e5273d7965:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:6eb3bea9eb54cd5962b3c1e4f531ebe4bd7140285f993b6c578adc1fecb0366c:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "f287c32c2e9727b7abed473863b45462641a5e5cf753bbaec87d3677a2e874da",
+        "previousIssueId": "fad5cc4a420e37c1dcddb103c7ec60c1e0b6081bb380a87a1294aa9c2bc6d017",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:628271b15781f286a4bad7658d9336c11a4efdc167d716f1516252d88061900a:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:5900948a703712a1d2b04fd6fd6b1703b4a99c59ff57af87ef55e5c20d2a68ef:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "01e6aedffdf9a2f1477ae09c9bc61552a1b859158880d815b92becaacaa2f652",
+        "previousIssueId": "9d709bb1c58f87d2a54a31c17850868eb9054ba4110d4d1cca45867bb27c9c3b",
+        "url": "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher/goals-and-areas",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:9d0a0220e00fd35f095d3876543a061042284528415be7f0a6d6c4a6cd2b18be:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:b1e0be5823521a650ddaa6a8f3929ba56fba19b6d09f9c34f5f4f9d330a13a79:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "e037351a696707b88f5631fcdfebb3be5cc5689cdfdf16e1bc9a24dd2137d267",
+        "previousIssueId": "9400e3a5c9fc36022ec02e2efb15b1e97b5bab7424d2c0b1e9af18a602097728",
+        "url": "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher/promotion-tools",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:a853a798892d07251b9710e2bbebb67ba9e7ea5c744325e155c52ac16f7f43fc:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:8736f23d8d92b7f573cee3f7ecbbe939e03b7a3bf91ee333b934833a2b80c64f:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "0785b3f196b7f6fe9b6ef92f913f62bdf44e91fd97ca61788a39bcb956e57ada",
+        "previousIssueId": "97dffb5db8102c958f227bfca2eea3e8142facd326eb604eb38dbd6dbb556550",
+        "url": "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher/success-case",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:133080a8630d3d303945a5c5eeec183bf020872c9432d96b6f23dd2581188f0b:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:e36cad6262a653422e760e99fb2395fd55c1de2a0aaf1c86c7a2523a1b701335:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "0cd18cd14ea2f0216614b3d047a250c91ccf7bf703719f2e14dcd39433b5c4a7",
+        "previousIssueId": "2961f5804f981bbaebe1f43d5b033154f5db9ef066cbdf8a824d0d7979603b70",
+        "url": "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:a191841e6e5ff2762d71036c9702c743a2a38674213ad190b0be09507cd15929:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:a8b27ba67d074369937c87502c7e647f017d997a4535dd8ff19a079b3775eaea:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "4ce9627f0591861417c1cb60415c3917dd1eb3aeda2b8f235c8095f809fca744",
+        "previousIssueId": "288ee425180a0837d09efb007d0430a1ad7397e69d39660ade070f47f9208201",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/cda",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:e6666f4d448c5011268a0926830289737fc6efdc84842247bd7d2caf72983804:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:542105100ca27de0039c2670efee3347abfa64cfa2e3672b90cc4bbbd60c1021:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "f36a1ed5a93df501df3890dc20537d66a169696d5f00ad1dfe5f8c423f0493ae",
+        "previousIssueId": "4c31f4c320f34f75659135e219c6af0909d898719edaf8eae09b948b2890d94a",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/digital-ceo",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:fcaaf698117377fd47befcdf44b4ff994ea7561ced8550def4d20295d1ed51fd:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:c6ecc4d90bba3463441d69fbf488b0b9dc484e7e2a13951bfe0c816433b7f67d:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "ec8e001b46354759d73f0191547ae179c34fd732f8d6bc37adc385ecea519df3",
+        "previousIssueId": "1a454a8801207d079dec34f9d42e1c4caa0d35bbf3574a8bb1832951a9ca40e7",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/digital-courses",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:2d863e1257b411649eaeba48a05f9140f912eabef3db02fd84a95ef1303f11e7:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:dea70a2055eae4b2c09fb9a0dacafd67d28d99ec0165b37da148fe8a2a3bf47e:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "465569487d1fec3b775af60740adf71f8f90c07f1050e414164cd6e1269b032c",
+        "previousIssueId": "5af73fd436f6f185748a120e0bbac373d54507d13126bb3fadd489b7a341c51c",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/digitaljumpstart",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:16c0fc46f870f706fd78a2838383f6d048c584e8f4e3392fe8c5a38a5849c7c6:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:7605f15cbb4ead80d37b7f160abed3de43ee87e057d94db7875d123981bf17c6:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "000fdcc86d144b19cd97fdba50bcaf02251e242238aef3633024afa5541a310e",
+        "previousIssueId": "f95f03726d9f4091395c4b48dd9a493adaa8060b65c65a5da6b058ad68862545",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/encouraging-people-to-know-and-utilize-digital",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:1bcbf451e272a802fad0c7bdb59b9cc758ff8113753decedadafbb639192e12c:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:a03e2084b4af46106a0ae1f2657976f3ff62d4ede588a4f19e5c1a9f847a3e5c:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "6e60bb464c8ff30d86660f4affe8ebddc256b7743a824522d5445aca34751f31",
+        "previousIssueId": "298fc26886ee41ffd2e62b9370342d770aa1e899a4a84c027a45fc7b16043877",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/promotion-tools",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:73444aa787ea7178ee4cd9be943370020b7365675ab8cbfd5fb7c8e8858bfa92:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:6c6009faebca8ec462c91bbf5d8356f867c279d06391ecf2e8de846332ea4951:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "6e3c2d120fb373548ffe7be59f39b7c1274665883847f4e79560231f8a0cb019",
+        "previousIssueId": "edc98431b4efaff9425f7aaaa84f813590e69359872b5bdbbfeeab00a47f213e",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/studying-code-outside-the-classroom",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:c770b8ddf699b7f4e2c052026a067f92c88c0f19edb51852c4547c90c096019b:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:83f2cd01ba3a9d91caf889ed8e5f37f0531b5829123747710d16087448874ef8:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "c5f7c6691c9f0ec4639699001d4a34e261bfd74d1663545b2129f6ccb7ed9dfb",
+        "previousIssueId": "74f026cfadcad037b3196eda3bf7b69c66e325de396aa40b2353b96ecd756a36",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/success-case",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:a1de69b4379f545095da3625734ddec71dde115bf7326bf3cc034751883207b0:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:81dd2328b58a65cf5af723ec164195a82514ae2c28f541da453bbc09eb3e5b32:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "da8212e29c5a78d72e5541cf060b6c98608097ff24deb15ca0f93b8fbf70cf5e",
+        "previousIssueId": "4ac9e0deda3cd1d8c974e27bc35860fa8aa45a1cc7a78404131e3ba7186856f2",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/young-digital-ceo",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:a724256adc81f76e193d88b317e47ad140426b86d5f371da662dd114be16ee1b:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:0634edfaeba329ea796a63aaee631f05cf800a8f9bbc915d245b539d32552c87:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "ab4e8e00ed3fc71e3d8aba05cdf3b34759a524ccc4d5782757b596e5cbea0f97",
+        "previousIssueId": "b244a245bca0c31531f60aff39603fd985c40851c77e566668e928e5dc176b86",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:654241af1ec69118e0f1e3685965b038252208b59ce20b8d97a16724deb99524:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:30dba118147c5e4a69a4c5863c5ebccbe6beda70103fc9df0475e44231dd402b:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d964c9c73296b71acda0099ac3d5d1fc155018beeef99d984311d1c4ec461e1a",
+        "previousIssueId": "b5a094a4666a58f8bc5820bb95d0080ae4fe80c4a6abd18649f0c4c9ecf0a55b",
+        "url": "https://depa.or.th/th/digitalservice/digital-r&d-and-innovation/promotion-tools",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:e49679dac9f189820875fecd31d1d3608a72c74716aa74e2fda7262d77437fe9:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:6d04726269277b79334551f2b20f9dded030471326babb3d78c6cd4e320f649f:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "537dcfef247361c188ef1f8bd7780bf0eefbd3715f687720ccd3b7ca0713c5df",
+        "previousIssueId": "def3de4e40fac1419c330f3221fdf6dd9777375713c9210beb86e37ee8841ba9",
+        "url": "https://depa.or.th/th/digitalservice/digital-r&d-and-innovation",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:cdd65801ee9892e254e37cabb4e3ea101cbb0903586324dc79f654f47197a9f0:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:af7a1a308b2da255f28ec3d2728ff375f33e9617db270f632f337a0503a5d382:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "f147a5429de5b190f45ef07142812e430c5525d8efa287f6bef532a8020b0626",
+        "previousIssueId": "7e9ee500cec4c8c59a73173ba97eb53a18caeba2163bef08777cf4c77557d7dd",
+        "url": "https://depa.or.th/th/digitalservice/digital-standardization-voucher/goals-and-areas",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:ea1aa6d355711b3da3b61b25f6c4a749ffb229f9b5367c8aa509dee1345d3190:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:7f4ac8fd93c80c87945f785b4719d39fd72880a6f8c6b0585d51c3af2bd734ee:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "42a24bd0ab3210f070394b2a028dd4490b4d52d05cd8fe84f1733b89d8ba0485",
+        "previousIssueId": "967cb519c400b084f32c99d4d6ae4f56611d7ca66157ccdb8bf0531b37f331d4",
+        "url": "https://depa.or.th/th/digitalservice/digital-standardization-voucher/promotion-tools",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:89c93963ed390439adfa7f65190d057d2d226e9a34bcad9b6970eceabacd99ef:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:666d8f1478da94e7a155915450a8a55e4371cd97257b4c20cef5d11c44117343:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "60884901f0afe91d3ceb532d565b7f61efeea7060fdf084acae390dc4e9498b2",
+        "previousIssueId": "2f696ab03136be47cbcbb3bc603f52feaf95341ca23f0ad6cff9f6f920eef7a2",
+        "url": "https://depa.or.th/th/digitalservice/digital-standardization-voucher/success-case",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:f75f74fe5cf7f2a5fbddb1c2f08ee089985e6016b6b994ec98fafc0645d5bccd:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:9a5b8f50403f84981eef23e607bbf654ad5d47c3dc2d22de0fe04ccf2cc83b9d:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "ee7d638b2607f1ca25197e02d6f0f92a9309fa00776a802f54228ec9f510d733",
+        "previousIssueId": "fde91aeebe90d03c3b68f9869338cb290560651eeae2b10c79857c38730ca496",
+        "url": "https://depa.or.th/th/digitalservice/digital-startup-fund/technology-market-and-digital-enterprise-innovation-started",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:43b1f646d57813d00d6b1e34f8417aea180554f94f37a9007a405669dc7cff4c:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:bbb6434d80e2b1550601dbeac75e32d2bed21dc24cb0f53956520e2b9a531eb2:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "e6322a0f228ad738f88bcc458a49ee69a56c0ba6a7cc9dda04a77b4b285a4a3f",
+        "previousIssueId": "b105e3b81da18f814e1d17f9c35f864908c4d6b48f9834410f5a645bf58fa759",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-agricultures-fund/promotion-tools",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:5edf01cbcb6b7134cff95487f8bcb36cd4a95a76dddd0927f82e4e178dc9c838:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:67464993cb71925a8b8b936a01b40406de19749c814d45c1a1a328253303c30a:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "a3754f417509b0079efd355b2f0befd747db1ec10fedd8221c293e15a0070624",
+        "previousIssueId": "53193b2d75bb8d054d9d6601fdfdf8d3b838080c3dc2cbda786dca7175ce7771",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-agricultures-fund/success-case",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:df1969ae5e0652acba8136aacc803bf77e9be3216c28675323463da13b0b9ce0:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:72a1891dab4543bc755015ce901c70f81c8df9c1be9fa5659548be71146e81c1:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "5602b67e461d9328f78cda1cb3008e4328f11f1e08bce8a3e56f208f8cd4c242",
+        "previousIssueId": "f00921032befde8bf1beb11e5bdbd52c7a815e8da0197500a942ea29b5aa05e5",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-agricultures-fund",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:a8f5d8af23338dee083e4f4356a4d4e013b039dc7de44161869b17c326a30171:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:2622ff5ee80ee6d77f33e419b961ba8885764a9235666759331a3164177262a3:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "6a442462e8f87bc61439aaff4e30a7327d674a88a5d0145542cf4fd4f40b6abb",
+        "previousIssueId": "c76d5f4d88a88b855d65687e6c147a861755df385d86f937ad93af957eb12940",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community/goals-and-areas",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:939c45821f2b399fd9087081eda5ad8c0cfe3991ac1713a6145dc5f9c11e4e36:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:7e54e4c7679048ec30c15fd9f708ba4cd377dd887b7882b5dec819b893cae045:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "95e09185c8d34fc31328a63af5a5c399ca7c4714b12b5c539e8daefdff2f4689",
+        "previousIssueId": "03e2e1c94bfed71b25bf17b67218e83962f691755cd23a4faf38f75ef00e862d",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community/one-tambon-one-digital-3rd",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:6ce8a806f3042e4043c1907f0edb504811f9ef067e6de43c18c9cd2ebf360491:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:620e5f45f8321d29c453bc276c185f380420dd8c54ef82785122a69ff80d1abd:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "c43f923985add76fef45f7cc5934cf0182a3d70f2781ac2bf1156012226563e8",
+        "previousIssueId": "975ee4e57513067ed8f5b6e9f7404d78c6ab4482f9f7c0e965bb24e93a68586b",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community/one-tambon-one-digital",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:bd80fb04fad209f50500b6db536207675814762cf1983f97e2048775a9e82229:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:f5d03a47ce58365544a1125cfe54dd8ab23dbfa399d1e9a3b510b1926631e4da:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "9182a1184bf9bf343ad20e8665aed7a05789c529f7c3d1661d3e2886ab8a3915",
+        "previousIssueId": "20ea33361e5d710eb2bfbd16f7014ea08d83d59087fb7ce0e360d9ba07b93823",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community/promotion-tools",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:16c4e1656ccf7877173f8977d1efe0decfe376093bb3d9ff5dfe4f998a32a5a9:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:351c9a605a3acbec4c5717e12209c59e200cbc1a7f45fcef6a373d08f6fdb89d:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "b10b821b566900f2d0e7490192ce333906958e927a8da4468ff72f653a9553ee",
+        "previousIssueId": "c095f895a95b5d49ee1fd0e71f7019034543164fab87d639c43b0a9d8d43ba0e",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community/success-case",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:3e8549da29466b8f04529021e4b2419ce62ac5b3a03ba334466885ba21e477af:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:40a820e306ec0f76462b9227ca341bc2d30fbe429925f04884041ee3a3376145:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "650d138f80add9e9908578e793020d8c0241eff76750af8ebc0f0bd290a48344",
+        "previousIssueId": "f0d0b40ecd1a4d61c3101e7860d025856bdb351e185621042e995696800b0a43",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:6cdd7d30a23a07b13a1ffd4c8569e6ec5bc220979c0e50ac2d40ddb314ef6747:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:b38a43d4dd1078f10559d92b287113c383be72347e34883bbcded3a6884b47cb:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "9f880f3996d2bc3c820201a55db2b52aa65daac39090ba62f1d553f9e2a6377c",
+        "previousIssueId": "680f0a95e094296a1c6fdae8cbea14147327b86d339fc6808c14afa372d01ffe",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-fund/goals-and-areas",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:16a8a7cb0c0c940e19eb0cb2aedee12251013bbe578091fc00363822eda231c9:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:bf527875eb2bf5b10f1995c7ed45ac848804fe5b16810c4aa8dfd75a883df7fa:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "347df189ec386a809ee56b2e59de82f97259857e2d2286fb27e1f5da5ef9b81c",
+        "previousIssueId": "5a657b98b51c12a3e785fcef2a5f19bf15676ddf0e8a9ec063a80f27dc59f740",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-fund/promotion-tools",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:fc49a651245995ed7a868e75a4de9bd3300fdf1b9c5f5b87bbd5591c25a672e4:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:5b2837049c489bba35b237fb5ab3f39e2a9d71361058aa74b197850b17bdb3db:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "bc0b7f6e01f21f6d492e9627ddb9953d8278ca84f5e2b733ad517e8ca346f961",
+        "previousIssueId": "001c329254961fe0035de4a1e33f2c149e1c8b52fda7b8811892bcf6399c40bb",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-fund/success-case",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:040400e791b82cc2c5ce53e7bc6d2f540be3643156d11034dc926e538dc1370f:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:ec1953ebfeef1ddd316e32e4218873e4664d7f8655bc09233d1cd268cc136fad:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "872d4354258ab4581e9f0ccc6ad1b0c614285b4de651fc8c754ef50c055b5210",
+        "previousIssueId": "09fd5bb2632cffa91c08d7c3e3835e63a6287ab6ad7035b223f2eaa81b111211",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-fund",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:175f432a850930cbd8c5a459ec289621ad97d96c102c45048f4abcd1d81d4d42:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:2f79b2cf03f426f35fa5ddc831435709219bf7d8d99099f3ec503f5552cd009e:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "2f657aa0af6df1ffe4aef93e8fc82cceabe7d87a40d7d9757c22fa5449454646",
+        "previousIssueId": "75ca9c5677978e7cd38709741e54bb73a181a48970a4bbb3f7750022759e7b44",
+        "url": "https://depa.or.th/th/digitalservice/our-service",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:7642b2a2b4f6583946bfb5f0c82c8d48415724209411f8ae5ef9b511ca5a865b:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:5a734fe1521efe67c0631d742f3973e63a583d866042b2c174dc977f672f6ee9:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "b4b1b884604e2dc4638138cd79fefd40aae2edadea05285140593c72d4c3c7fa",
+        "previousIssueId": "89d4f5b2665e21a54adaae5919f038ea91f5bf14c4bbebb08372a0eb3b4160de",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/criteria%20and%20benefit",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:70c709141da8fec9ff2b89f19732eddf1a96bd2feff7fe49063306fc25b4cd9c:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:69ec6a67e4d89954a30a3245b3e76212b554ad75942d84b450308846331d652f:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "ffdc8926e4be85a911369deaeec5ddf03c1ce45bc600f49097233a4f87785fe1",
+        "previousIssueId": "fbae883e9b5178a2ee93ee206102a9618d894a746a1420836fd8358dbba9b9ac",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/goals-and-areas",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:c6bd9df8a0167058502f7ef2dbd7f19651db31ff0905a49ddd278891a527eb20:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:8fff3c32ee292fa9028544683d2c714ac16b0a65d2467f42a1e3be4b289b6bdc:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "61a38a7b4cc910ee33f2f75944ed826e8a5e39ed281decd5479f5e20df93ecef",
+        "previousIssueId": "c72699bab5c4cce9dd663b0f01d3a03c6240315215a0de2e726e6a3419518e94",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/promotion-tools",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:1caae624edec36e6c00017c47e5ef1e8d9729e559009b8ed0a1527f13a56c6f6:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:58b6d88daa0640e6641cf080c65a637d3e44a6c1d8adfcb164a8d5ddcc8c7987:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "6e2056e37545965b90413a68595474fe87348d8e4345f5f9168d47f44063408f",
+        "previousIssueId": "32c2a3b033e7112bd8915655141c41b095b517f31659b46a36c6b5b88dfaab7d",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/promotion%20criteria",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:865a1d101df37e019623108bc270fff11dd54e61956904ed7919c7397bed51c7:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:898f3567730934f5fe67f541f343365f9a7525c822d2083646ae413141b19938:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "4d4a9746a54cba9e7932e7a3e7e2e92d3178c3050077132c3897bceef07843f3",
+        "previousIssueId": "6cd090e11746a09db12e910c6db9f1a21f794a45a7082892a952f3f569526492",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/smart%20city%20manaul",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:6ca9bfeda0fb5b60b6fcdb2d419ae336cb0f8ae552924be39a8d7dbf430cf6b9:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:3c2fbc7837f3a1e9df788b727481f929f3670afd4431f17b71e87e059fba5286:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "9dc9b808596f15799f1d9e5b7e41ae17c3d56e821761cca7fdc757392c20a0b7",
+        "previousIssueId": "08d49f3dc32567d96b46daa00eef01ff9fa4bfe154db8d3a359973b1b414f1a0",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/thailand%20smart%20city%20unit",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:7fc88fbb180a85b18e7306efb29e2a63c67fcedec6de78100686986f33903209:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:662e335e40da023aa8c6882c959eb3b25a4f2bc2f610417ce46d82d7867c0125:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "f3c2624291d04fec4abf67c18249664dbf9de3ff929af297cbb8e511c2308b10",
+        "previousIssueId": "eb78246f5faa9754f5acf47c2b4ca4b1f7b372d1810675b1fc7b7cf99271d116",
+        "url": "https://depa.or.th/th/digitalservice/smartcity",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:143debe8839a6df1c2f3459ea286c664ef2a378a1a6e27ffe4b8714a567d29c3:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:5dce0f540579af6652c69ab4707ec5fb4f791a7e42382ef72d3316d1b4fd4381:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "96f4e8a9a5df68951e78b497a5fdd811cf58616e9777e400bc8a96e4b7dfa272",
+        "previousIssueId": "63e5a8234e483dcbb60e63a7bfe8da0c527b1bf9439ca9e1f91b88b7d2eec5f1",
+        "url": "https://depa.or.th/th/e-service",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:63caef03a689a5a48226cb2c7716750a6d78b7f1d7305391fc746fd5fb1dd67a:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:10f2b73cf2a3f96521261e134b91760c8417a338079dd561d010042c744b9a5f:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "0880a56c199dfcf7bd4b9029d51e534e3720f4bc90fb02416afceb0d33aeac89",
+        "previousIssueId": "e549880e1f9d3323db5f1538f73b8736467b82a8aa448221f8778602a008f292",
+        "url": "https://depa.or.th/th/floormap",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:91ffed2e75a58a1bccc22942b7a1ac6e30ef0e062c53d9f33075e16d1d2c4262:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:8e6227720c1bd07fdcf5822f25325b222c518f5882a957c89e8a3cb39efa8959:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "004b92c33feb4d8fd3c437ecd807d09637b2f32d7b14712c3e83dbf0885c3557",
+        "previousIssueId": "412dcfc5b05006054eb9397ac7869ea3a1c7f431fa457e228195de9dec5ed63c",
+        "url": "https://depa.or.th/th/game-showcase/all",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:b43b79ed0a3d30dad5da8e2ce994d366bbd528518934f7968c0051aa856a5b8b:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:17aabc958f4e0f88a173ef29dc266932b190c8ee88d024af368419626e954751:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "14bfc829716e47e948b5d8f3f24cc40ca6410dda50624f29d0124beea3969151",
+        "previousIssueId": "75a7ab6c7a9df5cad8fba16ff1350d18d02d92be10cb2d01983098c66331f74d",
+        "url": "https://depa.or.th/th/get-in-touch",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:10a880afcaf333533b2c0105e8a11c5ac34bdf5ca2383b909608276da4a1b776:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:6fa285c890cb8048a8c43e08f381a7e342570a8cc2e423bda6afe403386cef0e:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "92aa7f01699a5f77dbfd3db35f174032d87ef1ed2ce824dd565b765ba6650611",
+        "previousIssueId": "370584476e740d55a9fd4d15a85a5037ab01433c3b3bfe641ea18a9b3c8f8387",
+        "url": "https://depa.or.th/th/home",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:e4991fa658255f5d858eea2e68c0e373bafadf7bd3eb5ff3c33ab5e5a742defd:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:dfe2841c7ac64e41b33250b8b71c0cbfc2ac70c3980b85912786ba29eccf9159:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d4d7df4b7a130ae1c1d25cea2c529989e7c3c0b5ac7dfdd3e418fc036fdeee88",
+        "previousIssueId": "da50aa04a2af36c286d8a69d6e9c81c9eb34c6e94808838e685453d28b9460a1",
+        "url": "https://depa.or.th/th/ita",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:897b3c5cfe7961044b687102652cc3954fa3ae09b09234c9e1addc6590751ee6:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:82c54322c36babde163b497e225a1dba2871fa7eddadb948d94e6a4927616355:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "fee993e47f93efbfd102245300ac28b1e36a1cf17d2e19d2f5f84e2d77e7e364",
+        "previousIssueId": "6263de7d108512631da874754bfde7949f9f3444ec4a326e30b1698ea06fb590",
+        "url": "https://depa.or.th/th/longevity",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:33244af1695dcd074ea36f104dea75ec88ac19e8b473b8311b56377a95072adb:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:ba4a4c0488ad29427cea08bbd52fb88b7f3f2180881767c3709d9ea4538f4855:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "505980b8033f3f08d1e6c8c63190bd3dc92cb995584fbf7b1771486e2c3b7fa0",
+        "previousIssueId": "3b5b0bd1c498acb8c2e4dd9e1d52daa69ae224e1a0f37b4ec30442a131039732",
+        "url": "https://depa.or.th/th/management-team",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:83ab9c2733a3a74f3fbbf8e722af38c563a950f82500ec10097f5c5c6314b189:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:78dd833e9473a813890831b6b420ab782d05d67aa697906b028a327bae6e0e4a:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "9e37d695ff541e474a887432aa351c9e92e7ff43b562cf7bef4245fd1a09f0c6",
+        "previousIssueId": "4110219873b18ce5d44b8ba4005c0ebfd2efa3fb244406ba3f66c83564f1c5cb",
+        "url": "https://depa.or.th/th/manual-services-contact",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:2ba79dbddddec6327748a3b77260de26cba997ce9df3b269ffc189d68aa174aa:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:1a13402a9d1d5020f402f4c3ae62768c52da39964fa6e4aac0a030b33f4fb145:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d0f726c9bf080f7feed19e8023eccde8bd54008a8c5a2dc4313a209bfd1ae750",
+        "previousIssueId": "2756cf4f948dad5d23fc39f35937af6c2611a980ff583b8584927752ee1b162a",
+        "url": "https://depa.or.th/th/manual-services",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:ca771873cc1609fea4327df25aa1908275a390417a2bd364feecd8675ea88d62:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:b0968f25c6231b78426d2830c4563cef3361b1e0d4f2dda03422f4d63a5799e9:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "5cd6940c75f923e68d8ac64658e11f5f08c1222e582d311c56a7e13a95d30039",
+        "previousIssueId": "614ce3ba12df5c773a8ce7639467ca3a7d5b99bba9586024940718c0c59b1df2",
+        "url": "https://depa.or.th/th/organisation",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:2d9e259c8959ec038090c8d9ece5a241d8d9071bc98d2df12cdbd4d274103896:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:9cf08c54e642b8c578740e6f9e109b0f43760216aaafa7c4229fe3431417925b:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "8104045efdfbed8018f4266a49fda5043da8557b9733650da83e630a33bbaec9",
+        "previousIssueId": "79f0556864c27d5789dcf9cff2fadde000ebf447ab3b3bd502adcca40eff533f",
+        "url": "https://depa.or.th/th/platform-service-statistics",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:20442190a8265fb2d16bd8847b996c66063e9ab2a1851e268f120d20615b0b1a:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:f63d37a31959b4a086556019734409e76049813c6315d8a34d5c37e72010a4f2:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "6646594e5976b54ab6522ffb57cfd63fa15069558f07817fa4c5999511454ebe",
+        "previousIssueId": "2480ce046f48174bd09eb4aca39a80cdc9a41b6f304ade3dbd94283296edd1a1",
+        "url": "https://depa.or.th/th/PM-award",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:b4e86780f2a2ca3ec8175d5216b9ed29e4cd335635f70225f86b5b90bf65e567:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:816e284a50b696bd2152caf6c27d033073cb1d51793d3b96dcc0d2ff3584d1f2:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "49e3ae9f75c52bee9439ec2795fefc727bd1288fc08c55d483858cbe739589d5",
+        "previousIssueId": "aa478638de6677d2a2e0bd689b4ea9fa259d9d638be3fd3af922d2598bc8c8c6",
+        "url": "https://depa.or.th/th/privacy-policy/governance",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:1adf5d7aca07e9ea61168ba69e494801205487cf74e549ae2bbc9c1e23c58245:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:9293a89a55e4d9613b0c87d6a90de2426881b15a401a3b958cfae49b869243cd:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "e10f41e7faf6cbbeb13679db2e1ab474bed334d42ca5daa27c8b1921547a7618",
+        "previousIssueId": "8bc6fe6fa1f736394d2a36bb2bb5128bbac0fd31a3fdc85b60a421ad3e30531e",
+        "url": "https://depa.or.th/th/register-d-lawfirm/d-lawfirmregis",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:6de04dde0ae3da17f5c7ef5071a68cb442fc611de85504656e02b3aa4d205932:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:ef3decdbb91c9c101aa40f257b88a1eddc53dae380c90a87abaf624f9a236f82:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "c75fef9b1229740fdf3d158d464218655c221c8f190867544b963d2b364d3518",
+        "previousIssueId": "2c82f6f991972ec1eccae21103f43ff9f3ea223a24b40d8e3c2a9c4607ee88bd",
+        "url": "https://depa.or.th/th/registration-digital-course",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:1ea849917c02aa39d8db21e393a019edbe73706c8fdb89b2bd6efd654d2af588:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:40ddd75e93e3c223f23ddaf7555d285e75cb8f55e4f99a0361e5118defad06d8:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "ef37a60d16765f78bd276c0be74766cde2910f6153d6e3d8e04e19dcbeb6bed2",
+        "previousIssueId": "22a1784e3576fe806f71bf4b8f896428ce62181794216fea6caaa4e365c5eebf",
+        "url": "https://depa.or.th/th/relevant-laws",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:baa4c7a23c4016842d48cf6e02b22e0291392c6a32eea59c4452969dc7edb4f5:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:8ebb6271b175584fb8d27a22299977b0e56d883266715abcb96c396a92b878ac:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "2d5b3169bb387d315093932b64a13f7c25db67803bd5c8731b55cb9ca108903f",
+        "previousIssueId": "6077bc17ac62051ac083a93e47f38e76461a6133de892470d641073bdde3e2c8",
+        "url": "https://depa.or.th/th/service/service",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:5073c19d022e22100014de94cb6120f52823f9913dbcc5cb87bd20877454913b:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:404d55de598da8717081d939959e564c5fe9a0c9933dc44e43fd32b3801abacf:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "8f7210b179ae354e4d0f507e3d7be1bcacc2d436fa0385272c249806ea7d64d2",
+        "previousIssueId": "2f723803b3900292a18701b0e726cbeaf73e0584abd77ba337d6e5bf8a66ca0d",
+        "url": "https://depa.or.th/th/servicearea/servicearea",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:cc5d9bfd60f8386aee7569f2370ce95181d2e2bd82723efebe134942fd91ab21:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:709e9a9cd88e958be50381189f65d5abad85f1f61cce3406f50cefa096db7ac5:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "5ab0c66901ba298e141c7f6a1a79a0688c46028c5280ccf8399fcaff57480982",
+        "previousIssueId": "49cd7132e4f625b7ef0f11943f0b43ce8b724de6d9e3e171ca40ea056f49594b",
+        "url": "https://depa.or.th/th/site-map",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:d11fe72e7f09c8bcf9ae54e4ff36a3513df4a49e688c1ff643514f36b29cf161:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:266b6cbba832fa0a8603d1f58ec06349d7f4f0aebf6cb46cee6d00932cd200c1:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "db64492635fcee3efe4b9e4e4571a851531e16f3e0732845628893a602faa750",
+        "previousIssueId": "55d278c817aeb6b863d4876fb97215c7e9c23a05aff85e16c8ae7e54c6ec53c3",
+        "url": "https://depa.or.th/th/smart-city-plan/smart-city-office",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:d71de544995d8cf10579e085fef8a8e9743c10cd20d587ff2203acd1695222a9:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:e0feec86f893f1be50673501e1d8cacd0e2e14b4aee205f39d8d8f67d0e2fe36:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "da0055254f09d015208527b3cc3980973174370915770c19b4a093dc31354cf1",
+        "previousIssueId": "9ed91fa02e77df6eafe46c0d6354d76b3d7b2459a4e1812007e4a812d505c796",
+        "url": "https://depa.or.th/th/startup-institute",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:7aea30ecaa600c2454efb95159856714b0c2b1528b69a0406da1355188a763f8:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:d9483245df72bc24bba25acf8f578cc23a776f274dea6cb42cd8466740e24c8a:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "0e368d765679eb27beaffd09df0daccfca94803eecc504b90a29f344e8379e9f",
+        "previousIssueId": "3ee3936b88a0824bd1bc4a6e8680a9c272bced0c63543da143ff6fe4eddb7acb",
+        "url": "https://depa.or.th/th/strategy-plan/depa-strategy-plan",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:960e1e88ea63bd2c9a19133d01232d242737ac0c14c97dda2caf0caef13ea3c2:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:8a26bdf91d2b1aa2c83bb5d8dafc05f66c204b79feab965aa05ce467ef505578:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "4b9c3742861a66bdeb21eb66ce5ea1351eb45190ca02373db5ff68c2fb35151b",
+        "previousIssueId": "b2b6c35c97d9a76ad6d0e592c4c57e19e69ddbde8868901a333b4f6f08911e69",
+        "url": "https://depa.or.th/th/thailand-digital-valley",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:9ba05a55cba51bf6363965faeca2478ffaeefd862765733111245692d63513ca:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:6a787e8829a10133f05d1fa47c3dc5ff3d5cec154df6fd151c5ffb8a6a87175b:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "34e2dea90f5af4ad093b0b42bd544063068fa6c86c35dbb2610209625b41f904",
+        "previousIssueId": "0420779cff75d62a17a770d9708683a2742448e7d8a2d86213cb8e9c50301422",
+        "url": "https://depa.or.th/th/thailanddigitalcatalog",
+        "family": "text-alternative",
+        "previousTargetId": "dom:v1:5b0209011c45fee0c4d576a6ad980d2727169f31963880a87d9d95134be791b8:/html[1]/body[1]/div[1]/img[1]",
+        "targetId": "dom:v1:0ab3961d550b0e05f1918ea131e7065dce35c9d867b2050821e5ae364ba321ec:/html[1]/body[1]/div[1]/img[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "569577a8b5deee5e27c60f95fe05b745283fa9f329c9dfbbcb1688e7e1869c40",
+        "previousIssueId": "9ad2c897b1c2ef3896bbf353fb360cf266d9fbeff4b7486ceaeb01fd89db3070",
+        "url": "https://bdi.or.th/",
+        "family": "act:c487ae",
+        "previousTargetId": "dom:v1:16f85007d914d85c24e0a97b744993c987bb26d931bf3dd6f2a8e331d9d6c524:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/a[1]",
+        "targetId": "dom:v1:5672508d5e42439dfa57cfd6df142158ef7c2f0b946f4717717fb3a6c4df5769:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/a[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "801b550619f1bc0f7c6d87e8177ac3f91e4f94ee45c33e716073fc0fe3754a60",
+        "previousIssueId": "329ed595ac1dfde16a4d53fc63f4369445da6b83cc90197ac7c72557c7d57802",
+        "url": "https://bdi.or.th/",
+        "family": "act:c487ae",
+        "previousTargetId": "dom:v1:16f85007d914d85c24e0a97b744993c987bb26d931bf3dd6f2a8e331d9d6c524:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/span[1]/a[1]",
+        "targetId": "dom:v1:5672508d5e42439dfa57cfd6df142158ef7c2f0b946f4717717fb3a6c4df5769:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/span[1]/a[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "1cfde92774ba7fa5c0ddbf18bcf5b777db97ec68330b08ac427a568750bc40a0",
+        "previousIssueId": "e58e1533d7199e9865b63d708d768909df5673b0047744b2d76a22a49361f42d",
+        "url": "https://bdi.or.th/",
+        "family": "act:c487ae",
+        "previousTargetId": "dom:v1:16f85007d914d85c24e0a97b744993c987bb26d931bf3dd6f2a8e331d9d6c524:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/span[1]/a[1]",
+        "targetId": "dom:v1:5672508d5e42439dfa57cfd6df142158ef7c2f0b946f4717717fb3a6c4df5769:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/span[1]/a[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "e93d463d50957daae97db225f5353464785f28ba1b12debac6bafa92d1152726",
+        "previousIssueId": "a5e8badf7381d28b31473b34e25ca825ee15b9f19866542eaee1a32833e09582",
+        "url": "https://bdi.or.th/",
+        "family": "act:c487ae",
+        "previousTargetId": "dom:v1:16f85007d914d85c24e0a97b744993c987bb26d931bf3dd6f2a8e331d9d6c524:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[3]/div[1]/div[1]/span[1]/a[1]",
+        "targetId": "dom:v1:5672508d5e42439dfa57cfd6df142158ef7c2f0b946f4717717fb3a6c4df5769:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[3]/div[1]/div[1]/span[1]/a[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "5548016d6fe69febbae70eeb2d51ac16734a606c2e94e1cb20a71265b0273470",
+        "previousIssueId": "99a81a255e611eec091b98a897278c0fd16dfd39bc6b6f12bc0c2929b0a12d1d",
+        "url": "https://bdi.or.th/",
+        "family": "act:c487ae",
+        "previousTargetId": "dom:v1:16f85007d914d85c24e0a97b744993c987bb26d931bf3dd6f2a8e331d9d6c524:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[4]/div[1]/div[1]/span[1]/a[1]",
+        "targetId": "dom:v1:5672508d5e42439dfa57cfd6df142158ef7c2f0b946f4717717fb3a6c4df5769:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[4]/div[1]/div[1]/span[1]/a[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "c8167c6cf27c5d8fe27afd9555d1c0eb2b8494f04b3989b8a014c3ba74d5a7b5",
+        "previousIssueId": "26aeed0ab99b800a1da66074e1542f99cb12052ab0e47ee6dd7755eaf7755d96",
+        "url": "https://bdi.or.th/",
+        "family": "act:c487ae",
+        "previousTargetId": "dom:v1:16f85007d914d85c24e0a97b744993c987bb26d931bf3dd6f2a8e331d9d6c524:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/span[1]/a[1]",
+        "targetId": "dom:v1:5672508d5e42439dfa57cfd6df142158ef7c2f0b946f4717717fb3a6c4df5769:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/span[1]/a[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "edc76e10002c8f4348108228cfaf494a44b52c81e0f9e31aff50812c791163e6",
+        "previousIssueId": "8efc8010aafce80684be14e95ea4ac25aec5101aad3a5ca5f3b02256cf0d488a",
+        "url": "https://bdi.or.th/",
+        "family": "act:c487ae",
+        "previousTargetId": "dom:v1:16f85007d914d85c24e0a97b744993c987bb26d931bf3dd6f2a8e331d9d6c524:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/span[2]/a[1]",
+        "targetId": "dom:v1:5672508d5e42439dfa57cfd6df142158ef7c2f0b946f4717717fb3a6c4df5769:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/span[2]/a[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "b7ced65e54c9008e44ea027e64080d933c4c4d3ac280cdf4bc81ea60a40844bf",
+        "previousIssueId": "699a0ea9a46a4c371e773440063bcd4698c827022082ac5cd5b75829c86f7160",
+        "url": "https://bdi.or.th/",
+        "family": "act:c487ae",
+        "previousTargetId": "dom:v1:16f85007d914d85c24e0a97b744993c987bb26d931bf3dd6f2a8e331d9d6c524:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/span[3]/a[1]",
+        "targetId": "dom:v1:5672508d5e42439dfa57cfd6df142158ef7c2f0b946f4717717fb3a6c4df5769:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/span[3]/a[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "04068a161da5f6d2f188b29bad81961c5b18c5693b262aa3e9b9b8ccfc4f6c86",
+        "previousIssueId": "fc88904d0600f31af634cb9f40a1c8115b6593469f5b77da6eb780188d89e022",
+        "url": "https://bdi.or.th/",
+        "family": "act:c487ae",
+        "previousTargetId": "dom:v1:16f85007d914d85c24e0a97b744993c987bb26d931bf3dd6f2a8e331d9d6c524:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/span[4]/a[1]",
+        "targetId": "dom:v1:5672508d5e42439dfa57cfd6df142158ef7c2f0b946f4717717fb3a6c4df5769:/html[1]/body[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/span[4]/a[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "9382c782a15b60a27d8bc7f560d0b52be33abccce9e0484046a72521c8fa8c17",
+        "previousIssueId": "7b5f733148b3069cb33bcc82ec50a9f1c277c93afa27206b77d53c18e8712619",
+        "url": "https://bdi.or.th/",
+        "family": "act:c487ae",
+        "previousTargetId": "dom:v1:16f85007d914d85c24e0a97b744993c987bb26d931bf3dd6f2a8e331d9d6c524:/html[1]/body[1]/header[1]/div[1]/div[2]/div[1]/div[1]/div[1]/a[1]",
+        "targetId": "dom:v1:5672508d5e42439dfa57cfd6df142158ef7c2f0b946f4717717fb3a6c4df5769:/html[1]/body[1]/header[1]/div[1]/div[2]/div[1]/div[1]/div[1]/a[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "97d338dce3f17030f9aee3f253cb1b284f964a57e743630ba20ef04ff62c07ff",
+        "previousIssueId": "89402bce203b9248586b4ca59f0c9b58d13551ff9ece1ba152dfdc35e60f1d8b",
+        "url": "https://bdi.or.th/",
+        "family": "act:c487ae",
+        "previousTargetId": "dom:v1:16f85007d914d85c24e0a97b744993c987bb26d931bf3dd6f2a8e331d9d6c524:/html[1]/body[1]/ul[1]/li[1]/a[1]",
+        "targetId": "dom:v1:5672508d5e42439dfa57cfd6df142158ef7c2f0b946f4717717fb3a6c4df5769:/html[1]/body[1]/ul[1]/li[1]/a[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "21964ec23add0ba21f1ef70038b541785bfcc212eeb148bff75312ffd5ffde5b",
+        "previousIssueId": "3799035d2aecf729b268abe9f4a9f8e576487bbc072ff55e696be47caa449be5",
+        "url": "https://depa.or.th/th/about-depa/background",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:b928fa3234d42452c17f2c465d056da521b747073fcf41a7bc16598900cf1b29:/html[1]",
+        "targetId": "dom:v1:232909667ae6a930432dd2e032d51266ba5cbcd8ee697f6c7e6d06fe20fd230a:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "8516a384010b0840dcff72b39947625454c9970a463c51a2b30bdc6df810721c",
+        "previousIssueId": "c548e5f0ff307c2dd1d422ba0b9f977400d90bb219f7bc00e3e447536b808a4b",
+        "url": "https://depa.or.th/th/about-depa/digital-economy-act",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:255be16c35837910215791b10259fbea5231b7ce5380ffe3ddead2143ebe51a7:/html[1]",
+        "targetId": "dom:v1:b44224ddb77a9595c60eea6be4992f7482390a1310f4174ac911988e25539f2c:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "c48ddd88167a719bbe069824bec7993f4aafde00856739bf966398fd4703baf2",
+        "previousIssueId": "0f837419812a4d638c2d797046ae35fb852601a0f1dd80eafd66f50bd139f74e",
+        "url": "https://depa.or.th/th/about-depa/vision-mission-and-core-value",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:3c52646d03ac11ce1b7d0ecbef2f77ce36672312cfcc396c019b4670ed033e32:/html[1]",
+        "targetId": "dom:v1:af11a22cfe290b2178eff4006151000e5b429a2d478ccbc65934f6e7a8576b72:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "405f367ab9c5899a4cf2a9026b99c896bc1d382e5089906703dceafa8c7d1edf",
+        "previousIssueId": "b09c14dedfd0a97eb780c11b3408ec44a3b14e667c257e8b976ddad175f55a21",
+        "url": "https://depa.or.th/th/all-album",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:0c7371dd48727a47d739d66d51931cdb479a59b3a972d568c23965c9bfe379a1:/html[1]",
+        "targetId": "dom:v1:3474c5e690c30414c990752a07f5dcc0eafec6b5ccb8cfd6e4b5ffd9ba201747:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "170422e8d72c990fe08af8137936b93f802df2a40cde043ecdb95c9cd0ad7ab4",
+        "previousIssueId": "77890781af0556558d7b82c8ca8b78ff22baad0ad58a73b85efe46052861e61a",
+        "url": "https://depa.or.th/th/all-media/career",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:42ea3c0a06a22f16e8f7c5b01674f672a4a6e747c2b730d1e04d732dccd7a75d:/html[1]",
+        "targetId": "dom:v1:0ffe64f1d5a5423d1701213e6e44bea5ec049dbd613896ca9c95b99625c2d089:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "682c97d0888ae01eb6142c756400761174b19dfbaa0b66d968ab7037701c8163",
+        "previousIssueId": "d16d88c5488c3cc751e9596fe2bc617c3b580a6c40cc4c012771a240d7cb6a09",
+        "url": "https://depa.or.th/th/all-news/activities",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:4d14d769c2b05815d3a6974cfd569a689f46319a4880f4aa605881c763c67768:/html[1]",
+        "targetId": "dom:v1:09ba23cbaa602c5c8b8b86f58454e9a11e49fc8147c1197ae16d7cbb71031257:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "428e7f5196c928c79de243c5c4a6c3fa97b79b41828ec87a58411f399fb02f27",
+        "previousIssueId": "9c2a5e0ff2970f725722919622c8838adbe67cc7526b523a328a5591a63e346a",
+        "url": "https://depa.or.th/th/all-news/activity",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:f5c91fdb4e74de7d0ed98ff30a6bc7e7456e987f27004e970ad8a50979b7a672:/html[1]",
+        "targetId": "dom:v1:ea1254d09f2ecd2266deec8033fc1b9f66c53e2d45bd9f4e76c304ac5efd2e2c:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "40a751e333faeee25f04eb43c3b358ddcb14ea3755dd0d4ee8459cad255bd8ce",
+        "previousIssueId": "8bc1b69008e8ece55a91cde672f17102fe511067da246171ad020161cacb4a0f",
+        "url": "https://depa.or.th/th/all-news/all",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:1bbf02a0a81c3d2711f81921f201430ffbc557c3ec8ab613ea18a8352517d298:/html[1]",
+        "targetId": "dom:v1:e5ed23f9a10829bcdc675b4c9b16946b442de47f893530044e9dd1196f06c8b9:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "3882804ea5b93da779c6d7bf92ab2e73ca58dc5274b8390b9c7f0d4530c36a8c",
+        "previousIssueId": "9db3c261c2e17d3f08bbfbe6c9dabd0c6d2d7c952745e1b272d7c18e2b1ab3a2",
+        "url": "https://depa.or.th/th/all-news/announcement",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:2062f52f22115cc1ef10e9cdfae62f7ad2e6b984f4f004593e067aa0ec767b32:/html[1]",
+        "targetId": "dom:v1:89ec6a32ee4ee94b00a8f73d09b62076569f9f15196fd307eef86be7d1887123:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "7f071a02e2eb02e947ccaf1e406d58adee34456ca5eab2161485405e56cceabd",
+        "previousIssueId": "3bffd0c7feb80d2eaed0e22101936b45a39e883021b502cfee98d3a0c267eb67",
+        "url": "https://depa.or.th/th/all-news/fund",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:3d273d622196c577e73301fdfa2300c94fd6bee6aca2185f9014af649581fdfc:/html[1]",
+        "targetId": "dom:v1:73dbb01cd57702ebc90b08f19bec75f28513b67d3fcb68a6030e0647acebfbc7:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "f8ac6c60cd605d7776aad89b9cd942c1d56455739cbd27ee9fb3477d6828e7d7",
+        "previousIssueId": "1297f05489de932a2a1ddc203d69978c279d2a062f1e3d7e8d231aa2914951c1",
+        "url": "https://depa.or.th/th/alliance",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:1ce9a00dc91c7a8b66839b62a8de0749f94750e956df3239161b3de0a79cc2b8:/html[1]",
+        "targetId": "dom:v1:d6155637bbab15e41169f056550dd6822a6e04d24ff3ea124b92d2f8cd351ce8:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "a33018cede729b2884798787a489c91770a5b2b7b9e1ed83c58a233178fc87bc",
+        "previousIssueId": "34a33f900d1421d3f94d14d308a5fda9c6ee87320609ebdd6b976660e801c188",
+        "url": "https://depa.or.th/th/annualreport-and-docs",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:178898c2e6c36a33b0dbdcdecf82b24190e663263f25f40534722ead30e92c02:/html[1]",
+        "targetId": "dom:v1:f98f156f4e8819f45308c08954562514939d0defa87828df9d80bcda82c68ac6:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "61810a5c02b33a1ffda02827b5a04fad401540ecca88cd1ab7a8c63006a5f2e8",
+        "previousIssueId": "6745939af8255ed56b21ba3a993b32496a4dbe7926b94671f26e3bfc5e23e7c6",
+        "url": "https://depa.or.th/th/article-view/5g-digital-skill-for-thai",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:dd819ff45b56b6f2e0f424b7df5428214c41ab2758a86417261a68df2e363469:/html[1]",
+        "targetId": "dom:v1:1d296490d5ecea0c2b4a4a3463208fea8e105ba0ffd2cc8bd2363843011c0899:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "0b64f7c7594e0ad289cea1632321c7e3b3fd45b0330c15416b48e752b2543147",
+        "previousIssueId": "52f5b9aa76dcdd131b75ab23ebcd604db8794d98ec82566b81b88e1e89eddd2e",
+        "url": "https://depa.or.th/th/article-view/dsure-digital-66",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:ce0bb72bdc44c7287bda5792a201d7950e6c778191840b1d3bd848cf2644fbe5:/html[1]",
+        "targetId": "dom:v1:43327fbd13a36f004027d74180281014ca00b8b702b9e95ef595964436c1b0fb:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "9a641c218ac36f50650d2780cba0db7714f2e730220c81d6024da54808e93c8b",
+        "previousIssueId": "1b4906158495e812b76346efdf339d597d93dea93e16a3a47dda79ced42f7a23",
+        "url": "https://depa.or.th/th/article-view/ex-08110-2565",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:aa82fd1056f29547dd28d11a2108d1994f1c6ed1e34c02aaf5a0416a88457dde:/html[1]",
+        "targetId": "dom:v1:e442421170d759daa866e874d5316de71e8f7170527f6560c67b8493d56f6459:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "c012e7d4803d4643cca5c06d9531e42110e75754aa89c7be7419ebf734c8dbb6",
+        "previousIssueId": "0c1416acdcaa0f7c51164c9746027033893e80d7bba9fed7e65868bdec3048b1",
+        "url": "https://depa.or.th/th/article-view/IN-05911-2569",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:b604e72a860ea86d92069a400b616e5b1c311c7df7180c9a294d94bac634c815:/html[1]",
+        "targetId": "dom:v1:2ba3ced35cf4009797bba34199f2ca6f1a138185ca18fc03ba5ff97a34fee641:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "13f79953169e88886f4184ae4683d4baffb54d175767c45e9b22606c31803715",
+        "previousIssueId": "f074896b25c7897a9b4c1f62e78dc6f57ab73b91dcd06654234c5579dc01a745",
+        "url": "https://depa.or.th/th/boardofcommissioners",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:7b624599b93e521ac282edf6c3ddd052d515bb4fbfece691e374bafc61d6aeaa:/html[1]",
+        "targetId": "dom:v1:f91a8705a00a127e8b6e9ad35a9f223a47cadd1dea2cb0c4d1706716a67192a6:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "5e4d327e591f872f8a8772ca55ee06fc581d87e8d16e42afe3f805de29b66847",
+        "previousIssueId": "877798fc20a2731e122558c89d5212ce0ea42e5cbeec4d69a552e608309b1fe5",
+        "url": "https://depa.or.th/th/complain-form",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:79e6a339e0cb33c984c839ccd8bafb6c885f7b35b2af5a81ef9cb8c0d7c43936:/html[1]",
+        "targetId": "dom:v1:296628b6563f48bb6b779d165ed31ba8999a40f57553060726e117d5d7f88e31:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "e6f65b3085744188042f9ee8d4c7754b2eb4c9f57c0cec00bea175f6eb2df34f",
+        "previousIssueId": "6673ba051faa88f9e29bdb02dafd1d499b6864fb5a35138c30219042604273bb",
+        "url": "https://depa.or.th/th/depa-ci",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:ef607289be7492f5988a6aba0a44f73093932e4e28f015712e045592510359fb:/html[1]",
+        "targetId": "dom:v1:efdf9c269c9edc6bbbefce8284871c0828d3e3826a0ecd7cc98616439da68898:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "e2a1f6c3c66a1a91841c5774146938a14f4224ada21fd45a8f7337ba7662b403",
+        "previousIssueId": "07246d2181d180d168a6c4ebdc4008c8343c9afe7cd3ab4174036a32e1e2f398",
+        "url": "https://depa.or.th/th/depakm/articles",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:73cbebfafe14196788c845334a32a579eb82b0fb31fb7bc4348e27b83651cb08:/html[1]",
+        "targetId": "dom:v1:e6e9d317377f6e6599b6a22ef56ee9585cfafa83b9a6067ad2df3f025d0d3ce5:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "70312a7c2d5872259f75c2e189593e0b2300dd02469dba98284b42bc25e3c4bd",
+        "previousIssueId": "be5ca5c3375608d4d4c5fd09d98f0f459079500138fcc07cc0cb40de55ba6e98",
+        "url": "https://depa.or.th/th/depakm/documents",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:f72c166c324686b243e7ffefec8302fa9e71eefbe56fd8ad1d00fc906a51445f:/html[1]",
+        "targetId": "dom:v1:60c74718637d8637ef445156ecb38bef94d4b414884a37ba8e552bd1e5bdc779:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "7a4a373e6b62c7759e951d2b6c9974d32f78b7947df8ad64842fff14e963d796",
+        "previousIssueId": "7c563b475ddc46d11819633751f9c01c55f31f781391d8e8625382229ec32966",
+        "url": "https://depa.or.th/th/depakm/multimedia",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:05e348a7d98f06fff7546b7bb04822e422726aace2f71e06fa08d2d9722e46a3:/html[1]",
+        "targetId": "dom:v1:95c1d65d4238604e07bd6f90c14a744f19ed1d899a20e01509d4659b5e88714c:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d950d5d03e34fc922d55142213f17cfcdb6a7bdccd316498a0e8fe155f4a8538",
+        "previousIssueId": "65862c4df412275983a1c20e12f613665cb47796ba211cf18a84d8643ef57d91",
+        "url": "https://depa.or.th/th/depakm/publications",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:f4e2e28f4372389e3ad61a219cab74999a9209e1c3c2c33c98909b8901c9c701:/html[1]",
+        "targetId": "dom:v1:620a403a732b172b0efa3141398d71d73f7e48e61ffe7644b110a4ad4e528f01:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "42cbabf601e96853187cb1ee2c089b3f38b258a5b5d0b4a73b8bf05e3693dd86",
+        "previousIssueId": "ed4419034021cf501eac6e20efa49a12d5dae8166ccceb6d46841a14e869dc1e",
+        "url": "https://depa.or.th/th/digital-thailand-big-bang",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:b17b7c7b8cb60cd5f8c158e06af1037a78e7f63aab97c42dc290d0f2843c6e78:/html[1]",
+        "targetId": "dom:v1:9768c18e8971bb5c863ecd66594e85dfe2156fcbe249265079885f0773c3b0d1:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d4478895dadeb710c8153b6f71d6036535073f62b55fb9b235e0c7879cc1f6fb",
+        "previousIssueId": "567435136cd9f49d87c19a23c009c95d8b4da40d2ebaf484709f70900b3a90c1",
+        "url": "https://depa.or.th/th/digitalceo",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:e60ac6b1cb8c07631388eaf71b85daba479fb25da691b705a9a2cf0e5a9002fa:/html[1]",
+        "targetId": "dom:v1:8c0730c913d679c5b5821cabdb6acdb1c6e713535fff51342f1ada3289a05a60:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "b53a8909283a046959ca25575eff484ed4e89903236efbda132486b947cb33bb",
+        "previousIssueId": "05b853c801d54bae67b31f3d4ed573d1acf50820c90c7dd810e753bcece43797",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund/investment-benefits",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:9eb563d3fb8602c7cf3e8e78514d84e36aeda8f01931218d94061cad327af8be:/html[1]",
+        "targetId": "dom:v1:21aefccdc2faf0c0cf1bc962e5187400cc3a87ff75b00f790fb72762ebbde285:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "77678e6638001664919d8b743106e6864ee358071c0f4e79fba9664d4fe21516",
+        "previousIssueId": "aaab26d3235d81dfb941b5f3712d6d03d34d6323460f8ec26bbd3580beb652d2",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund/investment-type",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:1604a54f26515af81a7a085a669be745a6f3df4d7528ec7c339ffa243bd5aff5:/html[1]",
+        "targetId": "dom:v1:fa24b817a06102c8755821d6f7d6835d5bfae898821c2f891d0e0f01a9d56468:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "9aa8cac3a878084507df409ded8ec335075913901ee2377dd5b0efa5d74a1b7a",
+        "previousIssueId": "772a5d988c79c005b10a56abf2758bb601e39afc2ab5f293fc6a728bacb7a491",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund/promotion-tools",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:132d39a0b4ce173b3dfe87a182d74c620771ccfa5fc9a276c28f5235b85416c5:/html[1]",
+        "targetId": "dom:v1:de45b5f2d00c47879f619d9e16d4cac1ac7e92dc3175b8fd4978a04cfd9dcccb:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "8e0fade9d4fa180252aaf75b08add41636c62d422f57a84030977b8dd2116ae2",
+        "previousIssueId": "781a37ac4915d91f025010b54db5bc2eb319967ed794597f919580f24bab8492",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund/support-and-areas",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:6d8a687d70b782bd7213840a704b0ed681527570de09ed9012046ec3b3cb146b:/html[1]",
+        "targetId": "dom:v1:078eaa2f8718a320d7e38da3ce7ff23cefdcc67bbf4c332d5b47d3ab05418d1c:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "ed5d7cbabd38e762977dea0c02de34620e45fd19296518d06b4104b31958466d",
+        "previousIssueId": "7b7284693079865178abc4027c9e76ecd1bd99ddbed78e8ff92e13deae16f043",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund/tax-benefits",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:c61416410fda1656826530942005ea4dc06a2e1e8ac214e8b1e111e5273d7965:/html[1]",
+        "targetId": "dom:v1:6eb3bea9eb54cd5962b3c1e4f531ebe4bd7140285f993b6c578adc1fecb0366c:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "c41d1dc2c84f7a67833a49ca7952370369f2c99d382f2dac6dd0aab01a13558c",
+        "previousIssueId": "a80cb8b02bdd810851661e66800e5d3a9d39a881a73d907b696c6aa3e530d214",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:628271b15781f286a4bad7658d9336c11a4efdc167d716f1516252d88061900a:/html[1]",
+        "targetId": "dom:v1:5900948a703712a1d2b04fd6fd6b1703b4a99c59ff57af87ef55e5c20d2a68ef:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "1166df4e1615e090025edec62ec6c89aab39a7afe35b96f6bdae1e1199431e5f",
+        "previousIssueId": "41a86b3921f63002ac6c2510d48bc7ddca5f0ebaa446b068ac611d0f6253d0aa",
+        "url": "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher/goals-and-areas",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:9d0a0220e00fd35f095d3876543a061042284528415be7f0a6d6c4a6cd2b18be:/html[1]",
+        "targetId": "dom:v1:b1e0be5823521a650ddaa6a8f3929ba56fba19b6d09f9c34f5f4f9d330a13a79:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "6502383737c9c2be2893d0f7a10e5b967694cf5f07386ad5b78e2a5e99de5acf",
+        "previousIssueId": "48f7a0dc8f1286ab4bbbc6939fa59537fc88cddbb5b0ff43ce2ce775d19173d5",
+        "url": "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher/promotion-tools",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:a853a798892d07251b9710e2bbebb67ba9e7ea5c744325e155c52ac16f7f43fc:/html[1]",
+        "targetId": "dom:v1:8736f23d8d92b7f573cee3f7ecbbe939e03b7a3bf91ee333b934833a2b80c64f:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "952386279584fa9faea2e13afba415e1b858198250a926baa8efb64e4c7f04d2",
+        "previousIssueId": "9f24970f8dbe09f868e9be3f5d02b890bdacded116a9c5656189e36849e2dfef",
+        "url": "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher/success-case",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:133080a8630d3d303945a5c5eeec183bf020872c9432d96b6f23dd2581188f0b:/html[1]",
+        "targetId": "dom:v1:e36cad6262a653422e760e99fb2395fd55c1de2a0aaf1c86c7a2523a1b701335:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "b8365ec8f55816a824ed855b97662a84f8649ff05667a602dd398b01260d72b8",
+        "previousIssueId": "e9fccb70accc6093ff1bd99efa70bebc4a98cac1496aa30cd641332cf743e04c",
+        "url": "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:a191841e6e5ff2762d71036c9702c743a2a38674213ad190b0be09507cd15929:/html[1]",
+        "targetId": "dom:v1:a8b27ba67d074369937c87502c7e647f017d997a4535dd8ff19a079b3775eaea:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "048363d68f637b312853ab1290bc28c7d13c1c28fe4977a7835b7c5b0f67648c",
+        "previousIssueId": "6d883c3d917dc2c8577b31c2114ba7a5c76a3942fe2a5c96c652ea8c33dd4304",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/cda",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:e6666f4d448c5011268a0926830289737fc6efdc84842247bd7d2caf72983804:/html[1]",
+        "targetId": "dom:v1:542105100ca27de0039c2670efee3347abfa64cfa2e3672b90cc4bbbd60c1021:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d5fa8146cdae1d719013e39c5571af159db09914a8ecfb90805a1a2f8cf03654",
+        "previousIssueId": "25661be4d7a10365e1ddc75b0753ded01524dc284ef193774b0ae9586b07215c",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/digital-ceo",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:fcaaf698117377fd47befcdf44b4ff994ea7561ced8550def4d20295d1ed51fd:/html[1]",
+        "targetId": "dom:v1:c6ecc4d90bba3463441d69fbf488b0b9dc484e7e2a13951bfe0c816433b7f67d:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "2356999cd9108759fad2f73e76b457d04058b455e732b9ff63756b8e54cc0646",
+        "previousIssueId": "7e4900c3e9cf5ac5187fb60fee4027859d7f62cbe8c46d6cf6045865a1bf92e0",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/digital-courses",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:2d863e1257b411649eaeba48a05f9140f912eabef3db02fd84a95ef1303f11e7:/html[1]",
+        "targetId": "dom:v1:dea70a2055eae4b2c09fb9a0dacafd67d28d99ec0165b37da148fe8a2a3bf47e:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "8a345f56749df67325c048adb440f529ef6c6e8448e6a4d9b9d13ffd77246758",
+        "previousIssueId": "06aa296a510414b0ab1e69a3e843cc036faf7dd570a38c856c4a528ddb508ccb",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/digitaljumpstart",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:16c0fc46f870f706fd78a2838383f6d048c584e8f4e3392fe8c5a38a5849c7c6:/html[1]",
+        "targetId": "dom:v1:7605f15cbb4ead80d37b7f160abed3de43ee87e057d94db7875d123981bf17c6:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "77147c26cf65acc2431a2a5a9e57a430c0ec637a74ef4198e0d9a77f6363e175",
+        "previousIssueId": "087aad710475f287d01f19c7e9cea1d36813978763ed1fdf2ccee878ecdbd80b",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/encouraging-people-to-know-and-utilize-digital",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:1bcbf451e272a802fad0c7bdb59b9cc758ff8113753decedadafbb639192e12c:/html[1]",
+        "targetId": "dom:v1:a03e2084b4af46106a0ae1f2657976f3ff62d4ede588a4f19e5c1a9f847a3e5c:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "1ed14e47352ca39b05990cdd00831ddad743f6b8b4b92b691623fed4b0851672",
+        "previousIssueId": "b5c8eb85badbb9c5a8a6864f7671760dbcf3e640e1c0b92eb64bcf3767fab999",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/promotion-tools",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:73444aa787ea7178ee4cd9be943370020b7365675ab8cbfd5fb7c8e8858bfa92:/html[1]",
+        "targetId": "dom:v1:6c6009faebca8ec462c91bbf5d8356f867c279d06391ecf2e8de846332ea4951:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "00e17751476d0ce2f96e5dac499f56c18b461afc177f94b77930e78a6a126748",
+        "previousIssueId": "87da57d0e3e7c01bb0fc4d2852239f851322283d33958a6cdda4276278d2d93a",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/studying-code-outside-the-classroom",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:c770b8ddf699b7f4e2c052026a067f92c88c0f19edb51852c4547c90c096019b:/html[1]",
+        "targetId": "dom:v1:83f2cd01ba3a9d91caf889ed8e5f37f0531b5829123747710d16087448874ef8:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d8277289838ca2649e8d268d4d21fba52345a8e3982033c1a869a8ebd7a21c6f",
+        "previousIssueId": "52a4feb403d7078be16a4335764c9a53da9444cfa4f8f37ae2c22b193a42690d",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/success-case",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:a1de69b4379f545095da3625734ddec71dde115bf7326bf3cc034751883207b0:/html[1]",
+        "targetId": "dom:v1:81dd2328b58a65cf5af723ec164195a82514ae2c28f541da453bbc09eb3e5b32:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "634d5233cd9c9ba3c1c2c78052e7975e39e4bbb5c2bbb3495d37afbad4d1f9ae",
+        "previousIssueId": "6aa99afef56c52512c6b2d6b4bbc748bd290eba5479d60180d0119f744ce57a0",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/young-digital-ceo",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:a724256adc81f76e193d88b317e47ad140426b86d5f371da662dd114be16ee1b:/html[1]",
+        "targetId": "dom:v1:0634edfaeba329ea796a63aaee631f05cf800a8f9bbc915d245b539d32552c87:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "78c880f58e7ebff17f062779d7c93b4c91e846213790a0ed15866d003b4d69c3",
+        "previousIssueId": "c58b356d67f1225871843892325f356fe254abdc55322e0cf08e2ab2d1d51acf",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:654241af1ec69118e0f1e3685965b038252208b59ce20b8d97a16724deb99524:/html[1]",
+        "targetId": "dom:v1:30dba118147c5e4a69a4c5863c5ebccbe6beda70103fc9df0475e44231dd402b:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "e71c766281cbdc61218f7cf0b1e5f1bc0e7bfa2875f503998b540cfdeaf4f422",
+        "previousIssueId": "ef8a32454e0b1d0b99dd86bbf2c0bedaa63614fc301e3478b017f39d2b80017e",
+        "url": "https://depa.or.th/th/digitalservice/digital-r&d-and-innovation/promotion-tools",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:e49679dac9f189820875fecd31d1d3608a72c74716aa74e2fda7262d77437fe9:/html[1]",
+        "targetId": "dom:v1:6d04726269277b79334551f2b20f9dded030471326babb3d78c6cd4e320f649f:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d9c118223232ae9d1fd0d03a1d4cb25b7e62aa3f62d28803cbd54cd684595b80",
+        "previousIssueId": "306a49999ad2828b8fed624ea4dc9cba73b5bc21315e8e35b71bddb012861fe2",
+        "url": "https://depa.or.th/th/digitalservice/digital-r&d-and-innovation",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:cdd65801ee9892e254e37cabb4e3ea101cbb0903586324dc79f654f47197a9f0:/html[1]",
+        "targetId": "dom:v1:af7a1a308b2da255f28ec3d2728ff375f33e9617db270f632f337a0503a5d382:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "c97e801d0d3edb4ad894ed3e4addb5563c810c1ba29f5fb60f0104342ec2c8d3",
+        "previousIssueId": "32d36b882e42190d9f4e21fe521420c4aa20da3e4e1ba9a44ff1ae8ceba33128",
+        "url": "https://depa.or.th/th/digitalservice/digital-standardization-voucher/goals-and-areas",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:ea1aa6d355711b3da3b61b25f6c4a749ffb229f9b5367c8aa509dee1345d3190:/html[1]",
+        "targetId": "dom:v1:7f4ac8fd93c80c87945f785b4719d39fd72880a6f8c6b0585d51c3af2bd734ee:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "fec574906f3385f3b8cd41e938764877b33a9bab08685470a2735651e3d8c4ff",
+        "previousIssueId": "3cfdbc45081359bc0353cef8ddcc1a73b90c014fb273e69d422b8b715d34664c",
+        "url": "https://depa.or.th/th/digitalservice/digital-standardization-voucher/promotion-tools",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:89c93963ed390439adfa7f65190d057d2d226e9a34bcad9b6970eceabacd99ef:/html[1]",
+        "targetId": "dom:v1:666d8f1478da94e7a155915450a8a55e4371cd97257b4c20cef5d11c44117343:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "61c6c262f9685273255312cb0d14811d5354c8f19b2fc28a2b364c91de0ea105",
+        "previousIssueId": "4fbff1931352d8db86668716efa90b04c80c4519582d8ef23fdd08090b78f202",
+        "url": "https://depa.or.th/th/digitalservice/digital-standardization-voucher/success-case",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:f75f74fe5cf7f2a5fbddb1c2f08ee089985e6016b6b994ec98fafc0645d5bccd:/html[1]",
+        "targetId": "dom:v1:9a5b8f50403f84981eef23e607bbf654ad5d47c3dc2d22de0fe04ccf2cc83b9d:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "0ac1f194a95a95b76d839000a830b53b7fdad5e1a9300bd6128fd5fd6a8c5564",
+        "previousIssueId": "872fd3e64a706098d9e7b52a7ad421aa7bb07509685407e5d706d4519c37de18",
+        "url": "https://depa.or.th/th/digitalservice/digital-startup-fund/technology-market-and-digital-enterprise-innovation-started",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:43b1f646d57813d00d6b1e34f8417aea180554f94f37a9007a405669dc7cff4c:/html[1]",
+        "targetId": "dom:v1:bbb6434d80e2b1550601dbeac75e32d2bed21dc24cb0f53956520e2b9a531eb2:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "993d25f9b611dd227b5edc512111d412d3ad28204a31650ac900cfb63c71afe4",
+        "previousIssueId": "6fe26959382130292a742a025c75b516f32957d12d7089e75ef7a8c06c2943be",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-agricultures-fund/promotion-tools",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:5edf01cbcb6b7134cff95487f8bcb36cd4a95a76dddd0927f82e4e178dc9c838:/html[1]",
+        "targetId": "dom:v1:67464993cb71925a8b8b936a01b40406de19749c814d45c1a1a328253303c30a:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "aa2768ad4cde16e63d0355ecf9856eef0decb901cd29bcdc61b7c3ca47d06071",
+        "previousIssueId": "d9bd587991a0e5ded7aa580743e36e39417e878bb0f510357b8dcd438fb35d3c",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-agricultures-fund/success-case",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:df1969ae5e0652acba8136aacc803bf77e9be3216c28675323463da13b0b9ce0:/html[1]",
+        "targetId": "dom:v1:72a1891dab4543bc755015ce901c70f81c8df9c1be9fa5659548be71146e81c1:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "2e9916b4f68a78d4b67acaf87e05d088ee5fd4caf3fedd95ff56e59becdb86c5",
+        "previousIssueId": "6608b057ddf55761d9defc90aeaf72fde8dd63d5397560331effb842807a414d",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-agricultures-fund",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:a8f5d8af23338dee083e4f4356a4d4e013b039dc7de44161869b17c326a30171:/html[1]",
+        "targetId": "dom:v1:2622ff5ee80ee6d77f33e419b961ba8885764a9235666759331a3164177262a3:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "1ae08677b56fec9f341fe97577196922b9dc0a228d2dd8a4d405c0cc8921bf8d",
+        "previousIssueId": "94051f2c1ea4611fc3142649d8a050127d349d30d3792debe8c6db9c4cb37deb",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community/goals-and-areas",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:939c45821f2b399fd9087081eda5ad8c0cfe3991ac1713a6145dc5f9c11e4e36:/html[1]",
+        "targetId": "dom:v1:7e54e4c7679048ec30c15fd9f708ba4cd377dd887b7882b5dec819b893cae045:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "f6b46e146012257a765c934189a3ec888fd4bc507951e88fccb78a475b6cc231",
+        "previousIssueId": "dbd88d2779d6c1f583a6ac0a0316267592b9de0c98ea84f7955f54bfd6eb8036",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community/one-tambon-one-digital-3rd",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:6ce8a806f3042e4043c1907f0edb504811f9ef067e6de43c18c9cd2ebf360491:/html[1]",
+        "targetId": "dom:v1:620e5f45f8321d29c453bc276c185f380420dd8c54ef82785122a69ff80d1abd:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "dca06ffe8833bbe08942f0545de52bfeabaa772d03188d6de7a2903c902e7714",
+        "previousIssueId": "fa85dec9f3c128f3e2e14036e2f64d47aa9b8e205264b60dcfcd62fec9189b0e",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community/one-tambon-one-digital",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:bd80fb04fad209f50500b6db536207675814762cf1983f97e2048775a9e82229:/html[1]",
+        "targetId": "dom:v1:f5d03a47ce58365544a1125cfe54dd8ab23dbfa399d1e9a3b510b1926631e4da:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "80c29a93260b50d582e673ffa93b6498ea49c147429456aa3bef965e5352bcf2",
+        "previousIssueId": "e2b6fd5fa6556c175d56f75900ed75d07c46de9dbf07edb3e627976fc34af9a6",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community/promotion-tools",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:16c4e1656ccf7877173f8977d1efe0decfe376093bb3d9ff5dfe4f998a32a5a9:/html[1]",
+        "targetId": "dom:v1:351c9a605a3acbec4c5717e12209c59e200cbc1a7f45fcef6a373d08f6fdb89d:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d4aefef7a497d18c1192952bb4141d68f64f97969180278f5747f147e5d53b01",
+        "previousIssueId": "24ff271905bb86c9437cb5f58cc2fb672c8c66b1aaf2a4985d4007bf49bf080f",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community/success-case",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:3e8549da29466b8f04529021e4b2419ce62ac5b3a03ba334466885ba21e477af:/html[1]",
+        "targetId": "dom:v1:40a820e306ec0f76462b9227ca341bc2d30fbe429925f04884041ee3a3376145:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "eb2840c4f8481db066b98e1abe1b431868bc6f2a2e3a5cf7e01bc943aa9dee67",
+        "previousIssueId": "61584fc8820016fecb12b09ad182952d21db8d92ca68669361042c6be350c7d6",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:6cdd7d30a23a07b13a1ffd4c8569e6ec5bc220979c0e50ac2d40ddb314ef6747:/html[1]",
+        "targetId": "dom:v1:b38a43d4dd1078f10559d92b287113c383be72347e34883bbcded3a6884b47cb:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "7fded2ce658605b5ebf51f11e22e6878ceafb73b3c8049bd78d08a9d5b6eb54c",
+        "previousIssueId": "179e017828c86cd10edbb02f242315105147c5fc445e4ad18cfc66c6eb0fcc01",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-fund/goals-and-areas",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:16a8a7cb0c0c940e19eb0cb2aedee12251013bbe578091fc00363822eda231c9:/html[1]",
+        "targetId": "dom:v1:bf527875eb2bf5b10f1995c7ed45ac848804fe5b16810c4aa8dfd75a883df7fa:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "640b957d25315a0ee15d1d77e81940776479dcfa86d92099ffc3382295138cf8",
+        "previousIssueId": "ec3355bc4fdd598caeb39338a46608e56c3d7c09521a7b567840bfeb4c13089e",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-fund/promotion-tools",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:fc49a651245995ed7a868e75a4de9bd3300fdf1b9c5f5b87bbd5591c25a672e4:/html[1]",
+        "targetId": "dom:v1:5b2837049c489bba35b237fb5ab3f39e2a9d71361058aa74b197850b17bdb3db:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "383a331a5a8aa2d5391d47d9366ea6633bf5bbf966176678836fb98cac59b0fd",
+        "previousIssueId": "c3a08a30787f8b9e671356a6f0d091b740a8d91eaed510168b9fdffcbc80092e",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-fund/success-case",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:040400e791b82cc2c5ce53e7bc6d2f540be3643156d11034dc926e538dc1370f:/html[1]",
+        "targetId": "dom:v1:ec1953ebfeef1ddd316e32e4218873e4664d7f8655bc09233d1cd268cc136fad:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "f151257feb3b2ff54fa7745664eacc1cec6b55a277e8a122ee4d934f233398bd",
+        "previousIssueId": "0292735010184d74701dfaacd2cbc04fc930af5da1c3ea80eb9c893b71761c3f",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-fund",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:175f432a850930cbd8c5a459ec289621ad97d96c102c45048f4abcd1d81d4d42:/html[1]",
+        "targetId": "dom:v1:2f79b2cf03f426f35fa5ddc831435709219bf7d8d99099f3ec503f5552cd009e:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "9d811e43290cc3f000519478ec1243a5864bf160b328a99608e2ae6d85fa179e",
+        "previousIssueId": "d6fde44d03e56e4b5037a5acd294f033e9c8cd0834de0bee6a35b6200f951b96",
+        "url": "https://depa.or.th/th/digitalservice/our-service",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:7642b2a2b4f6583946bfb5f0c82c8d48415724209411f8ae5ef9b511ca5a865b:/html[1]",
+        "targetId": "dom:v1:5a734fe1521efe67c0631d742f3973e63a583d866042b2c174dc977f672f6ee9:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d9ed820b4284b70985394fb73af9b69a500ee5a0358f4bc655ecc6975ca620d7",
+        "previousIssueId": "7585edb8a17e1a854c44bb9f58efefb7087493a43860ebfa4acb98f3f88f2e55",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/criteria%20and%20benefit",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:70c709141da8fec9ff2b89f19732eddf1a96bd2feff7fe49063306fc25b4cd9c:/html[1]",
+        "targetId": "dom:v1:69ec6a67e4d89954a30a3245b3e76212b554ad75942d84b450308846331d652f:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "be014c29429c9da4f9e6eec87df1002aee564faf01c51362f6f087d7d5defbc3",
+        "previousIssueId": "ae1639b28ca11540461d47b1c99fa859c9c5cd8e39c34dc71f8f0bb1eff50158",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/goals-and-areas",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:c6bd9df8a0167058502f7ef2dbd7f19651db31ff0905a49ddd278891a527eb20:/html[1]",
+        "targetId": "dom:v1:8fff3c32ee292fa9028544683d2c714ac16b0a65d2467f42a1e3be4b289b6bdc:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "0c2c62a928e73df67a453f19a65398a0ecd1e038f914ee72465268a0488b576b",
+        "previousIssueId": "9512024e17e449147504a5c6e49b0b62a424a579fd2ac4c6a86a6b44cfcb8470",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/promotion-tools",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:1caae624edec36e6c00017c47e5ef1e8d9729e559009b8ed0a1527f13a56c6f6:/html[1]",
+        "targetId": "dom:v1:58b6d88daa0640e6641cf080c65a637d3e44a6c1d8adfcb164a8d5ddcc8c7987:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "403b1b83ea491acc37428dc7fda3122d8e28dd7fd1b310f482450e47e585128b",
+        "previousIssueId": "e99d5c3cce1b6d9241fc1f7e754300f3f7bdfc7de39db64177c31cc616216c13",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/promotion%20criteria",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:865a1d101df37e019623108bc270fff11dd54e61956904ed7919c7397bed51c7:/html[1]",
+        "targetId": "dom:v1:898f3567730934f5fe67f541f343365f9a7525c822d2083646ae413141b19938:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "c09a9893ea1ff72f854481ba8e10e63febf9a4c2bc56edc4ff8fef68be4fbcde",
+        "previousIssueId": "76405562e812fba7fd2901c50623aba769a858ff3d26350aac14d03d0cb2bc54",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/smart%20city%20manaul",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:6ca9bfeda0fb5b60b6fcdb2d419ae336cb0f8ae552924be39a8d7dbf430cf6b9:/html[1]",
+        "targetId": "dom:v1:3c2fbc7837f3a1e9df788b727481f929f3670afd4431f17b71e87e059fba5286:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "19024e4412e1d795fd9ffb124bace24f2edfa817f0e57770d16013f5da92c385",
+        "previousIssueId": "0d358725bfdd287db768bbb18395d87306d5e004652d440ea0ca423670bbb087",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/thailand%20smart%20city%20unit",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:7fc88fbb180a85b18e7306efb29e2a63c67fcedec6de78100686986f33903209:/html[1]",
+        "targetId": "dom:v1:662e335e40da023aa8c6882c959eb3b25a4f2bc2f610417ce46d82d7867c0125:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "c4534a70d9437fd81fd850f4a0059816bd948e5c5dc34abf49b3a2606c9168f8",
+        "previousIssueId": "3cad68a39d6f58ba533decdd258f982b0d4278d735e5fd1c7de13a16545030c7",
+        "url": "https://depa.or.th/th/digitalservice/smartcity",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:143debe8839a6df1c2f3459ea286c664ef2a378a1a6e27ffe4b8714a567d29c3:/html[1]",
+        "targetId": "dom:v1:5dce0f540579af6652c69ab4707ec5fb4f791a7e42382ef72d3316d1b4fd4381:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "c3395e6125e414544bca90d5b036721a58c36fdb3e9498891e0c7b23dbd7bf56",
+        "previousIssueId": "2310731d7426721c518da9b2dfdd08c6351c4bdb5e21cb422ae30d61b97ecfa2",
+        "url": "https://depa.or.th/th/e-service",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:63caef03a689a5a48226cb2c7716750a6d78b7f1d7305391fc746fd5fb1dd67a:/html[1]",
+        "targetId": "dom:v1:10f2b73cf2a3f96521261e134b91760c8417a338079dd561d010042c744b9a5f:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "bac87ba38fa3c435b0596a5ae8f907f084993c5b026ece10e073710cf0181803",
+        "previousIssueId": "43a2986ad3ded6cc35096c8dad69f872ea3c5dc2e537ece987f498e0ffce6315",
+        "url": "https://depa.or.th/th/floormap",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:91ffed2e75a58a1bccc22942b7a1ac6e30ef0e062c53d9f33075e16d1d2c4262:/html[1]",
+        "targetId": "dom:v1:8e6227720c1bd07fdcf5822f25325b222c518f5882a957c89e8a3cb39efa8959:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d2e67289d2c7f9e41b127dc98c3aea754445174596262340ed537da8f97a24c3",
+        "previousIssueId": "6fdb80b2cb3fd47aae674b16cb4006775bf1dc8fa75ae31a86ef079a9796134f",
+        "url": "https://depa.or.th/th/game-showcase/all",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:b43b79ed0a3d30dad5da8e2ce994d366bbd528518934f7968c0051aa856a5b8b:/html[1]",
+        "targetId": "dom:v1:17aabc958f4e0f88a173ef29dc266932b190c8ee88d024af368419626e954751:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "b31561b8b0cb6d261b83a6f331c80a5980d9e5fb1942b644c412051fb0b590d0",
+        "previousIssueId": "801772471a0113276f97d88f04c23a04bd6b0b02b63759b3d7852b2a5853d27c",
+        "url": "https://depa.or.th/th/get-in-touch",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:10a880afcaf333533b2c0105e8a11c5ac34bdf5ca2383b909608276da4a1b776:/html[1]",
+        "targetId": "dom:v1:6fa285c890cb8048a8c43e08f381a7e342570a8cc2e423bda6afe403386cef0e:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "541a2fd7e0250418dedbaf6e7a98ce07280a85fb956b077a6c74b922f1e4bfda",
+        "previousIssueId": "69df9fa0ce6362e7a42f2193edd9d8a969c137b0381198a75410d0a1d4fd421a",
+        "url": "https://depa.or.th/th/home",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:e4991fa658255f5d858eea2e68c0e373bafadf7bd3eb5ff3c33ab5e5a742defd:/html[1]",
+        "targetId": "dom:v1:dfe2841c7ac64e41b33250b8b71c0cbfc2ac70c3980b85912786ba29eccf9159:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "b96d1f2995ea545b462d7ac684b27fa45d559c12043b0f66d285c21bb49bec30",
+        "previousIssueId": "3a1d8291ff9f935328e12b9a67103ab86fb61348e76b548c21a6d37078e34e83",
+        "url": "https://depa.or.th/th/ita",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:897b3c5cfe7961044b687102652cc3954fa3ae09b09234c9e1addc6590751ee6:/html[1]",
+        "targetId": "dom:v1:82c54322c36babde163b497e225a1dba2871fa7eddadb948d94e6a4927616355:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "d15327dbd14deac948c4b020074771fa62b0d6d1dc90bd9db126d0d47e027537",
+        "previousIssueId": "34544a341fd584fbb1e092b907216fbcfcb7b3ac47ad74f67d0f2f7f5d09e295",
+        "url": "https://depa.or.th/th/longevity",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:33244af1695dcd074ea36f104dea75ec88ac19e8b473b8311b56377a95072adb:/html[1]",
+        "targetId": "dom:v1:ba4a4c0488ad29427cea08bbd52fb88b7f3f2180881767c3709d9ea4538f4855:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "5a8ed66fd016efe0385fa28ad74a44d3245fc8d580b935de5c94804e5fe3e0c7",
+        "previousIssueId": "f231fd0b3bb9200fdbb9b7a88025d7a3ef5bfed6f3fb4c628055af3d229b2c67",
+        "url": "https://depa.or.th/th/management-team",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:83ab9c2733a3a74f3fbbf8e722af38c563a950f82500ec10097f5c5c6314b189:/html[1]",
+        "targetId": "dom:v1:78dd833e9473a813890831b6b420ab782d05d67aa697906b028a327bae6e0e4a:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "28e18245a910d646903e9cb5af18490204af566233ab7cfd6cb956474c86b70c",
+        "previousIssueId": "895073d73996d20facaa996ed783da5a21fdd7c6a87dbd29ddd50b95cccba7a0",
+        "url": "https://depa.or.th/th/manual-services-contact",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:2ba79dbddddec6327748a3b77260de26cba997ce9df3b269ffc189d68aa174aa:/html[1]",
+        "targetId": "dom:v1:1a13402a9d1d5020f402f4c3ae62768c52da39964fa6e4aac0a030b33f4fb145:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "0dac3c36c89a01b3fe377f99b657739ec907223508efda67d22afaeef314d975",
+        "previousIssueId": "9285ff24d3a6c1f3c0de15da35944f5faf2dbc6c4ae2fb761e8da2b505a2d443",
+        "url": "https://depa.or.th/th/manual-services",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:ca771873cc1609fea4327df25aa1908275a390417a2bd364feecd8675ea88d62:/html[1]",
+        "targetId": "dom:v1:b0968f25c6231b78426d2830c4563cef3361b1e0d4f2dda03422f4d63a5799e9:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "69b19e22b948c9906723ad1654b79285b68c0508835b76c644bd7b8d479f4802",
+        "previousIssueId": "104452064a84b1a664d94162e675c74d04b06d4dc315d5a0d44fe6b53c2f61d2",
+        "url": "https://depa.or.th/th/organisation",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:2d9e259c8959ec038090c8d9ece5a241d8d9071bc98d2df12cdbd4d274103896:/html[1]",
+        "targetId": "dom:v1:9cf08c54e642b8c578740e6f9e109b0f43760216aaafa7c4229fe3431417925b:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "b2135e046a5b91b0fd5187ef00f89751250199ac00c09a52f582bf1300a5444e",
+        "previousIssueId": "ffc8de52d97268b4be9b5d053630a360d237f40aed535fe35b3bb399f3ae0b16",
+        "url": "https://depa.or.th/th/platform-service-statistics",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:20442190a8265fb2d16bd8847b996c66063e9ab2a1851e268f120d20615b0b1a:/html[1]",
+        "targetId": "dom:v1:f63d37a31959b4a086556019734409e76049813c6315d8a34d5c37e72010a4f2:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "2ad5c06d25e60aac04d675cec0dd354f6aff98e77edba9f152f6656d1c9d5bd0",
+        "previousIssueId": "2da1424ee31e2d89f4c4b7e6088572491c7e086b0aab2493c21ad9c72211641e",
+        "url": "https://depa.or.th/th/PM-award",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:b4e86780f2a2ca3ec8175d5216b9ed29e4cd335635f70225f86b5b90bf65e567:/html[1]",
+        "targetId": "dom:v1:816e284a50b696bd2152caf6c27d033073cb1d51793d3b96dcc0d2ff3584d1f2:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "9603de371d9de3df5bee97b2f8185f098e58a5aa843a767af32fe99af058c3fd",
+        "previousIssueId": "e0a74129d0a3118ef7eac4ee7e1892241d2bea85bd8247a36ad1aae2f13e0935",
+        "url": "https://depa.or.th/th/privacy-policy/governance",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:1adf5d7aca07e9ea61168ba69e494801205487cf74e549ae2bbc9c1e23c58245:/html[1]",
+        "targetId": "dom:v1:9293a89a55e4d9613b0c87d6a90de2426881b15a401a3b958cfae49b869243cd:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "c335600766eb641ff0a422ce89b290bf2739ed92633d52dc4360a022523c648c",
+        "previousIssueId": "415f93c1cecf90820ed9c022e64e36dd946e7281bd3307234c42d1e7227811db",
+        "url": "https://depa.or.th/th/register-d-lawfirm/d-lawfirmregis",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:6de04dde0ae3da17f5c7ef5071a68cb442fc611de85504656e02b3aa4d205932:/html[1]",
+        "targetId": "dom:v1:ef3decdbb91c9c101aa40f257b88a1eddc53dae380c90a87abaf624f9a236f82:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "b4ddd6a51b6f128b9edc6046e802c6b70864e33b00d6e0e65991bb821193cf24",
+        "previousIssueId": "b307efbe432e28bd4c52e52e6a4a5baa6629e01793f27d5c1d4941ccc1e1ef9b",
+        "url": "https://depa.or.th/th/registration-digital-course",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:1ea849917c02aa39d8db21e393a019edbe73706c8fdb89b2bd6efd654d2af588:/html[1]",
+        "targetId": "dom:v1:40ddd75e93e3c223f23ddaf7555d285e75cb8f55e4f99a0361e5118defad06d8:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "0a8ba3f8e17fc16b5eb0d6961f21d44396ddbf234c2c5928352435d7878eca03",
+        "previousIssueId": "1650f7ba1dd60f1d1de0e8df1b81837a9acf11620084815177a089fb2b033b90",
+        "url": "https://depa.or.th/th/relevant-laws",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:baa4c7a23c4016842d48cf6e02b22e0291392c6a32eea59c4452969dc7edb4f5:/html[1]",
+        "targetId": "dom:v1:8ebb6271b175584fb8d27a22299977b0e56d883266715abcb96c396a92b878ac:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "46598dfd7033a6b2eb1212a11c4bd43310f6934ae0816023aa7d8e11ea7b8727",
+        "previousIssueId": "d2df6cdac01c4473f617896af51181b26679ddad4d1d1cfa25955d6ae0615112",
+        "url": "https://depa.or.th/th/service/service",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:5073c19d022e22100014de94cb6120f52823f9913dbcc5cb87bd20877454913b:/html[1]",
+        "targetId": "dom:v1:404d55de598da8717081d939959e564c5fe9a0c9933dc44e43fd32b3801abacf:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "886c6fcdf8240c63f505ea589a0ca733829a734a5b324a67c217b4d236a4a836",
+        "previousIssueId": "426d444ae54eb35ae904bc5223aa0544a7bdfbfe7594cce6f2b18aa03f24e10b",
+        "url": "https://depa.or.th/th/servicearea/servicearea",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:cc5d9bfd60f8386aee7569f2370ce95181d2e2bd82723efebe134942fd91ab21:/html[1]",
+        "targetId": "dom:v1:709e9a9cd88e958be50381189f65d5abad85f1f61cce3406f50cefa096db7ac5:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "cd7b50fc7c7289dc3e0e8b9523302286122e50c878a7a746e7ccc2be89d7c246",
+        "previousIssueId": "738220f652fe9a0ce8a04f20ffc10bf0cbef434b6b28c4cb5f486525a4850617",
+        "url": "https://depa.or.th/th/site-map",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:d11fe72e7f09c8bcf9ae54e4ff36a3513df4a49e688c1ff643514f36b29cf161:/html[1]",
+        "targetId": "dom:v1:266b6cbba832fa0a8603d1f58ec06349d7f4f0aebf6cb46cee6d00932cd200c1:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "81860891c07843094f41521bfe078a323c7fda7fa09f1f97a3310462a8c29c13",
+        "previousIssueId": "9e4cfba2bff6d5f3458ccbb0a798d9cc36255f915fc78dabbbd6818839eab436",
+        "url": "https://depa.or.th/th/smart-city-plan/smart-city-office",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:d71de544995d8cf10579e085fef8a8e9743c10cd20d587ff2203acd1695222a9:/html[1]",
+        "targetId": "dom:v1:e0feec86f893f1be50673501e1d8cacd0e2e14b4aee205f39d8d8f67d0e2fe36:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "3afd8085b7e42b4d6ab84726a8367d898bb25ff044e6c64ad6fcf9aea74d2f4d",
+        "previousIssueId": "e430c19e57dfb5af40ae43c64761c96051ebe8f07f419b2a800ab9ea908815c6",
+        "url": "https://depa.or.th/th/startup-institute",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:7aea30ecaa600c2454efb95159856714b0c2b1528b69a0406da1355188a763f8:/html[1]",
+        "targetId": "dom:v1:d9483245df72bc24bba25acf8f578cc23a776f274dea6cb42cd8466740e24c8a:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "158b8ec0a1a96b45ca63213e74c2bf23384ad35cd5d886034798d071138b5d12",
+        "previousIssueId": "83dafe7830fc1575c6be2082f9cf661eea77df6865798c4406b9f2a7f4ec45a3",
+        "url": "https://depa.or.th/th/strategy-plan/depa-strategy-plan",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:960e1e88ea63bd2c9a19133d01232d242737ac0c14c97dda2caf0caef13ea3c2:/html[1]",
+        "targetId": "dom:v1:8a26bdf91d2b1aa2c83bb5d8dafc05f66c204b79feab965aa05ce467ef505578:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "b5b1dbacc756e2899c6e0c37a58cfe95325cc7581ebfaf8e8b597aa8aeddd685",
+        "previousIssueId": "b2b862f0d6df3eaa88c28b04439f51312cefe46369cafbdb047b6effacfc4687",
+        "url": "https://depa.or.th/th/thailand-digital-valley",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:9ba05a55cba51bf6363965faeca2478ffaeefd862765733111245692d63513ca:/html[1]",
+        "targetId": "dom:v1:6a787e8829a10133f05d1fa47c3dc5ff3d5cec154df6fd151c5ffb8a6a87175b:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "15c68d3bc80f673d5df7d26ae78b05e32c69d16c6954a87718014c1bc6340190",
+        "previousIssueId": "1aea46d7d2685b85bc4fd83c2079c9609e1094f4b85ffcc5bfe5c15ac35357f3",
+        "url": "https://depa.or.th/th/thailanddigitalcatalog",
+        "family": "act:b5c3f8",
+        "previousTargetId": "dom:v1:5b0209011c45fee0c4d576a6ad980d2727169f31963880a87d9d95134be791b8:/html[1]",
+        "targetId": "dom:v1:0ab3961d550b0e05f1918ea131e7065dce35c9d867b2050821e5ae364ba321ec:/html[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      }
+    ],
+    "new": [
+      {
+        "correlatedIssueId": "649098370ae7f1d24ad630e14bd2ca5b96fbc978e91e40b553eedfad0a20c251",
+        "url": "https://bdi.or.th/",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:5672508d5e42439dfa57cfd6df142158ef7c2f0b946f4717717fb3a6c4df5769:/html[1]/body[1]/header[1]/div[1]/div[2]/div[3]/div[2]/div[1]/div[1]/a[1]"
+      }
+    ],
+    "notObserved": [
+      {
+        "correlatedIssueId": "e3684355403cdb3a917f9c7c63e11c6c99029ac9e7a028491ad5c556b50011ee",
+        "url": "https://depa.or.th/th/about-depa/background",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:b928fa3234d42452c17f2c465d056da521b747073fcf41a7bc16598900cf1b29:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "e106cf4f87d946757ff9d81bd10fac27a39fb2700f7b2cea3a130eb0fd50acdd",
+        "url": "https://depa.or.th/th/about-depa/digital-economy-act",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:255be16c35837910215791b10259fbea5231b7ce5380ffe3ddead2143ebe51a7:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "cdc4d3ca6681380967a4cf8adc3ae49eb4b143d1a3708d1dcb4e1a9c47200e85",
+        "url": "https://depa.or.th/th/about-depa/vision-mission-and-core-value",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:3c52646d03ac11ce1b7d0ecbef2f77ce36672312cfcc396c019b4670ed033e32:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "9a7458a150b9b57d1b63953cde2db35478898220f9bf82743b97d009cedc04e3",
+        "url": "https://depa.or.th/th/all-album",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:0c7371dd48727a47d739d66d51931cdb479a59b3a972d568c23965c9bfe379a1:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "ab45b9761940e2e9a80f5967e585cd6ee74b243ee37a5746932b414012394fd1",
+        "url": "https://depa.or.th/th/all-media/career",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:42ea3c0a06a22f16e8f7c5b01674f672a4a6e747c2b730d1e04d732dccd7a75d:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "bdf949cfe4339ceea63deced7f2f0de91904173698c0ce545514e56fc3bd1631",
+        "url": "https://depa.or.th/th/all-news/activities",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:4d14d769c2b05815d3a6974cfd569a689f46319a4880f4aa605881c763c67768:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "5caa6d95ec93e9cc7e5630d35a984e4c5cdc7806a158979bb6d8d7ba306d2fe7",
+        "url": "https://depa.or.th/th/all-news/activity",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:f5c91fdb4e74de7d0ed98ff30a6bc7e7456e987f27004e970ad8a50979b7a672:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "6a5f288fd427be9630dee6bd767d499c577e99d2131dc1732de41e071e773190",
+        "url": "https://depa.or.th/th/all-news/all",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:1bbf02a0a81c3d2711f81921f201430ffbc557c3ec8ab613ea18a8352517d298:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "8687c596c61f87f3653399ea739cac7e276d65dc5a30c47211599490adda0d75",
+        "url": "https://depa.or.th/th/all-news/announcement",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:2062f52f22115cc1ef10e9cdfae62f7ad2e6b984f4f004593e067aa0ec767b32:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "5d390d9dcdb3edf17d07250d50a666a38b44bcb2d7c4314a7e1a66fd38dd1f30",
+        "url": "https://depa.or.th/th/all-news/fund",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:3d273d622196c577e73301fdfa2300c94fd6bee6aca2185f9014af649581fdfc:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "8c3f3c0ef4c9a0ff88b2352a149ee6bb7bcfdd0f5d1fd0fb16ee77164cf596fa",
+        "url": "https://depa.or.th/th/alliance",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:1ce9a00dc91c7a8b66839b62a8de0749f94750e956df3239161b3de0a79cc2b8:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "ab0e641af4b9f0ab65842bb92c77de772df9b42429b45940ffee0eeacc764c6e",
+        "url": "https://depa.or.th/th/annualreport-and-docs",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:178898c2e6c36a33b0dbdcdecf82b24190e663263f25f40534722ead30e92c02:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "452329d6c8d9b627d4db8d18dee27434fe71b53f0f0b543c1464ba62d309dbb4",
+        "url": "https://depa.or.th/th/article-view/5g-digital-skill-for-thai",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:dd819ff45b56b6f2e0f424b7df5428214c41ab2758a86417261a68df2e363469:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "a27449b814bff2cc99555c25c8ce73b5dfa09cea3d603e8b434c155b4c14929b",
+        "url": "https://depa.or.th/th/article-view/dsure-digital-66",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:ce0bb72bdc44c7287bda5792a201d7950e6c778191840b1d3bd848cf2644fbe5:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "828780ffcc44b564f848265ee773e314af86eec590d367e479b6050768609ed5",
+        "url": "https://depa.or.th/th/article-view/ex-08110-2565",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:aa82fd1056f29547dd28d11a2108d1994f1c6ed1e34c02aaf5a0416a88457dde:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "32f5b7ef46649f0ee3d3dc999e6519f4a431ea93babc306c6cbc4cd55e46625b",
+        "url": "https://depa.or.th/th/article-view/IN-05911-2569",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:b604e72a860ea86d92069a400b616e5b1c311c7df7180c9a294d94bac634c815:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "43286c9bc845c9d7a3664a712d7cefe9929e3530888c205cddf856def43b665a",
+        "url": "https://depa.or.th/th/boardofcommissioners",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:7b624599b93e521ac282edf6c3ddd052d515bb4fbfece691e374bafc61d6aeaa:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "3c3000d8ee29c7e8008e8aa58380e74be70ea9600667dc92da08319262de41c8",
+        "url": "https://depa.or.th/th/complain-form",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:79e6a339e0cb33c984c839ccd8bafb6c885f7b35b2af5a81ef9cb8c0d7c43936:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "9cd0d68e904e6a5d409825a67bbf7ede46e05d95ad038f88f4fbf5bcd6acb409",
+        "url": "https://depa.or.th/th/depa-ci",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:ef607289be7492f5988a6aba0a44f73093932e4e28f015712e045592510359fb:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "95eb9660afe11e042a55d7d242c98ed5ae3aadc24953e8073ed8d4d6a19eee83",
+        "url": "https://depa.or.th/th/depakm/articles",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:73cbebfafe14196788c845334a32a579eb82b0fb31fb7bc4348e27b83651cb08:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "396729e2defa97afe63e3f7f1a1db63015a2f787ced07619151719f963284fae",
+        "url": "https://depa.or.th/th/depakm/documents",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:f72c166c324686b243e7ffefec8302fa9e71eefbe56fd8ad1d00fc906a51445f:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "a6a719c7124dc083991a00426bc61f61a84e63b503f7bcd068ea5ee373f3f222",
+        "url": "https://depa.or.th/th/depakm/multimedia",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:05e348a7d98f06fff7546b7bb04822e422726aace2f71e06fa08d2d9722e46a3:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "cbbb812da681bdf1572596393cde138bce59c520d19586e17e365c5e369d1c31",
+        "url": "https://depa.or.th/th/depakm/publications",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:f4e2e28f4372389e3ad61a219cab74999a9209e1c3c2c33c98909b8901c9c701:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "7d6a6bea59ef43943101e0ca940e7eeb55c9cf468cb9082a825ed0cefe170e15",
+        "url": "https://depa.or.th/th/digital-thailand-big-bang",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:b17b7c7b8cb60cd5f8c158e06af1037a78e7f63aab97c42dc290d0f2843c6e78:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "9fefbc2a7e1bafc2f95434ec458b32b668ba8def273bb4abbc528917c004f0a5",
+        "url": "https://depa.or.th/th/digitalceo",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:e60ac6b1cb8c07631388eaf71b85daba479fb25da691b705a9a2cf0e5a9002fa:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "ea236b0e9ad0b6d21638ee94b4c6f8c8c5407b77a9c2a819957db1f1d53135ff",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund/investment-benefits",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:9eb563d3fb8602c7cf3e8e78514d84e36aeda8f01931218d94061cad327af8be:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "a9b1ae69c40325905a2fcc6138a3afc9fa32e7dc6e75c3b9bbd24ebd25f4a131",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund/investment-type",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:1604a54f26515af81a7a085a669be745a6f3df4d7528ec7c339ffa243bd5aff5:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "820d997b0e24fdb0ceaa79aea22e0aa0200a76fec0cc67c88766399ba85dbc47",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund/promotion-tools",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:132d39a0b4ce173b3dfe87a182d74c620771ccfa5fc9a276c28f5235b85416c5:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "79d646a274d911e0f0e1116761c73b33e7f8aaeff6101734ba0af939be18f5fc",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund/support-and-areas",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:6d8a687d70b782bd7213840a704b0ed681527570de09ed9012046ec3b3cb146b:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "6b407999f7915e8fa67dd7b43d6dba06aad7cba81af37091b78615b8e34d4e5c",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund/tax-benefits",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:c61416410fda1656826530942005ea4dc06a2e1e8ac214e8b1e111e5273d7965:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "d6a4ab2281d1c4deee4e42e0c0e55fa820ce4e640b4c2e1ddd9dd69b36b55517",
+        "url": "https://depa.or.th/th/digitalservice/digital-fund",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:628271b15781f286a4bad7658d9336c11a4efdc167d716f1516252d88061900a:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "40bb017b26d079fbd32891ffbf4511c28564d589bfa16c693eba3e7a8c6a8bbc",
+        "url": "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher/goals-and-areas",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:9d0a0220e00fd35f095d3876543a061042284528415be7f0a6d6c4a6cd2b18be:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "36f142692a67235e026d02386f61b5d0869ef4af029eaae34aaaa4dced2087ad",
+        "url": "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher/promotion-tools",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:a853a798892d07251b9710e2bbebb67ba9e7ea5c744325e155c52ac16f7f43fc:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "4c450aefc038117628b87c2d1de55f8087146db45f873e12cfdd7c4d5f0291ac",
+        "url": "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher/success-case",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:133080a8630d3d303945a5c5eeec183bf020872c9432d96b6f23dd2581188f0b:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "81f71561242097be3f51dc20e7b27d32a8843d3ff7155b04a3b123ade8583369",
+        "url": "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:a191841e6e5ff2762d71036c9702c743a2a38674213ad190b0be09507cd15929:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "e325dc9a67e03e4882b977423d07c1f8c8579528d8b662dc4f76887fa55fb899",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/cda",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:e6666f4d448c5011268a0926830289737fc6efdc84842247bd7d2caf72983804:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "11caedad0b72aa0c28fbaf60a5e83e7a76bc76dcf703def3ff58184d0247a26f",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/digital-ceo",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:fcaaf698117377fd47befcdf44b4ff994ea7561ced8550def4d20295d1ed51fd:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "5421301af1b6c2165d9232d6d2260d311781b6dae76c49b8ca34cd4c9b411b33",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/digital-courses",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:2d863e1257b411649eaeba48a05f9140f912eabef3db02fd84a95ef1303f11e7:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "62fc88ea9aa6d233eeb10e2f6b63dfdb41169056298cd61747922a81ccf36e42",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/digitaljumpstart",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:16c0fc46f870f706fd78a2838383f6d048c584e8f4e3392fe8c5a38a5849c7c6:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "16b37ca11395ca5537eafd22cdccd8f5d51cc7ef0c4233cee797b6a8c9dca559",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/encouraging-people-to-know-and-utilize-digital",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:1bcbf451e272a802fad0c7bdb59b9cc758ff8113753decedadafbb639192e12c:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "d4fddc7b8f3bef03b7146095d07822b89b369b2575c5cd8db8d969497ca7a901",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/promotion-tools",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:73444aa787ea7178ee4cd9be943370020b7365675ab8cbfd5fb7c8e8858bfa92:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "d53e08092a252fdc791c50b21ae34677a6649876c60ba5037c603bac6e13b7ce",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/studying-code-outside-the-classroom",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:c770b8ddf699b7f4e2c052026a067f92c88c0f19edb51852c4547c90c096019b:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "0701e80de38c0f10787a4903bbd34772bfd050f24eedcdb38fd86b72b3367ec4",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/success-case",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:a1de69b4379f545095da3625734ddec71dde115bf7326bf3cc034751883207b0:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "97edd3e5027e1eb93d49bac4d546922de07cce651e5801500cce99480a65a89c",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund/young-digital-ceo",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:a724256adc81f76e193d88b317e47ad140426b86d5f371da662dd114be16ee1b:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "1d79186a08c49d399ecb58d5106848a07bbb946fb7730b7773f2bda7786a0119",
+        "url": "https://depa.or.th/th/digitalservice/digital-manpower-fund",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:654241af1ec69118e0f1e3685965b038252208b59ce20b8d97a16724deb99524:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "80a5dc35ade2e2d681dc787eb5384093e94c9bfb7041e4322247f312159f915c",
+        "url": "https://depa.or.th/th/digitalservice/digital-r&d-and-innovation/promotion-tools",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:e49679dac9f189820875fecd31d1d3608a72c74716aa74e2fda7262d77437fe9:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "03da1ed9ded1a60d5f8bd7ac0c4ad081f400fef1e9202e59593ad5f291363b7f",
+        "url": "https://depa.or.th/th/digitalservice/digital-r&d-and-innovation",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:cdd65801ee9892e254e37cabb4e3ea101cbb0903586324dc79f654f47197a9f0:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "8bc65eeb8633d4849df216637d18cccec67d82b7fe814bc21dfc644178e00393",
+        "url": "https://depa.or.th/th/digitalservice/digital-standardization-voucher/goals-and-areas",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:ea1aa6d355711b3da3b61b25f6c4a749ffb229f9b5367c8aa509dee1345d3190:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "6cbe26d71bc29090762cbafa53d8d76432ec7cf880072712c6d62b1ab2cdd6d4",
+        "url": "https://depa.or.th/th/digitalservice/digital-standardization-voucher/promotion-tools",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:89c93963ed390439adfa7f65190d057d2d226e9a34bcad9b6970eceabacd99ef:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "499ddb79ce93f403837fa1465852d2c736bdce0ac96fba3820ab7b07ca1fbeb3",
+        "url": "https://depa.or.th/th/digitalservice/digital-standardization-voucher/success-case",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:f75f74fe5cf7f2a5fbddb1c2f08ee089985e6016b6b994ec98fafc0645d5bccd:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "35b7f551413d16b9e64b10d20bcf0f45a468c56b587e04e43200f3d35e43a7e0",
+        "url": "https://depa.or.th/th/digitalservice/digital-startup-fund/technology-market-and-digital-enterprise-innovation-started",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:43b1f646d57813d00d6b1e34f8417aea180554f94f37a9007a405669dc7cff4c:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "f129225c1377ed2163da69145293a936f20ed734402a54f3850d34d5443c3c93",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-agricultures-fund/promotion-tools",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:5edf01cbcb6b7134cff95487f8bcb36cd4a95a76dddd0927f82e4e178dc9c838:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "3922fa7d438289edd19f21d9353467e525fe9e2c4299ad88732609bed43973f0",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-agricultures-fund/success-case",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:df1969ae5e0652acba8136aacc803bf77e9be3216c28675323463da13b0b9ce0:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "ae74c7e3991c5f8c219eaaaa624fba3b0d15e260b12c9d0d44e6c08873a5e660",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-agricultures-fund",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:a8f5d8af23338dee083e4f4356a4d4e013b039dc7de44161869b17c326a30171:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "ab97a662bf48259242500a93c42223e035bfc30e0e2413c36683c4a6b1c56bc3",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community/goals-and-areas",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:939c45821f2b399fd9087081eda5ad8c0cfe3991ac1713a6145dc5f9c11e4e36:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "f4570a1d97187db50bf3b31847cc44695bc4c36a5ecb9af23e172fc4bdec9017",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community/one-tambon-one-digital-3rd",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:6ce8a806f3042e4043c1907f0edb504811f9ef067e6de43c18c9cd2ebf360491:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "9ca2f2440e2b78f7900c66fc9cc95c9c4a4304fee948a977f3ae2e71d14d28f6",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community/one-tambon-one-digital",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:bd80fb04fad209f50500b6db536207675814762cf1983f97e2048775a9e82229:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "0cc45cc2b63e9206e51945462f7e87b4c078862d7a068aaf4195089d959f203f",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community/promotion-tools",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:16c4e1656ccf7877173f8977d1efe0decfe376093bb3d9ff5dfe4f998a32a5a9:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "f84ea3b693351319db674b19db5579d54e9ec52d0bcb779c7edd9dae45d52317",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community/success-case",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:3e8549da29466b8f04529021e4b2419ce62ac5b3a03ba334466885ba21e477af:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "81929bb8083e5714f78a3b2a3a31c838f768d326c79de0ecf93b3d6b2e591816",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-Fund-for-community",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:6cdd7d30a23a07b13a1ffd4c8569e6ec5bc220979c0e50ac2d40ddb314ef6747:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "5ed7899590efd48ceba94f9ea40a198c21f3e3976f75cf12cca30d20234dd85a",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-fund/goals-and-areas",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:16a8a7cb0c0c940e19eb0cb2aedee12251013bbe578091fc00363822eda231c9:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "8ff78e41f888847bec7173648e5a22a22626f6016b0c3dd6f5516f08648b3714",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-fund/promotion-tools",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:fc49a651245995ed7a868e75a4de9bd3300fdf1b9c5f5b87bbd5591c25a672e4:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "c6eafb863ac65a11f45de9f1679b2cd9832ce64cec2974d25ef75b5935b331d7",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-fund/success-case",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:040400e791b82cc2c5ce53e7bc6d2f540be3643156d11034dc926e538dc1370f:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "233845cbc19ce49bf87957990e71c842b5459573a54593a5961277a830270788",
+        "url": "https://depa.or.th/th/digitalservice/digital-transformation-fund",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:175f432a850930cbd8c5a459ec289621ad97d96c102c45048f4abcd1d81d4d42:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "e1b28e64ac1c2a476949a12a7c7f04d0e3a42cbf7f417bf029da32bc866595c3",
+        "url": "https://depa.or.th/th/digitalservice/our-service",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:7642b2a2b4f6583946bfb5f0c82c8d48415724209411f8ae5ef9b511ca5a865b:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "a632b00ac231723db9d626d63fe02fc0d6a187a93636de2bdb991613d171560a",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/criteria%20and%20benefit",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:70c709141da8fec9ff2b89f19732eddf1a96bd2feff7fe49063306fc25b4cd9c:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "9b854e19b607065c51f5c4bee265420bd3009e73a2d4fb958fdc47d756f655e6",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/goals-and-areas",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:c6bd9df8a0167058502f7ef2dbd7f19651db31ff0905a49ddd278891a527eb20:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "78102e451834e017506251056e14b397a2dcbe9c066805c89760a55e0afbd367",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/promotion-tools",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:1caae624edec36e6c00017c47e5ef1e8d9729e559009b8ed0a1527f13a56c6f6:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "3698bf168033a6c158b39aab35bf64e46a9306aa244da025bb729f1e7c7e7237",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/promotion%20criteria",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:865a1d101df37e019623108bc270fff11dd54e61956904ed7919c7397bed51c7:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "af67347e8ac6d3e2802a6fd1be3103f71b01bf9df31b97d3747369f624d72737",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/smart%20city%20manaul",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:6ca9bfeda0fb5b60b6fcdb2d419ae336cb0f8ae552924be39a8d7dbf430cf6b9:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "33d6c049598c63560b9d9c46a09fbf1cb9719f057312e7a126d8e6823d93182a",
+        "url": "https://depa.or.th/th/digitalservice/smartcity/thailand%20smart%20city%20unit",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:7fc88fbb180a85b18e7306efb29e2a63c67fcedec6de78100686986f33903209:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "efc284d0a83b3d92173bc4dc92ca77fbf785f0d7dbaab3940835ddff21bda080",
+        "url": "https://depa.or.th/th/digitalservice/smartcity",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:143debe8839a6df1c2f3459ea286c664ef2a378a1a6e27ffe4b8714a567d29c3:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "d1f00f77938f2379b87693d488d53480eed6bbef2cbd2d7cdcfda0950b281f19",
+        "url": "https://depa.or.th/th/e-service",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:63caef03a689a5a48226cb2c7716750a6d78b7f1d7305391fc746fd5fb1dd67a:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "2ea90db3f910a468767562b187e20bcf42fdea89524961d3ad5bad2c3f14601c",
+        "url": "https://depa.or.th/th/floormap",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:91ffed2e75a58a1bccc22942b7a1ac6e30ef0e062c53d9f33075e16d1d2c4262:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "f79b82a1fc3ec3d28d0ff2e26766bcd6db5f297deddb6673c6d2a824409aa34b",
+        "url": "https://depa.or.th/th/game-showcase/all",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:b43b79ed0a3d30dad5da8e2ce994d366bbd528518934f7968c0051aa856a5b8b:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "aef868c8f99b2b2ab2f3e61676c394a7d8d53ab1cdca5d2151b20be54d87dcd2",
+        "url": "https://depa.or.th/th/get-in-touch",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:10a880afcaf333533b2c0105e8a11c5ac34bdf5ca2383b909608276da4a1b776:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "a46a745cc2f209fb94338207b4ed0fba1a06808ee4c0462dc5b3fbd6e6daf833",
+        "url": "https://depa.or.th/th/home",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:e4991fa658255f5d858eea2e68c0e373bafadf7bd3eb5ff3c33ab5e5a742defd:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "ec10218eae2f6c112a13a814adf2f4f64fd66014d4c01e211fccefa288bf0bfe",
+        "url": "https://depa.or.th/th/ita",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:897b3c5cfe7961044b687102652cc3954fa3ae09b09234c9e1addc6590751ee6:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "83bbce0e178c7e45ee38ec5e95c64e2480c23ea63e1cb2bb586b145f11b66f7a",
+        "url": "https://depa.or.th/th/longevity",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:33244af1695dcd074ea36f104dea75ec88ac19e8b473b8311b56377a95072adb:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "bc8e4b2ee9046f4be757debf6e2f64443efe190dd064dc59501c799a24346f81",
+        "url": "https://depa.or.th/th/management-team",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:83ab9c2733a3a74f3fbbf8e722af38c563a950f82500ec10097f5c5c6314b189:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "087e4232aeaebf88a37e513bab26c178da21fe63f6852406ae2786135dd47673",
+        "url": "https://depa.or.th/th/manual-services-contact",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:2ba79dbddddec6327748a3b77260de26cba997ce9df3b269ffc189d68aa174aa:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "c5fa3be29bee8daa2ec6bbeaed70402e449458012051c43a5db705a6219ff6af",
+        "url": "https://depa.or.th/th/manual-services",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:ca771873cc1609fea4327df25aa1908275a390417a2bd364feecd8675ea88d62:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "0eef6b6f742b5d855ca30b236911f68dc9554e2d1a89d4f6b45c487c89a19d4d",
+        "url": "https://depa.or.th/th/organisation",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:2d9e259c8959ec038090c8d9ece5a241d8d9071bc98d2df12cdbd4d274103896:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "68d5787c3d0c847c71095d15a9261452575d1d42d379a47770fe71a9db3ca41d",
+        "url": "https://depa.or.th/th/platform-service-statistics",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:20442190a8265fb2d16bd8847b996c66063e9ab2a1851e268f120d20615b0b1a:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "5a2bca9305b7bd0e19aeb3bc129bee8389b13d2bc3c885d3f41a0e45afa3468d",
+        "url": "https://depa.or.th/th/PM-award",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:b4e86780f2a2ca3ec8175d5216b9ed29e4cd335635f70225f86b5b90bf65e567:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "c79128ad744def6ce3607681e4b69a542c373f0a45a96c790fa6df45f8d9be1c",
+        "url": "https://depa.or.th/th/privacy-policy/governance",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:1adf5d7aca07e9ea61168ba69e494801205487cf74e549ae2bbc9c1e23c58245:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "4f7a0c483810742641767e8fbda181e74fda78414e5d2555308f731c0a8ee083",
+        "url": "https://depa.or.th/th/register-d-lawfirm/d-lawfirmregis",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:6de04dde0ae3da17f5c7ef5071a68cb442fc611de85504656e02b3aa4d205932:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "0c9d8062ac4a8984ffe21f51bc3c88ff8d2ff3f8808f62dfeba33d6843cdab4d",
+        "url": "https://depa.or.th/th/registration-digital-course",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:1ea849917c02aa39d8db21e393a019edbe73706c8fdb89b2bd6efd654d2af588:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "1509fdb49a9811a979b1489b0541121afbff137011e677f3e992211c018e5d89",
+        "url": "https://depa.or.th/th/relevant-laws",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:baa4c7a23c4016842d48cf6e02b22e0291392c6a32eea59c4452969dc7edb4f5:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "6e135d3cddc732f177e32134c039f200812036440ab5f83588a38740d363de67",
+        "url": "https://depa.or.th/th/service/service",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:5073c19d022e22100014de94cb6120f52823f9913dbcc5cb87bd20877454913b:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "0a72c0a7b52d14d2087a6024e71a07a6be6e5fd84240bed2eaf67fb06bc551dc",
+        "url": "https://depa.or.th/th/servicearea/servicearea",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:cc5d9bfd60f8386aee7569f2370ce95181d2e2bd82723efebe134942fd91ab21:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "76b9f0d88d030bd947d50afa3cafb44d734c29e107984f1cb49cc79add8457af",
+        "url": "https://depa.or.th/th/site-map",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:d11fe72e7f09c8bcf9ae54e4ff36a3513df4a49e688c1ff643514f36b29cf161:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "329e7fb524fc782bf7ed5a5c6f1248b3cae46382ffc76c9c516489f50802f813",
+        "url": "https://depa.or.th/th/smart-city-plan/smart-city-office",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:d71de544995d8cf10579e085fef8a8e9743c10cd20d587ff2203acd1695222a9:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "e799df5cd18d59fed6fb7b007bf475c7e1000a28fba4a98d662741b0920aeafb",
+        "url": "https://depa.or.th/th/startup-institute",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:7aea30ecaa600c2454efb95159856714b0c2b1528b69a0406da1355188a763f8:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "5b4168b852d4dd136f6a57e4f7c2a03bf6a450453f2a5db15ec775d294a2f6d6",
+        "url": "https://depa.or.th/th/strategy-plan/depa-strategy-plan",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:960e1e88ea63bd2c9a19133d01232d242737ac0c14c97dda2caf0caef13ea3c2:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "71832f830c05bae3c3c95804d064e66c467516d2eebacaf8ab6c9aa44641b801",
+        "url": "https://depa.or.th/th/thailand-digital-valley",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:9ba05a55cba51bf6363965faeca2478ffaeefd862765733111245692d63513ca:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "01e8c0cf1987e3c2b7557ddf57654ef0aae01c9df79b25011bfbd52e2968c774",
+        "url": "https://depa.or.th/th/thailanddigitalcatalog",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:5b0209011c45fee0c4d576a6ad980d2727169f31963880a87d9d95134be791b8:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      }
+    ]
+  },
+  "attribution": []
+}

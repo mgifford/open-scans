@@ -1,7 +1,95 @@
 {
-  "error": "Insufficient history",
-  "message": "At least 2 scans are required for trend analysis",
+  "scansAnalysed": 2,
+  "diffs": [
+    {
+      "from": {
+        "scannedAt": "2026-12-01T00:53:45.507Z",
+        "totals": {
+          "alfa": 0,
+          "axe": 722,
+          "equalAccess": 1224,
+          "qualweb": 0,
+          "accesslint": 0,
+          "combined": 1946,
+          "scannedAt": "2026-12-01T00:53:45.507Z",
+          "scannedCount": 100
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-16T22:02:38.604Z",
+        "totals": {
+          "alfa": 803,
+          "axe": 745,
+          "equalAccess": 0,
+          "qualweb": 0,
+          "accesslint": 0,
+          "combined": 1548,
+          "scannedAt": "2026-12-16T22:02:38.604Z",
+          "scannedCount": 100
+        }
+      },
+      "change": -398,
+      "trend": "improving",
+      "perScanner": {
+        "alfa": 803,
+        "axe": 23,
+        "equalAccess": -1224,
+        "qualweb": 0,
+        "accesslint": 0
+      }
+    }
+  ],
+  "latestDiff": {
+    "from": {
+      "scannedAt": "2026-12-01T00:53:45.507Z",
+      "totals": {
+        "alfa": 0,
+        "axe": 722,
+        "equalAccess": 1224,
+        "qualweb": 0,
+        "accesslint": 0,
+        "combined": 1946,
+        "scannedAt": "2026-12-01T00:53:45.507Z",
+        "scannedCount": 100
+      }
+    },
+    "to": {
+      "scannedAt": "2026-12-16T22:02:38.604Z",
+      "totals": {
+        "alfa": 803,
+        "axe": 745,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": 0,
+        "combined": 1548,
+        "scannedAt": "2026-12-16T22:02:38.604Z",
+        "scannedCount": 100
+      }
+    },
+    "change": -398,
+    "trend": "improving",
+    "perScanner": {
+      "alfa": 803,
+      "axe": 23,
+      "equalAccess": -1224,
+      "qualweb": 0,
+      "accesslint": 0
+    }
+  },
+  "overallTrend": "improving",
+  "improvingCount": 1,
+  "worseningCount": 0,
   "latestTotals": {
+    "alfa": 803,
+    "axe": 745,
+    "equalAccess": 0,
+    "qualweb": 0,
+    "accesslint": 0,
+    "combined": 1548,
+    "scannedAt": "2026-12-16T22:02:38.604Z",
+    "scannedCount": 100
+  },
+  "baselineTotals": {
     "alfa": 0,
     "axe": 722,
     "equalAccess": 1224,
@@ -13,8 +101,104 @@
   },
   "latestSystemicPatterns": [
     {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r61",
+      "pageCount": 98,
+      "pages": [
+        "https://depa.or.th/th/home",
+        "https://depa.or.th/th/digitalservice/digital-fund/support-and-areas",
+        "https://depa.or.th/th/annualreport-and-docs",
+        "https://depa.or.th/th/e-service",
+        "https://depa.or.th/th/manual-services",
+        "https://depa.or.th/th/manual-services-contact",
+        "https://depa.or.th/th/platform-service-statistics",
+        "https://depa.or.th/th/digitalservice/digital-fund",
+        "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher",
+        "https://depa.or.th/th/digitalservice/digital-manpower-fund"
+      ]
+    },
+    {
       "ruleId": "axe:page-has-heading-one",
       "pageCount": 98,
+      "pages": [
+        "https://depa.or.th/th/home",
+        "https://depa.or.th/th/digitalservice/digital-fund/support-and-areas",
+        "https://depa.or.th/th/annualreport-and-docs",
+        "https://depa.or.th/th/e-service",
+        "https://depa.or.th/th/manual-services",
+        "https://depa.or.th/th/manual-services-contact",
+        "https://depa.or.th/th/platform-service-statistics",
+        "https://depa.or.th/th/digitalservice/digital-fund",
+        "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher",
+        "https://depa.or.th/th/digitalservice/digital-manpower-fund"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r1",
+      "pageCount": 97,
+      "pages": [
+        "https://depa.or.th/th/home",
+        "https://depa.or.th/th/digitalservice/digital-fund/support-and-areas",
+        "https://depa.or.th/th/annualreport-and-docs",
+        "https://depa.or.th/th/e-service",
+        "https://depa.or.th/th/manual-services",
+        "https://depa.or.th/th/manual-services-contact",
+        "https://depa.or.th/th/platform-service-statistics",
+        "https://depa.or.th/th/digitalservice/digital-fund",
+        "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher",
+        "https://depa.or.th/th/digitalservice/digital-manpower-fund"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+      "pageCount": 97,
+      "pages": [
+        "https://depa.or.th/th/home",
+        "https://depa.or.th/th/digitalservice/digital-fund/support-and-areas",
+        "https://depa.or.th/th/annualreport-and-docs",
+        "https://depa.or.th/th/e-service",
+        "https://depa.or.th/th/manual-services",
+        "https://depa.or.th/th/manual-services-contact",
+        "https://depa.or.th/th/platform-service-statistics",
+        "https://depa.or.th/th/digitalservice/digital-fund",
+        "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher",
+        "https://depa.or.th/th/digitalservice/digital-manpower-fund"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r4",
+      "pageCount": 97,
+      "pages": [
+        "https://depa.or.th/th/home",
+        "https://depa.or.th/th/digitalservice/digital-fund/support-and-areas",
+        "https://depa.or.th/th/annualreport-and-docs",
+        "https://depa.or.th/th/e-service",
+        "https://depa.or.th/th/manual-services",
+        "https://depa.or.th/th/manual-services-contact",
+        "https://depa.or.th/th/platform-service-statistics",
+        "https://depa.or.th/th/digitalservice/digital-fund",
+        "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher",
+        "https://depa.or.th/th/digitalservice/digital-manpower-fund"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r73",
+      "pageCount": 97,
+      "pages": [
+        "https://depa.or.th/th/home",
+        "https://depa.or.th/th/digitalservice/digital-fund/support-and-areas",
+        "https://depa.or.th/th/annualreport-and-docs",
+        "https://depa.or.th/th/e-service",
+        "https://depa.or.th/th/manual-services",
+        "https://depa.or.th/th/manual-services-contact",
+        "https://depa.or.th/th/platform-service-statistics",
+        "https://depa.or.th/th/digitalservice/digital-fund",
+        "https://depa.or.th/th/digitalservice/digital-intellectual-property-voucher",
+        "https://depa.or.th/th/digitalservice/digital-manpower-fund"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r87",
+      "pageCount": 97,
       "pages": [
         "https://depa.or.th/th/home",
         "https://depa.or.th/th/digitalservice/digital-fund/support-and-areas",
