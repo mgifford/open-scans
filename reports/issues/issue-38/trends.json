@@ -3,43 +3,6 @@
   "diffs": [
     {
       "from": {
-        "scannedAt": "2026-12-12T07:32:08.846Z",
-        "totals": {
-          "alfa": 0,
-          "axe": 388,
-          "equalAccess": 2574,
-          "qualweb": 0,
-          "accesslint": 0,
-          "combined": 2962,
-          "scannedAt": "2026-12-12T07:32:08.846Z",
-          "scannedCount": 70
-        }
-      },
-      "to": {
-        "scannedAt": "2026-12-12T19:54:16.569Z",
-        "totals": {
-          "alfa": 0,
-          "axe": 388,
-          "equalAccess": 2838,
-          "qualweb": 0,
-          "accesslint": 0,
-          "combined": 3226,
-          "scannedAt": "2026-12-12T19:54:16.569Z",
-          "scannedCount": 70
-        }
-      },
-      "change": 264,
-      "trend": "worsening",
-      "perScanner": {
-        "alfa": 0,
-        "axe": 0,
-        "equalAccess": 264,
-        "qualweb": 0,
-        "accesslint": 0
-      }
-    },
-    {
-      "from": {
         "scannedAt": "2026-12-12T19:54:16.569Z",
         "totals": {
           "alfa": 0,
@@ -148,23 +111,47 @@
         "qualweb": 0,
         "accesslint": 1
       }
+    },
+    {
+      "from": {
+        "scannedAt": "2026-12-15T14:12:53.485Z",
+        "totals": {
+          "alfa": 0,
+          "axe": 382,
+          "equalAccess": 0,
+          "qualweb": 0,
+          "accesslint": 8931,
+          "combined": 9313,
+          "scannedAt": "2026-12-15T14:12:53.485Z",
+          "scannedCount": 70
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-16T07:12:29.923Z",
+        "totals": {
+          "alfa": 0,
+          "axe": 380,
+          "equalAccess": 0,
+          "qualweb": 0,
+          "accesslint": 8930,
+          "combined": 9310,
+          "scannedAt": "2026-12-16T07:12:29.923Z",
+          "scannedCount": 70
+        }
+      },
+      "change": -3,
+      "trend": "improving",
+      "perScanner": {
+        "alfa": 0,
+        "axe": -2,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": -1
+      }
     }
   ],
   "latestDiff": {
     "from": {
-      "scannedAt": "2026-12-14T18:18:21.097Z",
-      "totals": {
-        "alfa": 0,
-        "axe": 384,
-        "equalAccess": 0,
-        "qualweb": 0,
-        "accesslint": 8930,
-        "combined": 9314,
-        "scannedAt": "2026-12-14T18:18:21.097Z",
-        "scannedCount": 70
-      }
-    },
-    "to": {
       "scannedAt": "2026-12-15T14:12:53.485Z",
       "totals": {
         "alfa": 0,
@@ -177,43 +164,56 @@
         "scannedCount": 70
       }
     },
-    "change": -1,
+    "to": {
+      "scannedAt": "2026-12-16T07:12:29.923Z",
+      "totals": {
+        "alfa": 0,
+        "axe": 380,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": 8930,
+        "combined": 9310,
+        "scannedAt": "2026-12-16T07:12:29.923Z",
+        "scannedCount": 70
+      }
+    },
+    "change": -3,
     "trend": "improving",
     "perScanner": {
       "alfa": 0,
       "axe": -2,
       "equalAccess": 0,
       "qualweb": 0,
-      "accesslint": 1
+      "accesslint": -1
     }
   },
   "overallTrend": "improving",
-  "improvingCount": 2,
-  "worseningCount": 2,
+  "improvingCount": 3,
+  "worseningCount": 1,
   "latestTotals": {
     "alfa": 0,
-    "axe": 382,
+    "axe": 380,
     "equalAccess": 0,
     "qualweb": 0,
-    "accesslint": 8931,
-    "combined": 9313,
-    "scannedAt": "2026-12-15T14:12:53.485Z",
+    "accesslint": 8930,
+    "combined": 9310,
+    "scannedAt": "2026-12-16T07:12:29.923Z",
     "scannedCount": 70
   },
   "baselineTotals": {
     "alfa": 0,
     "axe": 388,
-    "equalAccess": 2574,
+    "equalAccess": 2838,
     "qualweb": 0,
     "accesslint": 0,
-    "combined": 2962,
-    "scannedAt": "2026-12-12T07:32:08.846Z",
+    "combined": 3226,
+    "scannedAt": "2026-12-12T19:54:16.569Z",
     "scannedCount": 70
   },
   "latestSystemicPatterns": [
     {
       "ruleId": "axe:region",
-      "pageCount": 48,
+      "pageCount": 47,
       "pages": [
         "https://www.luton.gov.uk/",
         "https://www.staffordshire.gov.uk/",
@@ -261,12 +261,11 @@
     },
     {
       "ruleId": "axe:landmark-one-main",
-      "pageCount": 9,
+      "pageCount": 8,
       "pages": [
         "https://www.woking.gov.uk/",
         "https://www.northtyneside.gov.uk/",
         "https://www.royalgreenwich.gov.uk/",
-        "https://www.eastcambs.gov.uk/",
         "https://southhams.gov.uk/",
         "https://westdevon.gov.uk/",
         "https://www.lbbd.gov.uk/",
@@ -275,13 +274,25 @@
       ]
     },
     {
-      "ruleId": "axe:html-has-lang",
+      "ruleId": "axe:page-has-heading-one",
       "pageCount": 7,
+      "pages": [
+        "https://www.galwaycity.ie/",
+        "https://eastcambs.gov.uk/",
+        "https://www.tamworth.gov.uk/",
+        "https://www.lbhf.gov.uk/",
+        "https://www.hart.gov.uk/",
+        "https://www.southkesteven.gov.uk/",
+        "https://www.brighton-hove.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "axe:html-has-lang",
+      "pageCount": 6,
       "pages": [
         "https://www.woking.gov.uk/",
         "https://www.northtyneside.gov.uk/",
         "https://www.royalgreenwich.gov.uk/",
-        "https://www.eastcambs.gov.uk/",
         "https://www.lbbd.gov.uk/",
         "https://www.redcar-cleveland.gov.uk/",
         "https://www.brighton-hove.gov.uk/"
@@ -297,18 +308,6 @@
         "https://www.wokingham.gov.uk/",
         "https://www.knowsley.gov.uk/",
         "https://www.croydon.gov.uk/"
-      ]
-    },
-    {
-      "ruleId": "axe:page-has-heading-one",
-      "pageCount": 6,
-      "pages": [
-        "https://www.galwaycity.ie/",
-        "https://www.tamworth.gov.uk/",
-        "https://www.lbhf.gov.uk/",
-        "https://www.hart.gov.uk/",
-        "https://www.southkesteven.gov.uk/",
-        "https://www.brighton-hove.gov.uk/"
       ]
     },
     {
