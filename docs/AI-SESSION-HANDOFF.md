@@ -1,6 +1,6 @@
 # AI session handoff and learnings
 
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-16
 **Current checkpoint:** `8d1d023a` on `main` — reporting consolidation
 (#507–#514). The scan workflow also commits checkpoint artifacts to `main`, so
 this names the last handoff-relevant merge, not necessarily the current head.
@@ -29,6 +29,39 @@ This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests. Process lessons from this workstream are in
 [LESSONS-LEARNED-2026-12-11.md](LESSONS-LEARNED-2026-12-11.md).
+
+---
+
+## 2026-12-16 Pages deployment and missing scan comments
+
+- **Pages build storm:** the legacy branch-based Pages build (`build_type:
+  legacy`, source `main`) ran on every push to `main`, including per-minute
+  audit checkpoint commits. Switched the repository Pages source to GitHub
+  Actions (`build_type: workflow`) via the API; only the path-filtered
+  `Deploy Reports to GitHub Pages` workflow deploys now.
+- **Workflow fix (PR [#518](https://github.com/mgifford/open-scans/pull/518),
+  branch `fix/pages-action-deploy`):** the scheduler chains on
+  `Deploy Reports to GitHub Pages` instead of `pages build and deployment`; the
+  deploy path filter covers `scan-context.js`, `site-preferences.js`,
+  `social-preview.svg` and `act-lab/**`; tests and
+  `docs/SCHEDULING-ARCHITECTURE.md` are updated. Not merged.
+- **Missing Monday/Tuesday comments:** #493, #494 and #495 (plus #496 and the
+  Dec 14 #38 audit) did scan and publish reports (HTTP 200), but the comment
+  step failed with the `Identifier 'path' has already been declared` error
+  fixed by merged PR #517. Backfilled marker comments for #38, #493, #494, #495
+  and #496 from the persisted manifests and report summaries. #38's Dec 14
+  audit remains incomplete at 63/70 URL evaluations with recovery exhausted;
+  its next occurrence is 2026-12-21.
+- **Verified:** `npm run lint` pass; `node --test
+  tests/unit/workflow-artifacts.test.mjs tests/unit/pages-payload.test.mjs`
+  15 pass / 0 fail; `gh api repos/mgifford/open-scans/pages` shows
+  `build_type: workflow`; report URLs return 200.
+- **Unverified / gaps:** no report commit has triggered the Actions-only
+  deployment since the setting change; no scheduled audit has run the comment
+  step since #517 merged.
+- **Next safe step:** review and merge PR #518 (do not auto-merge), then watch
+  the next report commit (only `Deploy Reports to GitHub Pages` should deploy,
+  with no `pages-build-deployment`) and the next scheduled audit comment.
 
 ---
 

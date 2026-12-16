@@ -107,7 +107,8 @@ test("timed issue edits reach the dispatcher and Node 26 is the CI runtime", () 
   const workflow = readFileSync(new URL("../../.github/workflows/scheduled-scan-queue.yml", import.meta.url), "utf8");
   assert.match(workflow, /issues:\n\s+types: \[opened, edited, reopened\]/, "editing a timed issue must dispatch");
   assert.match(workflow, /chore\(scheduler\): plan audits for run .*\[skip ci\]/);
-  assert.match(workflow, /workflow_run:\n\s+workflows: \["pages build and deployment"\]/, "a published report must chain the next dispatch");
+  assert.match(workflow, /workflow_run:\n\s+workflows: \["Deploy Reports to GitHub Pages"\]/, "a published report must chain the next dispatch through the path-filtered Pages workflow");
+  assert.doesNotMatch(workflow, /workflows: \["pages build and deployment"\]/, "the branch-based Pages build runs on every checkpoint push and must not be the trigger");
   assert.match(workflow, /github\.event\.workflow_run\.conclusion == 'success'/);
   assert.match(workflow, /node-version: 26/);
   assert.doesNotMatch(workflow, /node-version: (20|24)/);

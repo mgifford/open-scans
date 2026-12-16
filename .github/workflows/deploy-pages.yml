@@ -1,8 +1,15 @@
 name: Deploy Reports to GitHub Pages
 
-# NOTE: scan-github-pages.yml uses a workflow_run trigger referencing this workflow
-# by name ("Deploy Reports to GitHub Pages"). If this name is changed, update the
-# workflow_run trigger in scan-github-pages.yml to match.
+# NOTE: scan-github-pages.yml and scheduled-scan-queue.yml use workflow_run
+# triggers referencing this workflow by name ("Deploy Reports to GitHub Pages").
+# If this name is changed, update both triggers to match.
+#
+# Repository Pages settings must use "Source: GitHub Actions" (API build_type
+# `workflow`), not "Deploy from a branch". The branch-based legacy Pages build
+# ignores this path filter and runs on every push to main, including the
+# per-minute audit checkpoint commits under audit-state/. With GitHub Actions as
+# the source, only this workflow deploys, and only when a report or site file
+# changes.
 
 on:
   push:
@@ -12,11 +19,14 @@ on:
       - 'reports/**'
       - 'index.html'
       - 'methodology.html'
-      - 'act-lab/index.html'
+      - 'act-lab/**'
       - 'reports.html'
       - 'trends.html'
       - 'stats.json'
       - 'submit.js'
+      - 'scan-context.js'
+      - 'site-preferences.js'
+      - 'social-preview.svg'
       - 'brand/**'
   workflow_dispatch:
 
