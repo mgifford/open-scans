@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "auditId": "manual-493-2026-12-16T18:02:47.153Z",
+  "issueNumber": 493,
+  "issueTitle": "MONDAY: ALL Complete audit - W3C Before and After Demonstration",
+  "issueUrl": "https://github.com/mgifford/open-scans/issues/493",
+  "trigger": "manual",
+  "scheduledFor": "2026-12-16T18:02:47.153Z",
+  "scheduledForLocalDate": "2026-12-16",
+  "timeZone": "America/Toronto",
+  "deadlineAt": "2026-12-17T18:02:47.153Z",
+  "createdAt": "2026-12-16T18:02:47.153Z",
+  "status": "running",
+  "recovered": false,
+  "recoveredAt": null,
+  "scope": {
+    "seedUrl": "https://www.w3.org/WAI/demos/bad/Overview.html",
+    "allowedOrigins": [
+      "https://www.w3.org"
+    ],
+    "allowedPathPrefixes": [
+      "/WAI/demos/bad/"
+    ]
+  },
+  "configuration": {
+    "engines": [
+      "all"
+    ],
+    "browser": "chromium",
+    "resolvedBrowser": "chromium",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "colorScheme": "both",
+    "requestedUrls": [
+      "https://www.w3.org/WAI/demos/bad/Overview.html",
+      "https://www.w3.org/WAI/demos/bad/"
+    ],
+    "needsCrawl": false,
+    "crawlBaseUrl": null,
+    "crawlPageCount": null
+  },
+  "execution": {
+    "unit": "url-evaluation",
+    "plannedEvaluations": 0,
+    "completedEvaluations": 0,
+    "failedEvaluations": 0,
+    "pendingEvaluations": 0,
+    "reusedEvaluations": 0,
+    "attempts": 1,
+    "failures": 0,
+    "maxAttempts": 3,
+    "lastAttemptAt": "2026-12-16T18:02:47.153Z",
+    "notBefore": "2026-12-16T18:02:47.153Z",
+    "coverage": "none"
+  },
+  "publication": {
+    "status": "none",
+    "reportPath": null,
+    "publishedAt": null
+  },
+  "lease": {
+    "attemptId": "49866521465-manual-493-2026-12-16T18-02-47-153Z",
+    "workerId": "github-run-49866521465",
+    "acquiredAt": "2026-12-16T18:02:47.153Z",
+    "expiresAt": "2026-12-16T21:02:47.153Z"
+  },
+  "terminalReason": null,
+  "revision": 1,
+  "updatedAt": "2026-12-16T18:02:47.153Z",
+  "completedAt": null
+}
