@@ -112,6 +112,17 @@ A workflow can fail after successful scan/publication because of the comment,
 deploy, or handoff step. Read job steps and logs, not just the run conclusion,
 and check whether report links actually return 200.
 
+## 15. Squash merges make ahead/behind a misleading wrap-up signal
+
+`npm run wrap-up` compares `origin/main...HEAD` with `git rev-list`, so a branch
+whose PR was **squash-merged** can still report commits “ahead” of or “behind”
+`main`. A clean no-op checkpoint can then look like unfinished work.
+
+Check PR merge state (`gh pr view` / `gh pr list --head <branch>`) before
+treating ahead/behind as unfinished work. The wrap-up script should report the
+branch's PR state (open/merged) alongside the commit counts and say when the
+counts are not an unfinished-work signal.
+
 ## Evidence
 
 - Merged reporting/operational PRs: #507–#515, #517–#519.
