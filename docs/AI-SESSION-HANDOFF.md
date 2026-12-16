@@ -32,6 +32,35 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
+## 2026-12-16 Pages deployment follow-up
+
+- **Issue:** PR #518 switched Pages to GitHub Actions, but `GITHUB_TOKEN`
+  pushes from scan workflows do not trigger push-based workflows. Report
+  commits therefore did not deploy: manual #493/#494/#495 scans succeeded and
+  posted comments, but their report URLs returned 404 until a manual deploy.
+- **Fix (PR [#519](https://github.com/mgifford/open-scans/pull/519), branch
+  `fix/pages-dispatch-bot-reports`):** the report-publishing workflows
+  (`scheduled-scan-queue`, `scan-request`, `scan-issue-queue`,
+  `act-lab-weekly`, `performance-scan`, and non-deployment-triggered
+  `scan-github-pages`) explicitly dispatch `deploy-pages.yml` after a
+  successful push and hold `actions: write`; `scan-github-pages` guards against
+  a deploy-trigger loop. Tests and `docs/SCHEDULING-ARCHITECTURE.md` updated.
+  Not merged.
+- **Verified:** manual dispatches succeeded for #493 (run 49866521465), #494
+  (49866967947) and #495 (49866556193); the bot posted marker comments on all
+  three. #494's first dispatch (49866540375) was cancelled by the job-level
+  single-pending-job concurrency behavior and succeeded on re-dispatch. Manual
+  deploy run 49908138887 succeeded under `build_type: workflow`; the #493/#494/
+  #495 report URLs now return 200. `npm run lint` pass; `node --test
+  tests/unit/workflow-artifacts.test.mjs tests/unit/pages-payload.test.mjs`
+  16 pass / 0 fail.
+- **Unverified:** the automatic dispatch from a scan workflow has not run yet.
+- **Next safe step:** merge PR #519, then run one small manual timed scan and
+  confirm the scan commit triggers exactly one `Deploy Reports to GitHub Pages`
+  run and no `pages-build-deployment` run.
+
+---
+
 ## 2026-12-16 Pages deployment and missing scan comments
 
 - **Pages build storm:** the legacy branch-based Pages build (`build_type:
