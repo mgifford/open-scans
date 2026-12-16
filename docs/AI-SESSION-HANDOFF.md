@@ -1,9 +1,10 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-16
-**Current checkpoint:** `8d1d023a` on `main` — reporting consolidation
-(#507–#514). The scan workflow also commits checkpoint artifacts to `main`, so
-this names the last handoff-relevant merge, not necessarily the current head.
+**Current checkpoint:** `73163119` on `main` — reporting consolidation and
+Pages deployment fixes (#507–#515, #517–#519). The scan workflow also commits
+checkpoint artifacts to `main`, so this names the last handoff-relevant merge,
+not necessarily the current head.
 **Previous checkpoint:** `6cd130e5` (conforming-control integration, PR #491).
 The scan workflow also commits checkpoint artifacts to `main`, so this names
 the last handoff-relevant merge, not the current head.
@@ -28,6 +29,7 @@ was verified, not the full requirement set.
 This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests. Process lessons from this workstream are in
+[LESSONS-LEARNED-2026-12-16.md](LESSONS-LEARNED-2026-12-16.md) and
 [LESSONS-LEARNED-2026-12-11.md](LESSONS-LEARNED-2026-12-11.md).
 
 ---
@@ -45,7 +47,7 @@ schemas or tests. Process lessons from this workstream are in
   `scan-github-pages`) explicitly dispatch `deploy-pages.yml` after a
   successful push and hold `actions: write`; `scan-github-pages` guards against
   a deploy-trigger loop. Tests and `docs/SCHEDULING-ARCHITECTURE.md` updated.
-  Not merged.
+  **Merged as #519.**
 - **Verified:** manual dispatches succeeded for #493 (run 49866521465), #494
   (49866967947) and #495 (49866556193); the bot posted marker comments on all
   three. #494's first dispatch (49866540375) was cancelled by the job-level
@@ -55,9 +57,9 @@ schemas or tests. Process lessons from this workstream are in
   tests/unit/workflow-artifacts.test.mjs tests/unit/pages-payload.test.mjs`
   16 pass / 0 fail.
 - **Unverified:** the automatic dispatch from a scan workflow has not run yet.
-- **Next safe step:** merge PR #519, then run one small manual timed scan and
-  confirm the scan commit triggers exactly one `Deploy Reports to GitHub Pages`
-  run and no `pages-build-deployment` run.
+- **Next safe step:** run one small manual timed scan and confirm the scan
+  commit triggers exactly one `Deploy Reports to GitHub Pages` run and no
+  `pages-build-deployment` run.
 
 ---
 
@@ -73,7 +75,7 @@ schemas or tests. Process lessons from this workstream are in
   `Deploy Reports to GitHub Pages` instead of `pages build and deployment`; the
   deploy path filter covers `scan-context.js`, `site-preferences.js`,
   `social-preview.svg` and `act-lab/**`; tests and
-  `docs/SCHEDULING-ARCHITECTURE.md` are updated. Not merged.
+  `docs/SCHEDULING-ARCHITECTURE.md` are updated. **Merged as #518.**
 - **Missing Monday/Tuesday comments:** #493, #494 and #495 (plus #496 and the
   Dec 14 #38 audit) did scan and publish reports (HTTP 200), but the comment
   step failed with the `Identifier 'path' has already been declared` error
