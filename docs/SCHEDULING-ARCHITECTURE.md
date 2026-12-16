@@ -412,8 +412,13 @@ audit-state/
   the same public findings that reports already publish.
 
 `audit-state/` is committed to the branch that triggered the run (`main` for
-the schedule). The Pages deploy workflow only runs for report and site paths,
-so state-only commits do not deploy.
+the schedule). The `Deploy Reports to GitHub Pages` workflow is path-filtered to
+report and site paths, so state-only commits do not deploy. Repository Pages
+must be configured with "Source: GitHub Actions" (API `build_type: workflow`);
+the legacy "deploy from a branch" build ignores path filters and runs on every
+push to `main`, including the per-minute checkpoint commits. The scheduler
+chains on a successful `Deploy Reports to GitHub Pages` run, not on the legacy
+`pages build and deployment` workflow.
 
 ---
 
