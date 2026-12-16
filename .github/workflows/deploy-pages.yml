@@ -10,6 +10,11 @@ name: Deploy Reports to GitHub Pages
 # per-minute audit checkpoint commits under audit-state/. With GitHub Actions as
 # the source, only this workflow deploys, and only when a report or site file
 # changes.
+#
+# Pushes made with GITHUB_TOKEN do not trigger push-based workflows, so the
+# report-publishing workflows dispatch this workflow explicitly
+# (`gh workflow run deploy-pages.yml`) with `actions: write`. workflow_dispatch
+# and repository_dispatch are the documented exceptions to that guard.
 
 on:
   push:

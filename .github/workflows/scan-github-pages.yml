@@ -27,6 +27,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write
 
 concurrency:
   group: scan-github-pages
@@ -144,6 +145,7 @@ jobs:
         run: node scanner/generate-reports-html.mjs
 
       - name: Commit and push report artifacts
+        id: commit-report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -190,7 +192,20 @@ jobs:
               echo "Failed to push after 3 attempts" >&2
               exit 1
             fi
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Request Pages deployment
+        # Do not dispatch from a deployment-triggered run: that would deploy the
+        # new self-scan report, which triggers this workflow again in a loop.
+        if: steps.commit-report.outputs.pushed == 'true' && github.event_name != 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # GITHUB_TOKEN pushes do not trigger push-based workflows; dispatch
+          # the path-filtered deploy workflow explicitly.
+          gh workflow run deploy-pages.yml --ref main
+          echo "Requested Pages deployment for main."
 
       - name: Post summary
         if: ${{ steps.save.outputs.report_dir != '' }}

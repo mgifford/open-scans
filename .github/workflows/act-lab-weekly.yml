@@ -32,6 +32,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: act-lab-weekly
@@ -153,6 +154,7 @@ jobs:
           TOTAL_SCAN_TIMEOUT_MS: "2400000"
 
       - name: Commit state and latest report
+        id: commit-act-lab
         if: steps.prepare.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
@@ -167,6 +169,17 @@ jobs:
           git commit -m "chore(act-lab): weekly comparison"
           git pull --rebase origin main
           git push origin HEAD:main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Request Pages deployment
+        if: steps.commit-act-lab.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # GITHUB_TOKEN pushes do not trigger push-based workflows; dispatch
+          # the path-filtered deploy workflow explicitly.
+          gh workflow run deploy-pages.yml --ref main
+          echo "Requested Pages deployment for main."
 
       - name: Add engine freshness to summary
         if: always()

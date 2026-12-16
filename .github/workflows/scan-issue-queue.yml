@@ -15,6 +15,7 @@ permissions:
   contents: write
   issues: write
   models: read
+  actions: write
 
 concurrency:
   group: scan-repository
@@ -387,6 +388,16 @@ jobs:
                   if (!pushSucceeded) {
                     throw new Error(`Failed to push after 3 attempts`);
                   }
+
+                  // GITHUB_TOKEN pushes do not trigger push-based workflows;
+                  // request the path-filtered Pages deployment explicitly.
+                  await github.rest.actions.createWorkflowDispatch({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    workflow_id: 'deploy-pages.yml',
+                    ref: defaultBranch
+                  });
+                  console.log('Requested Pages deployment.');
                 } else {
                   console.log(`No changes to commit for issue #${issueNumber}`);
                 }
