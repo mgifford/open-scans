@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "auditId": "issue-496-2026-12-16T05:00:00.000Z",
+  "issueNumber": 496,
+  "issueTitle": "WEDNESDAY: ALL Complete audit - Acme Widgets",
+  "issueUrl": "https://github.com/mgifford/open-scans/issues/496",
+  "trigger": "schedule",
+  "scheduledFor": "2026-12-16T05:00:00.000Z",
+  "scheduledForLocalDate": "2026-12-16",
+  "timeZone": "America/Toronto",
+  "deadlineAt": "2026-12-17T05:00:00.000Z",
+  "createdAt": "2026-12-16T06:59:47.976Z",
+  "status": "running",
+  "recovered": true,
+  "recoveredAt": "2026-12-16T06:59:47.976Z",
+  "scope": {
+    "seedUrl": "https://fyvr.net/",
+    "allowedOrigins": [
+      "https://fyvr.net"
+    ],
+    "allowedPathPrefixes": [
+      "/"
+    ]
+  },
+  "configuration": {
+    "engines": [
+      "all"
+    ],
+    "browser": "chromium",
+    "resolvedBrowser": "chromium",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "colorScheme": "both",
+    "requestedUrls": [
+      "https://fyvr.net/"
+    ],
+    "needsCrawl": true,
+    "crawlBaseUrl": "https://fyvr.net/",
+    "crawlPageCount": 50
+  },
+  "execution": {
+    "unit": "url-evaluation",
+    "plannedEvaluations": 0,
+    "completedEvaluations": 0,
+    "failedEvaluations": 0,
+    "pendingEvaluations": 0,
+    "reusedEvaluations": 0,
+    "attempts": 1,
+    "failures": 0,
+    "maxAttempts": 3,
+    "lastAttemptAt": "2026-12-16T06:59:47.976Z",
+    "notBefore": "2026-12-16T06:59:47.976Z",
+    "coverage": "none"
+  },
+  "publication": {
+    "status": "none",
+    "reportPath": null,
+    "publishedAt": null
+  },
+  "lease": {
+    "attemptId": "49739565966-issue-496-2026-12-16T05-00-00-000Z",
+    "workerId": "github-run-49739565966",
+    "acquiredAt": "2026-12-16T06:59:47.976Z",
+    "expiresAt": "2026-12-16T09:59:47.976Z"
+  },
+  "terminalReason": null,
+  "revision": 1,
+  "updatedAt": "2026-12-16T06:59:47.976Z",
+  "completedAt": null
+}
