@@ -29,6 +29,25 @@ test("the custom Pages deploy is the only deployment trigger and ignores state-o
   assert.doesNotMatch(scheduled, /pages build and deployment/, "the scheduler must not chain on the branch-based Pages build");
 });
 
+
+test("report-publishing workflows request the path-filtered Pages deployment", () => {
+  const publishing = [
+    ".github/workflows/scheduled-scan-queue.yml",
+    ".github/workflows/scan-request.yml",
+    ".github/workflows/scan-issue-queue.yml",
+    ".github/workflows/act-lab-weekly.yml",
+    ".github/workflows/performance-scan.yml",
+    ".github/workflows/scan-github-pages.yml"
+  ];
+  for (const relative of publishing) {
+    const workflow = readRepoFile(relative);
+    assert.match(workflow, /actions:\s*write/, `${relative} needs actions: write to dispatch the deploy workflow`);
+    assert.match(workflow, /(gh workflow run deploy-pages\.yml|workflow_id:\s*'deploy-pages\.yml')/, `${relative} must dispatch the deploy workflow`);
+  }
+  const selfScan = readRepoFile(".github/workflows/scan-github-pages.yml");
+  assert.match(selfScan, /github\.event_name != 'workflow_run'/, "a deployment-triggered self-scan must not dispatch another deployment");
+});
+
 test("the custom Pages deploy stages a JSON-free artifact", () => {
   const workflow = readRepoFile(".github/workflows/deploy-pages.yml");
   assert.match(workflow, /mkdir -p \.pages-site/, "deploy must create a staging directory");

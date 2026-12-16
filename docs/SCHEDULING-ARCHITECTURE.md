@@ -416,9 +416,16 @@ the schedule). The `Deploy Reports to GitHub Pages` workflow is path-filtered to
 report and site paths, so state-only commits do not deploy. Repository Pages
 must be configured with "Source: GitHub Actions" (API `build_type: workflow`);
 the legacy "deploy from a branch" build ignores path filters and runs on every
-push to `main`, including the per-minute checkpoint commits. The scheduler
-chains on a successful `Deploy Reports to GitHub Pages` run, not on the legacy
-`pages build and deployment` workflow.
+push to `main`, including the per-minute checkpoint commits.
+
+Pushes made with `GITHUB_TOKEN` do not trigger push-based workflows (a GitHub
+recursion guard), so the report-publishing workflows (`scheduled-scan-queue`,
+`scan-request`, `scan-issue-queue`, `act-lab-weekly`, `performance-scan` and
+non-deployment-triggered `scan-github-pages`) request the deployment explicitly
+with `gh workflow run deploy-pages.yml` (or the equivalent API call) and hold
+`actions: write`. `workflow_dispatch` is a documented exception to the guard.
+The scheduler chains on a successful `Deploy Reports to GitHub Pages` run, not
+on the legacy `pages build and deployment` workflow.
 
 ---
 

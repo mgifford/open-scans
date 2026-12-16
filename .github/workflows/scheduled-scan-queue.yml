@@ -148,6 +148,7 @@ jobs:
       contents: write
       issues: write
       models: read
+      actions: write
     strategy:
       # The dispatcher caps concurrency from scheduler.config.json; the matrix
       # itself is already limited to scheduler.maxJobsPerDispatch.
@@ -397,6 +398,7 @@ jobs:
             --summary=.tmp/audit-summary.json
 
       - name: Commit report and audit state
+        id: commit-report
         if: always() && steps.prepare.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
@@ -438,6 +440,23 @@ jobs:
           if [ "$PUSH_SUCCESS" = false ]; then
             echo "Failed to push the report and audit state." >&2
             exit 1
+          fi
+
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Request Pages deployment
+        if: steps.commit-report.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Pushes made with GITHUB_TOKEN do not trigger push-based workflows.
+          # workflow_dispatch is the documented exception, so request the
+          # path-filtered deploy workflow explicitly when site files changed.
+          if git show --name-only --format= HEAD | grep -qE '^(reports/|reports\.html$|trends\.html$|stats\.json$)'; then
+            gh workflow run deploy-pages.yml --ref "$TARGET_BRANCH"
+            echo "Requested Pages deployment for $TARGET_BRANCH."
+          else
+            echo "No report or site changes in the pushed commit; no deployment requested."
           fi
 
       - name: Write issue status comment
