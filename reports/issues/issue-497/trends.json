@@ -1,5 +1,5 @@
 {
-  "scansAnalysed": 2,
+  "scansAnalysed": 3,
   "diffs": [
     {
       "from": {
@@ -37,23 +37,47 @@
         "qualweb": 0,
         "accesslint": 0
       }
+    },
+    {
+      "from": {
+        "scannedAt": "2026-12-17T06:41:06.324Z",
+        "totals": {
+          "alfa": 85,
+          "axe": 18,
+          "equalAccess": 169,
+          "qualweb": 0,
+          "accesslint": 20,
+          "combined": 292,
+          "scannedAt": "2026-12-17T06:41:06.324Z",
+          "scannedCount": 3
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-17T13:15:01.839Z",
+        "totals": {
+          "alfa": 85,
+          "axe": 18,
+          "equalAccess": 169,
+          "qualweb": 0,
+          "accesslint": 20,
+          "combined": 292,
+          "scannedAt": "2026-12-17T13:15:01.839Z",
+          "scannedCount": 3
+        }
+      },
+      "change": 0,
+      "trend": "stable",
+      "perScanner": {
+        "alfa": 0,
+        "axe": 0,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": 0
+      }
     }
   ],
   "latestDiff": {
     "from": {
-      "scannedAt": "2026-12-17T06:01:10.530Z",
-      "totals": {
-        "alfa": 85,
-        "axe": 18,
-        "equalAccess": 169,
-        "qualweb": 0,
-        "accesslint": 20,
-        "combined": 292,
-        "scannedAt": "2026-12-17T06:01:10.530Z",
-        "scannedCount": 3
-      }
-    },
-    "to": {
       "scannedAt": "2026-12-17T06:41:06.324Z",
       "totals": {
         "alfa": 85,
@@ -63,6 +87,19 @@
         "accesslint": 20,
         "combined": 292,
         "scannedAt": "2026-12-17T06:41:06.324Z",
+        "scannedCount": 3
+      }
+    },
+    "to": {
+      "scannedAt": "2026-12-17T13:15:01.839Z",
+      "totals": {
+        "alfa": 85,
+        "axe": 18,
+        "equalAccess": 169,
+        "qualweb": 0,
+        "accesslint": 20,
+        "combined": 292,
+        "scannedAt": "2026-12-17T13:15:01.839Z",
         "scannedCount": 3
       }
     },
@@ -86,7 +123,7 @@
     "qualweb": 0,
     "accesslint": 20,
     "combined": 292,
-    "scannedAt": "2026-12-17T06:41:06.324Z",
+    "scannedAt": "2026-12-17T13:15:01.839Z",
     "scannedCount": 3
   },
   "baselineTotals": {
