@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "history-comparison/1",
+  "generatedAt": "2026-12-17T18:31:27.852Z",
+  "previous": {
+    "generatedAt": "2026-12-17T13:52:25.985Z",
+    "issueNumber": 498,
+    "scanTitle": "Complete audit - Atomic Accessibility Accessible",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 297,
+      "repeatedObservations": 2,
+      "correlatedObservations": 6,
+      "singleEngineObservations": 16,
+      "insufficientEvidenceObservations": 273,
+      "notComparableObservations": 0,
+      "correlatedIssues": 2,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 2,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 16,
+      "relatedFindings": 0,
+      "targetDisagreements": 4
+    }
+  },
+  "current": {
+    "generatedAt": "2026-12-17T18:31:27.820Z",
+    "issueNumber": 498,
+    "scanTitle": "Complete audit - Atomic Accessibility Accessible",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 297,
+      "repeatedObservations": 2,
+      "correlatedObservations": 6,
+      "singleEngineObservations": 16,
+      "insufficientEvidenceObservations": 273,
+      "notComparableObservations": 0,
+      "correlatedIssues": 2,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 2,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 16,
+      "relatedFindings": 0,
+      "targetDisagreements": 4
+    }
+  },
+  "comparable": true,
+  "comparability": {
+    "status": "comparable-with-unknown-conditions",
+    "comparable": true,
+    "confounders": [],
+    "reasons": [
+      "one execution has no recorded scan context",
+      "engine versions are not recorded in both executions"
+    ]
+  },
+  "comparisonId": "698cb4f86c3782717854b191083a24bf4e35414a9aa54057b7ffef7413ce2a9a",
+  "metadataDifferences": [],
+  "counts": {
+    "previousIssues": 2,
+    "currentIssues": 2,
+    "persisting": 0,
+    "changed": 2,
+    "new": 0,
+    "notObserved": 0
+  },
+  "reconciliation": {
+    "currentAccountedFor": 2,
+    "currentIssues": 2,
+    "previousAccountedFor": 2,
+    "previousIssues": 2,
+    "complete": true
+  },
+  "changes": {
+    "persisting": [],
+    "changed": [
+      {
+        "correlatedIssueId": "0b23624b264ff4b7d596ce3115c9d4f8e7f152c71dfbfa231155d1ed2eb5bcc6",
+        "previousIssueId": "433fb804fb89c278982db105aa23c06cfdf4b7a7bdd15f4381142b0bdfbed309",
+        "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+        "family": "act:2ee8b8",
+        "previousTargetId": "dom:v1:2a14d696bdd9a4773050a7ae6c4331d4770c6922f45fda2389dc300c3dba79a9:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[2]/div[1]/div[1]/ul[2]/li[1]/a[1]",
+        "targetId": "dom:v1:54e5220b62daa102d255c3f9f11222c105954b3f14f79caf7d61f1df0e665661:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[2]/div[1]/div[1]/ul[2]/li[1]/a[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      },
+      {
+        "correlatedIssueId": "68ba66cde67cede34d31ea2f26648cc2a4f5d42bff2a90016ace2e5c0c7cc7df",
+        "previousIssueId": "1b9e08f4a0818b7dcea8201fc85e2d7bfeb076b407eaa2d9f5d02b993a23ac74",
+        "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+        "family": "act:2ee8b8",
+        "previousTargetId": "dom:v1:2a14d696bdd9a4773050a7ae6c4331d4770c6922f45fda2389dc300c3dba79a9:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[2]/div[1]/div[1]/ul[2]/li[2]/a[1]",
+        "targetId": "dom:v1:54e5220b62daa102d255c3f9f11222c105954b3f14f79caf7d61f1df0e665661:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[2]/div[1]/div[1]/ul[2]/li[2]/a[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      }
+    ],
+    "new": [],
+    "notObserved": []
+  },
+  "attribution": []
+}
