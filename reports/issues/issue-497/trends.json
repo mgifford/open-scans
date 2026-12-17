@@ -1,0 +1,34 @@
+{
+  "error": "Insufficient history",
+  "message": "At least 2 scans are required for trend analysis",
+  "latestTotals": {
+    "alfa": 85,
+    "axe": 18,
+    "equalAccess": 169,
+    "qualweb": 0,
+    "accesslint": 20,
+    "combined": 292,
+    "scannedAt": "2026-12-17T06:01:10.530Z",
+    "scannedCount": 3
+  },
+  "latestSystemicPatterns": [
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r111",
+      "pageCount": 3,
+      "pages": [
+        "https://www.atomica11y.com/demos/basic-inaccessible-webpage/",
+        "https://www.atomica11y.com/demos/basic-accessible-webpage/",
+        "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r73",
+      "pageCount": 3,
+      "pages": [
+        "https://www.atomica11y.com/demos/basic-inaccessible-webpage/",
+        "https://www.atomica11y.com/demos/basic-accessible-webpage/",
+        "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71"
+      ]
+    }
+  ]
+}
