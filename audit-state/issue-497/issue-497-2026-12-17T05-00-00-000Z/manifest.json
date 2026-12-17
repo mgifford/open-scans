@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "auditId": "issue-497-2026-12-17T05:00:00.000Z",
+  "issueNumber": 497,
+  "issueTitle": "THURSDAY: ALL Complete audit - Atomic Accessibility Inaccessible",
+  "issueUrl": "https://github.com/mgifford/open-scans/issues/497",
+  "trigger": "schedule",
+  "scheduledFor": "2026-12-17T05:00:00.000Z",
+  "scheduledForLocalDate": "2026-12-17",
+  "timeZone": "America/Toronto",
+  "deadlineAt": "2026-12-18T05:00:00.000Z",
+  "createdAt": "2026-12-17T05:57:21.411Z",
+  "status": "running",
+  "recovered": true,
+  "recoveredAt": "2026-12-17T05:57:21.411Z",
+  "scope": {
+    "seedUrl": "https://www.atomica11y.com/demos/basic-inaccessible-webpage/",
+    "allowedOrigins": [
+      "https://www.atomica11y.com"
+    ],
+    "allowedPathPrefixes": [
+      "/demos/basic-inaccessible-webpage/"
+    ]
+  },
+  "configuration": {
+    "engines": [
+      "all"
+    ],
+    "browser": "chromium",
+    "resolvedBrowser": "chromium",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "colorScheme": "both",
+    "requestedUrls": [
+      "https://www.atomica11y.com/demos/basic-inaccessible-webpage/",
+      "https://www.atomica11y.com/demos/basic-accessible-webpage/",
+      "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71"
+    ],
+    "needsCrawl": false,
+    "crawlBaseUrl": null,
+    "crawlPageCount": null
+  },
+  "execution": {
+    "unit": "url-evaluation",
+    "plannedEvaluations": 0,
+    "completedEvaluations": 0,
+    "failedEvaluations": 0,
+    "pendingEvaluations": 0,
+    "reusedEvaluations": 0,
+    "attempts": 1,
+    "failures": 0,
+    "maxAttempts": 3,
+    "lastAttemptAt": "2026-12-17T05:57:21.411Z",
+    "notBefore": "2026-12-17T05:57:21.411Z",
+    "coverage": "none"
+  },
+  "publication": {
+    "status": "none",
+    "reportPath": null,
+    "publishedAt": null
+  },
+  "lease": {
+    "attemptId": "49987733984-issue-497-2026-12-17T05-00-00-000Z",
+    "workerId": "github-run-49987733984",
+    "acquiredAt": "2026-12-17T05:57:21.411Z",
+    "expiresAt": "2026-12-17T08:57:21.411Z"
+  },
+  "terminalReason": null,
+  "revision": 1,
+  "updatedAt": "2026-12-17T05:57:21.411Z",
+  "completedAt": null
+}
