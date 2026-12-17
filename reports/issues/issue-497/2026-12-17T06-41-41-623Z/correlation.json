@@ -1,0 +1,888 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2026-12-17T06:41:06.496Z",
+  "issueNumber": 497,
+  "scanTitle": "Complete audit - Atomic Accessibility Inaccessible",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 297,
+    "repeatedObservations": 2,
+    "correlatedObservations": 6,
+    "singleEngineObservations": 16,
+    "insufficientEvidenceObservations": 273,
+    "notComparableObservations": 0,
+    "correlatedIssues": 2,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 2,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 16,
+    "relatedFindings": 0,
+    "targetDisagreements": 4
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 297,
+    "rawObservations": 297,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [
+    {
+      "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[2]/div[1]/div[1]/ul[2]/li[1]/a[1]",
+      "engines": [
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2526d94336c858f2fde58647c4b2d346658a8c05b9e3949ce33a47c95398dda9",
+        "ab18f18c3c47ace5a16eafdb5d2d430b5310e2c681debfcd1ade1bdfe0cd5ed1",
+        "ef5e5a4a7a73d3e58c1976685562240949eb8a36e16e1330f26a6f006ef2cfae"
+      ],
+      "observations": [
+        {
+          "observationId": "2526d94336c858f2fde58647c4b2d346658a8c05b9e3949ce33a47c95398dda9",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r14",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[2]/div[1]/div[1]/ul[2]/li[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/alfa/failures/34"
+        },
+        {
+          "observationId": "ab18f18c3c47ace5a16eafdb5d2d430b5310e2c681debfcd1ade1bdfe0cd5ed1",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "label_name_visible",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[2]/div[1]/div[1]/ul[2]/li[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/equalAccess/failures/17"
+        },
+        {
+          "observationId": "ef5e5a4a7a73d3e58c1976685562240949eb8a36e16e1330f26a6f006ef2cfae",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label-content-name-mismatch",
+          "nativeLocator": "#gist-star-button",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "929799a7ece372e74ae07f14538707c2496d72a24cc3b98053863d62a95e745c",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[2]/div[1]/div[1]/ul[2]/li[2]/a[1]",
+      "engines": [
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "06e909bd6f6be577042536aae1514e9cb439b496d7cc7cb34408ca2bd67382f4",
+        "0bf0af113c036b2848447050e2b24eec6e70ee3205a40c1b05b1a83572006dcc",
+        "dd4831488d639deadc759ed45b1eead58e6f755d6f74b3cd3e7526c9a4a72cd3"
+      ],
+      "observations": [
+        {
+          "observationId": "06e909bd6f6be577042536aae1514e9cb439b496d7cc7cb34408ca2bd67382f4",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r14",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[2]/div[1]/div[1]/ul[2]/li[2]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/alfa/failures/35"
+        },
+        {
+          "observationId": "0bf0af113c036b2848447050e2b24eec6e70ee3205a40c1b05b1a83572006dcc",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label-content-name-mismatch",
+          "nativeLocator": "#gist-fork-button",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/axe/failures/1"
+        },
+        {
+          "observationId": "dd4831488d639deadc759ed45b1eead58e6f755d6f74b3cd3e7526c9a4a72cd3",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "label_name_visible",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[2]/div[1]/div[1]/ul[2]/li[2]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/equalAccess/failures/19"
+        }
+      ],
+      "correlatedIssueId": "b103a7bd60fd0f79cf48c8e9b55b3eda2cd0209205456f54b6a95ebf9f739278",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    }
+  ],
+  "singles": [
+    {
+      "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[8]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "019ebe3cc2d301c5c81d629a4bbad123a977a1bb82072524c28c2d9c54ac1c0a"
+      ],
+      "observations": [
+        {
+          "observationId": "019ebe3cc2d301c5c81d629a4bbad123a977a1bb82072524c28c2d9c54ac1c0a",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[8]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/equalAccess/failures/92"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[6]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2a5ea231dfbafd132b80a807f2247f18ce5c85b1494c7fa108da767c5b1e01de"
+      ],
+      "observations": [
+        {
+          "observationId": "2a5ea231dfbafd132b80a807f2247f18ce5c85b1494c7fa108da767c5b1e01de",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[6]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/equalAccess/failures/80"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[2]/span[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2bb346395d5e3e049a1ebd5655bd7e10804796858e9c3cb0f64fba78cbc8604e"
+      ],
+      "observations": [
+        {
+          "observationId": "2bb346395d5e3e049a1ebd5655bd7e10804796858e9c3cb0f64fba78cbc8604e",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "aria_attribute_valid",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[2]/span[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/equalAccess/failures/53"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4ee5e4a49ab8e17846c1f02f541ee5c4c79ef6374933eecd308551e692c6fbe5"
+      ],
+      "observations": [
+        {
+          "observationId": "4ee5e4a49ab8e17846c1f02f541ee5c4c79ef6374933eecd308551e692c6fbe5",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/equalAccess/failures/45"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "5786e13453164a25c0baa92a28feba08a4545760c51bb2f7beb239cc119c6754"
+      ],
+      "observations": [
+        {
+          "observationId": "5786e13453164a25c0baa92a28feba08a4545760c51bb2f7beb239cc119c6754",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/equalAccess/failures/66"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.atomica11y.com/demos/basic-accessible-webpage/",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:607b2c521b79dd9875de64ee7f55347f2260a80442e7e4acd4fdbea4d09b59e1:/html[1]/body[1]/div[1]/main[1]/div[3]/div[3]/h3[1]/img[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "635b596e07547a3b06842f7b93199ccdaedeb40807a2d212804cfbfc8571b335"
+      ],
+      "observations": [
+        {
+          "observationId": "635b596e07547a3b06842f7b93199ccdaedeb40807a2d212804cfbfc8571b335",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[3]/div[3]/h3[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/alfa/failures/9"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.atomica11y.com/demos/basic-accessible-webpage/",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:607b2c521b79dd9875de64ee7f55347f2260a80442e7e4acd4fdbea4d09b59e1:/html[1]/body[1]/div[1]/main[1]/div[3]/div[4]/h3[1]/img[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7ae66ffbf345c2be965e952c56947c9741b282c14a2675634ae420155e149266"
+      ],
+      "observations": [
+        {
+          "observationId": "7ae66ffbf345c2be965e952c56947c9741b282c14a2675634ae420155e149266",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[3]/div[4]/h3[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/alfa/failures/10"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.atomica11y.com/demos/basic-accessible-webpage/",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:607b2c521b79dd9875de64ee7f55347f2260a80442e7e4acd4fdbea4d09b59e1:/html[1]/body[1]/div[1]/main[1]/div[3]/div[1]/h3[1]/img[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8121a26e888fab6f3f312547cbe007dcc5e86f7f77d8f16472d92090cd6f00cc"
+      ],
+      "observations": [
+        {
+          "observationId": "8121a26e888fab6f3f312547cbe007dcc5e86f7f77d8f16472d92090cd6f00cc",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[3]/div[1]/h3[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/alfa/failures/7"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+      "family": "act:46ca7f",
+      "familyLabel": "ACT 46ca7f",
+      "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[5]/div[2]/div[1]/div[1]/div[2]/span[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "46ca7f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8ac851edef7d27701c09e66dbddfb6212980016359fddb60c1756ec78e2a0393"
+      ],
+      "observations": [
+        {
+          "observationId": "8ac851edef7d27701c09e66dbddfb6212980016359fddb60c1756ec78e2a0393",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "aria_attribute_valid",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[5]/div[2]/div[1]/div[1]/div[2]/span[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/equalAccess/failures/74"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[3]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "925de0f8713921cda201d241b6ddeddd2c5c9c45062e1dfa07a4f31bf4b0932b"
+      ],
+      "observations": [
+        {
+          "observationId": "925de0f8713921cda201d241b6ddeddd2c5c9c45062e1dfa07a4f31bf4b0932b",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[3]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/equalAccess/failures/58"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+      "family": "act:bc4a75",
+      "familyLabel": "ACT bc4a75",
+      "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[2]/div[1]/div[1]/ul[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bc4a75"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "95c73f9c769551d314ae2cd724e22a7b8468bf227de9ff3c6553986901423134"
+      ],
+      "observations": [
+        {
+          "observationId": "95c73f9c769551d314ae2cd724e22a7b8468bf227de9ff3c6553986901423134",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r68",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[2]/div[1]/div[1]/ul[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/alfa/failures/38"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[7]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a66404e6c4f4b9832ea625a451eb18e98214843293398a5150ac62b3b5951ecf"
+      ],
+      "observations": [
+        {
+          "observationId": "a66404e6c4f4b9832ea625a451eb18e98214843293398a5150ac62b3b5951ecf",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[7]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/equalAccess/failures/86"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[5]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b5adfdf639b504860654f07bd86a52af3cd6021224cda876aa5a2fed0deb2cb9"
+      ],
+      "observations": [
+        {
+          "observationId": "b5adfdf639b504860654f07bd86a52af3cd6021224cda876aa5a2fed0deb2cb9",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[5]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/equalAccess/failures/72"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "cc6376a57af97655054ab4758f296fc339cb20343419a5bd4e6397cf7b82611f"
+      ],
+      "observations": [
+        {
+          "observationId": "cc6376a57af97655054ab4758f296fc339cb20343419a5bd4e6397cf7b82611f",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/equalAccess/failures/51"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.atomica11y.com/demos/basic-inaccessible-webpage/",
+      "family": "act:5effbb",
+      "familyLabel": "ACT 5effbb",
+      "targetId": "dom:v1:33affb276b458e10e721e925dcd8b743b57596181802f0387069f500bf8a9c4a:/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/div[2]/a[1]",
+      "engines": [
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "5effbb"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d8aaf8ced87ae7a606df21e9b9e70018b71ee7d386dc29a21895310261da4c14"
+      ],
+      "observations": [
+        {
+          "observationId": "d8aaf8ced87ae7a606df21e9b9e70018b71ee7d386dc29a21895310261da4c14",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_STOPWORD",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/div[2]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/sa11y/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.atomica11y.com/demos/basic-accessible-webpage/",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:607b2c521b79dd9875de64ee7f55347f2260a80442e7e4acd4fdbea4d09b59e1:/html[1]/body[1]/div[1]/main[1]/div[3]/div[2]/h3[1]/img[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ec1e5e434de3445ff4bf14b6afeaede96df4fbb36cc8fb28f43462ee3860564c"
+      ],
+      "observations": [
+        {
+          "observationId": "ec1e5e434de3445ff4bf14b6afeaede96df4fbb36cc8fb28f43462ee3860564c",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[3]/div[2]/h3[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/alfa/failures/8"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    }
+  ],
+  "related": [],
+  "disagreements": [
+    {
+      "classification": "target-disagreement",
+      "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+      "family": "act:97a4e1",
+      "targets": [
+        {
+          "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+          "observationIds": [
+            "4ee5e4a49ab8e17846c1f02f541ee5c4c79ef6374933eecd308551e692c6fbe5"
+          ]
+        },
+        {
+          "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+          "observationIds": [
+            "cc6376a57af97655054ab4758f296fc339cb20343419a5bd4e6397cf7b82611f"
+          ]
+        },
+        {
+          "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[3]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+          "observationIds": [
+            "925de0f8713921cda201d241b6ddeddd2c5c9c45062e1dfa07a4f31bf4b0932b"
+          ]
+        },
+        {
+          "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[4]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+          "observationIds": [
+            "5786e13453164a25c0baa92a28feba08a4545760c51bb2f7beb239cc119c6754"
+          ]
+        },
+        {
+          "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[5]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+          "observationIds": [
+            "b5adfdf639b504860654f07bd86a52af3cd6021224cda876aa5a2fed0deb2cb9"
+          ]
+        },
+        {
+          "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[6]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+          "observationIds": [
+            "2a5ea231dfbafd132b80a807f2247f18ce5c85b1494c7fa108da767c5b1e01de"
+          ]
+        },
+        {
+          "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[7]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+          "observationIds": [
+            "a66404e6c4f4b9832ea625a451eb18e98214843293398a5150ac62b3b5951ecf"
+          ]
+        },
+        {
+          "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[8]/div[2]/div[1]/div[1]/div[1]/details[1]/summary[1]",
+          "observationIds": [
+            "019ebe3cc2d301c5c81d629a4bbad123a977a1bb82072524c28c2d9c54ac1c0a"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+      "family": "act:2ee8b8",
+      "targets": [
+        {
+          "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[2]/div[1]/div[1]/ul[2]/li[1]/a[1]",
+          "observationIds": [
+            "2526d94336c858f2fde58647c4b2d346658a8c05b9e3949ce33a47c95398dda9",
+            "ab18f18c3c47ace5a16eafdb5d2d430b5310e2c681debfcd1ade1bdfe0cd5ed1",
+            "ef5e5a4a7a73d3e58c1976685562240949eb8a36e16e1330f26a6f006ef2cfae"
+          ]
+        },
+        {
+          "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[2]/div[1]/div[1]/ul[2]/li[2]/a[1]",
+          "observationIds": [
+            "06e909bd6f6be577042536aae1514e9cb439b496d7cc7cb34408ca2bd67382f4",
+            "0bf0af113c036b2848447050e2b24eec6e70ee3205a40c1b05b1a83572006dcc",
+            "dd4831488d639deadc759ed45b1eead58e6f755d6f74b3cd3e7526c9a4a72cd3"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+      "family": "act:46ca7f",
+      "targets": [
+        {
+          "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[2]/span[1]",
+          "observationIds": [
+            "2bb346395d5e3e049a1ebd5655bd7e10804796858e9c3cb0f64fba78cbc8604e"
+          ]
+        },
+        {
+          "targetId": "dom:v1:72e6549bd0357db7c8760396cbba2a35b000500df9a2af1c5a95e88455ccbb9b:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[3]/div[1]/div[1]/div[3]/div[1]/div[1]/div[5]/div[2]/div[1]/div[1]/div[2]/span[1]",
+          "observationIds": [
+            "8ac851edef7d27701c09e66dbddfb6212980016359fddb60c1756ec78e2a0393"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://www.atomica11y.com/demos/basic-accessible-webpage/",
+      "family": "text-alternative",
+      "targets": [
+        {
+          "targetId": "dom:v1:607b2c521b79dd9875de64ee7f55347f2260a80442e7e4acd4fdbea4d09b59e1:/html[1]/body[1]/div[1]/main[1]/div[3]/div[1]/h3[1]/img[1]",
+          "observationIds": [
+            "8121a26e888fab6f3f312547cbe007dcc5e86f7f77d8f16472d92090cd6f00cc"
+          ]
+        },
+        {
+          "targetId": "dom:v1:607b2c521b79dd9875de64ee7f55347f2260a80442e7e4acd4fdbea4d09b59e1:/html[1]/body[1]/div[1]/main[1]/div[3]/div[2]/h3[1]/img[1]",
+          "observationIds": [
+            "ec1e5e434de3445ff4bf14b6afeaede96df4fbb36cc8fb28f43462ee3860564c"
+          ]
+        },
+        {
+          "targetId": "dom:v1:607b2c521b79dd9875de64ee7f55347f2260a80442e7e4acd4fdbea4d09b59e1:/html[1]/body[1]/div[1]/main[1]/div[3]/div[3]/h3[1]/img[1]",
+          "observationIds": [
+            "635b596e07547a3b06842f7b93199ccdaedeb40807a2d212804cfbfc8571b335"
+          ]
+        },
+        {
+          "targetId": "dom:v1:607b2c521b79dd9875de64ee7f55347f2260a80442e7e4acd4fdbea4d09b59e1:/html[1]/body[1]/div[1]/main[1]/div[3]/div[4]/h3[1]/img[1]",
+          "observationIds": [
+            "7ae66ffbf345c2be965e952c56947c9741b282c14a2675634ae420155e149266"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    }
+  ],
+  "notComparable": []
+}
