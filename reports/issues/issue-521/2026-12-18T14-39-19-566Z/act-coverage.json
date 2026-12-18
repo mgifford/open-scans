@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "act-coverage/1",
+  "generatedAt": "2026-12-18T14:38:33.247Z",
+  "issueNumber": 521,
+  "scanTitle": "https://digitalservicescoalition.org/",
+  "engineExecution": {
+    "axe": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 7,
+      "failedRuns": 0
+    },
+    "equalAccess": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 7,
+      "failedRuns": 0
+    }
+  },
+  "summary": {
+    "actRulesObserved": 3,
+    "multipleEngines": 1,
+    "multipleEnginesWithSilence": 0,
+    "singleEngine": 2,
+    "reviewSuggested": 2
+  },
+  "rules": [
+    {
+      "actRuleId": "afw4f7",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/afw4f7/",
+      "title": "Text has minimum contrast",
+      "ruleType": "atomic",
+      "ruleStatus": "proposed",
+      "wcag": [
+        "1.4.3"
+      ],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "color-contrast",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "text_contrast_sufficient",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "distinguishable/color-contrast",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "equalAccess",
+        "accesslint"
+      ],
+      "enginesReporting": [
+        "axe",
+        "equalAccess"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "axe": 1,
+        "equalAccess": 1
+      },
+      "findings": 2,
+      "distinctTargets": 1,
+      "coverage": "multiple-engines",
+      "reviewSuggested": false
+    },
+    {
+      "actRuleId": "09o5cg",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/09o5cg/",
+      "title": "Text has enhanced contrast",
+      "ruleType": "atomic",
+      "ruleStatus": "proposed",
+      "wcag": [
+        "1.4.6"
+      ],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "color-contrast",
+          "status": "verified"
+        },
+        {
+          "engine": "axe",
+          "ruleId": "color-contrast-enhanced",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "distinguishable/color-contrast-enhanced",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "accesslint"
+      ],
+      "enginesReporting": [
+        "axe"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "axe": 1
+      },
+      "findings": 1,
+      "distinctTargets": 1,
+      "coverage": "single-engine",
+      "reviewSuggested": true
+    },
+    {
+      "actRuleId": "674b10",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/674b10/",
+      "title": "Role attribute has valid value",
+      "ruleType": "atomic",
+      "ruleStatus": null,
+      "wcag": [],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "aria-roles",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r110",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r21",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "aria_role_allowed",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "aria/aria-roles",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint"
+      ],
+      "enginesReporting": [
+        "equalAccess"
+      ],
+      "enginesSilentButExecuted": [
+        "axe"
+      ],
+      "observations": {
+        "equalAccess": 1
+      },
+      "findings": 1,
+      "distinctTargets": 1,
+      "coverage": "single-engine",
+      "reviewSuggested": true
+    }
+  ]
+}

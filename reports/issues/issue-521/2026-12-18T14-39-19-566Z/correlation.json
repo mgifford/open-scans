@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2026-12-18T14:38:33.246Z",
+  "issueNumber": 521,
+  "scanTitle": "https://digitalservicescoalition.org/",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 143,
+    "repeatedObservations": 0,
+    "correlatedObservations": 2,
+    "singleEngineObservations": 1,
+    "insufficientEvidenceObservations": 140,
+    "notComparableObservations": 0,
+    "correlatedIssues": 1,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 1,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 1,
+    "relatedFindings": 0,
+    "targetDisagreements": 0
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 143,
+    "rawObservations": 143,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [
+    {
+      "url": "https://digitalservicescoalition.org/story/www.archesys.io/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:c8c9ee04af7dac1c080599ac3cd79ed9a27caa99e8466ea998c3a18a4f1b9a93:/html[1]/body[1]/p[1]",
+      "engines": [
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b8bbddbe0300eeaee102cde12c0a9613d3181da8c33ab7470be00dc033c58d2d",
+        "e5feb32524073fdd3d701c5add26f4b4c1950051ccc79c31b1eb83b3d9261b9e"
+      ],
+      "observations": [
+        {
+          "observationId": "b8bbddbe0300eeaee102cde12c0a9613d3181da8c33ab7470be00dc033c58d2d",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/p[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/6/equalAccess/failures/4"
+        },
+        {
+          "observationId": "e5feb32524073fdd3d701c5add26f4b4c1950051ccc79c31b1eb83b3d9261b9e",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": "p",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/6/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "f91ac2767e97f503207137b06f3d52829b47ee929c12873a94ec0256b29573af",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    }
+  ],
+  "singles": [
+    {
+      "url": "https://digitalservicescoalition.org/mission/",
+      "family": "act:674b10",
+      "familyLabel": "ACT 674b10",
+      "targetId": "dom:v1:2f776f3bddca5fc3b2402e9c54bdb7ae3548a2e62bd49d0944b4dfe77d3bb567:/html[1]/body[1]/main[1]/section[1]/div[2]/div[1]/a[1]/div[1]/div[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "674b10"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "725e7014e5c671d6b9ffe263ca32573107ec88635b31fcea9df4a85231b77c3b"
+      ],
+      "observations": [
+        {
+          "observationId": "725e7014e5c671d6b9ffe263ca32573107ec88635b31fcea9df4a85231b77c3b",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "aria_role_allowed",
+          "nativeLocator": "/html[1]/body[1]/main[1]/section[1]/div[2]/div[1]/a[1]/div[1]/div[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/equalAccess/failures/8"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    }
+  ],
+  "related": [],
+  "disagreements": [],
+  "notComparable": []
+}

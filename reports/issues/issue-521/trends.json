@@ -1,0 +1,51 @@
+{
+  "error": "Insufficient history",
+  "message": "At least 2 scans are required for trend analysis",
+  "latestTotals": {
+    "alfa": 0,
+    "axe": 28,
+    "equalAccess": 115,
+    "qualweb": 0,
+    "accesslint": 0,
+    "combined": 143,
+    "scannedAt": "2026-12-18T14:38:33.033Z",
+    "scannedCount": 7
+  },
+  "latestSystemicPatterns": [
+    {
+      "ruleId": "axe:region",
+      "pageCount": 7,
+      "pages": [
+        "https://digitalservicescoalition.org/",
+        "https://digitalservicescoalition.org/mission/",
+        "https://digitalservicescoalition.org/story/",
+        "https://digitalservicescoalition.org/membership/",
+        "https://digitalservicescoalition.org/careers/",
+        "https://digitalservicescoalition.org/contact/",
+        "https://digitalservicescoalition.org/story/www.archesys.io/"
+      ]
+    },
+    {
+      "ruleId": "axe:landmark-unique",
+      "pageCount": 6,
+      "pages": [
+        "https://digitalservicescoalition.org/",
+        "https://digitalservicescoalition.org/mission/",
+        "https://digitalservicescoalition.org/story/",
+        "https://digitalservicescoalition.org/membership/",
+        "https://digitalservicescoalition.org/careers/",
+        "https://digitalservicescoalition.org/contact/"
+      ]
+    },
+    {
+      "ruleId": "axe:heading-order",
+      "pageCount": 4,
+      "pages": [
+        "https://digitalservicescoalition.org/",
+        "https://digitalservicescoalition.org/mission/",
+        "https://digitalservicescoalition.org/membership/",
+        "https://digitalservicescoalition.org/contact/"
+      ]
+    }
+  ]
+}
