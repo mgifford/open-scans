@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "act-coverage/1",
+  "generatedAt": "2026-12-19T17:49:34.366Z",
+  "issueNumber": 401,
+  "scanTitle": "Complete audit - Report a Goose",
+  "engineExecution": {
+    "axe": {
+      "status": "partial",
+      "error": "URL scan timeout exceeded",
+      "executedRuns": 49,
+      "failedRuns": 1
+    },
+    "alfa": {
+      "status": "partial",
+      "error": "URL scan timeout exceeded",
+      "executedRuns": 49,
+      "failedRuns": 1
+    },
+    "equalAccess": {
+      "status": "partial",
+      "error": "URL scan timeout exceeded",
+      "executedRuns": 49,
+      "failedRuns": 1
+    },
+    "accesslint": {
+      "status": "partial",
+      "error": "URL scan timeout exceeded",
+      "executedRuns": 49,
+      "failedRuns": 1
+    },
+    "sa11y": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 49,
+      "failedRuns": 0
+    }
+  },
+  "summary": {
+    "actRulesObserved": 3,
+    "multipleEngines": 0,
+    "multipleEnginesWithSilence": 0,
+    "singleEngine": 3,
+    "reviewSuggested": 3
+  },
+  "rules": [
+    {
+      "actRuleId": "5effbb",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/5effbb/",
+      "title": "Link in context is descriptive",
+      "ruleType": "atomic",
+      "ruleStatus": "proposed",
+      "wcag": [
+        "2.4.4"
+      ],
+      "mappings": [
+        {
+          "engine": "sa11y",
+          "ruleId": "LINK_STOPWORD",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "sa11y"
+      ],
+      "enginesReporting": [
+        "sa11y"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "sa11y": 100
+      },
+      "findings": 100,
+      "distinctTargets": 100,
+      "coverage": "single-engine",
+      "reviewSuggested": true
+    },
+    {
+      "actRuleId": "afw4f7",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/afw4f7/",
+      "title": "Text has minimum contrast",
+      "ruleType": "atomic",
+      "ruleStatus": "proposed",
+      "wcag": [
+        "1.4.3"
+      ],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "color-contrast",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "text_contrast_sufficient",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "distinguishable/color-contrast",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "equalAccess",
+        "accesslint"
+      ],
+      "enginesReporting": [
+        "accesslint"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "accesslint": 34
+      },
+      "findings": 34,
+      "distinctTargets": 34,
+      "coverage": "single-engine",
+      "reviewSuggested": true
+    },
+    {
+      "actRuleId": "bc4a75",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/bc4a75/",
+      "title": null,
+      "ruleType": null,
+      "ruleStatus": null,
+      "wcag": [],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "aria-required-children",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r68",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa"
+      ],
+      "enginesReporting": [
+        "alfa"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "alfa": 1
+      },
+      "findings": 1,
+      "distinctTargets": 1,
+      "coverage": "single-engine",
+      "reviewSuggested": true
+    }
+  ]
+}
