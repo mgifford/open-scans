@@ -337,3 +337,60 @@ test("the worker refuses to run when the lease belongs to another attempt", () =
     );
   });
 });
+
+test("a newly planned scheduled manifest freezes the explicit target scope without crawling", () => {
+  withWorkspace((root, store) => {
+    const fixture = JSON.parse(
+      readFileSync(new URL("../fixtures/issue-494-explicit-target.json", import.meta.url), "utf8")
+    ).issue;
+    const scopedIssue = {
+      number: fixture.number,
+      title: fixture.title,
+      url: fixture.html_url,
+      createdAt: fixture.created_at,
+      state: "open",
+      body: fixture.body,
+      author: fixture.user
+    };
+    const stateDirectory = join(root, "audit-state");
+    const target = "https://openassessittoolkit.github.io/accessible_u/before_u.html";
+
+    const plan = planAndReserve({
+      issues: [scopedIssue],
+      store,
+      config: config(),
+      now: new Date("2026-12-20T15:00:00Z"),
+      runId: "run-explicit",
+      stateDirectory
+    });
+
+    assert.equal(plan.dispatched.length, 1);
+    const auditId = plan.dispatched[0].auditId;
+    const manifest = store.read(auditId);
+    assert.deepEqual(manifest.configuration.requestedUrls, [target]);
+    assert.equal(manifest.configuration.needsCrawl, false);
+    assert.equal(manifest.configuration.crawlBaseUrl, null);
+    assert.equal(manifest.configuration.crawlPageCount, null);
+    assert.equal(manifest.scope.seedUrl, target);
+    assert.deepEqual(manifest.scope.allowedOrigins, ["https://openassessittoolkit.github.io"]);
+    assert.deepEqual(manifest.scope.allowedPathPrefixes, ["/accessible_u/"]);
+
+    // Editing the issue later must not widen an already planned audit.
+    const edited = {
+      ...scopedIssue,
+      body: scopedIssue.body.replace(
+        target,
+        `${target}\n- https://openassessittoolkit.github.io/accessible_u/after_u.html`
+      )
+    };
+    planAndReserve({
+      issues: [edited],
+      store,
+      config: config(),
+      now: new Date("2026-12-20T16:00:00Z"),
+      runId: "run-explicit-2",
+      stateDirectory
+    });
+    assert.deepEqual(store.read(auditId).configuration.requestedUrls, [target]);
+  });
+});
