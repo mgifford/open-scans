@@ -1,0 +1,12 @@
+{
+  "issue": {
+    "number": 497,
+    "html_url": "https://github.com/mgifford/open-scans/issues/497",
+    "title": "THURSDAY: ALL Complete audit - Atomic Accessibility Inaccessible",
+    "created_at": "2026-12-11T19:28:32Z",
+    "user": {
+      "login": "mgifford"
+    },
+    "body": "## Target website\n\nhttps://www.atomica11y.com/demos/basic-inaccessible-webpage/\n\n## Scan configuration\n\n- Frequency: Weekly, Thursday.\n- Engines: All operational accessibility engines.\n- WCAG target: WCAG 2.2 AA, with AAA observations reported separately.\n- Viewport: Default desktop.\n- Colour scheme: Auto-detect.\n- Scope: Explicit target page.\n- Completion window: 24 hours.\n\n## Purpose\n\nThis educational example illustrates the limitations of automated accessibility testing.\n\nThe publisher-designated inaccessible page is particularly useful for investigating false assurance: situations where automated testing reports few or no failures despite meaningful accessibility barriers.\n\nInvestigate:\n\n- Keyboard accessibility.\n- Focus management.\n- Accessible names.\n- Interactive behaviour.\n- Form accessibility.\n- Semantic meaning.\n- Accessibility barriers requiring human judgment.\n- Differences between deterministic testing and behavioural evaluation.\n\nInvestigate the claim that conventional automated testing may report no errors against this example. Treat this as a hypothesis, not an expected scan result.\n\nWhere supported, supplement engine observations with Playwright interaction testing and assistive technology evidence.\n\n## Reporting requirements\n\nReporting more errors does not mean an accessibility engine is better.\n\nEqually, reporting no errors does not establish accessibility.\n\nDo not classify an unreported accessibility barrier as an engine false negative without establishing that the relevant requirement was within the engine's intended scope and was evaluated.\n\nAssociate this evaluation with the corresponding Atomic Accessibility Accessible issue.\n\n## References\n\n- https://www.atomica11y.com/demos/basic-accessible-webpage/\n- https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71"
+  }
+}

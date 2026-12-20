@@ -140,6 +140,113 @@ export function extractSection(body, sectionName) {
 }
 
 /**
+ * Return a section's content, or null when the heading is absent. This is
+ * different from extractSection(): an empty section is "", which lets the
+ * explicit-scope parser reject it instead of falling back to the whole body.
+ */
+function extractPresentSection(body, sectionName) {
+  const escaped = escapeRegExp(sectionName.trim());
+  const headingPattern = new RegExp(`(?:^|\\n)#{1,6}[ \\t]*${escaped}[ \\t]*(?=\\r?\\n|$)`, "i");
+  const heading = headingPattern.exec(body);
+  if (!heading) return null;
+  const rest = body.slice(heading.index + heading[0].length).replace(/^\r?\n/, "");
+  const nextHeading = rest.search(/\r?\n#{1,6}[ \t]/);
+  return (nextHeading === -1 ? rest : rest.slice(0, nextHeading)).trim();
+}
+
+const EXPLICIT_TARGET_SCOPE_PATTERN = /\bexplicit\b/i;
+
+/**
+ * Parse an opt-in exact target scope.
+ *
+ * A "Scope: Explicit target page." declaration (the wording used by the
+ * benchmark issues) means only URLs under the dedicated "Target website" or
+ * "URLs" section are scan targets. Reference links elsewhere in the issue are
+ * documentation and must not be scanned. Absent the declaration, the legacy
+ * whole-body collection and single-URL crawl discovery are unchanged.
+ *
+ * Explicit scope is strict: an empty, missing, invalid or conflicting
+ * declaration is an error, never a reason to fall back to the body.
+ *
+ * @param {string} body
+ * @returns {{declared: boolean, urls: string[], errors: string[]}}
+ */
+function parseExplicitTargetScope(body) {
+  const scanConfiguration = extractSection(body, "Scan configuration");
+  const scopeSource = scanConfiguration || body;
+  const scopePattern = /^[ \t]*(?:[-*+][ \t]+)?Scope[ \t]*:[ \t]*(.+)$/im;
+  const scopeMatch = scopeSource.match(scopePattern)
+    ?? (scopeSource === body ? null : body.match(scopePattern));
+  const scopeValue = scopeMatch?.[1]?.trim() ?? "";
+  if (!EXPLICIT_TARGET_SCOPE_PATTERN.test(scopeValue) || /\bnon[\s-]*explicit\b/i.test(scopeValue)) {
+    return { declared: false, urls: [], errors: [] };
+  }
+
+  const sections = ["Target website", "URLs"]
+    .map((name) => ({ name, content: extractPresentSection(body, name) }))
+    .filter((section) => section.content !== null);
+
+  if (sections.length === 0) {
+    return {
+      declared: true,
+      urls: [],
+      errors: ['Explicit target scope requires a "Target website" or "URLs" section.']
+    };
+  }
+
+  const errors = [];
+  const parsedSections = [];
+  for (const section of sections) {
+    const items = splitUrls(section.content);
+    if (items.length === 0) {
+      errors.push(`Explicit target scope section "${section.name}" is empty.`);
+      continue;
+    }
+    const urls = [];
+    const seen = new Set();
+    const invalid = [];
+    for (const raw of items) {
+      const url = unwrapGoogleUrl(raw);
+      if (!validateUriLike(url)) {
+        invalid.push(raw);
+      } else if (!seen.has(url)) {
+        seen.add(url);
+        urls.push(url);
+      }
+    }
+    if (invalid.length > 0) {
+      errors.push(
+        `Explicit target scope section "${section.name}" contains an invalid URL: ${invalid.join(", ")}`
+      );
+    }
+    parsedSections.push({ name: section.name, urls });
+  }
+  if (errors.length > 0) {
+    return { declared: true, urls: [], errors };
+  }
+
+  if (parsedSections.length > 1) {
+    const [first, ...rest] = parsedSections;
+    const firstSet = new Set(first.urls);
+    const conflicting = rest.some((section) => {
+      const otherSet = new Set(section.urls);
+      return otherSet.size !== firstSet.size || [...firstSet].some((url) => !otherSet.has(url));
+    });
+    if (conflicting) {
+      return {
+        declared: true,
+        urls: [],
+        errors: [
+          `Explicit target scope is conflicting: the "${first.name}" and "${rest[0].name}" sections list different URLs.`
+        ]
+      };
+    }
+  }
+
+  return { declared: true, urls: parsedSections[0].urls, errors: [] };
+}
+
+/**
  * Extract a "Label: value" line from free text.
  * @param {string} text - Text to search
  * @param {string} label - Label text before the colon
@@ -387,68 +494,82 @@ export function parseScanIssue(issueEvent) {
   const body = issue.body ?? "";
   const issueTitle = issue.title ?? "";
   const titleInfo = extractScanTitle(issueTitle);
-  const urlsSection = extractSection(body, "URLs");
-  
-  // Collect candidate URLs from all text formats present in the body,
-  // then unwrap Google search wrappers and deduplicate (preserving order).
-  const isHttpUrl = (v) => v.startsWith("http://") || v.startsWith("https://");
-  const plainBodyUrls = splitUrls(body).filter(isHttpUrl);
-  const hrefBodyUrls = extractHrefUrls(body).filter(isHttpUrl);
-  const mdLinkBodyUrls = extractMarkdownLinkUrls(body).filter(isHttpUrl);
-  const seenBody = new Set();
-  const fallbackUrls = [];
-  for (const raw of [...plainBodyUrls, ...hrefBodyUrls, ...mdLinkBodyUrls]) {
-    const url = unwrapGoogleUrl(raw);
-    if (!seenBody.has(url)) {
-      seenBody.add(url);
-      fallbackUrls.push(url);
-    }
-  }
+  const explicitScope = parseExplicitTargetScope(body);
 
-  // Prefer the explicit # URLs section when it has content; otherwise use the full-body fallback.
-  const urlsSectionItems = splitUrls(urlsSection);
-  const urlsSectionCandidates = urlsSectionItems.length > 0
-    ? urlsSectionItems
-    : fallbackUrls;
-  const seen = new Set();
-  const requestedUrls = [];
-  for (const raw of urlsSectionCandidates) {
-    const url = unwrapGoogleUrl(raw);
-    if (validateUriLike(url) && !seen.has(url)) {
-      seen.add(url);
-      requestedUrls.push(url);
-    }
-  }
-
-  // Determine if crawl mode is needed.
-  // Crawl mode triggers when only a single URL is available to scan, so the scanner
-  // can discover more URLs via sitemap.xml or page crawl before running accessibility checks.
-  // This covers two cases:
-  //   1. The scan title is itself a URL and the body has no URLs (original behavior).
-  //   2. Exactly one valid URL is provided in the body (new: expand single-URL submissions).
-  // When multiple URLs are provided in the body, the user has explicitly chosen the URL list
-  // and crawl mode does not apply.
-  // A title may contain display text after the URL (for example
-  // "SCAN: https://example.com/ SUNDAY"). Strip that text before using the URL
-  // as a crawl target so the crawler never receives a malformed value such as
-  // "https://example.com/ SUNDAY".
-  const titleUrl = extractFirstUrl(titleInfo.scanTitle);
-  const scanTitleIsUrl = Boolean(titleUrl) && titleUrl === String(titleInfo.scanTitle).trim();
-  const validBodyUrls = requestedUrls.filter((v) => validateUriLike(v));
-  const needsCrawl = validBodyUrls.length <= 1 && (scanTitleIsUrl || validBodyUrls.length === 1 || Boolean(titleUrl));
-
+  let requestedUrls = [];
+  let needsCrawl = false;
   let crawlBaseUrl = null;
   let crawlPageCount = null;
   let finalRequestedUrls = requestedUrls;
+  let scopeErrors = [];
 
-  if (needsCrawl) {
-    // Prefer the title URL as the crawl base when the title is a URL (it represents the
-    // site root); otherwise fall back to the single body URL.
-    crawlBaseUrl = validBodyUrls[0] || titleUrl;
-    crawlPageCount = extractPageCount(urlsSection);
-    // Use the base URL as the sole requested URL so schema validation passes.
-    // run-scan.mjs will replace this list with the crawled URLs before scanning.
-    finalRequestedUrls = [crawlBaseUrl];
+  if (explicitScope.declared) {
+    // An explicit "Scope: Explicit target page." declaration opts out of the
+    // legacy whole-body fallback and of crawl discovery. Only its dedicated
+    // "Target website" or "URLs" section is authoritative.
+    scopeErrors = explicitScope.errors;
+    requestedUrls = explicitScope.urls;
+    finalRequestedUrls = requestedUrls;
+  } else {
+    const urlsSection = extractSection(body, "URLs");
+
+    // Collect candidate URLs from all text formats present in the body,
+    // then unwrap Google search wrappers and deduplicate (preserving order).
+    const isHttpUrl = (v) => v.startsWith("http://") || v.startsWith("https://");
+    const plainBodyUrls = splitUrls(body).filter(isHttpUrl);
+    const hrefBodyUrls = extractHrefUrls(body).filter(isHttpUrl);
+    const mdLinkBodyUrls = extractMarkdownLinkUrls(body).filter(isHttpUrl);
+    const seenBody = new Set();
+    const fallbackUrls = [];
+    for (const raw of [...plainBodyUrls, ...hrefBodyUrls, ...mdLinkBodyUrls]) {
+      const url = unwrapGoogleUrl(raw);
+      if (!seenBody.has(url)) {
+        seenBody.add(url);
+        fallbackUrls.push(url);
+      }
+    }
+
+    // Prefer the explicit # URLs section when it has content; otherwise use the full-body fallback.
+    const urlsSectionItems = splitUrls(urlsSection);
+    const urlsSectionCandidates = urlsSectionItems.length > 0
+      ? urlsSectionItems
+      : fallbackUrls;
+    const seen = new Set();
+    for (const raw of urlsSectionCandidates) {
+      const url = unwrapGoogleUrl(raw);
+      if (validateUriLike(url) && !seen.has(url)) {
+        seen.add(url);
+        requestedUrls.push(url);
+      }
+    }
+
+    // Determine if crawl mode is needed.
+    // Crawl mode triggers when only a single URL is available to scan, so the scanner
+    // can discover more URLs via sitemap.xml or page crawl before running accessibility checks.
+    // This covers two cases:
+    //   1. The scan title is itself a URL and the body has no URLs (original behavior).
+    //   2. Exactly one valid URL is provided in the body (new: expand single-URL submissions).
+    // When multiple URLs are provided in the body, the user has explicitly chosen the URL list
+    // and crawl mode does not apply.
+    // A title may contain display text after the URL (for example
+    // "SCAN: https://example.com/ SUNDAY"). Strip that text before using the URL
+    // as a crawl target so the crawler never receives a malformed value such as
+    // "https://example.com/ SUNDAY".
+    const titleUrl = extractFirstUrl(titleInfo.scanTitle);
+    const scanTitleIsUrl = Boolean(titleUrl) && titleUrl === String(titleInfo.scanTitle).trim();
+    const validBodyUrls = requestedUrls.filter((v) => validateUriLike(v));
+    needsCrawl = validBodyUrls.length <= 1 && (scanTitleIsUrl || validBodyUrls.length === 1 || Boolean(titleUrl));
+    finalRequestedUrls = requestedUrls;
+
+    if (needsCrawl) {
+      // Prefer the title URL as the crawl base when the title is a URL (it represents the
+      // site root); otherwise fall back to the single body URL.
+      crawlBaseUrl = validBodyUrls[0] || titleUrl;
+      crawlPageCount = extractPageCount(urlsSection);
+      // Use the base URL as the sole requested URL so schema validation passes.
+      // run-scan.mjs will replace this list with the crawled URLs before scanning.
+      finalRequestedUrls = [crawlBaseUrl];
+    }
   }
 
   // Engine selection priority: body "Engine:" line > title keywords > default (axe + random)
@@ -485,10 +606,12 @@ export function parseScanIssue(issueEvent) {
   };
 
   const validation = validateScanRequest(request);
+  const errors = [...scopeErrors, ...validation.errors];
+  const ok = errors.length === 0;
   return {
-    ok: validation.ok,
-    errors: validation.errors,
-    value: validation.ok ? request : null,
+    ok,
+    errors,
+    value: ok ? request : null,
     isScanIssue: titleInfo.isScanIssue,
     isTimedIssue: titleInfo.isTimedIssue,
     isRunnableIssue: titleInfo.isRunnableIssue,

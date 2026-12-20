@@ -1,6 +1,6 @@
 # AI session handoff and learnings
 
-**Last updated:** 2026-12-16
+**Last updated:** 2026-12-20
 **Current checkpoint:** `73163119` on `main` — reporting consolidation and
 Pages deployment fixes (#507–#515, #517–#519). The scan workflow also commits
 checkpoint artifacts to `main`, so this names the last handoff-relevant merge,
@@ -31,6 +31,37 @@ known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests. Process lessons from this workstream are in
 [LESSONS-LEARNED-2026-12-16.md](LESSONS-LEARNED-2026-12-16.md) and
 [LESSONS-LEARNED-2026-12-11.md](LESSONS-LEARNED-2026-12-11.md).
+
+---
+
+## 2026-12-20 explicit benchmark target scope (#522)
+
+- **Branch:** `fix/522-explicit-target-scope`, commit `b8048d23`, PR
+  [#523](https://github.com/mgifford/open-scans/pull/523). Not merged. No
+  public scan was triggered and no issue, manifest, report or schedule was
+  changed.
+- **What changed:** `scanner/parse-issue.mjs` treats a `Scope: Explicit target
+  page.` declaration in `Scan configuration` as an opt-in exact scope. Only the
+  dedicated `Target website` or `URLs` section counts; reference links stay out
+  of scan targets and discovery is disabled even for one target. Missing,
+  empty, invalid or conflicting exact scopes are rejected instead of falling
+  back to legacy whole-body parsing. Issues without the declaration keep
+  single-URL crawl discovery. Fixtures from #494 and #497 plus parser and
+  dispatch tests were added; the contract is recorded in
+  `docs/SCHEDULING-ARCHITECTURE.md`.
+- **Verified:** `node --test tests/unit/parse-explicit-target-scope.test.mjs
+  tests/unit/parse-issue.test.mjs tests/unit/audit-dispatch.test.mjs
+  tests/unit/scheduled-audit.test.mjs` — 146 pass, 0 fail. `npm test` — 1555
+  pass, 1 skip, 0 fail (pre-existing public Sa11y fixture skip). `npm run lint`
+  — exit 0. Before: the parser selected 3 URLs from #494 and #497 (both
+  reference links included). After: exactly the one target in each fixture,
+  `needsCrawl: false`, `crawlBaseUrl: null`. A newly planned #494 manifest
+  freezes the one target with discovery disabled.
+- **Unverified / gaps:** no scheduled or public scan ran; treat the next normal
+  scheduled run as a new baseline, not a gain or loss against the previous
+  three-page totals.
+- **Next safe step:** review and merge PR #523 (do not auto-merge), then check
+  the next normal scheduled run's actual URLs and engine completion.
 
 ---
 

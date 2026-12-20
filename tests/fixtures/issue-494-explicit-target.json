@@ -1,0 +1,12 @@
+{
+  "issue": {
+    "number": 494,
+    "html_url": "https://github.com/mgifford/open-scans/issues/494",
+    "title": "TUESDAY: ALL Complete audit - Accessible University Before",
+    "created_at": "2026-12-11T19:27:50Z",
+    "user": {
+      "login": "mgifford"
+    },
+    "body": "## Target website\n\nhttps://openassessittoolkit.github.io/accessible_u/before_u.html\n\n## Scan configuration\n\n- Frequency: Weekly, Tuesday.\n- Engines: All operational accessibility engines.\n- WCAG target: WCAG 2.2 AA, with AAA observations reported separately.\n- Viewport: Default desktop.\n- Colour scheme: Auto-detect.\n- Scope: Explicit target page.\n- Completion window: 24 hours.\n\n## Purpose\n\nAccessible University is an educational website demonstrating accessibility barriers in a realistic university website.\n\nThis updated OpenAssessIt implementation builds on the University of Washington's Accessible University project.\n\nInvestigate:\n\n- Content accessibility.\n- Accessible names and alternative text.\n- Heading and navigation structures.\n- Forms and validation.\n- Interactive components.\n- Dynamic content.\n- Accessibility failures requiring human judgment.\n- Differences in engine behaviour over time.\n\nWhere interaction testing is supported, investigate relevant menus, dialogs and form states.\n\nRecord which interaction states were actually evaluated.\n\n## Reporting requirements\n\nReporting more errors does not mean an accessibility engine is better.\n\nDistinguish documented accessibility failures from unexpected findings, advisories and potential incorrect findings.\n\nDo not assume that every reported finding is correct because the page is intentionally inaccessible.\n\nAssociate this evaluation with the corresponding Accessible University After issue.\n\n## References\n\n- https://openassessittoolkit.github.io/accessible_u/after_u.html\n- https://projects.accesscomputing.uw.edu/au/"
+  }
+}

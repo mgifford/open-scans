@@ -552,6 +552,15 @@ Discovery filters both sitemap and crawled links. The crawler tries the
 project-level sitemap before the origin sitemap. Explicit URLs typed into an
 issue are still treated as authorised targets; scope applies to discovery.
 
+An issue can opt into an exact target list by declaring
+`Scope: Explicit target page.` in its `Scan configuration` section. In that
+mode only URLs in the dedicated `Target website` or `URLs` section are scan
+targets: reference links elsewhere in the issue stay documentation, and
+discovery is disabled even when the list contains a single URL. A declaration
+whose list is missing, empty, invalid or conflicting is rejected instead of
+falling back to the legacy whole-body parser. Issues without the declaration
+keep that legacy behaviour, including single-URL crawl discovery.
+
 Rejected: other origins, non-HTTP(S), credentials in the URL, encoded path
 separators (`%2f`, `%5c`) and encoded dot segments. A discovered URL whose
 final redirect target is outside the scope is recorded as excluded and is not
