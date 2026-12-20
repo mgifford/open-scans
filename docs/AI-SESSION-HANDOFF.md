@@ -70,9 +70,10 @@ schemas or tests. Process lessons from this workstream are in
   scheduled run as a new baseline, not a gain or loss against the previous
   three-page totals.
 - **Lessons and cleanup:** the #522 lessons are recorded in
-  [LESSONS-LEARNED-2026-12-20.md](LESSONS-LEARNED-2026-12-20.md) and linked
-  from the lessons index. Session temp files (issue dumps and PR body) were
-  removed; only committed fixtures remain.
+  [LESSONS-LEARNED-2026-12-20.md](LESSONS-LEARNED-2026-12-20.md) (wrap-up PR
+  [#524](https://github.com/mgifford/open-scans/pull/524), commit `9f9ecbc9`)
+  and linked from the lessons index. Session temp files (issue dumps and PR
+  body) were removed; only committed fixtures remain.
 - **Next safe step:** check the next normal scheduled run's actual URLs and
   engine completion, and record it as the new baseline.
 
