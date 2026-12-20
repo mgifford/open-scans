@@ -1,10 +1,12 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-20
-**Current checkpoint:** `73163119` on `main` — reporting consolidation and
-Pages deployment fixes (#507–#515, #517–#519). The scan workflow also commits
-checkpoint artifacts to `main`, so this names the last handoff-relevant merge,
-not necessarily the current head.
+**Current checkpoint:** `df966c95` on `main` — explicit benchmark target scope
+fix (#522, PR #523). The scan workflow also commits checkpoint artifacts to
+`main`, so this names the last handoff-relevant merge, not necessarily the
+current head.
+**Previous checkpoint:** `73163119` on `main` — reporting consolidation and
+Pages deployment fixes (#507–#515, #517–#519).
 **Previous checkpoint:** `6cd130e5` (conforming-control integration, PR #491).
 The scan workflow also commits checkpoint artifacts to `main`, so this names
 the last handoff-relevant merge, not the current head.
@@ -29,6 +31,7 @@ was verified, not the full requirement set.
 This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests. Process lessons from this workstream are in
+[LESSONS-LEARNED-2026-12-20.md](LESSONS-LEARNED-2026-12-20.md),
 [LESSONS-LEARNED-2026-12-16.md](LESSONS-LEARNED-2026-12-16.md) and
 [LESSONS-LEARNED-2026-12-11.md](LESSONS-LEARNED-2026-12-11.md).
 
@@ -36,10 +39,12 @@ schemas or tests. Process lessons from this workstream are in
 
 ## 2026-12-20 explicit benchmark target scope (#522)
 
-- **Branch:** `fix/522-explicit-target-scope`, commit `b8048d23`, PR
-  [#523](https://github.com/mgifford/open-scans/pull/523). Not merged. No
-  public scan was triggered and no issue, manifest, report or schedule was
-  changed.
+- **Merged:** PR [#523](https://github.com/mgifford/open-scans/pull/523) is
+  squash-merged as `df966c95` on 2026-12-20 (branch commits `b8048d23` and
+  `511e30d8`). The remote branch was auto-deleted; the verified local branch
+  and the stale `docs/lessons-2026-12-16` branch were deleted after checking
+  their contents against main. No public scan was triggered and no issue,
+  manifest, report or schedule was changed.
 - **What changed:** `scanner/parse-issue.mjs` treats a `Scope: Explicit target
   page.` declaration in `Scan configuration` as an opt-in exact scope. Only the
   dedicated `Target website` or `URLs` section counts; reference links stay out
@@ -49,7 +54,8 @@ schemas or tests. Process lessons from this workstream are in
   single-URL crawl discovery. Fixtures from #494 and #497 plus parser and
   dispatch tests were added; the contract is recorded in
   `docs/SCHEDULING-ARCHITECTURE.md`.
-- **Verified:** `node --test tests/unit/parse-explicit-target-scope.test.mjs
+- **Verified:** PR CI `Lint and unit tests` and AccessLint passed. Before the
+  merge, `node --test tests/unit/parse-explicit-target-scope.test.mjs
   tests/unit/parse-issue.test.mjs tests/unit/audit-dispatch.test.mjs
   tests/unit/scheduled-audit.test.mjs` — 146 pass, 0 fail. `npm test` — 1555
   pass, 1 skip, 0 fail (pre-existing public Sa11y fixture skip). `npm run lint`
@@ -57,11 +63,19 @@ schemas or tests. Process lessons from this workstream are in
   reference links included). After: exactly the one target in each fixture,
   `needsCrawl: false`, `crawlBaseUrl: null`. A newly planned #494 manifest
   freezes the one target with discovery disabled.
+  A post-merge `npm test` on the docs-only `docs/lessons-2026-12-20` branch:
+  1551 pass, 5 skip, 0 fail (`npm run lint` exit 0). Four Playwright tests
+  skipped because `chromium_headless_shell-1248` is not installed locally.
 - **Unverified / gaps:** no scheduled or public scan ran; treat the next normal
   scheduled run as a new baseline, not a gain or loss against the previous
   three-page totals.
-- **Next safe step:** review and merge PR #523 (do not auto-merge), then check
-  the next normal scheduled run's actual URLs and engine completion.
+- **Lessons and cleanup:** the #522 lessons are recorded in
+  [LESSONS-LEARNED-2026-12-20.md](LESSONS-LEARNED-2026-12-20.md) (wrap-up PR
+  [#524](https://github.com/mgifford/open-scans/pull/524), commit `9f9ecbc9`)
+  and linked from the lessons index. Session temp files (issue dumps and PR
+  body) were removed; only committed fixtures remain.
+- **Next safe step:** check the next normal scheduled run's actual URLs and
+  engine completion, and record it as the new baseline.
 
 ---
 
