@@ -1,5 +1,5 @@
 {
-  "scansAnalysed": 4,
+  "scansAnalysed": 5,
   "diffs": [
     {
       "from": {
@@ -111,23 +111,47 @@
         "qualweb": 0,
         "accesslint": 0
       }
+    },
+    {
+      "from": {
+        "scannedAt": "2026-11-17T18:55:50.307Z",
+        "totals": {
+          "alfa": 0,
+          "axe": 556,
+          "equalAccess": 489,
+          "qualweb": 0,
+          "accesslint": 0,
+          "combined": 1045,
+          "scannedAt": "2026-11-17T18:55:50.307Z",
+          "scannedCount": 20
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-20T17:58:05.530Z",
+        "totals": {
+          "alfa": 0,
+          "axe": 2056,
+          "equalAccess": 3349,
+          "qualweb": 0,
+          "accesslint": 0,
+          "combined": 5405,
+          "scannedAt": "2026-12-20T17:58:05.530Z",
+          "scannedCount": 50
+        }
+      },
+      "change": 4360,
+      "trend": "worsening",
+      "perScanner": {
+        "alfa": 0,
+        "axe": 1500,
+        "equalAccess": 2860,
+        "qualweb": 0,
+        "accesslint": 0
+      }
     }
   ],
   "latestDiff": {
     "from": {
-      "scannedAt": "2026-11-17T16:49:01.558Z",
-      "totals": {
-        "alfa": 0,
-        "axe": 0,
-        "equalAccess": 466,
-        "qualweb": 0,
-        "accesslint": 0,
-        "combined": 466,
-        "scannedAt": "2026-11-17T16:49:01.558Z",
-        "scannedCount": 20
-      }
-    },
-    "to": {
       "scannedAt": "2026-11-17T18:55:50.307Z",
       "totals": {
         "alfa": 0,
@@ -140,28 +164,41 @@
         "scannedCount": 20
       }
     },
-    "change": 579,
+    "to": {
+      "scannedAt": "2026-12-20T17:58:05.530Z",
+      "totals": {
+        "alfa": 0,
+        "axe": 2056,
+        "equalAccess": 3349,
+        "qualweb": 0,
+        "accesslint": 0,
+        "combined": 5405,
+        "scannedAt": "2026-12-20T17:58:05.530Z",
+        "scannedCount": 50
+      }
+    },
+    "change": 4360,
     "trend": "worsening",
     "perScanner": {
       "alfa": 0,
-      "axe": 556,
-      "equalAccess": 23,
+      "axe": 1500,
+      "equalAccess": 2860,
       "qualweb": 0,
       "accesslint": 0
     }
   },
   "overallTrend": "worsening",
   "improvingCount": 1,
-  "worseningCount": 2,
+  "worseningCount": 3,
   "latestTotals": {
     "alfa": 0,
-    "axe": 556,
-    "equalAccess": 489,
+    "axe": 2056,
+    "equalAccess": 3349,
     "qualweb": 0,
     "accesslint": 0,
-    "combined": 1045,
-    "scannedAt": "2026-11-17T18:55:50.307Z",
-    "scannedCount": 20
+    "combined": 5405,
+    "scannedAt": "2026-12-20T17:58:05.530Z",
+    "scannedCount": 50
   },
   "baselineTotals": {
     "alfa": 0,
@@ -176,34 +213,50 @@
   "latestSystemicPatterns": [
     {
       "ruleId": "axe:color-contrast",
-      "pageCount": 19,
+      "pageCount": 49,
       "pages": [
         "https://fosdem.org/2027/",
-        "https://fosdem.org/2027/support/sponsors/",
-        "https://fosdem.org/2027/practical/services/",
-        "https://fosdem.org/2027/news/call-for-stands/",
-        "https://fosdem.org/2027/about/charter/",
-        "https://fosdem.org/2027/practical/conduct/",
-        "https://fosdem.org/2027/archives/",
-        "https://fosdem.org/2027/about/",
+        "https://fosdem.org/2027/schedule/day/saturday/",
+        "https://fosdem.org/2027/schedule/day/sunday/",
+        "https://fosdem.org/2027/news/accepted-stands-complete/",
+        "https://fosdem.org/2027/news/",
+        "https://fosdem.org/2027/news/accepted-stands/",
         "https://fosdem.org/2027/news/junior-call-for-participation/",
-        "https://fosdem.org/2027/faq/"
+        "https://fosdem.org/2027/news/accepted-developer-rooms/",
+        "https://fosdem.org/2027/news/call-for-main-track/",
+        "https://fosdem.org/2027/news/call-for-stands/"
       ]
     },
     {
       "ruleId": "axe:landmark-unique",
-      "pageCount": 19,
+      "pageCount": 49,
       "pages": [
         "https://fosdem.org/2027/",
-        "https://fosdem.org/2027/support/sponsors/",
-        "https://fosdem.org/2027/practical/services/",
-        "https://fosdem.org/2027/news/call-for-stands/",
-        "https://fosdem.org/2027/about/charter/",
-        "https://fosdem.org/2027/practical/conduct/",
-        "https://fosdem.org/2027/archives/",
-        "https://fosdem.org/2027/about/",
+        "https://fosdem.org/2027/schedule/day/saturday/",
+        "https://fosdem.org/2027/schedule/day/sunday/",
+        "https://fosdem.org/2027/news/accepted-stands-complete/",
+        "https://fosdem.org/2027/news/",
+        "https://fosdem.org/2027/news/accepted-stands/",
         "https://fosdem.org/2027/news/junior-call-for-participation/",
-        "https://fosdem.org/2027/faq/"
+        "https://fosdem.org/2027/news/accepted-developer-rooms/",
+        "https://fosdem.org/2027/news/call-for-main-track/",
+        "https://fosdem.org/2027/news/call-for-stands/"
+      ]
+    },
+    {
+      "ruleId": "axe:target-size",
+      "pageCount": 49,
+      "pages": [
+        "https://fosdem.org/2027/",
+        "https://fosdem.org/2027/schedule/day/saturday/",
+        "https://fosdem.org/2027/schedule/day/sunday/",
+        "https://fosdem.org/2027/news/accepted-stands-complete/",
+        "https://fosdem.org/2027/news/",
+        "https://fosdem.org/2027/news/accepted-stands/",
+        "https://fosdem.org/2027/news/junior-call-for-participation/",
+        "https://fosdem.org/2027/news/accepted-developer-rooms/",
+        "https://fosdem.org/2027/news/call-for-main-track/",
+        "https://fosdem.org/2027/news/call-for-stands/"
       ]
     }
   ]
