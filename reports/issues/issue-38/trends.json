@@ -3,43 +3,6 @@
   "diffs": [
     {
       "from": {
-        "scannedAt": "2026-12-14T18:18:21.097Z",
-        "totals": {
-          "alfa": 0,
-          "axe": 384,
-          "equalAccess": 0,
-          "qualweb": 0,
-          "accesslint": 8930,
-          "combined": 9314,
-          "scannedAt": "2026-12-14T18:18:21.097Z",
-          "scannedCount": 70
-        }
-      },
-      "to": {
-        "scannedAt": "2026-12-15T14:12:53.485Z",
-        "totals": {
-          "alfa": 0,
-          "axe": 382,
-          "equalAccess": 0,
-          "qualweb": 0,
-          "accesslint": 8931,
-          "combined": 9313,
-          "scannedAt": "2026-12-15T14:12:53.485Z",
-          "scannedCount": 70
-        }
-      },
-      "change": -1,
-      "trend": "improving",
-      "perScanner": {
-        "alfa": 0,
-        "axe": -2,
-        "equalAccess": 0,
-        "qualweb": 0,
-        "accesslint": 1
-      }
-    },
-    {
-      "from": {
         "scannedAt": "2026-12-15T14:12:53.485Z",
         "totals": {
           "alfa": 0,
@@ -148,23 +111,47 @@
         "qualweb": 0,
         "accesslint": 2
       }
+    },
+    {
+      "from": {
+        "scannedAt": "2026-12-21T09:14:59.655Z",
+        "totals": {
+          "alfa": 0,
+          "axe": 394,
+          "equalAccess": 0,
+          "qualweb": 0,
+          "accesslint": 8928,
+          "combined": 9322,
+          "scannedAt": "2026-12-21T09:14:59.655Z",
+          "scannedCount": 70
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-21T16:29:07.716Z",
+        "totals": {
+          "alfa": 0,
+          "axe": 408,
+          "equalAccess": 0,
+          "qualweb": 0,
+          "accesslint": 8873,
+          "combined": 9281,
+          "scannedAt": "2026-12-21T16:29:07.716Z",
+          "scannedCount": 70
+        }
+      },
+      "change": -41,
+      "trend": "improving",
+      "perScanner": {
+        "alfa": 0,
+        "axe": 14,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": -55
+      }
     }
   ],
   "latestDiff": {
     "from": {
-      "scannedAt": "2026-12-21T07:06:02.179Z",
-      "totals": {
-        "alfa": 0,
-        "axe": 394,
-        "equalAccess": 0,
-        "qualweb": 0,
-        "accesslint": 8926,
-        "combined": 9320,
-        "scannedAt": "2026-12-21T07:06:02.179Z",
-        "scannedCount": 70
-      }
-    },
-    "to": {
       "scannedAt": "2026-12-21T09:14:59.655Z",
       "totals": {
         "alfa": 0,
@@ -177,93 +164,105 @@
         "scannedCount": 70
       }
     },
-    "change": 2,
-    "trend": "worsening",
+    "to": {
+      "scannedAt": "2026-12-21T16:29:07.716Z",
+      "totals": {
+        "alfa": 0,
+        "axe": 408,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": 8873,
+        "combined": 9281,
+        "scannedAt": "2026-12-21T16:29:07.716Z",
+        "scannedCount": 70
+      }
+    },
+    "change": -41,
+    "trend": "improving",
     "perScanner": {
       "alfa": 0,
-      "axe": 0,
+      "axe": 14,
       "equalAccess": 0,
       "qualweb": 0,
-      "accesslint": 2
+      "accesslint": -55
     }
   },
-  "overallTrend": "worsening",
+  "overallTrend": "improving",
   "improvingCount": 2,
   "worseningCount": 2,
   "latestTotals": {
     "alfa": 0,
-    "axe": 394,
+    "axe": 408,
     "equalAccess": 0,
     "qualweb": 0,
-    "accesslint": 8928,
-    "combined": 9322,
-    "scannedAt": "2026-12-21T09:14:59.655Z",
+    "accesslint": 8873,
+    "combined": 9281,
+    "scannedAt": "2026-12-21T16:29:07.716Z",
     "scannedCount": 70
   },
   "baselineTotals": {
     "alfa": 0,
-    "axe": 384,
+    "axe": 382,
     "equalAccess": 0,
     "qualweb": 0,
-    "accesslint": 8930,
-    "combined": 9314,
-    "scannedAt": "2026-12-14T18:18:21.097Z",
+    "accesslint": 8931,
+    "combined": 9313,
+    "scannedAt": "2026-12-15T14:12:53.485Z",
     "scannedCount": 70
   },
   "latestSystemicPatterns": [
     {
       "ruleId": "axe:region",
-      "pageCount": 51,
+      "pageCount": 54,
       "pages": [
+        "https://www.clarecoco.ie/",
+        "https://www.leicester.gov.uk/",
         "https://www.luton.gov.uk/",
         "https://www.staffordshire.gov.uk/",
         "https://www.merton.gov.uk/",
         "https://www.solihull.gov.uk/",
         "https://www.woking.gov.uk/",
+        "https://www.kingston.gov.uk/",
         "https://www.erewash.gov.uk/",
-        "https://www.northtyneside.gov.uk/",
-        "https://www.galway.ie/en",
-        "https://www.gedling.gov.uk/",
-        "https://haringey.gov.uk/"
+        "https://www.northtyneside.gov.uk/"
       ]
     },
     {
       "ruleId": "axe:landmark-one-main",
-      "pageCount": 13,
+      "pageCount": 19,
       "pages": [
+        "https://www.clarecoco.ie/",
+        "https://www.leicester.gov.uk/",
+        "https://www.merton.gov.uk/",
         "https://www.woking.gov.uk/",
+        "https://www.kingston.gov.uk/",
         "https://www.northtyneside.gov.uk/",
+        "https://www.gedling.gov.uk/",
+        "https://www.southwark.gov.uk/",
         "https://www.royalgreenwich.gov.uk/",
-        "https://www.eastcambs.gov.uk/",
-        "https://www.hart.gov.uk/",
-        "https://www.n-kesteven.gov.uk/",
-        "https://www.rutland.gov.uk/",
-        "https://southhams.gov.uk/",
-        "https://westdevon.gov.uk/",
-        "https://www.lbbd.gov.uk/"
+        "https://www.eastcambs.gov.uk/"
       ]
     },
     {
-      "ruleId": "axe:label-content-name-mismatch",
-      "pageCount": 12,
+      "ruleId": "axe:html-has-lang",
+      "pageCount": 17,
       "pages": [
-        "https://www.galway.ie/en",
+        "https://www.clarecoco.ie/",
+        "https://www.leicester.gov.uk/",
+        "https://www.merton.gov.uk/",
+        "https://www.woking.gov.uk/",
+        "https://www.kingston.gov.uk/",
+        "https://www.northtyneside.gov.uk/",
         "https://www.gedling.gov.uk/",
-        "https://www.rbwm.gov.uk/",
         "https://www.southwark.gov.uk/",
-        "https://www.lbhf.gov.uk/",
-        "https://www.wokingham.gov.uk/",
-        "https://www.knowsley.gov.uk/",
-        "https://new.calderdale.gov.uk/",
-        "https://www.sheffield.gov.uk/",
-        "https://www.croydon.gov.uk/"
+        "https://www.royalgreenwich.gov.uk/",
+        "https://www.eastcambs.gov.uk/"
       ]
     },
     {
       "ruleId": "axe:color-contrast",
-      "pageCount": 11,
+      "pageCount": 10,
       "pages": [
-        "https://www.clarecoco.ie/",
         "https://www.staffordshire.gov.uk/",
         "https://schools.essex.gov.uk/",
         "https://laois.ie/",
@@ -272,23 +271,24 @@
         "https://www.wirral.gov.uk/",
         "https://www.sstaffs.gov.uk/",
         "https://new.calderdale.gov.uk/",
-        "https://www.milton-keynes.gov.uk/"
+        "https://www.milton-keynes.gov.uk/",
+        "https://www.brighton-hove.gov.uk/"
       ]
     },
     {
-      "ruleId": "axe:html-has-lang",
-      "pageCount": 11,
+      "ruleId": "axe:label-content-name-mismatch",
+      "pageCount": 10,
       "pages": [
-        "https://www.woking.gov.uk/",
-        "https://www.northtyneside.gov.uk/",
-        "https://www.royalgreenwich.gov.uk/",
-        "https://www.eastcambs.gov.uk/",
-        "https://www.hart.gov.uk/",
-        "https://www.n-kesteven.gov.uk/",
-        "https://www.rutland.gov.uk/",
-        "https://www.lbbd.gov.uk/",
-        "https://www.redcar-cleveland.gov.uk/",
-        "https://www.west-lindsey.gov.uk/"
+        "https://www.galway.ie/en",
+        "https://www.rbwm.gov.uk/",
+        "https://www.lbhf.gov.uk/",
+        "https://www.wokingham.gov.uk/",
+        "https://www.knowsley.gov.uk/",
+        "https://new.calderdale.gov.uk/",
+        "https://www.sheffield.gov.uk/",
+        "https://www.croydon.gov.uk/",
+        "https://www.walthamforest.gov.uk/",
+        "https://www.westnorthants.gov.uk/"
       ]
     },
     {
@@ -371,15 +371,6 @@
         "https://www.tamworth.gov.uk/",
         "https://www.southkesteven.gov.uk/",
         "https://www.brighton-hove.gov.uk/"
-      ]
-    },
-    {
-      "ruleId": "axe:target-size",
-      "pageCount": 3,
-      "pages": [
-        "https://www.gedling.gov.uk/",
-        "https://www.southwark.gov.uk/",
-        "https://www.lbhf.gov.uk/"
       ]
     },
     {
