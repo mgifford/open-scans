@@ -1,0 +1,875 @@
+{
+  "schemaVersion": "act-coverage/1",
+  "generatedAt": "2026-12-22T22:04:15.798Z",
+  "issueNumber": 495,
+  "scanTitle": "Complete audit - Accessible University After",
+  "engineExecution": {
+    "axe": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 11,
+      "failedRuns": 0
+    },
+    "alfa": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 11,
+      "failedRuns": 0
+    },
+    "equalAccess": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 11,
+      "failedRuns": 0
+    },
+    "accesslint": {
+      "status": "partial",
+      "error": "page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'default-src 'none''. Either the 'unsafe-inline' keyword, a hash ('sha256-KqJA1m/a7A+KctYBKJR75bChscDI9FIV+NeO58+zJmA='), or a nonce ('nonce-...') is required to enable inline execution. Note also tha",
+      "executedRuns": 10,
+      "failedRuns": 1
+    },
+    "sa11y": {
+      "status": "partial",
+      "error": "Sa11y bundle could not be loaded: page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'default-src 'none''. Either the 'unsafe-inline' keyword, a hash ('sha256-TXjx7A0SelHCBYCFNUiP5VtIAWSSr/IQaHkTLBoPv4Q='), or a nonce ('nonce-...') is required to enab",
+      "executedRuns": 10,
+      "failedRuns": 1
+    }
+  },
+  "summary": {
+    "actRulesObserved": 14,
+    "multipleEngines": 8,
+    "multipleEnginesWithSilence": 1,
+    "singleEngine": 5,
+    "reviewSuggested": 6
+  },
+  "rules": [
+    {
+      "actRuleId": "afw4f7",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/afw4f7/",
+      "title": "Text has minimum contrast",
+      "ruleType": "atomic",
+      "ruleStatus": "proposed",
+      "wcag": [
+        "1.4.3"
+      ],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "color-contrast",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "text_contrast_sufficient",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "distinguishable/color-contrast",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "equalAccess",
+        "accesslint"
+      ],
+      "enginesReporting": [
+        "axe",
+        "equalAccess",
+        "accesslint"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "axe": 29,
+        "equalAccess": 29,
+        "accesslint": 21
+      },
+      "findings": 79,
+      "distinctTargets": 27,
+      "coverage": "multiple-engines",
+      "reviewSuggested": false
+    },
+    {
+      "actRuleId": "b5c3f8",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/b5c3f8/",
+      "title": null,
+      "ruleType": null,
+      "ruleStatus": null,
+      "wcag": [],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "html-has-lang",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r4",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "html_lang_exists",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "readable/html-has-lang",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "META_LANG",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint",
+        "sa11y"
+      ],
+      "enginesReporting": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint",
+        "sa11y"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "axe": 8,
+        "alfa": 8,
+        "equalAccess": 8,
+        "accesslint": 7,
+        "sa11y": 7
+      },
+      "findings": 38,
+      "distinctTargets": 3,
+      "coverage": "multiple-engines",
+      "reviewSuggested": false
+    },
+    {
+      "actRuleId": "e086e5",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/e086e5/",
+      "title": "Form field has non-empty accessible name",
+      "ruleType": "atomic",
+      "ruleStatus": null,
+      "wcag": [
+        "4.1.2"
+      ],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "aria-input-field-name",
+          "status": "verified"
+        },
+        {
+          "engine": "axe",
+          "ruleId": "label",
+          "status": "verified"
+        },
+        {
+          "engine": "axe",
+          "ruleId": "select-name",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r8",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "input_label_exists",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "labels-and-names/form-label",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint"
+      ],
+      "enginesReporting": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "axe": 9,
+        "alfa": 9,
+        "equalAccess": 10,
+        "accesslint": 9
+      },
+      "findings": 37,
+      "distinctTargets": 10,
+      "coverage": "multiple-engines",
+      "reviewSuggested": false
+    },
+    {
+      "actRuleId": "23a2a8",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/23a2a8/",
+      "title": "Image has non-empty accessible name",
+      "ruleType": "atomic",
+      "ruleStatus": "proposed",
+      "wcag": [
+        "1.1.1"
+      ],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "image-alt",
+          "status": "verified"
+        },
+        {
+          "engine": "axe",
+          "ruleId": "role-img-alt",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r2",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "img_alt_valid",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "text-alternatives/img-alt",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "ALT_UNPRONOUNCEABLE",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "LINK_ALT_UNPRONOUNCEABLE",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "MISSING_ALT",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "MISSING_ALT_LINK",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "MISSING_ALT_LINK_HAS_TEXT",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint",
+        "sa11y"
+      ],
+      "enginesReporting": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint",
+        "sa11y"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "axe": 6,
+        "alfa": 6,
+        "equalAccess": 6,
+        "accesslint": 8,
+        "sa11y": 8
+      },
+      "findings": 34,
+      "distinctTargets": 8,
+      "coverage": "multiple-engines",
+      "reviewSuggested": false
+    },
+    {
+      "actRuleId": "5c01ea",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/5c01ea/",
+      "title": null,
+      "ruleType": null,
+      "ruleStatus": null,
+      "wcag": [],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "aria-allowed-attr",
+          "status": "verified"
+        },
+        {
+          "engine": "axe",
+          "ruleId": "aria-prohibited-attr",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r18",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "aria_attribute_valid",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "equalAccess"
+      ],
+      "enginesReporting": [
+        "axe"
+      ],
+      "enginesSilentButExecuted": [
+        "alfa",
+        "equalAccess"
+      ],
+      "observations": {
+        "axe": 32
+      },
+      "findings": 32,
+      "distinctTargets": 0,
+      "coverage": "single-engine",
+      "reviewSuggested": true
+    },
+    {
+      "actRuleId": "c487ae",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/c487ae/",
+      "title": "Link has non-empty accessible name",
+      "ruleType": "atomic",
+      "ruleStatus": "proposed",
+      "wcag": [
+        "1.1.1",
+        "2.4.4",
+        "4.1.2"
+      ],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "area-alt",
+          "status": "verified"
+        },
+        {
+          "engine": "axe",
+          "ruleId": "link-name",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r11",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "a_text_purpose",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "navigable/link-name",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "LINK_EMPTY",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "LINK_EMPTY_LABELLEDBY",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "LINK_EMPTY_NO_LABEL",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "LINK_IMAGE_NO_ALT_TEXT",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "LINK_UNPRONOUNCEABLE",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint",
+        "sa11y"
+      ],
+      "enginesReporting": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint",
+        "sa11y"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "axe": 7,
+        "alfa": 7,
+        "equalAccess": 7,
+        "accesslint": 6,
+        "sa11y": 4
+      },
+      "findings": 31,
+      "distinctTargets": 7,
+      "coverage": "multiple-engines",
+      "reviewSuggested": false
+    },
+    {
+      "actRuleId": "09o5cg",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/09o5cg/",
+      "title": "Text has enhanced contrast",
+      "ruleType": "atomic",
+      "ruleStatus": "proposed",
+      "wcag": [
+        "1.4.6"
+      ],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "color-contrast",
+          "status": "verified"
+        },
+        {
+          "engine": "axe",
+          "ruleId": "color-contrast-enhanced",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "distinguishable/color-contrast-enhanced",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "accesslint"
+      ],
+      "enginesReporting": [
+        "axe"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "axe": 29
+      },
+      "findings": 29,
+      "distinctTargets": 6,
+      "coverage": "single-engine",
+      "reviewSuggested": true
+    },
+    {
+      "actRuleId": "b4f0c3",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/b4f0c3/",
+      "title": "Meta viewport allows for zoom",
+      "ruleType": "atomic",
+      "ruleStatus": "proposed",
+      "wcag": [
+        "1.4.4",
+        "1.4.10"
+      ],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "meta-viewport",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r47",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "distinguishable/meta-viewport",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "META_MAX",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "META_SCALABLE",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "accesslint",
+        "sa11y"
+      ],
+      "enginesReporting": [
+        "axe",
+        "alfa",
+        "accesslint",
+        "sa11y"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "axe": 7,
+        "alfa": 7,
+        "accesslint": 7,
+        "sa11y": 7
+      },
+      "findings": 28,
+      "distinctTargets": 2,
+      "coverage": "multiple-engines",
+      "reviewSuggested": false
+    },
+    {
+      "actRuleId": "97a4e1",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/",
+      "title": "Button has non-empty accessible name",
+      "ruleType": "atomic",
+      "ruleStatus": null,
+      "wcag": [
+        "4.1.2"
+      ],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "aria-command-name",
+          "status": "verified"
+        },
+        {
+          "engine": "axe",
+          "ruleId": "button-name",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r12",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "input_label_exists",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "labels-and-names/button-name",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "BTN_EMPTY",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "BTN_EMPTY_LABELLEDBY",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint",
+        "sa11y"
+      ],
+      "enginesReporting": [
+        "axe",
+        "equalAccess"
+      ],
+      "enginesSilentButExecuted": [
+        "alfa"
+      ],
+      "observations": {
+        "axe": 16,
+        "equalAccess": 10
+      },
+      "findings": 26,
+      "distinctTargets": 10,
+      "coverage": "multiple-engines-with-silence",
+      "reviewSuggested": true
+    },
+    {
+      "actRuleId": "m6b1q3",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/m6b1q3/",
+      "title": "Menuitem has non-empty accessible name",
+      "ruleType": "atomic",
+      "ruleStatus": null,
+      "wcag": [
+        "4.1.2"
+      ],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "button-name",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r94",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "aria_widget_labelled",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "labels-and-names/aria-command-name",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint"
+      ],
+      "enginesReporting": [
+        "axe"
+      ],
+      "enginesSilentButExecuted": [
+        "alfa",
+        "equalAccess"
+      ],
+      "observations": {
+        "axe": 16
+      },
+      "findings": 16,
+      "distinctTargets": 0,
+      "coverage": "single-engine",
+      "reviewSuggested": true
+    },
+    {
+      "actRuleId": "bf051a",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/bf051a/",
+      "title": null,
+      "ruleType": null,
+      "ruleStatus": null,
+      "wcag": [],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "html-lang-valid",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r5",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "html_lang_valid",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "readable/html-lang-valid",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "META_LANG",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "META_LANG_VALID",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint",
+        "sa11y"
+      ],
+      "enginesReporting": [
+        "sa11y"
+      ],
+      "enginesSilentButExecuted": [
+        "axe",
+        "alfa",
+        "equalAccess"
+      ],
+      "observations": {
+        "sa11y": 7
+      },
+      "findings": 7,
+      "distinctTargets": 0,
+      "coverage": "single-engine",
+      "reviewSuggested": true
+    },
+    {
+      "actRuleId": "674b10",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/674b10/",
+      "title": "Role attribute has valid value",
+      "ruleType": "atomic",
+      "ruleStatus": null,
+      "wcag": [],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "aria-roles",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r110",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r21",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "aria_role_allowed",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "aria/aria-roles",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint"
+      ],
+      "enginesReporting": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "axe": 1,
+        "alfa": 2,
+        "equalAccess": 1,
+        "accesslint": 1
+      },
+      "findings": 5,
+      "distinctTargets": 1,
+      "coverage": "multiple-engines",
+      "reviewSuggested": false
+    },
+    {
+      "actRuleId": "5f99a7",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/5f99a7/",
+      "title": null,
+      "ruleType": null,
+      "ruleStatus": null,
+      "wcag": [],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "aria-valid-attr",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r20",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "aria_attribute_allowed",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "aria/aria-valid-attr",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint"
+      ],
+      "enginesReporting": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "axe": 1,
+        "alfa": 1,
+        "equalAccess": 1,
+        "accesslint": 1
+      },
+      "findings": 4,
+      "distinctTargets": 1,
+      "coverage": "multiple-engines",
+      "reviewSuggested": false
+    },
+    {
+      "actRuleId": "5effbb",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/5effbb/",
+      "title": "Link in context is descriptive",
+      "ruleType": "atomic",
+      "ruleStatus": "proposed",
+      "wcag": [
+        "2.4.4"
+      ],
+      "mappings": [
+        {
+          "engine": "sa11y",
+          "ruleId": "LINK_STOPWORD",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "sa11y"
+      ],
+      "enginesReporting": [
+        "sa11y"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "sa11y": 3
+      },
+      "findings": 3,
+      "distinctTargets": 3,
+      "coverage": "single-engine",
+      "reviewSuggested": true
+    }
+  ]
+}
