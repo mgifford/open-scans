@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "auditId": "issue-495-2026-12-22T05:00:00.000Z",
+  "issueNumber": 495,
+  "issueTitle": "TUESDAY: ALL Complete audit - Accessible University After",
+  "issueUrl": "https://github.com/mgifford/open-scans/issues/495",
+  "trigger": "schedule",
+  "scheduledFor": "2026-12-22T05:00:00.000Z",
+  "scheduledForLocalDate": "2026-12-22",
+  "timeZone": "America/Toronto",
+  "deadlineAt": "2026-12-23T05:00:00.000Z",
+  "createdAt": "2026-12-22T19:39:44.820Z",
+  "status": "running",
+  "recovered": true,
+  "recoveredAt": "2026-12-22T19:39:44.820Z",
+  "scope": {
+    "seedUrl": "https://openassessittoolkit.github.io/accessible_u/after_u.html",
+    "allowedOrigins": [
+      "https://openassessittoolkit.github.io"
+    ],
+    "allowedPathPrefixes": [
+      "/accessible_u/"
+    ]
+  },
+  "configuration": {
+    "engines": [
+      "all"
+    ],
+    "browser": "chromium",
+    "resolvedBrowser": "chromium",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "colorScheme": "both",
+    "requestedUrls": [
+      "https://openassessittoolkit.github.io/accessible_u/after_u.html"
+    ],
+    "needsCrawl": false,
+    "crawlBaseUrl": null,
+    "crawlPageCount": null
+  },
+  "execution": {
+    "unit": "url-evaluation",
+    "plannedEvaluations": 0,
+    "completedEvaluations": 0,
+    "failedEvaluations": 0,
+    "pendingEvaluations": 0,
+    "reusedEvaluations": 0,
+    "attempts": 1,
+    "failures": 0,
+    "maxAttempts": 3,
+    "lastAttemptAt": "2026-12-22T19:39:44.820Z",
+    "notBefore": "2026-12-22T19:39:44.820Z",
+    "coverage": "none"
+  },
+  "publication": {
+    "status": "none",
+    "reportPath": null,
+    "publishedAt": null
+  },
+  "lease": {
+    "attemptId": "51151422326-issue-495-2026-12-22T05-00-00-000Z",
+    "workerId": "github-run-51151422326",
+    "acquiredAt": "2026-12-22T19:39:44.820Z",
+    "expiresAt": "2026-12-22T22:39:44.820Z"
+  },
+  "terminalReason": null,
+  "revision": 1,
+  "updatedAt": "2026-12-22T19:39:44.820Z",
+  "completedAt": null
+}
