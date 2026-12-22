@@ -1,0 +1,392 @@
+{
+  "schemaVersion": "history-comparison/1",
+  "generatedAt": "2026-12-22T09:07:24.324Z",
+  "previous": {
+    "generatedAt": "2026-12-16T18:07:50.850Z",
+    "issueNumber": 494,
+    "scanTitle": "Complete audit - Accessible University Before",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 572,
+      "repeatedObservations": 0,
+      "correlatedObservations": 105,
+      "singleEngineObservations": 17,
+      "insufficientEvidenceObservations": 450,
+      "notComparableObservations": 0,
+      "correlatedIssues": 35,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 35,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 17,
+      "relatedFindings": 1,
+      "targetDisagreements": 7
+    }
+  },
+  "current": {
+    "generatedAt": "2026-12-22T09:07:24.291Z",
+    "issueNumber": 494,
+    "scanTitle": "Complete audit - Accessible University Before",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 784,
+      "repeatedObservations": 0,
+      "correlatedObservations": 155,
+      "singleEngineObservations": 24,
+      "insufficientEvidenceObservations": 605,
+      "notComparableObservations": 0,
+      "correlatedIssues": 50,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 50,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 24,
+      "relatedFindings": 1,
+      "targetDisagreements": 8
+    }
+  },
+  "comparable": true,
+  "comparability": {
+    "status": "comparable-with-unknown-conditions",
+    "comparable": true,
+    "confounders": [],
+    "reasons": [
+      "one execution has no recorded scan context",
+      "engine versions are not recorded in both executions"
+    ]
+  },
+  "comparisonId": "7bd2dbd68843a6f06cc91f16c2cf3b3c104be1f30de6617d4902e447bc309534",
+  "metadataDifferences": [],
+  "counts": {
+    "previousIssues": 35,
+    "currentIssues": 50,
+    "persisting": 35,
+    "changed": 0,
+    "new": 15,
+    "notObserved": 0
+  },
+  "reconciliation": {
+    "currentAccountedFor": 50,
+    "currentIssues": 50,
+    "previousAccountedFor": 35,
+    "previousIssues": 35,
+    "complete": true
+  },
+  "changes": {
+    "persisting": [
+      {
+        "correlatedIssueId": "0565584921b3910d23a6b4f8e01c08b0908eb3de39b94740dc1bd63ff2323e1f",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:23a2a8",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[1]/a[1]/img[1]"
+      },
+      {
+        "correlatedIssueId": "bc7111697966f30cd14cf0095cc69adbb7f8177e0e8e0de65b1dc31dcf873903",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:23a2a8",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[1]/a[1]/img[1]"
+      },
+      {
+        "correlatedIssueId": "5e8841aa764f18b79a639d7c263e528a1e05a56991a6a251f0ceca1c5db54a60",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:23a2a8",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[6]/img[1]"
+      },
+      {
+        "correlatedIssueId": "60e833ea76dea23db45243ba2ed64b55cf60261e3ab0c89d7f9fd19057a30ea0",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "e17b093c3f050ea73d8a388d319dbdcc0a4b42b96e2e128c46cd0d6697eccaed",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "a915af76fc1562820c06abb29244e7a2bcfb8c08ba11208828541d13e7c44e93",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:23a2a8",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[2]/div[1]/img[1]"
+      },
+      {
+        "correlatedIssueId": "2dad1f84ecffe474a6e238878cfe2e818220755ecaf906c589478b5312f29c5b",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:23a2a8",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[2]/div[2]/img[1]"
+      },
+      {
+        "correlatedIssueId": "4dbfa657e5452f9c02fc5f6b662b15c47f6dccc9da98dd01dd96318d16d03358",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:23a2a8",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/img[1]"
+      },
+      {
+        "correlatedIssueId": "954618c57e588590f524a6242581bbd1e9cdf22b6003bb8036d8a1ded56586c6",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]"
+      },
+      {
+        "correlatedIssueId": "54c658a48b7a902e8bf234165e0b30a00c2e9c8c0ee50a428b22c16fe248e994",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "8c0dfe105736632198a9163ec1f20b4fa69cbfe8c0c01962fb14cb60bc976a7d",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[6]/input[1]"
+      },
+      {
+        "correlatedIssueId": "c387054cbbfbf70152c46cc17513b334c8378550dfc0b692b68c6b8e85cfff3d",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:afw4f7",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "5c483a746548182f59260f143e8609214dcd5b609912dd2854e81543b8f90601",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:b4f0c3",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/head[1]/meta[2]"
+      },
+      {
+        "correlatedIssueId": "d2e49c7fab0ef3cd27d82f2d4a94c954b958640e5b3149c33d8d75c41e687778",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "4dbc0377904b944d64e8185103797641b64dd786e80c06460e572740118f10f5",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "b5ebfa466a19dfc71946abb677af8c7a6efdcd1b6be89b269e959762a4d1e332",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[1]/nav[1]/ul[1]/li[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "88a6453058199c6f883f75f6275c95f83da48763a217cd9b8f9b8fdffb26d37f",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[2]/input[1]"
+      },
+      {
+        "correlatedIssueId": "16b4cd1272fa320c9e6c611677c52a1f4936b0d341840c800d51d1bd385945cb",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[3]/input[1]"
+      },
+      {
+        "correlatedIssueId": "53f9f13a7dc0a806bd3621d7b6d1cc2598ecdd6a887ffa18b87dcf048d6f5fac",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[4]/input[1]"
+      },
+      {
+        "correlatedIssueId": "52a2957abca04b11e025a731f01c82b085ebd4f7f5436ea411be2923d599f345",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:23a2a8",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[2]/a[1]/img[1]"
+      },
+      {
+        "correlatedIssueId": "450b0b1d98f54683e9c666a3253287de22e5c9af95bc6f433da7a3ff6ebe3cfe",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:23a2a8",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[1]/div[1]/div[3]/a[1]/img[1]"
+      },
+      {
+        "correlatedIssueId": "15e0242d070376ed8948ff03f4c3cb4b3c8547827bf7d5041dcacd68f74d5cb9",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:5f99a7",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[4]"
+      },
+      {
+        "correlatedIssueId": "30a94adfde6f4e8a2a0ffd1a8639f47a477f498fa97dd3aef5c33bcf2aa6c510",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:674b10",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[4]"
+      },
+      {
+        "correlatedIssueId": "9d5b8f104d5631444a5902c78dcfbfa2b4fe635a0a4efb08823a92c009c7bd32",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:afw4f7",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[1]/nav[1]/ul[1]/li[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "d7cf6296d4c8b9cfec51e5913226646c5ba7828e6d30f926907c74416a7e25b5",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:afw4f7",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[2]/p[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "0dc0418487e016f07fcd8ee94a703327107ce8fb5472e0cd47d8f1d5582caefe",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:afw4f7",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[2]/p[1]/a[2]"
+      },
+      {
+        "correlatedIssueId": "4ec3c0aa8a117b9f386278fde1344b76c10b98e975cbeb29ed3d566bc2c89b24",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:afw4f7",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/div[2]/p[1]/a[3]"
+      },
+      {
+        "correlatedIssueId": "8d7bdb4f7b70b3d2387c89db124daf1c427195b238cffab1c6a7cfcf3705212f",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:afw4f7",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[1]/section[1]/p[2]/a[1]"
+      },
+      {
+        "correlatedIssueId": "357fd495288949fc342347a8403fda529e827426c99ce1bddc811cc5dd20eaa6",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:afw4f7",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[2]"
+      },
+      {
+        "correlatedIssueId": "dc713f2f659735b685c997ac5ec9db699287324e9ab21caa4d554b9ab04a8cdc",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:afw4f7",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[4]/div[1]/div[2]/a[2]"
+      },
+      {
+        "correlatedIssueId": "9b7cc1ef8a0acb5b0bc0d71da58e4ef23e79eeeb8b58e461d2c7f654aa3f92db",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[1]/input[1]"
+      },
+      {
+        "correlatedIssueId": "3f8e63c7399a9e3d2a0f281687fd164834d3a00c09ac77567faa6b18c7e64f40",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[2]/input[1]"
+      },
+      {
+        "correlatedIssueId": "fbfa56b5c2804f328930effa96951995f86b0e5a576946a719d356c3cfa37ba3",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[3]/input[1]"
+      },
+      {
+        "correlatedIssueId": "ca6d7c84d8ee8b94e725f62ea8b6ffe9826b7cd75ad2f65c9491ad55d77b6606",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[4]/input[1]"
+      },
+      {
+        "correlatedIssueId": "e5a6cd323d5be7d3e6e9686b97fb51cac466aae9c70b4242a35d8957cf794959",
+        "url": "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249:/html[1]/body[1]/div[1]/div[3]/div[1]/div[2]/section[1]/div[2]/form[1]/div[5]/div[2]/div[5]/input[1]"
+      }
+    ],
+    "changed": [],
+    "new": [
+      {
+        "correlatedIssueId": "299ce9ab1d93e4fa19bb533a650f17f1b9be9867ec335c2ea531be64f799bc87",
+        "url": "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%1",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:28cf75ec0279d154a088abe1143bd69bd3b50ad67a0437e9215c24d5024a6093:/html[1]"
+      },
+      {
+        "correlatedIssueId": "c47f6193a9fedb7a63be4e16e8d47009c0cded924ed9776884b1a3fd2883baa4",
+        "url": "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%2",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:28cf75ec0279d154a088abe1143bd69bd3b50ad67a0437e9215c24d5024a6093:/html[1]"
+      },
+      {
+        "correlatedIssueId": "dda37f03dbd4af3dde95afd1f9c1b821c1877e4378d023cede9c68504f8c4445",
+        "url": "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%201",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:28cf75ec0279d154a088abe1143bd69bd3b50ad67a0437e9215c24d5024a6093:/html[1]"
+      },
+      {
+        "correlatedIssueId": "cea791af734d954abca263024f83585a1e185e569b978e29d1416223b1b9742f",
+        "url": "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%202",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:28cf75ec0279d154a088abe1143bd69bd3b50ad67a0437e9215c24d5024a6093:/html[1]"
+      },
+      {
+        "correlatedIssueId": "73c1254db3e6a5ffd660c01e950b3a4717aceb262f93309d2401f3dd9f8ba762",
+        "url": "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%203",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:28cf75ec0279d154a088abe1143bd69bd3b50ad67a0437e9215c24d5024a6093:/html[1]"
+      },
+      {
+        "correlatedIssueId": "115c090311fd183748783d0f74fda2b29a73563eddfae80a2f72e0dfd739ee24",
+        "url": "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide3",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:28cf75ec0279d154a088abe1143bd69bd3b50ad67a0437e9215c24d5024a6093:/html[1]"
+      },
+      {
+        "correlatedIssueId": "c7cf9b6905554367fad0168a9b8cbac2068b893179f8394867f63a37664e7072",
+        "url": "https://openassessittoolkit.github.io/accessible_u/cheatsheet.html",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:f8ef39ac441db5da18fee182d4d671362717789aa30eae64173b4ed19c75b387:/html[1]"
+      },
+      {
+        "correlatedIssueId": "bc05dd1e3cd06eccc1acde759ce727fb87457d04c78cbbff229e68a7f65e26a1",
+        "url": "https://openassessittoolkit.github.io/accessible_u/cheatsheet.html",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:f8ef39ac441db5da18fee182d4d671362717789aa30eae64173b4ed19c75b387:/html[1]/body[1]/div[1]/a[1]"
+      },
+      {
+        "correlatedIssueId": "565d19aa18bdf3281de759edcf3202b49d5c07817d162762a8e279b49d8c6e97",
+        "url": "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%1",
+        "family": "act:b4f0c3",
+        "targetId": "dom:v1:28cf75ec0279d154a088abe1143bd69bd3b50ad67a0437e9215c24d5024a6093:/html[1]/head[1]/meta[2]"
+      },
+      {
+        "correlatedIssueId": "5fba928e9e36d5bad9ce899445b2f9d0d8ab163a96a845f45803f2c3f0ff11f5",
+        "url": "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%2",
+        "family": "act:b4f0c3",
+        "targetId": "dom:v1:28cf75ec0279d154a088abe1143bd69bd3b50ad67a0437e9215c24d5024a6093:/html[1]/head[1]/meta[2]"
+      },
+      {
+        "correlatedIssueId": "9c219a06c2edcecdaf9e1b7f00a89fe84a86c9842fe2ff39c829ebc7cefade8a",
+        "url": "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%201",
+        "family": "act:b4f0c3",
+        "targetId": "dom:v1:28cf75ec0279d154a088abe1143bd69bd3b50ad67a0437e9215c24d5024a6093:/html[1]/head[1]/meta[2]"
+      },
+      {
+        "correlatedIssueId": "740a0f78012b1c8a9c44cba713be30bcf559f78936422a734d9db0afe43de6e7",
+        "url": "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%202",
+        "family": "act:b4f0c3",
+        "targetId": "dom:v1:28cf75ec0279d154a088abe1143bd69bd3b50ad67a0437e9215c24d5024a6093:/html[1]/head[1]/meta[2]"
+      },
+      {
+        "correlatedIssueId": "023976d44e3b9c5c4882ea49992921ca4156a95b49e0394ce6853b9812ef2fc5",
+        "url": "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%203",
+        "family": "act:b4f0c3",
+        "targetId": "dom:v1:28cf75ec0279d154a088abe1143bd69bd3b50ad67a0437e9215c24d5024a6093:/html[1]/head[1]/meta[2]"
+      },
+      {
+        "correlatedIssueId": "a4a884b0953e09b5507c53baec81ff6976ed47a940794222abc6591ca1001c24",
+        "url": "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide3",
+        "family": "act:b4f0c3",
+        "targetId": "dom:v1:28cf75ec0279d154a088abe1143bd69bd3b50ad67a0437e9215c24d5024a6093:/html[1]/head[1]/meta[2]"
+      },
+      {
+        "correlatedIssueId": "c41024791354128a43c08995ca818ba094c63e8acdb6dbe34c902f7cdb31e8c3",
+        "url": "https://openassessittoolkit.github.io/accessible_u/cheatsheet.html",
+        "family": "act:afw4f7",
+        "targetId": "dom:v1:f8ef39ac441db5da18fee182d4d671362717789aa30eae64173b4ed19c75b387:/html[1]/body[1]/div[1]/p[4]/a[1]"
+      }
+    ],
+    "notObserved": []
+  },
+  "attribution": []
+}
