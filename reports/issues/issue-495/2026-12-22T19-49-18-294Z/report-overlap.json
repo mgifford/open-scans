@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-12-22T19:48:34.887Z",
+  "issueNumber": 495,
+  "scanTitle": "Complete audit - Accessible University After",
+  "scannersInUse": [
+    "axe",
+    "alfa",
+    "equalAccess",
+    "accesslint",
+    "sa11y"
+  ],
+  "scannerStats": {
+    "axe": {
+      "label": "axe",
+      "failed": 125,
+      "uniqueFailed": 125,
+      "duplicates": 0
+    },
+    "alfa": {
+      "label": "ALFA",
+      "failed": 309,
+      "uniqueFailed": 309,
+      "duplicates": 0
+    },
+    "equalAccess": {
+      "label": "Equal Access",
+      "failed": 171,
+      "uniqueFailed": 171,
+      "duplicates": 0
+    },
+    "accesslint": {
+      "label": "AccessLint",
+      "failed": 86,
+      "uniqueFailed": 86,
+      "duplicates": 0
+    },
+    "sa11y": {
+      "label": "sa11y",
+      "failed": 93,
+      "uniqueFailed": 93,
+      "duplicates": 0
+    },
+    "qualweb": {
+      "label": "QualWeb",
+      "failed": 0,
+      "uniqueFailed": 0,
+      "duplicates": 0
+    }
+  },
+  "matrix": {
+    "axe": {
+      "axe": 124,
+      "alfa": 0,
+      "equalAccess": 0,
+      "accesslint": 0,
+      "sa11y": 0
+    },
+    "alfa": {
+      "axe": 0,
+      "alfa": 309,
+      "equalAccess": 0,
+      "accesslint": 0,
+      "sa11y": 0
+    },
+    "equalAccess": {
+      "axe": 0,
+      "alfa": 0,
+      "equalAccess": 171,
+      "accesslint": 0,
+      "sa11y": 0
+    },
+    "accesslint": {
+      "axe": 0,
+      "alfa": 0,
+      "equalAccess": 0,
+      "accesslint": 86,
+      "sa11y": 0
+    },
+    "sa11y": {
+      "axe": 0,
+      "alfa": 0,
+      "equalAccess": 0,
+      "accesslint": 0,
+      "sa11y": 93
+    }
+  },
+  "duplicateFindingTotals": 0,
+  "overlapEntryCount": 0,
+  "overlapEntries": [],
+  "actConsensusEntryCount": 0,
+  "actConsensusEntries": []
+}
