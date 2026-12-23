@@ -1,5 +1,5 @@
 {
-  "scansAnalysed": 4,
+  "scansAnalysed": 5,
   "diffs": [
     {
       "from": {
@@ -111,23 +111,47 @@
         "qualweb": 0,
         "accesslint": 15
       }
+    },
+    {
+      "from": {
+        "scannedAt": "2026-12-22T22:04:15.550Z",
+        "totals": {
+          "alfa": 403,
+          "axe": 173,
+          "equalAccess": 213,
+          "qualweb": 0,
+          "accesslint": 101,
+          "combined": 890,
+          "scannedAt": "2026-12-22T22:04:15.550Z",
+          "scannedCount": 11
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-23T00:00:41.350Z",
+        "totals": {
+          "alfa": 403,
+          "axe": 173,
+          "equalAccess": 213,
+          "qualweb": 0,
+          "accesslint": 101,
+          "combined": 890,
+          "scannedAt": "2026-12-23T00:00:41.350Z",
+          "scannedCount": 11
+        }
+      },
+      "change": 0,
+      "trend": "stable",
+      "perScanner": {
+        "alfa": 0,
+        "axe": 0,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": 0
+      }
     }
   ],
   "latestDiff": {
     "from": {
-      "scannedAt": "2026-12-22T19:48:34.512Z",
-      "totals": {
-        "alfa": 309,
-        "axe": 125,
-        "equalAccess": 171,
-        "qualweb": 0,
-        "accesslint": 86,
-        "combined": 691,
-        "scannedAt": "2026-12-22T19:48:34.512Z",
-        "scannedCount": 11
-      }
-    },
-    "to": {
       "scannedAt": "2026-12-22T22:04:15.550Z",
       "totals": {
         "alfa": 403,
@@ -140,17 +164,30 @@
         "scannedCount": 11
       }
     },
-    "change": 199,
-    "trend": "worsening",
+    "to": {
+      "scannedAt": "2026-12-23T00:00:41.350Z",
+      "totals": {
+        "alfa": 403,
+        "axe": 173,
+        "equalAccess": 213,
+        "qualweb": 0,
+        "accesslint": 101,
+        "combined": 890,
+        "scannedAt": "2026-12-23T00:00:41.350Z",
+        "scannedCount": 11
+      }
+    },
+    "change": 0,
+    "trend": "stable",
     "perScanner": {
-      "alfa": 94,
-      "axe": 48,
-      "equalAccess": 42,
+      "alfa": 0,
+      "axe": 0,
+      "equalAccess": 0,
       "qualweb": 0,
-      "accesslint": 15
+      "accesslint": 0
     }
   },
-  "overallTrend": "worsening",
+  "overallTrend": "stable",
   "improvingCount": 0,
   "worseningCount": 2,
   "latestTotals": {
@@ -160,7 +197,7 @@
     "qualweb": 0,
     "accesslint": 101,
     "combined": 890,
-    "scannedAt": "2026-12-22T22:04:15.550Z",
+    "scannedAt": "2026-12-23T00:00:41.350Z",
     "scannedCount": 11
   },
   "baselineTotals": {
