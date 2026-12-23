@@ -1,0 +1,3342 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2026-12-23T10:17:27.850Z",
+  "issueNumber": 496,
+  "scanTitle": "Complete audit - Acme Widgets",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 729,
+    "repeatedObservations": 0,
+    "correlatedObservations": 104,
+    "singleEngineObservations": 20,
+    "insufficientEvidenceObservations": 605,
+    "notComparableObservations": 0,
+    "correlatedIssues": 31,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 31,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 20,
+    "relatedFindings": 2,
+    "targetDisagreements": 6
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 729,
+    "rawObservations": 729,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:c487ae",
+      "familyLabel": "ACT c487ae",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/a[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0a734b00caa9a2f8d7519e7f395580245b4921aae5a1f7abf8353d18e0c97206",
+        "21b3a5437653e53ccdd2ea46cc704d2ad6fe12bbac8678555ef5145ffef40aa8",
+        "6c922ffa2f47603b1ef33149a916ab4128a0e37ce7375d2a249637a452170dd5",
+        "a32772d3c636cc80417e60af335d1eb179f16f9d2f70e0027847fdef03ec2514",
+        "efc2981038c9fac3a428085360979b58b8c1ed79cc5d5dc816d7181b29f743ff"
+      ],
+      "observations": [
+        {
+          "observationId": "0a734b00caa9a2f8d7519e7f395580245b4921aae5a1f7abf8353d18e0c97206",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r11",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/3"
+        },
+        {
+          "observationId": "21b3a5437653e53ccdd2ea46cc704d2ad6fe12bbac8678555ef5145ffef40aa8",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "a_text_purpose",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/equalAccess/failures/20"
+        },
+        {
+          "observationId": "6c922ffa2f47603b1ef33149a916ab4128a0e37ce7375d2a249637a452170dd5",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_EMPTY",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/sa11y/failures/3"
+        },
+        {
+          "observationId": "a32772d3c636cc80417e60af335d1eb179f16f9d2f70e0027847fdef03ec2514",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "link-name",
+          "nativeLocator": "a[href$=\"www.intuit.com\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/12"
+        },
+        {
+          "observationId": "efc2981038c9fac3a428085360979b58b8c1ed79cc5d5dc816d7181b29f743ff",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "navigable/link-name",
+          "nativeLocator": "div > a[href=\"www.intuit.com\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/accesslint/failures/11"
+        }
+      ],
+      "correlatedIssueId": "872de25b3285db35f659500cfe344ff3d82d109ecd0e8a14481ffd27cddb96d8",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/input[3]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0789ad1953f77330e4ffb01b020868affd98970264fc21eed7ede56cc309e770",
+        "1e40bdc3d81ca894a01488aed2d232ee4ec73bcaa58b1b1bafa29792eed23974",
+        "57deb9f50da01db1d89b88e50799d10986b2c60ccb0af5af91574e0e559e8a40",
+        "bd12693c42512d31992ae04d99797acfa93efff8bbd8bd0ce09af4592a5735b0"
+      ],
+      "observations": [
+        {
+          "observationId": "0789ad1953f77330e4ffb01b020868affd98970264fc21eed7ede56cc309e770",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/input[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/17"
+        },
+        {
+          "observationId": "1e40bdc3d81ca894a01488aed2d232ee4ec73bcaa58b1b1bafa29792eed23974",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/form-label",
+          "nativeLocator": "#z",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/accesslint/failures/2"
+        },
+        {
+          "observationId": "57deb9f50da01db1d89b88e50799d10986b2c60ccb0af5af91574e0e559e8a40",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "#z",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/5"
+        },
+        {
+          "observationId": "bd12693c42512d31992ae04d99797acfa93efff8bbd8bd0ce09af4592a5735b0",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/input[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/49"
+        }
+      ],
+      "correlatedIssueId": "1a1049029fd732cda316d9b8481169f0f7ce1cdf5bbbf1c4acd2ae24dad93fc6",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/select[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "23e36eecb337f0aa3e9bec8f04a80ccbd8cd1dfa53a7c0492b682c453cf5c4cf",
+        "a1bcfc36cb5dd816bc7c76282f08a887c29a0112963b42fb2a9dcdd62b0cd95d",
+        "b0a9350bd2da6722c430f21370d6defbb4111cf732b928f1fc36322c55b5c46c",
+        "c3cc1d6520c73c0ca6b72c6984fafacd29a23fd01444a001615d4f45be302f23"
+      ],
+      "observations": [
+        {
+          "observationId": "23e36eecb337f0aa3e9bec8f04a80ccbd8cd1dfa53a7c0492b682c453cf5c4cf",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/form-label",
+          "nativeLocator": "#st",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/accesslint/failures/1"
+        },
+        {
+          "observationId": "a1bcfc36cb5dd816bc7c76282f08a887c29a0112963b42fb2a9dcdd62b0cd95d",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/select[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/15"
+        },
+        {
+          "observationId": "b0a9350bd2da6722c430f21370d6defbb4111cf732b928f1fc36322c55b5c46c",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/select[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/48"
+        },
+        {
+          "observationId": "c3cc1d6520c73c0ca6b72c6984fafacd29a23fd01444a001615d4f45be302f23",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "select-name",
+          "nativeLocator": "#st",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/28"
+        }
+      ],
+      "correlatedIssueId": "13b029e6e16f50591622c8f13ea92433850c2e0a2e64671888a46add79784ef4",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/span[6]/input[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0209ba902b325b715ec7e57fc2bfc7cb480300b2eca0231ad32d936d12a81c1d",
+        "3cf9b903b384bb9ee489ffccdfecd1e030da38ead20c87c2031c684fe84f496c",
+        "aac51096df344fb38ec6c63cce9fd9f7cc5070e9617a7a55dfdfaaf16f6dc4c9",
+        "aede0d68b78701783e3b4a50714b9a2714ef2a061be30904740f10d415ea7aa4"
+      ],
+      "observations": [
+        {
+          "observationId": "0209ba902b325b715ec7e57fc2bfc7cb480300b2eca0231ad32d936d12a81c1d",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/span[6]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/50"
+        },
+        {
+          "observationId": "3cf9b903b384bb9ee489ffccdfecd1e030da38ead20c87c2031c684fe84f496c",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/form-label",
+          "nativeLocator": "#current",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/accesslint/failures/3"
+        },
+        {
+          "observationId": "aac51096df344fb38ec6c63cce9fd9f7cc5070e9617a7a55dfdfaaf16f6dc4c9",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/span[6]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/19"
+        },
+        {
+          "observationId": "aede0d68b78701783e3b4a50714b9a2714ef2a061be30904740f10d415ea7aa4",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "#current",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/6"
+        }
+      ],
+      "correlatedIssueId": "b4eeaeea9fa5e1dd96fce20c2a156c4a42f8ccf626ba4dfaf1f28f1fe18bd259",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "03706ca1248c92431c7f9e8c352f6e4f0c9162a8b3bdce15785f44065662e452",
+        "92c502706c29ae8f8e383bd9ee4fc23efd5634b1a01590880aa04ef00d3e9750",
+        "975d3e5f9837dfb7af389cef8a9cadf6753e26a02f9223948f63677ad986d31d",
+        "a944509dc66cfaa5f52d40b66a4f1c211badd3d63bffe9f2e7ead415994c9190"
+      ],
+      "observations": [
+        {
+          "observationId": "03706ca1248c92431c7f9e8c352f6e4f0c9162a8b3bdce15785f44065662e452",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/22"
+        },
+        {
+          "observationId": "92c502706c29ae8f8e383bd9ee4fc23efd5634b1a01590880aa04ef00d3e9750",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "#co",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/7"
+        },
+        {
+          "observationId": "975d3e5f9837dfb7af389cef8a9cadf6753e26a02f9223948f63677ad986d31d",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/form-label",
+          "nativeLocator": "#co",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/accesslint/failures/4"
+        },
+        {
+          "observationId": "a944509dc66cfaa5f52d40b66a4f1c211badd3d63bffe9f2e7ead415994c9190",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/51"
+        }
+      ],
+      "correlatedIssueId": "66199b53092f86437db89caff8daa4c0d1a7ba6b03d2444211d391ef0a69f353",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[2]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "34e79c2cf4f9db65cc21829cd54f36de7e863430075e560529c9ab799e407e4b",
+        "c3a340dc3bfdf8f8d648a6e7a5b6d83a51fef0d8a1097581cce2e17eb24a1322",
+        "df40dfaab3aa37b24af64894201969bdd1fbe72411539899ac84672fc2cc119c",
+        "f2c7f52facbbc516dde73b905d7a435d3739dd7b705e672d00dd48f87d11097b"
+      ],
+      "observations": [
+        {
+          "observationId": "34e79c2cf4f9db65cc21829cd54f36de7e863430075e560529c9ab799e407e4b",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/52"
+        },
+        {
+          "observationId": "c3a340dc3bfdf8f8d648a6e7a5b6d83a51fef0d8a1097581cce2e17eb24a1322",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "#jo",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/8"
+        },
+        {
+          "observationId": "df40dfaab3aa37b24af64894201969bdd1fbe72411539899ac84672fc2cc119c",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/form-label",
+          "nativeLocator": "#jo",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/accesslint/failures/5"
+        },
+        {
+          "observationId": "f2c7f52facbbc516dde73b905d7a435d3739dd7b705e672d00dd48f87d11097b",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/24"
+        }
+      ],
+      "correlatedIssueId": "74ffcaba9e100d774dd222d5bd9051ce49208d15f6a6788ac31bb4e964a88c67",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[5]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "599eb7ac24b0aabd4c888c31ff9d3e8d433e45365f3e08913468e98e4b319860",
+        "a625d511056d92ee5fb02d1778c0edaff528b37e03ab979ffca9f055136aebc5",
+        "be812e8feb9035f967abaa8fe45561cdb8f5d155268e6c2ff6316e665b561fd5",
+        "c2ed8c4f2044441cc288465d8b04db749ec51a224aba95be4fe627d841cc169c"
+      ],
+      "observations": [
+        {
+          "observationId": "599eb7ac24b0aabd4c888c31ff9d3e8d433e45365f3e08913468e98e4b319860",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "#ezip",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/9"
+        },
+        {
+          "observationId": "a625d511056d92ee5fb02d1778c0edaff528b37e03ab979ffca9f055136aebc5",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[5]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/54"
+        },
+        {
+          "observationId": "be812e8feb9035f967abaa8fe45561cdb8f5d155268e6c2ff6316e665b561fd5",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[5]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/31"
+        },
+        {
+          "observationId": "c2ed8c4f2044441cc288465d8b04db749ec51a224aba95be4fe627d841cc169c",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/form-label",
+          "nativeLocator": "#ezip",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/accesslint/failures/7"
+        }
+      ],
+      "correlatedIssueId": "5aa683853ba0ed23ee5a983d8200e6aef96d1e6b383968a4436d339a40f66455",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[6]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0eccdabba5bbd59339f89d5917ffc4c0146a18850221e5550e197b1a81628748",
+        "12fa531bdcc0ef10e96ced906878c9fb526fd4ec1e2deaa3e07fa41153acfbfa",
+        "85754f274b9d5d28e2aa18aba828f5c93ef141ac4d0e3488a9e2b44f387fd370",
+        "f75648d46320fef7274dde53298a10978032d9f096ff6f504bef7b916002cf88"
+      ],
+      "observations": [
+        {
+          "observationId": "0eccdabba5bbd59339f89d5917ffc4c0146a18850221e5550e197b1a81628748",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/form-label",
+          "nativeLocator": "#start",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/accesslint/failures/9"
+        },
+        {
+          "observationId": "12fa531bdcc0ef10e96ced906878c9fb526fd4ec1e2deaa3e07fa41153acfbfa",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "#start",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/11"
+        },
+        {
+          "observationId": "85754f274b9d5d28e2aa18aba828f5c93ef141ac4d0e3488a9e2b44f387fd370",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/56"
+        },
+        {
+          "observationId": "f75648d46320fef7274dde53298a10978032d9f096ff6f504bef7b916002cf88",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/37"
+        }
+      ],
+      "correlatedIssueId": "298008fd3cbe69bbdc646e26e72b67baa37ee60763b0bd37261056b1a56f17b7",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/select[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7b53b8d50f9ba5b53311f7fe7c64a7bd34ec4bc3ddda6a820231b757d0c965a1",
+        "8a400a76cc65033361a149ca21bcc92259e90ea16ce287dd3ab6cb819e410bd4",
+        "a14ba6d0e9d6039c61f8fdbb3fa178dea3fad6f09eae517489c95e94e22a6d90",
+        "b3eb49b0d9402c711c3374cc09e077fa6273bbe26bbe561a2fbdc89a173ecc36"
+      ],
+      "observations": [
+        {
+          "observationId": "7b53b8d50f9ba5b53311f7fe7c64a7bd34ec4bc3ddda6a820231b757d0c965a1",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/select[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/29"
+        },
+        {
+          "observationId": "8a400a76cc65033361a149ca21bcc92259e90ea16ce287dd3ab6cb819e410bd4",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/select[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/53"
+        },
+        {
+          "observationId": "a14ba6d0e9d6039c61f8fdbb3fa178dea3fad6f09eae517489c95e94e22a6d90",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "select-name",
+          "nativeLocator": "#estate",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/29"
+        },
+        {
+          "observationId": "b3eb49b0d9402c711c3374cc09e077fa6273bbe26bbe561a2fbdc89a173ecc36",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/form-label",
+          "nativeLocator": "#estate",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/accesslint/failures/6"
+        }
+      ],
+      "correlatedIssueId": "8fb6e8783d863a397dbea657fd57505497367bdbd9a4360f24e4623bf369a4aa",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/span[8]/input[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "61c76108b9ab1b22044b6e0a26969837f632709834c4589ceaf385b5c364409c",
+        "8fbf15a40fac09892d32fdbcb55c3f4ac2c94809a39ce0308f89f882b2835ec0",
+        "cff18bedc7cf7d73cc62c74fa1b9f6eb97f0ce646161a66e1a3e8117579a39f2",
+        "e654790ded58e136b3e8e9f31466452646fe4a45628d789b320bbb18cadef0a5"
+      ],
+      "observations": [
+        {
+          "observationId": "61c76108b9ab1b22044b6e0a26969837f632709834c4589ceaf385b5c364409c",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "#contact",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/10"
+        },
+        {
+          "observationId": "8fbf15a40fac09892d32fdbcb55c3f4ac2c94809a39ce0308f89f882b2835ec0",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/span[8]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/35"
+        },
+        {
+          "observationId": "cff18bedc7cf7d73cc62c74fa1b9f6eb97f0ce646161a66e1a3e8117579a39f2",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/span[8]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/55"
+        },
+        {
+          "observationId": "e654790ded58e136b3e8e9f31466452646fe4a45628d789b320bbb18cadef0a5",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/form-label",
+          "nativeLocator": "#contact",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/accesslint/failures/8"
+        }
+      ],
+      "correlatedIssueId": "31babac2c7f97534e0568c6f536e150313d6273239dc73c9932927aef80a9aa7",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/input[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1fee9445e992396bd878411efb5d6501d591b0db8373d2ca0e67d58b06a79732",
+        "4e69d79ab4c32b076b76af9faa06ebe399a30cc4f3eaf9f825941eba57c29f0e",
+        "d0fe0a0fa10b2304b5f01b06ded6168132b75bdee114fc734b3e9e6081315e3d",
+        "e16090f70249a925defa47d0706b8c9bd59ba1fa471b4300e83e7eebcdf07f14"
+      ],
+      "observations": [
+        {
+          "observationId": "1fee9445e992396bd878411efb5d6501d591b0db8373d2ca0e67d58b06a79732",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/39"
+        },
+        {
+          "observationId": "4e69d79ab4c32b076b76af9faa06ebe399a30cc4f3eaf9f825941eba57c29f0e",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/form-label",
+          "nativeLocator": "#uni",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/accesslint/failures/10"
+        },
+        {
+          "observationId": "d0fe0a0fa10b2304b5f01b06ded6168132b75bdee114fc734b3e9e6081315e3d",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/57"
+        },
+        {
+          "observationId": "e16090f70249a925defa47d0706b8c9bd59ba1fa471b4300e83e7eebcdf07f14",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "#uni",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/12"
+        }
+      ],
+      "correlatedIssueId": "1d069ac24f0ae2b690906fd4fd68b8ead9385ec0be199a88d3e6505b80d06e23",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/input[2]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "00ccec49fb2623a5e7cd3eea548e53b21fd9481419ada50ecf9374db6056c727",
+        "4772f02df7bf8f2cf3229724e9d106843c4a17c6e979f68e05b625e348a6aec0",
+        "a38731824f670d46089786e72f75be72948b2d306592c97ecf9562792d4938ec",
+        "cb78ce7b85f7916a289b97d52a78654830e1d0993dae95345b030f307d9fb389"
+      ],
+      "observations": [
+        {
+          "observationId": "00ccec49fb2623a5e7cd3eea548e53b21fd9481419ada50ecf9374db6056c727",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/input[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/42"
+        },
+        {
+          "observationId": "4772f02df7bf8f2cf3229724e9d106843c4a17c6e979f68e05b625e348a6aec0",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "#grad",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/13"
+        },
+        {
+          "observationId": "a38731824f670d46089786e72f75be72948b2d306592c97ecf9562792d4938ec",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/form-label",
+          "nativeLocator": "#grad",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/accesslint/failures/11"
+        },
+        {
+          "observationId": "cb78ce7b85f7916a289b97d52a78654830e1d0993dae95345b030f307d9fb389",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/input[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/58"
+        }
+      ],
+      "correlatedIssueId": "d145fd196fd9553c33ad46ee2cd5928e8c4f71d1ec53a53265477d43157c0386",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:23a2a8",
+      "familyLabel": "ACT 23a2a8",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/div[1]/img[1]",
+      "engines": [
+        "alfa",
+        "axe",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "50468c1a3852a772b62cbfa61f997437487ca27e2d73e9b0446eea9a1b88438f",
+        "585d5c70305fb4aabad80f7b770b8d671eda94f8f0a622b70f02686ce8b63d0c",
+        "8b4a6b3df2b6907e3b4ab69a43ca61ba9206c396cc9a3867159fa7a72cd11a3f",
+        "b7b98ec78839b7ba959b9aff274f845dcfd2119508f71cd5798dcb07756687ab"
+      ],
+      "observations": [
+        {
+          "observationId": "50468c1a3852a772b62cbfa61f997437487ca27e2d73e9b0446eea9a1b88438f",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "img_alt_valid",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/div[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/5/equalAccess/failures/15"
+        },
+        {
+          "observationId": "585d5c70305fb4aabad80f7b770b8d671eda94f8f0a622b70f02686ce8b63d0c",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/div[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/13"
+        },
+        {
+          "observationId": "8b4a6b3df2b6907e3b4ab69a43ca61ba9206c396cc9a3867159fa7a72cd11a3f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": "img[width=\"145\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/9"
+        },
+        {
+          "observationId": "b7b98ec78839b7ba959b9aff274f845dcfd2119508f71cd5798dcb07756687ab",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "MISSING_ALT",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/div[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/sa11y/failures/6"
+        }
+      ],
+      "correlatedIssueId": "ede3cfadfb0cc05ddd65bd7d415bc9748bedd8734ba78035e8e7205fbc16244a",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:59796f",
+      "familyLabel": "ACT 59796f",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/input[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "59796f"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "25a78982cc56d35331526460b4a82dd86f255022130f1081fdf3676e636b4272",
+        "32053bd8a5423becc7d730381629ba164d0ba370e6ffcea6f752177b6edbb7bb",
+        "ac497e22956fff1140fad4783888a3f3fe55d8ac9ac6f6eba410183eebfe63ad",
+        "d29f310046be473c8fccc4b1f22f37312fc2a838573b6e16e85cb1cfb249529b"
+      ],
+      "observations": [
+        {
+          "observationId": "25a78982cc56d35331526460b4a82dd86f255022130f1081fdf3676e636b4272",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "imagebutton_alt_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/equalAccess/failures/10"
+        },
+        {
+          "observationId": "32053bd8a5423becc7d730381629ba164d0ba370e6ffcea6f752177b6edbb7bb",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "input-image-alt",
+          "nativeLocator": "input",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/10"
+        },
+        {
+          "observationId": "ac497e22956fff1140fad4783888a3f3fe55d8ac9ac6f6eba410183eebfe63ad",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r28",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/14"
+        },
+        {
+          "observationId": "d29f310046be473c8fccc4b1f22f37312fc2a838573b6e16e85cb1cfb249529b",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "text-alternatives/input-image-alt",
+          "nativeLocator": "div > input",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/accesslint/failures/2"
+        }
+      ],
+      "correlatedIssueId": "ee6b2cbbd145ef15daf31a545923a7b670181cad4f6472436fd18d3edb9dfd9c",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:b5c3f8",
+      "familyLabel": "ACT b5c3f8",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "b5c3f8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6a74ce1c0ffc9c711bf046cc61765afca749f267b55d83dd1320516be654f62b",
+        "717c242dd038257bac0467d44a464e6c5e7052e35afcac0bf4433ba403b5ed31",
+        "8f8f2980e3dc560c6cebec01b5f9737051f370998befc8b21116e0dc031db7d3",
+        "be8f0b586f7484d23d90101d5263f489bac8d12f2d2208899a4e530e758fca9f"
+      ],
+      "observations": [
+        {
+          "observationId": "6a74ce1c0ffc9c711bf046cc61765afca749f267b55d83dd1320516be654f62b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "html-has-lang",
+          "nativeLocator": "html",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/7"
+        },
+        {
+          "observationId": "717c242dd038257bac0467d44a464e6c5e7052e35afcac0bf4433ba403b5ed31",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "readable/html-has-lang",
+          "nativeLocator": "html",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/accesslint/failures/12"
+        },
+        {
+          "observationId": "8f8f2980e3dc560c6cebec01b5f9737051f370998befc8b21116e0dc031db7d3",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r4",
+          "nativeLocator": "/html[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/15"
+        },
+        {
+          "observationId": "be8f0b586f7484d23d90101d5263f489bac8d12f2d2208899a4e530e758fca9f",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "html_lang_exists",
+          "nativeLocator": "/html[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/equalAccess/failures/0"
+        }
+      ],
+      "correlatedIssueId": "833d626427fb0948131445fa43f508b5e591fd3107930d462c7d2994f62a3ce0",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/www.intuit.com",
+      "family": "act:b5c3f8",
+      "familyLabel": "ACT b5c3f8",
+      "targetId": "dom:v1:4bb450e418ea3b98ddffbdc9e4edc73ecfa14a52abeccc8bbf2d627a89396e9e:/html[1]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "b5c3f8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "17fba981d0e504f4280bb69b8e058b184c917d9ba7fe6bb46603add81925fd73",
+        "18feda9814155cb1d94ba30358e6db890a9073f14996ddf64d47845c6d444160",
+        "c1e6ec914e2c492f695e4457b38792b205086505cdab24c3f47a337d5c10fbcb",
+        "c5761211ec943a8927d2467c90a6e962bdfcae7dffeeed71fba1dc847d5ab4b0"
+      ],
+      "observations": [
+        {
+          "observationId": "17fba981d0e504f4280bb69b8e058b184c917d9ba7fe6bb46603add81925fd73",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "html-has-lang",
+          "nativeLocator": "html",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/axe/failures/0"
+        },
+        {
+          "observationId": "18feda9814155cb1d94ba30358e6db890a9073f14996ddf64d47845c6d444160",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "html_lang_exists",
+          "nativeLocator": "/html[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/equalAccess/failures/0"
+        },
+        {
+          "observationId": "c1e6ec914e2c492f695e4457b38792b205086505cdab24c3f47a337d5c10fbcb",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "readable/html-has-lang",
+          "nativeLocator": "html",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/accesslint/failures/4"
+        },
+        {
+          "observationId": "c5761211ec943a8927d2467c90a6e962bdfcae7dffeeed71fba1dc847d5ab4b0",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r4",
+          "nativeLocator": "/html[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/alfa/failures/0"
+        }
+      ],
+      "correlatedIssueId": "551810896cbfc3e9bbb3871ea9bb62423c2c3ba77a577271b36ee08010255771",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:b4f0c3",
+      "familyLabel": "ACT b4f0c3",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/head[1]/meta[2]",
+      "engines": [
+        "accesslint",
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "b4f0c3"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0cb90c4d2ce019b8009719e86b514e64ca7122eecf2e3adfbd2166ed9c10bc36",
+        "6800748e406be18820c84a72aa080ab8becc9a7ecc0e081e770d33d771b2b447",
+        "d9a12aa60d58f973bbaf25970880661293db613486d8e4718bd2532e1d1cf64b"
+      ],
+      "observations": [
+        {
+          "observationId": "0cb90c4d2ce019b8009719e86b514e64ca7122eecf2e3adfbd2166ed9c10bc36",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-viewport",
+          "nativeLocator": "meta[name=\"viewport\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/26"
+        },
+        {
+          "observationId": "6800748e406be18820c84a72aa080ab8becc9a7ecc0e081e770d33d771b2b447",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "distinguishable/meta-viewport",
+          "nativeLocator": "head > meta[name=\"viewport\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/accesslint/failures/0"
+        },
+        {
+          "observationId": "d9a12aa60d58f973bbaf25970880661293db613486d8e4718bd2532e1d1cf64b",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r47",
+          "nativeLocator": "/html[1]/head[1]/meta[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/6"
+        }
+      ],
+      "correlatedIssueId": "f0c2aaf18a9321acea8692741aa4ddfe1421237625156797dc14e0902a1eeb74",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[2]/input[1]",
+      "engines": [
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "556065eee8eddb2f99666395c639c9870c8261aec1b6cdfda45641ea7accec76",
+        "5c2640f280f4b53dcc514108b115b610b45a575d5f59edfa032b7e97fa54636b",
+        "83c1f00ae66e6f54d628c8320e3551fd1a8a746e798da7efdbc14b30e355b2d6"
+      ],
+      "observations": [
+        {
+          "observationId": "556065eee8eddb2f99666395c639c9870c8261aec1b6cdfda45641ea7accec76",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[2]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/59"
+        },
+        {
+          "observationId": "5c2640f280f4b53dcc514108b115b610b45a575d5f59edfa032b7e97fa54636b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "input[value=\"a\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/14"
+        },
+        {
+          "observationId": "83c1f00ae66e6f54d628c8320e3551fd1a8a746e798da7efdbc14b30e355b2d6",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[2]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/44"
+        }
+      ],
+      "correlatedIssueId": "022f04adb7919b72ec8bedb319ab79d157de2a12f409c3c0e6e62b9fa72db6dd",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[3]/input[1]",
+      "engines": [
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "26ba999676fcf8e6995a5babd855533cc81b0c1fd88ba84a7ad770d7b858dc25",
+        "c5c1d0fe85caf6737d8fa2175e32a9cc3e14bd22449a69608f0ed7df587966cf",
+        "d71c7a52f52f55943163d87b65ccd8792ae9e095542d333b0ef65ec801b98ce6"
+      ],
+      "observations": [
+        {
+          "observationId": "26ba999676fcf8e6995a5babd855533cc81b0c1fd88ba84a7ad770d7b858dc25",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[3]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/46"
+        },
+        {
+          "observationId": "c5c1d0fe85caf6737d8fa2175e32a9cc3e14bd22449a69608f0ed7df587966cf",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "input[value=\"b\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/15"
+        },
+        {
+          "observationId": "d71c7a52f52f55943163d87b65ccd8792ae9e095542d333b0ef65ec801b98ce6",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[3]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/60"
+        }
+      ],
+      "correlatedIssueId": "0c07c23daafa8beed732f9abedba6ab333437f58631ee7440705aafb62edfcda",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[4]/input[1]",
+      "engines": [
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0989670951cc86eab7a7baf1c6b2c32d0f84cc1c33eab75472346d04df8d2aab",
+        "43e744a400d650b3dd8803a90aff0da8f67bfd3e7cdcc3ae53986c10bec7cbc8",
+        "baa4860fc7ce7a170d51d82a279cd404d23af2a3b4a6788794682413478498d6"
+      ],
+      "observations": [
+        {
+          "observationId": "0989670951cc86eab7a7baf1c6b2c32d0f84cc1c33eab75472346d04df8d2aab",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[4]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/48"
+        },
+        {
+          "observationId": "43e744a400d650b3dd8803a90aff0da8f67bfd3e7cdcc3ae53986c10bec7cbc8",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "input[value=\"c\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/16"
+        },
+        {
+          "observationId": "baa4860fc7ce7a170d51d82a279cd404d23af2a3b4a6788794682413478498d6",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[4]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/61"
+        }
+      ],
+      "correlatedIssueId": "b398db49e2f051ece19fe728e9fc7401af424ecf8998d33f948ddcf4d23a2ecc",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[5]/input[1]",
+      "engines": [
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "31c6f932db079b3828306f487780ba35359524757c76e30b74518368b5e02391",
+        "472aa6ce2e9992168f7d4e65a0e7d207a1c5b09729f9325fc832f16f36c5f209",
+        "55e7fb91718622837b836922d88611cf22249b4d0c7d8536ece17f8135cbd812"
+      ],
+      "observations": [
+        {
+          "observationId": "31c6f932db079b3828306f487780ba35359524757c76e30b74518368b5e02391",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[5]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/50"
+        },
+        {
+          "observationId": "472aa6ce2e9992168f7d4e65a0e7d207a1c5b09729f9325fc832f16f36c5f209",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "input[value=\"d\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/17"
+        },
+        {
+          "observationId": "55e7fb91718622837b836922d88611cf22249b4d0c7d8536ece17f8135cbd812",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[5]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/62"
+        }
+      ],
+      "correlatedIssueId": "f431ce3d4e3e0ab354c81c5132cb6f89efe0473da5c3634ce2d194a5e27a07cc",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[6]/input[1]",
+      "engines": [
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "50fe6c3b64af5c37fc85eb4d5b901734aeec42065ce1f628f277cd4ab4944cf1",
+        "af28d8388c74f9ff41f9031df68dccdd7da7c00b94a01f27a505a2948c124d4c",
+        "c8ffaa7c45c4b3f83e06ddab209d48aadbb59728a4ca3445c2acb16097ccca99"
+      ],
+      "observations": [
+        {
+          "observationId": "50fe6c3b64af5c37fc85eb4d5b901734aeec42065ce1f628f277cd4ab4944cf1",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label",
+          "nativeLocator": "input[value=\"f\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/18"
+        },
+        {
+          "observationId": "af28d8388c74f9ff41f9031df68dccdd7da7c00b94a01f27a505a2948c124d4c",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[6]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/52"
+        },
+        {
+          "observationId": "c8ffaa7c45c4b3f83e06ddab209d48aadbb59728a4ca3445c2acb16097ccca99",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[6]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/alfa/failures/63"
+        }
+      ],
+      "correlatedIssueId": "40a91464f334bc400bd65a74303f5e52ee02e0bdac1898e3fa7cf8a0f4358486",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:23a2a8",
+      "familyLabel": "ACT 23a2a8",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/p[1]/img[1]",
+      "engines": [
+        "alfa",
+        "equalAccess",
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1444ea2bbf28f696ed1feb84e785af79b8472ebbc34fabda43222f701a5fe256",
+        "6ace5e1dedf1e5e0c04d6d56f4c734a3e4357a78a57298bab7c93f9b717e8e58",
+        "c3781885c1237d4104f6008846bfab6b799fc78111c2d26b4bbd86b554e6fb51"
+      ],
+      "observations": [
+        {
+          "observationId": "1444ea2bbf28f696ed1feb84e785af79b8472ebbc34fabda43222f701a5fe256",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/p[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/12"
+        },
+        {
+          "observationId": "6ace5e1dedf1e5e0c04d6d56f4c734a3e4357a78a57298bab7c93f9b717e8e58",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "img_alt_valid",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/p[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "inferred-semantics",
+          "rawEvidenceRef": "report.json#/results/5/equalAccess/failures/6"
+        },
+        {
+          "observationId": "c3781885c1237d4104f6008846bfab6b799fc78111c2d26b4bbd86b554e6fb51",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "MISSING_ALT",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/p[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/sa11y/failures/4"
+        }
+      ],
+      "correlatedIssueId": "87a067470ef59b0ae849f2d6b8404b6c4f2ae1c78c42a4beb063165f094c1a54",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:2779a5",
+      "familyLabel": "ACT 2779a5",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]",
+      "engines": [
+        "accesslint",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "2779a5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "417cb5d655b82511b37c8e5173c7be158023702080fbb51d53e3394b11a1c089",
+        "60075b2b49eac6fcf3aabc6056fdc18b3a439791d0e24ea371969763c443b17e",
+        "b21a9f87c852dceed999aeb0da5e93a4b372ea01da739a2c3d32cfd770a0e39b"
+      ],
+      "observations": [
+        {
+          "observationId": "417cb5d655b82511b37c8e5173c7be158023702080fbb51d53e3394b11a1c089",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "page_title_exists",
+          "nativeLocator": "/html[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/equalAccess/failures/1"
+        },
+        {
+          "observationId": "60075b2b49eac6fcf3aabc6056fdc18b3a439791d0e24ea371969763c443b17e",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "document-title",
+          "nativeLocator": "html",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/4"
+        },
+        {
+          "observationId": "b21a9f87c852dceed999aeb0da5e93a4b372ea01da739a2c3d32cfd770a0e39b",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "navigable/document-title",
+          "nativeLocator": "html",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/accesslint/failures/7"
+        }
+      ],
+      "correlatedIssueId": "56d556afe20570e6d13f6a190da1a9aad436fa64de97076037b1600ff6389e95",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:c487ae",
+      "familyLabel": "ACT c487ae",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/div[1]/map[1]/area[1]",
+      "engines": [
+        "alfa",
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2c07ef2eb02cb86255acad8ba792679ddd7f42affe2315307c697987f650bf97",
+        "66a72571aca9bfa4aaab11718d18313ad9a15185f8c773afbcb1e82f90fa8201",
+        "c97eb6f482db4cafb4f477a1c6bddcbd5597a8e2ac5e0805d28bf609dace7f35"
+      ],
+      "observations": [
+        {
+          "observationId": "2c07ef2eb02cb86255acad8ba792679ddd7f42affe2315307c697987f650bf97",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "area-alt",
+          "nativeLocator": "area",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/0"
+        },
+        {
+          "observationId": "66a72571aca9bfa4aaab11718d18313ad9a15185f8c773afbcb1e82f90fa8201",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "a_text_purpose",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/div[1]/map[1]/area[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/equalAccess/failures/18"
+        },
+        {
+          "observationId": "c97eb6f482db4cafb4f477a1c6bddcbd5597a8e2ac5e0805d28bf609dace7f35",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r11",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/div[1]/map[1]/area[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/2"
+        }
+      ],
+      "correlatedIssueId": "a7cb8f90d0e090f921596d5a151485f5624581c9ef71fe9179f6279b30348529",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:5c01ea",
+      "familyLabel": "ACT 5c01ea",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/span[8]/input[1]",
+      "engines": [
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "5c01ea"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6c50ebb8eedba0664670dfc3ca11d8548c4e302aba52d4c8b05c20dc30e35fe5",
+        "cd26298faa2b249fba0db120d5ccc73253f247d15667caed0f55067708d2c675"
+      ],
+      "observations": [
+        {
+          "observationId": "6c50ebb8eedba0664670dfc3ca11d8548c4e302aba52d4c8b05c20dc30e35fe5",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "aria_attribute_valid",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/span[8]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/34"
+        },
+        {
+          "observationId": "cd26298faa2b249fba0db120d5ccc73253f247d15667caed0f55067708d2c675",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "aria-allowed-attr",
+          "nativeLocator": "#contact",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/0"
+        }
+      ],
+      "correlatedIssueId": "9caa5c65dab2ab6659c00712e7a203f075f15d54776aa5db4e4395a81c784d9d",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:5f99a7",
+      "familyLabel": "ACT 5f99a7",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/span[1]",
+      "engines": [
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "5f99a7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "22b401326458c9506cf4320080a06a7591427bfb5d6ff4ef0bb5ab6de28a786e",
+        "695d9ac23d3dec16c8502efc5be9b9ec5c5a5ada411737de4d214fecbfd5ae07"
+      ],
+      "observations": [
+        {
+          "observationId": "22b401326458c9506cf4320080a06a7591427bfb5d6ff4ef0bb5ab6de28a786e",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "aria_attribute_allowed",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/span[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/20"
+        },
+        {
+          "observationId": "695d9ac23d3dec16c8502efc5be9b9ec5c5a5ada411737de4d214fecbfd5ae07",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "aria-valid-attr",
+          "nativeLocator": "span[aria-super=\"true\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/4"
+        }
+      ],
+      "correlatedIssueId": "2485551f454bc2ea01919e87329a07dc7ef21931205b4266d440cf4ad5fb6a5a",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:674b10",
+      "familyLabel": "ACT 674b10",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[1]/span[2]",
+      "engines": [
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "674b10"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2f737a63f7c81ccbda8a0e83d5e8d84d5c534ce506b31aa2dc8c712b02c9953c",
+        "a5593effad69a6f99e28b3f87a3766e239df7acacef3832917413e3ddb5576b7"
+      ],
+      "observations": [
+        {
+          "observationId": "2f737a63f7c81ccbda8a0e83d5e8d84d5c534ce506b31aa2dc8c712b02c9953c",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "aria_role_allowed",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[1]/span[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/4"
+        },
+        {
+          "observationId": "a5593effad69a6f99e28b3f87a3766e239df7acacef3832917413e3ddb5576b7",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "aria-roles",
+          "nativeLocator": "span[role=\"contact\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/2"
+        }
+      ],
+      "correlatedIssueId": "52fcde0c313791badcab118904da1b3c8c514c795cfd2c46223c8dd5c23649f3",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:6a7281",
+      "familyLabel": "ACT 6a7281",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/span[8]/input[1]",
+      "engines": [
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "6a7281"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3b90a541059755e4b0c42391558a3ee1d3d8da63bc7152ac7a2b2486e13013e6",
+        "cf2d6ee6b75fcf918a23c3577d71e257e2d1f30ec357361b69fbbcc1d3724e9f"
+      ],
+      "observations": [
+        {
+          "observationId": "3b90a541059755e4b0c42391558a3ee1d3d8da63bc7152ac7a2b2486e13013e6",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "aria_attribute_value_valid",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/span[8]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/33"
+        },
+        {
+          "observationId": "cf2d6ee6b75fcf918a23c3577d71e257e2d1f30ec357361b69fbbcc1d3724e9f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "aria-valid-attr-value",
+          "nativeLocator": "#contact",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/3"
+        }
+      ],
+      "correlatedIssueId": "a54abe9ecf1aec3fe4e6584db380ffe300ef5a2c79d92ce2f36a5cc9839a7f10",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/p[6]",
+      "engines": [
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0374995df74d18cb94250564ad610bb488de7b84e2a0cf0182ac28bb01e07f8a",
+        "5d9215c0cd713752ac73a1030654b47bc84973db2a6ca586ce8d2ae9766fb9e8"
+      ],
+      "observations": [
+        {
+          "observationId": "0374995df74d18cb94250564ad610bb488de7b84e2a0cf0182ac28bb01e07f8a",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/p[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/equalAccess/failures/21"
+        },
+        {
+          "observationId": "5d9215c0cd713752ac73a1030654b47bc84973db2a6ca586ce8d2ae9766fb9e8",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "color-contrast",
+          "nativeLocator": ".grey",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/3"
+        }
+      ],
+      "correlatedIssueId": "bdb3881a820b08c1f66327f63633b95dcf9f91ddd0df4c042267fb05123f55b6",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:c487ae",
+      "familyLabel": "ACT c487ae",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/p[2]/a[1]",
+      "engines": [
+        "alfa",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "de740627a226fbc8dc4e381c178f788f3760126b8ef6a8c4c8a0514d76a40563",
+        "fae4951c51df9acc77f5865ffccafe2b69e792b3865c1c2bf6b97a11b6a1b20d"
+      ],
+      "observations": [
+        {
+          "observationId": "de740627a226fbc8dc4e381c178f788f3760126b8ef6a8c4c8a0514d76a40563",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r11",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/p[2]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/1"
+        },
+        {
+          "observationId": "fae4951c51df9acc77f5865ffccafe2b69e792b3865c1c2bf6b97a11b6a1b20d",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "a_text_purpose",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/p[2]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/equalAccess/failures/8"
+        }
+      ],
+      "correlatedIssueId": "008ee6dab9b26da780f75f64eae99372be58871751cd572cf2acceca65c52420",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    }
+  ],
+  "singles": [
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:ff89c9",
+      "familyLabel": "ACT ff89c9",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[5]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "ff89c9"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "056082ab73db5037f850458a08996408884467edf50d990de4648a4dc1fb5030"
+      ],
+      "observations": [
+        {
+          "observationId": "056082ab73db5037f850458a08996408884467edf50d990de4648a4dc1fb5030",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r42",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[5]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/20"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[3]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "15da618e4bde361395f701f36aae00f65bbe401c81d5fedbf2256f73219df030"
+      ],
+      "observations": [
+        {
+          "observationId": "15da618e4bde361395f701f36aae00f65bbe401c81d5fedbf2256f73219df030",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/25"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/thankyou.html",
+      "family": "act:ff89c9",
+      "familyLabel": "ACT ff89c9",
+      "targetId": "dom:v1:ec6ec7aace4cdc7a9f578eb9f70439fdd9da1d86f76726cb356e434bfad5b498:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[4]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "ff89c9"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1d706daf3fc38af3fb46eba7fc8ac96fa27b5a60c0479c030686d718cfbc3fcf"
+      ],
+      "observations": [
+        {
+          "observationId": "1d706daf3fc38af3fb46eba7fc8ac96fa27b5a60c0479c030686d718cfbc3fcf",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r42",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[4]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/alfa/failures/11"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:c487ae",
+      "familyLabel": "ACT c487ae",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/p[2]/a[1]/img[1]",
+      "engines": [
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "38c3e5858c3fafcad9fdce871992c6fc446236fd4169fad77a485df3425af768"
+      ],
+      "observations": [
+        {
+          "observationId": "38c3e5858c3fafcad9fdce871992c6fc446236fd4169fad77a485df3425af768",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_IMAGE_NO_ALT_TEXT",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/p[2]/a[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/sa11y/failures/5"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:ff89c9",
+      "familyLabel": "ACT ff89c9",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[7]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "ff89c9"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4b332e79cb5b63b955113327f28c747202dae377e58ae2f4081f04d7a38fb2b7"
+      ],
+      "observations": [
+        {
+          "observationId": "4b332e79cb5b63b955113327f28c747202dae377e58ae2f4081f04d7a38fb2b7",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r42",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[7]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/22"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/thankyou.html",
+      "family": "act:ff89c9",
+      "familyLabel": "ACT ff89c9",
+      "targetId": "dom:v1:ec6ec7aace4cdc7a9f578eb9f70439fdd9da1d86f76726cb356e434bfad5b498:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[2]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "ff89c9"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "615d492522e4feafbfcbec268b56e7efcc654f5906dc64f974326ff460e6a444"
+      ],
+      "observations": [
+        {
+          "observationId": "615d492522e4feafbfcbec268b56e7efcc654f5906dc64f974326ff460e6a444",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r42",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/alfa/failures/9"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:c487ae",
+      "familyLabel": "ACT c487ae",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/a[1]",
+      "engines": [
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "c487ae"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "77a3b6a5e2f25026faac9cd1ea56970e8abc8185961754708b352d459f4cf599"
+      ],
+      "observations": [
+        {
+          "observationId": "77a3b6a5e2f25026faac9cd1ea56970e8abc8185961754708b352d459f4cf599",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_EMPTY_NO_LABEL",
+          "nativeLocator": "/html[1]/body[1]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/sa11y/failures/2"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:ff89c9",
+      "familyLabel": "ACT ff89c9",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "ff89c9"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8c12168528745a0976ff8e1397221863c0c70b373d110632e0a274924371422d"
+      ],
+      "observations": [
+        {
+          "observationId": "8c12168528745a0976ff8e1397221863c0c70b373d110632e0a274924371422d",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r42",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/16"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/thankyou.html",
+      "family": "act:ff89c9",
+      "familyLabel": "ACT ff89c9",
+      "targetId": "dom:v1:ec6ec7aace4cdc7a9f578eb9f70439fdd9da1d86f76726cb356e434bfad5b498:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[5]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "ff89c9"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "9915ae4a0138ef9aaa66723e939b93e59671ffcf29fcfc9deb3073413e854242"
+      ],
+      "observations": [
+        {
+          "observationId": "9915ae4a0138ef9aaa66723e939b93e59671ffcf29fcfc9deb3073413e854242",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r42",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[5]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/alfa/failures/12"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:ff89c9",
+      "familyLabel": "ACT ff89c9",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[2]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "ff89c9"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "9af083ca337ca1a23303eaf8f8b9602a522755fa8723c3f7f9d1f06acd48f4b5"
+      ],
+      "observations": [
+        {
+          "observationId": "9af083ca337ca1a23303eaf8f8b9602a522755fa8723c3f7f9d1f06acd48f4b5",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r42",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/17"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[1]/input[2]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b28a00b10d5d86d5cef75094b22dca40c3007b794f4ad8e7be238b8d13b2db4c"
+      ],
+      "observations": [
+        {
+          "observationId": "b28a00b10d5d86d5cef75094b22dca40c3007b794f4ad8e7be238b8d13b2db4c",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[1]/input[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/6"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:ff89c9",
+      "familyLabel": "ACT ff89c9",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[4]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "ff89c9"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b34bc9db605e2f4d327c63a03cbc263f86735bdac7854e27c1a13d5eca3f4efe"
+      ],
+      "observations": [
+        {
+          "observationId": "b34bc9db605e2f4d327c63a03cbc263f86735bdac7854e27c1a13d5eca3f4efe",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r42",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[4]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/19"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/thankyou.html",
+      "family": "act:ff89c9",
+      "familyLabel": "ACT ff89c9",
+      "targetId": "dom:v1:ec6ec7aace4cdc7a9f578eb9f70439fdd9da1d86f76726cb356e434bfad5b498:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "ff89c9"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "bc633d725bd207ddfc9d0f8a8ab5d2c697a2cc1ebc41cc92662a6ff7b0c38402"
+      ],
+      "observations": [
+        {
+          "observationId": "bc633d725bd207ddfc9d0f8a8ab5d2c697a2cc1ebc41cc92662a6ff7b0c38402",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r42",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/alfa/failures/8"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:ff89c9",
+      "familyLabel": "ACT ff89c9",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "ff89c9"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c3283fa29935cc16d1a19d65e24aef0258ed6cd6920baecd807fb548e4f67f81"
+      ],
+      "observations": [
+        {
+          "observationId": "c3283fa29935cc16d1a19d65e24aef0258ed6cd6920baecd807fb548e4f67f81",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r42",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/21"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/thankyou.html",
+      "family": "act:ff89c9",
+      "familyLabel": "ACT ff89c9",
+      "targetId": "dom:v1:ec6ec7aace4cdc7a9f578eb9f70439fdd9da1d86f76726cb356e434bfad5b498:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "ff89c9"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "cdea3e3f4125eb5c57b7f2df101f7a711cc6a1ccffc84c882f5afef3ff94f9fe"
+      ],
+      "observations": [
+        {
+          "observationId": "cdea3e3f4125eb5c57b7f2df101f7a711cc6a1ccffc84c882f5afef3ff94f9fe",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r42",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/alfa/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:ff89c9",
+      "familyLabel": "ACT ff89c9",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[3]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "ff89c9"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "cfeba18c7851d766f4caa474b00b44eceda2d32dd4fb5c7aa3af18cc1008aebb"
+      ],
+      "observations": [
+        {
+          "observationId": "cfeba18c7851d766f4caa474b00b44eceda2d32dd4fb5c7aa3af18cc1008aebb",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r42",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/alfa/failures/18"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[1]/input[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d099998a796629c996cad36e9bc9baa00dd50c2010985ab70f3a684efd2eb90a"
+      ],
+      "observations": [
+        {
+          "observationId": "d099998a796629c996cad36e9bc9baa00dd50c2010985ab70f3a684efd2eb90a",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[1]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/5"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/thankyou.html",
+      "family": "act:ff89c9",
+      "familyLabel": "ACT ff89c9",
+      "targetId": "dom:v1:ec6ec7aace4cdc7a9f578eb9f70439fdd9da1d86f76726cb356e434bfad5b498:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[7]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "ff89c9"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d5bb7aad0fd89d296a08afd830edf13c26bff298c997e3411827082352525d34"
+      ],
+      "observations": [
+        {
+          "observationId": "d5bb7aad0fd89d296a08afd830edf13c26bff298c997e3411827082352525d34",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r42",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[7]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/alfa/failures/14"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:97a4e1",
+      "familyLabel": "ACT 97a4e1",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/input[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "97a4e1"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "de683cdac4b4c39a71fb44cb0a67f3895648a818b438bf55c3b49a95b5a7ba06"
+      ],
+      "observations": [
+        {
+          "observationId": "de683cdac4b4c39a71fb44cb0a67f3895648a818b438bf55c3b49a95b5a7ba06",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/input[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/equalAccess/failures/11"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://fyvr.net/thankyou.html",
+      "family": "act:ff89c9",
+      "familyLabel": "ACT ff89c9",
+      "targetId": "dom:v1:ec6ec7aace4cdc7a9f578eb9f70439fdd9da1d86f76726cb356e434bfad5b498:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[3]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "ff89c9"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "fd4a57c543631b02f86030c8b7cb59635b88537f1555ad952df0ec2af09a8eb5"
+      ],
+      "observations": [
+        {
+          "observationId": "fd4a57c543631b02f86030c8b7cb59635b88537f1555ad952df0ec2af09a8eb5",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r42",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/alfa/failures/10"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    }
+  ],
+  "related": [
+    {
+      "url": "https://fyvr.net/apply-bad.html",
+      "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/span[8]/input[1]",
+      "families": [
+        "act:5c01ea",
+        "act:6a7281",
+        "act:e086e5"
+      ],
+      "correlatedIssueIds": [
+        "31babac2c7f97534e0568c6f536e150313d6273239dc73c9932927aef80a9aa7",
+        "9caa5c65dab2ab6659c00712e7a203f075f15d54776aa5db4e4395a81c784d9d",
+        "a54abe9ecf1aec3fe4e6584db380ffe300ef5a2c79d92ce2f36a5cc9839a7f10"
+      ],
+      "note": "Distinct failure mechanisms on one target. Shown as related, never merged."
+    },
+    {
+      "url": "https://fyvr.net/content-bad.html",
+      "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]",
+      "families": [
+        "act:2779a5",
+        "act:b5c3f8"
+      ],
+      "correlatedIssueIds": [
+        "56d556afe20570e6d13f6a190da1a9aad436fa64de97076037b1600ff6389e95",
+        "833d626427fb0948131445fa43f508b5e591fd3107930d462c7d2994f62a3ce0"
+      ],
+      "note": "Distinct failure mechanisms on one target. Shown as related, never merged."
+    }
+  ],
+  "disagreements": [
+    {
+      "classification": "target-disagreement",
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:e086e5",
+      "targets": [
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/input[3]",
+          "observationIds": [
+            "0789ad1953f77330e4ffb01b020868affd98970264fc21eed7ede56cc309e770",
+            "1e40bdc3d81ca894a01488aed2d232ee4ec73bcaa58b1b1bafa29792eed23974",
+            "57deb9f50da01db1d89b88e50799d10986b2c60ccb0af5af91574e0e559e8a40",
+            "bd12693c42512d31992ae04d99797acfa93efff8bbd8bd0ce09af4592a5735b0"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/select[1]",
+          "observationIds": [
+            "23e36eecb337f0aa3e9bec8f04a80ccbd8cd1dfa53a7c0492b682c453cf5c4cf",
+            "a1bcfc36cb5dd816bc7c76282f08a887c29a0112963b42fb2a9dcdd62b0cd95d",
+            "b0a9350bd2da6722c430f21370d6defbb4111cf732b928f1fc36322c55b5c46c",
+            "c3cc1d6520c73c0ca6b72c6984fafacd29a23fd01444a001615d4f45be302f23"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/span[6]/input[1]",
+          "observationIds": [
+            "0209ba902b325b715ec7e57fc2bfc7cb480300b2eca0231ad32d936d12a81c1d",
+            "3cf9b903b384bb9ee489ffccdfecd1e030da38ead20c87c2031c684fe84f496c",
+            "aac51096df344fb38ec6c63cce9fd9f7cc5070e9617a7a55dfdfaaf16f6dc4c9",
+            "aede0d68b78701783e3b4a50714b9a2714ef2a061be30904740f10d415ea7aa4"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[1]",
+          "observationIds": [
+            "03706ca1248c92431c7f9e8c352f6e4f0c9162a8b3bdce15785f44065662e452",
+            "92c502706c29ae8f8e383bd9ee4fc23efd5634b1a01590880aa04ef00d3e9750",
+            "975d3e5f9837dfb7af389cef8a9cadf6753e26a02f9223948f63677ad986d31d",
+            "a944509dc66cfaa5f52d40b66a4f1c211badd3d63bffe9f2e7ead415994c9190"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[2]",
+          "observationIds": [
+            "34e79c2cf4f9db65cc21829cd54f36de7e863430075e560529c9ab799e407e4b",
+            "c3a340dc3bfdf8f8d648a6e7a5b6d83a51fef0d8a1097581cce2e17eb24a1322",
+            "df40dfaab3aa37b24af64894201969bdd1fbe72411539899ac84672fc2cc119c",
+            "f2c7f52facbbc516dde73b905d7a435d3739dd7b705e672d00dd48f87d11097b"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[5]",
+          "observationIds": [
+            "599eb7ac24b0aabd4c888c31ff9d3e8d433e45365f3e08913468e98e4b319860",
+            "a625d511056d92ee5fb02d1778c0edaff528b37e03ab979ffca9f055136aebc5",
+            "be812e8feb9035f967abaa8fe45561cdb8f5d155268e6c2ff6316e665b561fd5",
+            "c2ed8c4f2044441cc288465d8b04db749ec51a224aba95be4fe627d841cc169c"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[6]",
+          "observationIds": [
+            "0eccdabba5bbd59339f89d5917ffc4c0146a18850221e5550e197b1a81628748",
+            "12fa531bdcc0ef10e96ced906878c9fb526fd4ec1e2deaa3e07fa41153acfbfa",
+            "85754f274b9d5d28e2aa18aba828f5c93ef141ac4d0e3488a9e2b44f387fd370",
+            "f75648d46320fef7274dde53298a10978032d9f096ff6f504bef7b916002cf88"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/select[1]",
+          "observationIds": [
+            "7b53b8d50f9ba5b53311f7fe7c64a7bd34ec4bc3ddda6a820231b757d0c965a1",
+            "8a400a76cc65033361a149ca21bcc92259e90ea16ce287dd3ab6cb819e410bd4",
+            "a14ba6d0e9d6039c61f8fdbb3fa178dea3fad6f09eae517489c95e94e22a6d90",
+            "b3eb49b0d9402c711c3374cc09e077fa6273bbe26bbe561a2fbdc89a173ecc36"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/span[8]/input[1]",
+          "observationIds": [
+            "61c76108b9ab1b22044b6e0a26969837f632709834c4589ceaf385b5c364409c",
+            "8fbf15a40fac09892d32fdbcb55c3f4ac2c94809a39ce0308f89f882b2835ec0",
+            "cff18bedc7cf7d73cc62c74fa1b9f6eb97f0ce646161a66e1a3e8117579a39f2",
+            "e654790ded58e136b3e8e9f31466452646fe4a45628d789b320bbb18cadef0a5"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[2]/input[1]",
+          "observationIds": [
+            "556065eee8eddb2f99666395c639c9870c8261aec1b6cdfda45641ea7accec76",
+            "5c2640f280f4b53dcc514108b115b610b45a575d5f59edfa032b7e97fa54636b",
+            "83c1f00ae66e6f54d628c8320e3551fd1a8a746e798da7efdbc14b30e355b2d6"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[3]/input[1]",
+          "observationIds": [
+            "26ba999676fcf8e6995a5babd855533cc81b0c1fd88ba84a7ad770d7b858dc25",
+            "c5c1d0fe85caf6737d8fa2175e32a9cc3e14bd22449a69608f0ed7df587966cf",
+            "d71c7a52f52f55943163d87b65ccd8792ae9e095542d333b0ef65ec801b98ce6"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[4]/input[1]",
+          "observationIds": [
+            "0989670951cc86eab7a7baf1c6b2c32d0f84cc1c33eab75472346d04df8d2aab",
+            "43e744a400d650b3dd8803a90aff0da8f67bfd3e7cdcc3ae53986c10bec7cbc8",
+            "baa4860fc7ce7a170d51d82a279cd404d23af2a3b4a6788794682413478498d6"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[5]/input[1]",
+          "observationIds": [
+            "31c6f932db079b3828306f487780ba35359524757c76e30b74518368b5e02391",
+            "472aa6ce2e9992168f7d4e65a0e7d207a1c5b09729f9325fc832f16f36c5f209",
+            "55e7fb91718622837b836922d88611cf22249b4d0c7d8536ece17f8135cbd812"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[6]/input[1]",
+          "observationIds": [
+            "50fe6c3b64af5c37fc85eb4d5b901734aeec42065ce1f628f277cd4ab4944cf1",
+            "af28d8388c74f9ff41f9031df68dccdd7da7c00b94a01f27a505a2948c124d4c",
+            "c8ffaa7c45c4b3f83e06ddab209d48aadbb59728a4ca3445c2acb16097ccca99"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/input[1]",
+          "observationIds": [
+            "1fee9445e992396bd878411efb5d6501d591b0db8373d2ca0e67d58b06a79732",
+            "4e69d79ab4c32b076b76af9faa06ebe399a30cc4f3eaf9f825941eba57c29f0e",
+            "d0fe0a0fa10b2304b5f01b06ded6168132b75bdee114fc734b3e9e6081315e3d",
+            "e16090f70249a925defa47d0706b8c9bd59ba1fa471b4300e83e7eebcdf07f14"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/input[2]",
+          "observationIds": [
+            "00ccec49fb2623a5e7cd3eea548e53b21fd9481419ada50ecf9374db6056c727",
+            "4772f02df7bf8f2cf3229724e9d106843c4a17c6e979f68e05b625e348a6aec0",
+            "a38731824f670d46089786e72f75be72948b2d306592c97ecf9562792d4938ec",
+            "cb78ce7b85f7916a289b97d52a78654830e1d0993dae95345b030f307d9fb389"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:ff89c9",
+      "targets": [
+        {
+          "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[1]",
+          "observationIds": [
+            "8c12168528745a0976ff8e1397221863c0c70b373d110632e0a274924371422d"
+          ]
+        },
+        {
+          "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[2]",
+          "observationIds": [
+            "9af083ca337ca1a23303eaf8f8b9602a522755fa8723c3f7f9d1f06acd48f4b5"
+          ]
+        },
+        {
+          "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[3]",
+          "observationIds": [
+            "cfeba18c7851d766f4caa474b00b44eceda2d32dd4fb5c7aa3af18cc1008aebb"
+          ]
+        },
+        {
+          "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[4]",
+          "observationIds": [
+            "b34bc9db605e2f4d327c63a03cbc263f86735bdac7854e27c1a13d5eca3f4efe"
+          ]
+        },
+        {
+          "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[5]",
+          "observationIds": [
+            "056082ab73db5037f850458a08996408884467edf50d990de4648a4dc1fb5030"
+          ]
+        },
+        {
+          "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[6]",
+          "observationIds": [
+            "c3283fa29935cc16d1a19d65e24aef0258ed6cd6920baecd807fb548e4f67f81"
+          ]
+        },
+        {
+          "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[7]",
+          "observationIds": [
+            "4b332e79cb5b63b955113327f28c747202dae377e58ae2f4081f04d7a38fb2b7"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:c487ae",
+      "targets": [
+        {
+          "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/a[1]",
+          "observationIds": [
+            "77a3b6a5e2f25026faac9cd1ea56970e8abc8185961754708b352d459f4cf599"
+          ]
+        },
+        {
+          "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/a[1]",
+          "observationIds": [
+            "0a734b00caa9a2f8d7519e7f395580245b4921aae5a1f7abf8353d18e0c97206",
+            "21b3a5437653e53ccdd2ea46cc704d2ad6fe12bbac8678555ef5145ffef40aa8",
+            "6c922ffa2f47603b1ef33149a916ab4128a0e37ce7375d2a249637a452170dd5",
+            "a32772d3c636cc80417e60af335d1eb179f16f9d2f70e0027847fdef03ec2514",
+            "efc2981038c9fac3a428085360979b58b8c1ed79cc5d5dc816d7181b29f743ff"
+          ]
+        },
+        {
+          "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/div[1]/map[1]/area[1]",
+          "observationIds": [
+            "2c07ef2eb02cb86255acad8ba792679ddd7f42affe2315307c697987f650bf97",
+            "66a72571aca9bfa4aaab11718d18313ad9a15185f8c773afbcb1e82f90fa8201",
+            "c97eb6f482db4cafb4f477a1c6bddcbd5597a8e2ac5e0805d28bf609dace7f35"
+          ]
+        },
+        {
+          "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/p[2]/a[1]",
+          "observationIds": [
+            "de740627a226fbc8dc4e381c178f788f3760126b8ef6a8c4c8a0514d76a40563",
+            "fae4951c51df9acc77f5865ffccafe2b69e792b3865c1c2bf6b97a11b6a1b20d"
+          ]
+        },
+        {
+          "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/p[2]/a[1]/img[1]",
+          "observationIds": [
+            "38c3e5858c3fafcad9fdce871992c6fc446236fd4169fad77a485df3425af768"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://fyvr.net/content-bad.html",
+      "family": "act:23a2a8",
+      "targets": [
+        {
+          "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/div[1]/img[1]",
+          "observationIds": [
+            "50468c1a3852a772b62cbfa61f997437487ca27e2d73e9b0446eea9a1b88438f",
+            "585d5c70305fb4aabad80f7b770b8d671eda94f8f0a622b70f02686ce8b63d0c",
+            "8b4a6b3df2b6907e3b4ab69a43ca61ba9206c396cc9a3867159fa7a72cd11a3f",
+            "b7b98ec78839b7ba959b9aff274f845dcfd2119508f71cd5798dcb07756687ab"
+          ]
+        },
+        {
+          "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/p[1]/img[1]",
+          "observationIds": [
+            "1444ea2bbf28f696ed1feb84e785af79b8472ebbc34fabda43222f701a5fe256",
+            "6ace5e1dedf1e5e0c04d6d56f4c734a3e4357a78a57298bab7c93f9b717e8e58",
+            "c3781885c1237d4104f6008846bfab6b799fc78111c2d26b4bbd86b554e6fb51"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://fyvr.net/apply-bad.html",
+      "family": "act:97a4e1",
+      "targets": [
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[1]/input[1]",
+          "observationIds": [
+            "d099998a796629c996cad36e9bc9baa00dd50c2010985ab70f3a684efd2eb90a"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[1]/input[2]",
+          "observationIds": [
+            "b28a00b10d5d86d5cef75094b22dca40c3007b794f4ad8e7be238b8d13b2db4c"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/input[1]",
+          "observationIds": [
+            "de683cdac4b4c39a71fb44cb0a67f3895648a818b438bf55c3b49a95b5a7ba06"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[3]",
+          "observationIds": [
+            "15da618e4bde361395f701f36aae00f65bbe401c81d5fedbf2256f73219df030"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://fyvr.net/thankyou.html",
+      "family": "act:ff89c9",
+      "targets": [
+        {
+          "targetId": "dom:v1:ec6ec7aace4cdc7a9f578eb9f70439fdd9da1d86f76726cb356e434bfad5b498:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[1]",
+          "observationIds": [
+            "bc633d725bd207ddfc9d0f8a8ab5d2c697a2cc1ebc41cc92662a6ff7b0c38402"
+          ]
+        },
+        {
+          "targetId": "dom:v1:ec6ec7aace4cdc7a9f578eb9f70439fdd9da1d86f76726cb356e434bfad5b498:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[2]",
+          "observationIds": [
+            "615d492522e4feafbfcbec268b56e7efcc654f5906dc64f974326ff460e6a444"
+          ]
+        },
+        {
+          "targetId": "dom:v1:ec6ec7aace4cdc7a9f578eb9f70439fdd9da1d86f76726cb356e434bfad5b498:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[3]",
+          "observationIds": [
+            "fd4a57c543631b02f86030c8b7cb59635b88537f1555ad952df0ec2af09a8eb5"
+          ]
+        },
+        {
+          "targetId": "dom:v1:ec6ec7aace4cdc7a9f578eb9f70439fdd9da1d86f76726cb356e434bfad5b498:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[4]",
+          "observationIds": [
+            "1d706daf3fc38af3fb46eba7fc8ac96fa27b5a60c0479c030686d718cfbc3fcf"
+          ]
+        },
+        {
+          "targetId": "dom:v1:ec6ec7aace4cdc7a9f578eb9f70439fdd9da1d86f76726cb356e434bfad5b498:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[5]",
+          "observationIds": [
+            "9915ae4a0138ef9aaa66723e939b93e59671ffcf29fcfc9deb3073413e854242"
+          ]
+        },
+        {
+          "targetId": "dom:v1:ec6ec7aace4cdc7a9f578eb9f70439fdd9da1d86f76726cb356e434bfad5b498:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[6]",
+          "observationIds": [
+            "cdea3e3f4125eb5c57b7f2df101f7a711cc6a1ccffc84c882f5afef3ff94f9fe"
+          ]
+        },
+        {
+          "targetId": "dom:v1:ec6ec7aace4cdc7a9f578eb9f70439fdd9da1d86f76726cb356e434bfad5b498:/html[1]/body[1]/div[1]/div[1]/div[1]/ul[1]/li[7]",
+          "observationIds": [
+            "d5bb7aad0fd89d296a08afd830edf13c26bff298c997e3411827082352525d34"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    }
+  ],
+  "notComparable": []
+}
