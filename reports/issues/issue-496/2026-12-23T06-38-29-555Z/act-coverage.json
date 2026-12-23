@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "act-coverage/1",
+  "generatedAt": "2026-12-23T06:37:39.482Z",
+  "issueNumber": 496,
+  "scanTitle": "Complete audit - Acme Widgets",
+  "engineExecution": {
+    "axe": {
+      "status": "failed",
+      "error": "Skipped because initial URL fetch failed",
+      "executedRuns": 0,
+      "failedRuns": 1
+    },
+    "alfa": {
+      "status": "failed",
+      "error": "Skipped because initial URL fetch failed",
+      "executedRuns": 0,
+      "failedRuns": 1
+    },
+    "equalAccess": {
+      "status": "failed",
+      "error": "Skipped because initial URL fetch failed",
+      "executedRuns": 0,
+      "failedRuns": 1
+    },
+    "accesslint": {
+      "status": "failed",
+      "error": "Skipped because initial URL fetch failed",
+      "executedRuns": 0,
+      "failedRuns": 1
+    },
+    "sa11y": {
+      "status": "failed",
+      "error": "Skipped because initial URL fetch failed",
+      "executedRuns": 0,
+      "failedRuns": 1
+    }
+  },
+  "summary": {
+    "actRulesObserved": 0,
+    "multipleEngines": 0,
+    "multipleEnginesWithSilence": 0,
+    "singleEngine": 0,
+    "reviewSuggested": 0
+  },
+  "rules": []
+}

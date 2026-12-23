@@ -1,7 +1,95 @@
 {
-  "error": "Insufficient history",
-  "message": "At least 2 scans are required for trend analysis",
+  "scansAnalysed": 2,
+  "diffs": [
+    {
+      "from": {
+        "scannedAt": "2026-12-16T07:06:16.605Z",
+        "totals": {
+          "alfa": 443,
+          "axe": 67,
+          "equalAccess": 140,
+          "qualweb": 0,
+          "accesslint": 49,
+          "combined": 699,
+          "scannedAt": "2026-12-16T07:06:16.605Z",
+          "scannedCount": 10
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-23T06:37:39.445Z",
+        "totals": {
+          "alfa": 0,
+          "axe": 0,
+          "equalAccess": 0,
+          "qualweb": 0,
+          "accesslint": 0,
+          "combined": 0,
+          "scannedAt": "2026-12-23T06:37:39.445Z",
+          "scannedCount": 1
+        }
+      },
+      "change": -699,
+      "trend": "improving",
+      "perScanner": {
+        "alfa": -443,
+        "axe": -67,
+        "equalAccess": -140,
+        "qualweb": 0,
+        "accesslint": -49
+      }
+    }
+  ],
+  "latestDiff": {
+    "from": {
+      "scannedAt": "2026-12-16T07:06:16.605Z",
+      "totals": {
+        "alfa": 443,
+        "axe": 67,
+        "equalAccess": 140,
+        "qualweb": 0,
+        "accesslint": 49,
+        "combined": 699,
+        "scannedAt": "2026-12-16T07:06:16.605Z",
+        "scannedCount": 10
+      }
+    },
+    "to": {
+      "scannedAt": "2026-12-23T06:37:39.445Z",
+      "totals": {
+        "alfa": 0,
+        "axe": 0,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": 0,
+        "combined": 0,
+        "scannedAt": "2026-12-23T06:37:39.445Z",
+        "scannedCount": 1
+      }
+    },
+    "change": -699,
+    "trend": "improving",
+    "perScanner": {
+      "alfa": -443,
+      "axe": -67,
+      "equalAccess": -140,
+      "qualweb": 0,
+      "accesslint": -49
+    }
+  },
+  "overallTrend": "improving",
+  "improvingCount": 1,
+  "worseningCount": 0,
   "latestTotals": {
+    "alfa": 0,
+    "axe": 0,
+    "equalAccess": 0,
+    "qualweb": 0,
+    "accesslint": 0,
+    "combined": 0,
+    "scannedAt": "2026-12-23T06:37:39.445Z",
+    "scannedCount": 1
+  },
+  "baselineTotals": {
     "alfa": 443,
     "axe": 67,
     "equalAccess": 140,
@@ -11,76 +99,5 @@
     "scannedAt": "2026-12-16T07:06:16.605Z",
     "scannedCount": 10
   },
-  "latestSystemicPatterns": [
-    {
-      "ruleId": "https://alfa.siteimprove.com/rules/sia-r111",
-      "pageCount": 9,
-      "pages": [
-        "https://fyvr.net/",
-        "https://fyvr.net/index.html",
-        "https://fyvr.net/data-good.html",
-        "https://fyvr.net/data-bad.html",
-        "https://fyvr.net/content-good.html",
-        "https://fyvr.net/content-bad.html",
-        "https://fyvr.net/apply.html",
-        "https://fyvr.net/apply-bad.html",
-        "https://fyvr.net/thankyou.html"
-      ]
-    },
-    {
-      "ruleId": "https://alfa.siteimprove.com/rules/sia-r66",
-      "pageCount": 9,
-      "pages": [
-        "https://fyvr.net/",
-        "https://fyvr.net/index.html",
-        "https://fyvr.net/data-good.html",
-        "https://fyvr.net/data-bad.html",
-        "https://fyvr.net/content-good.html",
-        "https://fyvr.net/content-bad.html",
-        "https://fyvr.net/apply.html",
-        "https://fyvr.net/apply-bad.html",
-        "https://fyvr.net/thankyou.html"
-      ]
-    },
-    {
-      "ruleId": "https://alfa.siteimprove.com/rules/sia-r78",
-      "pageCount": 5,
-      "pages": [
-        "https://fyvr.net/",
-        "https://fyvr.net/index.html",
-        "https://fyvr.net/apply.html",
-        "https://fyvr.net/apply-bad.html",
-        "https://fyvr.net/thankyou.html"
-      ]
-    },
-    {
-      "ruleId": "axe:region",
-      "pageCount": 5,
-      "pages": [
-        "https://fyvr.net/data-bad.html",
-        "https://fyvr.net/content-bad.html",
-        "https://fyvr.net/apply-bad.html",
-        "https://fyvr.net/www.intuit.com",
-        "https://fyvr.net/thankyou.html"
-      ]
-    },
-    {
-      "ruleId": "axe:aria-allowed-role",
-      "pageCount": 3,
-      "pages": [
-        "https://fyvr.net/content-bad.html",
-        "https://fyvr.net/apply-bad.html",
-        "https://fyvr.net/thankyou.html"
-      ]
-    },
-    {
-      "ruleId": "axe:listitem",
-      "pageCount": 3,
-      "pages": [
-        "https://fyvr.net/content-bad.html",
-        "https://fyvr.net/apply-bad.html",
-        "https://fyvr.net/thankyou.html"
-      ]
-    }
-  ]
+  "latestSystemicPatterns": []
 }

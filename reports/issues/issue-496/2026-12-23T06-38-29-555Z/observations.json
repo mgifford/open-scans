@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "a11y-observation/1",
+  "generatedAt": "2026-12-23T06:37:39.481Z",
+  "issueNumber": 496,
+  "scanTitle": "Complete audit - Acme Widgets",
+  "scan": {
+    "scannedAt": "2026-12-23T06:37:39.445Z",
+    "scanContext": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "viewportPreset": "desktop",
+      "colorScheme": "both",
+      "browser": "chromium"
+    },
+    "enginesRequested": [
+      "all"
+    ],
+    "engineExecution": {
+      "axe": {
+        "status": "failed",
+        "error": "Skipped because initial URL fetch failed",
+        "executedRuns": 0,
+        "failedRuns": 1
+      },
+      "alfa": {
+        "status": "failed",
+        "error": "Skipped because initial URL fetch failed",
+        "executedRuns": 0,
+        "failedRuns": 1
+      },
+      "equalAccess": {
+        "status": "failed",
+        "error": "Skipped because initial URL fetch failed",
+        "executedRuns": 0,
+        "failedRuns": 1
+      },
+      "accesslint": {
+        "status": "failed",
+        "error": "Skipped because initial URL fetch failed",
+        "executedRuns": 0,
+        "failedRuns": 1
+      },
+      "sa11y": {
+        "status": "failed",
+        "error": "Skipped because initial URL fetch failed",
+        "executedRuns": 0,
+        "failedRuns": 1
+      }
+    },
+    "engineVersions": {
+      "alfa": "0.84.2",
+      "equalAccess": "4.0.30",
+      "accesslint": "0.17.0",
+      "sa11y": "5.1.0",
+      "axe": "4.14.0"
+    }
+  },
+  "documents": [
+    {
+      "url": "https://fyvr.net/",
+      "available": false,
+      "documentHash": null,
+      "nodes": 0
+    }
+  ],
+  "counts": {
+    "rawFailures": 0,
+    "observations": 0,
+    "repeatedWithinEngine": 0,
+    "crossEngineEquivalent": 0,
+    "relatedFindings": 0,
+    "provisionalIssues": 0,
+    "unknownRuleObservations": 0,
+    "unknownRuleByEngine": {},
+    "resolvedObservations": 0,
+    "distinctResolvedTargets": 0,
+    "unresolvedTargets": 0,
+    "ambiguousLocators": 0,
+    "byEngine": {},
+    "byLocatorType": {
+      "xpath": 0,
+      "css": 0,
+      "html": 0,
+      "none": 0
+    }
+  },
+  "reconciliation": {
+    "rawFailuresEqualObservations": true,
+    "groupingPreservesObservations": true,
+    "crossEngineEquivalentVerified": false,
+    "note": "Cross-engine equivalents stay at zero until target resolution and rule-semantics checks prove them. A shared locator string, WCAG criterion or ACT rule is not proof."
+  },
+  "observations": []
+}

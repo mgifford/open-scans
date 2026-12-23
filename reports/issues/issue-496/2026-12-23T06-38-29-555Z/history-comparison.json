@@ -1,0 +1,308 @@
+{
+  "schemaVersion": "history-comparison/1",
+  "generatedAt": "2026-12-23T06:37:39.494Z",
+  "previous": {
+    "generatedAt": "2026-12-16T07:06:16.803Z",
+    "issueNumber": 496,
+    "scanTitle": "Complete audit - Acme Widgets",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 729,
+      "repeatedObservations": 0,
+      "correlatedObservations": 104,
+      "singleEngineObservations": 20,
+      "insufficientEvidenceObservations": 605,
+      "notComparableObservations": 0,
+      "correlatedIssues": 31,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 31,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 20,
+      "relatedFindings": 2,
+      "targetDisagreements": 6
+    }
+  },
+  "current": {
+    "generatedAt": "2026-12-23T06:37:39.482Z",
+    "issueNumber": 496,
+    "scanTitle": "Complete audit - Acme Widgets",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 0,
+      "repeatedObservations": 0,
+      "correlatedObservations": 0,
+      "singleEngineObservations": 0,
+      "insufficientEvidenceObservations": 0,
+      "notComparableObservations": 0,
+      "correlatedIssues": 0,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 0,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 0,
+      "relatedFindings": 0,
+      "targetDisagreements": 0
+    }
+  },
+  "comparable": true,
+  "comparability": {
+    "status": "comparable-with-unknown-conditions",
+    "comparable": true,
+    "confounders": [],
+    "reasons": [
+      "one execution has no recorded scan context",
+      "engine versions are not recorded in both executions"
+    ]
+  },
+  "comparisonId": "82281e5761723a7bd42ca2208f38b9d2e61c8b98531e757f2b142b63905dd4c8",
+  "metadataDifferences": [],
+  "counts": {
+    "previousIssues": 31,
+    "currentIssues": 0,
+    "persisting": 0,
+    "changed": 0,
+    "new": 0,
+    "notObserved": 31
+  },
+  "reconciliation": {
+    "currentAccountedFor": 0,
+    "currentIssues": 0,
+    "previousAccountedFor": 31,
+    "previousIssues": 31,
+    "complete": true
+  },
+  "changes": {
+    "persisting": [],
+    "changed": [],
+    "new": [],
+    "notObserved": [
+      {
+        "correlatedIssueId": "872de25b3285db35f659500cfe344ff3d82d109ecd0e8a14481ffd27cddb96d8",
+        "url": "https://fyvr.net/content-bad.html",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "1a1049029fd732cda316d9b8481169f0f7ce1cdf5bbbf1c4acd2ae24dad93fc6",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/input[3]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "13b029e6e16f50591622c8f13ea92433850c2e0a2e64671888a46add79784ef4",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/select[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "b4eeaeea9fa5e1dd96fce20c2a156c4a42f8ccf626ba4dfaf1f28f1fe18bd259",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[2]/span[6]/input[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "66199b53092f86437db89caff8daa4c0d1a7ba6b03d2444211d391ef0a69f353",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "74ffcaba9e100d774dd222d5bd9051ce49208d15f6a6788ac31bb4e964a88c67",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[2]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "5aa683853ba0ed23ee5a983d8200e6aef96d1e6b383968a4436d339a40f66455",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[5]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "298008fd3cbe69bbdc646e26e72b67baa37ee60763b0bd37261056b1a56f17b7",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/input[6]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "8fb6e8783d863a397dbea657fd57505497367bdbd9a4360f24e4623bf369a4aa",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/select[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "31babac2c7f97534e0568c6f536e150313d6273239dc73c9932927aef80a9aa7",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/span[8]/input[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "1d069ac24f0ae2b690906fd4fd68b8ead9385ec0be199a88d3e6505b80d06e23",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/input[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "d145fd196fd9553c33ad46ee2cd5928e8c4f71d1ec53a53265477d43157c0386",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/input[2]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "ede3cfadfb0cc05ddd65bd7d415bc9748bedd8734ba78035e8e7205fbc16244a",
+        "url": "https://fyvr.net/content-bad.html",
+        "family": "act:23a2a8",
+        "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/div[1]/img[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "ee6b2cbbd145ef15daf31a545923a7b670181cad4f6472436fd18d3edb9dfd9c",
+        "url": "https://fyvr.net/content-bad.html",
+        "family": "act:59796f",
+        "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/input[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "833d626427fb0948131445fa43f508b5e591fd3107930d462c7d2994f62a3ce0",
+        "url": "https://fyvr.net/content-bad.html",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "551810896cbfc3e9bbb3871ea9bb62423c2c3ba77a577271b36ee08010255771",
+        "url": "https://fyvr.net/www.intuit.com",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:4bb450e418ea3b98ddffbdc9e4edc73ecfa14a52abeccc8bbf2d627a89396e9e:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "f0c2aaf18a9321acea8692741aa4ddfe1421237625156797dc14e0902a1eeb74",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:b4f0c3",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/head[1]/meta[2]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "022f04adb7919b72ec8bedb319ab79d157de2a12f409c3c0e6e62b9fa72db6dd",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[2]/input[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "0c07c23daafa8beed732f9abedba6ab333437f58631ee7440705aafb62edfcda",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[3]/input[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "b398db49e2f051ece19fe728e9fc7401af424ecf8998d33f948ddcf4d23a2ecc",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[4]/input[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "f431ce3d4e3e0ab354c81c5132cb6f89efe0473da5c3634ce2d194a5e27a07cc",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[5]/input[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "40a91464f334bc400bd65a74303f5e52ee02e0bdac1898e3fa7cf8a0f4358486",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:e086e5",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[4]/div[1]/span[6]/input[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "87a067470ef59b0ae849f2d6b8404b6c4f2ae1c78c42a4beb063165f094c1a54",
+        "url": "https://fyvr.net/content-bad.html",
+        "family": "act:23a2a8",
+        "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/p[1]/img[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "56d556afe20570e6d13f6a190da1a9aad436fa64de97076037b1600ff6389e95",
+        "url": "https://fyvr.net/content-bad.html",
+        "family": "act:2779a5",
+        "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "a7cb8f90d0e090f921596d5a151485f5624581c9ef71fe9179f6279b30348529",
+        "url": "https://fyvr.net/content-bad.html",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/div[1]/map[1]/area[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "9caa5c65dab2ab6659c00712e7a203f075f15d54776aa5db4e4395a81c784d9d",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:5c01ea",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/span[8]/input[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "2485551f454bc2ea01919e87329a07dc7ef21931205b4266d440cf4ad5fb6a5a",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:5f99a7",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/span[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "52fcde0c313791badcab118904da1b3c8c514c795cfd2c46223c8dd5c23649f3",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:674b10",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[1]/span[2]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "a54abe9ecf1aec3fe4e6584db380ffe300ef5a2c79d92ce2f36a5cc9839a7f10",
+        "url": "https://fyvr.net/apply-bad.html",
+        "family": "act:6a7281",
+        "targetId": "dom:v1:6765a5cb6f3d0adac99232a91bf1c158c8774e8e43b89fd534fead3b3db0978f:/html[1]/body[1]/div[1]/main[1]/div[1]/form[1]/div[1]/div[3]/span[8]/input[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "bdb3881a820b08c1f66327f63633b95dcf9f91ddd0df4c042267fb05123f55b6",
+        "url": "https://fyvr.net/content-bad.html",
+        "family": "act:afw4f7",
+        "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/p[6]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "008ee6dab9b26da780f75f64eae99372be58871751cd572cf2acceca65c52420",
+        "url": "https://fyvr.net/content-bad.html",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:82b349e781bf989827d0e89bc22e3f927f5ae4d231d23387ce9f1a494c9eaf93:/html[1]/body[1]/div[1]/main[1]/article[1]/div[1]/p[2]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      }
+    ]
+  },
+  "attribution": []
+}
