@@ -18,8 +18,15 @@ for (const relative of WORKFLOWS) {
     assert.match(workflow, /observations\.json/, "observations.json must be copied into the report directory");
     assert.match(workflow, /correlation\.json/, "correlation.json must be copied into the report directory");
     assert.match(workflow, /act-coverage\.json/, "act-coverage.json must be copied into the report directory");
+    assert.match(workflow, /technology-observations\.json/, "optional technology-observations.json must be copied when generated");
   });
 }
+
+test("GitHub Pages scans persist optional technology observations only when present", () => {
+  const workflow = readFileSync(new URL("../../.github/workflows/scan-github-pages.yml", import.meta.url), "utf8");
+  assert.match(workflow, /technology-observations\.json/);
+  assert.match(workflow, /existsSync\('\.scan-output\/technology-observations\.json'\)/);
+});
 
 test("ACT laboratory summarises from report.json, not run-scan stdout", () => {
   const workflow = readFileSync(new URL("../../.github/workflows/act-lab-weekly.yml", import.meta.url), "utf8");
