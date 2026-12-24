@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "history-comparison/1",
+  "generatedAt": "2026-12-24T11:35:17.465Z",
+  "previous": {
+    "generatedAt": "2026-12-17T19:24:14.169Z",
+    "issueNumber": 498,
+    "scanTitle": "Complete audit - Atomic Accessibility Accessible",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 297,
+      "repeatedObservations": 2,
+      "correlatedObservations": 6,
+      "singleEngineObservations": 16,
+      "insufficientEvidenceObservations": 273,
+      "notComparableObservations": 0,
+      "correlatedIssues": 2,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 2,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 16,
+      "relatedFindings": 0,
+      "targetDisagreements": 4
+    }
+  },
+  "current": {
+    "generatedAt": "2026-12-24T11:35:17.443Z",
+    "issueNumber": 498,
+    "scanTitle": "Complete audit - Atomic Accessibility Accessible",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 63,
+      "repeatedObservations": 0,
+      "correlatedObservations": 0,
+      "singleEngineObservations": 4,
+      "insufficientEvidenceObservations": 59,
+      "notComparableObservations": 0,
+      "correlatedIssues": 0,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 0,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 4,
+      "relatedFindings": 0,
+      "targetDisagreements": 1
+    }
+  },
+  "comparable": true,
+  "comparability": {
+    "status": "comparable-with-unknown-conditions",
+    "comparable": true,
+    "confounders": [],
+    "reasons": [
+      "one execution has no recorded scan context",
+      "engine versions are not recorded in both executions"
+    ]
+  },
+  "comparisonId": "f90bbd3ce6c798aa144700e59be63145db285a35eb07a97d0b432e96b246f7a9",
+  "metadataDifferences": [],
+  "counts": {
+    "previousIssues": 2,
+    "currentIssues": 0,
+    "persisting": 0,
+    "changed": 0,
+    "new": 0,
+    "notObserved": 2
+  },
+  "reconciliation": {
+    "currentAccountedFor": 0,
+    "currentIssues": 0,
+    "previousAccountedFor": 2,
+    "previousIssues": 2,
+    "complete": true
+  },
+  "changes": {
+    "persisting": [],
+    "changed": [],
+    "new": [],
+    "notObserved": [
+      {
+        "correlatedIssueId": "39c1c6b01fbda2079300e8ff5d7797667101ac9e519872cdab921943a91100a6",
+        "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:49315ec1c79c996414cafab9ac67b1c2428a3a7c977948b79bfbaac755e125dc:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[2]/div[1]/div[1]/ul[2]/li[1]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "537077af9c2b0f8bf4f27663327ac27f4ce038b42d4016ec37b7bcb62c7f6fd6",
+        "url": "https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:49315ec1c79c996414cafab9ac67b1c2428a3a7c977948b79bfbaac755e125dc:/html[1]/body[1]/div[1]/div[5]/div[1]/main[1]/div[2]/div[1]/div[1]/ul[2]/li[2]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      }
+    ]
+  },
+  "attribution": []
+}

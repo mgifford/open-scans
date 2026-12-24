@@ -1,0 +1,223 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2026-12-24T11:35:17.443Z",
+  "issueNumber": 498,
+  "scanTitle": "Complete audit - Atomic Accessibility Accessible",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 63,
+    "repeatedObservations": 0,
+    "correlatedObservations": 0,
+    "singleEngineObservations": 4,
+    "insufficientEvidenceObservations": 59,
+    "notComparableObservations": 0,
+    "correlatedIssues": 0,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 0,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 4,
+    "relatedFindings": 0,
+    "targetDisagreements": 1
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 63,
+    "rawObservations": 63,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [],
+  "singles": [
+    {
+      "url": "https://www.atomica11y.com/demos/basic-accessible-webpage/",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:607b2c521b79dd9875de64ee7f55347f2260a80442e7e4acd4fdbea4d09b59e1:/html[1]/body[1]/div[1]/main[1]/div[3]/div[3]/h3[1]/img[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "635b596e07547a3b06842f7b93199ccdaedeb40807a2d212804cfbfc8571b335"
+      ],
+      "observations": [
+        {
+          "observationId": "635b596e07547a3b06842f7b93199ccdaedeb40807a2d212804cfbfc8571b335",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[3]/div[3]/h3[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/9"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.atomica11y.com/demos/basic-accessible-webpage/",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:607b2c521b79dd9875de64ee7f55347f2260a80442e7e4acd4fdbea4d09b59e1:/html[1]/body[1]/div[1]/main[1]/div[3]/div[4]/h3[1]/img[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7ae66ffbf345c2be965e952c56947c9741b282c14a2675634ae420155e149266"
+      ],
+      "observations": [
+        {
+          "observationId": "7ae66ffbf345c2be965e952c56947c9741b282c14a2675634ae420155e149266",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[3]/div[4]/h3[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/10"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.atomica11y.com/demos/basic-accessible-webpage/",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:607b2c521b79dd9875de64ee7f55347f2260a80442e7e4acd4fdbea4d09b59e1:/html[1]/body[1]/div[1]/main[1]/div[3]/div[1]/h3[1]/img[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8121a26e888fab6f3f312547cbe007dcc5e86f7f77d8f16472d92090cd6f00cc"
+      ],
+      "observations": [
+        {
+          "observationId": "8121a26e888fab6f3f312547cbe007dcc5e86f7f77d8f16472d92090cd6f00cc",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[3]/div[1]/h3[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/7"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.atomica11y.com/demos/basic-accessible-webpage/",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:607b2c521b79dd9875de64ee7f55347f2260a80442e7e4acd4fdbea4d09b59e1:/html[1]/body[1]/div[1]/main[1]/div[3]/div[2]/h3[1]/img[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ec1e5e434de3445ff4bf14b6afeaede96df4fbb36cc8fb28f43462ee3860564c"
+      ],
+      "observations": [
+        {
+          "observationId": "ec1e5e434de3445ff4bf14b6afeaede96df4fbb36cc8fb28f43462ee3860564c",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[3]/div[2]/h3[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/8"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    }
+  ],
+  "related": [],
+  "disagreements": [
+    {
+      "classification": "target-disagreement",
+      "url": "https://www.atomica11y.com/demos/basic-accessible-webpage/",
+      "family": "text-alternative",
+      "targets": [
+        {
+          "targetId": "dom:v1:607b2c521b79dd9875de64ee7f55347f2260a80442e7e4acd4fdbea4d09b59e1:/html[1]/body[1]/div[1]/main[1]/div[3]/div[1]/h3[1]/img[1]",
+          "observationIds": [
+            "8121a26e888fab6f3f312547cbe007dcc5e86f7f77d8f16472d92090cd6f00cc"
+          ]
+        },
+        {
+          "targetId": "dom:v1:607b2c521b79dd9875de64ee7f55347f2260a80442e7e4acd4fdbea4d09b59e1:/html[1]/body[1]/div[1]/main[1]/div[3]/div[2]/h3[1]/img[1]",
+          "observationIds": [
+            "ec1e5e434de3445ff4bf14b6afeaede96df4fbb36cc8fb28f43462ee3860564c"
+          ]
+        },
+        {
+          "targetId": "dom:v1:607b2c521b79dd9875de64ee7f55347f2260a80442e7e4acd4fdbea4d09b59e1:/html[1]/body[1]/div[1]/main[1]/div[3]/div[3]/h3[1]/img[1]",
+          "observationIds": [
+            "635b596e07547a3b06842f7b93199ccdaedeb40807a2d212804cfbfc8571b335"
+          ]
+        },
+        {
+          "targetId": "dom:v1:607b2c521b79dd9875de64ee7f55347f2260a80442e7e4acd4fdbea4d09b59e1:/html[1]/body[1]/div[1]/main[1]/div[3]/div[4]/h3[1]/img[1]",
+          "observationIds": [
+            "7ae66ffbf345c2be965e952c56947c9741b282c14a2675634ae420155e149266"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    }
+  ],
+  "notComparable": []
+}
