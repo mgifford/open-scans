@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2026-12-24T07:56:19.969Z",
+  "issueNumber": 497,
+  "scanTitle": "Complete audit - Atomic Accessibility Inaccessible",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 68,
+    "repeatedObservations": 0,
+    "correlatedObservations": 0,
+    "singleEngineObservations": 1,
+    "insufficientEvidenceObservations": 67,
+    "notComparableObservations": 0,
+    "correlatedIssues": 0,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 0,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 1,
+    "relatedFindings": 0,
+    "targetDisagreements": 0
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 68,
+    "rawObservations": 68,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [],
+  "singles": [
+    {
+      "url": "https://www.atomica11y.com/demos/basic-inaccessible-webpage/",
+      "family": "act:5effbb",
+      "familyLabel": "ACT 5effbb",
+      "targetId": "dom:v1:33affb276b458e10e721e925dcd8b743b57596181802f0387069f500bf8a9c4a:/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/div[2]/a[1]",
+      "engines": [
+        "sa11y"
+      ],
+      "actRuleIds": [
+        "5effbb"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d8aaf8ced87ae7a606df21e9b9e70018b71ee7d386dc29a21895310261da4c14"
+      ],
+      "observations": [
+        {
+          "observationId": "d8aaf8ced87ae7a606df21e9b9e70018b71ee7d386dc29a21895310261da4c14",
+          "engine": "sa11y",
+          "engineLabel": "sa11y",
+          "ruleId": "LINK_STOPWORD",
+          "nativeLocator": "/html[1]/body[1]/div[1]/main[1]/div[1]/div[1]/div[2]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/sa11y/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    }
+  ],
+  "related": [],
+  "disagreements": [],
+  "notComparable": []
+}

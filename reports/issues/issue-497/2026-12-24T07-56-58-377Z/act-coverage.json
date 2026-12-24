@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "act-coverage/1",
+  "generatedAt": "2026-12-24T07:56:19.970Z",
+  "issueNumber": 497,
+  "scanTitle": "Complete audit - Atomic Accessibility Inaccessible",
+  "engineExecution": {
+    "axe": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 1,
+      "failedRuns": 0
+    },
+    "alfa": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 1,
+      "failedRuns": 0
+    },
+    "equalAccess": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 1,
+      "failedRuns": 0
+    },
+    "accesslint": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 1,
+      "failedRuns": 0
+    },
+    "sa11y": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 1,
+      "failedRuns": 0
+    }
+  },
+  "summary": {
+    "actRulesObserved": 1,
+    "multipleEngines": 0,
+    "multipleEnginesWithSilence": 0,
+    "singleEngine": 1,
+    "reviewSuggested": 1
+  },
+  "rules": [
+    {
+      "actRuleId": "5effbb",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/5effbb/",
+      "title": "Link in context is descriptive",
+      "ruleType": "atomic",
+      "ruleStatus": "proposed",
+      "wcag": [
+        "2.4.4"
+      ],
+      "mappings": [
+        {
+          "engine": "sa11y",
+          "ruleId": "LINK_STOPWORD",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "sa11y"
+      ],
+      "enginesReporting": [
+        "sa11y"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "sa11y": 1
+      },
+      "findings": 1,
+      "distinctTargets": 1,
+      "coverage": "single-engine",
+      "reviewSuggested": true
+    }
+  ]
+}
