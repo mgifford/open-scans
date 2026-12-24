@@ -4,8 +4,8 @@
 **Current checkpoint:** `79a45c8b` on `main` — technology and component evidence
 (#527, PR [#530](https://github.com/mgifford/open-scans/pull/530), merged).
 `feat/earl-jsonld-export-526` (PR
-[#529](https://github.com/mgifford/open-scans/pull/529), draft) merged that main
-to resolve conflicts and is still open for review. The scan workflow also
+[#529](https://github.com/mgifford/open-scans/pull/529), ready for review)
+merged that main to resolve conflicts and is still open, not merged. The scan workflow also
 commits checkpoint artifacts to `main`, so these names are handoff checkpoints,
 not necessarily the current head.
 **Previous checkpoint:** `df966c95` on `main` — explicit benchmark target scope
@@ -46,7 +46,8 @@ schemas or tests. Process lessons from this workstream are in
 
 - **Branch / PR:** `feat/earl-jsonld-export-526` at `4acb78f0`, plus the
   `2026-12-24` merge of `main` (`79a45c8b`); PR
-  [#529](https://github.com/mgifford/open-scans/pull/529). Draft, not merged.
+  [#529](https://github.com/mgifford/open-scans/pull/529). Ready for review, not
+  merged.
   No production scan, schedule change, upstream comment or auto-merge was
   performed.
 - **What changed:** `scanner/earl-export.mjs` builds a deterministic EARL 1.0
@@ -95,9 +96,9 @@ schemas or tests. Process lessons from this workstream are in
   `npm run lint` — exit 0; combined targeted suite — **310 pass, 0 fail**;
   `node --test tests/unit/*.test.mjs` — **1604 pass, 5 skipped, 0 fail**
   (1609 tests). This merged branch has not run a live scan.
-- **Next safe step:** mark PR #529 ready for review, run the documented checks
-  and merge after human review; then evaluate exported artifacts with an
-  independent JSON-LD consumer before enabling the export by default.
+- **Next safe step:** review PR #529, run the documented checks and merge after
+  human review; then evaluate exported artifacts with an independent JSON-LD
+  consumer before enabling the export by default.
 
 ---
 
