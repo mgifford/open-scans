@@ -359,7 +359,8 @@ jobs:
               'assessment-coverage.json',
               'assessment-collectors.json',
               'history-comparison.json',
-              'fix-suggestions.json'
+              'fix-suggestions.json',
+              'technology-observations.json'
             ]) {
               if (existsSync(`.scan-output/${optional}`)) {
                 copyFileSync(`.scan-output/${optional}`, `${reportDir}/${optional}`);

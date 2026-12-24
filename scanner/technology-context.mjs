@@ -10,53 +10,9 @@
  * that a framework-specific repair is applicable.
  */
 
-const SIGNALS = [
-  {
-    technology: "SharePoint",
-    identity: [
-      { id: "layouts-15-path", pattern: /\/_layouts\/15\//i, description: "SharePoint /_layouts/15/ asset path" },
-      { id: "sharepoint-team-services", pattern: /MicrosoftSharePointTeamServices/i, description: "MicrosoftSharePointTeamServices metadata" },
-      { id: "sharepoint-sod", pattern: /\bSP\.SOD\b|g_SPOffSwitches/i, description: "SharePoint Script On Demand bootstrap" }
-    ],
-    versionPatterns: [
-      /<meta[^>]+name=["']MicrosoftSharePointTeamServices["'][^>]+content=["']([^"']+)["']/i,
-      /<meta[^>]+content=["']([^"']+)["'][^>]+name=["']MicrosoftSharePointTeamServices["']/i
-    ],
-    retrieval: { framework: "sharepoint" }
-  },
-  {
-    technology: "Drupal",
-    identity: [
-      { id: "drupal-settings", pattern: /drupalSettings|Drupal\.settings/i, description: "Drupal settings object" },
-      { id: "drupal-selector", pattern: /data-drupal-selector|data-drupal-/i, description: "Drupal data attribute" },
-      { id: "drupal-files", pattern: /\/sites\/default\/files\//i, description: "Drupal sites/default/files path" }
-    ],
-    versionPatterns: [
-      /<meta[^>]+name=["']Generator["'][^>]+content=["']Drupal\s+([^"']+)["']/i,
-      /<meta[^>]+content=["']Drupal\s+([^"']+)["'][^>]+name=["']Generator["']/i
-    ],
-    retrieval: { framework: "drupal" }
-  },
-  {
-    technology: "WordPress",
-    identity: [
-      { id: "wp-content", pattern: /\/wp-content\//i, description: "WordPress wp-content path" },
-      { id: "wp-json", pattern: /\/wp-json\//i, description: "WordPress REST route" }
-    ],
-    versionPatterns: [
-      /<meta[^>]+name=["']generator["'][^>]+content=["']WordPress\s+([^"']+)["']/i
-    ],
-    retrieval: { framework: "wordpress" }
-  },
-  {
-    technology: "React",
-    identity: [
-      { id: "react-root", pattern: /data-reactroot|__REACT_DEVTOOLS_GLOBAL_HOOK__/i, description: "React root or devtools marker" }
-    ],
-    versionPatterns: [],
-    retrieval: { framework: "react" }
-  }
-];
+import { legacyTechnologyContextSignals } from "./technology-signatures.mjs";
+
+const SIGNALS = legacyTechnologyContextSignals();
 
 export const TECHNOLOGY_CONTEXT_SCHEMA_VERSION = "open-scans-technology-context/1";
 

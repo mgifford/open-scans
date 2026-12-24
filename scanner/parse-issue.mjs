@@ -298,6 +298,21 @@ export function extractBodyFullEvidence(body) {
   return false;
 }
 
+/**
+ * Read the optional technology-evidence opt-in. Absence is false: the default
+ * scan must not write a technology observation artifact.
+ */
+export function extractBodyTechnologyEvidence(body) {
+  if (!body) return false;
+  const named = parseAssistedValue(extractNamedValue(body, "Technology evidence"));
+  if (named !== null) return named;
+  const section = extractSection(body, "Technology evidence");
+  if (section) {
+    return /^\s*[-*]\s*\[[xX]\]/m.test(section);
+  }
+  return false;
+}
+
 function extractBodyScanContext(body) {
   if (!body) return {};
   const scanContextSection = extractSection(body, "Scan context");
@@ -376,7 +391,8 @@ function extractScanTitle(issueTitle) {
       colorScheme: null,
       browser: null,
       assisted: false,
-      fullEvidence: false
+      fullEvidence: false,
+      technologyEvidence: false
     };
   }
 
@@ -424,6 +440,13 @@ function extractScanTitle(issueTitle) {
   if (/\bFULL[- ]EVIDENCE:\s*/i.test(scanTitle)) {
     fullEvidence = true;
     scanTitle = scanTitle.replace(/\bFULL[- ]EVIDENCE:\s*/i, "").trim();
+  }
+
+  // Extract TECH: keyword — opt-in for the optional technology observation evidence.
+  let technologyEvidence = false;
+  if (/\bTECH:\s*/i.test(scanTitle)) {
+    technologyEvidence = true;
+    scanTitle = scanTitle.replace(/\bTECH:\s*/i, "").trim();
   }
 
   // Extract TIME:N delay specification from the title (e.g. "TIME:5" = 5 second delay)
@@ -477,7 +500,8 @@ function extractScanTitle(issueTitle) {
     colorScheme,
     browser,
     assisted,
-    fullEvidence
+    fullEvidence,
+    technologyEvidence
   };
 }
 
@@ -579,6 +603,7 @@ export function parseScanIssue(issueEvent) {
   const bodyScanContext = extractBodyScanContext(body);
   const assisted = titleInfo.assisted === true || extractBodyAssisted(body);
   const fullEvidence = titleInfo.fullEvidence === true || extractBodyFullEvidence(body);
+  const technologyEvidence = titleInfo.technologyEvidence === true || extractBodyTechnologyEvidence(body);
   const scanContext = buildScanContext({
     viewport: bodyScanContext.viewport ?? titleInfo.viewport,
     colorScheme: bodyScanContext.colorScheme ?? titleInfo.colorScheme,
@@ -602,7 +627,8 @@ export function parseScanIssue(issueEvent) {
     colorScheme: scanContext.colorScheme,
     browser: scanContext.browser,
     assisted,
-    fullEvidence
+    fullEvidence,
+    technologyEvidence
   };
 
   const validation = validateScanRequest(request);
@@ -624,6 +650,7 @@ export function parseScanIssue(issueEvent) {
     browser: scanContext.browser,
     assisted,
     fullEvidence,
+    technologyEvidence,
     scanContext,
     needsCrawl,
     crawlBaseUrl,
@@ -693,6 +720,10 @@ export function validateScanRequest(candidate) {
 
   if (candidate.fullEvidence !== undefined && typeof candidate.fullEvidence !== "boolean") {
     errors.push("fullEvidence must be a boolean");
+  }
+
+  if (candidate.technologyEvidence !== undefined && typeof candidate.technologyEvidence !== "boolean") {
+    errors.push("technologyEvidence must be a boolean");
   }
 
   const knownKeys = new Set(Object.keys(scanRequestSchema.properties));

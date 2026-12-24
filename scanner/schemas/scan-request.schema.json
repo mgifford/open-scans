@@ -69,6 +69,10 @@
       "type": "boolean",
       "description": "Explicit opt-in for the large full-evidence report profile. Absent or false uses the compact profile."
     },
+    "technologyEvidence": {
+      "type": "boolean",
+      "description": "Explicit opt-in for bounded technology and component evidence derived from already-captured rendered HTML. Absent or false writes no technology observation artifact."
+    },
     "viewport": {
       "type": "object",
       "properties": {
