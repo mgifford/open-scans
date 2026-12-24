@@ -1,8 +1,9 @@
 # Multi-engine evidence: assessment, model and plan
 
-Status: P0–P8 shipped, plus P9 (ALFA target extraction via EARL). The ACT
-laboratory compares per declared target instead of attributing page-level
-findings.
+Status: P0–P8 shipped, P9 (ALFA target extraction via EARL) shipped, and P10
+(optional EARL 1.0 JSON-LD export) is available as an opt-in Phase 1
+implementation. The ACT laboratory compares per declared target instead of
+attributing page-level findings.
 
 ## 1. What exists today
 
@@ -476,6 +477,47 @@ Comparison uses the existing pipeline unchanged. On a local three-engine scan of
 two Goose fixtures (`axe`, ALFA, Sa11y), the missing-alt images and the empty
 button formed three issues, each with all three engines on the same resolved
 target and `act-verified-different-version` status.
+
+## 3l. Optional EARL 1.0 JSON-LD export (P10, opt-in Phase 1)
+
+`scanner/earl-export.mjs` builds a deterministic EARL 1.0 JSON-LD graph from
+the redacted report and observation artifacts plus explicit execution
+metadata. It is opt-in (`--earl-export`, `OPEN_SCANS_EARL_EXPORT`, or the
+scan-issue `EARL:` / `Earl export: yes` setting) and writes `earl.jsonld`,
+`earl-coverage.json` and a bounded `earl-evidence.json` beside the report.
+The existing report, observations, fingerprints, A11Y IDs and counts are
+unchanged when it is off. `report.html` and `report.md` expose the download
+links only after generation; an export failure is visible and never a clean
+scan result.
+
+Each assertion carries the actual engine and version in `earl:assertedBy`, the
+audited URL in `earl:subject`, a stable native-rule test IRI, `earl:mode`,
+`earl:outcome`, the engine message and its structured XPath/CSS pointer (when
+one was actually supplied). Locator dialect, target resolution/uncertainty,
+document hash/snapshot availability, browser/viewport/colour-scheme context,
+raw evidence reference and fingerprints stay in the project extension
+namespace. Verified ACT mappings are linked separately with their version and
+evidence; candidate mappings never become equivalence assertions. WCAG
+criteria listed by an engine remain reported metadata, not tested-rule
+equivalences.
+
+The exporter never manufactures node-level passes from aggregate counts:
+AccessLint's `ruleCount - violations.length` count is recorded as
+`aggregateOnly` and creates zero pass assertions. Older reports and
+checkpoint-reused results without explicit outcome detail are reported as
+partial/aggregate-only. Explicit `untested` is supported as vocabulary but no
+current adapter emits it. The coverage manifest tracks scope,
+requested/executed/failed/skipped states, engine versions/configuration,
+native vs asserted counts, cap omissions, unresolved targets and source
+accounting; `status` is `complete`, `partial` or `empty`. An unsupported
+observation schema is rejected instead of becoming an empty clean graph.
+
+The historical path is
+`node scanner/export-earl.mjs <report.json> [--observations=...] [--out=...]`;
+it uses stored evidence only and never rescans. Full mapping, acceptance
+evidence, limitations and the independent evaluation checklist are in
+[docs/EARL-EXPORT.md](./EARL-EXPORT.md). The offline synthetic example is
+under [docs/examples/earl-export/](./examples/earl-export/README.md).
 
 ## 4. Reprocessing historical evidence
 

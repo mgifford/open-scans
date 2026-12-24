@@ -90,36 +90,42 @@ export function parseAlfaEarl(earl) {
   const failedRules = new Set();
   const passedRules = new Set();
   const failures = [];
+  // Keep the explicit passed/cantTell/inapplicable detail as well as the
+  // failures. The optional EARL export uses this detail for assertions; the
+  // report counts and the failure list keep their existing meaning.
+  const outcomes = [];
 
   for (const assertion of assertions) {
     const outcome = outcomeOf(assertion);
     const rule = ruleIdOf(assertion);
+    const xpath = findPointerExpression(pointerOf(assertion));
+    const message = infoOf(assertion);
 
     if (outcome === "passed") {
       counts.passed += 1;
       if (rule) passedRules.add(rule);
+      outcomes.push({ outcome: "passed", rule: rule ?? "unknown-rule", xpath, message });
       continue;
     }
 
     if (outcome === "failed") {
       counts.failed += 1;
       if (rule) failedRules.add(rule);
-      failures.push({
-        rule: rule ?? "unknown-rule",
-        xpath: findPointerExpression(pointerOf(assertion)),
-        html: null,
-        message: infoOf(assertion)
-      });
+      const failure = { rule: rule ?? "unknown-rule", xpath, html: null, message };
+      failures.push(failure);
+      outcomes.push({ outcome: "failed", ...failure });
       continue;
     }
 
     if (outcome === "canttell" || outcome === "cantTell") {
       counts.cantTell += 1;
+      outcomes.push({ outcome: "cantTell", rule: rule ?? "unknown-rule", xpath, message });
       continue;
     }
 
     if (outcome === "inapplicable") {
       counts.inapplicable += 1;
+      outcomes.push({ outcome: "inapplicable", rule: rule ?? "unknown-rule", xpath, message });
     }
   }
 
@@ -129,6 +135,7 @@ export function parseAlfaEarl(earl) {
     failedRules: [...failedRules].sort(),
     passedRules: [...passedRules].sort(),
     failures,
+    outcomes,
     outcomeCount: counts.passed + counts.failed + counts.cantTell + counts.inapplicable
   };
 }

@@ -298,6 +298,21 @@ export function extractBodyFullEvidence(body) {
   return false;
 }
 
+/**
+ * Read the optional EARL 1.0 JSON-LD export opt-in. Absence is false: no new
+ * artifacts are written unless the request or the CLI/environment opts in.
+ */
+export function extractBodyEarlExport(body) {
+  if (!body) return false;
+  const named = parseAssistedValue(extractNamedValue(body, "Earl export"));
+  if (named !== null) return named;
+  const section = extractSection(body, "EARL export");
+  if (section) {
+    return /^\s*[-*]\s*\[[xX]\]/m.test(section);
+  }
+  return false;
+}
+
 function extractBodyScanContext(body) {
   if (!body) return {};
   const scanContextSection = extractSection(body, "Scan context");
@@ -376,7 +391,8 @@ function extractScanTitle(issueTitle) {
       colorScheme: null,
       browser: null,
       assisted: false,
-      fullEvidence: false
+      fullEvidence: false,
+      earlExport: false
     };
   }
 
@@ -424,6 +440,13 @@ function extractScanTitle(issueTitle) {
   if (/\bFULL[- ]EVIDENCE:\s*/i.test(scanTitle)) {
     fullEvidence = true;
     scanTitle = scanTitle.replace(/\bFULL[- ]EVIDENCE:\s*/i, "").trim();
+  }
+
+  // Extract EARL: keyword — opt-in for the optional EARL 1.0 JSON-LD export.
+  let earlExport = false;
+  if (/\bEARL:\s*/i.test(scanTitle)) {
+    earlExport = true;
+    scanTitle = scanTitle.replace(/\bEARL:\s*/i, "").trim();
   }
 
   // Extract TIME:N delay specification from the title (e.g. "TIME:5" = 5 second delay)
@@ -477,7 +500,8 @@ function extractScanTitle(issueTitle) {
     colorScheme,
     browser,
     assisted,
-    fullEvidence
+    fullEvidence,
+    earlExport
   };
 }
 
@@ -579,6 +603,7 @@ export function parseScanIssue(issueEvent) {
   const bodyScanContext = extractBodyScanContext(body);
   const assisted = titleInfo.assisted === true || extractBodyAssisted(body);
   const fullEvidence = titleInfo.fullEvidence === true || extractBodyFullEvidence(body);
+  const earlExport = titleInfo.earlExport === true || extractBodyEarlExport(body);
   const scanContext = buildScanContext({
     viewport: bodyScanContext.viewport ?? titleInfo.viewport,
     colorScheme: bodyScanContext.colorScheme ?? titleInfo.colorScheme,
@@ -602,7 +627,8 @@ export function parseScanIssue(issueEvent) {
     colorScheme: scanContext.colorScheme,
     browser: scanContext.browser,
     assisted,
-    fullEvidence
+    fullEvidence,
+    earlExport
   };
 
   const validation = validateScanRequest(request);
@@ -624,6 +650,7 @@ export function parseScanIssue(issueEvent) {
     browser: scanContext.browser,
     assisted,
     fullEvidence,
+    earlExport,
     scanContext,
     needsCrawl,
     crawlBaseUrl,
@@ -693,6 +720,10 @@ export function validateScanRequest(candidate) {
 
   if (candidate.fullEvidence !== undefined && typeof candidate.fullEvidence !== "boolean") {
     errors.push("fullEvidence must be a boolean");
+  }
+
+  if (candidate.earlExport !== undefined && typeof candidate.earlExport !== "boolean") {
+    errors.push("earlExport must be a boolean");
   }
 
   const knownKeys = new Set(Object.keys(scanRequestSchema.properties));

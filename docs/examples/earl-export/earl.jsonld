@@ -1,0 +1,1282 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "earl": "http://www.w3.org/ns/earl#",
+    "dct": "http://purl.org/dc/terms/",
+    "doap": "http://usefulinc.com/ns/doap#",
+    "ptr": "http://www.w3.org/2009/pointers#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "os": "https://mgifford.github.io/open-scans/ns/earl#"
+  },
+  "@graph": [
+    {
+      "@id": "urn:open-scans:earl-export:653550ed462bf6eddaaa7f8be0f3fb4c8584d622eee1621f93c70fa63d00205d",
+      "@type": "os:EarlExport",
+      "os:schemaVersion": "open-scans-earl/1",
+      "os:coverageSchemaVersion": "open-scans-earl-coverage/1",
+      "os:evidenceSchemaVersion": "open-scans-earl-evidence/1",
+      "os:jsonldContextVersion": "open-scans-earl-context/1",
+      "os:generatedAt": "2026-01-02T03:04:05.000Z",
+      "os:scannedAt": "2026-01-02T03:04:05.000Z",
+      "os:synthetic": true,
+      "os:issueNumber": 9999,
+      "os:assertionCount": 14,
+      "os:coverage": {
+        "@id": "urn:open-scans:artifact:earl-coverage"
+      },
+      "os:evidence": {
+        "@id": "urn:open-scans:artifact:earl-evidence"
+      },
+      "os:sourceObservations": {
+        "@id": "urn:open-scans:artifact:observations"
+      },
+      "os:coverageArtifact": "earl-coverage.json",
+      "os:evidenceArtifact": "earl-evidence.json",
+      "os:observationsArtifact": "observations.json",
+      "os:actRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    {
+      "@id": "urn:open-scans:assertion:028bfec86bd35a05461e5cdffd1f588f263662d0690d3350f108d508c7245f49",
+      "@type": "earl:Assertion",
+      "earl:assertedBy": {
+        "@id": "urn:open-scans:tool:axe:4.14.1"
+      },
+      "earl:subject": {
+        "@id": "https://example.invalid/form"
+      },
+      "earl:test": {
+        "@id": "urn:open-scans:test:axe:button-name"
+      },
+      "earl:mode": {
+        "@id": "earl:automatic"
+      },
+      "earl:result": {
+        "@id": "urn:open-scans:assertion:028bfec86bd35a05461e5cdffd1f588f263662d0690d3350f108d508c7245f49:result",
+        "@type": "earl:TestResult",
+        "earl:outcome": {
+          "@id": "earl:failed"
+        },
+        "dct:date": {
+          "@value": "2026-01-02T03:04:05.000Z",
+          "@type": "xsd:dateTime"
+        },
+        "earl:info": "Button has no accessible name.",
+        "earl:pointer": {
+          "@id": "urn:open-scans:assertion:028bfec86bd35a05461e5cdffd1f588f263662d0690d3350f108d508c7245f49:pointer",
+          "@type": [
+            "ptr:Pointer",
+            "ptr:XPathPointer"
+          ],
+          "ptr:reference": {
+            "@id": "https://example.invalid/form"
+          },
+          "ptr:expression": "/html[1]/body[1]/button[1]",
+          "os:locatorType": "xpath",
+          "os:nativeLocatorField": "xpath",
+          "os:specificLocator": false,
+          "os:resolution": "resolved",
+          "os:resolutionMethod": "xpath",
+          "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/button[1]",
+          "os:resolutionConfidence": "high",
+          "os:targetCandidates": [
+            "dom:v1:synthetic-document-a:/html[1]/body[1]/button[1]"
+          ]
+        }
+      },
+      "os:sourceType": "observation",
+      "os:observationId": "obs-axe-failure-button-name-light",
+      "os:rawEvidenceRef": "report.json#/results/0/axe/failures/obs-axe-failure-button-name-light",
+      "os:nativeRuleId": "button-name",
+      "os:locatorType": "xpath",
+      "os:nativeLocatorField": "xpath",
+      "os:specificLocator": false,
+      "os:resolution": "resolved",
+      "os:resolutionMethod": "xpath",
+      "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/button[1]",
+      "os:resolutionConfidence": "high",
+      "os:targetCandidates": [
+        "dom:v1:synthetic-document-a:/html[1]/body[1]/button[1]"
+      ],
+      "os:documentHash": "synthetic-document-a",
+      "os:documentSnapshotAvailable": true,
+      "os:browser": "chromium",
+      "os:viewport": "1280x800",
+      "os:colorScheme": "light",
+      "os:contextKey": "chromium|1280x800|light",
+      "os:reportedStandardsReferences": [
+        "4.1.2"
+      ],
+      "os:legacyFingerprint": "synthetic-legacy-obs-axe-failure-button-name-light",
+      "os:occurrenceFingerprint": "synthetic-occurrence-obs-axe-failure-button-name-light",
+      "os:occurrenceDisplayId": "A11Y-SYNHT",
+      "os:patternFingerprint": "synthetic-pattern-button-name",
+      "os:patternDisplayId": "A11Y-SYNP",
+      "os:nativeClassification": "violation",
+      "os:nativeOutcome": "failed"
+    },
+    {
+      "@id": "urn:open-scans:assertion:370e5a8886ceb56cfc7b2a47a8454ad36c8c8a69be230f3927b26754c83b9468",
+      "@type": "earl:Assertion",
+      "earl:assertedBy": {
+        "@id": "urn:open-scans:tool:alfa:0.84.2"
+      },
+      "earl:subject": {
+        "@id": "https://example.invalid/form"
+      },
+      "earl:test": {
+        "@id": "urn:open-scans:test:alfa:https%3A%2F%2Falfa.siteimprove.com%2Frules%2Fsia-r12"
+      },
+      "earl:mode": {
+        "@id": "earl:automatic"
+      },
+      "earl:result": {
+        "@id": "urn:open-scans:assertion:370e5a8886ceb56cfc7b2a47a8454ad36c8c8a69be230f3927b26754c83b9468:result",
+        "@type": "earl:TestResult",
+        "earl:outcome": {
+          "@id": "earl:failed"
+        },
+        "dct:date": {
+          "@value": "2026-01-02T03:04:05.000Z",
+          "@type": "xsd:dateTime"
+        },
+        "earl:info": "The image does not have an accessible name.",
+        "earl:pointer": {
+          "@id": "urn:open-scans:assertion:370e5a8886ceb56cfc7b2a47a8454ad36c8c8a69be230f3927b26754c83b9468:pointer",
+          "@type": [
+            "ptr:Pointer",
+            "ptr:XPathPointer"
+          ],
+          "ptr:reference": {
+            "@id": "https://example.invalid/form"
+          },
+          "ptr:expression": "/html[1]/body[1]/button[1]",
+          "os:locatorType": "xpath",
+          "os:nativeLocatorField": "xpath",
+          "os:specificLocator": false,
+          "os:resolution": "resolved",
+          "os:resolutionMethod": "xpath",
+          "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/button[1]",
+          "os:resolutionConfidence": "high",
+          "os:targetCandidates": [
+            "dom:v1:synthetic-document-a:/html[1]/body[1]/button[1]"
+          ]
+        }
+      },
+      "os:sourceType": "observation",
+      "os:observationId": "obs-alfa-failure-same-target",
+      "os:rawEvidenceRef": "report.json#/results/0/alfa/failures/obs-alfa-failure-same-target",
+      "os:nativeRuleId": "https://alfa.siteimprove.com/rules/sia-r12",
+      "os:locatorType": "xpath",
+      "os:nativeLocatorField": "xpath",
+      "os:specificLocator": false,
+      "os:resolution": "resolved",
+      "os:resolutionMethod": "xpath",
+      "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/button[1]",
+      "os:resolutionConfidence": "high",
+      "os:targetCandidates": [
+        "dom:v1:synthetic-document-a:/html[1]/body[1]/button[1]"
+      ],
+      "os:documentHash": "synthetic-document-a",
+      "os:documentSnapshotAvailable": true,
+      "os:browser": "chromium",
+      "os:viewport": "1280x800",
+      "os:colorScheme": "light",
+      "os:contextKey": "chromium|1280x800|light",
+      "os:reportedStandardsReferences": [
+        "4.1.2"
+      ],
+      "os:legacyFingerprint": "synthetic-legacy-obs-alfa-failure-same-target",
+      "os:occurrenceFingerprint": "synthetic-occurrence-obs-alfa-failure-same-target",
+      "os:occurrenceDisplayId": "A11Y-SYNET",
+      "os:patternFingerprint": "synthetic-pattern-https://alfa.siteimprove.com/rules/sia-r12",
+      "os:patternDisplayId": "A11Y-SYNP",
+      "os:nativeClassification": "violation",
+      "os:nativeOutcome": "failed"
+    },
+    {
+      "@id": "urn:open-scans:assertion:9aaaeefaa7cbe78b769a1ec610110c993613704c443be61063e507177b037df8",
+      "@type": "earl:Assertion",
+      "earl:assertedBy": {
+        "@id": "urn:open-scans:tool:axe:4.14.1"
+      },
+      "earl:subject": {
+        "@id": "https://example.invalid/form"
+      },
+      "earl:test": {
+        "@id": "urn:open-scans:test:axe:link-name"
+      },
+      "earl:mode": {
+        "@id": "earl:automatic"
+      },
+      "earl:result": {
+        "@id": "urn:open-scans:assertion:9aaaeefaa7cbe78b769a1ec610110c993613704c443be61063e507177b037df8:result",
+        "@type": "earl:TestResult",
+        "earl:outcome": {
+          "@id": "earl:failed"
+        },
+        "dct:date": {
+          "@value": "2026-01-02T03:04:05.000Z",
+          "@type": "xsd:dateTime"
+        },
+        "earl:info": "Link has no discernible text (first synthetic target).",
+        "earl:pointer": {
+          "@id": "urn:open-scans:assertion:9aaaeefaa7cbe78b769a1ec610110c993613704c443be61063e507177b037df8:pointer",
+          "@type": [
+            "ptr:Pointer",
+            "ptr:CSSSelectorPointer"
+          ],
+          "ptr:reference": {
+            "@id": "https://example.invalid/form"
+          },
+          "ptr:expression": "img",
+          "os:locatorType": "css",
+          "os:nativeLocatorField": "selector",
+          "os:specificLocator": false,
+          "os:resolution": "resolved",
+          "os:resolutionMethod": "css",
+          "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/img[1]",
+          "os:resolutionConfidence": "high",
+          "os:targetCandidates": [
+            "dom:v1:synthetic-document-a:/html[1]/body[1]/img[1]"
+          ]
+        }
+      },
+      "os:sourceType": "observation",
+      "os:observationId": "obs-axe-same-selector-target-one",
+      "os:rawEvidenceRef": "report.json#/results/0/axe/failures/obs-axe-same-selector-target-one",
+      "os:nativeRuleId": "link-name",
+      "os:locatorType": "css",
+      "os:nativeLocatorField": "selector",
+      "os:specificLocator": false,
+      "os:resolution": "resolved",
+      "os:resolutionMethod": "css",
+      "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/img[1]",
+      "os:resolutionConfidence": "high",
+      "os:targetCandidates": [
+        "dom:v1:synthetic-document-a:/html[1]/body[1]/img[1]"
+      ],
+      "os:documentHash": "synthetic-document-a",
+      "os:documentSnapshotAvailable": true,
+      "os:browser": "chromium",
+      "os:viewport": "1280x800",
+      "os:colorScheme": "light",
+      "os:contextKey": "chromium|1280x800|light",
+      "os:reportedStandardsReferences": [
+        "4.1.2"
+      ],
+      "os:legacyFingerprint": "synthetic-legacy-obs-axe-same-selector-target-one",
+      "os:occurrenceFingerprint": "synthetic-occurrence-obs-axe-same-selector-target-one",
+      "os:occurrenceDisplayId": "A11Y-SYNNE",
+      "os:patternFingerprint": "synthetic-pattern-link-name",
+      "os:patternDisplayId": "A11Y-SYNP",
+      "os:nativeClassification": "violation",
+      "os:nativeOutcome": "failed"
+    },
+    {
+      "@id": "urn:open-scans:assertion:0b7c4db4311d96700beba40934dcaee06c704ff719a83cca724bee3630d9a82c",
+      "@type": "earl:Assertion",
+      "earl:assertedBy": {
+        "@id": "urn:open-scans:tool:axe:4.14.1"
+      },
+      "earl:subject": {
+        "@id": "https://example.invalid/form"
+      },
+      "earl:test": {
+        "@id": "urn:open-scans:test:axe:link-name"
+      },
+      "earl:mode": {
+        "@id": "earl:automatic"
+      },
+      "earl:result": {
+        "@id": "urn:open-scans:assertion:0b7c4db4311d96700beba40934dcaee06c704ff719a83cca724bee3630d9a82c:result",
+        "@type": "earl:TestResult",
+        "earl:outcome": {
+          "@id": "earl:failed"
+        },
+        "dct:date": {
+          "@value": "2026-01-02T03:04:05.000Z",
+          "@type": "xsd:dateTime"
+        },
+        "earl:info": "Link has no discernible text (second synthetic target).",
+        "earl:pointer": {
+          "@id": "urn:open-scans:assertion:0b7c4db4311d96700beba40934dcaee06c704ff719a83cca724bee3630d9a82c:pointer",
+          "@type": [
+            "ptr:Pointer",
+            "ptr:CSSSelectorPointer"
+          ],
+          "ptr:reference": {
+            "@id": "https://example.invalid/form"
+          },
+          "ptr:expression": "img",
+          "os:locatorType": "css",
+          "os:nativeLocatorField": "selector",
+          "os:specificLocator": false,
+          "os:resolution": "resolved",
+          "os:resolutionMethod": "css",
+          "os:resolvedTargetId": "dom:v1:synthetic-document-b:/html[1]/body[1]/img[2]",
+          "os:resolutionConfidence": "high",
+          "os:targetCandidates": [
+            "dom:v1:synthetic-document-b:/html[1]/body[1]/img[2]"
+          ]
+        }
+      },
+      "os:sourceType": "observation",
+      "os:observationId": "obs-axe-same-selector-target-two",
+      "os:rawEvidenceRef": "report.json#/results/0/axe/failures/obs-axe-same-selector-target-two",
+      "os:nativeRuleId": "link-name",
+      "os:locatorType": "css",
+      "os:nativeLocatorField": "selector",
+      "os:specificLocator": false,
+      "os:resolution": "resolved",
+      "os:resolutionMethod": "css",
+      "os:resolvedTargetId": "dom:v1:synthetic-document-b:/html[1]/body[1]/img[2]",
+      "os:resolutionConfidence": "high",
+      "os:targetCandidates": [
+        "dom:v1:synthetic-document-b:/html[1]/body[1]/img[2]"
+      ],
+      "os:documentHash": "synthetic-document-b",
+      "os:documentSnapshotAvailable": true,
+      "os:browser": "chromium",
+      "os:viewport": "1280x800",
+      "os:colorScheme": "light",
+      "os:contextKey": "chromium|1280x800|light",
+      "os:reportedStandardsReferences": [
+        "4.1.2"
+      ],
+      "os:legacyFingerprint": "synthetic-legacy-obs-axe-same-selector-target-two",
+      "os:occurrenceFingerprint": "synthetic-occurrence-obs-axe-same-selector-target-two",
+      "os:occurrenceDisplayId": "A11Y-SYNWO",
+      "os:patternFingerprint": "synthetic-pattern-link-name",
+      "os:patternDisplayId": "A11Y-SYNP",
+      "os:nativeClassification": "violation",
+      "os:nativeOutcome": "failed"
+    },
+    {
+      "@id": "urn:open-scans:assertion:b6433d4669e3e3c39339ab2cd677c2ff7cd6e63d2cad5d06eb309176f1e8b10a",
+      "@type": "earl:Assertion",
+      "earl:assertedBy": {
+        "@id": "urn:open-scans:tool:axe:4.14.1"
+      },
+      "earl:subject": {
+        "@id": "https://example.invalid/form"
+      },
+      "earl:test": {
+        "@id": "urn:open-scans:test:axe:button-name"
+      },
+      "earl:mode": {
+        "@id": "earl:automatic"
+      },
+      "earl:result": {
+        "@id": "urn:open-scans:assertion:b6433d4669e3e3c39339ab2cd677c2ff7cd6e63d2cad5d06eb309176f1e8b10a:result",
+        "@type": "earl:TestResult",
+        "earl:outcome": {
+          "@id": "earl:failed"
+        },
+        "dct:date": {
+          "@value": "2026-01-02T03:04:05.000Z",
+          "@type": "xsd:dateTime"
+        },
+        "earl:info": "Button has no accessible name in dark colour scheme.",
+        "earl:pointer": {
+          "@id": "urn:open-scans:assertion:b6433d4669e3e3c39339ab2cd677c2ff7cd6e63d2cad5d06eb309176f1e8b10a:pointer",
+          "@type": [
+            "ptr:Pointer",
+            "ptr:XPathPointer"
+          ],
+          "ptr:reference": {
+            "@id": "https://example.invalid/form"
+          },
+          "ptr:expression": "/html[1]/body[1]/button[1]",
+          "os:locatorType": "xpath",
+          "os:nativeLocatorField": "xpath",
+          "os:specificLocator": false,
+          "os:resolution": "resolved",
+          "os:resolutionMethod": "xpath",
+          "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/button[1]",
+          "os:resolutionConfidence": "high",
+          "os:targetCandidates": [
+            "dom:v1:synthetic-document-a:/html[1]/body[1]/button[1]"
+          ]
+        }
+      },
+      "os:sourceType": "observation",
+      "os:observationId": "obs-axe-failure-button-name-dark",
+      "os:rawEvidenceRef": "report.json#/results/0/axe/failures/obs-axe-failure-button-name-dark",
+      "os:nativeRuleId": "button-name",
+      "os:locatorType": "xpath",
+      "os:nativeLocatorField": "xpath",
+      "os:specificLocator": false,
+      "os:resolution": "resolved",
+      "os:resolutionMethod": "xpath",
+      "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/button[1]",
+      "os:resolutionConfidence": "high",
+      "os:targetCandidates": [
+        "dom:v1:synthetic-document-a:/html[1]/body[1]/button[1]"
+      ],
+      "os:documentHash": "synthetic-document-a",
+      "os:documentSnapshotAvailable": true,
+      "os:browser": "chromium",
+      "os:viewport": "1280x800",
+      "os:colorScheme": "dark",
+      "os:contextKey": "chromium|1280x800|dark",
+      "os:reportedStandardsReferences": [
+        "4.1.2"
+      ],
+      "os:legacyFingerprint": "synthetic-legacy-obs-axe-failure-button-name-dark",
+      "os:occurrenceFingerprint": "synthetic-occurrence-obs-axe-failure-button-name-dark",
+      "os:occurrenceDisplayId": "A11Y-SYNRK",
+      "os:patternFingerprint": "synthetic-pattern-button-name",
+      "os:patternDisplayId": "A11Y-SYNP",
+      "os:nativeClassification": "violation",
+      "os:nativeOutcome": "failed"
+    },
+    {
+      "@id": "urn:open-scans:assertion:c0d101393b0f1d6bb683ccbdac261dc633988e7684cbd57456113b292676e3ea",
+      "@type": "earl:Assertion",
+      "earl:assertedBy": {
+        "@id": "urn:open-scans:tool:axe:4.14.1"
+      },
+      "earl:subject": {
+        "@id": "https://example.invalid/form"
+      },
+      "earl:test": {
+        "@id": "urn:open-scans:test:axe:link-name"
+      },
+      "earl:mode": {
+        "@id": "earl:automatic"
+      },
+      "earl:result": {
+        "@id": "urn:open-scans:assertion:c0d101393b0f1d6bb683ccbdac261dc633988e7684cbd57456113b292676e3ea:result",
+        "@type": "earl:TestResult",
+        "earl:outcome": {
+          "@id": "earl:failed"
+        },
+        "dct:date": {
+          "@value": "2026-01-02T03:04:05.000Z",
+          "@type": "xsd:dateTime"
+        },
+        "earl:info": "Synthetic target could not be resolved.",
+        "earl:pointer": {
+          "@id": "urn:open-scans:assertion:c0d101393b0f1d6bb683ccbdac261dc633988e7684cbd57456113b292676e3ea:pointer",
+          "@type": [
+            "ptr:Pointer",
+            "ptr:XPathPointer"
+          ],
+          "ptr:reference": {
+            "@id": "https://example.invalid/form"
+          },
+          "ptr:expression": "/html[1]/body[1]/section[1]/a[1]",
+          "os:locatorType": "xpath",
+          "os:nativeLocatorField": "xpath",
+          "os:specificLocator": false,
+          "os:resolution": "unresolved",
+          "os:resolutionMethod": "none",
+          "os:resolutionConfidence": "none",
+          "os:ambiguity": "missing-locator"
+        }
+      },
+      "os:sourceType": "observation",
+      "os:observationId": "obs-axe-unresolved",
+      "os:rawEvidenceRef": "report.json#/results/0/axe/failures/obs-axe-unresolved",
+      "os:nativeRuleId": "link-name",
+      "os:locatorType": "xpath",
+      "os:nativeLocatorField": "xpath",
+      "os:specificLocator": false,
+      "os:resolution": "unresolved",
+      "os:resolutionMethod": "none",
+      "os:resolutionConfidence": "none",
+      "os:ambiguity": "missing-locator",
+      "os:documentHash": "synthetic-document-a",
+      "os:documentSnapshotAvailable": true,
+      "os:browser": "chromium",
+      "os:viewport": "1280x800",
+      "os:colorScheme": "light",
+      "os:contextKey": "chromium|1280x800|light",
+      "os:reportedStandardsReferences": [
+        "4.1.2"
+      ],
+      "os:legacyFingerprint": "synthetic-legacy-obs-axe-unresolved",
+      "os:occurrenceFingerprint": "synthetic-occurrence-obs-axe-unresolved",
+      "os:occurrenceDisplayId": "A11Y-SYNED",
+      "os:patternFingerprint": "synthetic-pattern-link-name",
+      "os:patternDisplayId": "A11Y-SYNP",
+      "os:nativeClassification": "violation",
+      "os:nativeOutcome": "failed"
+    },
+    {
+      "@id": "urn:open-scans:assertion:6ce8b55f4dfc14658b7e0fbb6b18976f0d71bcb52f209befd511d86245f6ef95",
+      "@type": "earl:Assertion",
+      "earl:assertedBy": {
+        "@id": "urn:open-scans:tool:axe:4.14.1"
+      },
+      "earl:subject": {
+        "@id": "https://example.invalid/form"
+      },
+      "earl:test": {
+        "@id": "urn:open-scans:test:axe:color-contrast"
+      },
+      "earl:mode": {
+        "@id": "earl:automatic"
+      },
+      "earl:result": {
+        "@id": "urn:open-scans:assertion:6ce8b55f4dfc14658b7e0fbb6b18976f0d71bcb52f209befd511d86245f6ef95:result",
+        "@type": "earl:TestResult",
+        "earl:outcome": {
+          "@id": "earl:failed"
+        },
+        "dct:date": {
+          "@value": "2026-01-02T03:04:05.000Z",
+          "@type": "xsd:dateTime"
+        },
+        "earl:info": "Synthetic contrast candidate mapping observation.",
+        "earl:pointer": {
+          "@id": "urn:open-scans:assertion:6ce8b55f4dfc14658b7e0fbb6b18976f0d71bcb52f209befd511d86245f6ef95:pointer",
+          "@type": [
+            "ptr:Pointer",
+            "ptr:XPathPointer"
+          ],
+          "ptr:reference": {
+            "@id": "https://example.invalid/form"
+          },
+          "ptr:expression": "/html[1]/body[1]/button[1]",
+          "os:locatorType": "xpath",
+          "os:nativeLocatorField": "xpath",
+          "os:specificLocator": false,
+          "os:resolution": "resolved",
+          "os:resolutionMethod": "xpath",
+          "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/p[1]",
+          "os:resolutionConfidence": "high",
+          "os:targetCandidates": [
+            "dom:v1:synthetic-document-a:/html[1]/body[1]/p[1]"
+          ]
+        }
+      },
+      "os:sourceType": "observation",
+      "os:observationId": "obs-axe-candidate-mapping",
+      "os:rawEvidenceRef": "report.json#/results/0/axe/failures/obs-axe-candidate-mapping",
+      "os:nativeRuleId": "color-contrast",
+      "os:locatorType": "xpath",
+      "os:nativeLocatorField": "xpath",
+      "os:specificLocator": false,
+      "os:resolution": "resolved",
+      "os:resolutionMethod": "xpath",
+      "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/p[1]",
+      "os:resolutionConfidence": "high",
+      "os:targetCandidates": [
+        "dom:v1:synthetic-document-a:/html[1]/body[1]/p[1]"
+      ],
+      "os:documentHash": "synthetic-document-a",
+      "os:documentSnapshotAvailable": true,
+      "os:browser": "chromium",
+      "os:viewport": "1280x800",
+      "os:colorScheme": "light",
+      "os:contextKey": "chromium|1280x800|light",
+      "os:reportedStandardsReferences": [
+        "4.1.2"
+      ],
+      "os:legacyFingerprint": "synthetic-legacy-obs-axe-candidate-mapping",
+      "os:occurrenceFingerprint": "synthetic-occurrence-obs-axe-candidate-mapping",
+      "os:occurrenceDisplayId": "A11Y-SYNNG",
+      "os:patternFingerprint": "synthetic-pattern-color-contrast",
+      "os:patternDisplayId": "A11Y-SYNP",
+      "os:nativeClassification": "violation",
+      "os:nativeOutcome": "failed"
+    },
+    {
+      "@id": "urn:open-scans:assertion:b1c5b426640b2985c8f62a51a8449638e08439433dfcf6c56cfff4ac182f62eb",
+      "@type": "earl:Assertion",
+      "earl:assertedBy": {
+        "@id": "urn:open-scans:tool:axe:4.14.1"
+      },
+      "earl:subject": {
+        "@id": "https://example.invalid/form"
+      },
+      "earl:test": {
+        "@id": "urn:open-scans:test:axe:region"
+      },
+      "earl:mode": {
+        "@id": "earl:automatic"
+      },
+      "earl:result": {
+        "@id": "urn:open-scans:assertion:b1c5b426640b2985c8f62a51a8449638e08439433dfcf6c56cfff4ac182f62eb:result",
+        "@type": "earl:TestResult",
+        "earl:outcome": {
+          "@id": "earl:failed"
+        },
+        "dct:date": {
+          "@value": "2026-01-02T03:04:05.000Z",
+          "@type": "xsd:dateTime"
+        },
+        "earl:info": "Synthetic unmapped rule observation.",
+        "earl:pointer": {
+          "@id": "urn:open-scans:assertion:b1c5b426640b2985c8f62a51a8449638e08439433dfcf6c56cfff4ac182f62eb:pointer",
+          "@type": [
+            "ptr:Pointer",
+            "ptr:XPathPointer"
+          ],
+          "ptr:reference": {
+            "@id": "https://example.invalid/form"
+          },
+          "ptr:expression": "/html[1]/body[1]/button[1]",
+          "os:locatorType": "xpath",
+          "os:nativeLocatorField": "xpath",
+          "os:specificLocator": false,
+          "os:resolution": "resolved",
+          "os:resolutionMethod": "xpath",
+          "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/main[1]",
+          "os:resolutionConfidence": "high",
+          "os:targetCandidates": [
+            "dom:v1:synthetic-document-a:/html[1]/body[1]/main[1]"
+          ]
+        }
+      },
+      "os:sourceType": "observation",
+      "os:observationId": "obs-axe-unmapped",
+      "os:rawEvidenceRef": "report.json#/results/0/axe/failures/obs-axe-unmapped",
+      "os:nativeRuleId": "region",
+      "os:locatorType": "xpath",
+      "os:nativeLocatorField": "xpath",
+      "os:specificLocator": false,
+      "os:resolution": "resolved",
+      "os:resolutionMethod": "xpath",
+      "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/main[1]",
+      "os:resolutionConfidence": "high",
+      "os:targetCandidates": [
+        "dom:v1:synthetic-document-a:/html[1]/body[1]/main[1]"
+      ],
+      "os:documentHash": "synthetic-document-a",
+      "os:documentSnapshotAvailable": true,
+      "os:browser": "chromium",
+      "os:viewport": "1280x800",
+      "os:colorScheme": "light",
+      "os:contextKey": "chromium|1280x800|light",
+      "os:reportedStandardsReferences": [
+        "4.1.2"
+      ],
+      "os:legacyFingerprint": "synthetic-legacy-obs-axe-unmapped",
+      "os:occurrenceFingerprint": "synthetic-occurrence-obs-axe-unmapped",
+      "os:occurrenceDisplayId": "A11Y-SYNED",
+      "os:patternFingerprint": "synthetic-pattern-region",
+      "os:patternDisplayId": "A11Y-SYNP",
+      "os:nativeClassification": "violation",
+      "os:nativeOutcome": "failed"
+    },
+    {
+      "@id": "urn:open-scans:assertion:fdb5e2da61bb05307271e3c37375d3d3906a742643b68ccc984fa5e60b3899e9",
+      "@type": "earl:Assertion",
+      "earl:assertedBy": {
+        "@id": "urn:open-scans:tool:axe:4.14.1"
+      },
+      "earl:subject": {
+        "@id": "https://example.invalid/form"
+      },
+      "earl:test": {
+        "@id": "urn:open-scans:test:axe:image-alt"
+      },
+      "earl:mode": {
+        "@id": "earl:automatic"
+      },
+      "earl:result": {
+        "@id": "urn:open-scans:assertion:fdb5e2da61bb05307271e3c37375d3d3906a742643b68ccc984fa5e60b3899e9:result",
+        "@type": "earl:TestResult",
+        "earl:outcome": {
+          "@id": "earl:passed"
+        },
+        "dct:date": {
+          "@value": "2026-01-02T03:04:05.000Z",
+          "@type": "xsd:dateTime"
+        },
+        "earl:info": "Image has an accessible name.",
+        "earl:pointer": {
+          "@id": "urn:open-scans:assertion:fdb5e2da61bb05307271e3c37375d3d3906a742643b68ccc984fa5e60b3899e9:pointer",
+          "@type": [
+            "ptr:Pointer",
+            "ptr:CSSSelectorPointer"
+          ],
+          "ptr:reference": {
+            "@id": "https://example.invalid/form"
+          },
+          "ptr:expression": "img",
+          "os:locatorType": "css",
+          "os:nativeLocatorField": "selector",
+          "os:specificLocator": false,
+          "os:resolution": "resolved",
+          "os:resolutionMethod": "css",
+          "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/img[1]",
+          "os:resolutionConfidence": "high",
+          "os:targetCandidates": [
+            "dom:v1:synthetic-document-a:/html[1]/body[1]/img[1]"
+          ]
+        }
+      },
+      "os:sourceType": "explicit-outcome",
+      "os:explicitOutcomeId": "a3c8be9ea4bc9448548f09a661558b4570fe0292ce00186cfc743c06a0053aab",
+      "os:rawEvidenceRef": "earl-evidence.json#/outcomes/0",
+      "os:nativeRuleId": "image-alt",
+      "os:locatorType": "css",
+      "os:nativeLocatorField": "selector",
+      "os:specificLocator": false,
+      "os:resolution": "resolved",
+      "os:resolutionMethod": "css",
+      "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/img[1]",
+      "os:resolutionConfidence": "high",
+      "os:targetCandidates": [
+        "dom:v1:synthetic-document-a:/html[1]/body[1]/img[1]"
+      ],
+      "os:documentHash": "synthetic-document-a",
+      "os:documentSnapshotAvailable": true,
+      "os:browser": "chromium",
+      "os:viewport": "1280x800",
+      "os:colorScheme": "light",
+      "os:contextKey": "chromium|1280x800|light",
+      "os:nativeOutcome": "passed"
+    },
+    {
+      "@id": "urn:open-scans:assertion:fcd1fa8c3afc706c5c6b53ee50605f20c50b1d6c86d8a807771ac991a2e10d1f",
+      "@type": "earl:Assertion",
+      "earl:assertedBy": {
+        "@id": "urn:open-scans:tool:axe:4.14.1"
+      },
+      "earl:subject": {
+        "@id": "https://example.invalid/form"
+      },
+      "earl:test": {
+        "@id": "urn:open-scans:test:axe:color-contrast"
+      },
+      "earl:mode": {
+        "@id": "earl:automatic"
+      },
+      "earl:result": {
+        "@id": "urn:open-scans:assertion:fcd1fa8c3afc706c5c6b53ee50605f20c50b1d6c86d8a807771ac991a2e10d1f:result",
+        "@type": "earl:TestResult",
+        "earl:outcome": {
+          "@id": "earl:cantTell"
+        },
+        "dct:date": {
+          "@value": "2026-01-02T03:04:05.000Z",
+          "@type": "xsd:dateTime"
+        },
+        "earl:info": "Synthetic engine could not determine contrast.",
+        "earl:pointer": {
+          "@id": "urn:open-scans:assertion:fcd1fa8c3afc706c5c6b53ee50605f20c50b1d6c86d8a807771ac991a2e10d1f:pointer",
+          "@type": [
+            "ptr:Pointer",
+            "ptr:CSSSelectorPointer"
+          ],
+          "ptr:reference": {
+            "@id": "https://example.invalid/form"
+          },
+          "ptr:expression": "p",
+          "os:locatorType": "css",
+          "os:nativeLocatorField": "selector",
+          "os:specificLocator": false,
+          "os:resolution": "resolved",
+          "os:resolutionMethod": "css",
+          "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/p[1]",
+          "os:resolutionConfidence": "high",
+          "os:targetCandidates": [
+            "dom:v1:synthetic-document-a:/html[1]/body[1]/p[1]"
+          ]
+        }
+      },
+      "os:sourceType": "explicit-outcome",
+      "os:explicitOutcomeId": "7489fc8e9d9f8adc249810a066a819c8553fea3a6b4b0ccdd204173dba1037f1",
+      "os:rawEvidenceRef": "earl-evidence.json#/outcomes/1",
+      "os:nativeRuleId": "color-contrast",
+      "os:locatorType": "css",
+      "os:nativeLocatorField": "selector",
+      "os:specificLocator": false,
+      "os:resolution": "resolved",
+      "os:resolutionMethod": "css",
+      "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/p[1]",
+      "os:resolutionConfidence": "high",
+      "os:targetCandidates": [
+        "dom:v1:synthetic-document-a:/html[1]/body[1]/p[1]"
+      ],
+      "os:documentHash": "synthetic-document-a",
+      "os:documentSnapshotAvailable": true,
+      "os:browser": "chromium",
+      "os:viewport": "1280x800",
+      "os:colorScheme": "light",
+      "os:contextKey": "chromium|1280x800|light",
+      "os:nativeOutcome": "cantTell"
+    },
+    {
+      "@id": "urn:open-scans:assertion:e5ba0b30395d3c55cb49d05f73ccb05809c98628f1b6e8b16b7207381bfa041f",
+      "@type": "earl:Assertion",
+      "earl:assertedBy": {
+        "@id": "urn:open-scans:tool:axe:4.14.1"
+      },
+      "earl:subject": {
+        "@id": "https://example.invalid/form"
+      },
+      "earl:test": {
+        "@id": "urn:open-scans:test:axe:aria-allowed-attr"
+      },
+      "earl:mode": {
+        "@id": "earl:automatic"
+      },
+      "earl:result": {
+        "@id": "urn:open-scans:assertion:e5ba0b30395d3c55cb49d05f73ccb05809c98628f1b6e8b16b7207381bfa041f:result",
+        "@type": "earl:TestResult",
+        "earl:outcome": {
+          "@id": "earl:inapplicable"
+        },
+        "dct:date": {
+          "@value": "2026-01-02T03:04:05.000Z",
+          "@type": "xsd:dateTime"
+        },
+        "earl:info": "Synthetic rule has no applicable subject."
+      },
+      "os:sourceType": "explicit-outcome",
+      "os:explicitOutcomeId": "1393df276ced75ac96b5978f15863cb570e306c5f4a62f12fbfe491fdd2b39b4",
+      "os:rawEvidenceRef": "earl-evidence.json#/outcomes/2",
+      "os:nativeRuleId": "aria-allowed-attr",
+      "os:locatorType": "none",
+      "os:specificLocator": false,
+      "os:resolution": "unresolved",
+      "os:resolutionMethod": "none",
+      "os:resolutionConfidence": "none",
+      "os:ambiguity": "missing-locator",
+      "os:documentHash": "synthetic-document-a",
+      "os:documentSnapshotAvailable": true,
+      "os:browser": "chromium",
+      "os:viewport": "1280x800",
+      "os:colorScheme": "light",
+      "os:contextKey": "chromium|1280x800|light",
+      "os:nativeOutcome": "inapplicable"
+    },
+    {
+      "@id": "urn:open-scans:assertion:99f3f9f962284fb01dbfbf9933a0a11ff11effde40c0dc8cd79c911612a98595",
+      "@type": "earl:Assertion",
+      "earl:assertedBy": {
+        "@id": "urn:open-scans:tool:axe:4.14.1"
+      },
+      "earl:subject": {
+        "@id": "https://example.invalid/form"
+      },
+      "earl:test": {
+        "@id": "urn:open-scans:test:axe:heading-order"
+      },
+      "earl:mode": {
+        "@id": "earl:automatic"
+      },
+      "earl:result": {
+        "@id": "urn:open-scans:assertion:99f3f9f962284fb01dbfbf9933a0a11ff11effde40c0dc8cd79c911612a98595:result",
+        "@type": "earl:TestResult",
+        "earl:outcome": {
+          "@id": "earl:untested"
+        },
+        "dct:date": {
+          "@value": "2026-01-02T03:04:05.000Z",
+          "@type": "xsd:dateTime"
+        },
+        "earl:info": "Synthetic explicitly untested result (not emitted by the current axe adapter)."
+      },
+      "os:sourceType": "explicit-outcome",
+      "os:explicitOutcomeId": "b7178cebb2b8e27993543604f11d1d9e7c23fd1a0958bbf3005fe74753772a8c",
+      "os:rawEvidenceRef": "earl-evidence.json#/outcomes/3",
+      "os:nativeRuleId": "heading-order",
+      "os:locatorType": "none",
+      "os:specificLocator": false,
+      "os:resolution": "unresolved",
+      "os:resolutionMethod": "none",
+      "os:resolutionConfidence": "none",
+      "os:ambiguity": "missing-locator",
+      "os:documentHash": "synthetic-document-a",
+      "os:documentSnapshotAvailable": true,
+      "os:browser": "chromium",
+      "os:viewport": "1280x800",
+      "os:colorScheme": "light",
+      "os:contextKey": "chromium|1280x800|light",
+      "os:nativeOutcome": "untested"
+    },
+    {
+      "@id": "urn:open-scans:assertion:be76634a729e0d5ff865ed531f6b5a07d5709fac686bf516d558ba9ce9a1135b",
+      "@type": "earl:Assertion",
+      "earl:assertedBy": {
+        "@id": "urn:open-scans:tool:alfa:0.84.2"
+      },
+      "earl:subject": {
+        "@id": "https://example.invalid/form"
+      },
+      "earl:test": {
+        "@id": "urn:open-scans:test:alfa:https%3A%2F%2Falfa.siteimprove.com%2Frules%2Fsia-r10"
+      },
+      "earl:mode": {
+        "@id": "earl:automatic"
+      },
+      "earl:result": {
+        "@id": "urn:open-scans:assertion:be76634a729e0d5ff865ed531f6b5a07d5709fac686bf516d558ba9ce9a1135b:result",
+        "@type": "earl:TestResult",
+        "earl:outcome": {
+          "@id": "earl:passed"
+        },
+        "dct:date": {
+          "@value": "2026-01-02T03:04:05.000Z",
+          "@type": "xsd:dateTime"
+        },
+        "earl:info": "Synthetic ALFA pass with XPath.",
+        "earl:pointer": {
+          "@id": "urn:open-scans:assertion:be76634a729e0d5ff865ed531f6b5a07d5709fac686bf516d558ba9ce9a1135b:pointer",
+          "@type": [
+            "ptr:Pointer",
+            "ptr:XPathPointer"
+          ],
+          "ptr:reference": {
+            "@id": "https://example.invalid/form"
+          },
+          "ptr:expression": "/html[1]/body[1]/main[1]",
+          "os:locatorType": "xpath",
+          "os:nativeLocatorField": "xpath",
+          "os:specificLocator": false,
+          "os:resolution": "resolved",
+          "os:resolutionMethod": "xpath",
+          "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/main[1]",
+          "os:resolutionConfidence": "high",
+          "os:targetCandidates": [
+            "dom:v1:synthetic-document-a:/html[1]/body[1]/main[1]"
+          ]
+        }
+      },
+      "os:sourceType": "explicit-outcome",
+      "os:explicitOutcomeId": "a51d200de65f9c053929efbdae542fe15db62c3906d2a867b7a70c64d3e50acd",
+      "os:rawEvidenceRef": "earl-evidence.json#/outcomes/4",
+      "os:nativeRuleId": "https://alfa.siteimprove.com/rules/sia-r10",
+      "os:locatorType": "xpath",
+      "os:nativeLocatorField": "xpath",
+      "os:specificLocator": false,
+      "os:resolution": "resolved",
+      "os:resolutionMethod": "xpath",
+      "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/main[1]",
+      "os:resolutionConfidence": "high",
+      "os:targetCandidates": [
+        "dom:v1:synthetic-document-a:/html[1]/body[1]/main[1]"
+      ],
+      "os:documentHash": "synthetic-document-a",
+      "os:documentSnapshotAvailable": true,
+      "os:browser": "chromium",
+      "os:viewport": "1280x800",
+      "os:colorScheme": "light",
+      "os:contextKey": "chromium|1280x800|light",
+      "os:reportedStandardsReferences": [
+        "1.3.1"
+      ],
+      "os:nativeOutcome": "passed"
+    },
+    {
+      "@id": "urn:open-scans:assertion:7ce266c6b3f8777f79c5b153be697093c64ab9eb52711328da0c5a20b821cab0",
+      "@type": "earl:Assertion",
+      "earl:assertedBy": {
+        "@id": "urn:open-scans:tool:sa11y:5.1.0"
+      },
+      "earl:subject": {
+        "@id": "https://example.invalid/form"
+      },
+      "earl:test": {
+        "@id": "urn:open-scans:test:sa11y:IMG_ALT"
+      },
+      "earl:mode": {
+        "@id": "earl:automatic"
+      },
+      "earl:result": {
+        "@id": "urn:open-scans:assertion:7ce266c6b3f8777f79c5b153be697093c64ab9eb52711328da0c5a20b821cab0:result",
+        "@type": "earl:TestResult",
+        "earl:outcome": {
+          "@id": "earl:passed"
+        },
+        "dct:date": {
+          "@value": "2026-01-02T03:04:05.000Z",
+          "@type": "xsd:dateTime"
+        },
+        "earl:info": "Synthetic Sa11y good result.",
+        "earl:pointer": {
+          "@id": "urn:open-scans:assertion:7ce266c6b3f8777f79c5b153be697093c64ab9eb52711328da0c5a20b821cab0:pointer",
+          "@type": [
+            "ptr:Pointer",
+            "ptr:XPathPointer"
+          ],
+          "ptr:reference": {
+            "@id": "https://example.invalid/form"
+          },
+          "ptr:expression": "/html[1]/body[1]/img[1]",
+          "os:locatorType": "xpath",
+          "os:nativeLocatorField": "xpath",
+          "os:specificLocator": false,
+          "os:resolution": "resolved",
+          "os:resolutionMethod": "xpath",
+          "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/img[1]",
+          "os:resolutionConfidence": "high",
+          "os:targetCandidates": [
+            "dom:v1:synthetic-document-a:/html[1]/body[1]/img[1]"
+          ]
+        }
+      },
+      "os:sourceType": "explicit-outcome",
+      "os:explicitOutcomeId": "7a001c2d608132502eba67df307d035dd41e2a1020b36a1d426ea07e575854fb",
+      "os:rawEvidenceRef": "earl-evidence.json#/outcomes/5",
+      "os:nativeRuleId": "IMG_ALT",
+      "os:locatorType": "xpath",
+      "os:nativeLocatorField": "xpath",
+      "os:specificLocator": false,
+      "os:resolution": "resolved",
+      "os:resolutionMethod": "xpath",
+      "os:resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/img[1]",
+      "os:resolutionConfidence": "high",
+      "os:targetCandidates": [
+        "dom:v1:synthetic-document-a:/html[1]/body[1]/img[1]"
+      ],
+      "os:documentHash": "synthetic-document-a",
+      "os:documentSnapshotAvailable": true,
+      "os:browser": "chromium",
+      "os:viewport": "1280x800",
+      "os:colorScheme": "light",
+      "os:contextKey": "chromium|1280x800|light",
+      "os:nativeOutcome": "passed"
+    },
+    {
+      "@id": "urn:open-scans:tool:axe:4.14.1",
+      "@type": [
+        "earl:Software",
+        "earl:Assertor"
+      ],
+      "dct:title": "axe",
+      "doap:name": "axe-core",
+      "dct:hasVersion": "4.14.1",
+      "os:engineId": "axe",
+      "os:versionKnown": true,
+      "os:collectedBy": "Open Scans"
+    },
+    {
+      "@id": "urn:open-scans:tool:alfa:0.84.2",
+      "@type": [
+        "earl:Software",
+        "earl:Assertor"
+      ],
+      "dct:title": "ALFA",
+      "doap:name": "Siteimprove ALFA",
+      "dct:hasVersion": "0.84.2",
+      "os:engineId": "alfa",
+      "os:versionKnown": true,
+      "os:collectedBy": "Open Scans"
+    },
+    {
+      "@id": "urn:open-scans:tool:sa11y:5.1.0",
+      "@type": [
+        "earl:Software",
+        "earl:Assertor"
+      ],
+      "dct:title": "Sa11y",
+      "doap:name": "Sa11y",
+      "dct:hasVersion": "5.1.0",
+      "os:engineId": "sa11y",
+      "os:versionKnown": true,
+      "os:collectedBy": "Open Scans"
+    },
+    {
+      "@id": "urn:open-scans:test:axe:button-name",
+      "@type": [
+        "earl:TestCriterion",
+        "earl:TestCase"
+      ],
+      "dct:title": "axe: button-name",
+      "os:engineId": "axe",
+      "os:nativeRuleId": "button-name",
+      "os:reportedStandardsReferences": [
+        "4.1.2"
+      ],
+      "os:actMappingStatus": "verified",
+      "os:verifiedActMappings": [
+        {
+          "os:actRuleId": "97a4e1",
+          "os:actRuleTitle": "Button has non-empty accessible name",
+          "os:actRuleUrl": "https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/",
+          "os:mappingEvidence": "verified",
+          "os:mappingSource": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+          "os:mappingVerifiedAt": "2026-06-01",
+          "os:mappingEngineVersion": "4.12.1",
+          "os:mappingReportedEngineVersion": "4.10.2",
+          "os:versionAligned": false,
+          "os:mappingNotes": "Implementation report covers a different engine version; mapping is not version-verified."
+        },
+        {
+          "os:actRuleId": "m6b1q3",
+          "os:actRuleTitle": "Menuitem has non-empty accessible name",
+          "os:actRuleUrl": "https://www.w3.org/WAI/standards-guidelines/act/rules/m6b1q3/",
+          "os:mappingEvidence": "verified",
+          "os:mappingSource": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+          "os:mappingVerifiedAt": "2026-06-01",
+          "os:mappingEngineVersion": "4.12.1",
+          "os:mappingReportedEngineVersion": "4.10.2",
+          "os:versionAligned": false,
+          "os:mappingNotes": "Implementation report covers a different engine version; mapping is not version-verified."
+        }
+      ]
+    },
+    {
+      "@id": "urn:open-scans:test:alfa:https%3A%2F%2Falfa.siteimprove.com%2Frules%2Fsia-r12",
+      "@type": [
+        "earl:TestCriterion",
+        "earl:TestCase"
+      ],
+      "dct:title": "alfa: https://alfa.siteimprove.com/rules/sia-r12",
+      "os:engineId": "alfa",
+      "os:nativeRuleId": "https://alfa.siteimprove.com/rules/sia-r12",
+      "os:reportedStandardsReferences": [
+        "4.1.2"
+      ],
+      "os:actMappingStatus": "unmapped"
+    },
+    {
+      "@id": "urn:open-scans:test:axe:link-name",
+      "@type": [
+        "earl:TestCriterion",
+        "earl:TestCase"
+      ],
+      "dct:title": "axe: link-name",
+      "os:engineId": "axe",
+      "os:nativeRuleId": "link-name",
+      "os:reportedStandardsReferences": [
+        "4.1.2"
+      ],
+      "os:actMappingStatus": "unmapped"
+    },
+    {
+      "@id": "urn:open-scans:test:axe:color-contrast",
+      "@type": [
+        "earl:TestCriterion",
+        "earl:TestCase"
+      ],
+      "dct:title": "axe: color-contrast",
+      "os:engineId": "axe",
+      "os:nativeRuleId": "color-contrast",
+      "os:reportedStandardsReferences": [
+        "4.1.2"
+      ],
+      "os:actMappingStatus": "candidate",
+      "os:candidateActMappings": [
+        {
+          "os:actRuleId": "afw4f7",
+          "os:actRuleTitle": "Text has minimum contrast",
+          "os:actRuleUrl": "https://www.w3.org/WAI/standards-guidelines/act/rules/afw4f7/",
+          "os:mappingEvidence": "candidate",
+          "os:equivalenceAsserted": false
+        }
+      ]
+    },
+    {
+      "@id": "urn:open-scans:test:axe:region",
+      "@type": [
+        "earl:TestCriterion",
+        "earl:TestCase"
+      ],
+      "dct:title": "axe: region",
+      "os:engineId": "axe",
+      "os:nativeRuleId": "region",
+      "os:reportedStandardsReferences": [
+        "4.1.2"
+      ],
+      "os:actMappingStatus": "unmapped"
+    },
+    {
+      "@id": "urn:open-scans:test:axe:image-alt",
+      "@type": [
+        "earl:TestCriterion",
+        "earl:TestCase"
+      ],
+      "dct:title": "axe: image-alt",
+      "os:engineId": "axe",
+      "os:nativeRuleId": "image-alt",
+      "os:actMappingStatus": "verified",
+      "os:verifiedActMappings": [
+        {
+          "os:actRuleId": "23a2a8",
+          "os:actRuleTitle": "Image has non-empty accessible name",
+          "os:actRuleUrl": "https://www.w3.org/WAI/standards-guidelines/act/rules/23a2a8/",
+          "os:mappingEvidence": "verified",
+          "os:mappingSource": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+          "os:mappingVerifiedAt": "2026-06-01",
+          "os:mappingEngineVersion": "4.12.1",
+          "os:mappingReportedEngineVersion": "4.10.2",
+          "os:versionAligned": false,
+          "os:mappingNotes": "Implementation report covers a different engine version; mapping is not version-verified."
+        }
+      ]
+    },
+    {
+      "@id": "urn:open-scans:test:axe:aria-allowed-attr",
+      "@type": [
+        "earl:TestCriterion",
+        "earl:TestCase"
+      ],
+      "dct:title": "axe: aria-allowed-attr",
+      "os:engineId": "axe",
+      "os:nativeRuleId": "aria-allowed-attr",
+      "os:actMappingStatus": "verified",
+      "os:verifiedActMappings": [
+        {
+          "os:actRuleId": "5c01ea",
+          "os:actRuleUrl": "https://www.w3.org/WAI/standards-guidelines/act/rules/5c01ea/",
+          "os:mappingEvidence": "verified",
+          "os:mappingSource": "https://raw.githubusercontent.com/dequelabs/act-reports-axe/main/reports/axe-core-mapping.json",
+          "os:mappingVerifiedAt": "2026-06-01",
+          "os:mappingEngineVersion": "4.12.1",
+          "os:mappingReportedEngineVersion": "4.10.2",
+          "os:versionAligned": false,
+          "os:mappingNotes": "Implementation report covers a different engine version; mapping is not version-verified."
+        }
+      ]
+    },
+    {
+      "@id": "urn:open-scans:test:axe:heading-order",
+      "@type": [
+        "earl:TestCriterion",
+        "earl:TestCase"
+      ],
+      "dct:title": "axe: heading-order",
+      "os:engineId": "axe",
+      "os:nativeRuleId": "heading-order",
+      "os:actMappingStatus": "unmapped"
+    },
+    {
+      "@id": "urn:open-scans:test:alfa:https%3A%2F%2Falfa.siteimprove.com%2Frules%2Fsia-r10",
+      "@type": [
+        "earl:TestCriterion",
+        "earl:TestCase"
+      ],
+      "dct:title": "alfa: https://alfa.siteimprove.com/rules/sia-r10",
+      "os:engineId": "alfa",
+      "os:nativeRuleId": "https://alfa.siteimprove.com/rules/sia-r10",
+      "os:reportedStandardsReferences": [
+        "1.3.1"
+      ],
+      "os:actMappingStatus": "verified",
+      "os:verifiedActMappings": [
+        {
+          "os:actRuleId": "73f2c2",
+          "os:actRuleTitle": "Autocomplete attribute has valid value",
+          "os:actRuleUrl": "https://www.w3.org/WAI/standards-guidelines/act/rules/73f2c2/",
+          "os:mappingEvidence": "verified",
+          "os:mappingSource": "https://raw.githubusercontent.com/act-rules/act-rules-implementation-alfa/refs/heads/master/report.json",
+          "os:mappingVerifiedAt": "2026-06-01",
+          "os:mappingEngineVersion": "0.84.2",
+          "os:mappingReportedEngineVersion": "0.111.0",
+          "os:versionAligned": false,
+          "os:mappingNotes": "Implementation report covers a different engine version; mapping is not version-verified."
+        }
+      ]
+    },
+    {
+      "@id": "urn:open-scans:test:sa11y:IMG_ALT",
+      "@type": [
+        "earl:TestCriterion",
+        "earl:TestCase"
+      ],
+      "dct:title": "sa11y: IMG_ALT",
+      "os:engineId": "sa11y",
+      "os:nativeRuleId": "IMG_ALT",
+      "os:actMappingStatus": "unmapped"
+    }
+  ]
+}

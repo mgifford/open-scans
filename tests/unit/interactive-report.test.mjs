@@ -1938,3 +1938,38 @@ test("remediation views precede supporting evidence", () => {
   assert.ok(html.indexOf('id="multi-engine-evidence"') < html.indexOf('id="act-rule-coverage"'));
   assert.ok(html.indexOf('id="supporting-evidence"') < html.indexOf('id="section-summary"'));
 });
+
+test("generateInteractiveHtml exposes the optional EARL download links only after generation", () => {
+  const without = generateInteractiveHtml(makeSummary());
+  assert.equal(without.includes('href="earl.jsonld"'), false);
+
+  const withExport = generateInteractiveHtml(makeSummary({
+    earlExport: {
+      requested: true,
+      generated: true,
+      status: "partial",
+      assertionCount: 14,
+      truncated: false
+    }
+  }));
+  assert.ok(withExport.includes('href="earl.jsonld"'));
+  assert.ok(withExport.includes("Download EARL 1.0 JSON-LD"));
+  assert.ok(withExport.includes('href="earl-coverage.json"'));
+  assert.ok(withExport.includes("not a WCAG conformance claim"));
+  assert.equal(withExport.includes("EARL export failed"), false);
+});
+
+test("generateInteractiveHtml makes an export-only failure visible and gives it no download link", () => {
+  const html = generateInteractiveHtml(makeSummary({
+    earlExport: {
+      requested: true,
+      generated: false,
+      status: "failed",
+      error: "Synthetic export failed"
+    }
+  }));
+  assert.ok(html.includes("EARL export failed"));
+  assert.ok(html.includes("Synthetic export failed"));
+  assert.ok(html.includes("not a clean result"));
+  assert.equal(html.includes('href="earl.jsonld"'), false);
+});

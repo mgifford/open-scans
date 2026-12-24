@@ -852,6 +852,13 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     { totalCount: actionableGroups.length, limit: priorityFixLimit },
     escapeHtml
   );
+  const earlExportStatus = summary?.earlExport ?? null;
+  const earlExportHtml = earlExportStatus?.generated === true
+    ? `<p class="finding-actions"><strong>Optional EARL 1.0 JSON-LD export:</strong> <a href="earl.jsonld">Download EARL 1.0 JSON-LD</a> · <a href="earl-coverage.json">Read the export coverage manifest</a> · <a href="earl-evidence.json">Explicit outcome evidence</a>. This is evidence, not a WCAG conformance claim.</p>`
+    : earlExportStatus?.status === "failed"
+      ? `<p class="reliability-note" role="note"><strong>EARL export failed.</strong> The optional EARL 1.0 JSON-LD file was not generated; the ordinary report and findings are unchanged. This is not a clean result. ${escapeHtml(earlExportStatus.error ?? "See the export coverage manifest for details.")}</p>`
+      : "";
+
   const mostCommonAxeHtml = (() => {
     const failures = [...consolidatedFailures]
       .filter((failure) => failure.engine === "axe")
@@ -2732,6 +2739,7 @@ ${engineAccordionHtml}
         Native engine results, correlation, ACT mappings, pattern inventory, assessment methodology
         and reproduction details are retained here. They are evidence, not conclusions.
       </p>
+      ${earlExportHtml}
     <section aria-labelledby="section-summary">
       <h2 id="section-summary" class="section-heading" tabindex="-1">
         Assessment summary

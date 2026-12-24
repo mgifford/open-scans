@@ -359,7 +359,10 @@ jobs:
               'assessment-coverage.json',
               'assessment-collectors.json',
               'history-comparison.json',
-              'fix-suggestions.json'
+              'fix-suggestions.json',
+              'earl.jsonld',
+              'earl-coverage.json',
+              'earl-evidence.json'
             ]) {
               if (existsSync(`.scan-output/${optional}`)) {
                 copyFileSync(`.scan-output/${optional}`, `${reportDir}/${optional}`);

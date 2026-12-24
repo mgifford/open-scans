@@ -1,0 +1,229 @@
+{
+  "schemaVersion": "open-scans-earl-evidence/1",
+  "generatedAt": "2026-01-02T03:04:05.000Z",
+  "synthetic": true,
+  "capture": {
+    "axe": "captured",
+    "alfa": "captured",
+    "accesslint": "aggregate-only",
+    "sa11y": "captured"
+  },
+  "source": {
+    "reportArtifact": "report.json",
+    "observationsArtifact": "observations.json",
+    "issueNumber": 9999,
+    "scannedAt": "2026-01-02T03:04:05.000Z"
+  },
+  "counts": {
+    "captured": 6,
+    "exported": 6,
+    "omittedByAssertionCap": 0,
+    "unmapped": 0
+  },
+  "omittedByEngineOutcome": {},
+  "limitations": [
+    "Explicit outcomes are the engine's passed/cantTell/inapplicable detail captured in this scan process.",
+    "Checkpoint-reused results do not retain this in-memory detail; failures remain in observations.json.",
+    "Only the selected evidence rows below have matching EARL assertions; omitted rows are counted."
+  ],
+  "outcomes": [
+    {
+      "outcomeId": "a3c8be9ea4bc9448548f09a661558b4570fe0292ce00186cfc743c06a0053aab",
+      "evidenceRef": "earl-evidence.json#/outcomes/0",
+      "outcome": "passed",
+      "url": "https://example.invalid/form",
+      "engine": "axe",
+      "engineVersion": "4.14.1",
+      "ruleId": "image-alt",
+      "message": "Image has an accessible name.",
+      "originalMessage": "Image has an accessible name.",
+      "locator": "img",
+      "locatorType": "css",
+      "locatorField": "selector",
+      "specificLocator": false,
+      "resolution": "resolved",
+      "resolutionMethod": "css",
+      "resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/img[1]",
+      "resolutionConfidence": "high",
+      "targetCandidates": [
+        "dom:v1:synthetic-document-a:/html[1]/body[1]/img[1]"
+      ],
+      "documentHash": "synthetic-document-a",
+      "documentSnapshotAvailable": true,
+      "browser": "chromium",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "colorScheme": "light",
+      "contextKey": "chromium|1280x800|light",
+      "standardsReferences": [],
+      "sourceEvidenceRef": "report.json#/results/0/axe",
+      "nativeOutcome": "passed"
+    },
+    {
+      "outcomeId": "7489fc8e9d9f8adc249810a066a819c8553fea3a6b4b0ccdd204173dba1037f1",
+      "evidenceRef": "earl-evidence.json#/outcomes/1",
+      "outcome": "cantTell",
+      "url": "https://example.invalid/form",
+      "engine": "axe",
+      "engineVersion": "4.14.1",
+      "ruleId": "color-contrast",
+      "message": "Synthetic engine could not determine contrast.",
+      "originalMessage": "Synthetic engine could not determine contrast.",
+      "locator": "p",
+      "locatorType": "css",
+      "locatorField": "selector",
+      "specificLocator": false,
+      "resolution": "resolved",
+      "resolutionMethod": "css",
+      "resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/p[1]",
+      "resolutionConfidence": "high",
+      "targetCandidates": [
+        "dom:v1:synthetic-document-a:/html[1]/body[1]/p[1]"
+      ],
+      "documentHash": "synthetic-document-a",
+      "documentSnapshotAvailable": true,
+      "browser": "chromium",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "colorScheme": "light",
+      "contextKey": "chromium|1280x800|light",
+      "standardsReferences": [],
+      "sourceEvidenceRef": "report.json#/results/0/axe",
+      "nativeOutcome": "cantTell"
+    },
+    {
+      "outcomeId": "1393df276ced75ac96b5978f15863cb570e306c5f4a62f12fbfe491fdd2b39b4",
+      "evidenceRef": "earl-evidence.json#/outcomes/2",
+      "outcome": "inapplicable",
+      "url": "https://example.invalid/form",
+      "engine": "axe",
+      "engineVersion": "4.14.1",
+      "ruleId": "aria-allowed-attr",
+      "message": "Synthetic rule has no applicable subject.",
+      "originalMessage": "Synthetic rule has no applicable subject.",
+      "locatorType": "none",
+      "specificLocator": false,
+      "resolution": "unresolved",
+      "resolutionMethod": "none",
+      "resolutionConfidence": "none",
+      "targetCandidates": [],
+      "ambiguity": "missing-locator",
+      "documentHash": "synthetic-document-a",
+      "documentSnapshotAvailable": true,
+      "browser": "chromium",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "colorScheme": "light",
+      "contextKey": "chromium|1280x800|light",
+      "standardsReferences": [],
+      "sourceEvidenceRef": "report.json#/results/0/axe",
+      "nativeOutcome": "inapplicable"
+    },
+    {
+      "outcomeId": "b7178cebb2b8e27993543604f11d1d9e7c23fd1a0958bbf3005fe74753772a8c",
+      "evidenceRef": "earl-evidence.json#/outcomes/3",
+      "outcome": "untested",
+      "url": "https://example.invalid/form",
+      "engine": "axe",
+      "engineVersion": "4.14.1",
+      "ruleId": "heading-order",
+      "message": "Synthetic explicitly untested result (not emitted by the current axe adapter).",
+      "originalMessage": "Synthetic explicitly untested result (not emitted by the current axe adapter).",
+      "locatorType": "none",
+      "specificLocator": false,
+      "resolution": "unresolved",
+      "resolutionMethod": "none",
+      "resolutionConfidence": "none",
+      "targetCandidates": [],
+      "ambiguity": "missing-locator",
+      "documentHash": "synthetic-document-a",
+      "documentSnapshotAvailable": true,
+      "browser": "chromium",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "colorScheme": "light",
+      "contextKey": "chromium|1280x800|light",
+      "standardsReferences": [],
+      "sourceEvidenceRef": "report.json#/results/0/axe",
+      "nativeOutcome": "untested"
+    },
+    {
+      "outcomeId": "a51d200de65f9c053929efbdae542fe15db62c3906d2a867b7a70c64d3e50acd",
+      "evidenceRef": "earl-evidence.json#/outcomes/4",
+      "outcome": "passed",
+      "url": "https://example.invalid/form",
+      "engine": "alfa",
+      "engineVersion": "0.84.2",
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r10",
+      "message": "Synthetic ALFA pass with XPath.",
+      "originalMessage": "Synthetic ALFA pass with XPath.",
+      "locator": "/html[1]/body[1]/main[1]",
+      "locatorType": "xpath",
+      "locatorField": "xpath",
+      "specificLocator": false,
+      "resolution": "resolved",
+      "resolutionMethod": "xpath",
+      "resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/main[1]",
+      "resolutionConfidence": "high",
+      "targetCandidates": [
+        "dom:v1:synthetic-document-a:/html[1]/body[1]/main[1]"
+      ],
+      "documentHash": "synthetic-document-a",
+      "documentSnapshotAvailable": true,
+      "browser": "chromium",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "colorScheme": "light",
+      "contextKey": "chromium|1280x800|light",
+      "standardsReferences": [
+        "1.3.1"
+      ],
+      "sourceEvidenceRef": "report.json#/results/0/alfa",
+      "nativeOutcome": "passed"
+    },
+    {
+      "outcomeId": "7a001c2d608132502eba67df307d035dd41e2a1020b36a1d426ea07e575854fb",
+      "evidenceRef": "earl-evidence.json#/outcomes/5",
+      "outcome": "passed",
+      "url": "https://example.invalid/form",
+      "engine": "sa11y",
+      "engineVersion": "5.1.0",
+      "ruleId": "IMG_ALT",
+      "message": "Synthetic Sa11y good result.",
+      "originalMessage": "Synthetic Sa11y good result.",
+      "locator": "/html[1]/body[1]/img[1]",
+      "locatorType": "xpath",
+      "locatorField": "xpath",
+      "specificLocator": false,
+      "resolution": "resolved",
+      "resolutionMethod": "xpath",
+      "resolvedTargetId": "dom:v1:synthetic-document-a:/html[1]/body[1]/img[1]",
+      "resolutionConfidence": "high",
+      "targetCandidates": [
+        "dom:v1:synthetic-document-a:/html[1]/body[1]/img[1]"
+      ],
+      "documentHash": "synthetic-document-a",
+      "documentSnapshotAvailable": true,
+      "browser": "chromium",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "colorScheme": "light",
+      "contextKey": "chromium|1280x800|light",
+      "standardsReferences": [],
+      "sourceEvidenceRef": "report.json#/results/0/sa11y",
+      "nativeOutcome": "passed"
+    }
+  ]
+}

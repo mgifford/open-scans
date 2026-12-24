@@ -69,6 +69,10 @@
       "type": "boolean",
       "description": "Explicit opt-in for the large full-evidence report profile. Absent or false uses the compact profile."
     },
+    "earlExport": {
+      "type": "boolean",
+      "description": "Explicit opt-in for the optional EARL 1.0 JSON-LD export and coverage manifest. Absent or false writes no EARL artifacts."
+    },
     "viewport": {
       "type": "object",
       "properties": {

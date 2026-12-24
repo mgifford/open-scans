@@ -16,6 +16,7 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { resolvePlaywrightExecutable } from "./playwright-executable.mjs";
+import { EARL_EXPLICIT_OUTCOMES } from "./earl-export.mjs";
 
 const require = createRequire(import.meta.url);
 
@@ -130,7 +131,7 @@ export function normalizeSa11yOutcome(outcome, meta = {}) {
     .map(toEvidence);
   const passes = results.filter((entry) => entry.type === "good" && entry.test && entry.elementId !== null);
 
-  return {
+  const result = {
     ...base,
     executed: true,
     version,
@@ -150,6 +151,18 @@ export function normalizeSa11yOutcome(outcome, meta = {}) {
     uniqueFailedCount: failures.length,
     duplicateFailedCount: 0
   };
+  if (meta.captureExplicitOutcomes === true) {
+    result[EARL_EXPLICIT_OUTCOMES] = passes.map((pass) => ({
+      outcome: "passed",
+      rule: pass.test,
+      xpath: pass.xpath ?? null,
+      selector: pass.selector ?? null,
+      message: pass.message ?? null,
+      standardsReferences: [],
+      colorScheme: meta.colorScheme ?? null
+    }));
+  }
+  return result;
 }
 
 /**
@@ -159,7 +172,7 @@ export function normalizeSa11yOutcome(outcome, meta = {}) {
  * @param {{pageLoadDelayMs?: number, scanContext?: object}} [options]
  * @returns {Promise<object>} scanner result
  */
-export async function runSa11yAudit(url, { pageLoadDelayMs = 2000, scanContext = {} } = {}) {
+export async function runSa11yAudit(url, { pageLoadDelayMs = 2000, scanContext = {}, captureExplicitOutcomes = false } = {}) {
   const base = createBaseResult(null);
   const timings = { navigationMs: 0, settleDelayMs: 0, auditMs: 0, totalMs: 0 };
   const started = Date.now();
@@ -298,7 +311,9 @@ export async function runSa11yAudit(url, { pageLoadDelayMs = 2000, scanContext =
       version: assets.version,
       configuration: { ...SA11Y_DEFAULT_OPTIONS },
       timeoutMs: DEFAULT_SA11Y_TIMEOUT_MS,
-      timedOut: outcome?.timedOut === true
+      timedOut: outcome?.timedOut === true,
+      captureExplicitOutcomes,
+      colorScheme: scanContext.colorScheme ?? null
     });
 
     return { ...normalized, timings };
