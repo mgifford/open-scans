@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "auditId": "issue-498-2026-12-24T05:00:00.000Z",
+  "issueNumber": 498,
+  "issueTitle": "THURSDAY: ALL Complete audit - Atomic Accessibility Accessible",
+  "issueUrl": "https://github.com/mgifford/open-scans/issues/498",
+  "trigger": "schedule",
+  "scheduledFor": "2026-12-24T05:00:00.000Z",
+  "scheduledForLocalDate": "2026-12-24",
+  "timeZone": "America/Toronto",
+  "deadlineAt": "2026-12-25T05:00:00.000Z",
+  "createdAt": "2026-12-24T11:33:16.617Z",
+  "status": "running",
+  "recovered": true,
+  "recoveredAt": "2026-12-24T11:33:16.617Z",
+  "scope": {
+    "seedUrl": "https://www.atomica11y.com/demos/basic-accessible-webpage/",
+    "allowedOrigins": [
+      "https://www.atomica11y.com"
+    ],
+    "allowedPathPrefixes": [
+      "/demos/basic-accessible-webpage/"
+    ]
+  },
+  "configuration": {
+    "engines": [
+      "all"
+    ],
+    "browser": "chromium",
+    "resolvedBrowser": "chromium",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "colorScheme": "both",
+    "requestedUrls": [
+      "https://www.atomica11y.com/demos/basic-accessible-webpage/"
+    ],
+    "needsCrawl": false,
+    "crawlBaseUrl": null,
+    "crawlPageCount": null
+  },
+  "execution": {
+    "unit": "url-evaluation",
+    "plannedEvaluations": 0,
+    "completedEvaluations": 0,
+    "failedEvaluations": 0,
+    "pendingEvaluations": 0,
+    "reusedEvaluations": 0,
+    "attempts": 1,
+    "failures": 0,
+    "maxAttempts": 3,
+    "lastAttemptAt": "2026-12-24T11:33:16.617Z",
+    "notBefore": "2026-12-24T11:33:16.617Z",
+    "coverage": "none"
+  },
+  "publication": {
+    "status": "none",
+    "reportPath": null,
+    "publishedAt": null
+  },
+  "lease": {
+    "attemptId": "51576100481-issue-498-2026-12-24T05-00-00-000Z",
+    "workerId": "github-run-51576100481",
+    "acquiredAt": "2026-12-24T11:33:16.617Z",
+    "expiresAt": "2026-12-24T14:33:16.617Z"
+  },
+  "terminalReason": null,
+  "revision": 1,
+  "updatedAt": "2026-12-24T11:33:16.617Z",
+  "completedAt": null
+}
