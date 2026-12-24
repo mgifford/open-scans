@@ -1973,3 +1973,38 @@ test("generateInteractiveHtml makes an export-only failure visible and gives it 
   assert.ok(html.includes("not a clean result"));
   assert.equal(html.includes('href="earl.jsonld"'), false);
 });
+
+test("generateInteractiveHtml links optional technology evidence only after generation", () => {
+  const without = generateInteractiveHtml(makeSummary());
+  assert.equal(without.includes('href="technology-observations.json"'), false);
+
+  const withEvidence = generateInteractiveHtml(makeSummary({
+    technologyEvidence: {
+      requested: true,
+      generated: true,
+      status: "partial",
+      pages: 7,
+      componentCandidates: 5,
+      candidateGroups: 5
+    }
+  }));
+  assert.ok(withEvidence.includes('href="technology-observations.json"'));
+  assert.ok(withEvidence.includes("Download technology-observations.json"));
+  assert.ok(withEvidence.includes("not ownership or causation"));
+  assert.equal(withEvidence.includes("Technology evidence failed"), false);
+});
+
+test("generateInteractiveHtml makes a technology-evidence failure visible with no download link", () => {
+  const html = generateInteractiveHtml(makeSummary({
+    technologyEvidence: {
+      requested: true,
+      generated: false,
+      status: "failed",
+      error: "Synthetic technology export failed"
+    }
+  }));
+  assert.ok(html.includes("Technology evidence failed"));
+  assert.ok(html.includes("Synthetic technology export failed"));
+  assert.ok(html.includes("not a clean result"));
+  assert.equal(html.includes('href="technology-observations.json"'), false);
+});

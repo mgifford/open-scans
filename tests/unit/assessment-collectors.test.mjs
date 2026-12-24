@@ -592,6 +592,8 @@ test("resolveScanArgs keeps positional arguments and gates on flag or environmen
     fullEvidenceSource: null,
     earlExport: false,
     earlExportSource: null,
+    technologyEvidence: false,
+    technologyEvidenceSource: null,
     resume: false,
     auditManifestPath: null,
     previousReportPath: null,
@@ -613,6 +615,11 @@ test("resolveScanArgs keeps positional arguments and gates on flag or environmen
   assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_EARL_EXPORT: "1" }).earlExport, true);
   assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_EARL_EXPORT: "yes" }).earlExportSource, "env");
   assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_EARL_EXPORT: "0" }).earlExport, false);
+  assert.equal(resolveScanArgs(["event.json", "out", "--technology-evidence"], {}).technologyEvidence, true);
+  assert.equal(resolveScanArgs(["event.json", "out", "--technology-evidence"], {}).technologyEvidenceSource, "flag");
+  assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_TECHNOLOGY_EVIDENCE: "1" }).technologyEvidence, true);
+  assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_TECHNOLOGY_EVIDENCE: "yes" }).technologyEvidenceSource, "env");
+  assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_TECHNOLOGY_EVIDENCE: "0" }).technologyEvidence, false);
 
   const resumable = resolveScanArgs(
     ["event.json", "out", "--resume", "--audit-manifest=.tmp/audit-state/manifest.json"],

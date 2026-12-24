@@ -1,0 +1,978 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgifford.github.io/open-scans/schemas/technology-observation.schema.json",
+  "title": "Open Scans technology observation artifact",
+  "description": "Versioned, bounded page-level technology exposure, local component candidates and source-attribution hypotheses linked to existing accessibility observation IDs. No conformance or ownership claim.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "status",
+    "generatedAt",
+    "synthetic",
+    "detector",
+    "source",
+    "scope",
+    "pageExposures",
+    "observations",
+    "componentCandidates",
+    "sourceCandidates",
+    "sourceHypotheses",
+    "candidateGroups",
+    "safeEvidence",
+    "summary",
+    "coverage",
+    "caps",
+    "reconciliation",
+    "limitations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "a11y-technology-observation/1"
+    },
+    "generatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "detector": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "signatureCatalogueVersion",
+        "signatureCatalogueDigest",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "signatureCatalogueVersion": {
+          "type": "string"
+        },
+        "signatureCatalogueDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source": {
+          "type": "string"
+        },
+        "networkRequests": {
+          "const": 0
+        },
+        "browserLaunches": {
+          "const": 0
+        },
+        "scriptInteraction": {
+          "const": false
+        },
+        "userOrDeviceFingerprinting": {
+          "const": false
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "reportArtifact",
+        "observationsArtifact",
+        "technologyArtifact",
+        "observationsSchemaVersion"
+      ],
+      "properties": {
+        "reportArtifact": {
+          "const": "report.json"
+        },
+        "observationsArtifact": {
+          "const": "observations.json"
+        },
+        "technologyArtifact": {
+          "const": "technology-observations.json"
+        },
+        "observationsSchemaVersion": {
+          "type": "string"
+        },
+        "issueNumber": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "scanTitle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "scannedAt",
+        "requestedEngines",
+        "sites",
+        "documents"
+      ],
+      "properties": {
+        "scannedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requestedEngines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sites": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/document"
+          }
+        }
+      }
+    },
+    "pageExposures": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pageExposure"
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observationAssociation"
+      }
+    },
+    "componentCandidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/componentCandidate"
+      }
+    },
+    "sourceCandidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sourceCandidate"
+      }
+    },
+    "sourceHypotheses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sourceHypothesis"
+      }
+    },
+    "candidateGroups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/candidateGroup"
+      }
+    },
+    "safeEvidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "pages",
+        "observations",
+        "componentCandidates",
+        "sourceHypotheses",
+        "candidateGroups"
+      ]
+    },
+    "highLeveragePatterns": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "sourceObservations",
+        "includedObservations",
+        "omittedObservations",
+        "documents",
+        "engines"
+      ],
+      "properties": {
+        "sourceObservations": {
+          "type": "integer"
+        },
+        "includedObservations": {
+          "type": "integer"
+        },
+        "omittedObservations": {
+          "type": "integer"
+        },
+        "documents": {
+          "type": "object"
+        },
+        "engines": {
+          "type": "object"
+        },
+        "statusValues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "caps": {
+      "type": "object",
+      "required": [
+        "limits",
+        "observations",
+        "truncated"
+      ],
+      "properties": {
+        "limits": {
+          "type": "object"
+        },
+        "evidenceEntries": {
+          "type": "object"
+        },
+        "observations": {
+          "type": "object",
+          "required": [
+            "max",
+            "candidates",
+            "included",
+            "omitted"
+          ],
+          "properties": {
+            "max": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "candidates": {
+              "type": "integer"
+            },
+            "included": {
+              "type": "integer"
+            },
+            "omitted": {
+              "type": "integer"
+            }
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "reconciliation": {
+      "type": "object",
+      "required": [
+        "everyIncludedObservationHasTechnologyObservationRef",
+        "observationsAccountedFor",
+        "noObservationMerge"
+      ],
+      "properties": {
+        "everyIncludedObservationHasTechnologyObservationRef": {
+          "type": "boolean"
+        },
+        "everyIncludedObservationHasSourceHypothesisIds": {
+          "type": "boolean"
+        },
+        "everyHypothesisReferencesAKnownSourceCandidate": {
+          "type": "boolean"
+        },
+        "everyComponentCandidateIsAKeptSourceCandidate": {
+          "type": "boolean"
+        },
+        "observationsAccountedFor": {
+          "type": "boolean"
+        },
+        "noObservationMerge": {
+          "const": true
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "partial",
+        "empty"
+      ]
+    }
+  },
+  "$defs": {
+    "document": {
+      "type": "object",
+      "required": [
+        "url",
+        "snapshotAvailable",
+        "status"
+      ],
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "documentHash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "snapshotAvailable": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "detected",
+            "unknown",
+            "unobserved"
+          ]
+        }
+      }
+    },
+    "pageExposure": {
+      "type": "object",
+      "required": [
+        "technologyObservationId",
+        "url",
+        "documentHash",
+        "snapshotAvailable",
+        "status",
+        "detectedTechnologies",
+        "contexts",
+        "observationIds"
+      ],
+      "properties": {
+        "technologyObservationId": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "documentHash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "snapshotAvailable": {
+          "type": "boolean"
+        },
+        "snapshotTruncated": {
+          "type": "boolean"
+        },
+        "snapshotHashMatches": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "detected",
+            "unknown",
+            "unobserved"
+          ]
+        },
+        "statusReasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "detectedTechnologies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/detectedTechnology"
+          }
+        },
+        "unresolvedSignals": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "contexts": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "observationIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "detectedTechnology": {
+      "type": "object",
+      "required": [
+        "technologyId",
+        "name",
+        "kind",
+        "status",
+        "confidence",
+        "versionStatus",
+        "matchedSignals",
+        "evidenceRefs",
+        "visibility",
+        "ownershipEstablished",
+        "humanConfirmed"
+      ],
+      "properties": {
+        "technologyId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "status": {
+          "const": "detected"
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "versionStatus": {
+          "enum": [
+            "observed",
+            "inferred",
+            "unknown",
+            "conflicting"
+          ]
+        },
+        "versionSourceSignalId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "visibility": {
+          "const": "page-level"
+        },
+        "ownershipEstablished": {
+          "const": false
+        },
+        "humanConfirmed": {
+          "type": "boolean"
+        },
+        "matchedSignals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "signalId",
+              "signalRevision",
+              "kind",
+              "strength",
+              "matchCount"
+            ],
+            "properties": {
+              "signalId": {
+                "type": "string"
+              },
+              "signalRevision": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "strength": {
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "matchCount": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "evidenceRef": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "observationAssociation": {
+      "type": "object",
+      "required": [
+        "observationId",
+        "technologyObservationRef",
+        "url",
+        "engine",
+        "context",
+        "stateKey",
+        "targetContext",
+        "componentCandidateIds",
+        "sourceHypothesisIds",
+        "fingerprintContext"
+      ],
+      "properties": {
+        "observationId": {
+          "type": "string"
+        },
+        "technologyObservationRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": "string"
+        },
+        "engine": {
+          "type": "object"
+        },
+        "outcome": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rawEvidenceRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "context": {
+          "type": "object"
+        },
+        "stateKey": {
+          "type": "string"
+        },
+        "targetContext": {
+          "type": "object",
+          "required": [
+            "resolution",
+            "scope",
+            "resolutionMethod",
+            "documentHash"
+          ],
+          "properties": {
+            "resolution": {
+              "type": "string"
+            },
+            "scope": {
+              "enum": [
+                "document",
+                "frame",
+                "shadow-root"
+              ]
+            },
+            "resolutionMethod": {
+              "type": "string"
+            },
+            "documentHash": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "semanticRegion": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "domContext": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "contextLimitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "componentCandidateIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sourceHypothesisIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fingerprintContext": {
+          "type": "object",
+          "required": [
+            "profiles",
+            "observed",
+            "availableInputs",
+            "missingInputs",
+            "reconstructed"
+          ],
+          "properties": {
+            "profiles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "observed": {
+              "type": "object"
+            },
+            "availableInputs": {
+              "type": "object"
+            },
+            "missingInputs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "reconstructed": {
+              "const": false
+            }
+          }
+        }
+      }
+    },
+    "sourceCandidate": {
+      "type": "object",
+      "required": [
+        "sourceCandidateId",
+        "kind",
+        "label",
+        "scope",
+        "ownershipEstablished",
+        "source"
+      ],
+      "properties": {
+        "sourceCandidateId": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "page-technology",
+            "local-component",
+            "local-content"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "technologyId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "componentCandidateId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "page",
+            "node"
+          ]
+        },
+        "ownershipEstablished": {
+          "const": false
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "project": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "package": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sourceLink": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "versionRange": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "componentCandidate": {
+      "type": "object",
+      "required": [
+        "componentCandidateId",
+        "label",
+        "technologyId",
+        "kind",
+        "confidence",
+        "ownershipEstablished",
+        "observationIds",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "componentCandidateId": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "technologyId": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "local-component"
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "ownershipEstablished": {
+          "const": false
+        },
+        "observationIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sourceHypothesis": {
+      "type": "object",
+      "required": [
+        "hypothesisId",
+        "observationId",
+        "sourceCandidateId",
+        "relationshipStatus",
+        "confidence",
+        "reasons",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "hypothesisId": {
+          "type": "string"
+        },
+        "observationId": {
+          "type": "string"
+        },
+        "sourceCandidateId": {
+          "type": "string"
+        },
+        "relationshipStatus": {
+          "enum": [
+            "unknown",
+            "associated",
+            "candidate-component",
+            "reproduced",
+            "confirmed",
+            "rejected"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "unknown",
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewed": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "candidateGroup": {
+      "type": "object",
+      "required": [
+        "groupId",
+        "sourceCandidateId",
+        "componentCandidateId",
+        "technologyId",
+        "mechanism",
+        "status",
+        "ownershipEstablished",
+        "observationIds",
+        "sites",
+        "siteCount",
+        "observationCount"
+      ],
+      "properties": {
+        "groupId": {
+          "type": "string"
+        },
+        "sourceCandidateId": {
+          "type": "string"
+        },
+        "componentCandidateId": {
+          "type": "string"
+        },
+        "technologyId": {
+          "type": "string"
+        },
+        "mechanism": {
+          "type": "object"
+        },
+        "status": {
+          "const": "candidate-group-only"
+        },
+        "ownershipEstablished": {
+          "const": false
+        },
+        "observationIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sites": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "siteCount": {
+          "type": "integer"
+        },
+        "observationCount": {
+          "type": "integer"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "evidenceId",
+        "kind",
+        "value",
+        "url",
+        "documentHash",
+        "source"
+      ],
+      "properties": {
+        "evidenceId": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "value": {},
+        "url": {
+          "type": "string"
+        },
+        "documentHash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "signalId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

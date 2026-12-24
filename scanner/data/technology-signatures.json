@@ -1,0 +1,476 @@
+{
+  "schemaVersion": "open-scans-technology-signature-catalogue/1",
+  "revision": "2026-12-24",
+  "license": "AGPL-3.0",
+  "source": "Original Open Scans signatures curated for this repository; no HTTPArchive/Wappalyzer corpus, vendor list or external data was copied.",
+  "notes": "A matched signature is a page-level indicator, not proof that a technology owns a finding. A version is observed or inferred only when the matching signal supplies it.",
+  "technologies": [
+    {
+      "id": "sharepoint",
+      "name": "SharePoint",
+      "kind": "cms",
+      "homepage": "https://www.microsoft.com/microsoft-365/sharepoint/collaboration",
+      "description": "SharePoint site or asset surface.",
+      "legacyContext": {
+        "order": 1,
+        "retrievalFramework": "sharepoint",
+        "identitySignalIds": [
+          "layouts-15-path",
+          "sharepoint-team-services",
+          "sharepoint-sod"
+        ],
+        "versionPatterns": [
+          "<meta[^>]+name=[\"']MicrosoftSharePointTeamServices[\"'][^>]+content=[\"']([^\"']+)[\"']",
+          "<meta[^>]+content=[\"']([^\"']+)[\"'][^>]+name=[\"']MicrosoftSharePointTeamServices[\"']"
+        ]
+      },
+      "signals": [
+        {
+          "id": "layouts-15-path",
+          "revision": "1",
+          "kind": "resource-path",
+          "match": {
+            "pathContains": "/_layouts/15/"
+          },
+          "description": "SharePoint /_layouts/15/ asset path",
+          "strength": "medium",
+          "legacyRegex": "/_layouts/15/"
+        },
+        {
+          "id": "sharepoint-team-services",
+          "revision": "1",
+          "kind": "meta-name",
+          "match": {
+            "name": "MicrosoftSharePointTeamServices"
+          },
+          "description": "MicrosoftSharePointTeamServices metadata",
+          "strength": "high",
+          "versionRegex": "^[0-9A-Za-z._-]+$",
+          "versionStatus": "observed",
+          "legacyRegex": "MicrosoftSharePointTeamServices"
+        },
+        {
+          "id": "sharepoint-sod",
+          "revision": "1",
+          "kind": "inline-script-regex",
+          "match": {
+            "regex": "\\bSP\\.SOD\\b|g_SPOffSwitches"
+          },
+          "description": "SharePoint Script On Demand bootstrap",
+          "strength": "medium",
+          "legacyRegex": "\\bSP\\.SOD\\b|g_SPOffSwitches"
+        }
+      ],
+      "localSignals": []
+    },
+    {
+      "id": "drupal",
+      "name": "Drupal",
+      "kind": "cms",
+      "homepage": "https://www.drupal.org/",
+      "description": "Drupal site or theme asset surface.",
+      "legacyContext": {
+        "order": 2,
+        "retrievalFramework": "drupal",
+        "identitySignalIds": [
+          "drupal-settings",
+          "drupal-selector",
+          "drupal-files"
+        ],
+        "versionPatterns": [
+          "<meta[^>]+name=[\"']Generator[\"'][^>]+content=[\"']Drupal\\s+([^\"']+)[\"']",
+          "<meta[^>]+content=[\"']Drupal\\s+([^\"']+)[\"'][^>]+name=[\"']Generator[\"']"
+        ]
+      },
+      "signals": [
+        {
+          "id": "drupal-settings",
+          "revision": "1",
+          "kind": "inline-script-regex",
+          "match": {
+            "regex": "drupalSettings|Drupal\\.settings"
+          },
+          "description": "Drupal settings object",
+          "strength": "medium",
+          "legacyRegex": "drupalSettings|Drupal\\.settings"
+        },
+        {
+          "id": "drupal-selector",
+          "revision": "1",
+          "kind": "attribute-prefix",
+          "match": {
+            "prefix": "data-drupal-"
+          },
+          "description": "Drupal data attribute",
+          "strength": "medium",
+          "legacyRegex": "data-drupal-selector|data-drupal-"
+        },
+        {
+          "id": "drupal-files",
+          "revision": "1",
+          "kind": "resource-path",
+          "match": {
+            "pathContains": "/sites/default/files/"
+          },
+          "description": "Drupal sites/default/files path",
+          "strength": "low",
+          "legacyRegex": "/sites/default/files/"
+        },
+        {
+          "id": "drupal-generator-meta",
+          "revision": "1",
+          "kind": "meta-generator",
+          "match": {
+            "contentRegex": "^Drupal\\s+"
+          },
+          "versionRegex": "Drupal\\s+([^\\s<]+)",
+          "versionStatus": "observed",
+          "description": "Drupal Generator meta tag",
+          "strength": "high"
+        }
+      ],
+      "localSignals": [
+        {
+          "id": "drupal-data-attribute",
+          "revision": "1",
+          "kind": "attribute-prefix",
+          "match": {
+            "prefix": "data-drupal-"
+          },
+          "componentHint": "drupal-namespaced-element",
+          "description": "Drupal-namespaced data attribute on the target or an ancestor"
+        }
+      ]
+    },
+    {
+      "id": "wordpress",
+      "name": "WordPress",
+      "kind": "cms",
+      "homepage": "https://wordpress.org/",
+      "description": "WordPress site or block/theme asset surface.",
+      "legacyContext": {
+        "order": 3,
+        "retrievalFramework": "wordpress",
+        "identitySignalIds": [
+          "wp-content",
+          "wp-json"
+        ],
+        "versionPatterns": [
+          "<meta[^>]+name=[\"']generator[\"'][^>]+content=[\"']WordPress\\s+([^\"']+)[\"']"
+        ]
+      },
+      "signals": [
+        {
+          "id": "wp-content",
+          "revision": "1",
+          "kind": "resource-path",
+          "match": {
+            "pathContains": "/wp-content/"
+          },
+          "description": "WordPress wp-content path",
+          "strength": "medium",
+          "legacyRegex": "/wp-content/"
+        },
+        {
+          "id": "wp-json",
+          "revision": "1",
+          "kind": "resource-path",
+          "match": {
+            "pathContains": "/wp-json/"
+          },
+          "description": "WordPress REST route",
+          "strength": "low",
+          "legacyRegex": "/wp-json/"
+        },
+        {
+          "id": "wordpress-generator-meta",
+          "revision": "1",
+          "kind": "meta-generator",
+          "match": {
+            "contentRegex": "^WordPress\\s+"
+          },
+          "versionRegex": "WordPress\\s+([^\\s<]+)",
+          "versionStatus": "observed",
+          "description": "WordPress Generator meta tag",
+          "strength": "high"
+        }
+      ],
+      "localSignals": [
+        {
+          "id": "wordpress-block-class",
+          "revision": "1",
+          "kind": "class-prefix",
+          "match": {
+            "prefix": "wp-block-"
+          },
+          "componentHint": "wordpress-block",
+          "description": "WordPress block class prefix on the target or an ancestor"
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "kind": "ui-framework",
+      "homepage": "https://react.dev/",
+      "description": "React root attributes or a development marker.",
+      "legacyContext": {
+        "order": 4,
+        "retrievalFramework": "react",
+        "identitySignalIds": [
+          "react-root",
+          "react-devtools-global"
+        ],
+        "versionPatterns": []
+      },
+      "signals": [
+        {
+          "id": "react-root",
+          "revision": "1",
+          "kind": "attribute-presence",
+          "match": {
+            "name": "data-reactroot"
+          },
+          "description": "React root marker",
+          "strength": "medium",
+          "legacyRegex": "data-reactroot"
+        },
+        {
+          "id": "react-devtools-global",
+          "revision": "1",
+          "kind": "inline-script-regex",
+          "match": {
+            "regex": "__REACT_DEVTOOLS_GLOBAL_HOOK__"
+          },
+          "description": "React devtools marker",
+          "strength": "low",
+          "excludedFromObservation": true,
+          "legacyRegex": "__REACT_DEVTOOLS_GLOBAL_HOOK__"
+        },
+        {
+          "id": "react-data-reactid",
+          "revision": "1",
+          "kind": "attribute-presence",
+          "match": {
+            "name": "data-reactid"
+          },
+          "description": "Legacy React data-reactid marker",
+          "strength": "low"
+        }
+      ],
+      "localSignals": [
+        {
+          "id": "react-root-attribute",
+          "revision": "1",
+          "kind": "attribute-presence",
+          "match": {
+            "name": "data-reactroot"
+          },
+          "componentHint": "react-root-element",
+          "description": "React root attribute on the target or an ancestor"
+        },
+        {
+          "id": "react-reactid-attribute",
+          "revision": "1",
+          "kind": "attribute-presence",
+          "match": {
+            "name": "data-reactid"
+          },
+          "componentHint": "react-reactid-element",
+          "description": "React data-reactid attribute on the target or an ancestor"
+        }
+      ]
+    },
+    {
+      "id": "vue",
+      "name": "Vue",
+      "kind": "ui-framework",
+      "homepage": "https://vuejs.org/",
+      "description": "Vue scoped-style attributes or metadata.",
+      "signals": [
+        {
+          "id": "vue-scoped-attribute",
+          "revision": "1",
+          "kind": "attribute-prefix",
+          "match": {
+            "prefix": "data-v-"
+          },
+          "description": "Vue scoped-style data attribute",
+          "strength": "medium"
+        },
+        {
+          "id": "vue-meta-attribute",
+          "revision": "1",
+          "kind": "attribute-presence",
+          "match": {
+            "name": "data-vue-meta"
+          },
+          "description": "Vue metadata attribute",
+          "strength": "low"
+        }
+      ],
+      "localSignals": [
+        {
+          "id": "vue-scoped-component",
+          "revision": "1",
+          "kind": "attribute-prefix",
+          "match": {
+            "prefix": "data-v-"
+          },
+          "componentHint": "vue-scoped-component",
+          "description": "Vue scoped attribute on the target or an ancestor"
+        }
+      ]
+    },
+    {
+      "id": "angular",
+      "name": "Angular",
+      "kind": "ui-framework",
+      "homepage": "https://angular.dev/",
+      "description": "Angular version and scope attributes.",
+      "signals": [
+        {
+          "id": "angular-ng-version",
+          "revision": "1",
+          "kind": "attribute-presence",
+          "match": {
+            "name": "ng-version"
+          },
+          "versionRegex": "^([0-9][0-9A-Za-z.\\-]*)$",
+          "versionStatus": "observed",
+          "description": "Angular ng-version attribute",
+          "strength": "high"
+        },
+        {
+          "id": "angular-ngcontent-attribute",
+          "revision": "1",
+          "kind": "attribute-prefix",
+          "match": {
+            "prefix": "_ngcontent-"
+          },
+          "description": "Angular component scope attribute",
+          "strength": "medium"
+        }
+      ],
+      "localSignals": [
+        {
+          "id": "angular-ngcontent-component",
+          "revision": "1",
+          "kind": "attribute-prefix",
+          "match": {
+            "prefix": "_ngcontent-"
+          },
+          "componentHint": "angular-scoped-component",
+          "description": "Angular component scope attribute on the target or an ancestor"
+        }
+      ]
+    },
+    {
+      "id": "jquery",
+      "name": "jQuery",
+      "kind": "js-library",
+      "homepage": "https://jquery.com/",
+      "description": "jQuery script asset.",
+      "signals": [
+        {
+          "id": "jquery-resource",
+          "revision": "1",
+          "kind": "resource-path-regex",
+          "match": {
+            "pathRegex": "(?:^|/)jquery[-.]v?(?:[0-9]+(?:\\.[0-9]+)+)?(?:\\.min)?\\.js$"
+          },
+          "versionRegex": "jquery[-.]v?([0-9]+(?:\\.[0-9]+)+)",
+          "versionStatus": "inferred",
+          "description": "jQuery script path",
+          "strength": "medium"
+        }
+      ],
+      "localSignals": []
+    },
+    {
+      "id": "bootstrap",
+      "name": "Bootstrap",
+      "kind": "design-system",
+      "homepage": "https://getbootstrap.com/",
+      "description": "Bootstrap stylesheet or data attribute.",
+      "signals": [
+        {
+          "id": "bootstrap-stylesheet",
+          "revision": "1",
+          "kind": "resource-path-regex",
+          "match": {
+            "pathRegex": "(?:^|/)bootstrap(?:[-.][0-9]+(?:\\.[0-9]+)+)?(?:\\.min)?\\.css$"
+          },
+          "versionRegex": "bootstrap[-.]([0-9]+(?:\\.[0-9]+)+)",
+          "versionStatus": "inferred",
+          "description": "Bootstrap stylesheet path",
+          "strength": "medium"
+        },
+        {
+          "id": "bootstrap-data-attribute",
+          "revision": "1",
+          "kind": "attribute-prefix",
+          "match": {
+            "prefix": "data-bs-"
+          },
+          "description": "Bootstrap data-bs attribute",
+          "strength": "medium"
+        }
+      ],
+      "localSignals": [
+        {
+          "id": "bootstrap-component",
+          "revision": "1",
+          "kind": "attribute-prefix",
+          "match": {
+            "prefix": "data-bs-"
+          },
+          "componentHint": "bootstrap-component",
+          "description": "Bootstrap data-bs attribute on the target or an ancestor"
+        }
+      ]
+    },
+    {
+      "id": "govuk-frontend",
+      "name": "GOV.UK Frontend",
+      "kind": "design-system",
+      "homepage": "https://frontend.design-system.service.gov.uk/",
+      "description": "GOV.UK Frontend class and asset surface.",
+      "minimumIndependentSignals": 2,
+      "signals": [
+        {
+          "id": "govuk-class-prefix",
+          "revision": "1",
+          "kind": "class-prefix",
+          "match": {
+            "prefix": "govuk-"
+          },
+          "description": "GOV.UK Frontend class prefix",
+          "strength": "low"
+        },
+        {
+          "id": "govuk-resource-path",
+          "revision": "1",
+          "kind": "resource-path",
+          "match": {
+            "pathContains": "govuk-frontend"
+          },
+          "description": "GOV.UK Frontend asset path",
+          "strength": "medium"
+        }
+      ],
+      "localSignals": [
+        {
+          "id": "govuk-component-class",
+          "revision": "1",
+          "kind": "class-prefix",
+          "match": {
+            "prefix": "govuk-"
+          },
+          "componentHint": "govuk-frontend-component",
+          "description": "GOV.UK Frontend class on the target or an ancestor"
+        }
+      ]
+    }
+  ]
+}

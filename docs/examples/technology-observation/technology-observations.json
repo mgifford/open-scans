@@ -1,0 +1,3585 @@
+{
+  "schemaVersion": "a11y-technology-observation/1",
+  "status": "partial",
+  "generatedAt": "2026-02-03T04:05:06.000Z",
+  "synthetic": true,
+  "detector": {
+    "id": "open-scans-technology-observation",
+    "version": "open-scans-technology-observation/1",
+    "signatureCatalogueVersion": "open-scans-technology-signature-catalogue/1@2026-12-24",
+    "signatureCatalogueDigest": "4552616fad8300aca12b7d3038a209f1499cccc5543e3dbc636920547a90da45",
+    "signatureCount": 22,
+    "source": "already-captured-rendered-html",
+    "networkRequests": 0,
+    "browserLaunches": 0,
+    "scriptInteraction": false,
+    "userOrDeviceFingerprinting": false
+  },
+  "source": {
+    "reportArtifact": "report.json",
+    "observationsArtifact": "observations.json",
+    "technologyArtifact": "technology-observations.json",
+    "observationsSchemaVersion": "a11y-observation/1",
+    "observationsGeneratedAt": "2026-02-03T04:06:06.000Z",
+    "reportScannedAt": "2026-02-03T04:05:06.000Z",
+    "issueNumber": 9527,
+    "scanTitle": "SYNTHETIC technology observation fixture — not a real scan"
+  },
+  "scope": {
+    "scannedAt": "2026-02-03T04:05:06.000Z",
+    "scanContext": {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "colorScheme": "light"
+    },
+    "requestedEngines": [
+      "axe",
+      "alfa"
+    ],
+    "sites": [
+      "https://site-a.example.invalid",
+      "https://site-b.example.invalid",
+      "https://site-c.example.invalid",
+      "https://site-d.example.invalid",
+      "https://site-e.example.invalid"
+    ],
+    "documents": [
+      {
+        "url": "https://site-a.example.invalid/article",
+        "documentHash": "c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a",
+        "snapshotAvailable": true,
+        "status": "detected"
+      },
+      {
+        "url": "https://site-a.example.invalid/frame",
+        "documentHash": "6639bf187c6aca96e2d823971dab168044e155ba9a975c511e0eb19233ecd387",
+        "snapshotAvailable": true,
+        "status": "detected"
+      },
+      {
+        "url": "https://site-a.example.invalid/shadow",
+        "documentHash": "89b7e074daeccdaf2d053a810ef54cd7867b18f70d4e9529ba0434f3737b27fb",
+        "snapshotAvailable": true,
+        "status": "detected"
+      },
+      {
+        "url": "https://site-b.example.invalid/home",
+        "documentHash": "9a0e1a39e098fdf939a00ec90f4e82dd8355142aafa3cc3c40e7d86e8eab6383",
+        "snapshotAvailable": true,
+        "status": "detected"
+      },
+      {
+        "url": "https://site-c.example.invalid/post",
+        "documentHash": "8afced07490c6f2209c5a12ad574cc384161b75fa57d97275ce853b378cb306e",
+        "snapshotAvailable": true,
+        "status": "detected"
+      },
+      {
+        "url": "https://site-d.example.invalid/lookalike",
+        "documentHash": "5a2b7532224f1e8210919ce84c0fdab632030c08377ef54bf40405df24717144",
+        "snapshotAvailable": true,
+        "status": "unknown"
+      },
+      {
+        "url": "https://site-e.example.invalid/blocked",
+        "documentHash": null,
+        "snapshotAvailable": false,
+        "status": "unobserved"
+      }
+    ]
+  },
+  "pageExposures": [
+    {
+      "technologyObservationId": "technology-observation:8c5011d140a99c806932be006f14667ea062ae9e8f121e3d45c98f2cf755f9a8",
+      "url": "https://site-a.example.invalid/article",
+      "documentHash": "c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a",
+      "snapshotAvailable": true,
+      "snapshotTruncated": false,
+      "snapshotHashMatches": true,
+      "status": "detected",
+      "statusReasons": [],
+      "detectedTechnologies": [
+        {
+          "technologyId": "drupal",
+          "name": "Drupal",
+          "kind": "cms",
+          "description": "Drupal site or theme asset surface.",
+          "homepage": "https://www.drupal.org/",
+          "status": "detected",
+          "confidence": "high",
+          "version": "11",
+          "versionStatus": "observed",
+          "versionSourceSignalId": "drupal-generator-meta",
+          "visibility": "page-level",
+          "ownershipEstablished": false,
+          "humanConfirmed": false,
+          "matchedSignals": [
+            {
+              "signalId": "drupal-selector",
+              "signalRevision": "1",
+              "kind": "attribute-prefix",
+              "strength": "medium",
+              "description": "Drupal data attribute",
+              "matchCount": 4,
+              "evidenceRef": "evidence:7c8becc500904b3deb537164"
+            },
+            {
+              "signalId": "drupal-files",
+              "signalRevision": "1",
+              "kind": "resource-path",
+              "strength": "low",
+              "description": "Drupal sites/default/files path",
+              "matchCount": 1,
+              "evidenceRef": "evidence:7d7975b9af6f85d22fd1ff12"
+            },
+            {
+              "signalId": "drupal-generator-meta",
+              "signalRevision": "1",
+              "kind": "meta-generator",
+              "strength": "high",
+              "description": "Drupal Generator meta tag",
+              "matchCount": 1,
+              "evidenceRef": "evidence:3371cce8e5540c6b43f7a27d"
+            }
+          ],
+          "evidenceRefs": [
+            "evidence:7c8becc500904b3deb537164",
+            "evidence:7d7975b9af6f85d22fd1ff12",
+            "evidence:3371cce8e5540c6b43f7a27d"
+          ],
+          "limitations": [
+            "A technology signal identifies exposure on this page, not ownership of an accessibility finding.",
+            "Absence of a detected technology is not proof of absence; it means no catalogue signature matched the captured snapshot."
+          ]
+        },
+        {
+          "technologyId": "govuk-frontend",
+          "name": "GOV.UK Frontend",
+          "kind": "design-system",
+          "description": "GOV.UK Frontend class and asset surface.",
+          "homepage": "https://frontend.design-system.service.gov.uk/",
+          "status": "detected",
+          "confidence": "medium",
+          "version": null,
+          "versionStatus": "unknown",
+          "versionSourceSignalId": null,
+          "visibility": "page-level",
+          "ownershipEstablished": false,
+          "humanConfirmed": false,
+          "matchedSignals": [
+            {
+              "signalId": "govuk-class-prefix",
+              "signalRevision": "1",
+              "kind": "class-prefix",
+              "strength": "low",
+              "description": "GOV.UK Frontend class prefix",
+              "matchCount": 2,
+              "evidenceRef": "evidence:3d780b3bf1ae4efd79a015ed"
+            },
+            {
+              "signalId": "govuk-resource-path",
+              "signalRevision": "1",
+              "kind": "resource-path",
+              "strength": "medium",
+              "description": "GOV.UK Frontend asset path",
+              "matchCount": 1,
+              "evidenceRef": "evidence:e922e2b960756bb00387446f"
+            }
+          ],
+          "evidenceRefs": [
+            "evidence:3d780b3bf1ae4efd79a015ed",
+            "evidence:e922e2b960756bb00387446f"
+          ],
+          "limitations": [
+            "A technology signal identifies exposure on this page, not ownership of an accessibility finding.",
+            "Absence of a detected technology is not proof of absence; it means no catalogue signature matched the captured snapshot."
+          ]
+        }
+      ],
+      "unresolvedSignals": [],
+      "contexts": [
+        {
+          "browser": "chromium",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "colorScheme": "light",
+          "contextKey": "chromium|1280x800|light",
+          "interactionState": null
+        }
+      ],
+      "observationIds": [
+        "obs-a-govuk-button-one",
+        "obs-a-govuk-button-repeat",
+        "obs-a-plain-content-axe",
+        "obs-a-plain-content-alfa",
+        "obs-a-unresolved"
+      ],
+      "limitations": [
+        "Technology exposure is page/run/state scoped. It does not identify a person or device.",
+        "Raw matched facts, inferred version/confidence and human confirmation are kept separate."
+      ]
+    },
+    {
+      "technologyObservationId": "technology-observation:f15573960f5870e79ea84cefc506d286ceb070dfa1b3c520bd2cc59f51ab39ea",
+      "url": "https://site-a.example.invalid/frame",
+      "documentHash": "6639bf187c6aca96e2d823971dab168044e155ba9a975c511e0eb19233ecd387",
+      "snapshotAvailable": true,
+      "snapshotTruncated": false,
+      "snapshotHashMatches": true,
+      "status": "detected",
+      "statusReasons": [],
+      "detectedTechnologies": [
+        {
+          "technologyId": "drupal",
+          "name": "Drupal",
+          "kind": "cms",
+          "description": "Drupal site or theme asset surface.",
+          "homepage": "https://www.drupal.org/",
+          "status": "detected",
+          "confidence": "high",
+          "version": "11",
+          "versionStatus": "observed",
+          "versionSourceSignalId": "drupal-generator-meta",
+          "visibility": "page-level",
+          "ownershipEstablished": false,
+          "humanConfirmed": false,
+          "matchedSignals": [
+            {
+              "signalId": "drupal-selector",
+              "signalRevision": "1",
+              "kind": "attribute-prefix",
+              "strength": "medium",
+              "description": "Drupal data attribute",
+              "matchCount": 1,
+              "evidenceRef": "evidence:cfd6a6de8f721bb9f3624327"
+            },
+            {
+              "signalId": "drupal-files",
+              "signalRevision": "1",
+              "kind": "resource-path",
+              "strength": "low",
+              "description": "Drupal sites/default/files path",
+              "matchCount": 1,
+              "evidenceRef": "evidence:514f611a111ee9b12dcb1a13"
+            },
+            {
+              "signalId": "drupal-generator-meta",
+              "signalRevision": "1",
+              "kind": "meta-generator",
+              "strength": "high",
+              "description": "Drupal Generator meta tag",
+              "matchCount": 1,
+              "evidenceRef": "evidence:63905f9813ad6788df25abc2"
+            }
+          ],
+          "evidenceRefs": [
+            "evidence:cfd6a6de8f721bb9f3624327",
+            "evidence:514f611a111ee9b12dcb1a13",
+            "evidence:63905f9813ad6788df25abc2"
+          ],
+          "limitations": [
+            "A technology signal identifies exposure on this page, not ownership of an accessibility finding.",
+            "Absence of a detected technology is not proof of absence; it means no catalogue signature matched the captured snapshot."
+          ]
+        }
+      ],
+      "unresolvedSignals": [],
+      "contexts": [
+        {
+          "browser": "chromium",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "colorScheme": "light",
+          "contextKey": "chromium|1280x800|light",
+          "interactionState": null
+        }
+      ],
+      "observationIds": [
+        "obs-a-frame"
+      ],
+      "limitations": [
+        "Technology exposure is page/run/state scoped. It does not identify a person or device.",
+        "Raw matched facts, inferred version/confidence and human confirmation are kept separate."
+      ]
+    },
+    {
+      "technologyObservationId": "technology-observation:e4512041e261d38d651c63da7624c66514b3a180ba3db4b3189bdf8961cbc81a",
+      "url": "https://site-a.example.invalid/shadow",
+      "documentHash": "89b7e074daeccdaf2d053a810ef54cd7867b18f70d4e9529ba0434f3737b27fb",
+      "snapshotAvailable": true,
+      "snapshotTruncated": false,
+      "snapshotHashMatches": true,
+      "status": "detected",
+      "statusReasons": [],
+      "detectedTechnologies": [
+        {
+          "technologyId": "drupal",
+          "name": "Drupal",
+          "kind": "cms",
+          "description": "Drupal site or theme asset surface.",
+          "homepage": "https://www.drupal.org/",
+          "status": "detected",
+          "confidence": "high",
+          "version": "11",
+          "versionStatus": "observed",
+          "versionSourceSignalId": "drupal-generator-meta",
+          "visibility": "page-level",
+          "ownershipEstablished": false,
+          "humanConfirmed": false,
+          "matchedSignals": [
+            {
+              "signalId": "drupal-selector",
+              "signalRevision": "1",
+              "kind": "attribute-prefix",
+              "strength": "medium",
+              "description": "Drupal data attribute",
+              "matchCount": 1,
+              "evidenceRef": "evidence:5e8b0b01f654ac3abd4fe918"
+            },
+            {
+              "signalId": "drupal-files",
+              "signalRevision": "1",
+              "kind": "resource-path",
+              "strength": "low",
+              "description": "Drupal sites/default/files path",
+              "matchCount": 1,
+              "evidenceRef": "evidence:8f3b842e7e434121305802b0"
+            },
+            {
+              "signalId": "drupal-generator-meta",
+              "signalRevision": "1",
+              "kind": "meta-generator",
+              "strength": "high",
+              "description": "Drupal Generator meta tag",
+              "matchCount": 1,
+              "evidenceRef": "evidence:21667b2618685a715b224d5a"
+            }
+          ],
+          "evidenceRefs": [
+            "evidence:5e8b0b01f654ac3abd4fe918",
+            "evidence:8f3b842e7e434121305802b0",
+            "evidence:21667b2618685a715b224d5a"
+          ],
+          "limitations": [
+            "A technology signal identifies exposure on this page, not ownership of an accessibility finding.",
+            "Absence of a detected technology is not proof of absence; it means no catalogue signature matched the captured snapshot."
+          ]
+        }
+      ],
+      "unresolvedSignals": [],
+      "contexts": [
+        {
+          "browser": "chromium",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "colorScheme": "light",
+          "contextKey": "chromium|1280x800|light",
+          "interactionState": null
+        }
+      ],
+      "observationIds": [
+        "obs-a-shadow"
+      ],
+      "limitations": [
+        "Technology exposure is page/run/state scoped. It does not identify a person or device.",
+        "Raw matched facts, inferred version/confidence and human confirmation are kept separate."
+      ]
+    },
+    {
+      "technologyObservationId": "technology-observation:3040ae52a05095623fcbd9e8318dfe003b47536ff7ec1f136c54403fd2ebbe05",
+      "url": "https://site-b.example.invalid/home",
+      "documentHash": "9a0e1a39e098fdf939a00ec90f4e82dd8355142aafa3cc3c40e7d86e8eab6383",
+      "snapshotAvailable": true,
+      "snapshotTruncated": false,
+      "snapshotHashMatches": true,
+      "status": "detected",
+      "statusReasons": [],
+      "detectedTechnologies": [
+        {
+          "technologyId": "react",
+          "name": "React",
+          "kind": "ui-framework",
+          "description": "React root attributes or a development marker.",
+          "homepage": "https://react.dev/",
+          "status": "detected",
+          "confidence": "low",
+          "version": null,
+          "versionStatus": "unknown",
+          "versionSourceSignalId": null,
+          "visibility": "page-level",
+          "ownershipEstablished": false,
+          "humanConfirmed": false,
+          "matchedSignals": [
+            {
+              "signalId": "react-root",
+              "signalRevision": "1",
+              "kind": "attribute-presence",
+              "strength": "medium",
+              "description": "React root marker",
+              "matchCount": 1,
+              "evidenceRef": "evidence:473b3e6b8b3bdfc69d05e0d1"
+            }
+          ],
+          "evidenceRefs": [
+            "evidence:473b3e6b8b3bdfc69d05e0d1"
+          ],
+          "limitations": [
+            "A technology signal identifies exposure on this page, not ownership of an accessibility finding.",
+            "Absence of a detected technology is not proof of absence; it means no catalogue signature matched the captured snapshot."
+          ]
+        },
+        {
+          "technologyId": "vue",
+          "name": "Vue",
+          "kind": "ui-framework",
+          "description": "Vue scoped-style attributes or metadata.",
+          "homepage": "https://vuejs.org/",
+          "status": "detected",
+          "confidence": "low",
+          "version": null,
+          "versionStatus": "unknown",
+          "versionSourceSignalId": null,
+          "visibility": "page-level",
+          "ownershipEstablished": false,
+          "humanConfirmed": false,
+          "matchedSignals": [
+            {
+              "signalId": "vue-scoped-attribute",
+              "signalRevision": "1",
+              "kind": "attribute-prefix",
+              "strength": "medium",
+              "description": "Vue scoped-style data attribute",
+              "matchCount": 1,
+              "evidenceRef": "evidence:ea31141eb395be72aec6c1f4"
+            }
+          ],
+          "evidenceRefs": [
+            "evidence:ea31141eb395be72aec6c1f4"
+          ],
+          "limitations": [
+            "A technology signal identifies exposure on this page, not ownership of an accessibility finding.",
+            "Absence of a detected technology is not proof of absence; it means no catalogue signature matched the captured snapshot."
+          ]
+        },
+        {
+          "technologyId": "govuk-frontend",
+          "name": "GOV.UK Frontend",
+          "kind": "design-system",
+          "description": "GOV.UK Frontend class and asset surface.",
+          "homepage": "https://frontend.design-system.service.gov.uk/",
+          "status": "detected",
+          "confidence": "medium",
+          "version": null,
+          "versionStatus": "unknown",
+          "versionSourceSignalId": null,
+          "visibility": "page-level",
+          "ownershipEstablished": false,
+          "humanConfirmed": false,
+          "matchedSignals": [
+            {
+              "signalId": "govuk-class-prefix",
+              "signalRevision": "1",
+              "kind": "class-prefix",
+              "strength": "low",
+              "description": "GOV.UK Frontend class prefix",
+              "matchCount": 1,
+              "evidenceRef": "evidence:37e9b0eeecb5908e1ca34635"
+            },
+            {
+              "signalId": "govuk-resource-path",
+              "signalRevision": "1",
+              "kind": "resource-path",
+              "strength": "medium",
+              "description": "GOV.UK Frontend asset path",
+              "matchCount": 1,
+              "evidenceRef": "evidence:d347dde5f03f67ee96833714"
+            }
+          ],
+          "evidenceRefs": [
+            "evidence:37e9b0eeecb5908e1ca34635",
+            "evidence:d347dde5f03f67ee96833714"
+          ],
+          "limitations": [
+            "A technology signal identifies exposure on this page, not ownership of an accessibility finding.",
+            "Absence of a detected technology is not proof of absence; it means no catalogue signature matched the captured snapshot."
+          ]
+        }
+      ],
+      "unresolvedSignals": [],
+      "contexts": [
+        {
+          "browser": "chromium",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "colorScheme": "light",
+          "contextKey": "chromium|1280x800|light",
+          "interactionState": null
+        }
+      ],
+      "observationIds": [
+        "obs-b-shared-govuk-button"
+      ],
+      "limitations": [
+        "Technology exposure is page/run/state scoped. It does not identify a person or device.",
+        "Raw matched facts, inferred version/confidence and human confirmation are kept separate."
+      ]
+    },
+    {
+      "technologyObservationId": "technology-observation:67438e029c20291554e6f12a83377d06f96d8c3269a318b38312c8ea0b3f3d50",
+      "url": "https://site-c.example.invalid/post",
+      "documentHash": "8afced07490c6f2209c5a12ad574cc384161b75fa57d97275ce853b378cb306e",
+      "snapshotAvailable": true,
+      "snapshotTruncated": false,
+      "snapshotHashMatches": true,
+      "status": "detected",
+      "statusReasons": [],
+      "detectedTechnologies": [
+        {
+          "technologyId": "wordpress",
+          "name": "WordPress",
+          "kind": "cms",
+          "description": "WordPress site or block/theme asset surface.",
+          "homepage": "https://wordpress.org/",
+          "status": "detected",
+          "confidence": "low",
+          "version": null,
+          "versionStatus": "unknown",
+          "versionSourceSignalId": null,
+          "visibility": "page-level",
+          "ownershipEstablished": false,
+          "humanConfirmed": false,
+          "matchedSignals": [
+            {
+              "signalId": "wp-content",
+              "signalRevision": "1",
+              "kind": "resource-path",
+              "strength": "medium",
+              "description": "WordPress wp-content path",
+              "matchCount": 1,
+              "evidenceRef": "evidence:1ee7d9c853daf5b84e92aaab"
+            }
+          ],
+          "evidenceRefs": [
+            "evidence:1ee7d9c853daf5b84e92aaab"
+          ],
+          "limitations": [
+            "A technology signal identifies exposure on this page, not ownership of an accessibility finding.",
+            "Absence of a detected technology is not proof of absence; it means no catalogue signature matched the captured snapshot."
+          ]
+        }
+      ],
+      "unresolvedSignals": [],
+      "contexts": [
+        {
+          "browser": "chromium",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "colorScheme": "light",
+          "contextKey": "chromium|1280x800|light",
+          "interactionState": null
+        }
+      ],
+      "observationIds": [
+        "obs-c-wordpress-block"
+      ],
+      "limitations": [
+        "Technology exposure is page/run/state scoped. It does not identify a person or device.",
+        "Raw matched facts, inferred version/confidence and human confirmation are kept separate."
+      ]
+    },
+    {
+      "technologyObservationId": "technology-observation:1f44f311f44d62df8a899571a8eb0c0f3c3d7ec0ad0d5aaf2b104008baa12fea",
+      "url": "https://site-d.example.invalid/lookalike",
+      "documentHash": "5a2b7532224f1e8210919ce84c0fdab632030c08377ef54bf40405df24717144",
+      "snapshotAvailable": true,
+      "snapshotTruncated": false,
+      "snapshotHashMatches": true,
+      "status": "unknown",
+      "statusReasons": [
+        "No catalogue technology signature matched the captured rendered HTML. This remains unknown, not a claim that no technology is present."
+      ],
+      "detectedTechnologies": [],
+      "unresolvedSignals": [
+        {
+          "technologyId": "govuk-frontend",
+          "matchedSignalIds": [
+            "govuk-class-prefix"
+          ],
+          "reason": "requires at least 2 independent signals; only 1 matched"
+        }
+      ],
+      "contexts": [
+        {
+          "browser": "chromium",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "colorScheme": "light",
+          "contextKey": "chromium|1280x800|light",
+          "interactionState": null
+        }
+      ],
+      "observationIds": [
+        "obs-d-lookalike"
+      ],
+      "limitations": [
+        "Technology exposure is page/run/state scoped. It does not identify a person or device.",
+        "Raw matched facts, inferred version/confidence and human confirmation are kept separate."
+      ]
+    },
+    {
+      "technologyObservationId": "technology-observation:bd7703e0c550f12f3cb5103bef6ad2f65739b8f144251151bfa673d308e627dc",
+      "url": "https://site-e.example.invalid/blocked",
+      "documentHash": null,
+      "snapshotAvailable": false,
+      "snapshotTruncated": false,
+      "snapshotHashMatches": true,
+      "status": "unobserved",
+      "statusReasons": [
+        "No already-captured rendered HTML snapshot was available for this page. Absence of a snapshot is not absence of technology."
+      ],
+      "detectedTechnologies": [],
+      "unresolvedSignals": [],
+      "contexts": [],
+      "observationIds": [],
+      "limitations": [
+        "Technology exposure is page/run/state scoped. It does not identify a person or device.",
+        "Raw matched facts, inferred version/confidence and human confirmation are kept separate."
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "observationId": "obs-a-govuk-button-one",
+      "technologyObservationRef": "technology-observation:8c5011d140a99c806932be006f14667ea062ae9e8f121e3d45c98f2cf755f9a8",
+      "url": "https://site-a.example.invalid/article",
+      "engine": {
+        "name": "axe",
+        "version": "4.14.1",
+        "nativeRuleId": "button-name",
+        "nativeRuleNamespace": "axe",
+        "originalRuleId": "button-name"
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "rawEvidenceRef": "report.json#/results/0/axe/failures/0",
+      "context": {
+        "browser": "chromium",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "light",
+        "contextKey": "chromium|1280x800|light",
+        "interactionState": null
+      },
+      "stateKey": "[\"https://site-a.example.invalid/article\",\"c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a\",\"chromium|1280x800|light\",null]",
+      "targetContext": {
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "resolvedTargetId": "dom:v1:c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a:/html[1]/body[1]/main[1]/button[1]",
+        "documentHash": "c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a",
+        "documentSnapshotAvailable": true,
+        "framePath": null,
+        "scope": "document",
+        "locatorType": "css",
+        "specificLocator": false,
+        "semanticRegion": {
+          "value": "button",
+          "basis": "selector-token",
+          "confidence": "low",
+          "ownershipEstablished": false,
+          "uncertainty": [
+            "The semantic region is a selector-derived candidate, not a claim that a component owns this finding."
+          ]
+        },
+        "domContext": {
+          "evidenceRef": "evidence:b75a925f28b42de10fca6da1",
+          "elementTag": "button"
+        },
+        "evidenceRefs": [
+          "evidence:b75a925f28b42de10fca6da1",
+          "evidence:d90298139c136e68abd397f8",
+          "evidence:0938d3d7137716eb9feb215f",
+          "evidence:0510d584e687e7ea4a021365"
+        ],
+        "contextLimitations": []
+      },
+      "componentCandidateIds": [
+        "source:component:drupal:drupal-data-attribute",
+        "source:component:govuk-frontend:govuk-component-class"
+      ],
+      "sourceHypothesisIds": [
+        "source-hypothesis:4000e77e677b6508c078840e5648d34c0163f4128a74308f9bfc260098b9ed82",
+        "source-hypothesis:050c76cd5f0bbcdd726d77c4ea418530d5f1bfd6b13945acf0ee3303bac7c3c3",
+        "source-hypothesis:6565c66a156f1c980fd21b1b05b494036c08fd5bb7bcd8040cc7a4087ab434dc",
+        "source-hypothesis:f57485a7404a8cfabc579712dd1817afe7dc3fa2cfe98eb4ab90a81f334886c2",
+        "source-hypothesis:e2f9b56e858002586f3b568e633c5f0d8f698c2c03256179f2c6ab4743a83fb1"
+      ],
+      "fingerprintContext": {
+        "profiles": [
+          "a11y/pattern/v1",
+          "a11y/occurrence/v1"
+        ],
+        "observed": {
+          "patternFingerprint": "synthetic-pattern-obs-a-govuk-button-one",
+          "patternDisplayId": "A11Y-PAT-TTON-ONE",
+          "occurrenceFingerprint": "synthetic-occurrence-obs-a-govuk-button-one",
+          "occurrenceDisplayId": "A11Y-OCC-TTON-ONE",
+          "legacyFindingFingerprint": "synthetic-legacy-obs-a-govuk-button-one"
+        },
+        "availableInputs": {
+          "targetScope": {
+            "scopeType": "site-origin",
+            "scopeId": "https://site-a.example.invalid"
+          },
+          "nativeRuleNamespace": "axe",
+          "nativeRuleId": "button-name",
+          "locatorType": "css",
+          "locatorValue": "button.govuk-button",
+          "stateKey": null,
+          "occurrenceLocationKey": "https://site-a.example.invalid/article",
+          "testProfile": null
+        },
+        "missingInputs": [
+          "fingerprint.inputs.locator.normalization_profile",
+          "fingerprint.inputs.canonicalized_payload"
+        ],
+        "reconstructed": false,
+        "note": "Observed fingerprint IDs are copied verbatim. These current fields are clues, not a reconstruction of a redacted historical digest; no digest is recomputed."
+      }
+    },
+    {
+      "observationId": "obs-a-govuk-button-repeat",
+      "technologyObservationRef": "technology-observation:8c5011d140a99c806932be006f14667ea062ae9e8f121e3d45c98f2cf755f9a8",
+      "url": "https://site-a.example.invalid/article",
+      "engine": {
+        "name": "axe",
+        "version": "4.14.1",
+        "nativeRuleId": "button-name",
+        "nativeRuleNamespace": "axe",
+        "originalRuleId": "button-name"
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "rawEvidenceRef": "report.json#/results/0/axe/failures/1",
+      "context": {
+        "browser": "chromium",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "light",
+        "contextKey": "chromium|1280x800|light",
+        "interactionState": null
+      },
+      "stateKey": "[\"https://site-a.example.invalid/article\",\"c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a\",\"chromium|1280x800|light\",null]",
+      "targetContext": {
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "resolvedTargetId": "dom:v1:c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a:/html[1]/body[1]/main[1]/button[1]",
+        "documentHash": "c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a",
+        "documentSnapshotAvailable": true,
+        "framePath": null,
+        "scope": "document",
+        "locatorType": "css",
+        "specificLocator": false,
+        "semanticRegion": {
+          "value": "button",
+          "basis": "selector-token",
+          "confidence": "low",
+          "ownershipEstablished": false,
+          "uncertainty": [
+            "The semantic region is a selector-derived candidate, not a claim that a component owns this finding."
+          ]
+        },
+        "domContext": {
+          "evidenceRef": "evidence:b75a925f28b42de10fca6da1",
+          "elementTag": "button"
+        },
+        "evidenceRefs": [
+          "evidence:b75a925f28b42de10fca6da1",
+          "evidence:d90298139c136e68abd397f8",
+          "evidence:0938d3d7137716eb9feb215f",
+          "evidence:0510d584e687e7ea4a021365"
+        ],
+        "contextLimitations": []
+      },
+      "componentCandidateIds": [
+        "source:component:drupal:drupal-data-attribute",
+        "source:component:govuk-frontend:govuk-component-class"
+      ],
+      "sourceHypothesisIds": [
+        "source-hypothesis:14f3b991c0e9c61c57f06778ecf174238cdfff68f290ca88afd9494cd8d4156d",
+        "source-hypothesis:c6a0d995c3e3246864a0b5defca27ce1d6ee73bff53f8478c4db23132c9338a6",
+        "source-hypothesis:59e302a09d29811719b8cb299685d8aea1441eb96cbadbbcf5d5991abfed7c00",
+        "source-hypothesis:8d8340fbcd2f980aafd7461d204cb99a73fe1da5a1f49c09158ee5713a307d34",
+        "source-hypothesis:435cd54834d1192a3a358727cdc045b790eaf99e45d28ffed1898ec749add765"
+      ],
+      "fingerprintContext": {
+        "profiles": [
+          "a11y/pattern/v1",
+          "a11y/occurrence/v1"
+        ],
+        "observed": {
+          "patternFingerprint": "synthetic-pattern-obs-a-govuk-button-repeat",
+          "patternDisplayId": "A11Y-PAT-N-REPEAT",
+          "occurrenceFingerprint": "synthetic-occurrence-obs-a-govuk-button-repeat",
+          "occurrenceDisplayId": "A11Y-OCC-N-REPEAT",
+          "legacyFindingFingerprint": "synthetic-legacy-obs-a-govuk-button-repeat"
+        },
+        "availableInputs": {
+          "targetScope": {
+            "scopeType": "site-origin",
+            "scopeId": "https://site-a.example.invalid"
+          },
+          "nativeRuleNamespace": "axe",
+          "nativeRuleId": "button-name",
+          "locatorType": "css",
+          "locatorValue": "button.govuk-button",
+          "stateKey": null,
+          "occurrenceLocationKey": "https://site-a.example.invalid/article",
+          "testProfile": null
+        },
+        "missingInputs": [
+          "fingerprint.inputs.locator.normalization_profile",
+          "fingerprint.inputs.canonicalized_payload"
+        ],
+        "reconstructed": false,
+        "note": "Observed fingerprint IDs are copied verbatim. These current fields are clues, not a reconstruction of a redacted historical digest; no digest is recomputed."
+      }
+    },
+    {
+      "observationId": "obs-a-plain-content-axe",
+      "technologyObservationRef": "technology-observation:8c5011d140a99c806932be006f14667ea062ae9e8f121e3d45c98f2cf755f9a8",
+      "url": "https://site-a.example.invalid/article",
+      "engine": {
+        "name": "axe",
+        "version": "4.14.1",
+        "nativeRuleId": "color-contrast",
+        "nativeRuleNamespace": "axe",
+        "originalRuleId": "color-contrast"
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "rawEvidenceRef": "report.json#/results/0/axe/failures/2",
+      "context": {
+        "browser": "chromium",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "light",
+        "contextKey": "chromium|1280x800|light",
+        "interactionState": null
+      },
+      "stateKey": "[\"https://site-a.example.invalid/article\",\"c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a\",\"chromium|1280x800|light\",null]",
+      "targetContext": {
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "resolvedTargetId": "dom:v1:c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a:/html[1]/body[1]/main[1]/p[1]",
+        "documentHash": "c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a",
+        "documentSnapshotAvailable": true,
+        "framePath": null,
+        "scope": "document",
+        "locatorType": "css",
+        "specificLocator": true,
+        "semanticRegion": null,
+        "domContext": {
+          "evidenceRef": "evidence:b9360df486e4f66e045f3166",
+          "elementTag": "p"
+        },
+        "evidenceRefs": [
+          "evidence:b9360df486e4f66e045f3166"
+        ],
+        "contextLimitations": []
+      },
+      "componentCandidateIds": [],
+      "sourceHypothesisIds": [
+        "source-hypothesis:0ab7141db3492267758c0014e0b76ba30581939dc0b54614276ec9085539ba8a",
+        "source-hypothesis:b396bbb5629f46d6945c2c69d778c443884978ac49d2390ba7b38b0641e8e1ce",
+        "source-hypothesis:6e14478c692162cb1a815e16353ecf72f357d23d13ec36461a6f88ab8d328228"
+      ],
+      "fingerprintContext": {
+        "profiles": [
+          "a11y/pattern/v1",
+          "a11y/occurrence/v1"
+        ],
+        "observed": {
+          "patternFingerprint": "synthetic-pattern-obs-a-plain-content-axe",
+          "patternDisplayId": "A11Y-PAT-TENT-AXE",
+          "occurrenceFingerprint": "synthetic-occurrence-obs-a-plain-content-axe",
+          "occurrenceDisplayId": "A11Y-OCC-TENT-AXE",
+          "legacyFindingFingerprint": "synthetic-legacy-obs-a-plain-content-axe"
+        },
+        "availableInputs": {
+          "targetScope": {
+            "scopeType": "site-origin",
+            "scopeId": "https://site-a.example.invalid"
+          },
+          "nativeRuleNamespace": "axe",
+          "nativeRuleId": "color-contrast",
+          "locatorType": "css",
+          "locatorValue": "#plain-copy",
+          "stateKey": null,
+          "occurrenceLocationKey": "https://site-a.example.invalid/article",
+          "testProfile": null
+        },
+        "missingInputs": [
+          "fingerprint.inputs.locator.normalization_profile",
+          "fingerprint.inputs.canonicalized_payload"
+        ],
+        "reconstructed": false,
+        "note": "Observed fingerprint IDs are copied verbatim. These current fields are clues, not a reconstruction of a redacted historical digest; no digest is recomputed."
+      }
+    },
+    {
+      "observationId": "obs-a-plain-content-alfa",
+      "technologyObservationRef": "technology-observation:8c5011d140a99c806932be006f14667ea062ae9e8f121e3d45c98f2cf755f9a8",
+      "url": "https://site-a.example.invalid/article",
+      "engine": {
+        "name": "alfa",
+        "version": "0.84.2",
+        "nativeRuleId": "https://alfa.siteimprove.com/rules/sia-r66",
+        "nativeRuleNamespace": "alfa",
+        "originalRuleId": "https://alfa.siteimprove.com/rules/sia-r66"
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "rawEvidenceRef": "report.json#/results/0/alfa/failures/0",
+      "context": {
+        "browser": "chromium",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "light",
+        "contextKey": "chromium|1280x800|light",
+        "interactionState": null
+      },
+      "stateKey": "[\"https://site-a.example.invalid/article\",\"c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a\",\"chromium|1280x800|light\",null]",
+      "targetContext": {
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "resolvedTargetId": "dom:v1:c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a:/html[1]/body[1]/main[1]/p[1]",
+        "documentHash": "c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a",
+        "documentSnapshotAvailable": true,
+        "framePath": null,
+        "scope": "document",
+        "locatorType": "css",
+        "specificLocator": true,
+        "semanticRegion": null,
+        "domContext": {
+          "evidenceRef": "evidence:b9360df486e4f66e045f3166",
+          "elementTag": "p"
+        },
+        "evidenceRefs": [
+          "evidence:b9360df486e4f66e045f3166"
+        ],
+        "contextLimitations": []
+      },
+      "componentCandidateIds": [],
+      "sourceHypothesisIds": [
+        "source-hypothesis:c28aa1c8cd4e20c8763a3f545922fa8d326db6ce50b4c58564d11f7b5dfcea7e",
+        "source-hypothesis:578285274beeb71be4ef53329b16270661d8d762290c530bdda7c262bede7a30",
+        "source-hypothesis:c45782e6980e84fc5f427ca0aa0b722b58210b98212acf1164eb7ff61c22f105"
+      ],
+      "fingerprintContext": {
+        "profiles": [
+          "a11y/pattern/v1",
+          "a11y/occurrence/v1"
+        ],
+        "observed": {
+          "patternFingerprint": "synthetic-pattern-obs-a-plain-content-alfa",
+          "patternDisplayId": "A11Y-PAT-ENT-ALFA",
+          "occurrenceFingerprint": "synthetic-occurrence-obs-a-plain-content-alfa",
+          "occurrenceDisplayId": "A11Y-OCC-ENT-ALFA",
+          "legacyFindingFingerprint": "synthetic-legacy-obs-a-plain-content-alfa"
+        },
+        "availableInputs": {
+          "targetScope": {
+            "scopeType": "site-origin",
+            "scopeId": "https://site-a.example.invalid"
+          },
+          "nativeRuleNamespace": "alfa",
+          "nativeRuleId": "https://alfa.siteimprove.com/rules/sia-r66",
+          "locatorType": "css",
+          "locatorValue": "#plain-copy",
+          "stateKey": null,
+          "occurrenceLocationKey": "https://site-a.example.invalid/article",
+          "testProfile": null
+        },
+        "missingInputs": [
+          "fingerprint.inputs.locator.normalization_profile",
+          "fingerprint.inputs.canonicalized_payload"
+        ],
+        "reconstructed": false,
+        "note": "Observed fingerprint IDs are copied verbatim. These current fields are clues, not a reconstruction of a redacted historical digest; no digest is recomputed."
+      }
+    },
+    {
+      "observationId": "obs-a-unresolved",
+      "technologyObservationRef": "technology-observation:8c5011d140a99c806932be006f14667ea062ae9e8f121e3d45c98f2cf755f9a8",
+      "url": "https://site-a.example.invalid/article",
+      "engine": {
+        "name": "axe",
+        "version": "4.14.1",
+        "nativeRuleId": "link-name",
+        "nativeRuleNamespace": "axe",
+        "originalRuleId": "link-name"
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "rawEvidenceRef": "report.json#/results/0/axe/failures/3",
+      "context": {
+        "browser": "chromium",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "light",
+        "contextKey": "chromium|1280x800|light",
+        "interactionState": null
+      },
+      "stateKey": "[\"https://site-a.example.invalid/article\",\"c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a\",\"chromium|1280x800|light\",null]",
+      "targetContext": {
+        "resolution": "unresolved",
+        "resolutionMethod": "css",
+        "resolvedTargetId": null,
+        "documentHash": "c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a",
+        "documentSnapshotAvailable": true,
+        "framePath": null,
+        "scope": "document",
+        "locatorType": "css",
+        "specificLocator": false,
+        "semanticRegion": null,
+        "domContext": null,
+        "evidenceRefs": [],
+        "contextLimitations": [
+          "Target did not resolve to exactly one element; technology evidence remains page-level and no local component candidate is inferred."
+        ]
+      },
+      "componentCandidateIds": [],
+      "sourceHypothesisIds": [
+        "source-hypothesis:85668a079a84e6cf81a1a788e3fe80435f7809aa4f090928dcd8853bd8622dcf",
+        "source-hypothesis:c63da66e211da46a5485c46e1b5d47a45ce0bca5929e26deece96db4ff8ffa00",
+        "source-hypothesis:cb58bf8b707451600f16448b7c61d35f51fb8a153cade8941c98ca0e0b2cdcd0"
+      ],
+      "fingerprintContext": {
+        "profiles": [
+          "a11y/pattern/v1",
+          "a11y/occurrence/v1"
+        ],
+        "observed": {
+          "patternFingerprint": "synthetic-pattern-obs-a-unresolved",
+          "patternDisplayId": "A11Y-PAT-RESOLVED",
+          "occurrenceFingerprint": "synthetic-occurrence-obs-a-unresolved",
+          "occurrenceDisplayId": "A11Y-OCC-RESOLVED",
+          "legacyFindingFingerprint": "synthetic-legacy-obs-a-unresolved"
+        },
+        "availableInputs": {
+          "targetScope": {
+            "scopeType": "site-origin",
+            "scopeId": "https://site-a.example.invalid"
+          },
+          "nativeRuleNamespace": "axe",
+          "nativeRuleId": "link-name",
+          "locatorType": "css",
+          "locatorValue": "a.does-not-exist",
+          "stateKey": null,
+          "occurrenceLocationKey": "https://site-a.example.invalid/article",
+          "testProfile": null
+        },
+        "missingInputs": [
+          "fingerprint.inputs.locator.normalization_profile",
+          "fingerprint.inputs.canonicalized_payload"
+        ],
+        "reconstructed": false,
+        "note": "Observed fingerprint IDs are copied verbatim. These current fields are clues, not a reconstruction of a redacted historical digest; no digest is recomputed."
+      }
+    },
+    {
+      "observationId": "obs-a-frame",
+      "technologyObservationRef": "technology-observation:f15573960f5870e79ea84cefc506d286ceb070dfa1b3c520bd2cc59f51ab39ea",
+      "url": "https://site-a.example.invalid/frame",
+      "engine": {
+        "name": "axe",
+        "version": "4.14.1",
+        "nativeRuleId": "button-name",
+        "nativeRuleNamespace": "axe",
+        "originalRuleId": "button-name"
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "rawEvidenceRef": "report.json#/results/1/axe/failures/0",
+      "context": {
+        "browser": "chromium",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "light",
+        "contextKey": "chromium|1280x800|light",
+        "interactionState": null
+      },
+      "stateKey": "[\"https://site-a.example.invalid/frame\",\"6639bf187c6aca96e2d823971dab168044e155ba9a975c511e0eb19233ecd387\",\"chromium|1280x800|light\",null]",
+      "targetContext": {
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "resolvedTargetId": "dom:v1:6639bf187c6aca96e2d823971dab168044e155ba9a975c511e0eb19233ecd387:/html[1]/body[1]/iframe[1]",
+        "documentHash": "6639bf187c6aca96e2d823971dab168044e155ba9a975c511e0eb19233ecd387",
+        "documentSnapshotAvailable": true,
+        "framePath": [
+          "iframe",
+          "#inside-frame-button"
+        ],
+        "scope": "frame",
+        "locatorType": "css",
+        "specificLocator": false,
+        "semanticRegion": null,
+        "domContext": null,
+        "evidenceRefs": [],
+        "contextLimitations": [
+          "Target is inside a frame; top-level page technology evidence is not propagated into the frame."
+        ]
+      },
+      "componentCandidateIds": [],
+      "sourceHypothesisIds": [
+        "source-hypothesis:b590d8fa88377afeb81178a88440a0446ea0ef232ce1d74d23bbac10e3ab68c4"
+      ],
+      "fingerprintContext": {
+        "profiles": [
+          "a11y/pattern/v1",
+          "a11y/occurrence/v1"
+        ],
+        "observed": {
+          "patternFingerprint": "synthetic-pattern-obs-a-frame",
+          "patternDisplayId": "A11Y-PAT--A-FRAME",
+          "occurrenceFingerprint": "synthetic-occurrence-obs-a-frame",
+          "occurrenceDisplayId": "A11Y-OCC--A-FRAME",
+          "legacyFindingFingerprint": "synthetic-legacy-obs-a-frame"
+        },
+        "availableInputs": {
+          "targetScope": {
+            "scopeType": "site-origin",
+            "scopeId": "https://site-a.example.invalid"
+          },
+          "nativeRuleNamespace": "axe",
+          "nativeRuleId": "button-name",
+          "locatorType": "css",
+          "locatorValue": "iframe",
+          "stateKey": null,
+          "occurrenceLocationKey": "https://site-a.example.invalid/frame",
+          "testProfile": null
+        },
+        "missingInputs": [
+          "fingerprint.inputs.locator.normalization_profile",
+          "fingerprint.inputs.canonicalized_payload"
+        ],
+        "reconstructed": false,
+        "note": "Observed fingerprint IDs are copied verbatim. These current fields are clues, not a reconstruction of a redacted historical digest; no digest is recomputed."
+      }
+    },
+    {
+      "observationId": "obs-a-shadow",
+      "technologyObservationRef": "technology-observation:e4512041e261d38d651c63da7624c66514b3a180ba3db4b3189bdf8961cbc81a",
+      "url": "https://site-a.example.invalid/shadow",
+      "engine": {
+        "name": "axe",
+        "version": "4.14.1",
+        "nativeRuleId": "button-name",
+        "nativeRuleNamespace": "axe",
+        "originalRuleId": "button-name"
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "rawEvidenceRef": "report.json#/results/2/axe/failures/0",
+      "context": {
+        "browser": "chromium",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "light",
+        "contextKey": "chromium|1280x800|light",
+        "interactionState": null
+      },
+      "stateKey": "[\"https://site-a.example.invalid/shadow\",\"89b7e074daeccdaf2d053a810ef54cd7867b18f70d4e9529ba0434f3737b27fb\",\"chromium|1280x800|light\",null]",
+      "targetContext": {
+        "resolution": "unsupported",
+        "resolutionMethod": "shadow-root",
+        "resolvedTargetId": null,
+        "documentHash": "89b7e074daeccdaf2d053a810ef54cd7867b18f70d4e9529ba0434f3737b27fb",
+        "documentSnapshotAvailable": true,
+        "framePath": null,
+        "scope": "shadow-root",
+        "locatorType": "css",
+        "specificLocator": false,
+        "semanticRegion": null,
+        "domContext": null,
+        "evidenceRefs": [],
+        "contextLimitations": [
+          "Target is inside a shadow-root path; the static snapshot cannot resolve it and no local component attribution is made."
+        ]
+      },
+      "componentCandidateIds": [],
+      "sourceHypothesisIds": [
+        "source-hypothesis:53f712df8f084b03470f97b6a3e7aa96eca4994560ba1ec556d4e37c069b47bf"
+      ],
+      "fingerprintContext": {
+        "profiles": [
+          "a11y/pattern/v1",
+          "a11y/occurrence/v1"
+        ],
+        "observed": {
+          "patternFingerprint": "synthetic-pattern-obs-a-shadow",
+          "patternDisplayId": "A11Y-PAT-A-SHADOW",
+          "occurrenceFingerprint": "synthetic-occurrence-obs-a-shadow",
+          "occurrenceDisplayId": "A11Y-OCC-A-SHADOW",
+          "legacyFindingFingerprint": "synthetic-legacy-obs-a-shadow"
+        },
+        "availableInputs": {
+          "targetScope": {
+            "scopeType": "site-origin",
+            "scopeId": "https://site-a.example.invalid"
+          },
+          "nativeRuleNamespace": "axe",
+          "nativeRuleId": "button-name",
+          "locatorType": "css",
+          "locatorValue": ">>> button",
+          "stateKey": null,
+          "occurrenceLocationKey": "https://site-a.example.invalid/shadow",
+          "testProfile": null
+        },
+        "missingInputs": [
+          "fingerprint.inputs.locator.normalization_profile",
+          "fingerprint.inputs.canonicalized_payload"
+        ],
+        "reconstructed": false,
+        "note": "Observed fingerprint IDs are copied verbatim. These current fields are clues, not a reconstruction of a redacted historical digest; no digest is recomputed."
+      }
+    },
+    {
+      "observationId": "obs-b-shared-govuk-button",
+      "technologyObservationRef": "technology-observation:3040ae52a05095623fcbd9e8318dfe003b47536ff7ec1f136c54403fd2ebbe05",
+      "url": "https://site-b.example.invalid/home",
+      "engine": {
+        "name": "axe",
+        "version": "4.14.1",
+        "nativeRuleId": "button-name",
+        "nativeRuleNamespace": "axe",
+        "originalRuleId": "button-name"
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "rawEvidenceRef": "report.json#/results/3/axe/failures/0",
+      "context": {
+        "browser": "chromium",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "light",
+        "contextKey": "chromium|1280x800|light",
+        "interactionState": null
+      },
+      "stateKey": "[\"https://site-b.example.invalid/home\",\"9a0e1a39e098fdf939a00ec90f4e82dd8355142aafa3cc3c40e7d86e8eab6383\",\"chromium|1280x800|light\",null]",
+      "targetContext": {
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "resolvedTargetId": "dom:v1:9a0e1a39e098fdf939a00ec90f4e82dd8355142aafa3cc3c40e7d86e8eab6383:/html[1]/body[1]/button[1]",
+        "documentHash": "9a0e1a39e098fdf939a00ec90f4e82dd8355142aafa3cc3c40e7d86e8eab6383",
+        "documentSnapshotAvailable": true,
+        "framePath": null,
+        "scope": "document",
+        "locatorType": "css",
+        "specificLocator": false,
+        "semanticRegion": {
+          "value": "button",
+          "basis": "selector-token",
+          "confidence": "low",
+          "ownershipEstablished": false,
+          "uncertainty": [
+            "The semantic region is a selector-derived candidate, not a claim that a component owns this finding."
+          ]
+        },
+        "domContext": {
+          "evidenceRef": "evidence:df56a40f9df7ed733f1c9a5a",
+          "elementTag": "button"
+        },
+        "evidenceRefs": [
+          "evidence:df56a40f9df7ed733f1c9a5a",
+          "evidence:d21d5345bc6f9138ec85eea5",
+          "evidence:c4218cb0468c7e87a3c4ccdc",
+          "evidence:e338cb02985651d24d9c24e5",
+          "evidence:616b1977ad459946a59aa5e8"
+        ],
+        "contextLimitations": []
+      },
+      "componentCandidateIds": [
+        "source:component:react:react-root-attribute",
+        "source:component:vue:vue-scoped-component",
+        "source:component:govuk-frontend:govuk-component-class"
+      ],
+      "sourceHypothesisIds": [
+        "source-hypothesis:2339f7c829abe896b2cec520a0071a7b3d4ad3c5326a45a74cf56344459e5f86",
+        "source-hypothesis:c10781f221af0c6148b4e3fd86fe36665468b7d104198f9aa3abac007d47826a",
+        "source-hypothesis:34bcef89e0944c3f88ad49d645a8708e36e23806e1b93674f244614d1cb65964",
+        "source-hypothesis:49f3e9f493b8337b6317cf80729466057eeac767f05f950b0a65161ba0f119e4",
+        "source-hypothesis:9c8ade7a2cf1a1015024f0edcdcb5f1ae6c771d49d311784a59a5beb16dc2d0e",
+        "source-hypothesis:447391540c8e3425ba0157845bc75b3bc1adb019bfdfbfdb2640f60f98e99d28",
+        "source-hypothesis:68705ff84bcc5f90f7f6d177de6d08cb62a92ccdc35dd6b1d3ca258dc26ad6f4"
+      ],
+      "fingerprintContext": {
+        "profiles": [
+          "a11y/pattern/v1",
+          "a11y/occurrence/v1"
+        ],
+        "observed": {
+          "patternFingerprint": "synthetic-pattern-obs-b-shared-govuk-button",
+          "patternDisplayId": "A11Y-PAT-K-BUTTON",
+          "occurrenceFingerprint": "synthetic-occurrence-obs-b-shared-govuk-button",
+          "occurrenceDisplayId": "A11Y-OCC-K-BUTTON",
+          "legacyFindingFingerprint": "synthetic-legacy-obs-b-shared-govuk-button"
+        },
+        "availableInputs": {
+          "targetScope": {
+            "scopeType": "site-origin",
+            "scopeId": "https://site-b.example.invalid"
+          },
+          "nativeRuleNamespace": "axe",
+          "nativeRuleId": "button-name",
+          "locatorType": "css",
+          "locatorValue": "button.govuk-button",
+          "stateKey": null,
+          "occurrenceLocationKey": "https://site-b.example.invalid/home",
+          "testProfile": null
+        },
+        "missingInputs": [
+          "fingerprint.inputs.locator.normalization_profile",
+          "fingerprint.inputs.canonicalized_payload"
+        ],
+        "reconstructed": false,
+        "note": "Observed fingerprint IDs are copied verbatim. These current fields are clues, not a reconstruction of a redacted historical digest; no digest is recomputed."
+      }
+    },
+    {
+      "observationId": "obs-c-wordpress-block",
+      "technologyObservationRef": "technology-observation:67438e029c20291554e6f12a83377d06f96d8c3269a318b38312c8ea0b3f3d50",
+      "url": "https://site-c.example.invalid/post",
+      "engine": {
+        "name": "axe",
+        "version": "4.14.1",
+        "nativeRuleId": "button-name",
+        "nativeRuleNamespace": "axe",
+        "originalRuleId": "button-name"
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "rawEvidenceRef": "report.json#/results/4/axe/failures/0",
+      "context": {
+        "browser": "chromium",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "light",
+        "contextKey": "chromium|1280x800|light",
+        "interactionState": null
+      },
+      "stateKey": "[\"https://site-c.example.invalid/post\",\"8afced07490c6f2209c5a12ad574cc384161b75fa57d97275ce853b378cb306e\",\"chromium|1280x800|light\",null]",
+      "targetContext": {
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "resolvedTargetId": "dom:v1:8afced07490c6f2209c5a12ad574cc384161b75fa57d97275ce853b378cb306e:/html[1]/body[1]/button[1]",
+        "documentHash": "8afced07490c6f2209c5a12ad574cc384161b75fa57d97275ce853b378cb306e",
+        "documentSnapshotAvailable": true,
+        "framePath": null,
+        "scope": "document",
+        "locatorType": "css",
+        "specificLocator": false,
+        "semanticRegion": {
+          "value": "button",
+          "basis": "selector-token",
+          "confidence": "low",
+          "ownershipEstablished": false,
+          "uncertainty": [
+            "The semantic region is a selector-derived candidate, not a claim that a component owns this finding."
+          ]
+        },
+        "domContext": {
+          "evidenceRef": "evidence:76baed4f9fc5b5d2b0cd0578",
+          "elementTag": "button"
+        },
+        "evidenceRefs": [
+          "evidence:76baed4f9fc5b5d2b0cd0578",
+          "evidence:ab4304c0f9efee67b6a6640a",
+          "evidence:9cf02502d741ddb691c5b189"
+        ],
+        "contextLimitations": []
+      },
+      "componentCandidateIds": [
+        "source:component:wordpress:wordpress-block-class"
+      ],
+      "sourceHypothesisIds": [
+        "source-hypothesis:150a3fa22094f52872d65cc9dfe6c0ed6cdaed6529f63329a912c5db80e1f628",
+        "source-hypothesis:d779068a4f9ac3a69601a0d7b24ee904ea567374513cf04227434126946d9ac6",
+        "source-hypothesis:17d1b73336a13ede343f792de20c831657a3ae27c972ede3d706e4f91827c7ba"
+      ],
+      "fingerprintContext": {
+        "profiles": [
+          "a11y/pattern/v1",
+          "a11y/occurrence/v1"
+        ],
+        "observed": {
+          "patternFingerprint": "synthetic-pattern-obs-c-wordpress-block",
+          "patternDisplayId": "A11Y-PAT-SS-BLOCK",
+          "occurrenceFingerprint": "synthetic-occurrence-obs-c-wordpress-block",
+          "occurrenceDisplayId": "A11Y-OCC-SS-BLOCK",
+          "legacyFindingFingerprint": "synthetic-legacy-obs-c-wordpress-block"
+        },
+        "availableInputs": {
+          "targetScope": {
+            "scopeType": "site-origin",
+            "scopeId": "https://site-c.example.invalid"
+          },
+          "nativeRuleNamespace": "axe",
+          "nativeRuleId": "button-name",
+          "locatorType": "css",
+          "locatorValue": "button.wp-block-button__link",
+          "stateKey": null,
+          "occurrenceLocationKey": "https://site-c.example.invalid/post",
+          "testProfile": null
+        },
+        "missingInputs": [
+          "fingerprint.inputs.locator.normalization_profile",
+          "fingerprint.inputs.canonicalized_payload"
+        ],
+        "reconstructed": false,
+        "note": "Observed fingerprint IDs are copied verbatim. These current fields are clues, not a reconstruction of a redacted historical digest; no digest is recomputed."
+      }
+    },
+    {
+      "observationId": "obs-d-lookalike",
+      "technologyObservationRef": "technology-observation:1f44f311f44d62df8a899571a8eb0c0f3c3d7ec0ad0d5aaf2b104008baa12fea",
+      "url": "https://site-d.example.invalid/lookalike",
+      "engine": {
+        "name": "axe",
+        "version": "4.14.1",
+        "nativeRuleId": "button-name",
+        "nativeRuleNamespace": "axe",
+        "originalRuleId": "button-name"
+      },
+      "outcome": "failed",
+      "nativeOutcome": "failed",
+      "rawEvidenceRef": "report.json#/results/5/axe/failures/0",
+      "context": {
+        "browser": "chromium",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "colorScheme": "light",
+        "contextKey": "chromium|1280x800|light",
+        "interactionState": null
+      },
+      "stateKey": "[\"https://site-d.example.invalid/lookalike\",\"5a2b7532224f1e8210919ce84c0fdab632030c08377ef54bf40405df24717144\",\"chromium|1280x800|light\",null]",
+      "targetContext": {
+        "resolution": "resolved",
+        "resolutionMethod": "css",
+        "resolvedTargetId": "dom:v1:5a2b7532224f1e8210919ce84c0fdab632030c08377ef54bf40405df24717144:/html[1]/body[1]/button[1]",
+        "documentHash": "5a2b7532224f1e8210919ce84c0fdab632030c08377ef54bf40405df24717144",
+        "documentSnapshotAvailable": true,
+        "framePath": null,
+        "scope": "document",
+        "locatorType": "css",
+        "specificLocator": false,
+        "semanticRegion": {
+          "value": "button",
+          "basis": "selector-token",
+          "confidence": "low",
+          "ownershipEstablished": false,
+          "uncertainty": [
+            "The semantic region is a selector-derived candidate, not a claim that a component owns this finding."
+          ]
+        },
+        "domContext": {
+          "evidenceRef": "evidence:5a2c9faa0909e657338454e6",
+          "elementTag": "button"
+        },
+        "evidenceRefs": [
+          "evidence:5a2c9faa0909e657338454e6",
+          "evidence:8feecf108a0b7a5bdcdb5326"
+        ],
+        "contextLimitations": []
+      },
+      "componentCandidateIds": [],
+      "sourceHypothesisIds": [
+        "source-hypothesis:488e83c57ba702c7a35b25199aff28bdde1a05d45672adf7207cd107f16cdf97"
+      ],
+      "fingerprintContext": {
+        "profiles": [
+          "a11y/pattern/v1",
+          "a11y/occurrence/v1"
+        ],
+        "observed": {
+          "patternFingerprint": "synthetic-pattern-obs-d-lookalike",
+          "patternDisplayId": "A11Y-PAT-OOKALIKE",
+          "occurrenceFingerprint": "synthetic-occurrence-obs-d-lookalike",
+          "occurrenceDisplayId": "A11Y-OCC-OOKALIKE",
+          "legacyFindingFingerprint": "synthetic-legacy-obs-d-lookalike"
+        },
+        "availableInputs": {
+          "targetScope": {
+            "scopeType": "site-origin",
+            "scopeId": "https://site-d.example.invalid"
+          },
+          "nativeRuleNamespace": "axe",
+          "nativeRuleId": "button-name",
+          "locatorType": "css",
+          "locatorValue": "button.govuk-lookalike-button",
+          "stateKey": null,
+          "occurrenceLocationKey": "https://site-d.example.invalid/lookalike",
+          "testProfile": null
+        },
+        "missingInputs": [
+          "fingerprint.inputs.locator.normalization_profile",
+          "fingerprint.inputs.canonicalized_payload"
+        ],
+        "reconstructed": false,
+        "note": "Observed fingerprint IDs are copied verbatim. These current fields are clues, not a reconstruction of a redacted historical digest; no digest is recomputed."
+      }
+    }
+  ],
+  "componentCandidates": [
+    {
+      "componentCandidateId": "source:component:drupal:drupal-data-attribute",
+      "label": "Drupal local component candidate (drupal-data-attribute)",
+      "technologyId": "drupal",
+      "localSignalId": "drupal-data-attribute",
+      "kind": "local-component",
+      "confidence": "low",
+      "ownershipEstablished": false,
+      "observationIds": [
+        "obs-a-govuk-button-one",
+        "obs-a-govuk-button-repeat"
+      ],
+      "evidenceRefs": [
+        "evidence:0938d3d7137716eb9feb215f",
+        "evidence:b75a925f28b42de10fca6da1",
+        "evidence:d90298139c136e68abd397f8",
+        "evidence:7c8becc500904b3deb537164",
+        "evidence:7d7975b9af6f85d22fd1ff12",
+        "evidence:3371cce8e5540c6b43f7a27d"
+      ],
+      "limitations": [
+        "Multiple local and page-level signals are candidates only; component ownership is not established.",
+        "A different component, theme override or local content could produce the same markup."
+      ]
+    },
+    {
+      "componentCandidateId": "source:component:govuk-frontend:govuk-component-class",
+      "label": "GOV.UK Frontend local component candidate (govuk-component-class)",
+      "technologyId": "govuk-frontend",
+      "localSignalId": "govuk-component-class",
+      "kind": "local-component",
+      "confidence": "low",
+      "ownershipEstablished": false,
+      "observationIds": [
+        "obs-a-govuk-button-one",
+        "obs-a-govuk-button-repeat",
+        "obs-b-shared-govuk-button"
+      ],
+      "evidenceRefs": [
+        "evidence:0510d584e687e7ea4a021365",
+        "evidence:b75a925f28b42de10fca6da1",
+        "evidence:d90298139c136e68abd397f8",
+        "evidence:3d780b3bf1ae4efd79a015ed",
+        "evidence:e922e2b960756bb00387446f",
+        "evidence:616b1977ad459946a59aa5e8",
+        "evidence:df56a40f9df7ed733f1c9a5a",
+        "evidence:d21d5345bc6f9138ec85eea5",
+        "evidence:37e9b0eeecb5908e1ca34635",
+        "evidence:d347dde5f03f67ee96833714"
+      ],
+      "limitations": [
+        "Multiple local and page-level signals are candidates only; component ownership is not established.",
+        "A different component, theme override or local content could produce the same markup."
+      ]
+    },
+    {
+      "componentCandidateId": "source:component:react:react-root-attribute",
+      "label": "React local component candidate (react-root-attribute)",
+      "technologyId": "react",
+      "localSignalId": "react-root-attribute",
+      "kind": "local-component",
+      "confidence": "low",
+      "ownershipEstablished": false,
+      "observationIds": [
+        "obs-b-shared-govuk-button"
+      ],
+      "evidenceRefs": [
+        "evidence:c4218cb0468c7e87a3c4ccdc",
+        "evidence:df56a40f9df7ed733f1c9a5a",
+        "evidence:d21d5345bc6f9138ec85eea5",
+        "evidence:473b3e6b8b3bdfc69d05e0d1"
+      ],
+      "limitations": [
+        "Multiple local and page-level signals are candidates only; component ownership is not established.",
+        "A different component, theme override or local content could produce the same markup."
+      ]
+    },
+    {
+      "componentCandidateId": "source:component:vue:vue-scoped-component",
+      "label": "Vue local component candidate (vue-scoped-component)",
+      "technologyId": "vue",
+      "localSignalId": "vue-scoped-component",
+      "kind": "local-component",
+      "confidence": "low",
+      "ownershipEstablished": false,
+      "observationIds": [
+        "obs-b-shared-govuk-button"
+      ],
+      "evidenceRefs": [
+        "evidence:e338cb02985651d24d9c24e5",
+        "evidence:df56a40f9df7ed733f1c9a5a",
+        "evidence:d21d5345bc6f9138ec85eea5",
+        "evidence:ea31141eb395be72aec6c1f4"
+      ],
+      "limitations": [
+        "Multiple local and page-level signals are candidates only; component ownership is not established.",
+        "A different component, theme override or local content could produce the same markup."
+      ]
+    },
+    {
+      "componentCandidateId": "source:component:wordpress:wordpress-block-class",
+      "label": "WordPress local component candidate (wordpress-block-class)",
+      "technologyId": "wordpress",
+      "localSignalId": "wordpress-block-class",
+      "kind": "local-component",
+      "confidence": "low",
+      "ownershipEstablished": false,
+      "observationIds": [
+        "obs-c-wordpress-block"
+      ],
+      "evidenceRefs": [
+        "evidence:9cf02502d741ddb691c5b189",
+        "evidence:76baed4f9fc5b5d2b0cd0578",
+        "evidence:ab4304c0f9efee67b6a6640a",
+        "evidence:1ee7d9c853daf5b84e92aaab"
+      ],
+      "limitations": [
+        "Multiple local and page-level signals are candidates only; component ownership is not established.",
+        "A different component, theme override or local content could produce the same markup."
+      ]
+    }
+  ],
+  "sourceCandidates": [
+    {
+      "sourceCandidateId": "source:technology:drupal",
+      "kind": "page-technology",
+      "label": "Drupal",
+      "technologyId": "drupal",
+      "technologyKind": "cms",
+      "scope": "page",
+      "ownershipEstablished": false,
+      "source": {
+        "project": "Drupal",
+        "package": null,
+        "sourceLink": "https://www.drupal.org/",
+        "versionRange": null
+      },
+      "limitations": [
+        "Page-level exposure does not establish that this technology owns or causes a finding."
+      ]
+    },
+    {
+      "sourceCandidateId": "source:technology:govuk-frontend",
+      "kind": "page-technology",
+      "label": "GOV.UK Frontend",
+      "technologyId": "govuk-frontend",
+      "technologyKind": "design-system",
+      "scope": "page",
+      "ownershipEstablished": false,
+      "source": {
+        "project": "GOV.UK Frontend",
+        "package": null,
+        "sourceLink": "https://frontend.design-system.service.gov.uk/",
+        "versionRange": null
+      },
+      "limitations": [
+        "Page-level exposure does not establish that this technology owns or causes a finding."
+      ]
+    },
+    {
+      "sourceCandidateId": "source:component:drupal:drupal-data-attribute",
+      "kind": "local-component",
+      "label": "Drupal local component candidate (drupal-data-attribute)",
+      "technologyId": "drupal",
+      "localSignalId": "drupal-data-attribute",
+      "componentCandidateId": "source:component:drupal:drupal-data-attribute",
+      "confidence": "low",
+      "scope": "node",
+      "ownershipEstablished": false,
+      "source": {
+        "project": "Drupal",
+        "package": null,
+        "sourceLink": "https://www.drupal.org/",
+        "versionRange": null
+      },
+      "limitations": [
+        "Multiple local and page-level signals are candidates only; component ownership is not established.",
+        "A different component, theme override or local content could produce the same markup."
+      ]
+    },
+    {
+      "sourceCandidateId": "source:component:govuk-frontend:govuk-component-class",
+      "kind": "local-component",
+      "label": "GOV.UK Frontend local component candidate (govuk-component-class)",
+      "technologyId": "govuk-frontend",
+      "localSignalId": "govuk-component-class",
+      "componentCandidateId": "source:component:govuk-frontend:govuk-component-class",
+      "confidence": "low",
+      "scope": "node",
+      "ownershipEstablished": false,
+      "source": {
+        "project": "GOV.UK Frontend",
+        "package": null,
+        "sourceLink": "https://frontend.design-system.service.gov.uk/",
+        "versionRange": null
+      },
+      "limitations": [
+        "Multiple local and page-level signals are candidates only; component ownership is not established.",
+        "A different component, theme override or local content could produce the same markup."
+      ]
+    },
+    {
+      "sourceCandidateId": "source:local-content:58c0d64f93a90b174de5031ca647df9dad677e4566515e3a4182d637ebe601dd",
+      "kind": "local-content",
+      "label": "Local page content, theme override or configuration (unproven alternative)",
+      "technologyId": null,
+      "scope": "page",
+      "ownershipEstablished": false,
+      "source": {
+        "project": null,
+        "package": null,
+        "sourceLink": null,
+        "versionRange": null
+      },
+      "limitations": [
+        "This is an alternative hypothesis for local content, a theme override or configuration; it is not a confirmed source."
+      ]
+    },
+    {
+      "sourceCandidateId": "source:local-content:f21aa893af18bb06de9a6ec779213d4eba6c73618bc6f852a8433c2af352dacc",
+      "kind": "local-content",
+      "label": "Local page content, theme override or configuration (unproven alternative)",
+      "technologyId": null,
+      "scope": "page",
+      "ownershipEstablished": false,
+      "source": {
+        "project": null,
+        "package": null,
+        "sourceLink": null,
+        "versionRange": null
+      },
+      "limitations": [
+        "This is an alternative hypothesis for local content, a theme override or configuration; it is not a confirmed source."
+      ]
+    },
+    {
+      "sourceCandidateId": "source:local-content:d7ece7666caa74e5558af5f2dfa9a1778c39c4f86acf7983e187c5ebd2fbc755",
+      "kind": "local-content",
+      "label": "Local page content, theme override or configuration (unproven alternative)",
+      "technologyId": null,
+      "scope": "page",
+      "ownershipEstablished": false,
+      "source": {
+        "project": null,
+        "package": null,
+        "sourceLink": null,
+        "versionRange": null
+      },
+      "limitations": [
+        "This is an alternative hypothesis for local content, a theme override or configuration; it is not a confirmed source."
+      ]
+    },
+    {
+      "sourceCandidateId": "source:technology:react",
+      "kind": "page-technology",
+      "label": "React",
+      "technologyId": "react",
+      "technologyKind": "ui-framework",
+      "scope": "page",
+      "ownershipEstablished": false,
+      "source": {
+        "project": "React",
+        "package": null,
+        "sourceLink": "https://react.dev/",
+        "versionRange": null
+      },
+      "limitations": [
+        "Page-level exposure does not establish that this technology owns or causes a finding."
+      ]
+    },
+    {
+      "sourceCandidateId": "source:technology:vue",
+      "kind": "page-technology",
+      "label": "Vue",
+      "technologyId": "vue",
+      "technologyKind": "ui-framework",
+      "scope": "page",
+      "ownershipEstablished": false,
+      "source": {
+        "project": "Vue",
+        "package": null,
+        "sourceLink": "https://vuejs.org/",
+        "versionRange": null
+      },
+      "limitations": [
+        "Page-level exposure does not establish that this technology owns or causes a finding."
+      ]
+    },
+    {
+      "sourceCandidateId": "source:component:react:react-root-attribute",
+      "kind": "local-component",
+      "label": "React local component candidate (react-root-attribute)",
+      "technologyId": "react",
+      "localSignalId": "react-root-attribute",
+      "componentCandidateId": "source:component:react:react-root-attribute",
+      "confidence": "low",
+      "scope": "node",
+      "ownershipEstablished": false,
+      "source": {
+        "project": "React",
+        "package": null,
+        "sourceLink": "https://react.dev/",
+        "versionRange": null
+      },
+      "limitations": [
+        "Multiple local and page-level signals are candidates only; component ownership is not established.",
+        "A different component, theme override or local content could produce the same markup."
+      ]
+    },
+    {
+      "sourceCandidateId": "source:component:vue:vue-scoped-component",
+      "kind": "local-component",
+      "label": "Vue local component candidate (vue-scoped-component)",
+      "technologyId": "vue",
+      "localSignalId": "vue-scoped-component",
+      "componentCandidateId": "source:component:vue:vue-scoped-component",
+      "confidence": "low",
+      "scope": "node",
+      "ownershipEstablished": false,
+      "source": {
+        "project": "Vue",
+        "package": null,
+        "sourceLink": "https://vuejs.org/",
+        "versionRange": null
+      },
+      "limitations": [
+        "Multiple local and page-level signals are candidates only; component ownership is not established.",
+        "A different component, theme override or local content could produce the same markup."
+      ]
+    },
+    {
+      "sourceCandidateId": "source:local-content:07bb8924ee2c721f4de00dd9cd72caaed1cfac0dee1a59485e4d87fc6c3db1af",
+      "kind": "local-content",
+      "label": "Local page content, theme override or configuration (unproven alternative)",
+      "technologyId": null,
+      "scope": "page",
+      "ownershipEstablished": false,
+      "source": {
+        "project": null,
+        "package": null,
+        "sourceLink": null,
+        "versionRange": null
+      },
+      "limitations": [
+        "This is an alternative hypothesis for local content, a theme override or configuration; it is not a confirmed source."
+      ]
+    },
+    {
+      "sourceCandidateId": "source:technology:wordpress",
+      "kind": "page-technology",
+      "label": "WordPress",
+      "technologyId": "wordpress",
+      "technologyKind": "cms",
+      "scope": "page",
+      "ownershipEstablished": false,
+      "source": {
+        "project": "WordPress",
+        "package": null,
+        "sourceLink": "https://wordpress.org/",
+        "versionRange": null
+      },
+      "limitations": [
+        "Page-level exposure does not establish that this technology owns or causes a finding."
+      ]
+    },
+    {
+      "sourceCandidateId": "source:component:wordpress:wordpress-block-class",
+      "kind": "local-component",
+      "label": "WordPress local component candidate (wordpress-block-class)",
+      "technologyId": "wordpress",
+      "localSignalId": "wordpress-block-class",
+      "componentCandidateId": "source:component:wordpress:wordpress-block-class",
+      "confidence": "low",
+      "scope": "node",
+      "ownershipEstablished": false,
+      "source": {
+        "project": "WordPress",
+        "package": null,
+        "sourceLink": "https://wordpress.org/",
+        "versionRange": null
+      },
+      "limitations": [
+        "Multiple local and page-level signals are candidates only; component ownership is not established.",
+        "A different component, theme override or local content could produce the same markup."
+      ]
+    },
+    {
+      "sourceCandidateId": "source:local-content:bf3a3a82c42e442babe62c9f8081e39d586859b5a2456ae5bbcaaa686a722177",
+      "kind": "local-content",
+      "label": "Local page content, theme override or configuration (unproven alternative)",
+      "technologyId": null,
+      "scope": "page",
+      "ownershipEstablished": false,
+      "source": {
+        "project": null,
+        "package": null,
+        "sourceLink": null,
+        "versionRange": null
+      },
+      "limitations": [
+        "This is an alternative hypothesis for local content, a theme override or configuration; it is not a confirmed source."
+      ]
+    },
+    {
+      "sourceCandidateId": "source:local-content:98ab74882d498c0b91294a41ddf9895124833192716448ec7782fd508eebd651",
+      "kind": "local-content",
+      "label": "Local page content, theme override or configuration (unproven alternative)",
+      "technologyId": null,
+      "scope": "page",
+      "ownershipEstablished": false,
+      "source": {
+        "project": null,
+        "package": null,
+        "sourceLink": null,
+        "versionRange": null
+      },
+      "limitations": [
+        "This is an alternative hypothesis for local content, a theme override or configuration; it is not a confirmed source."
+      ]
+    }
+  ],
+  "sourceHypotheses": [
+    {
+      "hypothesisId": "source-hypothesis:4000e77e677b6508c078840e5648d34c0163f4128a74308f9bfc260098b9ed82",
+      "observationId": "obs-a-govuk-button-one",
+      "sourceCandidateId": "source:technology:drupal",
+      "relationshipStatus": "associated",
+      "confidence": "high",
+      "reasons": [
+        "Drupal was detected at page level from 3 matched signal(s).",
+        "This is a page-stack association only; it is not component ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:7c8becc500904b3deb537164",
+        "evidence:7d7975b9af6f85d22fd1ff12",
+        "evidence:3371cce8e5540c6b43f7a27d",
+        "evidence:b75a925f28b42de10fca6da1"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Ownership was not verified."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:050c76cd5f0bbcdd726d77c4ea418530d5f1bfd6b13945acf0ee3303bac7c3c3",
+      "observationId": "obs-a-govuk-button-one",
+      "sourceCandidateId": "source:technology:govuk-frontend",
+      "relationshipStatus": "associated",
+      "confidence": "medium",
+      "reasons": [
+        "GOV.UK Frontend was detected at page level from 2 matched signal(s).",
+        "This is a page-stack association only; it is not component ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:3d780b3bf1ae4efd79a015ed",
+        "evidence:e922e2b960756bb00387446f",
+        "evidence:b75a925f28b42de10fca6da1"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Ownership was not verified."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:6565c66a156f1c980fd21b1b05b494036c08fd5bb7bcd8040cc7a4087ab434dc",
+      "observationId": "obs-a-govuk-button-one",
+      "sourceCandidateId": "source:component:drupal:drupal-data-attribute",
+      "relationshipStatus": "candidate-component",
+      "confidence": "low",
+      "reasons": [
+        "The target resolved to one element in the same document snapshot.",
+        "Drupal was detected at page level and a local DOM marker matched on the target or an ancestor.",
+        "This is a candidate component association, not verified ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:0938d3d7137716eb9feb215f",
+        "evidence:b75a925f28b42de10fca6da1",
+        "evidence:d90298139c136e68abd397f8",
+        "evidence:7c8becc500904b3deb537164",
+        "evidence:7d7975b9af6f85d22fd1ff12",
+        "evidence:3371cce8e5540c6b43f7a27d"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Matching markup and a CSS prefix alone are not treated as ownership verification."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:f57485a7404a8cfabc579712dd1817afe7dc3fa2cfe98eb4ab90a81f334886c2",
+      "observationId": "obs-a-govuk-button-one",
+      "sourceCandidateId": "source:component:govuk-frontend:govuk-component-class",
+      "relationshipStatus": "candidate-component",
+      "confidence": "low",
+      "reasons": [
+        "The target resolved to one element in the same document snapshot.",
+        "GOV.UK Frontend was detected at page level and a local DOM marker matched on the target or an ancestor.",
+        "This is a candidate component association, not verified ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:0510d584e687e7ea4a021365",
+        "evidence:b75a925f28b42de10fca6da1",
+        "evidence:d90298139c136e68abd397f8",
+        "evidence:3d780b3bf1ae4efd79a015ed",
+        "evidence:e922e2b960756bb00387446f"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Matching markup and a CSS prefix alone are not treated as ownership verification."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:e2f9b56e858002586f3b568e633c5f0d8f698c2c03256179f2c6ab4743a83fb1",
+      "observationId": "obs-a-govuk-button-one",
+      "sourceCandidateId": "source:local-content:58c0d64f93a90b174de5031ca647df9dad677e4566515e3a4182d637ebe601dd",
+      "relationshipStatus": "unknown",
+      "confidence": "unknown",
+      "reasons": [
+        "Local content, a theme override, configuration or another upstream source cannot be excluded from this evidence."
+      ],
+      "evidenceRefs": [
+        "evidence:b75a925f28b42de10fca6da1",
+        "evidence:d90298139c136e68abd397f8",
+        "evidence:0938d3d7137716eb9feb215f",
+        "evidence:0510d584e687e7ea4a021365"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "No local or upstream source ownership is established."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:14f3b991c0e9c61c57f06778ecf174238cdfff68f290ca88afd9494cd8d4156d",
+      "observationId": "obs-a-govuk-button-repeat",
+      "sourceCandidateId": "source:technology:drupal",
+      "relationshipStatus": "associated",
+      "confidence": "high",
+      "reasons": [
+        "Drupal was detected at page level from 3 matched signal(s).",
+        "This is a page-stack association only; it is not component ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:7c8becc500904b3deb537164",
+        "evidence:7d7975b9af6f85d22fd1ff12",
+        "evidence:3371cce8e5540c6b43f7a27d",
+        "evidence:b75a925f28b42de10fca6da1"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Ownership was not verified."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:c6a0d995c3e3246864a0b5defca27ce1d6ee73bff53f8478c4db23132c9338a6",
+      "observationId": "obs-a-govuk-button-repeat",
+      "sourceCandidateId": "source:technology:govuk-frontend",
+      "relationshipStatus": "associated",
+      "confidence": "medium",
+      "reasons": [
+        "GOV.UK Frontend was detected at page level from 2 matched signal(s).",
+        "This is a page-stack association only; it is not component ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:3d780b3bf1ae4efd79a015ed",
+        "evidence:e922e2b960756bb00387446f",
+        "evidence:b75a925f28b42de10fca6da1"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Ownership was not verified."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:59e302a09d29811719b8cb299685d8aea1441eb96cbadbbcf5d5991abfed7c00",
+      "observationId": "obs-a-govuk-button-repeat",
+      "sourceCandidateId": "source:component:drupal:drupal-data-attribute",
+      "relationshipStatus": "candidate-component",
+      "confidence": "low",
+      "reasons": [
+        "The target resolved to one element in the same document snapshot.",
+        "Drupal was detected at page level and a local DOM marker matched on the target or an ancestor.",
+        "This is a candidate component association, not verified ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:0938d3d7137716eb9feb215f",
+        "evidence:b75a925f28b42de10fca6da1",
+        "evidence:d90298139c136e68abd397f8",
+        "evidence:7c8becc500904b3deb537164",
+        "evidence:7d7975b9af6f85d22fd1ff12",
+        "evidence:3371cce8e5540c6b43f7a27d"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Matching markup and a CSS prefix alone are not treated as ownership verification."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:8d8340fbcd2f980aafd7461d204cb99a73fe1da5a1f49c09158ee5713a307d34",
+      "observationId": "obs-a-govuk-button-repeat",
+      "sourceCandidateId": "source:component:govuk-frontend:govuk-component-class",
+      "relationshipStatus": "candidate-component",
+      "confidence": "low",
+      "reasons": [
+        "The target resolved to one element in the same document snapshot.",
+        "GOV.UK Frontend was detected at page level and a local DOM marker matched on the target or an ancestor.",
+        "This is a candidate component association, not verified ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:0510d584e687e7ea4a021365",
+        "evidence:b75a925f28b42de10fca6da1",
+        "evidence:d90298139c136e68abd397f8",
+        "evidence:3d780b3bf1ae4efd79a015ed",
+        "evidence:e922e2b960756bb00387446f"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Matching markup and a CSS prefix alone are not treated as ownership verification."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:435cd54834d1192a3a358727cdc045b790eaf99e45d28ffed1898ec749add765",
+      "observationId": "obs-a-govuk-button-repeat",
+      "sourceCandidateId": "source:local-content:58c0d64f93a90b174de5031ca647df9dad677e4566515e3a4182d637ebe601dd",
+      "relationshipStatus": "unknown",
+      "confidence": "unknown",
+      "reasons": [
+        "Local content, a theme override, configuration or another upstream source cannot be excluded from this evidence."
+      ],
+      "evidenceRefs": [
+        "evidence:b75a925f28b42de10fca6da1",
+        "evidence:d90298139c136e68abd397f8",
+        "evidence:0938d3d7137716eb9feb215f",
+        "evidence:0510d584e687e7ea4a021365"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "No local or upstream source ownership is established."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:0ab7141db3492267758c0014e0b76ba30581939dc0b54614276ec9085539ba8a",
+      "observationId": "obs-a-plain-content-axe",
+      "sourceCandidateId": "source:technology:drupal",
+      "relationshipStatus": "associated",
+      "confidence": "high",
+      "reasons": [
+        "Drupal was detected at page level from 3 matched signal(s).",
+        "This is a page-stack association only; it is not component ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:7c8becc500904b3deb537164",
+        "evidence:7d7975b9af6f85d22fd1ff12",
+        "evidence:3371cce8e5540c6b43f7a27d",
+        "evidence:b9360df486e4f66e045f3166"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Ownership was not verified."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:b396bbb5629f46d6945c2c69d778c443884978ac49d2390ba7b38b0641e8e1ce",
+      "observationId": "obs-a-plain-content-axe",
+      "sourceCandidateId": "source:technology:govuk-frontend",
+      "relationshipStatus": "associated",
+      "confidence": "medium",
+      "reasons": [
+        "GOV.UK Frontend was detected at page level from 2 matched signal(s).",
+        "This is a page-stack association only; it is not component ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:3d780b3bf1ae4efd79a015ed",
+        "evidence:e922e2b960756bb00387446f",
+        "evidence:b9360df486e4f66e045f3166"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Ownership was not verified."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:6e14478c692162cb1a815e16353ecf72f357d23d13ec36461a6f88ab8d328228",
+      "observationId": "obs-a-plain-content-axe",
+      "sourceCandidateId": "source:local-content:58c0d64f93a90b174de5031ca647df9dad677e4566515e3a4182d637ebe601dd",
+      "relationshipStatus": "unknown",
+      "confidence": "unknown",
+      "reasons": [
+        "Local content, a theme override, configuration or another upstream source cannot be excluded from this evidence."
+      ],
+      "evidenceRefs": [
+        "evidence:b9360df486e4f66e045f3166"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "No local or upstream source ownership is established."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:c28aa1c8cd4e20c8763a3f545922fa8d326db6ce50b4c58564d11f7b5dfcea7e",
+      "observationId": "obs-a-plain-content-alfa",
+      "sourceCandidateId": "source:technology:drupal",
+      "relationshipStatus": "associated",
+      "confidence": "high",
+      "reasons": [
+        "Drupal was detected at page level from 3 matched signal(s).",
+        "This is a page-stack association only; it is not component ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:7c8becc500904b3deb537164",
+        "evidence:7d7975b9af6f85d22fd1ff12",
+        "evidence:3371cce8e5540c6b43f7a27d",
+        "evidence:b9360df486e4f66e045f3166"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Ownership was not verified."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:578285274beeb71be4ef53329b16270661d8d762290c530bdda7c262bede7a30",
+      "observationId": "obs-a-plain-content-alfa",
+      "sourceCandidateId": "source:technology:govuk-frontend",
+      "relationshipStatus": "associated",
+      "confidence": "medium",
+      "reasons": [
+        "GOV.UK Frontend was detected at page level from 2 matched signal(s).",
+        "This is a page-stack association only; it is not component ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:3d780b3bf1ae4efd79a015ed",
+        "evidence:e922e2b960756bb00387446f",
+        "evidence:b9360df486e4f66e045f3166"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Ownership was not verified."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:c45782e6980e84fc5f427ca0aa0b722b58210b98212acf1164eb7ff61c22f105",
+      "observationId": "obs-a-plain-content-alfa",
+      "sourceCandidateId": "source:local-content:58c0d64f93a90b174de5031ca647df9dad677e4566515e3a4182d637ebe601dd",
+      "relationshipStatus": "unknown",
+      "confidence": "unknown",
+      "reasons": [
+        "Local content, a theme override, configuration or another upstream source cannot be excluded from this evidence."
+      ],
+      "evidenceRefs": [
+        "evidence:b9360df486e4f66e045f3166"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "No local or upstream source ownership is established."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:85668a079a84e6cf81a1a788e3fe80435f7809aa4f090928dcd8853bd8622dcf",
+      "observationId": "obs-a-unresolved",
+      "sourceCandidateId": "source:technology:drupal",
+      "relationshipStatus": "associated",
+      "confidence": "high",
+      "reasons": [
+        "Drupal was detected at page level from 3 matched signal(s).",
+        "This is a page-stack association only; it is not component ownership or a causal claim.",
+        "The observation target did not resolve to one element; no local component candidate was inferred."
+      ],
+      "evidenceRefs": [
+        "evidence:7c8becc500904b3deb537164",
+        "evidence:7d7975b9af6f85d22fd1ff12",
+        "evidence:3371cce8e5540c6b43f7a27d"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Ownership was not verified."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:c63da66e211da46a5485c46e1b5d47a45ce0bca5929e26deece96db4ff8ffa00",
+      "observationId": "obs-a-unresolved",
+      "sourceCandidateId": "source:technology:govuk-frontend",
+      "relationshipStatus": "associated",
+      "confidence": "medium",
+      "reasons": [
+        "GOV.UK Frontend was detected at page level from 2 matched signal(s).",
+        "This is a page-stack association only; it is not component ownership or a causal claim.",
+        "The observation target did not resolve to one element; no local component candidate was inferred."
+      ],
+      "evidenceRefs": [
+        "evidence:3d780b3bf1ae4efd79a015ed",
+        "evidence:e922e2b960756bb00387446f"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Ownership was not verified."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:cb58bf8b707451600f16448b7c61d35f51fb8a153cade8941c98ca0e0b2cdcd0",
+      "observationId": "obs-a-unresolved",
+      "sourceCandidateId": "source:local-content:58c0d64f93a90b174de5031ca647df9dad677e4566515e3a4182d637ebe601dd",
+      "relationshipStatus": "unknown",
+      "confidence": "unknown",
+      "reasons": [
+        "Local content, a theme override, configuration or another upstream source cannot be excluded from this evidence."
+      ],
+      "evidenceRefs": [],
+      "reviewed": null,
+      "limitations": [
+        "No local or upstream source ownership is established."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:b590d8fa88377afeb81178a88440a0446ea0ef232ce1d74d23bbac10e3ab68c4",
+      "observationId": "obs-a-frame",
+      "sourceCandidateId": "source:local-content:f21aa893af18bb06de9a6ec779213d4eba6c73618bc6f852a8433c2af352dacc",
+      "relationshipStatus": "unknown",
+      "confidence": "unknown",
+      "reasons": [
+        "Local content, a theme override, configuration or another upstream source cannot be excluded from this evidence.",
+        "Top-level technology was not attributed because the target context is frame or shadow scoped."
+      ],
+      "evidenceRefs": [],
+      "reviewed": null,
+      "limitations": [
+        "No local or upstream source ownership is established."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:53f712df8f084b03470f97b6a3e7aa96eca4994560ba1ec556d4e37c069b47bf",
+      "observationId": "obs-a-shadow",
+      "sourceCandidateId": "source:local-content:d7ece7666caa74e5558af5f2dfa9a1778c39c4f86acf7983e187c5ebd2fbc755",
+      "relationshipStatus": "unknown",
+      "confidence": "unknown",
+      "reasons": [
+        "Local content, a theme override, configuration or another upstream source cannot be excluded from this evidence.",
+        "Top-level technology was not attributed because the target context is frame or shadow scoped."
+      ],
+      "evidenceRefs": [],
+      "reviewed": null,
+      "limitations": [
+        "No local or upstream source ownership is established."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:2339f7c829abe896b2cec520a0071a7b3d4ad3c5326a45a74cf56344459e5f86",
+      "observationId": "obs-b-shared-govuk-button",
+      "sourceCandidateId": "source:technology:react",
+      "relationshipStatus": "associated",
+      "confidence": "low",
+      "reasons": [
+        "React was detected at page level from 1 matched signal(s).",
+        "This is a page-stack association only; it is not component ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:473b3e6b8b3bdfc69d05e0d1",
+        "evidence:df56a40f9df7ed733f1c9a5a"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Ownership was not verified."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:c10781f221af0c6148b4e3fd86fe36665468b7d104198f9aa3abac007d47826a",
+      "observationId": "obs-b-shared-govuk-button",
+      "sourceCandidateId": "source:technology:vue",
+      "relationshipStatus": "associated",
+      "confidence": "low",
+      "reasons": [
+        "Vue was detected at page level from 1 matched signal(s).",
+        "This is a page-stack association only; it is not component ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:ea31141eb395be72aec6c1f4",
+        "evidence:df56a40f9df7ed733f1c9a5a"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Ownership was not verified."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:34bcef89e0944c3f88ad49d645a8708e36e23806e1b93674f244614d1cb65964",
+      "observationId": "obs-b-shared-govuk-button",
+      "sourceCandidateId": "source:technology:govuk-frontend",
+      "relationshipStatus": "associated",
+      "confidence": "medium",
+      "reasons": [
+        "GOV.UK Frontend was detected at page level from 2 matched signal(s).",
+        "This is a page-stack association only; it is not component ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:37e9b0eeecb5908e1ca34635",
+        "evidence:d347dde5f03f67ee96833714",
+        "evidence:df56a40f9df7ed733f1c9a5a"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Ownership was not verified."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:49f3e9f493b8337b6317cf80729466057eeac767f05f950b0a65161ba0f119e4",
+      "observationId": "obs-b-shared-govuk-button",
+      "sourceCandidateId": "source:component:react:react-root-attribute",
+      "relationshipStatus": "candidate-component",
+      "confidence": "low",
+      "reasons": [
+        "The target resolved to one element in the same document snapshot.",
+        "React was detected at page level and a local DOM marker matched on the target or an ancestor.",
+        "This is a candidate component association, not verified ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:c4218cb0468c7e87a3c4ccdc",
+        "evidence:df56a40f9df7ed733f1c9a5a",
+        "evidence:d21d5345bc6f9138ec85eea5",
+        "evidence:473b3e6b8b3bdfc69d05e0d1"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Matching markup and a CSS prefix alone are not treated as ownership verification."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:9c8ade7a2cf1a1015024f0edcdcb5f1ae6c771d49d311784a59a5beb16dc2d0e",
+      "observationId": "obs-b-shared-govuk-button",
+      "sourceCandidateId": "source:component:vue:vue-scoped-component",
+      "relationshipStatus": "candidate-component",
+      "confidence": "low",
+      "reasons": [
+        "The target resolved to one element in the same document snapshot.",
+        "Vue was detected at page level and a local DOM marker matched on the target or an ancestor.",
+        "This is a candidate component association, not verified ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:e338cb02985651d24d9c24e5",
+        "evidence:df56a40f9df7ed733f1c9a5a",
+        "evidence:d21d5345bc6f9138ec85eea5",
+        "evidence:ea31141eb395be72aec6c1f4"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Matching markup and a CSS prefix alone are not treated as ownership verification."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:447391540c8e3425ba0157845bc75b3bc1adb019bfdfbfdb2640f60f98e99d28",
+      "observationId": "obs-b-shared-govuk-button",
+      "sourceCandidateId": "source:component:govuk-frontend:govuk-component-class",
+      "relationshipStatus": "candidate-component",
+      "confidence": "low",
+      "reasons": [
+        "The target resolved to one element in the same document snapshot.",
+        "GOV.UK Frontend was detected at page level and a local DOM marker matched on the target or an ancestor.",
+        "This is a candidate component association, not verified ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:616b1977ad459946a59aa5e8",
+        "evidence:df56a40f9df7ed733f1c9a5a",
+        "evidence:d21d5345bc6f9138ec85eea5",
+        "evidence:37e9b0eeecb5908e1ca34635",
+        "evidence:d347dde5f03f67ee96833714"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Matching markup and a CSS prefix alone are not treated as ownership verification."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:68705ff84bcc5f90f7f6d177de6d08cb62a92ccdc35dd6b1d3ca258dc26ad6f4",
+      "observationId": "obs-b-shared-govuk-button",
+      "sourceCandidateId": "source:local-content:07bb8924ee2c721f4de00dd9cd72caaed1cfac0dee1a59485e4d87fc6c3db1af",
+      "relationshipStatus": "unknown",
+      "confidence": "unknown",
+      "reasons": [
+        "Local content, a theme override, configuration or another upstream source cannot be excluded from this evidence."
+      ],
+      "evidenceRefs": [
+        "evidence:df56a40f9df7ed733f1c9a5a",
+        "evidence:d21d5345bc6f9138ec85eea5",
+        "evidence:c4218cb0468c7e87a3c4ccdc",
+        "evidence:e338cb02985651d24d9c24e5",
+        "evidence:616b1977ad459946a59aa5e8"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "No local or upstream source ownership is established."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:150a3fa22094f52872d65cc9dfe6c0ed6cdaed6529f63329a912c5db80e1f628",
+      "observationId": "obs-c-wordpress-block",
+      "sourceCandidateId": "source:technology:wordpress",
+      "relationshipStatus": "associated",
+      "confidence": "low",
+      "reasons": [
+        "WordPress was detected at page level from 1 matched signal(s).",
+        "This is a page-stack association only; it is not component ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:1ee7d9c853daf5b84e92aaab",
+        "evidence:76baed4f9fc5b5d2b0cd0578"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Ownership was not verified."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:d779068a4f9ac3a69601a0d7b24ee904ea567374513cf04227434126946d9ac6",
+      "observationId": "obs-c-wordpress-block",
+      "sourceCandidateId": "source:component:wordpress:wordpress-block-class",
+      "relationshipStatus": "candidate-component",
+      "confidence": "low",
+      "reasons": [
+        "The target resolved to one element in the same document snapshot.",
+        "WordPress was detected at page level and a local DOM marker matched on the target or an ancestor.",
+        "This is a candidate component association, not verified ownership or a causal claim."
+      ],
+      "evidenceRefs": [
+        "evidence:9cf02502d741ddb691c5b189",
+        "evidence:76baed4f9fc5b5d2b0cd0578",
+        "evidence:ab4304c0f9efee67b6a6640a",
+        "evidence:1ee7d9c853daf5b84e92aaab"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "Matching markup and a CSS prefix alone are not treated as ownership verification."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:17d1b73336a13ede343f792de20c831657a3ae27c972ede3d706e4f91827c7ba",
+      "observationId": "obs-c-wordpress-block",
+      "sourceCandidateId": "source:local-content:bf3a3a82c42e442babe62c9f8081e39d586859b5a2456ae5bbcaaa686a722177",
+      "relationshipStatus": "unknown",
+      "confidence": "unknown",
+      "reasons": [
+        "Local content, a theme override, configuration or another upstream source cannot be excluded from this evidence."
+      ],
+      "evidenceRefs": [
+        "evidence:76baed4f9fc5b5d2b0cd0578",
+        "evidence:ab4304c0f9efee67b6a6640a",
+        "evidence:9cf02502d741ddb691c5b189"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "No local or upstream source ownership is established."
+      ]
+    },
+    {
+      "hypothesisId": "source-hypothesis:488e83c57ba702c7a35b25199aff28bdde1a05d45672adf7207cd107f16cdf97",
+      "observationId": "obs-d-lookalike",
+      "sourceCandidateId": "source:local-content:98ab74882d498c0b91294a41ddf9895124833192716448ec7782fd508eebd651",
+      "relationshipStatus": "unknown",
+      "confidence": "unknown",
+      "reasons": [
+        "Local content, a theme override, configuration or another upstream source cannot be excluded from this evidence."
+      ],
+      "evidenceRefs": [
+        "evidence:5a2c9faa0909e657338454e6",
+        "evidence:8feecf108a0b7a5bdcdb5326"
+      ],
+      "reviewed": null,
+      "limitations": [
+        "No local or upstream source ownership is established."
+      ]
+    }
+  ],
+  "candidateGroups": [
+    {
+      "groupId": "technology-candidate-group:6e949e84cfab3a959100cdae",
+      "sourceCandidateId": "source:component:govuk-frontend:govuk-component-class",
+      "componentCandidateId": "source:component:govuk-frontend:govuk-component-class",
+      "componentLabel": "GOV.UK Frontend local component candidate (govuk-component-class)",
+      "technologyId": "govuk-frontend",
+      "mechanism": {
+        "key": "act:97a4e1+m6b1q3",
+        "family": null,
+        "label": "ACT 97a4e1, m6b1q3",
+        "provenance": "act-verified",
+        "actRuleIds": [
+          "97a4e1",
+          "m6b1q3"
+        ],
+        "mappingEvidence": "verified",
+        "versionAligned": false,
+        "semanticsVersion": "rule-semantics/1"
+      },
+      "status": "candidate-group-only",
+      "ownershipEstablished": false,
+      "observationIds": [
+        "obs-a-govuk-button-one",
+        "obs-a-govuk-button-repeat",
+        "obs-b-shared-govuk-button"
+      ],
+      "pages": [
+        "https://site-a.example.invalid/article",
+        "https://site-b.example.invalid/home"
+      ],
+      "sites": [
+        "https://site-a.example.invalid",
+        "https://site-b.example.invalid"
+      ],
+      "stateKeys": [
+        "[\"https://site-a.example.invalid/article\",\"c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a\",\"chromium|1280x800|light\",null]",
+        "[\"https://site-b.example.invalid/home\",\"9a0e1a39e098fdf939a00ec90f4e82dd8355142aafa3cc3c40e7d86e8eab6383\",\"chromium|1280x800|light\",null]"
+      ],
+      "limitations": [
+        "A shared component candidate is a lead for evaluation, not proof of upstream ownership or causation.",
+        "Observations are linked by ID, never merged; different components with the same rule remain separate groups."
+      ],
+      "observationCount": 3,
+      "pageCount": 2,
+      "siteCount": 2,
+      "stateCount": 2
+    },
+    {
+      "groupId": "technology-candidate-group:bcb9d4935ef593d381473748",
+      "sourceCandidateId": "source:component:drupal:drupal-data-attribute",
+      "componentCandidateId": "source:component:drupal:drupal-data-attribute",
+      "componentLabel": "Drupal local component candidate (drupal-data-attribute)",
+      "technologyId": "drupal",
+      "mechanism": {
+        "key": "act:97a4e1+m6b1q3",
+        "family": null,
+        "label": "ACT 97a4e1, m6b1q3",
+        "provenance": "act-verified",
+        "actRuleIds": [
+          "97a4e1",
+          "m6b1q3"
+        ],
+        "mappingEvidence": "verified",
+        "versionAligned": false,
+        "semanticsVersion": "rule-semantics/1"
+      },
+      "status": "candidate-group-only",
+      "ownershipEstablished": false,
+      "observationIds": [
+        "obs-a-govuk-button-one",
+        "obs-a-govuk-button-repeat"
+      ],
+      "pages": [
+        "https://site-a.example.invalid/article"
+      ],
+      "sites": [
+        "https://site-a.example.invalid"
+      ],
+      "stateKeys": [
+        "[\"https://site-a.example.invalid/article\",\"c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a\",\"chromium|1280x800|light\",null]"
+      ],
+      "limitations": [
+        "A shared component candidate is a lead for evaluation, not proof of upstream ownership or causation.",
+        "Observations are linked by ID, never merged; different components with the same rule remain separate groups."
+      ],
+      "observationCount": 2,
+      "pageCount": 1,
+      "siteCount": 1,
+      "stateCount": 1
+    },
+    {
+      "groupId": "technology-candidate-group:4cd92bc7c8a2852b145f06fe",
+      "sourceCandidateId": "source:component:vue:vue-scoped-component",
+      "componentCandidateId": "source:component:vue:vue-scoped-component",
+      "componentLabel": "Vue local component candidate (vue-scoped-component)",
+      "technologyId": "vue",
+      "mechanism": {
+        "key": "act:97a4e1+m6b1q3",
+        "family": null,
+        "label": "ACT 97a4e1, m6b1q3",
+        "provenance": "act-verified",
+        "actRuleIds": [
+          "97a4e1",
+          "m6b1q3"
+        ],
+        "mappingEvidence": "verified",
+        "versionAligned": false,
+        "semanticsVersion": "rule-semantics/1"
+      },
+      "status": "candidate-group-only",
+      "ownershipEstablished": false,
+      "observationIds": [
+        "obs-b-shared-govuk-button"
+      ],
+      "pages": [
+        "https://site-b.example.invalid/home"
+      ],
+      "sites": [
+        "https://site-b.example.invalid"
+      ],
+      "stateKeys": [
+        "[\"https://site-b.example.invalid/home\",\"9a0e1a39e098fdf939a00ec90f4e82dd8355142aafa3cc3c40e7d86e8eab6383\",\"chromium|1280x800|light\",null]"
+      ],
+      "limitations": [
+        "A shared component candidate is a lead for evaluation, not proof of upstream ownership or causation.",
+        "Observations are linked by ID, never merged; different components with the same rule remain separate groups."
+      ],
+      "observationCount": 1,
+      "pageCount": 1,
+      "siteCount": 1,
+      "stateCount": 1
+    },
+    {
+      "groupId": "technology-candidate-group:8a5d7f812c491134a47962cb",
+      "sourceCandidateId": "source:component:wordpress:wordpress-block-class",
+      "componentCandidateId": "source:component:wordpress:wordpress-block-class",
+      "componentLabel": "WordPress local component candidate (wordpress-block-class)",
+      "technologyId": "wordpress",
+      "mechanism": {
+        "key": "act:97a4e1+m6b1q3",
+        "family": null,
+        "label": "ACT 97a4e1, m6b1q3",
+        "provenance": "act-verified",
+        "actRuleIds": [
+          "97a4e1",
+          "m6b1q3"
+        ],
+        "mappingEvidence": "verified",
+        "versionAligned": false,
+        "semanticsVersion": "rule-semantics/1"
+      },
+      "status": "candidate-group-only",
+      "ownershipEstablished": false,
+      "observationIds": [
+        "obs-c-wordpress-block"
+      ],
+      "pages": [
+        "https://site-c.example.invalid/post"
+      ],
+      "sites": [
+        "https://site-c.example.invalid"
+      ],
+      "stateKeys": [
+        "[\"https://site-c.example.invalid/post\",\"8afced07490c6f2209c5a12ad574cc384161b75fa57d97275ce853b378cb306e\",\"chromium|1280x800|light\",null]"
+      ],
+      "limitations": [
+        "A shared component candidate is a lead for evaluation, not proof of upstream ownership or causation.",
+        "Observations are linked by ID, never merged; different components with the same rule remain separate groups."
+      ],
+      "observationCount": 1,
+      "pageCount": 1,
+      "siteCount": 1,
+      "stateCount": 1
+    },
+    {
+      "groupId": "technology-candidate-group:94083cfca2fdd95c0f1b7c4b",
+      "sourceCandidateId": "source:component:react:react-root-attribute",
+      "componentCandidateId": "source:component:react:react-root-attribute",
+      "componentLabel": "React local component candidate (react-root-attribute)",
+      "technologyId": "react",
+      "mechanism": {
+        "key": "act:97a4e1+m6b1q3",
+        "family": null,
+        "label": "ACT 97a4e1, m6b1q3",
+        "provenance": "act-verified",
+        "actRuleIds": [
+          "97a4e1",
+          "m6b1q3"
+        ],
+        "mappingEvidence": "verified",
+        "versionAligned": false,
+        "semanticsVersion": "rule-semantics/1"
+      },
+      "status": "candidate-group-only",
+      "ownershipEstablished": false,
+      "observationIds": [
+        "obs-b-shared-govuk-button"
+      ],
+      "pages": [
+        "https://site-b.example.invalid/home"
+      ],
+      "sites": [
+        "https://site-b.example.invalid"
+      ],
+      "stateKeys": [
+        "[\"https://site-b.example.invalid/home\",\"9a0e1a39e098fdf939a00ec90f4e82dd8355142aafa3cc3c40e7d86e8eab6383\",\"chromium|1280x800|light\",null]"
+      ],
+      "limitations": [
+        "A shared component candidate is a lead for evaluation, not proof of upstream ownership or causation.",
+        "Observations are linked by ID, never merged; different components with the same rule remain separate groups."
+      ],
+      "observationCount": 1,
+      "pageCount": 1,
+      "siteCount": 1,
+      "stateCount": 1
+    }
+  ],
+  "safeEvidence": [
+    {
+      "evidenceId": "evidence:7c8becc500904b3deb537164",
+      "kind": "signal:attribute-prefix",
+      "value": {
+        "elementTag": "header",
+        "attribute": "data-drupal-selector",
+        "value": "header"
+      },
+      "url": "https://site-a.example.invalid/article",
+      "documentHash": "c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a",
+      "signalId": "drupal-selector",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:7d7975b9af6f85d22fd1ff12",
+      "kind": "signal:resource-path",
+      "value": {
+        "elementTag": "link",
+        "resourceOrigin": "https://site-a.example.invalid",
+        "resourcePath": "/sites/default/files/css/theme.css"
+      },
+      "url": "https://site-a.example.invalid/article",
+      "documentHash": "c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a",
+      "signalId": "drupal-files",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:3371cce8e5540c6b43f7a27d",
+      "kind": "signal:meta-generator",
+      "value": {
+        "element": "meta",
+        "metaName": "generator",
+        "content": "Drupal 11"
+      },
+      "url": "https://site-a.example.invalid/article",
+      "documentHash": "c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a",
+      "signalId": "drupal-generator-meta",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:3d780b3bf1ae4efd79a015ed",
+      "kind": "signal:class-prefix",
+      "value": {
+        "elementTag": "nav",
+        "class": "govuk-header"
+      },
+      "url": "https://site-a.example.invalid/article",
+      "documentHash": "c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a",
+      "signalId": "govuk-class-prefix",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:e922e2b960756bb00387446f",
+      "kind": "signal:resource-path",
+      "value": {
+        "elementTag": "link",
+        "resourceOrigin": "https://site-a.example.invalid",
+        "resourcePath": "/themes/custom/acme/govuk-frontend-5.4.0.min.css"
+      },
+      "url": "https://site-a.example.invalid/article",
+      "documentHash": "c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a",
+      "signalId": "govuk-resource-path",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:cfd6a6de8f721bb9f3624327",
+      "kind": "signal:attribute-prefix",
+      "value": {
+        "elementTag": "body",
+        "attribute": "data-drupal-selector",
+        "value": "body"
+      },
+      "url": "https://site-a.example.invalid/frame",
+      "documentHash": "6639bf187c6aca96e2d823971dab168044e155ba9a975c511e0eb19233ecd387",
+      "signalId": "drupal-selector",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:514f611a111ee9b12dcb1a13",
+      "kind": "signal:resource-path",
+      "value": {
+        "elementTag": "link",
+        "resourceOrigin": "https://site-a.example.invalid",
+        "resourcePath": "/sites/default/files/css/theme.css"
+      },
+      "url": "https://site-a.example.invalid/frame",
+      "documentHash": "6639bf187c6aca96e2d823971dab168044e155ba9a975c511e0eb19233ecd387",
+      "signalId": "drupal-files",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:63905f9813ad6788df25abc2",
+      "kind": "signal:meta-generator",
+      "value": {
+        "element": "meta",
+        "metaName": "generator",
+        "content": "Drupal 11"
+      },
+      "url": "https://site-a.example.invalid/frame",
+      "documentHash": "6639bf187c6aca96e2d823971dab168044e155ba9a975c511e0eb19233ecd387",
+      "signalId": "drupal-generator-meta",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:5e8b0b01f654ac3abd4fe918",
+      "kind": "signal:attribute-prefix",
+      "value": {
+        "elementTag": "body",
+        "attribute": "data-drupal-selector",
+        "value": "body"
+      },
+      "url": "https://site-a.example.invalid/shadow",
+      "documentHash": "89b7e074daeccdaf2d053a810ef54cd7867b18f70d4e9529ba0434f3737b27fb",
+      "signalId": "drupal-selector",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:8f3b842e7e434121305802b0",
+      "kind": "signal:resource-path",
+      "value": {
+        "elementTag": "link",
+        "resourceOrigin": "https://site-a.example.invalid",
+        "resourcePath": "/sites/default/files/css/theme.css"
+      },
+      "url": "https://site-a.example.invalid/shadow",
+      "documentHash": "89b7e074daeccdaf2d053a810ef54cd7867b18f70d4e9529ba0434f3737b27fb",
+      "signalId": "drupal-files",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:21667b2618685a715b224d5a",
+      "kind": "signal:meta-generator",
+      "value": {
+        "element": "meta",
+        "metaName": "generator",
+        "content": "Drupal 11"
+      },
+      "url": "https://site-a.example.invalid/shadow",
+      "documentHash": "89b7e074daeccdaf2d053a810ef54cd7867b18f70d4e9529ba0434f3737b27fb",
+      "signalId": "drupal-generator-meta",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:473b3e6b8b3bdfc69d05e0d1",
+      "kind": "signal:attribute-presence",
+      "value": {
+        "elementTag": "button",
+        "attribute": "data-reactroot",
+        "value": ""
+      },
+      "url": "https://site-b.example.invalid/home",
+      "documentHash": "9a0e1a39e098fdf939a00ec90f4e82dd8355142aafa3cc3c40e7d86e8eab6383",
+      "signalId": "react-root",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:ea31141eb395be72aec6c1f4",
+      "kind": "signal:attribute-prefix",
+      "value": {
+        "elementTag": "button",
+        "attribute": "data-v-abc123",
+        "value": ""
+      },
+      "url": "https://site-b.example.invalid/home",
+      "documentHash": "9a0e1a39e098fdf939a00ec90f4e82dd8355142aafa3cc3c40e7d86e8eab6383",
+      "signalId": "vue-scoped-attribute",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:37e9b0eeecb5908e1ca34635",
+      "kind": "signal:class-prefix",
+      "value": {
+        "elementTag": "button",
+        "class": "govuk-button"
+      },
+      "url": "https://site-b.example.invalid/home",
+      "documentHash": "9a0e1a39e098fdf939a00ec90f4e82dd8355142aafa3cc3c40e7d86e8eab6383",
+      "signalId": "govuk-class-prefix",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:d347dde5f03f67ee96833714",
+      "kind": "signal:resource-path",
+      "value": {
+        "elementTag": "link",
+        "resourceOrigin": "https://cdn.example.invalid",
+        "resourcePath": "/assets/govuk-frontend-5.4.0.min.css"
+      },
+      "url": "https://site-b.example.invalid/home",
+      "documentHash": "9a0e1a39e098fdf939a00ec90f4e82dd8355142aafa3cc3c40e7d86e8eab6383",
+      "signalId": "govuk-resource-path",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:1ee7d9c853daf5b84e92aaab",
+      "kind": "signal:resource-path",
+      "value": {
+        "elementTag": "link",
+        "resourceOrigin": "https://site-c.example.invalid",
+        "resourcePath": "/wp-content/themes/custom/style.css"
+      },
+      "url": "https://site-c.example.invalid/post",
+      "documentHash": "8afced07490c6f2209c5a12ad574cc384161b75fa57d97275ce853b378cb306e",
+      "signalId": "wp-content",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:b75a925f28b42de10fca6da1",
+      "kind": "local-dom-ancestry",
+      "value": {
+        "nodePath": "/html[1]/body[1]/main[1]/button[1]",
+        "elementTag": "button",
+        "classes": [
+          "govuk-button"
+        ],
+        "ancestors": [
+          {
+            "elementTag": "main",
+            "classes": []
+          },
+          {
+            "elementTag": "body",
+            "classes": []
+          },
+          {
+            "elementTag": "html",
+            "classes": []
+          }
+        ],
+        "depth": 3
+      },
+      "url": "https://site-a.example.invalid/article",
+      "documentHash": "c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a",
+      "signalId": null,
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:d90298139c136e68abd397f8",
+      "kind": "semantic-region-candidate",
+      "value": {
+        "value": "button",
+        "basis": "selector-token",
+        "confidence": "low",
+        "ownershipEstablished": false,
+        "uncertainty": [
+          "The semantic region is a selector-derived candidate, not a claim that a component owns this finding."
+        ]
+      },
+      "url": "https://site-a.example.invalid/article",
+      "documentHash": "c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a",
+      "signalId": null,
+      "source": "component-association"
+    },
+    {
+      "evidenceId": "evidence:0938d3d7137716eb9feb215f",
+      "kind": "local-dom-marker",
+      "value": {
+        "signalId": "drupal-data-attribute",
+        "elementTag": "button",
+        "attribute": "data-drupal-selector",
+        "class": null,
+        "relation": "target",
+        "ancestorDepth": 0,
+        "nodePath": "/html[1]/body[1]/main[1]/button[1]"
+      },
+      "url": "https://site-a.example.invalid/article",
+      "documentHash": "c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a",
+      "signalId": "drupal-data-attribute",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:0510d584e687e7ea4a021365",
+      "kind": "local-dom-marker",
+      "value": {
+        "signalId": "govuk-component-class",
+        "elementTag": "button",
+        "attribute": null,
+        "class": "govuk-button",
+        "relation": "target",
+        "ancestorDepth": 0,
+        "nodePath": "/html[1]/body[1]/main[1]/button[1]"
+      },
+      "url": "https://site-a.example.invalid/article",
+      "documentHash": "c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a",
+      "signalId": "govuk-component-class",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:b9360df486e4f66e045f3166",
+      "kind": "local-dom-ancestry",
+      "value": {
+        "nodePath": "/html[1]/body[1]/main[1]/p[1]",
+        "elementTag": "p",
+        "classes": [],
+        "ancestors": [
+          {
+            "elementTag": "main",
+            "classes": []
+          },
+          {
+            "elementTag": "body",
+            "classes": []
+          },
+          {
+            "elementTag": "html",
+            "classes": []
+          }
+        ],
+        "depth": 3
+      },
+      "url": "https://site-a.example.invalid/article",
+      "documentHash": "c2635ef46fc3ea6cb78df78c98748ec73c8d3371435226ccd6a9c4c7ada1142a",
+      "signalId": null,
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:df56a40f9df7ed733f1c9a5a",
+      "kind": "local-dom-ancestry",
+      "value": {
+        "nodePath": "/html[1]/body[1]/button[1]",
+        "elementTag": "button",
+        "classes": [
+          "govuk-button"
+        ],
+        "ancestors": [
+          {
+            "elementTag": "body",
+            "classes": []
+          },
+          {
+            "elementTag": "html",
+            "classes": []
+          }
+        ],
+        "depth": 2
+      },
+      "url": "https://site-b.example.invalid/home",
+      "documentHash": "9a0e1a39e098fdf939a00ec90f4e82dd8355142aafa3cc3c40e7d86e8eab6383",
+      "signalId": null,
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:d21d5345bc6f9138ec85eea5",
+      "kind": "semantic-region-candidate",
+      "value": {
+        "value": "button",
+        "basis": "selector-token",
+        "confidence": "low",
+        "ownershipEstablished": false,
+        "uncertainty": [
+          "The semantic region is a selector-derived candidate, not a claim that a component owns this finding."
+        ]
+      },
+      "url": "https://site-b.example.invalid/home",
+      "documentHash": "9a0e1a39e098fdf939a00ec90f4e82dd8355142aafa3cc3c40e7d86e8eab6383",
+      "signalId": null,
+      "source": "component-association"
+    },
+    {
+      "evidenceId": "evidence:c4218cb0468c7e87a3c4ccdc",
+      "kind": "local-dom-marker",
+      "value": {
+        "signalId": "react-root-attribute",
+        "elementTag": "button",
+        "attribute": "data-reactroot",
+        "class": null,
+        "relation": "target",
+        "ancestorDepth": 0,
+        "nodePath": "/html[1]/body[1]/button[1]"
+      },
+      "url": "https://site-b.example.invalid/home",
+      "documentHash": "9a0e1a39e098fdf939a00ec90f4e82dd8355142aafa3cc3c40e7d86e8eab6383",
+      "signalId": "react-root-attribute",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:e338cb02985651d24d9c24e5",
+      "kind": "local-dom-marker",
+      "value": {
+        "signalId": "vue-scoped-component",
+        "elementTag": "button",
+        "attribute": "data-v-abc123",
+        "class": null,
+        "relation": "target",
+        "ancestorDepth": 0,
+        "nodePath": "/html[1]/body[1]/button[1]"
+      },
+      "url": "https://site-b.example.invalid/home",
+      "documentHash": "9a0e1a39e098fdf939a00ec90f4e82dd8355142aafa3cc3c40e7d86e8eab6383",
+      "signalId": "vue-scoped-component",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:616b1977ad459946a59aa5e8",
+      "kind": "local-dom-marker",
+      "value": {
+        "signalId": "govuk-component-class",
+        "elementTag": "button",
+        "attribute": null,
+        "class": "govuk-button",
+        "relation": "target",
+        "ancestorDepth": 0,
+        "nodePath": "/html[1]/body[1]/button[1]"
+      },
+      "url": "https://site-b.example.invalid/home",
+      "documentHash": "9a0e1a39e098fdf939a00ec90f4e82dd8355142aafa3cc3c40e7d86e8eab6383",
+      "signalId": "govuk-component-class",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:76baed4f9fc5b5d2b0cd0578",
+      "kind": "local-dom-ancestry",
+      "value": {
+        "nodePath": "/html[1]/body[1]/button[1]",
+        "elementTag": "button",
+        "classes": [
+          "wp-block-button__link"
+        ],
+        "ancestors": [
+          {
+            "elementTag": "body",
+            "classes": []
+          },
+          {
+            "elementTag": "html",
+            "classes": []
+          }
+        ],
+        "depth": 2
+      },
+      "url": "https://site-c.example.invalid/post",
+      "documentHash": "8afced07490c6f2209c5a12ad574cc384161b75fa57d97275ce853b378cb306e",
+      "signalId": null,
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:ab4304c0f9efee67b6a6640a",
+      "kind": "semantic-region-candidate",
+      "value": {
+        "value": "button",
+        "basis": "selector-token",
+        "confidence": "low",
+        "ownershipEstablished": false,
+        "uncertainty": [
+          "The semantic region is a selector-derived candidate, not a claim that a component owns this finding."
+        ]
+      },
+      "url": "https://site-c.example.invalid/post",
+      "documentHash": "8afced07490c6f2209c5a12ad574cc384161b75fa57d97275ce853b378cb306e",
+      "signalId": null,
+      "source": "component-association"
+    },
+    {
+      "evidenceId": "evidence:9cf02502d741ddb691c5b189",
+      "kind": "local-dom-marker",
+      "value": {
+        "signalId": "wordpress-block-class",
+        "elementTag": "button",
+        "attribute": null,
+        "class": "wp-block-button__link",
+        "relation": "target",
+        "ancestorDepth": 0,
+        "nodePath": "/html[1]/body[1]/button[1]"
+      },
+      "url": "https://site-c.example.invalid/post",
+      "documentHash": "8afced07490c6f2209c5a12ad574cc384161b75fa57d97275ce853b378cb306e",
+      "signalId": "wordpress-block-class",
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:5a2c9faa0909e657338454e6",
+      "kind": "local-dom-ancestry",
+      "value": {
+        "nodePath": "/html[1]/body[1]/button[1]",
+        "elementTag": "button",
+        "classes": [
+          "govuk-lookalike-button"
+        ],
+        "ancestors": [
+          {
+            "elementTag": "body",
+            "classes": []
+          },
+          {
+            "elementTag": "html",
+            "classes": []
+          }
+        ],
+        "depth": 2
+      },
+      "url": "https://site-d.example.invalid/lookalike",
+      "documentHash": "5a2b7532224f1e8210919ce84c0fdab632030c08377ef54bf40405df24717144",
+      "signalId": null,
+      "source": "already-captured-rendered-html"
+    },
+    {
+      "evidenceId": "evidence:8feecf108a0b7a5bdcdb5326",
+      "kind": "semantic-region-candidate",
+      "value": {
+        "value": "button",
+        "basis": "selector-token",
+        "confidence": "low",
+        "ownershipEstablished": false,
+        "uncertainty": [
+          "The semantic region is a selector-derived candidate, not a claim that a component owns this finding."
+        ]
+      },
+      "url": "https://site-d.example.invalid/lookalike",
+      "documentHash": "5a2b7532224f1e8210919ce84c0fdab632030c08377ef54bf40405df24717144",
+      "signalId": null,
+      "source": "component-association"
+    }
+  ],
+  "summary": {
+    "pages": 7,
+    "pagesDetected": 5,
+    "pagesUnknown": 1,
+    "pagesUnobserved": 1,
+    "observations": 10,
+    "observationsWithTechnologyObservationRef": 10,
+    "observationsUnresolvedTarget": 2,
+    "observationsWithTargetContext": 7,
+    "componentCandidates": 5,
+    "sourceCandidates": 16,
+    "sourceHypotheses": 32,
+    "candidateGroups": 5,
+    "technologies": [
+      {
+        "technologyId": "drupal",
+        "name": "Drupal",
+        "kind": "cms",
+        "pages": 3,
+        "observationsOnDetectedPages": 7
+      },
+      {
+        "technologyId": "govuk-frontend",
+        "name": "GOV.UK Frontend",
+        "kind": "design-system",
+        "pages": 2,
+        "observationsOnDetectedPages": 6
+      },
+      {
+        "technologyId": "react",
+        "name": "React",
+        "kind": "ui-framework",
+        "pages": 1,
+        "observationsOnDetectedPages": 1
+      },
+      {
+        "technologyId": "vue",
+        "name": "Vue",
+        "kind": "ui-framework",
+        "pages": 1,
+        "observationsOnDetectedPages": 1
+      },
+      {
+        "technologyId": "wordpress",
+        "name": "WordPress",
+        "kind": "cms",
+        "pages": 1,
+        "observationsOnDetectedPages": 1
+      }
+    ]
+  },
+  "highLeveragePatterns": [
+    {
+      "groupId": "technology-candidate-group:6e949e84cfab3a959100cdae",
+      "componentLabel": "GOV.UK Frontend local component candidate (govuk-component-class)",
+      "technologyId": "govuk-frontend",
+      "mechanismLabel": "ACT 97a4e1, m6b1q3",
+      "siteCount": 2,
+      "observationCount": 3,
+      "observationIds": [
+        "obs-a-govuk-button-one",
+        "obs-a-govuk-button-repeat",
+        "obs-b-shared-govuk-button"
+      ],
+      "additionalObservationCount": 0,
+      "note": "Candidate group for investigation, not a finding merge or ownership claim."
+    },
+    {
+      "groupId": "technology-candidate-group:bcb9d4935ef593d381473748",
+      "componentLabel": "Drupal local component candidate (drupal-data-attribute)",
+      "technologyId": "drupal",
+      "mechanismLabel": "ACT 97a4e1, m6b1q3",
+      "siteCount": 1,
+      "observationCount": 2,
+      "observationIds": [
+        "obs-a-govuk-button-one",
+        "obs-a-govuk-button-repeat"
+      ],
+      "additionalObservationCount": 0,
+      "note": "Candidate group for investigation, not a finding merge or ownership claim."
+    },
+    {
+      "groupId": "technology-candidate-group:4cd92bc7c8a2852b145f06fe",
+      "componentLabel": "Vue local component candidate (vue-scoped-component)",
+      "technologyId": "vue",
+      "mechanismLabel": "ACT 97a4e1, m6b1q3",
+      "siteCount": 1,
+      "observationCount": 1,
+      "observationIds": [
+        "obs-b-shared-govuk-button"
+      ],
+      "additionalObservationCount": 0,
+      "note": "Candidate group for investigation, not a finding merge or ownership claim."
+    },
+    {
+      "groupId": "technology-candidate-group:8a5d7f812c491134a47962cb",
+      "componentLabel": "WordPress local component candidate (wordpress-block-class)",
+      "technologyId": "wordpress",
+      "mechanismLabel": "ACT 97a4e1, m6b1q3",
+      "siteCount": 1,
+      "observationCount": 1,
+      "observationIds": [
+        "obs-c-wordpress-block"
+      ],
+      "additionalObservationCount": 0,
+      "note": "Candidate group for investigation, not a finding merge or ownership claim."
+    },
+    {
+      "groupId": "technology-candidate-group:94083cfca2fdd95c0f1b7c4b",
+      "componentLabel": "React local component candidate (react-root-attribute)",
+      "technologyId": "react",
+      "mechanismLabel": "ACT 97a4e1, m6b1q3",
+      "siteCount": 1,
+      "observationCount": 1,
+      "observationIds": [
+        "obs-b-shared-govuk-button"
+      ],
+      "additionalObservationCount": 0,
+      "note": "Candidate group for investigation, not a finding merge or ownership claim."
+    }
+  ],
+  "coverage": {
+    "sourceObservations": 10,
+    "includedObservations": 10,
+    "omittedObservations": 0,
+    "observationsByEngine": {
+      "axe": 9,
+      "alfa": 1
+    },
+    "sourceObservationCountByEngine": {
+      "axe": 9,
+      "alfa": 1
+    },
+    "documents": {
+      "total": 7,
+      "withCapturedSnapshot": 6,
+      "snapshotUnavailable": 1,
+      "snapshotTruncated": 0,
+      "snapshotHashMismatches": 0
+    },
+    "engines": {
+      "requested": [
+        "axe",
+        "alfa"
+      ],
+      "versions": {
+        "axe": "4.14.1",
+        "alfa": "0.84.2"
+      },
+      "execution": {
+        "axe": {
+          "status": "executed",
+          "error": null,
+          "executedRuns": 6,
+          "failedRuns": 0
+        },
+        "alfa": {
+          "status": "executed",
+          "error": null,
+          "executedRuns": 6,
+          "failedRuns": 0
+        }
+      }
+    },
+    "statusValues": [
+      "unknown",
+      "associated",
+      "candidate-component",
+      "reproduced",
+      "confirmed",
+      "rejected"
+    ],
+    "omittedObservationByEngine": {},
+    "note": "Only existing rendered HTML was read. No extra network request, script interaction, browser launch or device fingerprinting occurred."
+  },
+  "caps": {
+    "limits": {
+      "maxObservations": 5000,
+      "maxTechnologiesPerPage": 20,
+      "maxSignalsPerTechnology": 12,
+      "maxAncestors": 5,
+      "maxClassTokens": 12,
+      "maxEvidenceEntries": 20000
+    },
+    "evidenceEntries": {
+      "max": 20000,
+      "used": 31,
+      "limitReached": false
+    },
+    "pageTechnologiesOmitted": 0,
+    "pageSignalsOmitted": 0,
+    "observations": {
+      "max": 5000,
+      "candidates": 10,
+      "included": 10,
+      "omitted": 0
+    },
+    "truncated": false
+  },
+  "reconciliation": {
+    "everyIncludedObservationHasTechnologyObservationRef": true,
+    "everyIncludedObservationHasSourceHypothesisIds": true,
+    "everyHypothesisReferencesAKnownSourceCandidate": true,
+    "everyComponentCandidateIsAKeptSourceCandidate": true,
+    "observationsAccountedFor": true,
+    "noObservationMerge": true,
+    "note": "Source observations remain separate records. Candidate groups link observation IDs; they never replace or merge them."
+  },
+  "limitations": [
+    "Technology detection uses already-captured rendered HTML; it cannot see a framework bundle that never produced page markup, a server-only technology or a blocked page that had no snapshot.",
+    "Page-level exposure is not component ownership or causation. Candidate-component statuses are low-confidence hypotheses.",
+    "Signatures are original project curation, not a complete Wappalyzer/HTTPArchive corpus; no vendor/fleet list was hardcoded.",
+    "Only catalogue signals that are safe to disclose are recorded. Inline script bodies, cookies, auth values and raw HTML are not stored in this artifact.",
+    "No adapter emits human-confirmed source statuses here; reproduced/confirmed/rejected require reviewed evidence and are not auto-generated.",
+    "Caps bound page technology count, signals per technology, ancestors, class tokens, total observations and safe-evidence entries; see caps.",
+    "The same site/state repeated does not increase distinct sites in candidate groups; full fleet statistics belong in Vital Core."
+  ]
+}

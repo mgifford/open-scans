@@ -309,6 +309,10 @@ jobs:
                   }
                 }
 
+                if (fs.existsSync(`${scanOutputDir}/technology-observations.json`)) {
+                  fs.copyFileSync(`${scanOutputDir}/technology-observations.json`, `${reportDir}/technology-observations.json`);
+                }
+
                 const trendResult = spawnSync(
                   process.execPath,
                   ['scanner/analyse-trends.mjs', 'reports/issues', String(issueNumber)],

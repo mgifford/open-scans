@@ -362,7 +362,8 @@ jobs:
               'fix-suggestions.json',
               'earl.jsonld',
               'earl-coverage.json',
-              'earl-evidence.json'
+              'earl-evidence.json',
+              'technology-observations.json'
             ]) {
               if (existsSync(`.scan-output/${optional}`)) {
                 copyFileSync(`.scan-output/${optional}`, `${reportDir}/${optional}`);

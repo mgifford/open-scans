@@ -123,6 +123,24 @@ The export remains a W3C Working Group Note-based interchange format, not a
 WCAG conformance claim. No live scan, default schedule, dependency upgrade or
 automatic external reporting was added.
 
+### December 2026: technology and component evidence (#527)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Shared catalogue | Moved the existing technology indicators into one versioned signature catalogue (`open-scans-technology-signature-catalogue/1`) used by both the legacy report context and the opt-in observation detector |
+| Detector | Added bounded page-level technology detection from already-captured rendered HTML with matched signal ids, safe redacted evidence, observed vs inferred versions and layer kinds; no extra request, browser or script interaction |
+| Observation join | Added a versioned `a11y-technology-observation/1` artifact with a stable technology observation id per URL/document, per-observation links, preserved pattern/occurrence/fingerprint context and explicit missing markers |
+| Component/source hypotheses | Added separate local component candidates, page-stack/local-content alternatives, stable source candidates and candidate groups with distinct-site/state counts; no ownership or causation claim |
+| Opt-in and publication | Added flag/environment/issue settings, conditional HTML/Markdown link, visible failure note, offline historical CLI and optional workflow persistence |
+| Verification | Synthetic fixture (Drupal, GOV.UK Frontend, React, Vue, WordPress, lookalike, blocked, iframe/shadow-root, unrelated-defect and cross-site cases), schema, tests, lint and the repository suite recorded in the pull request and handoff |
+
+The Record a Goose Sighting blind comparison, reviewed confirmed/rejected
+statuses and full fleet analytics were not performed or claimed. No live scan,
+default schedule or external reporting was added.
+
 ### December 2026: conforming controls and false-positive investigation
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human

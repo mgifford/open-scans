@@ -38,6 +38,7 @@ export function resolveScanArgs(argv = process.argv.slice(2), env = process.env)
   let assistedFlag = false;
   let fullEvidenceFlag = false;
   let earlExportFlag = false;
+  let technologyEvidenceFlag = false;
   let resumeFlag = false;
   let auditManifestPath = null;
   let previousReportPath = null;
@@ -50,6 +51,8 @@ export function resolveScanArgs(argv = process.argv.slice(2), env = process.env)
       fullEvidenceFlag = true;
     } else if (value === "--earl-export") {
       earlExportFlag = true;
+    } else if (value === "--technology-evidence") {
+      technologyEvidenceFlag = true;
     } else if (value === "--resume") {
       resumeFlag = true;
     } else if (value.startsWith("--previous-report=")) {
@@ -77,6 +80,8 @@ export function resolveScanArgs(argv = process.argv.slice(2), env = process.env)
   const fullEvidenceEnv = TRUTHY.has(fullEvidenceEnvValue);
   const earlExportEnvValue = String(env?.OPEN_SCANS_EARL_EXPORT ?? "").trim().toLowerCase();
   const earlExportEnv = TRUTHY.has(earlExportEnvValue);
+  const technologyEvidenceEnvValue = String(env?.OPEN_SCANS_TECHNOLOGY_EVIDENCE ?? "").trim().toLowerCase();
+  const technologyEvidenceEnv = TRUTHY.has(technologyEvidenceEnvValue);
 
   return {
     issueEventPath: positional[0] ?? null,
@@ -87,6 +92,8 @@ export function resolveScanArgs(argv = process.argv.slice(2), env = process.env)
     fullEvidenceSource: fullEvidenceFlag ? "flag" : fullEvidenceEnv ? "env" : null,
     earlExport: earlExportFlag || earlExportEnv,
     earlExportSource: earlExportFlag ? "flag" : earlExportEnv ? "env" : null,
+    technologyEvidence: technologyEvidenceFlag || technologyEvidenceEnv,
+    technologyEvidenceSource: technologyEvidenceFlag ? "flag" : technologyEvidenceEnv ? "env" : null,
     resume: resumeFlag,
     auditManifestPath,
     previousReportPath,

@@ -139,6 +139,10 @@ jobs:
             }
           }
 
+          if (existsSync('.scan-output/technology-observations.json')) {
+            copyFileSync('.scan-output/technology-observations.json', `${reportDir}/technology-observations.json`);
+          }
+
           appendFileSync(process.env.GITHUB_OUTPUT, `report_dir=${reportDir}\n`, 'utf8');
           appendFileSync(process.env.GITHUB_OUTPUT, `html_path=${reportDir}/report.html\n`, 'utf8');
           appendFileSync(process.env.GITHUB_OUTPUT, `markdown_path=${reportDir}/report.md\n`, 'utf8');

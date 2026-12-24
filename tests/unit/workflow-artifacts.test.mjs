@@ -21,6 +21,7 @@ for (const relative of WORKFLOWS) {
     assert.match(workflow, /earl\.jsonld/, "optional earl.jsonld must be copied when generated");
     assert.match(workflow, /earl-coverage\.json/, "optional earl-coverage.json must be copied when generated");
     assert.match(workflow, /earl-evidence\.json/, "optional earl-evidence.json must be copied when generated");
+    assert.match(workflow, /technology-observations\.json/, "optional technology-observations.json must be copied when generated");
   });
 }
 
@@ -30,6 +31,12 @@ test("GitHub Pages scans persist optional EARL artifacts only when present", () 
   assert.match(workflow, /earl-coverage\.json/);
   assert.match(workflow, /earl-evidence\.json/);
   assert.match(workflow, /existsSync\(`\.scan-output\/\$\{earlFile\}`\)/);
+});
+
+test("GitHub Pages scans persist optional technology observations only when present", () => {
+  const workflow = readFileSync(new URL("../../.github/workflows/scan-github-pages.yml", import.meta.url), "utf8");
+  assert.match(workflow, /technology-observations\.json/);
+  assert.match(workflow, /existsSync\('\.scan-output\/technology-observations\.json'\)/);
 });
 
 test("ACT laboratory summarises from report.json, not run-scan stdout", () => {

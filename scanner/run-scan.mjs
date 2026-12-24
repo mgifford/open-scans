@@ -50,6 +50,10 @@ import {
   writeEarlArtifacts
 } from "./earl-export.mjs";
 import {
+  buildTechnologyObservationArtifact,
+  writeTechnologyObservationArtifact
+} from "./technology-observation.mjs";
+import {
   appendResult,
   checkpointPath,
   loadReusableResults,
@@ -4106,14 +4110,18 @@ async function main() {
   let assistedRequested = scanArgs.assisted;
   let fullEvidence = scanArgs.fullEvidence === true;
   let earlRequested = scanArgs.earlExport === true;
+  let technologyEvidenceRequested = scanArgs.technologyEvidence === true;
   if (fullEvidence) {
     console.error(`[report] full evidence profile (${scanArgs.fullEvidenceSource ?? "requested"}); compact is the default`);
   }
   if (earlRequested) {
     console.error(`[earl] optional EARL JSON-LD export requested (${scanArgs.earlExportSource ?? "requested"})`);
   }
+  if (technologyEvidenceRequested) {
+    console.error(`[technology] optional technology observation evidence requested (${scanArgs.technologyEvidenceSource ?? "requested"})`);
+  }
   if (!issueEventPath) {
-    console.error("Usage: node scanner/run-scan.mjs <issue-event-json-file> [output-dir] [--assisted] [--full-evidence] [--earl-export] [--resume] [--audit-manifest=<path>]");
+    console.error("Usage: node scanner/run-scan.mjs <issue-event-json-file> [output-dir] [--assisted] [--full-evidence] [--earl-export] [--technology-evidence] [--resume] [--audit-manifest=<path>]");
     process.exit(1);
   }
 
@@ -4187,6 +4195,10 @@ async function main() {
   if (!earlRequested && request.earlExport === true) {
     earlRequested = true;
     console.error("[earl] optional EARL JSON-LD export requested by the issue field or EARL title keyword");
+  }
+  if (!technologyEvidenceRequested && request.technologyEvidence === true) {
+    technologyEvidenceRequested = true;
+    console.error("[technology] optional technology observation evidence requested by the issue field or TECH title keyword");
   }
   const engines = request.engines || ["all"];
   // axe always runs; ensure it's reflected in the engines list for reporting
@@ -5080,6 +5092,69 @@ async function main() {
       } catch (writeError) {
         console.error(`[earl] could not write the failure coverage manifest: ${writeError instanceof Error ? writeError.message : String(writeError)}`);
       }
+    }
+  }
+
+  // Optional technology and component evidence. It is built only from the
+  // already-captured rendered HTML snapshot, observations and scan metadata;
+  // no extra request, browser launch, script interaction or user fingerprinting
+  // happens. Existing report artifacts and default scans are unchanged.
+  if (technologyEvidenceRequested) {
+    try {
+      const technologyArtifact = buildTechnologyObservationArtifact({
+        summary,
+        observations: observationArtifact,
+        domSnapshots: {},
+        generatedAt: scannedAt,
+        synthetic: false
+      });
+      const technologyRedaction = { changed: 0 };
+      redactStringsDeep(technologyArtifact, technologyRedaction);
+      if (technologyRedaction.changed > 0) {
+        console.error(`[redact] Sanitized ${technologyRedaction.changed} string(s) in technology-observations.json`);
+      }
+      const written = writeTechnologyObservationArtifact(outputDir, technologyArtifact);
+      summary.technologyEvidence = {
+        requested: true,
+        generated: true,
+        status: technologyArtifact.status,
+        schemaVersion: technologyArtifact.schemaVersion,
+        detectorVersion: technologyArtifact.detector.version,
+        artifact: "technology-observations.json",
+        pages: technologyArtifact.summary.pages,
+        pagesDetected: technologyArtifact.summary.pagesDetected,
+        observations: technologyArtifact.summary.observations,
+        observationsWithTechnologyObservationRef: technologyArtifact.summary.observationsWithTechnologyObservationRef,
+        componentCandidates: technologyArtifact.summary.componentCandidates,
+        sourceHypotheses: technologyArtifact.summary.sourceHypotheses,
+        candidateGroups: technologyArtifact.summary.candidateGroups,
+        truncated: technologyArtifact.caps.truncated,
+        bytes: written.bytes
+      };
+      markdownContent +=
+        `\n\nOptional technology and component evidence: ` +
+        `[technology-observations.json](technology-observations.json). ` +
+        `${technologyArtifact.summary.pages} page exposure(s), ` +
+        `${technologyArtifact.summary.componentCandidates} component candidate(s), ` +
+        `status: ${summary.technologyEvidence.status}. ` +
+        `A detected technology is page-level context, not ownership or causation.\n`;
+      console.error(
+        `[technology] wrote ${technologyArtifact.summary.pages} page exposure(s) and ` +
+        `${technologyArtifact.summary.componentCandidates} component candidate(s) → ${written.path}`
+      );
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(`[technology] technology evidence failed: ${message}`);
+      summary.technologyEvidence = {
+        requested: true,
+        generated: false,
+        status: "failed",
+        artifact: null,
+        error: message.slice(0, 300)
+      };
+      markdownContent +=
+        `\n\n**Technology evidence failed:** ${message.slice(0, 200)}. ` +
+        `The ordinary report and findings are unchanged; this is not a clean result.\n`;
     }
   }
 

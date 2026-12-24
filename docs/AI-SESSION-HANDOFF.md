@@ -1,12 +1,13 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-24
-**Current checkpoint:** `4acb78f0` on branch `feat/earl-jsonld-export-526` —
-optional EARL 1.0 JSON-LD export (#526, PR
-[#529](https://github.com/mgifford/open-scans/pull/529), open and not merged).
-`main` is `cfe8051c` at the time of writing. The scan workflow also commits
-checkpoint artifacts to `main`, so these names are handoff checkpoints, not
-necessarily the current head.
+**Current checkpoint:** `79a45c8b` on `main` — technology and component evidence
+(#527, PR [#530](https://github.com/mgifford/open-scans/pull/530), merged).
+`feat/earl-jsonld-export-526` (PR
+[#529](https://github.com/mgifford/open-scans/pull/529), draft) merged that main
+to resolve conflicts and is still open for review. The scan workflow also
+commits checkpoint artifacts to `main`, so these names are handoff checkpoints,
+not necessarily the current head.
 **Previous checkpoint:** `df966c95` on `main` — explicit benchmark target scope
 fix (#522, PR #523).
 **Previous checkpoint:** `73163119` on `main` — reporting consolidation and
@@ -43,8 +44,9 @@ schemas or tests. Process lessons from this workstream are in
 
 ## 2026-12-24 optional EARL 1.0 JSON-LD export (#526)
 
-- **Branch / PR:** `feat/earl-jsonld-export-526` at `4acb78f0`, PR
-  [#529](https://github.com/mgifford/open-scans/pull/529). Open, not merged.
+- **Branch / PR:** `feat/earl-jsonld-export-526` at `4acb78f0`, plus the
+  `2026-12-24` merge of `main` (`79a45c8b`); PR
+  [#529](https://github.com/mgifford/open-scans/pull/529). Draft, not merged.
   No production scan, schedule change, upstream comment or auto-merge was
   performed.
 - **What changed:** `scanner/earl-export.mjs` builds a deterministic EARL 1.0
@@ -83,9 +85,72 @@ schemas or tests. Process lessons from this workstream are in
   not-collected; the cap can omit outcomes; no lossless-interchange claim.
   The independent evaluator should work through
   `docs/EARL-EXPORT.md`'s checklist.
-- **Next safe step:** review PR #529, run the documented checks and merge
-  after human review; then evaluate exported artifacts with an independent
-  JSON-LD consumer before enabling the export by default.
+- **Main reconciliation (2026-12-24):** after #527 merged as `79a45c8b` (#530),
+  `main` was merged into this branch. Conflicts in the four scan workflows,
+  README, usage/handoff docs, `package.json`, the scan-request schema,
+  `scanner/run-scan.mjs`, `scanner/parse-issue.mjs`,
+  `scanner/interactive-report.mjs`, `scanner/assessment/collectors/capture.mjs`
+  and their tests were resolved by keeping both opt-ins (flags, environment,
+  issue keywords), both report links and both optional workflow copies.
+  `npm run lint` — exit 0; combined targeted suite — **310 pass, 0 fail**;
+  `node --test tests/unit/*.test.mjs` — **1604 pass, 5 skipped, 0 fail**
+  (1609 tests). This merged branch has not run a live scan.
+- **Next safe step:** mark PR #529 ready for review, run the documented checks
+  and merge after human review; then evaluate exported artifacts with an
+  independent JSON-LD consumer before enabling the export by default.
+
+---
+
+## 2026-12-24 technology and component evidence (#527)
+
+- **Merged:** PR [#530](https://github.com/mgifford/open-scans/pull/530) is
+  squash-merged as `79a45c8b` on 2026-12-24 (branch
+  `feat/technology-observation-evidence-527`, handoff commit `89c5a6da`).
+  Use `Refs #527` because the independent evaluation remains. No live crawl,
+  production deployment, schedule change or external reporting happened.
+- **What changed:** `scanner/technology-observation.mjs` builds an opt-in,
+  bounded `a11y-technology-observation/1` artifact (`technology-observations.json`)
+  from already-captured rendered HTML, observations and scan metadata. The
+  single versioned catalogue `scanner/data/technology-signatures.json` now
+  feeds both the legacy report context and the new detector. It records
+  page-level technologies/layers, safe matched signals and evidence refs,
+  observed/inferred/unknown versions, per-observation links with preserved old
+  IDs and partial fingerprint input context, local DOM/ancestry evidence,
+  component candidates, source candidates/hypotheses, candidate groups with
+  distinct-site/state counting, coverage and caps. iframe/shadow-root targets
+  do not inherit top-level technology; unresolved targets stay page-level.
+  AccessLint counts-only/older evidence and blocked pages are not guessed.
+  Opt in with `--technology-evidence`, `OPEN_SCANS_TECHNOLOGY_EVIDENCE`,
+  issue `TECH:` / `Technology evidence: yes`. Conditional HTML/Markdown link
+  and workflow persistence match the existing artifact pattern. Offline path:
+  `node scanner/export-technology-observation.mjs <report.json>` using stored
+  report/observations plus `dom-snapshots.json.gz` when present; no rescan.
+- **Verified locally:** `npm run lint` — exit 0. Targeted command over new
+  technology/opt-in/CLI plus interactive-report, workflow-artifacts,
+  assessment-collectors, parse-issue, technology-context and repair-guidance
+  tests — **274 pass, 0 fail**. `npm test` — **1574 pass, 5 skipped, 1 fail**.
+  The sole failure is the existing live `tests/unit/run-scan-output.test.mjs`
+  Equal Access step in this environment: `Could not find
+  chrome-headless-shell (ver. 156.0.8078.47)`. No browser was installed or
+  dependency upgraded. Workflow YAML parsed with PyYAML; actionlint is not
+  installed. The synthetic docs example is checked against the renderer.
+- **Coverage/tests:** synthetic fixture covers Drupal + GOV.UK Frontend,
+  React/Vue/GOV.UK on one page, versionless WordPress, weak class lookalike
+  (unknown), blocked page (unobserved), framework page with unrelated defect
+  (page-stack only), iframe/shadow-root, same-site/state repeat, shared
+  component candidate across two sites and different component with same
+  rule. Tests cover caps, deterministic/non-mutating output, privacy/redaction,
+  no raw script/cookie leakage, schema-required fields and offline CLI.
+- **Unverified / known gaps:** Record a Goose Sighting blind comparison is
+  **not** done; `reproduced`/`confirmed`/`rejected` statuses are vocabulary
+  only (no reviewed workflow); theme identity/version not separately modelled;
+  catalogue is small curated, no-match stays unknown; full fleet analysis
+  stays in Vital Core; no live scan used the opt-in. The #526 EARL work is on
+  separate PR #529 and remains unmerged too.
+- **Next safe step:** review PR #530 and #529, run the documented checks and
+  human-review both; then evaluate the synthetic and real-scan artifacts with
+  an independent reviewer, including a blind Goose-lab round before enabling
+  either collection by default.
 
 ---
 
