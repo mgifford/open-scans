@@ -299,6 +299,21 @@ export function extractBodyFullEvidence(body) {
 }
 
 /**
+ * Read the optional EARL 1.0 JSON-LD export opt-in. Absence is false: no new
+ * artifacts are written unless the request or the CLI/environment opts in.
+ */
+export function extractBodyEarlExport(body) {
+  if (!body) return false;
+  const named = parseAssistedValue(extractNamedValue(body, "Earl export"));
+  if (named !== null) return named;
+  const section = extractSection(body, "EARL export");
+  if (section) {
+    return /^\s*[-*]\s*\[[xX]\]/m.test(section);
+  }
+  return false;
+}
+
+/**
  * Read the optional technology-evidence opt-in. Absence is false: the default
  * scan must not write a technology observation artifact.
  */
@@ -392,6 +407,7 @@ function extractScanTitle(issueTitle) {
       browser: null,
       assisted: false,
       fullEvidence: false,
+      earlExport: false,
       technologyEvidence: false
     };
   }
@@ -440,6 +456,13 @@ function extractScanTitle(issueTitle) {
   if (/\bFULL[- ]EVIDENCE:\s*/i.test(scanTitle)) {
     fullEvidence = true;
     scanTitle = scanTitle.replace(/\bFULL[- ]EVIDENCE:\s*/i, "").trim();
+  }
+
+  // Extract EARL: keyword — opt-in for the optional EARL 1.0 JSON-LD export.
+  let earlExport = false;
+  if (/\bEARL:\s*/i.test(scanTitle)) {
+    earlExport = true;
+    scanTitle = scanTitle.replace(/\bEARL:\s*/i, "").trim();
   }
 
   // Extract TECH: keyword — opt-in for the optional technology observation evidence.
@@ -501,6 +524,8 @@ function extractScanTitle(issueTitle) {
     browser,
     assisted,
     fullEvidence,
+    earlExport
+,
     technologyEvidence
   };
 }
@@ -603,6 +628,7 @@ export function parseScanIssue(issueEvent) {
   const bodyScanContext = extractBodyScanContext(body);
   const assisted = titleInfo.assisted === true || extractBodyAssisted(body);
   const fullEvidence = titleInfo.fullEvidence === true || extractBodyFullEvidence(body);
+  const earlExport = titleInfo.earlExport === true || extractBodyEarlExport(body);
   const technologyEvidence = titleInfo.technologyEvidence === true || extractBodyTechnologyEvidence(body);
   const scanContext = buildScanContext({
     viewport: bodyScanContext.viewport ?? titleInfo.viewport,
@@ -628,6 +654,8 @@ export function parseScanIssue(issueEvent) {
     browser: scanContext.browser,
     assisted,
     fullEvidence,
+    earlExport
+,
     technologyEvidence
   };
 
@@ -650,6 +678,7 @@ export function parseScanIssue(issueEvent) {
     browser: scanContext.browser,
     assisted,
     fullEvidence,
+    earlExport,
     technologyEvidence,
     scanContext,
     needsCrawl,
@@ -720,6 +749,10 @@ export function validateScanRequest(candidate) {
 
   if (candidate.fullEvidence !== undefined && typeof candidate.fullEvidence !== "boolean") {
     errors.push("fullEvidence must be a boolean");
+  }
+
+  if (candidate.earlExport !== undefined && typeof candidate.earlExport !== "boolean") {
+    errors.push("earlExport must be a boolean");
   }
 
   if (candidate.technologyEvidence !== undefined && typeof candidate.technologyEvidence !== "boolean") {

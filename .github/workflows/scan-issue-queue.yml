@@ -303,6 +303,11 @@ jobs:
                 if (fs.existsSync(`${scanOutputDir}/history-comparison.json`)) {
                   fs.copyFileSync(`${scanOutputDir}/history-comparison.json`, `${reportDir}/history-comparison.json`);
                 }
+                for (const earlFile of ["earl.jsonld", "earl-coverage.json", "earl-evidence.json"]) {
+                  if (fs.existsSync(`${scanOutputDir}/${earlFile}`)) {
+                    fs.copyFileSync(`${scanOutputDir}/${earlFile}`, `${reportDir}/${earlFile}`);
+                  }
+                }
 
                 if (fs.existsSync(`${scanOutputDir}/technology-observations.json`)) {
                   fs.copyFileSync(`${scanOutputDir}/technology-observations.json`, `${reportDir}/technology-observations.json`);

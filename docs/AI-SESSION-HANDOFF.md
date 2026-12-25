@@ -1,13 +1,13 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-24
-**Current checkpoint:** `89c5a6da` on branch `feat/technology-observation-evidence-527`
-— technology and component evidence (#527, PR
-[#530](https://github.com/mgifford/open-scans/pull/530), open and not merged).
-`main` is `cfe8051c` at the time of writing. Another open PR from this session
-is #529 (`feat/earl-jsonld-export-526`, optional EARL 1.0 JSON-LD export, #526).
-The scan workflow also commits checkpoint artifacts to `main`, so these names
-are handoff checkpoints, not necessarily the current head.
+**Current checkpoint:** `79a45c8b` on `main` — technology and component evidence
+(#527, PR [#530](https://github.com/mgifford/open-scans/pull/530), merged).
+`feat/earl-jsonld-export-526` (PR
+[#529](https://github.com/mgifford/open-scans/pull/529), ready for review)
+merged that main to resolve conflicts and is still open, not merged. The scan workflow also
+commits checkpoint artifacts to `main`, so these names are handoff checkpoints,
+not necessarily the current head.
 **Previous checkpoint:** `df966c95` on `main` — explicit benchmark target scope
 fix (#522, PR #523).
 **Previous checkpoint:** `73163119` on `main` — reporting consolidation and
@@ -42,11 +42,72 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
+## 2026-12-24 optional EARL 1.0 JSON-LD export (#526)
+
+- **Branch / PR:** `feat/earl-jsonld-export-526` at `4acb78f0`, plus the
+  `2026-12-24` merge of `main` (`79a45c8b`); PR
+  [#529](https://github.com/mgifford/open-scans/pull/529). Ready for review, not
+  merged.
+  No production scan, schedule change, upstream comment or auto-merge was
+  performed.
+- **What changed:** `scanner/earl-export.mjs` builds a deterministic EARL 1.0
+  JSON-LD graph from the redacted report/observations plus explicit execution
+  metadata, using the pinned local context in `scanner/data/earl-context.json`.
+  It stays opt-in (`--earl-export`, `OPEN_SCANS_EARL_EXPORT`, issue `EARL:` /
+  `Earl export: yes`). It writes `earl.jsonld`, `earl-coverage.json` and a
+  bounded `earl-evidence.json`; `report.html`/`report.md` link them only after
+  generation and show an export-only failure note otherwise. All scan
+  workflows copy optional files when present. `scanner/export-earl.mjs` is the
+  no-rescan historical path. Explicit pass/cantTell/inapplicable detail is
+  captured behind the opt-in from axe, ALFA, Sa11y and Equal Access; AccessLint
+  passed counts remain aggregate-only and create zero named pass assertions.
+  Verified vs candidate ACT mappings are separate. A default 10 000 assertion
+  cap bounds output.
+- **Verified locally:** `npm run lint` — exit 0. Targeted command over new
+  EARL/capture/opt-in/CLI plus interactive-report, workflow-artifacts,
+  assessment-collectors and parse-issue tests — **266 pass, 0 fail**.
+  `npm test` — one run **1578 pass, 5 skipped, 0 fail**; a later run
+  **1579 pass, 5 skipped, 1 fail** where the only failure was the existing live
+  `tests/unit/run-scan-output.test.mjs` Equal Access browser step: `Could not
+  find chrome-headless-shell (ver. 156.0.8078.47)`. That is an environment
+  issue, not an EARL assertion. Workflow YAML parsed with PyYAML; actionlint
+  is not installed. Synthetic renderer test compares committed
+  `docs/examples/earl-export/` artifacts to the fixture output.
+- **Tests cover:** explicit failure/pass/cantTell/inapplicable/untested,
+  counts-only aggregate, same-target multi-engine, distinct same-selector
+  targets, unresolved targets, colour scheme differences, verified/candidate/
+  unmapped ACT mappings and version mismatch, cap omissions, skipped/failed
+  engines, advisory observations, historical records, redaction,
+  deterministic/non-mutating output and offline `jsonld.expand()` with a
+  loader that throws on any remote fetch.
+- **Unverified / known gaps:** no live scan used the opt-in; explicit
+  untested is vocabulary only and no adapter emits it; checkpoint-reused
+  results lose the in-memory explicit detail and are reported as partial or
+  not-collected; the cap can omit outcomes; no lossless-interchange claim.
+  The independent evaluator should work through
+  `docs/EARL-EXPORT.md`'s checklist.
+- **Main reconciliation (2026-12-24):** after #527 merged as `79a45c8b` (#530),
+  `main` was merged into this branch. Conflicts in the four scan workflows,
+  README, usage/handoff docs, `package.json`, the scan-request schema,
+  `scanner/run-scan.mjs`, `scanner/parse-issue.mjs`,
+  `scanner/interactive-report.mjs`, `scanner/assessment/collectors/capture.mjs`
+  and their tests were resolved by keeping both opt-ins (flags, environment,
+  issue keywords), both report links and both optional workflow copies.
+  `npm run lint` — exit 0; combined targeted suite — **310 pass, 0 fail**;
+  `node --test tests/unit/*.test.mjs` — **1604 pass, 5 skipped, 0 fail**
+  (1609 tests). This merged branch has not run a live scan.
+- **Next safe step:** review PR #529, run the documented checks and merge after
+  human review; then evaluate exported artifacts with an independent JSON-LD
+  consumer before enabling the export by default.
+
+---
+
 ## 2026-12-24 technology and component evidence (#527)
 
-- **Branch / PR:** `feat/technology-observation-evidence-527` at `89c5a6da`, PR
-  [#530](https://github.com/mgifford/open-scans/pull/530). Open, not merged;
-  use `Refs #527` because the independent evaluation remains. No live crawl,
+- **Merged:** PR [#530](https://github.com/mgifford/open-scans/pull/530) is
+  squash-merged as `79a45c8b` on 2026-12-24 (branch
+  `feat/technology-observation-evidence-527`, handoff commit `89c5a6da`).
+  Use `Refs #527` because the independent evaluation remains. No live crawl,
   production deployment, schedule change or external reporting happened.
 - **What changed:** `scanner/technology-observation.mjs` builds an opt-in,
   bounded `a11y-technology-observation/1` artifact (`technology-observations.json`)

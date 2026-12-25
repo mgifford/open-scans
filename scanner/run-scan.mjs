@@ -43,6 +43,13 @@ import { runSa11yAudit } from "./sa11y.mjs";
 import { resolvePlaywrightExecutable } from "./playwright-executable.mjs";
 import { buildReportProfile, serializeDomSnapshots } from "./report-profile.mjs";
 import {
+  EARL_EXPLICIT_OUTCOMES,
+  buildCaptureMapFromResults,
+  buildEarlExport,
+  collectExplicitOutcomes,
+  writeEarlArtifacts
+} from "./earl-export.mjs";
+import {
   buildTechnologyObservationArtifact,
   writeTechnologyObservationArtifact
 } from "./technology-observation.mjs";
@@ -947,7 +954,7 @@ export function computeChangeTracking(prevKeys, currKeys, store) {
   };
 }
 
-async function runAlfaAudit(url) {
+async function runAlfaAudit(url, captureEarl = false) {
   const args = [
     alfaCliPath,
     "audit",
@@ -1012,7 +1019,7 @@ async function runAlfaAudit(url) {
     rule: normalizeRuleReference(failure.rule)
   }));
 
-  return {
+  const result = {
     executed: true,
     error: null,
     counts,
@@ -1021,6 +1028,14 @@ async function runAlfaAudit(url) {
     failures,
     outcomeCount: earl.outcomeCount
   };
+  if (captureEarl) {
+    // Failures stay on the existing observation path. The other explicit
+    // outcomes are only captured when the optional export asks for them.
+    result[EARL_EXPLICIT_OUTCOMES] = (earl.outcomes ?? [])
+      .filter((entry) => entry.outcome !== "failed")
+      .map((entry) => ({ ...entry, rule: normalizeRuleReference(entry.rule) }));
+  }
+  return result;
 }
 
 /**
@@ -1115,7 +1130,7 @@ async function acquireBrowser(pw, scanContext, sharedBrowser) {
   return { browser, ownsBrowser: true };
 }
 
-export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = buildScanContext(), htmlSnapshot = null, sharedBrowser = null) {
+export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = buildScanContext(), htmlSnapshot = null, sharedBrowser = null, captureEarl = false) {
   const base = createScannerBaseError(null);
   const timings = {
     navigationMs: 0,
@@ -1202,7 +1217,8 @@ export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = bui
         failedRules: new Set(),
         passedRules: new Set(),
         counts: { passed: 0, failed: 0, cantTell: 0, inapplicable: 0 },
-        failures: []
+        failures: [],
+        ...(captureEarl ? { explicitOutcomes: [] } : {})
       };
       const auditStarted = Date.now();
 
@@ -1261,16 +1277,57 @@ export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = bui
         for (const pass of results.passes || []) {
           allResults.counts.passed += pass.nodes?.length || 0;
           allResults.passedRules.add(pass.id);
+          if (captureEarl) {
+            for (const node of pass.nodes || []) {
+              const targetPath = Array.isArray(node.target) ? node.target : [];
+              allResults.explicitOutcomes.push({
+                outcome: "passed",
+                rule: pass.id,
+                xpath: targetPath[0] || null,
+                framePath: targetPath.length > 1 ? targetPath : null,
+                message: pass.help || null,
+                ruleUrl: pass.helpUrl || null,
+                colorScheme: mode,
+                standardsReferences: (pass.tags || []).filter((tag) => /^wcag\d+/i.test(tag))
+              });
+            }
+          }
         }
 
         // Process incomplete (cantTell)
         for (const incomplete of results.incomplete || []) {
           allResults.counts.cantTell += incomplete.nodes?.length || 0;
+          if (captureEarl) {
+            for (const node of incomplete.nodes || []) {
+              const targetPath = Array.isArray(node.target) ? node.target : [];
+              allResults.explicitOutcomes.push({
+                outcome: "cantTell",
+                rule: incomplete.id,
+                xpath: targetPath[0] || null,
+                framePath: targetPath.length > 1 ? targetPath : null,
+                message: incomplete.help || null,
+                ruleUrl: incomplete.helpUrl || null,
+                colorScheme: mode,
+                standardsReferences: (incomplete.tags || []).filter((tag) => /^wcag\d+/i.test(tag))
+              });
+            }
+          }
         }
 
         // Process inapplicable
         for (const inapplicable of results.inapplicable || []) {
           allResults.counts.inapplicable += 1;
+          if (captureEarl) {
+            allResults.explicitOutcomes.push({
+              outcome: "inapplicable",
+              rule: inapplicable.id,
+              xpath: null,
+              message: inapplicable.help || null,
+              ruleUrl: inapplicable.helpUrl || null,
+              colorScheme: mode,
+              standardsReferences: (inapplicable.tags || []).filter((tag) => /^wcag\d+/i.test(tag))
+            });
+          }
         }
       }
 
@@ -1286,7 +1343,7 @@ export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = bui
         await browser.close();
       }
 
-      return {
+      const axeResult = {
         executed: true,
         error: null,
         counts: allResults.counts,
@@ -1302,6 +1359,8 @@ export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = bui
         snapshotFallbackUsed: loadedFromSnapshot,
         timings
       };
+      if (captureEarl) axeResult[EARL_EXPLICIT_OUTCOMES] = allResults.explicitOutcomes;
+      return axeResult;
     } catch (error) {
       if (ownsBrowser) {
         await browser.close();
@@ -1550,7 +1609,31 @@ export function extractEqualAccessXPath(issue) {
   return issue?.path?.dom || issue?.path?.xpath || issue?.xpath || null;
 }
 
-async function runEqualAccessAudit(url) {
+/**
+ * Map one Equal Access result row to an explicit EARL-compatible outcome.
+ * Only the rows the adapter can actually name are captured. Recommendation
+ * rows are advisory and deliberately return null rather than being coerced
+ * into a pass or failure.
+ *
+ * @param {object} issue
+ * @returns {"passed"|"cantTell"|"inapplicable"|null}
+ */
+export function classifyEqualAccessExplicitOutcome(issue) {
+  const level = String(issue?.level ?? "").toLowerCase();
+  const policy = String(issue?.value?.[0] ?? "").toUpperCase();
+  const confidence = String(issue?.value?.[1] ?? "").toUpperCase();
+  // Recommendations/information are advisory, regardless of their confidence
+  // label. They are not converted into an EARL pass or failure.
+  if (level === "recommendation" || level === "potentialrecommendation"
+    || policy === "RECOMMENDATION" || policy === "INFORMATION") return null;
+  if (issue?.ignored === true || level === "ignored") return "inapplicable";
+  if (level === "pass" || confidence === "PASS") return "passed";
+  if (level === "potentialviolation" || level === "manual"
+    || confidence === "POTENTIAL" || confidence === "MANUAL") return "cantTell";
+  return null;
+}
+
+async function runEqualAccessAudit(url, captureEarl = false) {
   const base = createScannerBaseError(null);
 
   try {
@@ -1589,9 +1672,30 @@ async function runEqualAccessAudit(url) {
       });
     }
 
+    const explicitOutcomes = [];
+    if (captureEarl) {
+      const failedSet = new Set(failedIssues);
+      for (const issue of issues) {
+        if (failedSet.has(issue)) continue;
+        // recommendation/potentialrecommendation are advisory, not an EARL
+        // pass/fail outcome. They are not converted into one here.
+        const outcome = classifyEqualAccessExplicitOutcome(issue);
+        if (!outcome) continue;
+        explicitOutcomes.push({
+          outcome,
+          rule: String(issue?.ruleId ?? "unknown-rule"),
+          xpath: extractEqualAccessXPath(issue),
+          message: issue?.message || null,
+          ruleUrl: issue?.ruleUrl || null,
+          standardsReferences: [],
+          colorScheme: scanContext?.colorScheme ?? null
+        });
+      }
+    }
+
     const summaryCounts = report?.summary?.counts || {};
 
-    return {
+    const equalAccessResult = {
       executed: true,
       error: null,
       counts: {
@@ -1607,6 +1711,8 @@ async function runEqualAccessAudit(url) {
       uniqueFailedCount: failedIssues.length,
       duplicateFailedCount: 0
     };
+    if (captureEarl) equalAccessResult[EARL_EXPLICIT_OUTCOMES] = explicitOutcomes;
+    return equalAccessResult;
   } catch (error) {
     // Check if this is a navigation error that exhausted retries
     const errorMessage = error instanceof Error ? error.message : String(error);
@@ -1870,6 +1976,7 @@ async function scanOneUrl(
   let retryKeys = new Set(options.retryKeys ?? []);
   const preserved = options.preservedResult ?? null;
   const allEngineKeys = options.allEngineKeys ?? requestedEngineKeys(engines);
+  const captureEarl = options.captureEarl === true;
   let shouldRunReflow = !preserved || retryKeys.has("reflowRisk");
   let shouldRunSemantica11y = !preserved || retryKeys.has("semantica11y");
 
@@ -1980,15 +2087,15 @@ async function scanOneUrl(
       const axe = browserSkipReason
         ? createScannerBaseError(browserSkipReason)
         : scannersToRun.runAxe
-          ? await runAxeAudit(finalUrl, pageLoadDelayMs, scanContext, null, sharedPlaywrightBrowser)
+          ? await runAxeAudit(finalUrl, pageLoadDelayMs, scanContext, null, sharedPlaywrightBrowser, captureEarl)
           : createScannerBaseError("Skipped (not requested)");
       const alfa = scannersToRun.runAlfa
-        ? await runAlfaAudit(finalUrl)
+        ? await runAlfaAudit(finalUrl, captureEarl)
         : createScannerBaseError("Skipped (not requested)");
       const equalAccess = browserSkipReason
         ? createScannerBaseError(browserSkipReason)
         : scannersToRun.runEqualAccess
-          ? await runEqualAccessAudit(finalUrl)
+          ? await runEqualAccessAudit(finalUrl, captureEarl)
           : createScannerBaseError("Skipped (not requested)");
       const accesslint = browserSkipReason
         ? createScannerBaseError(browserSkipReason)
@@ -1998,7 +2105,7 @@ async function scanOneUrl(
       const sa11y = browserSkipReason
         ? createScannerBaseError(browserSkipReason)
         : scannersToRun.runSa11y
-          ? await runSa11yAudit(finalUrl, { pageLoadDelayMs, scanContext })
+          ? await runSa11yAudit(finalUrl, { pageLoadDelayMs, scanContext, captureExplicitOutcomes: captureEarl })
           : createScannerBaseError("Skipped (not requested)");
       const qualweb = browserSkipReason
         ? createScannerBaseError(browserSkipReason)
@@ -4002,15 +4109,19 @@ async function main() {
   const outputDir = scanArgs.outputDir;
   let assistedRequested = scanArgs.assisted;
   let fullEvidence = scanArgs.fullEvidence === true;
+  let earlRequested = scanArgs.earlExport === true;
   let technologyEvidenceRequested = scanArgs.technologyEvidence === true;
   if (fullEvidence) {
     console.error(`[report] full evidence profile (${scanArgs.fullEvidenceSource ?? "requested"}); compact is the default`);
+  }
+  if (earlRequested) {
+    console.error(`[earl] optional EARL JSON-LD export requested (${scanArgs.earlExportSource ?? "requested"})`);
   }
   if (technologyEvidenceRequested) {
     console.error(`[technology] optional technology observation evidence requested (${scanArgs.technologyEvidenceSource ?? "requested"})`);
   }
   if (!issueEventPath) {
-    console.error("Usage: node scanner/run-scan.mjs <issue-event-json-file> [output-dir] [--assisted] [--full-evidence] [--technology-evidence] [--resume] [--audit-manifest=<path>]");
+    console.error("Usage: node scanner/run-scan.mjs <issue-event-json-file> [output-dir] [--assisted] [--full-evidence] [--earl-export] [--technology-evidence] [--resume] [--audit-manifest=<path>]");
     process.exit(1);
   }
 
@@ -4080,6 +4191,10 @@ async function main() {
   if (!fullEvidence && request.fullEvidence === true) {
     fullEvidence = true;
     console.error("[report] full evidence requested by the issue field");
+  }
+  if (!earlRequested && request.earlExport === true) {
+    earlRequested = true;
+    console.error("[earl] optional EARL JSON-LD export requested by the issue field or EARL title keyword");
   }
   if (!technologyEvidenceRequested && request.technologyEvidence === true) {
     technologyEvidenceRequested = true;
@@ -4233,6 +4348,7 @@ async function main() {
         scanContext,
         scopeForRedirects,
         {
+          captureEarl: earlRequested,
           preservedResult: reusable,
           retryKeys: retryPlan.retry,
           allEngineKeys: retryPlan.keys,
@@ -4271,6 +4387,7 @@ async function main() {
       scanContext,
       scopeForRedirects,
       {
+        captureEarl: earlRequested,
         auditId: auditId ?? "audit",
         attemptId: process.env.OPEN_SCANS_ATTEMPT_ID || "attempt",
         browserProfileId: scanContext.browser,
@@ -4295,6 +4412,7 @@ async function main() {
         scanContext,
         scopeForRedirects,
         {
+          captureEarl: earlRequested,
           preservedResult: result.error ? null : result,
           retryKeys,
           allEngineKeys: engineRetry.keys,
@@ -4895,6 +5013,87 @@ async function main() {
   }
   const overlapReport = buildOverlapReport(summary, correlationArtifact);
   const overlapMarkdownContent = toOverlapMarkdown(overlapReport);
+
+  // Optional EARL 1.0 JSON-LD export. This is additive: the report, its
+  // findings, IDs and counts are unchanged when it is off, and the export is
+  // built only from artifacts this scan already produced.
+  if (earlRequested) {
+    try {
+      const explicitOutcomes = collectExplicitOutcomes(results, {
+        engineVersions: summary.engineVersions ?? {}
+      });
+      const configuredMax = Number(process.env.OPEN_SCANS_EARL_MAX_ASSERTIONS);
+      const artifacts = buildEarlExport({
+        summary,
+        observations: observationArtifact,
+        explicitOutcomes,
+        capture: buildCaptureMapFromResults(results),
+        generatedAt: scannedAt,
+        maxAssertions: Number.isFinite(configuredMax) && configuredMax > 0
+          ? Math.floor(configuredMax)
+          : undefined,
+        synthetic: false
+      });
+      const earlRedaction = { changed: 0 };
+      redactStringsDeep(artifacts.earl, earlRedaction);
+      redactStringsDeep(artifacts.coverage, earlRedaction);
+      redactStringsDeep(artifacts.evidence, earlRedaction);
+      if (earlRedaction.changed > 0) {
+        console.error(`[redact] Sanitized ${earlRedaction.changed} string(s) in EARL export artifacts`);
+      }
+      writeEarlArtifacts(outputDir, artifacts);
+      summary.earlExport = {
+        requested: true,
+        generated: true,
+        status: artifacts.coverage.status,
+        schemaVersion: artifacts.coverage.exporter.exportSchemaVersion,
+        coverageSchemaVersion: artifacts.coverage.schemaVersion,
+        artifact: "earl.jsonld",
+        coverageArtifact: "earl-coverage.json",
+        evidenceArtifact: "earl-evidence.json",
+        assertionCount: artifacts.coverage.counts.assertions,
+        truncated: artifacts.coverage.caps.truncated
+      };
+      markdownContent +=
+        `\n\nEARL 1.0 JSON-LD export (optional): [earl.jsonld](earl.jsonld), ` +
+        `[coverage manifest](earl-coverage.json), [explicit outcome evidence](earl-evidence.json). ` +
+        `${artifacts.coverage.counts.assertions} assertion(s); status: ${artifacts.coverage.status}. ` +
+        `This is evidence, not a WCAG conformance claim.\n`;
+      console.error(
+        `[earl] exported ${artifacts.coverage.counts.assertions} assertion(s) (${artifacts.coverage.status}) → ${join(outputDir, "earl.jsonld")}`
+      );
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(`[earl] EARL export failed: ${message}`);
+      summary.earlExport = {
+        requested: true,
+        generated: false,
+        status: "failed",
+        artifact: null,
+        error: message.slice(0, 300),
+        errorCode: error?.code ?? "export-failed"
+      };
+      try {
+        writeFileSync(
+          join(outputDir, "earl-coverage.json"),
+          JSON.stringify({
+            schemaVersion: "open-scans-earl-coverage/1",
+            status: "failed",
+            errorCode: error?.code ?? "export-failed",
+            error: message.slice(0, 300),
+            source: {
+              reportArtifact: "report.json",
+              observationsArtifact: "observations.json"
+            },
+            limitation: "The optional EARL export failed; the ordinary report and findings are unchanged. This is not a clean result."
+          }, null, 2) + "\n",
+          "utf8"
+        );
+      } catch (writeError) {
+        console.error(`[earl] could not write the failure coverage manifest: ${writeError instanceof Error ? writeError.message : String(writeError)}`);
+      }
+    }
+  }
 
   // Optional technology and component evidence. It is built only from the
   // already-captured rendered HTML snapshot, observations and scan metadata;

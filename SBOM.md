@@ -33,6 +33,12 @@ This document tracks primary software components used by `open-scans`, including
 | `sa11y` | `5.1.0` | `5.1.0` | GPL-2.0-or-later |
 | `semantica11y` | `^1.0.1` | `1.0.1` | MIT |
 | `@playwright/test` | `^1.64.1` | `1.64.1` | Apache-2.0 |
+| `jsonld` | `9.0.0` (dev-only) | `9.0.0` | BSD-3-Clause |
+
+`jsonld` is a dev-only dependency used by the offline EARL export tests to
+decode exported JSON-LD with an independent consumer. It is already present as
+a transitive dependency of `@siteimprove/alfa-formatter-earl`; the direct
+devDependency pins the validator version without changing runtime scanning.
 
 ### AccessLint licence
 

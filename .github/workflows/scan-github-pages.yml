@@ -133,6 +133,12 @@ jobs:
           copyFileSync('.scan-output/report-overlap.json', `${reportDir}/report-overlap.json`);
           copyFileSync('.scan-output/report-overlap.md', `${reportDir}/report-overlap.md`);
 
+          for (const earlFile of ['earl.jsonld', 'earl-coverage.json', 'earl-evidence.json']) {
+            if (existsSync(`.scan-output/${earlFile}`)) {
+              copyFileSync(`.scan-output/${earlFile}`, `${reportDir}/${earlFile}`);
+            }
+          }
+
           if (existsSync('.scan-output/technology-observations.json')) {
             copyFileSync('.scan-output/technology-observations.json', `${reportDir}/technology-observations.json`);
           }

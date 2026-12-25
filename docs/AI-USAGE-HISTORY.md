@@ -105,6 +105,24 @@ These records preserve the original model/tool names, reported activities, and d
 | Claude Code (claude-sonnet-5) | Versioned cross-project accessibility fingerprints and replacement of misleading resolved-issue terminology with `notObserved` semantics | July 2026 |
 | big-pickle (opencode) | Secret redaction in scan artifacts, regression tests, and GitHub push-protection safeguards | September 2026 |
 
+### December 2026: optional EARL 1.0 JSON-LD export (#526)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Export graph | Added a deterministic, opt-in EARL 1.0 JSON-LD exporter using the official EARL namespace, local pinned JSON-LD context and project extension namespace for provenance |
+| Capture inventory | Inventoried explicit engine outcomes; captured axe passes/incomplete/inapplicable, ALFA non-failure outcomes, Sa11y good entries and Equal Access non-failure levels without changing default report counts or behaviour |
+| Honest reconciliation | Added a coverage manifest for scope, execution, versions, explicit vs aggregate-only counts, caps, unresolved targets and source accounting; AccessLint counts-only passes create zero named pass assertions |
+| Opt-in and publication | Added flag/environment/scan-issue settings, conditional HTML/Markdown download links, visible export failure handling, and optional artifact persistence in the scan workflows |
+| Historical path | Added an offline CLI that exports from stored report/observation evidence without a rescan |
+| Verification | Unit tests with an independent offline JSON-LD decoder (jsonld 9.0.0), synthetic worked example, capture/schema/opt-in/CLI/workflow tests, lint and the repository test suite recorded in the pull request and handoff |
+
+The export remains a W3C Working Group Note-based interchange format, not a
+WCAG conformance claim. No live scan, default schedule, dependency upgrade or
+automatic external reporting was added.
+
 ### December 2026: technology and component evidence (#527)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human

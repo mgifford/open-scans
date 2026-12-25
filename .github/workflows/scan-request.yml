@@ -193,6 +193,11 @@ jobs:
           cp .scan-output/report-overlap.json "${{ steps.meta.outputs.overlap_json_path }}"
           cp .scan-output/report-overlap.md "${{ steps.meta.outputs.overlap_markdown_path }}"
           cp .scan-output/observations.json "${{ steps.meta.outputs.report_dir }}/observations.json"
+          for earl_file in earl.jsonld earl-coverage.json earl-evidence.json; do
+            if [ -f ".scan-output/$earl_file" ]; then
+              cp ".scan-output/$earl_file" "${{ steps.meta.outputs.report_dir }}/$earl_file"
+            fi
+          done
           cp .scan-output/correlation.json "${{ steps.meta.outputs.report_dir }}/correlation.json"
           cp .scan-output/act-coverage.json "${{ steps.meta.outputs.report_dir }}/act-coverage.json"
           if [ -f .scan-output/technology-observations.json ]; then
