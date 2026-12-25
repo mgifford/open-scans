@@ -75,7 +75,7 @@ No node-level pass is created from a count.
 |---|---|---|---|---|---|
 | axe | Violation nodes become observations | `passes[].nodes[]`, with target and help message | `incomplete[].nodes[]` | One page-level assertion per `inapplicable` rule and colour-scheme mode | No explicit untested result is emitted. Counts-only results never create named passes. |
 | ALFA | Failed EARL assertions, with absolute XPath and `earl:info` | Passed EARL assertions with pointer/message when supplied | `cantTell` EARL assertions | `inapplicable` EARL assertions | No explicit untested result is emitted. |
-| Equal Access | Rows the engine reports as `violation` | **Not listed under the current `.achecker.yml`**, which does not request `pass` rows; the count stays aggregate-only and the engine is `partial` | `potentialviolation` / `manual` rows, including those the ordinary report counts as failed | `ignored` row or `ignored: true` | `recommendation` / `potentialrecommendation` and `INFORMATION` policy rows are advisory and are not turned into a pass or failure. |
+| Equal Access | Rows the engine reports as `violation` | **Not listed under the current `.achecker.yml`**, which does not request `pass` rows; the count stays aggregate-only and the engine is `partial` | `potentialviolation` / `manual` rows | `ignored` row or `ignored: true` | `recommendation` / `potentialrecommendation` and `INFORMATION` policy rows are advisory and are not turned into a pass or failure. |
 | AccessLint | Violations become observations | **Not available as named results.** `ruleCount - violations.length` is a derived count across different units. | Not available | Not available | Its `passed` count appears in the coverage manifest as `aggregate-only` and creates **zero** pass assertions. |
 | Sa11y | `error` results become observations | `good` entries that carry element detail | Not available | Not available | `warning` entries stay native advisory evidence, not failures or passes. |
 | QualWeb | Inactive/disabled | Not collected | Not collected | Not collected | Not re-enabled by this work. |
@@ -86,11 +86,12 @@ so the exporter does not invent them for unobserved rules. For any rule that
 was not explicitly reported, there is no assertion.
 
 Equal Access files potential violations and manual checks under its `VIOLATION`
-policy, and the ordinary report counts them as failed. Each such row now keeps
-its native level (`nativeOutcome`), so the export asserts `earl:cantTell` and
-reports the number in `reviewItemsAssertedAsCantTell`. Ordinary counts, IDs and
-outcomes are unchanged. Observations stored before the native level was kept
-cannot be separated and are still exported as `earl:failed`.
+policy. The ordinary report keeps them as `equalAccess.reviewItems`, not as
+failures, and an opted-in scan exports them as `earl:cantTell`. A brief earlier
+version stored them as failed observations with a `nativeOutcome`; those are also
+exported as `earl:cantTell` and counted in `reviewItemsAssertedAsCantTell`.
+Observations stored before `nativeOutcome` existed cannot be separated and are
+still exported as `earl:failed`.
 
 Advisory observations are retained in `observations.json` but are not coerced
 into `earl:passed` or `earl:failed`. The manifest reports
@@ -105,7 +106,8 @@ When a checkpoint is reused after a restart, its failures remain in
 `observations.json` but the explicit pass/cantTell/inapplicable detail is no
 longer available; the coverage manifest then says `not-collected` or `partial`
 for that engine and reports the missing native counts. This is a documented
-limitation, not a pass.
+limitation, not a pass. Review items are treated the same way: a reused result
+keeps them in `report.json`, and the manifest reports them as a cantTell count.
 
 The assertion cap counts observation-derived assertions first, then explicit
 outcomes in capture order. `earl-evidence.json` contains only the explicit

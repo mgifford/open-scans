@@ -317,6 +317,8 @@ jobs:
                 lines.push('Total violations unchanged since the previous scan.', '');
               }
 
+              if (latestDiff.note) lines.push(`_${latestDiff.note}._`, '');
+
               if (analysis.latestSystemicPatterns?.length > 0) {
                 lines.push('### 🔵 Systemic Patterns (same violation across multiple pages)', '');
                 for (const pattern of analysis.latestSystemicPatterns.slice(0, 5)) {

@@ -20,6 +20,7 @@
  *
  * @module observations
  */
+import { equalAccessPolicy } from "./failure-policy.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -513,7 +514,8 @@ export function buildObservationArtifact(summary) {
       scanContext: summary?.scanContext ?? null,
       enginesRequested: summary?.engines ?? [],
       engineExecution: summary?.engineExecution ?? null,
-      engineVersions
+      engineVersions,
+      equalAccessFailurePolicy: equalAccessPolicy(summary)
     },
     documents,
     counts: {

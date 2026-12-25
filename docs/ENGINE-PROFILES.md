@@ -113,11 +113,11 @@ QualWeb is intentionally not operational. It remains a legacy engine key for old
 - **WCAG versions and levels:** The W3C ACT implementation report covers WCAG 2.1 Level A and AA; Open Scans does not claim WCAG 2.2 coverage from this engine alone.
 - **Levels:** A and AA in the public ACT report; policy values also include recommendations and manual review.
 - **Best-practice rules:** The engine exposes recommendation and manual policy values; Open Scans does not convert those into AA failures.
-- **Manual-review or uncertain-result mechanism:** Manual policy outcomes are counted as cantTell. Target-level manual items are not retained as observations in the current integration.
+- **Manual-review or uncertain-result mechanism:** Manual policy outcomes are counted as cantTell. Each potential violation and manual item is kept in report.json under equalAccess.reviewItems; they are not finding observations.
 - **ACT implementation claim:** The W3C Equal Access implementation report covers 3.1.42-rc.0; Open Scans runs 4.0.36 and does not claim version-aligned equivalence.
 - **ACT mapping evidence:** W3C Equal Access implementation report; registry mappings are versionAligned=false.
 - **Documented reporting philosophy:** The checker exposes configurable fail levels and policy severities. Open Scans' filter is documented above; it is not the engine's only possible policy.
-- **Documented approach to false positives:** Policy levels separate violation from potential violation and manual review; Open Scans preserves that distinction only as counts for potential/manual outcomes.
+- **Documented approach to false positives:** Policy levels separate violation from potential violation and manual review; Open Scans keeps potential and manual outcomes as separate review items.
 - **Last verification:** 2026-12-25
 
 ### Supported testing scope
@@ -128,13 +128,13 @@ QualWeb is intentionally not operational. It remains a legacy engine key for old
 
 ### Open Scans configuration
 
-- Open Scans keeps issues whose policy is VIOLATION or whose confidence is FAIL
-- Potential violations and manual items are counted as cantTell, not as failures
+- Open Scans counts a row as a failure when its policy is VIOLATION or its confidence is FAIL, unless the engine marks it as a potential violation or manual check
+- Potential violations and manual items are counted as cantTell and kept as review items, not as failures
 - No custom rule archive is selected by Open Scans
 
 ### Known limitations
 
-- Potential violations and manual items are not retained per target.
+- Scans from before 2026-12-25 counted potential violations and manual items as failures; comparisons across that change leave Equal Access out.
 - The public ACT report covers a different engine version.
 - WCAG 2.2-specific coverage is not established by the 2.1 report.
 

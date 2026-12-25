@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { COUNTING_CHANGE_NOTE, equalAccessCountingChanged, equalAccessPolicy, failurePolicyDiffers } from "./failure-policy.mjs";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -197,7 +198,8 @@ function addPageEngineStatus(page, engine, result) {
   page.engineStatus[engine] = {
     executed: engineExecuted(result),
     error: engineError(result),
-    counts: result?.counts ?? null
+    counts: result?.counts ?? null,
+    ...(engine === "equalAccess" ? { failurePolicy: equalAccessPolicy({ results: [{ equalAccess: result }] }) } : {})
   };
 }
 
@@ -521,7 +523,13 @@ function matchPageFindings({ pagePair, conditionsCompatible }) {
   const results = [];
 
   const pageEvaluatedBoth = pageEvaluated(pagePair.baselinePage) && pageEvaluated(pagePair.comparisonPage);
-  const engineEvaluatedBoth = (engine) => engineEvaluated(pagePair.baselinePage, engine) && engineEvaluated(pagePair.comparisonPage, engine);
+  // A different counting rule is a coverage gap for that engine, not a change.
+  const countingChanged = failurePolicyDiffers(
+    pagePair.baselinePage.engineStatus?.equalAccess?.failurePolicy,
+    pagePair.comparisonPage.engineStatus?.equalAccess?.failurePolicy
+  );
+  const engineEvaluatedBoth = (engine) => !(engine === "equalAccess" && countingChanged)
+    && engineEvaluated(pagePair.baselinePage, engine) && engineEvaluated(pagePair.comparisonPage, engine);
 
   if (!pageEvaluatedBoth) {
     return [
@@ -884,6 +892,9 @@ export function compareScanReports(baselineReport, comparisonReport, options = {
   }
   if (onlyBaselineEngines.length || onlyComparisonEngines.length) {
     limitations.push("The scans did not run the same engine set; findings from engines absent on one side are not treated as new or absent.");
+  }
+  if (equalAccessCountingChanged(baseline.report, comparison.report)) {
+    limitations.push(`${COUNTING_CHANGE_NOTE}. Its findings are classified as not evaluated.`);
   }
   if (pageResult.baselineOnly.length || pageResult.comparisonOnly.length) {
     limitations.push("Some pages were not present in both scans; their findings are classified as not evaluated, not as fixes.");

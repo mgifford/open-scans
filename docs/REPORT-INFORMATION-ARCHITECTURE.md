@@ -631,3 +631,26 @@ node scripts/validate-remediation-report.mjs   --report=/tmp/open-scans-401-advi
 ```
 
 This validates Chromium only; no screen-reader or cross-browser claim is made.
+
+## Equal Access review items (2026-12-25)
+
+Equal Access potential violations and manual checks are listed by rule in a
+disclosure under supporting evidence (`#equal-access-review`) and linked from the
+"Manual testing needed" line. They are not in the priority, shared-fix or backlog
+counts. Reports without review items have no such section.
+
+Measured on the issue #461 fixture. "With items" adds the same 19 live review
+items to every page, so its counts are synthetic.
+
+| Measure | Before | After, no items | After, with items |
+|---|---:|---:|---:|
+| HTML bytes | 2,098,052 | 2,098,263 | 2,100,876 |
+| HTML gzip bytes | 194,867 | 194,902 | 195,497 |
+| DOM elements | 14,234 | 14,234 | 14,272 |
+| Inline JavaScript bytes | 112,793 | 112,793 | 112,793 |
+| Generation time, one run (ms) | 72.1 | 77.6 | 66.7 |
+
+`scripts/validate-remediation-report.mjs` passed in Chromium on the "with items"
+report. The new section had no axe violations in light, dark or 320px views,
+`scrollWidth = clientWidth = 320`, and its disclosure opened from the keyboard
+without JavaScript. No screen-reader or cross-browser check was done.
