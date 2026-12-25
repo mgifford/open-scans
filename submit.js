@@ -176,6 +176,15 @@ Browser: ${scanContext.browser}
 }
 
 // Format issue body for GitHub issue creation
+/** Escape typed text before it goes into innerHTML. */
+export function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 export function formatIssueBody(scanTitle, urls, options = {}) {
   return `# URLs
 
@@ -388,7 +397,7 @@ function initForm() {
     for (const { url, reason } of rejected) {
       const div = document.createElement("div");
       div.className = "url-item rejected";
-      div.innerHTML = `✗ ${url}<div class="reason">${reason}</div>`;
+      div.innerHTML = `✗ ${escapeHtml(url)}<div class="reason">${escapeHtml(reason)}</div>`;
       urlListDiv.appendChild(div);
     }
 
@@ -396,7 +405,7 @@ function initForm() {
     for (const { url, reason } of urlsTooLong) {
       const div = document.createElement("div");
       div.className = "url-item rejected";
-      div.innerHTML = `✗ ${url}<div class="reason">${reason}</div>`;
+      div.innerHTML = `✗ ${escapeHtml(url)}<div class="reason">${escapeHtml(reason)}</div>`;
       urlListDiv.appendChild(div);
     }
   });
@@ -444,7 +453,7 @@ function initForm() {
       // Show success message with redirect info
       successDiv.innerHTML = `
         <p>Redirecting to GitHub to create your scan request...</p>
-        <p>You will be able to review and submit the issue with title: <strong>SCAN: ${scanTitle}</strong></p>
+        <p>You will be able to review and submit the issue with title: <strong>SCAN: ${escapeHtml(scanTitle)}</strong></p>
         <p>If you are not redirected, <a href="${githubUrl}" target="_blank">click here</a>.</p>
       `;
       successDiv.classList.add("visible");
