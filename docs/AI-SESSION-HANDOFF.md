@@ -45,6 +45,31 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
+## 2026-12-25 monthly check covers ACT rules and supporting packages
+
+- **Branch:** `claude/practical-davinci-ov8ql5`, based on `fa4cb39`.
+- **What changed:** the monthly version check also covers Lighthouse,
+  Playwright and Semantica11y, and runs the new `scanner/check-act-rules.mjs`.
+  That compares the W3C rule list with `scanner/data/act-rules-baseline.json`
+  and the published Alfa, AccessLint, Equal Access and axe mappings with the
+  stored ones. `scanner/version-check-report.mjs` renders the existing tracking
+  issue. Failed sources are now shown as unknown instead of "up to date".
+  `update-engines.yml` "latest" mode now includes Sa11y. No mapping, engine
+  version or scan behaviour changed.
+- **Verified:** `npm run lint` exit 0; `npm test` 1637 pass, 5 skipped, 0 fail
+  (Node v22, preinstalled Chromium). Live run: 87 W3C rules, no mapping
+  differences, no errors.
+- **Unverified / known gaps:** the changed workflow has not run on GitHub.
+  Sa11y mappings are not checked, nor is removal of Alfa mappings held in
+  `act-mapping.json`. The baseline is a starting point, not a review: 30 W3C
+  rules are absent from the registry, and registry rules `3ea0c8` and `5b7ae0`
+  are deprecated by W3C.
+- **ACT laboratory:** the 2026-12-20 run resolved no fixture target (145
+  unresolved, 40 unsupported), so its cohort state is not updated and the scan
+  repeats weekly. Not addressed here.
+- **Next safe step:** after merge, dispatch the monthly check once by hand, then
+  investigate the laboratory's target resolution.
+
 ## 2026-12-25 remaining runtime dependency upgrade (follow-up to #360)
 
 - **Branch:** `deps/non-engine-upgrades-2026-12-25`, based on `904960e1`.

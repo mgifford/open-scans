@@ -14,10 +14,10 @@ if (!existsSync(path)) {
   const status = JSON.parse(readFileSync(path, 'utf8'))
 
   if (status.outdated.length === 0) {
-    lines.push('All installed engines match the latest npm release.')
+    lines.push('All checked engines and supporting packages match the latest npm release.')
   } else {
     lines.push(
-      `${status.outdated.length} engine dependency(ies) are behind the latest npm release.`,
+      `${status.outdated.length} engine or supporting package(s) are behind the latest npm release.`,
       'The weekly comparison does not change until the lockfile is updated deliberately.',
       '',
       '| Package | Installed | Latest |',
