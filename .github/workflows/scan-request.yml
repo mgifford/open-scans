@@ -39,9 +39,7 @@ jobs:
       - name: Persist event payload
         run: |
           mkdir -p .tmp
-          cat > .tmp/issue-event.json <<'EOF'
-          ${{ toJson(github.event) }}
-          EOF
+          cp "$GITHUB_EVENT_PATH" .tmp/issue-event.json
 
       - name: Resolve requested browser
         # ALFA always needs chromium (it drives its own Puppeteer browser,
@@ -226,6 +224,9 @@ jobs:
 
       - name: Commit and push report artifacts
         id: commit-report
+        env:
+          # Issue text is untrusted: pass it as a variable, never inside the script.
+          SCAN_TITLE: ${{ steps.meta.outputs.scan_title }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -233,7 +234,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No report changes to commit."
           else
-            git commit -m "chore(scan): issue #${{ github.event.issue.number }} ${{ steps.meta.outputs.scan_title }}"
+            git commit -m "chore(scan): issue #${{ github.event.issue.number }} ${SCAN_TITLE}"
             
             # Push wrapper that fails fast with a clear diagnostic when GitHub
             # secret-scanning push protection rejects the commit. The scanner

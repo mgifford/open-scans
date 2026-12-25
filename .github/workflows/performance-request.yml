@@ -36,9 +36,7 @@ jobs:
       - name: Persist event payload
         run: |
           mkdir -p .tmp
-          cat > .tmp/issue-event.json <<'EOF'
-          ${{ toJson(github.event) }}
-          EOF
+          cp "$GITHUB_EVENT_PATH" .tmp/issue-event.json
 
       - name: Validate performance request
         id: validate
