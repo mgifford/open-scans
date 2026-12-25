@@ -1,13 +1,13 @@
 {
   "schemaVersion": "open-scans-engine-profiles/1",
-  "lastVerified": "2026-12-11",
+  "lastVerified": "2026-12-25",
   "notes": "Profiles describe documented scope and Open Scans' integration. They are not rankings. A narrower intended scope is not inherently a quality deficiency. Where a reporting philosophy is not documented, it is marked unknown rather than inferred from finding counts.",
   "engines": [
     {
       "id": "axe",
       "name": "axe-core",
       "package": "axe-core",
-      "installedVersion": "4.14.0",
+      "installedVersion": "4.14.1",
       "operational": true,
       "purpose": "General-purpose automated accessibility rule engine used through Playwright.",
       "intendedAudience": "Developers, QA engineers and accessibility specialists integrating automated checks into development workflows.",
@@ -41,13 +41,13 @@
         "https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md",
         "https://www.deque.com/blog/why-false-claims-and-false-positives-ruin-digital-accessibility-programs/"
       ],
-      "lastVerified": "2026-12-11"
+      "lastVerified": "2026-12-25"
     },
     {
       "id": "alfa",
       "name": "Siteimprove ALFA",
       "package": "@siteimprove/alfa-cli",
-      "installedVersion": "0.84.2",
+      "installedVersion": "0.84.5",
       "operational": true,
       "purpose": "Standards-oriented automated rule engine with ACT-linked rules and EARL output.",
       "intendedAudience": "Accessibility specialists, researchers and developers investigating standards conformance and ACT rule behaviour.",
@@ -66,7 +66,7 @@
       "levels": "A, AA, AAA, and rules with no WCAG counterpart.",
       "bestPracticeRules": "ALFA has rules with no WCAG counterpart; mapping to best practice is preserved and not converted into an AA failure.",
       "manualReviewMechanism": "ALFA can return cantTell; Open Scans counts it but does not treat it as a failure or a pass.",
-      "actImplementationClaim": "The W3C Alfa ACT implementation report covers version 0.118.0; Open Scans runs 0.84.2. Mapping evidence is therefore not version-aligned.",
+      "actImplementationClaim": "The W3C Alfa ACT implementation report covers version 0.118.0; Open Scans runs 0.84.5 with @siteimprove/alfa-rules 0.121.0. Mapping evidence is therefore not version-aligned.",
       "actMappingEvidence": "W3C Alfa implementation report plus the generated axe/ALFA mapping; versionAligned=false.",
       "reportingPhilosophy": "The upstream W3C report documents ACT consistency for specific procedures. Other reporting philosophy is not inferred here.",
       "falsePositiveApproach": "Separates failed from cantTell and inapplicable; Open Scans does not promote cantTell to a failure.",
@@ -80,13 +80,13 @@
         "https://alfa.siteimprove.com/",
         "https://www.w3.org/WAI/standards-guidelines/act/implementations/alfa/"
       ],
-      "lastVerified": "2026-12-11"
+      "lastVerified": "2026-12-25"
     },
     {
       "id": "equalAccess",
       "name": "IBM Equal Access Accessibility Checker",
       "package": "accessibility-checker",
-      "installedVersion": "4.0.30",
+      "installedVersion": "4.0.36",
       "operational": true,
       "purpose": "Automated accessibility checking integrated into CI and test frameworks, with policy levels for violations and review items.",
       "intendedAudience": "Development teams and accessibility reviewers integrating checks into CI and test suites.",
@@ -104,7 +104,7 @@
       "levels": "A and AA in the public ACT report; policy values also include recommendations and manual review.",
       "bestPracticeRules": "The engine exposes recommendation and manual policy values; Open Scans does not convert those into AA failures.",
       "manualReviewMechanism": "Manual policy outcomes are counted as cantTell. Target-level manual items are not retained as observations in the current integration.",
-      "actImplementationClaim": "The W3C Equal Access implementation report covers 3.1.42-rc.0; Open Scans runs 4.0.30 and does not claim version-aligned equivalence.",
+      "actImplementationClaim": "The W3C Equal Access implementation report covers 3.1.42-rc.0; Open Scans runs 4.0.36 and does not claim version-aligned equivalence.",
       "actMappingEvidence": "W3C Equal Access implementation report; registry mappings are versionAligned=false.",
       "reportingPhilosophy": "The checker exposes configurable fail levels and policy severities. Open Scans' filter is documented above; it is not the engine's only possible policy.",
       "falsePositiveApproach": "Policy levels separate violation from potential violation and manual review; Open Scans preserves that distinction only as counts for potential/manual outcomes.",
@@ -118,13 +118,13 @@
         "https://www.ibm.com/able/toolkit/verify/overview",
         "https://www.w3.org/WAI/standards-guidelines/act/implementations/equal-access/"
       ],
-      "lastVerified": "2026-12-11"
+      "lastVerified": "2026-12-25"
     },
     {
       "id": "accesslint",
       "name": "AccessLint",
       "package": "@accesslint/core",
-      "installedVersion": "0.17.0",
+      "installedVersion": "0.21.0",
       "operational": true,
       "purpose": "Pure accessibility rule engine that can run in a browser, test environment or CI.",
       "intendedAudience": "Development teams running accessibility checks in test suites, CI and pull-request workflows.",
@@ -142,7 +142,7 @@
       "levels": "A, AA and best practice.",
       "bestPracticeRules": "Included by the engine; Open Scans attempts to keep best-practice mapping separate, but rule metadata may come from local axe metadata for some rules.",
       "manualReviewMechanism": "The current integration receives violations; no explicit target-level manual-review outcome is retained.",
-      "actImplementationClaim": "The W3C @accesslint/core implementation report covers 0.21.0; Open Scans runs 0.17.0 and does not claim version-aligned equivalence.",
+      "actImplementationClaim": "The W3C @accesslint/core implementation report covers 0.21.0; Open Scans runs 0.21.0. Stored mapping metadata still records the earlier 0.17.0 scan version and versionAligned=false until it is re-verified.",
       "actMappingEvidence": "W3C @accesslint/core implementation report; registry mappings are versionAligned=false.",
       "reportingPhilosophy": "Documented as a rule engine covering WCAG 2.2 A/AA with best-practice rules. Its commercial CI product is not evaluated here.",
       "falsePositiveApproach": "Not documented as a separate reporting policy in the package README. Open Scans does not infer one from finding counts.",
@@ -155,13 +155,13 @@
         "https://github.com/AccessLint/accesslint",
         "https://www.w3.org/WAI/standards-guidelines/act/implementations/accesslint-core/"
       ],
-      "lastVerified": "2026-12-11"
+      "lastVerified": "2026-12-25"
     },
     {
       "id": "sa11y",
       "name": "Sa11y",
       "package": "sa11y",
-      "installedVersion": "5.1.0",
+      "installedVersion": "5.2.2",
       "operational": true,
       "purpose": "Content-focused in-page accessibility quality-assurance assistant.",
       "intendedAudience": "Content authors and editors, and teams that want content-level checks alongside code checks.",
@@ -196,7 +196,7 @@
         "https://sa11y.netlify.app/developers/",
         "https://github.com/ryersondmp/sa11y"
       ],
-      "lastVerified": "2026-12-11"
+      "lastVerified": "2026-12-25"
     }
   ]
 }

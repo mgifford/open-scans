@@ -23,7 +23,7 @@ import { isUrlInScope } from "./scope.mjs";
 import { computeA11yPatternFingerprint, computeA11yOccurrenceFingerprint } from "./fingerprint-core.mjs";
 import { redactStringsDeep } from "./redact-secrets.mjs";
 import { getEngineExecution, formatEngineExecution } from "./engine-execution.mjs";
-import { buildObservationArtifact, classifyLocator, getInstalledEngineVersions, isSpecificLocator } from "./observations.mjs";
+import { buildObservationArtifact, classifyLocator, getInstalledAxeCoreVersion, getInstalledEngineVersions, isSpecificLocator } from "./observations.mjs";
 import { collectFindingFingerprints } from "./finding-keys.mjs";
 import { buildReportSummary, formatEngineInventory } from "./report-summary.mjs";
 import { correlateObservations } from "./correlation.mjs";
@@ -215,18 +215,9 @@ async function loadAxeDependencies() {
       playwright = await import("playwright");
       axePlaywright = await import("@axe-core/playwright");
 
-      // Get axe-core version from package.json
-      try {
-        const axeCorePackageJson = JSON.parse(
-          readFileSync(
-            fileURLToPath(new URL("../node_modules/axe-core/package.json", import.meta.url)),
-            "utf8"
-          )
-        );
-        axeCoreVersion = axeCorePackageJson.version;
-      } catch {
-        axeCoreVersion = "4.11"; // Fallback version
-      }
+      // Read the copy that @axe-core/playwright actually loads. It may be
+      // nested because another dependency pins a different axe-core version.
+      axeCoreVersion = getInstalledAxeCoreVersion() || "4.11";
     } catch (error) {
       console.warn("Playwright/axe-core not available:", error.message);
     }

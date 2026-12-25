@@ -137,6 +137,8 @@ test("formatAlfaRule handles SIA-R7, SIA-R42, and SIA-R59 rules from problem rep
   const r7 = formatAlfaRule("https://alfa.siteimprove.com/rules/sia-r7");
   assert.strictEqual(r7.id, "SIA-R7");
   assert.strictEqual(r7.name, "lang attributes within the <body> element have a valid value");
+  assert.deepStrictEqual(r7.wcagCriteria, ["3.1.2"]);
+  assert.strictEqual(r7.conformanceLevel, "AA");
   assert.ok(r7.description !== null);
 
   const r42 = formatAlfaRule("https://alfa.siteimprove.com/rules/sia-r42");

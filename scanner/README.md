@@ -78,11 +78,11 @@ through the issue form (`ALL` or an explicit `Engine: axe, sa11y` line) or the
 Editoria11y; Open Scans runs the published browser bundle headlessly on public
 pages and does not need Drupal, a CMS, or Editoria11y's sync layer.
 
-- Adapter: `scanner/sa11y.mjs`, pinned to the `sa11y` npm package (5.1.0).
+- Adapter: `scanner/sa11y.mjs`, pinned to the `sa11y` npm package (5.2.2).
 - Findings: native test keys (`MISSING_ALT`, `HEADING_EMPTY`, …), native
   `error`/`warning`/`good` classification, absolute XPath and HTML evidence.
 - Configuration: `{headless: true, checkRoot: "body", developerChecksOnByDefault: true}`.
-  Developer checks are enabled because Sa11y 5.1.0 hides several ACT-mapped
+  Developer checks are enabled because Sa11y 5.2.2 hides several ACT-mapped
   checks (for example `BTN_EMPTY`) behind that option; the upstream conformance
   suite does the same. `formLabelsPlugin` is **not** enabled, so form-label
   checks that need it do not run.

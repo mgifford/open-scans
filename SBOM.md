@@ -21,16 +21,16 @@ This document tracks primary software components used by `open-scans`, including
 
 | Package | Requested | Resolved | License |
 |---|---|---|---|
-| `@accesslint/core` | `^0.17.0` | `0.17.0` | MIT |
-| `@axe-core/playwright` | `^4.14.0` | `4.14.0` | MPL-2.0 |
+| `@accesslint/core` | `^0.21.0` | `0.21.0` | MIT |
+| `@axe-core/playwright` | `^4.14.1` | `4.14.1` | MPL-2.0 |
 | `@cucumber/cucumber` | `^13.3.0` | `13.3.0` | MIT |
-| `@siteimprove/alfa-cli` | `^0.84.2` | `0.84.2` | MIT |
-| `@siteimprove/alfa-formatter-earl` | `^0.84.2` | `0.84.2` | MIT |
-| `@siteimprove/alfa-formatter-json` | `^0.84.2` | `0.84.2` | MIT |
-| `accessibility-checker` | `^4.0.30` | `4.0.30` | Apache-2.0 |
+| `@siteimprove/alfa-cli` | `^0.84.5` | `0.84.5` | MIT |
+| `@siteimprove/alfa-formatter-earl` | `^0.84.5` | `0.84.5` | MIT |
+| `@siteimprove/alfa-formatter-json` | `^0.84.5` | `0.84.5` | MIT |
+| `accessibility-checker` | `^4.0.36` | `4.0.36` | Apache-2.0 |
 | `lighthouse` | `13.6.0` (exact) | `13.6.0` | Apache-2.0 |
 | `playwright` | `^1.64.1` | `1.64.1` | Apache-2.0 |
-| `sa11y` | `5.1.0` | `5.1.0` | GPL-2.0-or-later |
+| `sa11y` | `5.2.2` | `5.2.2` | GPL-2.0-or-later |
 | `semantica11y` | `^1.0.1` | `1.0.1` | MIT |
 | `@playwright/test` | `^1.64.1` | `1.64.1` | Apache-2.0 |
 | `jsonld` | `9.0.0` (dev-only) | `9.0.0` | BSD-3-Clause |
@@ -43,9 +43,9 @@ devDependency pins the validator version without changing runtime scanning.
 ### AccessLint licence
 
 AccessLint is **MIT-licensed**. On 2026-12-13 GitHub reported the recognised
-licence for `AccessLint/accesslint` as MIT, and the published npm tarballs for
-`@accesslint/core@0.17.0` (the resolved Open Scans dependency) and `0.21.0`
-both include the MIT `LICENSE` file (Copyright (c) 2026 AccessLint).
+licence for `AccessLint/accesslint` as MIT, and the resolved npm tarball for
+`@accesslint/core@0.21.0` includes the MIT `LICENSE` file (Copyright (c) 2026
+AccessLint).
 
 `@accesslint/core` remains a supported Open Scans engine.
 

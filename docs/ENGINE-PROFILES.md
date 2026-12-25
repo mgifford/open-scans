@@ -1,6 +1,6 @@
 # Engine profiles
 
-**Profiles verified:** 2026-12-11
+**Profiles verified:** 2026-12-25
 
 Profiles describe documented scope and Open Scans' integration. They are not rankings. A narrower intended scope is not inherently a quality deficiency. Where a reporting philosophy is not documented, it is marked unknown rather than inferred from finding counts.
 
@@ -10,18 +10,18 @@ A profile describes documented scope and this project's integration. It is not a
 
 | Engine | Package | Version | Intended audience | ACT claim |
 | :--- | :--- | :--- | :--- | :--- |
-| axe-core | `axe-core` | 4.14.0 | Developers, QA engineers and accessibility specialists integrating automated checks into development workflows. | No W3C ACT implementation report is claimed here. Mappings are recorded from the published Deque ACT reports and may cover a different engine version. |
-| Siteimprove ALFA | `@siteimprove/alfa-cli` | 0.84.2 | Accessibility specialists, researchers and developers investigating standards conformance and ACT rule behaviour. | The W3C Alfa ACT implementation report covers version 0.118.0; Open Scans runs 0.84.2. Mapping evidence is therefore not version-aligned. |
-| IBM Equal Access Accessibility Checker | `accessibility-checker` | 4.0.30 | Development teams and accessibility reviewers integrating checks into CI and test suites. | The W3C Equal Access implementation report covers 3.1.42-rc.0; Open Scans runs 4.0.30 and does not claim version-aligned equivalence. |
-| AccessLint | `@accesslint/core` | 0.17.0 | Development teams running accessibility checks in test suites, CI and pull-request workflows. | The W3C @accesslint/core implementation report covers 0.21.0; Open Scans runs 0.17.0 and does not claim version-aligned equivalence. |
-| Sa11y | `sa11y` | 5.1.0 | Content authors and editors, and teams that want content-level checks alongside code checks. | No W3C ACT implementation report is claimed. Mappings come from Sa11y's published conformance mapping file and are versionAligned=false. |
+| axe-core | `axe-core` | 4.14.1 | Developers, QA engineers and accessibility specialists integrating automated checks into development workflows. | No W3C ACT implementation report is claimed here. Mappings are recorded from the published Deque ACT reports and may cover a different engine version. |
+| Siteimprove ALFA | `@siteimprove/alfa-cli` | 0.84.5 | Accessibility specialists, researchers and developers investigating standards conformance and ACT rule behaviour. | The W3C Alfa ACT implementation report covers version 0.118.0; Open Scans runs 0.84.5 with @siteimprove/alfa-rules 0.121.0. Mapping evidence is therefore not version-aligned. |
+| IBM Equal Access Accessibility Checker | `accessibility-checker` | 4.0.36 | Development teams and accessibility reviewers integrating checks into CI and test suites. | The W3C Equal Access implementation report covers 3.1.42-rc.0; Open Scans runs 4.0.36 and does not claim version-aligned equivalence. |
+| AccessLint | `@accesslint/core` | 0.21.0 | Development teams running accessibility checks in test suites, CI and pull-request workflows. | The W3C @accesslint/core implementation report covers 0.21.0; Open Scans runs 0.21.0. Stored mapping metadata still records the earlier 0.17.0 scan version and versionAligned=false until it is re-verified. |
+| Sa11y | `sa11y` | 5.2.2 | Content authors and editors, and teams that want content-level checks alongside code checks. | No W3C ACT implementation report is claimed. Mappings come from Sa11y's published conformance mapping file and are versionAligned=false. |
 
 QualWeb is intentionally not operational. It remains a legacy engine key for old artifacts and is not selectable.
 
 ## axe-core
 
 - **Package:** `axe-core`
-- **Installed version:** 4.14.0
+- **Installed version:** 4.14.1
 - **Operational:** yes
 - **Purpose:** General-purpose automated accessibility rule engine used through Playwright.
 - **Intended audience:** Developers, QA engineers and accessibility specialists integrating automated checks into development workflows.
@@ -33,7 +33,7 @@ QualWeb is intentionally not operational. It remains a legacy engine key for old
 - **ACT mapping evidence:** scanner/data/act-registry.json; verified mappings from the Deque ACT mapping source, versionAligned=false for the published report version.
 - **Documented reporting philosophy:** Deque publicly describes a verification-first product and a zero-false-positive goal. Open Scans does not independently verify that goal and does not use it as a ranking claim.
 - **Documented approach to false positives:** Reports violations separately from incomplete results; Open Scans keeps best-practice findings out of AA failure counts.
-- **Last verification:** 2026-12-11
+- **Last verification:** 2026-12-25
 
 ### Supported testing scope
 
@@ -64,7 +64,7 @@ QualWeb is intentionally not operational. It remains a legacy engine key for old
 ## Siteimprove ALFA
 
 - **Package:** `@siteimprove/alfa-cli`
-- **Installed version:** 0.84.2
+- **Installed version:** 0.84.5
 - **Operational:** yes
 - **Purpose:** Standards-oriented automated rule engine with ACT-linked rules and EARL output.
 - **Intended audience:** Accessibility specialists, researchers and developers investigating standards conformance and ACT rule behaviour.
@@ -72,11 +72,11 @@ QualWeb is intentionally not operational. It remains a legacy engine key for old
 - **Levels:** A, AA, AAA, and rules with no WCAG counterpart.
 - **Best-practice rules:** ALFA has rules with no WCAG counterpart; mapping to best practice is preserved and not converted into an AA failure.
 - **Manual-review or uncertain-result mechanism:** ALFA can return cantTell; Open Scans counts it but does not treat it as a failure or a pass.
-- **ACT implementation claim:** The W3C Alfa ACT implementation report covers version 0.118.0; Open Scans runs 0.84.2. Mapping evidence is therefore not version-aligned.
+- **ACT implementation claim:** The W3C Alfa ACT implementation report covers version 0.118.0; Open Scans runs 0.84.5 with @siteimprove/alfa-rules 0.121.0. Mapping evidence is therefore not version-aligned.
 - **ACT mapping evidence:** W3C Alfa implementation report plus the generated axe/ALFA mapping; versionAligned=false.
 - **Documented reporting philosophy:** The upstream W3C report documents ACT consistency for specific procedures. Other reporting philosophy is not inferred here.
 - **Documented approach to false positives:** Separates failed from cantTell and inapplicable; Open Scans does not promote cantTell to a failure.
-- **Last verification:** 2026-12-11
+- **Last verification:** 2026-12-25
 
 ### Supported testing scope
 
@@ -106,7 +106,7 @@ QualWeb is intentionally not operational. It remains a legacy engine key for old
 ## IBM Equal Access Accessibility Checker
 
 - **Package:** `accessibility-checker`
-- **Installed version:** 4.0.30
+- **Installed version:** 4.0.36
 - **Operational:** yes
 - **Purpose:** Automated accessibility checking integrated into CI and test frameworks, with policy levels for violations and review items.
 - **Intended audience:** Development teams and accessibility reviewers integrating checks into CI and test suites.
@@ -114,11 +114,11 @@ QualWeb is intentionally not operational. It remains a legacy engine key for old
 - **Levels:** A and AA in the public ACT report; policy values also include recommendations and manual review.
 - **Best-practice rules:** The engine exposes recommendation and manual policy values; Open Scans does not convert those into AA failures.
 - **Manual-review or uncertain-result mechanism:** Manual policy outcomes are counted as cantTell. Target-level manual items are not retained as observations in the current integration.
-- **ACT implementation claim:** The W3C Equal Access implementation report covers 3.1.42-rc.0; Open Scans runs 4.0.30 and does not claim version-aligned equivalence.
+- **ACT implementation claim:** The W3C Equal Access implementation report covers 3.1.42-rc.0; Open Scans runs 4.0.36 and does not claim version-aligned equivalence.
 - **ACT mapping evidence:** W3C Equal Access implementation report; registry mappings are versionAligned=false.
 - **Documented reporting philosophy:** The checker exposes configurable fail levels and policy severities. Open Scans' filter is documented above; it is not the engine's only possible policy.
 - **Documented approach to false positives:** Policy levels separate violation from potential violation and manual review; Open Scans preserves that distinction only as counts for potential/manual outcomes.
-- **Last verification:** 2026-12-11
+- **Last verification:** 2026-12-25
 
 ### Supported testing scope
 
@@ -147,7 +147,7 @@ QualWeb is intentionally not operational. It remains a legacy engine key for old
 ## AccessLint
 
 - **Package:** `@accesslint/core`
-- **Installed version:** 0.17.0
+- **Installed version:** 0.21.0
 - **Operational:** yes
 - **Purpose:** Pure accessibility rule engine that can run in a browser, test environment or CI.
 - **Intended audience:** Development teams running accessibility checks in test suites, CI and pull-request workflows.
@@ -155,11 +155,11 @@ QualWeb is intentionally not operational. It remains a legacy engine key for old
 - **Levels:** A, AA and best practice.
 - **Best-practice rules:** Included by the engine; Open Scans attempts to keep best-practice mapping separate, but rule metadata may come from local axe metadata for some rules.
 - **Manual-review or uncertain-result mechanism:** The current integration receives violations; no explicit target-level manual-review outcome is retained.
-- **ACT implementation claim:** The W3C @accesslint/core implementation report covers 0.21.0; Open Scans runs 0.17.0 and does not claim version-aligned equivalence.
+- **ACT implementation claim:** The W3C @accesslint/core implementation report covers 0.21.0; Open Scans runs 0.21.0. Stored mapping metadata still records the earlier 0.17.0 scan version and versionAligned=false until it is re-verified.
 - **ACT mapping evidence:** W3C @accesslint/core implementation report; registry mappings are versionAligned=false.
 - **Documented reporting philosophy:** Documented as a rule engine covering WCAG 2.2 A/AA with best-practice rules. Its commercial CI product is not evaluated here.
 - **Documented approach to false positives:** Not documented as a separate reporting policy in the package README. Open Scans does not infer one from finding counts.
-- **Last verification:** 2026-12-11
+- **Last verification:** 2026-12-25
 
 ### Supported testing scope
 
@@ -187,7 +187,7 @@ QualWeb is intentionally not operational. It remains a legacy engine key for old
 ## Sa11y
 
 - **Package:** `sa11y`
-- **Installed version:** 5.1.0
+- **Installed version:** 5.2.2
 - **Operational:** yes
 - **Purpose:** Content-focused in-page accessibility quality-assurance assistant.
 - **Intended audience:** Content authors and editors, and teams that want content-level checks alongside code checks.
@@ -199,7 +199,7 @@ QualWeb is intentionally not operational. It remains a legacy engine key for old
 - **ACT mapping evidence:** Sa11y conformance/mapping/act-rule-mapping.js; entries marked todo by upstream are not imported; plugin-dependent mappings are omitted.
 - **Documented reporting philosophy:** The upstream README states Sa11y is content-oriented and is not a comprehensive code analysis tool.
 - **Documented approach to false positives:** Uses errors and warnings and emphasises content-author remediation. Warnings are not treated as WCAG failures by Open Scans.
-- **Last verification:** 2026-12-11
+- **Last verification:** 2026-12-25
 
 ### Supported testing scope
 

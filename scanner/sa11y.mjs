@@ -31,7 +31,7 @@ const LAUNCH_TIMEOUT_MS = Number(process.env.PLAYWRIGHT_LAUNCH_TIMEOUT_MS || "30
 export const SA11Y_DEFAULT_OPTIONS = Object.freeze({
   headless: true,
   checkRoot: "body",
-  // Sa11y 5.1.0 hides several ACT-mapped checks (for example BTN_EMPTY for
+  // Sa11y 5.2.2 hides several ACT-mapped checks (for example BTN_EMPTY for
   // 97a4e1) behind developerChecksOnByDefault. The upstream conformance suite
   // enables it, so the comparison runs the same surface it reports on.
   developerChecksOnByDefault: true,

@@ -224,16 +224,19 @@ Report-only ACT rules keep `null` metadata rather than invented titles. Two
 earlier ALFA candidates were removed because the W3C report contradicts them:
 it does not list `09o5cg` (enhanced contrast) or `afw4f7` (minimum contrast),
 so `sia-r66` and `sia-r69` are recorded in `noActCounterpart` instead of being
-compared as ACT rules. Because every report covers a different engine version
+compared as ACT rules. Because some reports cover a different engine version
 than the one we run, `versionAligned` stays `false` and no verified-equivalence
 claim is made.
 
 Version alignment is explicit. The axe implementation report covers 4.10.2
-while 4.12.1 runs, the generated ALFA mapping records 0.111.0, and the current
-ALFA implementation report covers 0.118.0, while 0.84.2 runs, so
-`versionAligned` is `false` for those mappings. A correlated issue whose
-participants are all mapped but not version-aligned is reported as
-`act-verified-different-version`, not as verified equivalence.
+while 4.14.1 runs, the generated ALFA mapping records 0.111.0, and the current
+ALFA implementation report covers 0.118.0, while 0.84.5 runs, so
+`versionAligned` is `false` for those mappings. The AccessLint implementation
+report covers 0.21.0, the version now installed, but its stored registry
+mappings still record the earlier 0.17.0 verification-time version and remain
+`versionAligned=false`. A correlated issue whose participants are all mapped
+but not version-aligned is reported as `act-verified-different-version`, not as
+verified equivalence.
 
 ### Refreshing the report-derived mappings
 
@@ -445,7 +448,7 @@ Trade-off: EARL does not carry an HTML snippet, so ALFA failures now have
 Sa11y and Editoria11y share one checking engine and one rule set. Open Scans
 adds a single engine identifier, `sa11y` (display name **Sa11y**); there is no
 separate `editoria11y` engine. The adapter loads the pinned `sa11y` npm package
-(5.1.0) UMD bundle and language bundle in a headless Playwright page, waits for
+(5.2.2) UMD bundle and language bundle in a headless Playwright page, waits for
 the `sa11y-check-complete` event, and returns native results. It needs no
 Drupal installation, CMS, authentication, or Editoria11y reporting database.
 
@@ -457,7 +460,7 @@ Native evidence is preserved:
   snippet when present;
 - the configured check root and the runtime configuration.
 
-`developerChecksOnByDefault` is enabled because Sa11y 5.1.0 hides several
+`developerChecksOnByDefault` is enabled because Sa11y 5.2.2 hides several
 ACT-mapped checks (for example `BTN_EMPTY`) behind it; the upstream conformance
 suite enables it too. `formLabelsPlugin` is not enabled, so checks that depend on
 it are absent from this profile. Warnings are counted and retained in the raw
