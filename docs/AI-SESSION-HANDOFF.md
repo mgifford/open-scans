@@ -1,13 +1,12 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-24
-**Current checkpoint:** `79a45c8b` on `main` — technology and component evidence
+**Current checkpoint:** `4df1a07b` on `main` — optional EARL 1.0 JSON-LD export
+(#526, PR [#529](https://github.com/mgifford/open-scans/pull/529), merged).
+**Previous checkpoint:** `79a45c8b` on `main` — technology and component evidence
 (#527, PR [#530](https://github.com/mgifford/open-scans/pull/530), merged).
-`feat/earl-jsonld-export-526` (PR
-[#529](https://github.com/mgifford/open-scans/pull/529), ready for review)
-merged that main to resolve conflicts and is still open, not merged. The scan workflow also
-commits checkpoint artifacts to `main`, so these names are handoff checkpoints,
-not necessarily the current head.
+The scan workflow also commits checkpoint artifacts to `main`, so these names are
+handoff checkpoints, not necessarily the current head.
 **Previous checkpoint:** `df966c95` on `main` — explicit benchmark target scope
 fix (#522, PR #523).
 **Previous checkpoint:** `73163119` on `main` — reporting consolidation and
@@ -44,12 +43,12 @@ schemas or tests. Process lessons from this workstream are in
 
 ## 2026-12-24 optional EARL 1.0 JSON-LD export (#526)
 
-- **Branch / PR:** `feat/earl-jsonld-export-526` at `4acb78f0`, plus the
-  `2026-12-24` merge of `main` (`79a45c8b`); PR
-  [#529](https://github.com/mgifford/open-scans/pull/529). Ready for review, not
-  merged.
-  No production scan, schedule change, upstream comment or auto-merge was
-  performed.
+- **Merged:** PR [#529](https://github.com/mgifford/open-scans/pull/529) is
+  squash-merged as `4df1a07b` on 2026-12-24 (branch commits `4acb78f0` feature,
+  `84726a8a` handoff, `eaadc9ca` main merge and `ed2876a5` ready-for-review
+  handoff; issue #526 closed). The remote branch was auto-deleted and the
+  verified local branch was removed. No production scan, schedule change,
+  upstream comment or auto-merge was performed.
 - **What changed:** `scanner/earl-export.mjs` builds a deterministic EARL 1.0
   JSON-LD graph from the redacted report/observations plus explicit execution
   metadata, using the pinned local context in `scanner/data/earl-context.json`.
@@ -96,9 +95,9 @@ schemas or tests. Process lessons from this workstream are in
   `npm run lint` — exit 0; combined targeted suite — **310 pass, 0 fail**;
   `node --test tests/unit/*.test.mjs` — **1604 pass, 5 skipped, 0 fail**
   (1609 tests). This merged branch has not run a live scan.
-- **Next safe step:** review PR #529, run the documented checks and merge after
-  human review; then evaluate exported artifacts with an independent JSON-LD
-  consumer before enabling the export by default.
+- **Next safe step:** evaluate exported artifacts with an independent JSON-LD
+  consumer using the checklist in `docs/EARL-EXPORT.md` before enabling the
+  export by default. Phase 1 is merged and no further code work is queued.
 
 ---
 
@@ -146,12 +145,11 @@ schemas or tests. Process lessons from this workstream are in
   **not** done; `reproduced`/`confirmed`/`rejected` statuses are vocabulary
   only (no reviewed workflow); theme identity/version not separately modelled;
   catalogue is small curated, no-match stays unknown; full fleet analysis
-  stays in Vital Core; no live scan used the opt-in. The #526 EARL work is on
-  separate PR #529 and remains unmerged too.
-- **Next safe step:** review PR #530 and #529, run the documented checks and
-  human-review both; then evaluate the synthetic and real-scan artifacts with
-  an independent reviewer, including a blind Goose-lab round before enabling
-  either collection by default.
+  stays in Vital Core; no live scan used the opt-in. The #526 EARL work merged
+  separately as PR #529 (`4df1a07b`).
+- **Next safe step:** both #530 and #529 are merged; evaluate the synthetic and
+  real-scan artifacts with an independent reviewer, including a blind
+  Goose-lab round before enabling either collection by default.
 
 ---
 
