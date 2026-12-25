@@ -48,7 +48,7 @@ schemas or tests. Process lessons from this workstream are in
 ## 2026-12-25 EARL export defects from the #533 evaluation
 
 - **Issue / branch:** [#533](https://github.com/mgifford/open-scans/issues/533),
-  `claude/modest-wozniak-sk7mn3`. No pull request yet.
+  `claude/modest-wozniak-sk7mn3`, PR [#537](https://github.com/mgifford/open-scans/pull/537).
 - **What changed:** Equal Access potential violations and manual checks are
   asserted as `earl:cantTell`, not `earl:failed`; the adapter now keeps their
   native level as `nativeOutcome`. An engine with unnamed native results is
