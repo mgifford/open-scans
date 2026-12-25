@@ -1,0 +1,272 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2026-12-25T19:11:55.381Z",
+  "issueNumber": 473,
+  "scanTitle": "https://www.toronto.ca/",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 291,
+    "repeatedObservations": 0,
+    "correlatedObservations": 4,
+    "singleEngineObservations": 3,
+    "insufficientEvidenceObservations": 284,
+    "notComparableObservations": 0,
+    "correlatedIssues": 2,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 2,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 3,
+    "relatedFindings": 0,
+    "targetDisagreements": 1
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 291,
+    "rawObservations": 291,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [
+    {
+      "url": "https://www.toronto.ca/home/translate/",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:57612bd29ee66101e53ea69ee02a20b2c56831d44898d38b5f30d790a8f61845:/html[1]/body[1]/section[1]/div[1]/div[4]/div[1]/div[1]/select[1]",
+      "engines": [
+        "accesslint",
+        "axe"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "5e021ef1fd3850dd9bb1214859e2d06df17983441a632cf3bde1e4bab79dbbc5",
+        "dcb40e805ae603fced01afa0764e801906a76e8d04b432edf9c886eea93a39f3"
+      ],
+      "observations": [
+        {
+          "observationId": "5e021ef1fd3850dd9bb1214859e2d06df17983441a632cf3bde1e4bab79dbbc5",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "select-name",
+          "nativeLocator": "#tl",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/44/axe/failures/2"
+        },
+        {
+          "observationId": "dcb40e805ae603fced01afa0764e801906a76e8d04b432edf9c886eea93a39f3",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "labels-and-names/form-label",
+          "nativeLocator": "#tl",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/44/accesslint/failures/3"
+        }
+      ],
+      "correlatedIssueId": "a9165b032c8eebf554f1b75809970519cba4c20b95856ca7a10b8640a78336de",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://www.toronto.ca/sitemap.html",
+      "family": "act:b5c3f8",
+      "familyLabel": "ACT b5c3f8",
+      "targetId": "dom:v1:a9d9e6fe5a5dc19ed11f89fbd232fe6154974756d4e670ebc6e61b5cc8a156ad:/html[1]",
+      "engines": [
+        "accesslint",
+        "axe"
+      ],
+      "actRuleIds": [
+        "b5c3f8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1c75b16e646e1934dfec038eeb5a8045e897190f33156099b781aaf8cf27d114",
+        "db4519d8aca0727b0892cfe0a6f8fe9fa43a06f8cc3316f98475fe875c184f65"
+      ],
+      "observations": [
+        {
+          "observationId": "1c75b16e646e1934dfec038eeb5a8045e897190f33156099b781aaf8cf27d114",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "readable/html-has-lang",
+          "nativeLocator": "html",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/accesslint/failures/11"
+        },
+        {
+          "observationId": "db4519d8aca0727b0892cfe0a6f8fe9fa43a06f8cc3316f98475fe875c184f65",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "html-has-lang",
+          "nativeLocator": "html",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/axe/failures/6"
+        }
+      ],
+      "correlatedIssueId": "9548393b1d7b4262547f325fd0270fffd8629d24d4b6cba8edd4fb11ccd8416b",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    }
+  ],
+  "singles": [
+    {
+      "url": "https://www.toronto.ca/home/311-toronto-at-your-service/",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:cd1f8860ff2f8c1165cd7f8e2729b00f46bd6d4ef1aa30c66ad0e799dc819140:/html[1]/body[1]/main[1]/div[4]/div[1]/div[1]/div[4]/button[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "42624cc852a1f805ea359ea143fef37a617b0ed4cc1cd81f728f5f96f7bcf4cd"
+      ],
+      "observations": [
+        {
+          "observationId": "42624cc852a1f805ea359ea143fef37a617b0ed4cc1cd81f728f5f96f7bcf4cd",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label-content-name-mismatch",
+          "nativeLocator": "#open-chat",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://jobs.toronto.ca/jobsatcity/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:c656284f56ebfec612a38fba6b309d53e53ec8ecb4505fabe37444abe7235bdc:/html[1]/body[1]/div[2]/div[2]/div[1]/div[1]/div[7]/div[1]/span[1]/p[1]/a[1]",
+      "engines": [
+        "accesslint"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "91abff7e191bdd2b9310ec42e9d8ab438bed34bebd210d2f66a49b322b2bf0e6"
+      ],
+      "observations": [
+        {
+          "observationId": "91abff7e191bdd2b9310ec42e9d8ab438bed34bebd210d2f66a49b322b2bf0e6",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "distinguishable/color-contrast",
+          "nativeLocator": "p > a[href=\"/talentcommunity/subscribe/?locale=en_US\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/accesslint/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://jobs.toronto.ca/jobsatcity/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:c656284f56ebfec612a38fba6b309d53e53ec8ecb4505fabe37444abe7235bdc:/html[1]/body[1]/div[2]/div[2]/div[1]/div[1]/div[7]/div[1]/span[1]/p[1]/a[2]",
+      "engines": [
+        "accesslint"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "e10d795260c0087efab7f26993cff216fbe58700bd7512140f17d7fcd7382d8b"
+      ],
+      "observations": [
+        {
+          "observationId": "e10d795260c0087efab7f26993cff216fbe58700bd7512140f17d7fcd7382d8b",
+          "engine": "accesslint",
+          "engineLabel": "AccessLint",
+          "ruleId": "distinguishable/color-contrast",
+          "nativeLocator": "p > a[href=\"/jobsatcity/content/Internal-Jobs/?locale=en_US\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/accesslint/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    }
+  ],
+  "related": [],
+  "disagreements": [
+    {
+      "classification": "target-disagreement",
+      "url": "https://jobs.toronto.ca/jobsatcity/",
+      "family": "act:afw4f7",
+      "targets": [
+        {
+          "targetId": "dom:v1:c656284f56ebfec612a38fba6b309d53e53ec8ecb4505fabe37444abe7235bdc:/html[1]/body[1]/div[2]/div[2]/div[1]/div[1]/div[7]/div[1]/span[1]/p[1]/a[1]",
+          "observationIds": [
+            "91abff7e191bdd2b9310ec42e9d8ab438bed34bebd210d2f66a49b322b2bf0e6"
+          ]
+        },
+        {
+          "targetId": "dom:v1:c656284f56ebfec612a38fba6b309d53e53ec8ecb4505fabe37444abe7235bdc:/html[1]/body[1]/div[2]/div[2]/div[1]/div[1]/div[7]/div[1]/span[1]/p[1]/a[2]",
+          "observationIds": [
+            "e10d795260c0087efab7f26993cff216fbe58700bd7512140f17d7fcd7382d8b"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    }
+  ],
+  "notComparable": []
+}
