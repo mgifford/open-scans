@@ -44,6 +44,32 @@ test("the independent EARL evaluator passes a synthetic export and catches cover
   }
 });
 
+test("the EARL evaluator accepts counted cap omissions and execution problems, not uncounted ones", async () => {
+  const directory = mkdtempSync(join(tmpdir(), "open-scans-evaluate-capped-"));
+  try {
+    const artifacts = join(directory, "artifacts");
+    const input = makeSyntheticEarlInput();
+    input.observations.scan.engineExecution = {
+      ...input.observations.scan.engineExecution,
+      axe: { ...input.observations.scan.engineExecution?.axe, status: "partial" }
+    };
+    writeFileSync(join(directory, "report.json"), JSON.stringify(input.summary));
+    writeFileSync(join(directory, "observations.json"), JSON.stringify(input.observations));
+    const exported = buildEarlExport({ ...input, maxAssertions: 3 });
+    assert.ok(exported.coverage.statusReasons.some((reason) => reason.startsWith("engine execution problem: axe")));
+    writeEarlArtifacts(artifacts, exported);
+    const first = await evaluateEarlExport({ sourceDir: directory, artifactDir: artifacts });
+    assert.deepEqual(first.checks.failed, []);
+
+    exported.coverage.caps.omittedAssertions = 0;
+    writeEarlArtifacts(artifacts, exported);
+    const tampered = await evaluateEarlExport({ sourceDir: directory, artifactDir: artifacts });
+    assert.ok(tampered.checks.failed.some((entry) => entry.name.includes("cap omission")));
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 test("the independent technology evaluator passes a synthetic export and catches denominator tampering", async () => {
   const directory = mkdtempSync(join(tmpdir(), "open-scans-evaluate-technology-"));
   try {

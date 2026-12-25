@@ -25,7 +25,7 @@ const PTR = "http://www.w3.org/2009/pointers#";
 const OS = "https://mgifford.github.io/open-scans/ns/earl#";
 const OUTCOMES = new Set(["failed", "passed", "cantTell", "inapplicable", "untested"].map((key) => `${EARL}${key}`));
 const ALL_ENGINES = ["axe", "alfa", "equalAccess", "accesslint", "sa11y"];
-const ENGINE_ALIASES = { equalaccess: "equalAccess", accesslint: "accesslint", sa11y: "sa11y", alfa: "alfa", axe: "axe" };
+const ENGINE_ALIASES = { equalaccess: "equalAccess", accesslint: "accesslint", sa11y: "sa11y", qualweb: "qualweb", alfa: "alfa", axe: "axe" };
 
 export function resolveEvaluationArgs(argv = process.argv.slice(2)) {
   let sourceDir = null;
@@ -61,12 +61,27 @@ function iri(node, property) {
   return firstValue(node, property)?.["@id"];
 }
 
-function expectedEngines(report) {
+/** Native levels that ask for review; EARL must not state them as failures. */
+const REVIEW_OUTCOMES = new Set(["potentialviolation", "manual"]);
+
+function expectedObservationOutcome(observation) {
+  if (observation.outcome === "failed" && REVIEW_OUTCOMES.has(observation.engine?.originalOutcome)) return "cantTell";
+  return observation.outcome;
+}
+
+function expectedEngines(report, observations) {
   const raw = Array.isArray(report?.engines) ? report.engines : [];
   const out = [];
   for (const entry of raw) {
     if (entry === "all") out.push(...ALL_ENGINES);
     else out.push(ENGINE_ALIASES[String(entry).toLowerCase()] ?? String(entry));
+  }
+  // "all" has meant different engine sets over time. The stored execution
+  // record says which engines that scan actually asked for.
+  if (raw.includes("all")) {
+    for (const engine of Object.keys(observations?.scan?.engineExecution ?? {})) {
+      out.push(ENGINE_ALIASES[engine.toLowerCase()] ?? engine);
+    }
   }
   return [...new Set(out)];
 }
@@ -157,9 +172,17 @@ export async function evaluateEarlExport({ sourceDir, artifactDir }) {
   const assertableObservationIds = [...sourceObservationById.entries()]
     .filter(([, observation]) => observation.outcome !== "advisory")
     .map(([id]) => id);
-  check("every non-advisory source observation has one assertion",
-    assertableObservationIds.every((id) => observationIds.get(id)?.size === 1), {
-      missing: assertableObservationIds.filter((id) => !observationIds.has(id)).slice(0, 10)
+  // Observations are exported before explicit outcomes, so the cap alone
+  // determines how many may be missing. It must be the reported number.
+  const missingObservationIds = assertableObservationIds.filter((id) => !observationIds.has(id));
+  const allowedMissing = Math.max(0, assertableObservationIds.length - (coverage?.caps?.maxAssertions ?? Infinity));
+  check("every non-advisory source observation has one assertion or is a counted cap omission",
+    [...observationIds.values()].every((ids) => ids.size === 1)
+      && missingObservationIds.length === allowedMissing
+      && missingObservationIds.length <= (coverage?.caps?.omittedAssertions ?? 0), {
+      allowedMissing,
+      missingCount: missingObservationIds.length,
+      missing: missingObservationIds.slice(0, 10)
     });
   const explicitIds = new Map();
   for (const assertion of expandedAssertions) {
@@ -249,8 +272,9 @@ export async function evaluateEarlExport({ sourceDir, artifactDir }) {
       check(`mode is automatic for ${observationId}`, false);
     }
 
-    const expectedOutcome = observation.outcome === "failed" ? `${EARL}failed`
-      : observation.outcome === "cantTell" ? `${EARL}cantTell`
+    const sourceOutcome = expectedObservationOutcome(observation);
+    const expectedOutcome = sourceOutcome === "failed" ? `${EARL}failed`
+      : sourceOutcome === "cantTell" ? `${EARL}cantTell`
         : observation.outcome === "advisory" ? null : null;
     if (observation.outcome === "advisory") {
       if (outcome) check(`advisory observation is not asserted as ${observationId}`, false);
@@ -297,7 +321,7 @@ export async function evaluateEarlExport({ sourceDir, artifactDir }) {
   check("source fingerprints and raw refs match every assertion", sourceFingerprintMismatches === 0, { sourceFingerprintMismatches });
   check("source pointer matches every assertion", sourcePointerMismatches === 0, { sourcePointerMismatches });
 
-  const expectedRequested = expectedEngines(report);
+  const expectedRequested = expectedEngines(report, observations);
   const actualRequested = coverage?.engines?.requested ?? [];
   check("coverage requested engines match the report request", [...new Set(actualRequested)].sort().join("|") === [...new Set(expectedRequested)].sort().join("|"), {
     expected: expectedRequested,
@@ -311,7 +335,7 @@ export async function evaluateEarlExport({ sourceDir, artifactDir }) {
 
   const requestedSet = new Set(expectedRequested);
   const reasonEngineNames = [...new Set((coverage?.statusReasons ?? [])
-    .map((reason) => String(reason).match(/^([^:]+):/)?.[1])
+    .map((reason) => String(reason).replace(/^engine execution problem: /, "").match(/^([^:\s]+):/)?.[1])
     .filter(Boolean))];
   const unrequestedReasonEngines = reasonEngineNames.filter((engine) => !requestedSet.has(engine));
   check("status reasons name only requested engines", unrequestedReasonEngines.length === 0, {
@@ -324,7 +348,8 @@ export async function evaluateEarlExport({ sourceDir, artifactDir }) {
     for (const outcome of ["passed", "failed", "cantTell", "inapplicable"]) {
       const total = (row.assertedCounts?.[outcome] ?? 0)
         + (row.omittedByAssertionCap?.[outcome] ?? 0)
-        + (row.aggregateOnly?.[outcome] ?? 0);
+        + (row.aggregateOnly?.[outcome] ?? 0)
+        + (outcome === "failed" ? row.reviewItemsAssertedAsCantTell ?? 0 : 0);
       if (total !== (row.nativeCounts?.[outcome] ?? 0)) aggregateReconciliationMismatches += 1;
     }
   }
@@ -334,8 +359,9 @@ export async function evaluateEarlExport({ sourceDir, artifactDir }) {
 
   const expectedOutcomeCounts = { failed: 0, passed: 0, cantTell: 0, inapplicable: 0, untested: 0 };
   for (const observation of observations.observations ?? []) {
-    if (observation.outcome === "advisory") continue;
-    expectedOutcomeCounts[observation.outcome] = (expectedOutcomeCounts[observation.outcome] ?? 0) + 1;
+    if (observation.outcome === "advisory" || !observationIds.has(observation.observationId)) continue;
+    const outcome = expectedObservationOutcome(observation);
+    expectedOutcomeCounts[outcome] = (expectedOutcomeCounts[outcome] ?? 0) + 1;
   }
   for (const entry of evidence.outcomes ?? []) {
     if (entry.outcome in expectedOutcomeCounts) expectedOutcomeCounts[entry.outcome] += 1;
@@ -346,6 +372,12 @@ export async function evaluateEarlExport({ sourceDir, artifactDir }) {
       expectedOutcomeCounts,
       actual: coverage?.counts?.assertionsByOutcome ?? null
     });
+
+  const incompleteCapture = Object.entries(coverage?.engines?.perEngine ?? {})
+    .filter(([, row]) => row.captureMode === "captured"
+      && ["passed", "cantTell", "inapplicable"].some((outcome) => (row.aggregateOnly?.[outcome] ?? 0) > 0))
+    .map(([engine]) => engine);
+  check("no engine is marked captured while it has unnamed results", incompleteCapture.length === 0, { incompleteCapture });
 
   const anyHistoryPass = Object.values(coverage?.engines?.perEngine ?? {})
     .some((row) => (row.nativeCounts?.passed ?? 0) > 0 || (row.nativeCounts?.cantTell ?? 0) > 0 || (row.nativeCounts?.inapplicable ?? 0) > 0);

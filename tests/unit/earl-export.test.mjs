@@ -458,3 +458,76 @@ test("coverage requested engines come only from the scan request, not installed 
   assert.deepEqual(Object.keys(result.coverage.engines.perEngine), ["axe"]);
   assert.equal(result.coverage.statusReasons.some((reason) => /^(alfa|equalAccess|accesslint|sa11y):/.test(reason)), false);
 });
+
+function withEqualAccessReviewItem() {
+  const input = makeSyntheticEarlInput();
+  const observation = structuredClone(input.observations.observations.find((entry) => entry.outcome === "failed"));
+  observation.observationId = "equal-access-review-item";
+  observation.engine.name = "equalAccess";
+  observation.engine.ruleId = "style_color_misuse";
+  observation.engine.originalOutcome = "potentialviolation";
+  input.observations.observations.push(observation);
+  input.summary.results[0].equalAccess = {
+    executed: true,
+    error: null,
+    counts: { passed: 0, failed: 1, cantTell: 1, inapplicable: 0 }
+  };
+  return { input, observation };
+}
+
+test("a native review item the report counts as failed is asserted as cantTell", () => {
+  const { input, observation } = withEqualAccessReviewItem();
+  const result = build({ observations: input.observations, summary: input.summary });
+  const assertion = assertionForObservation(result.earl, observation.observationId);
+  assert.equal(assertion["earl:result"]["earl:outcome"]["@id"], "earl:cantTell");
+  assert.equal(assertion["os:nativeOutcome"], "potentialviolation");
+  const row = result.coverage.engines.perEngine.equalAccess;
+  assert.equal(row.assertedCounts.failed, 0);
+  assert.equal(row.reviewItemsAssertedAsCantTell, 1);
+  assert.deepEqual(row.aggregateOnly, {});
+  assert.equal(observation.outcome, "failed", "the source observation is not changed");
+});
+
+test("capture that leaves native results unnamed is partial, not captured or complete", () => {
+  const { input } = withEqualAccessReviewItem();
+  input.summary.results[0].equalAccess.counts.passed = 1200;
+  const { coverage } = build({
+    observations: input.observations,
+    summary: input.summary,
+    capture: { ...input.capture, equalAccess: "captured" }
+  });
+  assert.equal(coverage.engines.perEngine.equalAccess.captureMode, "partial");
+  assert.equal(coverage.engines.perEngine.equalAccess.aggregateOnly.passed, 1200);
+  assert.equal(coverage.status, "partial");
+  assert.ok(coverage.statusReasons.some((reason) => /equalAccess: .*passed: 1200/.test(reason)));
+});
+
+test("a requested engine without any record stays visible in coverage", () => {
+  const input = makeSyntheticEarlInput();
+  input.observations.scan.enginesRequested = ["axe", "equalaccess"];
+  delete input.observations.scan.engineExecution;
+  delete input.summary.engineExecution;
+  const { coverage } = build({ observations: input.observations, summary: input.summary });
+  assert.ok(coverage.engines.requested.includes("equalAccess"));
+  assert.equal(coverage.status, "partial");
+});
+
+test("ACT ids from older observations are kept, and the status matches the evidence", () => {
+  const legacyBuild = (actRuleIds) => {
+    const input = makeSyntheticEarlInput();
+    const observation = input.observations.observations.find((entry) => entry.mapping.verifiedActRuleIds.length > 0);
+    const ids = observation.mapping.verifiedActRuleIds;
+    observation.actRuleIds = actRuleIds ?? ids;
+    observation.mapping = { source: "scanner/data/act-registry.json", status: "mapped", verified: true, evidence: "verified" };
+    input.observations.observations = [observation];
+    const { earl } = build({ observations: input.observations, explicitOutcomes: [] });
+    return { ids, node: earl["@graph"].find((entry) => entry["os:actMappingStatus"]) };
+  };
+  const { ids, node } = legacyBuild();
+  assert.equal(node["os:actMappingStatus"], "verified");
+  assert.deepEqual(node["os:verifiedActMappings"].map((entry) => entry["os:actRuleId"]), ids);
+  const unknown = legacyBuild(["zzzzzz"]).node;
+  assert.equal(unknown["os:actMappingStatus"], "unmapped");
+  assert.equal(unknown["os:verifiedActMappings"], undefined);
+  assert.deepEqual(unknown["os:unconfirmedActRuleIds"], ["zzzzzz"]);
+});

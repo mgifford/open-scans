@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { parseAlfaEarl } from "../../scanner/alfa-earl.mjs";
 import { EARL_EXPLICIT_OUTCOMES, buildCaptureMapFromResults, collectExplicitOutcomes } from "../../scanner/earl-export.mjs";
 import { normalizeSa11yOutcome } from "../../scanner/sa11y.mjs";
-import { classifyEqualAccessExplicitOutcome } from "../../scanner/run-scan.mjs";
+import { buildObservation } from "../../scanner/observations.mjs";
+import { classifyEqualAccessExplicitOutcome, equalAccessNativeOutcome } from "../../scanner/run-scan.mjs";
 
 const ALFA_RULE = "https://alfa.siteimprove.com/rules/sia-r66";
 
@@ -125,6 +126,19 @@ test("Equal Access maps explicit outcomes and leaves recommendations advisory", 
   assert.equal(classifyEqualAccessExplicitOutcome({ level: "pass", value: ["INFORMATION", "PASS"] }), null);
   assert.equal(classifyEqualAccessExplicitOutcome({ level: "pass", value: ["VIOLATION", "FAIL"] }), "passed");
   assert.equal(classifyEqualAccessExplicitOutcome({ level: "something-new", value: ["VIOLATION", "UNKNOWN"] }), null);
+});
+
+test("Equal Access review rows keep their native level without changing the ordinary outcome", () => {
+  assert.equal(equalAccessNativeOutcome({ level: "violation", value: ["VIOLATION", "FAIL"] }), "failed");
+  assert.equal(equalAccessNativeOutcome({ level: "manual", value: ["VIOLATION", "MANUAL"] }), "manual");
+  const failure = { rule: "style_color_misuse", xpath: "/html[1]", message: "Verify color use" };
+  const options = { engine: "equalAccess", url: "https://example.invalid/", scanContext: {}, rawEvidenceRef: "x" };
+  const nativeOutcome = equalAccessNativeOutcome({ level: "potentialviolation", value: ["VIOLATION", "POTENTIAL"] });
+  const before = buildObservation({ ...options, failure });
+  const after = buildObservation({ ...options, failure: { ...failure, nativeOutcome } });
+  assert.equal(after.engine.originalOutcome, "potentialviolation");
+  assert.equal(after.outcome, before.outcome);
+  assert.equal(after.observationId, before.observationId);
 });
 
 test("collectExplicitOutcomes reads the in-memory symbol and resolves the explicit target", () => {

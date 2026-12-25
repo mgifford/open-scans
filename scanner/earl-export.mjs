@@ -48,6 +48,13 @@ export const EARL_OUTCOME_IRI = Object.freeze({
 
 const ALL_ENGINES = Object.freeze(["axe", "alfa", "equalAccess", "accesslint", "sa11y"]);
 
+/** Request aliases: scan requests use lowercase engine names. */
+const ENGINE_BY_ALIAS = new Map([...ALL_ENGINES, "qualweb"].map((engine) => [engine.toLowerCase(), engine]));
+
+/** Native levels that ask for human review. The ordinary report counts these
+ * rows with failures, but the engine itself did not report a failure. */
+const NATIVE_REVIEW_OUTCOMES = new Set(["potentialviolation", "manual"]);
+
 const ENGINE_LABELS = Object.freeze({
   axe: "axe",
   alfa: "ALFA",
@@ -132,7 +139,9 @@ function normalizeOutcome(value) {
 function observationOutcome(observation) {
   if (!observation || typeof observation !== "object") return null;
   if (observation.outcome === "advisory" || observation.normalizedOutcome === "advisory") return null;
-  if (observation.outcome === "failed") return "failed";
+  if (observation.outcome === "failed") {
+    return NATIVE_REVIEW_OUTCOMES.has(observation.engine?.originalOutcome) ? "cantTell" : "failed";
+  }
   if (observation.outcome === "cantTell") return "cantTell";
   const fallback = normalizeOutcome(observation.outcome ?? observation.normalizedOutcome);
   return fallback === "advisory" ? null : fallback;
@@ -167,7 +176,7 @@ function engineOrderFor(summary, observations, explicitOutcomes) {
   const requested = [];
   for (const entry of Array.isArray(requestedRaw) ? requestedRaw : [requestedRaw]) {
     if (entry === "all") requested.push(...ALL_ENGINES);
-    else if (entry) requested.push(String(entry));
+    else if (entry) requested.push(ENGINE_BY_ALIAS.get(String(entry).toLowerCase()) ?? String(entry));
   }
   const seen = new Set();
   const ordered = [];
@@ -200,12 +209,23 @@ function describeMappings(engine, ruleId, observationMapping = null) {
   );
   const observedVerified = Array.isArray(observationMapping?.verifiedActRuleIds)
     ? observationMapping.verifiedActRuleIds
-    : observationMapping?.verified === true ? (observationMapping.actRuleIds ?? []) : [];
+    : [];
   const observedCandidate = Array.isArray(observationMapping?.candidateActRuleIds)
     ? observationMapping.candidateActRuleIds
     : [];
-  const verifiedIds = observationMapping ? unique(observedVerified) : registryVerifiedIds;
-  const candidateIds = observationMapping ? unique(observedCandidate) : registryCandidateIds;
+  // Older observations recorded one actRuleIds list without separating verified
+  // from candidate ids. Only the registry can say which is which; ids it does
+  // not list stay visible as unconfirmed instead of being dropped or promoted.
+  const legacyIds = observationMapping?.legacyActRuleIds ?? [];
+  const verifiedIds = observationMapping
+    ? unique([...observedVerified, ...legacyIds.filter((id) => registryVerifiedIds.includes(id))])
+    : registryVerifiedIds;
+  const candidateIds = observationMapping
+    ? unique([...observedCandidate, ...legacyIds.filter((id) => registryCandidateIds.includes(id))])
+        .filter((id) => !verifiedIds.includes(id))
+    : registryCandidateIds;
+  const unconfirmedIds = unique(legacyIds)
+    .filter((id) => !verifiedIds.includes(id) && !candidateIds.includes(id));
 
   const enrich = (ids, status) => ids.map((actRuleId) => {
     const entries = registryMappings.filter((entry) => entry.actRuleId === actRuleId && entry.status === status);
@@ -227,27 +247,27 @@ function describeMappings(engine, ruleId, observationMapping = null) {
     });
   });
 
-  const observedStatus = observationMapping?.status || observationMapping?.evidence || null;
-  const status = observedStatus && observedStatus !== "unmapped"
-    ? observedStatus
-    : verifiedIds.length > 0 ? "verified" : candidateIds.length > 0 ? "candidate" : "unmapped";
+  // Derived from the evidence itself, so the status can never claim more than
+  // the mapping entries published beside it.
+  const status = verifiedIds.length > 0 ? "verified" : candidateIds.length > 0 ? "candidate" : "unmapped";
 
   return {
     status,
     verified: enrich(verifiedIds, "verified"),
-    candidate: enrich(candidateIds, "candidate")
+    candidate: enrich(candidateIds, "candidate"),
+    unconfirmed: unconfirmedIds
   };
 }
 
 function mappingEvidenceFromObservation(observation) {
   const mapping = observation?.mapping;
   if (!mapping || typeof mapping !== "object") return undefined;
+  const separated = Array.isArray(mapping.verifiedActRuleIds) || Array.isArray(mapping.candidateActRuleIds);
+  const recordedIds = mapping.actRuleIds ?? observation.actRuleIds;
   return {
-    status: mapping.status,
+    legacyActRuleIds: !separated && Array.isArray(recordedIds) ? recordedIds : [],
     verifiedActRuleIds: mapping.verifiedActRuleIds,
     candidateActRuleIds: mapping.candidateActRuleIds,
-    actRuleIds: mapping.actRuleIds,
-    verified: mapping.verified,
     versionAligned: mapping.versionAligned
   };
 }
@@ -586,7 +606,8 @@ function testNodeFor(descriptor) {
       : {}),
     "os:actMappingStatus": mapping.status,
     ...(mapping.verified.length > 0 ? { "os:verifiedActMappings": mapping.verified } : {}),
-    ...(mapping.candidate.length > 0 ? { "os:candidateActMappings": mapping.candidate } : {})
+    ...(mapping.candidate.length > 0 ? { "os:candidateActMappings": mapping.candidate } : {}),
+    ...(mapping.unconfirmed.length > 0 ? { "os:unconfirmedActRuleIds": mapping.unconfirmed } : {})
   });
 }
 
@@ -620,6 +641,33 @@ function countByEngineOutcome(descriptors) {
     byEngine[descriptor.engine][descriptor.outcome] = (byEngine[descriptor.engine][descriptor.outcome] ?? 0) + 1;
   }
   return byEngine;
+}
+
+function sumCounts(counts) {
+  return Object.values(counts).reduce((total, count) => total + count, 0);
+}
+
+/** Keep only positive numeric counts from a stored omittedByEngineOutcome map. */
+function normalizeOmissions(value) {
+  const out = {};
+  for (const [engine, outcomes] of Object.entries(value ?? {})) {
+    for (const [outcome, count] of Object.entries(outcomes ?? {})) {
+      if (!(outcome in EARL_OUTCOME_IRI) || !Number.isInteger(count) || count <= 0) continue;
+      (out[engine] ??= {})[outcome] = count;
+    }
+  }
+  return out;
+}
+
+function mergeEngineOutcomeCounts(left, right) {
+  const out = structuredClone(left);
+  for (const [engine, outcomes] of Object.entries(right)) {
+    out[engine] ??= {};
+    for (const [outcome, count] of Object.entries(outcomes)) {
+      out[engine][outcome] = (out[engine][outcome] ?? 0) + count;
+    }
+  }
+  return out;
 }
 
 function validateObservations(observations) {
@@ -671,6 +719,9 @@ function normalizeCaptureMap(capture, engines, explicitDescriptors, execution) {
  * @param {object} options.observations - redacted observations.json
  * @param {object[]} [options.explicitOutcomes]
  * @param {Record<string,string>|null} [options.capture]
+ * @param {Record<string, Record<string, number>>|null} [options.previouslyOmitted] -
+ *   explicit outcomes an earlier capped export already dropped, from the
+ *   evidence sidecar's omittedByEngineOutcome
  * @param {string|null} [options.generatedAt]
  * @param {number} [options.maxAssertions]
  * @param {boolean} [options.synthetic]
@@ -681,6 +732,7 @@ export function buildEarlExport({
   observations,
   explicitOutcomes = [],
   capture = null,
+  previouslyOmitted = null,
   generatedAt = null,
   maxAssertions = DEFAULT_MAX_EARL_ASSERTIONS,
   synthetic = false
@@ -744,7 +796,11 @@ export function buildEarlExport({
   const allDescriptors = [...observationDescriptors, ...explicitDescriptors];
   const selectedDescriptors = allDescriptors.slice(0, limit);
   const omittedDescriptors = allDescriptors.slice(limit);
-  const truncated = omittedDescriptors.length > 0;
+  const earlierOmissions = normalizeOmissions(previouslyOmitted);
+  const earlierOmittedCount = Object.values(earlierOmissions)
+    .reduce((total, outcomes) => total + sumCounts(outcomes), 0);
+  const omittedCount = omittedDescriptors.length + earlierOmittedCount;
+  const truncated = omittedCount > 0;
 
   const selectedObservations = selectedDescriptors.filter((entry) => entry.sourceType === "observation");
   const selectedExplicit = selectedDescriptors.filter((entry) => entry.sourceType === "explicit-outcome");
@@ -835,9 +891,12 @@ export function buildEarlExport({
     explicitOutcomeByEngine[descriptor.engine][descriptor.outcome] += 1;
   }
 
-  const omittedByEngineOutcome = countByEngineOutcome(omittedDescriptors);
-  const observedByEngineOutcome = countByEngineOutcome(observationDescriptors);
-  const explicitByEngineOutcome = countByEngineOutcome(explicitDescriptors);
+  const omittedByEngineOutcome = mergeEngineOutcomeCounts(countByEngineOutcome(omittedDescriptors), earlierOmissions);
+  const reviewReclassifiedByEngine = {};
+  for (const descriptor of observationDescriptors) {
+    if (descriptor.outcome !== "cantTell" || !NATIVE_REVIEW_OUTCOMES.has(descriptor.originalOutcome)) continue;
+    reviewReclassifiedByEngine[descriptor.engine] = (reviewReclassifiedByEngine[descriptor.engine] ?? 0) + 1;
+  }
 
   const aggregateOnlyByEngine = {};
   const aggregateOnlyTotal = { passed: 0, failed: 0, cantTell: 0, inapplicable: 0 };
@@ -851,9 +910,15 @@ export function buildEarlExport({
     const omitted = omittedByEngineOutcome[engine] ?? {};
     const aggregateOnly = {};
     const differenceReasons = [];
+    const reviewReclassified = reviewReclassifiedByEngine[engine] ?? 0;
+    if (reviewReclassified > 0) {
+      differenceReasons.push(`failed: ${reviewReclassified} result(s) the report counts as failed are native review items (potentialviolation/manual) and are asserted as cantTell`);
+    }
     for (const outcome of ["passed", "failed", "cantTell", "inapplicable"]) {
       if (!native) continue;
-      const remaining = Math.max(0, (native[outcome] ?? 0) - (asserted[outcome] ?? 0) - (omitted[outcome] ?? 0));
+      const accounted = (asserted[outcome] ?? 0) + (omitted[outcome] ?? 0)
+        + (outcome === "failed" ? reviewReclassified : 0);
+      const remaining = Math.max(0, (native[outcome] ?? 0) - accounted);
       if (remaining > 0) {
         aggregateOnly[outcome] = remaining;
         aggregateOnlyTotal[outcome] += remaining;
@@ -865,9 +930,16 @@ export function buildEarlExport({
           differenceReasons.push(`${outcome}: ${remaining} native count(s) are not represented by an explicit source result`);
         }
       }
-      if (native && (native[outcome] ?? 0) < (asserted[outcome] ?? 0) + (omitted[outcome] ?? 0)) {
+      if ((native[outcome] ?? 0) < accounted) {
         differenceReasons.push(`${outcome}: assertions exceed the reported aggregate count; treat the aggregate as not comparable`);
       }
+    }
+    // Capture is only complete when it explains the engine's own totals. An
+    // engine can return summary counts for rows it was never asked to list.
+    const uncaptured = ["passed", "cantTell", "inapplicable"].filter((outcome) => aggregateOnly[outcome] > 0);
+    if (captureMap[engine] === "captured" && uncaptured.length > 0) captureMap[engine] = "partial";
+    if (captureMap[engine] === "partial" && uncaptured.length > 0) {
+      statusReasons.push(`${engine}: the engine counted results it did not name (${uncaptured.map((outcome) => `${outcome}: ${aggregateOnly[outcome]}`).join(", ")})`);
     }
     const engineExecution = execution?.[engine] ?? null;
     if (engineExecution && ["failed", "partial", "notRun"].includes(engineExecution.status)) {
@@ -888,6 +960,7 @@ export function buildEarlExport({
       observationCounts: observationOutcomeByEngine[engine] ?? null,
       explicitOutcomeCounts: explicitOutcomeByEngine[engine] ?? null,
       omittedByAssertionCap: omitted,
+      reviewItemsAssertedAsCantTell: reviewReclassified,
       aggregateOnly,
       differenceReasons
     };
@@ -896,14 +969,15 @@ export function buildEarlExport({
   const resultErrors = (report.results ?? []).filter((result) => result?.error).length;
   if (executionProblems.length > 0) statusReasons.push(...executionProblems.map((item) => `engine execution problem: ${item}`));
   if (resultErrors > 0) statusReasons.push(`${resultErrors} result(s) have an error instead of a completed evaluation`);
-  if (truncated) statusReasons.push(`assertion cap (${limit}) omitted ${omittedDescriptors.length} explicit result(s)`);
+  if (omittedDescriptors.length > 0) statusReasons.push(`assertion cap (${limit}) omitted ${omittedDescriptors.length} explicit result(s)`);
+  if (earlierOmittedCount > 0) statusReasons.push(`an earlier capped export omitted ${earlierOmittedCount} explicit result(s) that are no longer in the stored evidence`);
   for (const [engine, mode] of Object.entries(captureMap)) {
     if (!["axe", "alfa", "equalAccess", "sa11y"].includes(engine)) continue;
     if (mode === "not-collected"
         && !["failed", "notRun"].includes(execution?.[engine]?.status ?? "")) {
       statusReasons.push(`${engine}: explicit pass/cantTell/inapplicable detail was not collected`);
     } else if (mode === "partial") {
-      statusReasons.push(`${engine}: explicit pass/cantTell/inapplicable detail was collected for only some executed runs (for example, checkpoint-reused results)`);
+      statusReasons.push(`${engine}: explicit pass/cantTell/inapplicable detail was collected for only some results (for example, checkpoint-reused results or levels the engine did not list)`);
     }
   }
   const skippedComparison = Number(report.skippedDueToTimeout ?? 0)
@@ -1025,9 +1099,10 @@ export function buildEarlExport({
     },
     caps: {
       maxAssertions: limit,
-      candidateAssertions: allDescriptors.length,
+      candidateAssertions: allDescriptors.length + earlierOmittedCount,
       exportedAssertions: selectedDescriptors.length,
-      omittedAssertions: omittedDescriptors.length,
+      omittedAssertions: omittedCount,
+      omittedByEarlierExport: earlierOmittedCount,
       truncated,
       omittedByEngineOutcome
     },
@@ -1052,7 +1127,8 @@ export function buildEarlExport({
           === (Array.isArray(explicitOutcomes) ? explicitOutcomes.length : 0),
       advisoryOutcomeIsNotMappedToPassOrFailure: true,
       countDifferencePolicy:
-        "Native counts are reconciled as exported assertions + cap omissions + aggregateOnly. " +
+        "Native counts are reconciled as exported assertions + cap omissions + aggregateOnly, " +
+        "plus reviewItemsAssertedAsCantTell for the failed count. " +
         "Aggregate-only counts are never converted into named pass assertions."
     },
     outcomeVocabulary: {
@@ -1069,7 +1145,7 @@ export function buildEarlExport({
       "An engine's silence, failure or aggregate count is not a pass.",
       "No node-level pass is created from an aggregate count. Untested is only used where the engine explicitly reported it.",
       "The existing report, observations, fingerprints and finding IDs are unchanged by this additional export.",
-      ...(truncated ? [`The assertion cap omitted ${omittedDescriptors.length} source result(s); see caps.omittedByEngineOutcome.`] : [])
+      ...(truncated ? [`The assertion cap omitted ${omittedCount} source result(s); see caps.omittedByEngineOutcome.`] : [])
     ],
     independentEvaluationChecklist: [
       "Decode earl.jsonld with an independent JSON-LD consumer using the embedded local context (no remote context fetch).",
@@ -1093,12 +1169,12 @@ export function buildEarlExport({
       scannedAt: scanDate
     },
     counts: {
-      captured: explicitDescriptors.length,
+      captured: explicitDescriptors.length + earlierOmittedCount,
       exported: evidenceOutcomes.length,
-      omittedByAssertionCap: omittedExplicit.length,
+      omittedByAssertionCap: omittedExplicit.length + earlierOmittedCount,
       unmapped: unmappedExplicitOutcomes.length
     },
-    omittedByEngineOutcome: countByEngineOutcome(omittedExplicit),
+    omittedByEngineOutcome: mergeEngineOutcomeCounts(countByEngineOutcome(omittedExplicit), earlierOmissions),
     limitations: [
       "Explicit outcomes are the engine's passed/cantTell/inapplicable detail captured in this scan process.",
       "Checkpoint-reused results do not retain this in-memory detail; failures remain in observations.json.",
