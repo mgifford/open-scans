@@ -32,7 +32,7 @@ This module contains issue parsing, URL safety checks, and scan execution/report
 - `reference-collections.mjs` - Small adapter boundary for future educational collections that do not publish the Goose schema.
 - `false-positive-history.mjs` - Longitudinal view of reviewed incorrect findings and their resolution categories.
 - `reflow-risk.mjs` - WCAG 1.4.10 reflow check (always runs; page-level indicator, not a rule engine).
-- `semantica11y-audit.mjs` - Semantic HTML/ARIA suggestions via `semantica11y` (always runs; reuses axe's rendered HTML, no extra browser launch).
+- `semantica11y-audit.mjs` - Semantic HTML/ARIA suggestions via `semantica11y` (always runs; reuses axe's rendered HTML, no extra browser launch). Semantica11y 1.1.1 marks `aria-expanded` experimental and disables it by default, so Open Scans uses the upstream default; the same release adds decorative-image warnings.
 - `resolve-browser.mjs` - Resolves which Playwright browser (chromium/firefox/webkit) a scan issue requested.
 - `crawl-urls.mjs` - Discovers additional in-scope URLs to scan when requested (origin plus path prefix, project sitemap first).
 - `scheduler-config.mjs` - Validates `scheduler.config.json` and the documented `OPEN_SCANS_*` overrides; cross-checks the batch budget against the scanner wall clock.

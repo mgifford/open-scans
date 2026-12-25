@@ -45,6 +45,64 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
+## 2026-12-25 remaining runtime dependency upgrade (follow-up to #360)
+
+- **Branch:** `deps/non-engine-upgrades-2026-12-25`, based on `904960e1`.
+  Follow-up to the #360 engine upgrade after `npm outdated` listed four
+  remaining direct dependencies.
+- **What changed:** upgraded `playwright` and `@playwright/test`
+  1.64.1 → 1.66.1, `lighthouse` 13.6.0 → 13.9.1 (still exact-pinned), and
+  `semantica11y` 1.0.1 → 1.1.1. Updated SBOM direct versions, the Lighthouse
+  pin in `docs/performance/PR-3-LIGHTHOUSE.md` and `FEATURES.md`, and the
+  Semantica11y note in `scanner/README.md`. `npm outdated` now reports no
+  outdated direct dependencies. The lockfile also moves `axe-core` 4.14.1 to
+  the root because updated Lighthouse resolves it there; the
+  `getInstalledAxeCoreVersion()` resolution added with #360 still reports
+  4.14.1.
+- **Behavior changes reviewed:** Playwright 1.65/1.66 breaking changes are in
+  APIs Open Scans does not use. Lighthouse 13.7–13.9 include performance and
+  trace-engine changes and a new `frame-title-unique` accessibility audit, but
+  Open Scans runs only the performance category. Semantica11y 1.1.1 marks
+  `aria-expanded` experimental and disables it by default (Open Scans keeps
+  the upstream default, so that suggestion no longer runs) and adds a
+  decorative-image warning for `aria-hidden="true"` or
+  `role="presentation"` without `alt=""`. Added a regression test for those
+  defaults.
+- **Verified:** `npm run lint` exit 0; `npm test` with the temporary local
+  Playwright browser revision 1260 (Chrome 161.0.8219.4) — 1633 pass, 1 skip,
+  0 fail; `npm run test:playwright` — 4 pass, 0 fail; `npm outdated` — none;
+  the Lighthouse CLI reports 13.9.1.
+- **Unverified / known gaps:** no live Lighthouse performance run and no live
+  scan. Lighthouse 13.7–13.9 change performance metrics and trace processing,
+  so the next real performance run is a new baseline. The dated
+  `docs/performance/PHASE-0-ASSESSMENT.md` snapshot keeps its 13.6.0
+  historical values. Tests still ran on Node v22.23.5 while `package.json`
+  requires >=26.
+- **Next safe step:** run one controlled performance scan with Lighthouse
+  13.9.1 and check the generated evidence before comparing with 13.6.0
+  baselines. Feature commit `a3a69ff9`; PR
+  [#539](https://github.com/mgifford/open-scans/pull/539).
+
+## 2026-12-25 scheduled wrap-up checkpoint
+
+- **Branch / PR:** `deps/non-engine-upgrades-2026-12-25`, clean at code head
+  `7724a128` and 3 commits ahead of `origin/main` (0 behind), no stashes, no
+  rebase or merge in progress. PR
+  [#539](https://github.com/mgifford/open-scans/pull/539) is open and not a
+  draft. No code changed in this checkpoint; this handoff note is the only
+  addition.
+- **Verified at this checkpoint:** `npm run wrap-up` — clean, 0 stashes,
+  1 open PR. `npm run lint` — exit 0. `node --test tests/unit/*.test.mjs` —
+  1633 pass, 1 skip, 0 fail (1634 tests), exit 0; the skip is the opt-in
+  Sa11y browser integration. PR CI at `7724a128` — Lint and unit tests,
+  BDD Acceptance Tests, AccessLint and all three CodeQL checks passed.
+- **Still unverified:** the gaps in the entry above remain: no live
+  Lighthouse 13.9.1 performance run or live scan, and tests ran on Node
+  v22.23.5 while `package.json` requires >=26.
+- **Next safe step:** review and merge PR #539 (do not auto-merge), then run
+  one controlled performance scan with Lighthouse 13.9.1 and check its
+  evidence before comparing with the 13.6.0 baselines.
+
 ## 2026-12-25 Equal Access review items are no longer failures
 
 - **Branch:** `claude/modest-wozniak-sk7mn3`, follow-up to the #533 evaluation.
