@@ -1,5 +1,7 @@
 # Branch Merge and Cleanup - Completion Report
 
+> **Historical record.** `cleanup-branches.sh` and the "Delete Merged Branches" workflow were one-off tools and were retired in December 2026. The commands below that use them no longer apply.
+
 ## Executive Summary
 
 ✅ **All branches have been successfully merged into main**  
