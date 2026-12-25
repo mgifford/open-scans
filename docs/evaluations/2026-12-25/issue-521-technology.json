@@ -1,0 +1,115 @@
+{
+  "evaluatedAt": "2026-12-25T18:50:35.962Z",
+  "sourceDir": "/Users/mgifford/open-scans/reports/issues/issue-521/2026-12-18T14-39-19-566Z",
+  "artifactDir": "/tmp/open-scans-eval-9e90It",
+  "source": {
+    "issueNumber": 521,
+    "scanTitle": "https://digitalservicescoalition.org/",
+    "scannedAt": "2026-12-18T14:38:33.033Z",
+    "observedEngines": [
+      "axe",
+      "equalaccess"
+    ],
+    "sourceObservations": 143
+  },
+  "artifact": {
+    "bytes": 819720,
+    "status": "complete",
+    "pages": 7,
+    "pagesDetected": 0,
+    "pagesUnknown": 7,
+    "pagesUnobserved": 0,
+    "observations": 143,
+    "componentCandidates": 0,
+    "sourceHypotheses": 143,
+    "candidateGroups": 0,
+    "technologies": [],
+    "caps": {
+      "limits": {
+        "maxObservations": 5000,
+        "maxTechnologiesPerPage": 20,
+        "maxSignalsPerTechnology": 12,
+        "maxAncestors": 5,
+        "maxClassTokens": 12,
+        "maxEvidenceEntries": 20000
+      },
+      "evidenceEntries": {
+        "max": 20000,
+        "used": 132,
+        "limitReached": false
+      },
+      "pageTechnologiesOmitted": 0,
+      "pageSignalsOmitted": 0,
+      "observations": {
+        "max": 5000,
+        "candidates": 143,
+        "included": 143,
+        "omitted": 0
+      },
+      "truncated": false
+    },
+    "coverage": {
+      "sourceObservations": 143,
+      "includedObservations": 143,
+      "omittedObservations": 0,
+      "observationsByEngine": {
+        "axe": 28,
+        "equalAccess": 115
+      },
+      "sourceObservationCountByEngine": {
+        "axe": 28,
+        "equalAccess": 115
+      },
+      "documents": {
+        "total": 7,
+        "withCapturedSnapshot": 7,
+        "snapshotUnavailable": 0,
+        "snapshotTruncated": 0,
+        "snapshotHashMismatches": 0
+      },
+      "engines": {
+        "requested": [
+          "axe",
+          "equalaccess"
+        ],
+        "versions": {
+          "alfa": "0.84.2",
+          "equalAccess": "4.0.30",
+          "accesslint": "0.17.0",
+          "sa11y": "5.1.0",
+          "axe": "4.14.0"
+        },
+        "execution": {
+          "axe": {
+            "status": "executed",
+            "error": null,
+            "executedRuns": 7,
+            "failedRuns": 0
+          },
+          "equalAccess": {
+            "status": "executed",
+            "error": null,
+            "executedRuns": 7,
+            "failedRuns": 0
+          }
+        }
+      },
+      "statusValues": [
+        "unknown",
+        "associated",
+        "candidate-component",
+        "reproduced",
+        "confirmed",
+        "rejected"
+      ],
+      "omittedObservationByEngine": {},
+      "note": "Only existing rendered HTML was read. No extra network request, script interaction, browser launch or device fingerprinting occurred."
+    }
+  },
+  "checks": {
+    "passed": 55,
+    "failed": []
+  },
+  "warnings": [],
+  "result": "pass"
+}

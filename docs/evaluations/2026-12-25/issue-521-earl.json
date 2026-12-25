@@ -1,0 +1,36 @@
+{
+  "evaluatedAt": "2026-12-25T18:50:35.901Z",
+  "sourceDir": "/Users/mgifford/open-scans/reports/issues/issue-521/2026-12-18T14-39-19-566Z",
+  "artifactDir": "/tmp/open-scans-eval-9e90It",
+  "source": {
+    "issueNumber": 521,
+    "scanTitle": "https://digitalservicescoalition.org/",
+    "scannedAt": "2026-12-18T14:38:33.033Z",
+    "requestedEngines": [
+      "axe",
+      "equalAccess"
+    ],
+    "observations": 143
+  },
+  "artifactBytes": {
+    "earl": 509548,
+    "coverage": 10213,
+    "evidence": 874
+  },
+  "status": "partial",
+  "statusReasons": [
+    "axe: explicit pass/cantTell/inapplicable detail was not collected",
+    "equalAccess: explicit pass/cantTell/inapplicable detail was not collected"
+  ],
+  "jsonld": {
+    "loaderCalls": 0,
+    "expandedNodes": 169,
+    "assertions": 143
+  },
+  "checks": {
+    "passed": 21,
+    "failed": []
+  },
+  "warnings": [],
+  "result": "pass"
+}

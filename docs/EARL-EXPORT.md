@@ -239,6 +239,15 @@ failure and the counts-only rule.
   Helper indicators such as the reflow-risk check and Semantica11y are not in
   that inventory and are not exported here.
 
+## First independent evaluation
+
+A local independent evaluation on stored reports (2026-12-25) used an
+independent JSON-LD expander with remote fetching blocked. It found and led to
+the fix for unrequested engines leaking into coverage; the current checked-in
+result JSON is green. Explicit-outcome capture on a live opt-in scan and the
+blind evaluation remain open. See
+[`docs/evaluations/2026-12-25/README.md`](./evaluations/2026-12-25/README.md).
+
 ## Independent evaluation checklist
 
 1. Decode `earl.jsonld` with an independent JSON-LD consumer using the
