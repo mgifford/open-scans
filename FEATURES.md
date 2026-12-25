@@ -1887,7 +1887,7 @@ Tests: `tests/unit/performance-evidence.test.mjs` (28 tests at the time of writi
 
 ### 30.7 PR 3: bounded Lighthouse provider
 
-PR 3 adds `scanner/run-performance-light.mjs` and the pinned `lighthouse` 13.6.0 dependency.
+PR 3 adds `scanner/run-performance-light.mjs` and the pinned `lighthouse` 13.9.1 dependency.
 
 - Candidate collection: request URLs, priority/top-task URLs, reusable evidence pages, and bounded discovery only when no inventory exists.
 - Selection order: nominated tasks → one representative per page family → structurally unusual pages. Transfer size is one weak signal, never the sole ordering.

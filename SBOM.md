@@ -28,11 +28,11 @@ This document tracks primary software components used by `open-scans`, including
 | `@siteimprove/alfa-formatter-earl` | `^0.84.5` | `0.84.5` | MIT |
 | `@siteimprove/alfa-formatter-json` | `^0.84.5` | `0.84.5` | MIT |
 | `accessibility-checker` | `^4.0.36` | `4.0.36` | Apache-2.0 |
-| `lighthouse` | `13.6.0` (exact) | `13.6.0` | Apache-2.0 |
-| `playwright` | `^1.64.1` | `1.64.1` | Apache-2.0 |
+| `lighthouse` | `13.9.1` (exact) | `13.9.1` | Apache-2.0 |
+| `playwright` | `^1.66.1` | `1.66.1` | Apache-2.0 |
 | `sa11y` | `5.2.2` | `5.2.2` | GPL-2.0-or-later |
-| `semantica11y` | `^1.0.1` | `1.0.1` | MIT |
-| `@playwright/test` | `^1.64.1` | `1.64.1` | Apache-2.0 |
+| `semantica11y` | `^1.1.1` | `1.1.1` | MIT |
+| `@playwright/test` | `^1.66.1` | `1.66.1` | Apache-2.0 |
 | `jsonld` | `9.0.0` (dev-only) | `9.0.0` | BSD-3-Clause |
 
 `jsonld` is a dev-only dependency used by the offline EARL export tests to

@@ -71,6 +71,19 @@ describe("Semantica11y audit", () => {
     assert.ok(result.summary.total > 0);
     assert.ok(result.issues.some((issue) => issue.rule === "image-alt"));
   });
+
+  it("uses the Semantica11y 1.1.1 defaults for experimental and decorative-image checks", async () => {
+    const html = '<html><body><main><h1>Example</h1><img src="logo.png" aria-hidden="true"><button aria-expanded="false">Menu</button></main></body></html>';
+    const result = await runSemantica11yAudit(html, "https://example.com");
+
+    assert.equal(result.executed, true);
+    assert.ok(result.issues.some((issue) =>
+      issue.rule === "image-alt" &&
+      issue.severity === "warning" &&
+      /aria-hidden="true" without alt=""/.test(issue.message)
+    ));
+    assert.equal(result.issues.some((issue) => issue.rule === "aria-expanded"), false);
+  });
 });
 
 describe("Semantica11y report integration", () => {

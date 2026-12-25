@@ -1,7 +1,7 @@
 # PR 3 — Bounded Lighthouse provider and lightweight performance evidence
 
 **Status:** implemented
-**Dependency:** `lighthouse` pinned to `13.6.0`
+**Dependency:** `lighthouse` pinned to `13.9.1`
 **Entry point:** `scanner/run-performance-light.mjs`
 
 ---
