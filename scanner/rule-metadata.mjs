@@ -742,7 +742,7 @@ export const ruleMapping = {
     severity: SEVERITY.SERIOUS,
     blocking: false,
     wcagCriteria: ["3.1.2"],
-    conformanceLevel: "A"
+    conformanceLevel: "AA"
   },
   "alfa:sia-r4": { // <html> document elements have a lang attribute
     roles: [ROLES.DEV],

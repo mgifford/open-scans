@@ -1,14 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { getInstalledEngineVersions } from "../../scanner/observations.mjs";
 
 const profiles = JSON.parse(readFileSync(new URL("../../scanner/data/engine-profiles.json", import.meta.url), "utf8"));
 const docs = readFileSync(new URL("../../docs/ENGINE-PROFILES.md", import.meta.url), "utf8");
 const packageJson = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8"));
-
-function installedVersion(packageName) {
-  return JSON.parse(readFileSync(new URL(`../../node_modules/${packageName}/package.json`, import.meta.url), "utf8")).version;
-}
+const installedVersions = getInstalledEngineVersions();
 
 test("the operational engine list matches the packages the scanner installs", () => {
   const operational = profiles.engines.filter((engine) => engine.operational);
@@ -26,7 +24,7 @@ test("the operational engine list matches the packages the scanner installs", ()
     } else {
       assert.ok(packageJson.dependencies[engine.package], engine.package);
     }
-    assert.equal(engine.installedVersion, installedVersion(engine.package), `${engine.id} profile version`);
+    assert.equal(engine.installedVersion, installedVersions[engine.id], `${engine.id} profile version`);
   }
 });
 

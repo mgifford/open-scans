@@ -1,12 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 
 import {
   OBSERVATION_SCHEMA_VERSION,
   buildObservationArtifact,
   classifyLocator,
-  isSpecificLocator, getInstalledEngineVersions } from "../../scanner/observations.mjs";
+  isSpecificLocator, getInstalledAxeCoreVersion, getInstalledEngineVersions } from "../../scanner/observations.mjs";
 
 const ISSUE_398_REPORT = new URL(
   "../../reports/issues/issue-398/2026-11-19T11-41-22-579Z/report.json",
@@ -36,6 +37,15 @@ test("installed engine versions include engines with package export maps", () =>
   for (const engine of ["axe", "alfa", "equalAccess", "accesslint", "sa11y"]) {
     assert.match(versions[engine] ?? "", /^\d+\.\d+\.\d+/, `${engine} should report its installed version`);
   }
+});
+
+test("axe-core version is read from the copy @axe-core/playwright loads", () => {
+  const playwrightEntry = createRequire(import.meta.url).resolve("@axe-core/playwright");
+  const axePackagePath = createRequire(playwrightEntry).resolve("axe-core/package.json");
+  const expected = JSON.parse(readFileSync(axePackagePath, "utf8")).version;
+
+  assert.equal(getInstalledAxeCoreVersion(), expected);
+  assert.equal(getInstalledEngineVersions().axe, expected);
 });
 
 test("classifyLocator separates xpath, css, html and missing locators", () => {

@@ -7,8 +7,11 @@
  * Note: Descriptions are manually curated as the Alfa rule metadata doesn't
  * always include user-friendly descriptions in the package.
  *
- * Verified against @siteimprove/alfa-rules 0.111.0 (installed) and the
- * published rule descriptions at https://alfa.siteimprove.com/rules on 2026-07-25.
+ * Verified against @siteimprove/alfa-rules 0.121.0 (installed) and the
+ * published rule descriptions at https://alfa.siteimprove.com/rules on
+ * 2026-12-25. Where a published page has not caught up with the installed rule
+ * definitions, the installed package is authoritative (for example SIA-R64's
+ * old 2.4.6 mapping was removed upstream).
  */
 
 export const alfaRuleMetadata = {
@@ -86,7 +89,7 @@ export const alfaRuleMetadata = {
     name: "lang attributes within the <body> element have a valid value",
     description: "lang attributes on descendants of the body element have a valid primary language subtag",
     wcagCriteria: ["3.1.2"],
-    conformanceLevel: "A"
+    conformanceLevel: "AA"
   },
   "https://alfa.siteimprove.com/rules/sia-r8": {
     name: "Form fields have an accessible name",

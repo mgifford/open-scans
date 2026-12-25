@@ -20,7 +20,7 @@ const IMAGE_PAGE = '<!DOCTYPE html><html lang="en"><head><title>t</title></head>
 
 test("the pinned Sa11y distribution is installed and versioned", () => {
   const assets = resolveSa11yAssets();
-  assert.equal(assets.version, "5.1.0");
+  assert.equal(assets.version, "5.2.2");
   assert.ok(existsSync(assets.bundlePath), "UMD bundle must exist");
   assert.ok(existsSync(assets.langPath), "language bundle must exist");
 });

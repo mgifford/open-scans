@@ -74,6 +74,28 @@ function readPackageVersion(packageName) {
 }
 
 /**
+ * Read the axe-core version that @axe-core/playwright actually loads.
+ *
+ * axe-core is not a direct dependency. Another package (lighthouse) can hoist
+ * a different copy to node_modules/axe-core while the Playwright wrapper
+ * resolves its own nested copy. Reading the hoisted package.json would
+ * attribute the scan to a version that did not run.
+ *
+ * @returns {string|null}
+ */
+export function getInstalledAxeCoreVersion() {
+  try {
+    const playwrightRequire = createRequire(require.resolve("@axe-core/playwright"));
+    const pkg = JSON.parse(readFileSync(playwrightRequire.resolve("axe-core/package.json"), "utf8"));
+    if (typeof pkg.version === "string" && pkg.version.trim()) return pkg.version;
+  } catch {
+    // Fall back to the hoisted copy when the Playwright wrapper cannot be
+    // resolved (for example in a partial installation).
+  }
+  return readPackageVersion("axe-core");
+}
+
+/**
  * Read the installed version of each engine package.
  * Runtime versions are recorded as provenance; a scan never upgrades them.
  *
@@ -82,7 +104,9 @@ function readPackageVersion(packageName) {
 export function getInstalledEngineVersions() {
   const versions = {};
   for (const [engine, packageName] of Object.entries(ENGINE_PACKAGES)) {
-    versions[engine] = readPackageVersion(packageName);
+    versions[engine] = engine === "axe"
+      ? getInstalledAxeCoreVersion()
+      : readPackageVersion(packageName);
   }
   return versions;
 }
