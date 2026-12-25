@@ -177,3 +177,28 @@ test("browser installs cannot hang the queue indefinitely", () => {
     assert.match(workflow, /PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT/, `${relative} needs a download timeout`);
   }
 });
+
+test("trend analysis looks for opted-in issues before it checks out the repository", () => {
+  const workflow = readFileSync(new URL("../../.github/workflows/scan-trend-analysis.yml", import.meta.url), "utf8");
+  const select = workflow.indexOf("- name: Determine issues to analyse");
+  assert.ok(select > 0);
+  for (const step of ["Checkout repository", "Setup Node", "Install dependencies"]) {
+    const start = workflow.indexOf(`- name: ${step}`);
+    assert.ok(start > select, `${step} must follow issue selection`);
+    assert.match(
+      workflow.slice(start).split("\n")[1],
+      /if: steps\.select-issues\.outputs\.issue_numbers != '\[\]'/,
+      `${step} must be skipped when no issue opted in`
+    );
+  }
+});
+
+test("jobs that do not read published reports leave them out of the checkout", () => {
+  for (const file of ["bdd-acceptance-tests.yml", "scheduled-scan-queue.yml", "unit-tests.yml"]) {
+    const workflow = readFileSync(new URL(`../../.github/workflows/${file}`, import.meta.url), "utf8");
+    const firstCheckout = workflow.slice(workflow.indexOf("uses: actions/checkout"), workflow.indexOf("- name: Setup Node"));
+    assert.match(firstCheckout, /\/\*\n\s+!\/reports\/\n/, `${file} must exclude reports/`);
+    // Cone mode ignores negated patterns, which would bring reports/ back.
+    assert.match(firstCheckout, /sparse-checkout-cone-mode: false/);
+  }
+});

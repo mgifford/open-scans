@@ -45,6 +45,28 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
+## 2026-12-25 less checkout work in four workflows
+
+- **Branch:** `claude/blissful-franklin-skhzji`, based on `fa4cb39`.
+- **What changed:** `scan-trend-analysis.yml` looks for opted-in issues before
+  it checks out and installs, and skips both when there are none. The scheduler's
+  planning job, the unit tests and the acceptance tests leave `reports/` out of
+  the checkout. The unit tests keep the five report directories they use as
+  fixtures. Two tests in `workflow-artifacts.test.mjs` guard this.
+- **When a unit test starts reading another committed report,** add its
+  directory to the `sparse-checkout` list in `unit-tests.yml`; otherwise the test
+  passes in a full clone and fails in CI.
+- **Verified:** in a sparse clone, `npm test` 1635 pass / 0 fail / 1 skipped and
+  `npm run lint` pass; `npm run test:bdd` 4 scenarios pass without `reports/`.
+  In a scratch repository, `plan-audits.mjs` ran and its state commit rebased
+  over a concurrent report commit and pushed without removing any report.
+- **Unverified:** the scheduler and trend workflows have not run on GitHub with
+  this change.
+- **Next safe step:** after merge, check that the next scheduler run commits its
+  `audit-state` and that its commit deletes nothing under `reports/`.
+
+---
+
 ## 2026-12-25 remaining runtime dependency upgrade (follow-up to #360)
 
 - **Branch:** `deps/non-engine-upgrades-2026-12-25`, based on `904960e1`.
