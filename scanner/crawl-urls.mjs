@@ -91,11 +91,12 @@ export function decodeHtmlEntities(value) {
   return String(value ?? "")
     .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
     .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
-    .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")
     .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">");
+    .replace(/&gt;/g, ">")
+    // Last, so "&amp;lt;" becomes "&lt;" and is not decoded twice.
+    .replace(/&amp;/g, "&");
 }
 
 /**

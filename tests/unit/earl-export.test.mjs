@@ -429,3 +429,32 @@ test("the committed synthetic example matches the fixture renderer", () => {
   assert.deepEqual(JSON.parse(readFileSync(new URL(`${base}earl-coverage.json`, import.meta.url), "utf8")), result.coverage);
   assert.deepEqual(JSON.parse(readFileSync(new URL(`${base}earl-evidence.json`, import.meta.url), "utf8")), result.evidence);
 });
+
+test("coverage requested engines come only from the scan request, not installed package versions", () => {
+  const input = makeSyntheticEarlInput();
+  const report = structuredClone(input.summary);
+  const observations = structuredClone(input.observations);
+  report.engines = ["axe"];
+  report.engineVersions = { axe: "4.14.1", alfa: "0.84.2", equalAccess: "4.0.30", accesslint: "0.17.0", sa11y: "5.1.0" };
+  report.engineExecution = { axe: report.engineExecution.axe };
+  observations.scan.enginesRequested = ["axe"];
+  observations.scan.engineVersions = report.engineVersions;
+  observations.scan.engineExecution = report.engineExecution;
+  observations.observations = observations.observations.filter((entry) => entry.engine?.name === "axe");
+  for (const result of report.results) {
+    delete result.alfa;
+    delete result.equalAccess;
+    delete result.accesslint;
+    delete result.sa11y;
+  }
+  const result = buildEarlExport({
+    summary: report,
+    observations,
+    explicitOutcomes: [],
+    capture: { axe: "captured", alfa: "not-collected", equalAccess: "not-collected", accesslint: "aggregate-only", sa11y: "not-collected" },
+    generatedAt: report.scannedAt
+  });
+  assert.deepEqual(result.coverage.engines.requested, ["axe"]);
+  assert.deepEqual(Object.keys(result.coverage.engines.perEngine), ["axe"]);
+  assert.equal(result.coverage.statusReasons.some((reason) => /^(alfa|equalAccess|accesslint|sa11y):/.test(reason)), false);
+});

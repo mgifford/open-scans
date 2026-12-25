@@ -283,3 +283,7 @@ test("crawlPageLinks skips markdown and text documents discovered as links", asy
     globalThis.fetch = originalFetch;
   }
 });
+
+test("decodeHtmlEntities decodes once, not twice", () => {
+  assert.equal(decodeHtmlEntities("?q=&amp;lt;b"), "?q=&lt;b");
+});

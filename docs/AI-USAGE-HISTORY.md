@@ -105,6 +105,18 @@ These records preserve the original model/tool names, reported activities, and d
 | Claude Code (claude-sonnet-5) | Versioned cross-project accessibility fingerprints and replacement of misleading resolved-issue terminology with `notObserved` semantics | July 2026 |
 | big-pickle (opencode) | Secret redaction in scan artifacts, regression tests, and GitHub push-protection safeguards | September 2026 |
 
+### December 2026: independent export evaluation (follow-up to #526/#527)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Independent evaluators | Added `scripts/evaluate-earl-export.mjs` and `scripts/evaluate-technology-observation.mjs` that consume only published artifacts and source evidence, expand JSON-LD with remote loading blocked, and recompute references/counts/denominators |
+| Real-evidence run | Evaluated stored evidence for issue-521, issue-473 and the capped issue-436 case; recorded machine-readable results under `docs/evaluations/2026-12-25/` |
+| Defect found and fixed | Found that EARL coverage included every installed engine version as if requested; scoped coverage to requested/observed engines, added a regression test, re-exported and re-evaluated (21/21 checks on both reports) |
+| Gaps recorded | Historical exports lack explicit outcomes; no real-report component candidates were produced; default-cap artifact size reached 50.7 MB; no live opt-in scan or blind Goose-lab comparison was performed |
+
 ### December 2026: optional EARL 1.0 JSON-LD export (#526)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human

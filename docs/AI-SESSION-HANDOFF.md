@@ -1,6 +1,10 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-25
+**Active evaluation PR (not merged):** [#534](https://github.com/mgifford/open-scans/pull/534)
+on `docs/independent-evaluation-2026-12-25` — first independent export
+evaluation and EARL coverage engine-scoping fix. Commits `c3e1ab19` (fix) and
+`82fd27d2` (evaluation tools/results); `main` base is `9cdd6bec`.
 **Current checkpoint:** `4df1a07b` on `main` — optional EARL 1.0 JSON-LD export
 (#526, PR [#529](https://github.com/mgifford/open-scans/pull/529), merged).
 **Previous checkpoint:** `79a45c8b` on `main` — technology and component evidence
@@ -94,6 +98,44 @@ schemas or tests. Process lessons from this workstream are in
   mapping version provenance from that new evidence. Feature commit
   `67af0ede`; this handoff is the second commit. PR
   [#536](https://github.com/mgifford/open-scans/pull/536) uses `Fixes #360`.
+## 2026-12-25 independent export evaluation and EARL coverage fix
+
+- **Branch / PR:** `docs/independent-evaluation-2026-12-25` at `82fd27d2` (fix
+  commit `c3e1ab19`), PR
+  [#534](https://github.com/mgifford/open-scans/pull/534). Open, not merged.
+  This is evaluation-only follow-up; no live scan, default enablement or
+  external reporting.
+- **What changed:** Added independent evaluators
+  `scripts/evaluate-earl-export.mjs` and
+  `scripts/evaluate-technology-observation.mjs`, evaluation results under
+  `docs/evaluations/2026-12-25/`, evaluator regression tests, docs links and
+  status-semantics clarification. Fixed a real defect found by the first run:
+  `engineOrderFor` in `scanner/earl-export.mjs` was unioning all installed
+  engine versions keys into the requested engine list; coverage therefore
+  listed unrequested engines and emitted false missing-capture reasons. Removed
+  that source and added a regression test.
+- **Verified:** `npm run lint` exit 0; targeted evaluation/regression tests
+  42 pass, 0 fail; full `npm test` 1606 pass, 5 skipped, 1 fail (the known
+  live `run-scan-output` Equal Access browser environment failure:
+  `chrome-headless-shell (ver. 156.0.8078.47)` missing). Both EARL reports pass
+  21/21 after the fix; issue-521/473 technology artifacts pass 55/55; the
+  default-cap issue-436 technology artifact passes 54/54. JSON-LD expansion
+  made 0 remote loader calls. Repeated exports were byte-identical; source
+  report/observations hashes unchanged.
+- **Findings:** historical EARL exports are partial and have no explicit
+  outcomes; no real-report component candidates/groups were produced in the
+  sample (only synthetic coverage); issue-473 technology artifact is 17.65 MB
+  and the default-cap issue-436 file is 50.7 MB (pretty-printed), so storage
+  remains a decision; `status: complete` means export completion, not
+  detection coverage; legacy issue-436 has source `engineExecution.equalaccess`
+  = notRun alongside 17,981 equalAccess observations. Not done: blind Goose-lab
+  comparison, reviewed confirmed/rejected workflow, live opt-in scan, fleet
+  analytics.
+- **Next safe step:** review/merge PR #534; run one small opt-in live scan and
+  repeat both independent evaluators against its artifacts; then decide
+  whether to lower/compress the default output before wider opt-in use.
+
+---
 
 ## 2026-12-24 optional EARL 1.0 JSON-LD export (#526)
 

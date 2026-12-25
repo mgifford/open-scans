@@ -207,6 +207,13 @@ technologies/signals and whether evidence hit its cap. A capped export has
 `status: "partial"`; omissions are counted, not hidden. The offline CLI
 accepts `--max-observations=N`.
 
+`status: "complete"` means the artifact was generated for every page in scope
+without a cap or unobserved snapshot. It does **not** mean a technology was
+detected: all pages can be `unknown` while the export itself is complete. Read
+`summary.pagesDetected` and `summary.pagesUnknown` for detection coverage.
+`partial` means caps or unobserved pages remain; `empty` means there were no
+pages in scope.
+
 ## Synthetic example
 
 [`docs/examples/technology-observation/`](./examples/technology-observation/README.md)
@@ -252,6 +259,14 @@ node --test tests/unit/technology-observation.test.mjs \
   fleet inference, comparable rule-execution eligibility across more data and
   denominator analysis belong in Vital Core.
 - The synthetic artifacts are not a completeness claim for real sites.
+
+## First independent evaluation
+
+A local independent evaluation on stored reports (2026-12-25) passed the
+structural/reference checks after one EARL coverage fix was applied. It also
+found no real-report component candidates yet and recorded output-size and
+live-opt-in gaps. See
+[`docs/evaluations/2026-12-25/README.md`](./evaluations/2026-12-25/README.md).
 
 ## Evaluation checklist
 

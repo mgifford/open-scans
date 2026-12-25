@@ -174,7 +174,6 @@ function engineOrderFor(summary, observations, explicitOutcomes) {
   for (const engine of [
     ...requested,
     ...Object.keys(observations?.scan?.engineExecution ?? {}),
-    ...Object.keys(observations?.scan?.engineVersions ?? {}),
     ...(observations?.observations ?? []).map((entry) => entry?.engine?.name),
     ...explicitOutcomes.map((entry) => entry?.engine),
     ...(summary?.results ?? []).flatMap((result) =>

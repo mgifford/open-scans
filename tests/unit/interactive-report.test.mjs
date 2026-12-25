@@ -2008,3 +2008,9 @@ test("generateInteractiveHtml makes a technology-evidence failure visible with n
   assert.ok(html.includes("not a clean result"));
   assert.equal(html.includes('href="technology-observations.json"'), false);
 });
+
+test("copied failure details can read the browser version", () => {
+  const html = generateInteractiveHtml(makeSummary());
+  const source = html.match(/const chromeMatch = ua\.match\(\/(.+)\/\);/)[1];
+  assert.equal("Mozilla/5.0 Chrome/143.0.0.0 Safari/537.36".match(new RegExp(source))?.[1], "143.0.0.0");
+});
