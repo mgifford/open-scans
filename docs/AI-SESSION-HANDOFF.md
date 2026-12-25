@@ -92,7 +92,8 @@ schemas or tests. Process lessons from this workstream are in
 - **Next safe step:** run one controlled all-engine scan, check the recorded
   versions and any new Sa11y check ids, then decide whether to refresh ACT
   mapping version provenance from that new evidence. Feature commit
-  `67af0ede`; this handoff is the second commit. PR uses `Fixes #360`.
+  `67af0ede`; this handoff is the second commit. PR
+  [#536](https://github.com/mgifford/open-scans/pull/536) uses `Fixes #360`.
 
 ## 2026-12-24 optional EARL 1.0 JSON-LD export (#526)
 
