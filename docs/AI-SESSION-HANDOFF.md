@@ -80,7 +80,8 @@ schemas or tests. Process lessons from this workstream are in
   requires >=26.
 - **Next safe step:** run one controlled performance scan with Lighthouse
   13.9.1 and check the generated evidence before comparing with 13.6.0
-  baselines. Feature commit `a3a69ff9`.
+  baselines. Feature commit `a3a69ff9`; PR
+  [#539](https://github.com/mgifford/open-scans/pull/539).
 
 ## 2026-12-25 Equal Access review items are no longer failures
 
