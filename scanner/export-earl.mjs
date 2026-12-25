@@ -7,6 +7,8 @@
  * fetches a URL or changes the source artifacts. Runs that predate explicit
  * outcome capture produce failures/cantTell assertions only, and the coverage
  * manifest marks the missing explicit pass/cantTell/inapplicable detail.
+ * When the output would replace the stored earl-evidence.json with fewer
+ * outcomes, the export stops and writes nothing; use --out for a smaller copy.
  *
  * Usage:
  *   node scanner/export-earl.mjs <report.json> \
@@ -20,10 +22,13 @@ import { fileURLToPath } from "node:url";
 import {
   EARL_COVERAGE_SCHEMA_VERSION,
   DEFAULT_MAX_EARL_ASSERTIONS,
+  EarlExportError,
   buildEarlExport,
   writeEarlArtifacts
 } from "./earl-export.mjs";
 import { redactStringsDeep } from "./redact-secrets.mjs";
+
+const EVIDENCE_LOSS = "evidence-loss";
 
 export function resolveExportArgs(argv = process.argv.slice(2), env = process.env) {
   let reportPath = null;
@@ -77,10 +82,12 @@ async function main() {
     const observations = readJson(observationsPath, "observations");
     let explicitOutcomes = [];
     let capture = null;
+    let previouslyOmitted = null;
     if (existsSync(evidencePath)) {
       const evidence = readJson(evidencePath, "earl-evidence");
       explicitOutcomes = Array.isArray(evidence.outcomes) ? evidence.outcomes : [];
       capture = evidence.capture ?? null;
+      previouslyOmitted = evidence.omittedByEngineOutcome ?? null;
     }
 
     const artifacts = buildEarlExport({
@@ -88,9 +95,17 @@ async function main() {
       observations,
       explicitOutcomes,
       capture,
+      previouslyOmitted,
       maxAssertions: args.maxAssertions ?? DEFAULT_MAX_EARL_ASSERTIONS,
       synthetic: false
     });
+    if (outputDir === reportDir && artifacts.evidence.outcomes.length < explicitOutcomes.length) {
+      throw new EarlExportError(
+        `This would replace ${explicitOutcomes.length} stored explicit outcome(s) in ${evidencePath} with ${artifacts.evidence.outcomes.length}. ` +
+        "Nothing was written. Use --out=<dir> for a smaller export.",
+        EVIDENCE_LOSS
+      );
+    }
     const redaction = { changed: 0 };
     redactStringsDeep(artifacts.earl, redaction);
     redactStringsDeep(artifacts.coverage, redaction);
@@ -111,7 +126,9 @@ async function main() {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error(`[earl] Export failed: ${message}`);
-    try {
+    // A refused overwrite leaves every stored artifact as it was, including the
+    // coverage manifest of the earlier successful export.
+    if (error?.code !== EVIDENCE_LOSS) try {
       writeFileSync(
         join(outputDir, "earl-coverage.json"),
         JSON.stringify({

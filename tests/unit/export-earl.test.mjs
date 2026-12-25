@@ -15,8 +15,8 @@ function makeDirectory() {
   return mkdtempSync(join(tmpdir(), "open-scans-earl-"));
 }
 
-function runExport(directory) {
-  return spawnSync(process.execPath, [CLI, join(directory, "report.json")], {
+function runExport(directory, ...flags) {
+  return spawnSync(process.execPath, [CLI, join(directory, "report.json"), ...flags], {
     encoding: "utf8"
   });
 }
@@ -77,6 +77,51 @@ test("re-exporting a stored explicit-evidence record recreates the same assertio
     assert.equal(coverage.status, "complete");
     assert.equal(coverage.counts.assertionsByOutcome.passed, 3);
     assert.equal(coverage.caps.truncated, false);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("re-exporting capped evidence keeps the earlier omissions visible", () => {
+  const directory = makeDirectory();
+  try {
+    const input = makeSyntheticEarlInput();
+    writeFileSync(join(directory, "report.json"), JSON.stringify(input.summary));
+    writeFileSync(join(directory, "observations.json"), JSON.stringify(input.observations));
+    const capped = buildEarlExport({ ...input, maxAssertions: 9 });
+    writeFileSync(join(directory, "earl-evidence.json"), JSON.stringify(capped.evidence));
+    // Twice, so the count also survives a re-export of a re-export.
+    for (let round = 0; round < 2; round += 1) {
+      const run = runExport(directory);
+      assert.equal(run.status, 0, run.stderr);
+      const coverage = JSON.parse(readFileSync(join(directory, "earl-coverage.json"), "utf8"));
+      assert.equal(coverage.status, "partial");
+      assert.equal(coverage.caps.truncated, true);
+      assert.equal(coverage.caps.omittedByEarlierExport, 5);
+      assert.deepEqual(coverage.caps.omittedByEngineOutcome, capped.coverage.caps.omittedByEngineOutcome);
+    }
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("an in-place export refuses to shrink stored evidence and writes nothing", () => {
+  const directory = makeDirectory();
+  try {
+    const input = makeSyntheticEarlInput();
+    writeFileSync(join(directory, "report.json"), JSON.stringify(input.summary));
+    writeFileSync(join(directory, "observations.json"), JSON.stringify(input.observations));
+    writeFileSync(join(directory, "earl-evidence.json"), JSON.stringify(buildEarlExport(input).evidence));
+    assert.equal(runExport(directory).status, 0);
+    const names = ["earl.jsonld", "earl-coverage.json", "earl-evidence.json"];
+    const read = () => names.map((name) => readFileSync(join(directory, name), "utf8"));
+    const before = read();
+    const refused = runExport(directory, "--max-assertions=1");
+    assert.equal(refused.status, 1);
+    assert.match(JSON.parse(refused.stdout).error, /--out/);
+    assert.deepEqual(read(), before);
+    assert.equal(runExport(directory, "--max-assertions=1", `--out=${join(directory, "small")}`).status, 0);
+    assert.deepEqual(read(), before);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

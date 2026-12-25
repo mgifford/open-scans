@@ -1624,6 +1624,21 @@ export function classifyEqualAccessExplicitOutcome(issue) {
   return null;
 }
 
+/**
+ * Native outcome to record on a row the report counts as failed. Equal Access
+ * files potential violations and manual checks under the VIOLATION policy, so
+ * the row needs its own level kept to stay distinguishable from a failure.
+ *
+ * @param {object} issue
+ * @returns {string} the native level for review items, otherwise "failed"
+ */
+export function equalAccessNativeOutcome(issue) {
+  if (classifyEqualAccessExplicitOutcome(issue) !== "cantTell") return "failed";
+  const manual = String(issue?.level ?? "").toLowerCase() === "manual"
+    || String(issue?.value?.[1] ?? "").toUpperCase() === "MANUAL";
+  return manual ? "manual" : "potentialviolation";
+}
+
 async function runEqualAccessAudit(url, captureEarl = false) {
   const base = createScannerBaseError(null);
 
@@ -1659,7 +1674,8 @@ async function runEqualAccessAudit(url, captureEarl = false) {
         rule,
         xpath: extractEqualAccessXPath(issue),
         html: issue?.snippet || null,
-        message: issue?.message || null
+        message: issue?.message || null,
+        nativeOutcome: equalAccessNativeOutcome(issue)
       });
     }
 

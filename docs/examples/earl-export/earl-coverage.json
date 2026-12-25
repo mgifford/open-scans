@@ -163,6 +163,7 @@
           "untested": 1
         },
         "omittedByAssertionCap": {},
+        "reviewItemsAssertedAsCantTell": 0,
         "aggregateOnly": {},
         "differenceReasons": []
       },
@@ -204,6 +205,7 @@
           "untested": 0
         },
         "omittedByAssertionCap": {},
+        "reviewItemsAssertedAsCantTell": 0,
         "aggregateOnly": {},
         "differenceReasons": []
       },
@@ -233,6 +235,7 @@
         "observationCounts": null,
         "explicitOutcomeCounts": null,
         "omittedByAssertionCap": {},
+        "reviewItemsAssertedAsCantTell": 0,
         "aggregateOnly": {
           "passed": 3
         },
@@ -272,6 +275,7 @@
           "untested": 0
         },
         "omittedByAssertionCap": {},
+        "reviewItemsAssertedAsCantTell": 0,
         "aggregateOnly": {},
         "differenceReasons": []
       }
@@ -331,6 +335,7 @@
     "candidateAssertions": 14,
     "exportedAssertions": 14,
     "omittedAssertions": 0,
+    "omittedByEarlierExport": 0,
     "truncated": false,
     "omittedByEngineOutcome": {}
   },
@@ -342,7 +347,7 @@
     "observationsAccountedFor": true,
     "explicitOutcomesAccountedFor": true,
     "advisoryOutcomeIsNotMappedToPassOrFailure": true,
-    "countDifferencePolicy": "Native counts are reconciled as exported assertions + cap omissions + aggregateOnly. Aggregate-only counts are never converted into named pass assertions."
+    "countDifferencePolicy": "Native counts are reconciled as exported assertions + cap omissions + aggregateOnly, plus reviewItemsAssertedAsCantTell for the failed count. Aggregate-only counts are never converted into named pass assertions."
   },
   "outcomeVocabulary": {
     "failed": "earl:failed",

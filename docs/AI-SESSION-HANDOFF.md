@@ -45,6 +45,36 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
+## 2026-12-25 EARL export defects from the #533 evaluation
+
+- **Issue / branch:** [#533](https://github.com/mgifford/open-scans/issues/533),
+  `claude/modest-wozniak-sk7mn3`. No pull request yet.
+- **What changed:** Equal Access potential violations and manual checks are
+  asserted as `earl:cantTell`, not `earl:failed`; the adapter now keeps their
+  native level as `nativeOutcome`. An engine with unnamed native results is
+  `partial`, never `captured`. Re-exporting capped evidence keeps its omission
+  count, and an in-place export refuses to shrink `earl-evidence.json`. ACT ids
+  in older observations are kept, and `os:actMappingStatus` is always
+  `verified`, `candidate` or `unmapped`. Requested `equalaccess` stays in
+  coverage without an execution record. The evaluator now handles caps,
+  execution-problem reasons and older `all` scans that included QualWeb.
+- **Verified:** `npm run lint` exit 0; `npm test` 1619 pass, 5 skipped, 0 fail
+  (Node v22, Chromium supplied through `PUPPETEER_EXECUTABLE_PATH`). All 89
+  stored reports with observations export and pass the evaluator (36 before).
+  A two-page all-engine opt-in scan before and after the fix: 19 of 23 Equal
+  Access failures became cantTell, status went from `complete` to `partial`,
+  and ordinary counts, IDs and fingerprints did not change.
+- **Unverified / known gaps:** the ordinary report still counts Equal Access
+  review items as failures. Observations stored before this change cannot be
+  separated and still export as failed. Equal Access `pass` rows are not
+  requested in `.achecker.yml`, so exports with that engine stay `partial`.
+  Checkpoint reuse was not exercised on a live scan.
+- **Next safe step:** decide separately whether ordinary Equal Access failure
+  counts should exclude review items; that shifts counts and trends. Do not add
+  `pass` to `reportLevels` first: the current failure filter accepts every
+  `VIOLATION` policy row and would count passes as failures. Keep the export
+  opt-in.
+
 ## 2026-12-25 accessibility engine dependency upgrade (#360)
 
 - **Issue:** automated monthly check

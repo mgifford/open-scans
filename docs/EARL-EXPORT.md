@@ -57,7 +57,10 @@ node scanner/export-earl.mjs report.json --out=/tmp/earl-export --max-assertions
 
 The CLI reads the stored `report.json`, sibling `observations.json` and, when
 present, `earl-evidence.json`. It never crawls, fetches, launches a browser or
-modifies its source files. Existing reports that predate explicit outcome
+modifies `report.json` or `observations.json`. Without `--out` it rewrites the
+export beside the report; if that would leave fewer rows in a stored
+`earl-evidence.json`, it stops and writes nothing. Re-exporting capped evidence
+stays `partial` and keeps the earlier omission count. Existing reports that predate explicit outcome
 capture produce failure/cantTell assertions only; the coverage manifest marks
 the missing explicit pass/cantTell/inapplicable detail. It does not backfill or
 rescan.
@@ -72,7 +75,7 @@ No node-level pass is created from a count.
 |---|---|---|---|---|---|
 | axe | Violation nodes become observations | `passes[].nodes[]`, with target and help message | `incomplete[].nodes[]` | One page-level assertion per `inapplicable` rule and colour-scheme mode | No explicit untested result is emitted. Counts-only results never create named passes. |
 | ALFA | Failed EARL assertions, with absolute XPath and `earl:info` | Passed EARL assertions with pointer/message when supplied | `cantTell` EARL assertions | `inapplicable` EARL assertions | No explicit untested result is emitted. |
-| Equal Access | Result rows selected by the existing violation rule | Result row with level `pass` or confidence `PASS` | `potentialviolation` / `manual` rows | `ignored` row or `ignored: true` | `recommendation` / `potentialrecommendation` and `INFORMATION` policy rows are advisory and are not turned into a pass or failure. |
+| Equal Access | Rows the engine reports as `violation` | **Not listed under the current `.achecker.yml`**, which does not request `pass` rows; the count stays aggregate-only and the engine is `partial` | `potentialviolation` / `manual` rows, including those the ordinary report counts as failed | `ignored` row or `ignored: true` | `recommendation` / `potentialrecommendation` and `INFORMATION` policy rows are advisory and are not turned into a pass or failure. |
 | AccessLint | Violations become observations | **Not available as named results.** `ruleCount - violations.length` is a derived count across different units. | Not available | Not available | Its `passed` count appears in the coverage manifest as `aggregate-only` and creates **zero** pass assertions. |
 | Sa11y | `error` results become observations | `good` entries that carry element detail | Not available | Not available | `warning` entries stay native advisory evidence, not failures or passes. |
 | QualWeb | Inactive/disabled | Not collected | Not collected | Not collected | Not re-enabled by this work. |
@@ -81,6 +84,13 @@ The explicit `untested` outcome is supported by the exporter and covered by
 the synthetic fixture. **No current adapter emits explicit untested results**,
 so the exporter does not invent them for unobserved rules. For any rule that
 was not explicitly reported, there is no assertion.
+
+Equal Access files potential violations and manual checks under its `VIOLATION`
+policy, and the ordinary report counts them as failed. Each such row now keeps
+its native level (`nativeOutcome`), so the export asserts `earl:cantTell` and
+reports the number in `reviewItemsAssertedAsCantTell`. Ordinary counts, IDs and
+outcomes are unchanged. Observations stored before the native level was kept
+cannot be separated and are still exported as `earl:failed`.
 
 Advisory observations are retained in `observations.json` but are not coerced
 into `earl:passed` or `earl:failed`. The manifest reports
@@ -150,6 +160,10 @@ engine version, `versionAligned`, and notes. Candidate mappings appear only
 under `os:candidateActMappings` with `os:equivalenceAsserted: false`; they are
 never promoted into a verified mapping or an equivalence assertion. A missing
 mapping is `unmapped`, not evidence that an engine lacks support.
+`os:actMappingStatus` is always `verified`, `candidate` or `unmapped`, derived
+from the entries beside it. Older observations recorded ACT ids without that
+split: ids the current registry lists are classified by it, and the rest appear
+under `os:unconfirmedActRuleIds`, which is not a mapping claim.
 
 WCAG criteria that an engine lists are retained only as reported metadata
 (`os:reportedStandardsReferences`), never as `earl:test` equivalences. The
@@ -192,7 +206,11 @@ For every engine/outcome, the manifest reconciles:
 
 ```
 native aggregate count = exported assertions + omissions due to the cap + aggregateOnly
+                         + reviewItemsAssertedAsCantTell (failed count only)
 ```
+
+An engine is `captured` only when no pass, cantTell or inapplicable count is left
+in `aggregateOnly`; otherwise it is `partial`, and so is the export.
 
 `aggregateOnly` is the honest remainder: for example AccessLint's derived pass
 count or a historical record without explicit detail. It is never converted
