@@ -263,6 +263,22 @@ cannot erase verified data. Sa11y mappings come from a different source and are
 left untouched. `--dry-run` prints the diff without writing. This is a manual,
 network-dependent build step; it is not run by the scanner or by CI.
 
+### Monthly drift check
+
+`.github/workflows/engine-version-check.yml` runs `scanner/check-act-rules.mjs`
+each month. It reports, in the same tracking issue as engine versions:
+
+- ACT rules added, removed or renamed in the W3C test-case data since the list
+  in `scanner/data/act-rules-baseline.json` was last recorded;
+- mapping differences in the Alfa, AccessLint, Equal Access and axe reports.
+
+It never changes a mapping. A source that cannot be read is reported as
+unknown, not as unchanged. After reviewing a rule change, run
+`npm run accept:act-rules` and commit the updated baseline. Two gaps
+remain: Sa11y mappings are not covered, and Alfa mappings held in
+`act-mapping.json` are not checked for removal upstream. The first baseline
+records the W3C list as it stood; it is not evidence that each rule was reviewed.
+
 The AccessLint report currently names two procedures for `23a2a8`
 (`text-alternatives/img-alt` and `text-alternatives/role-img-alt`). The
 extractor records the first, matching the committed mapping. Recording both

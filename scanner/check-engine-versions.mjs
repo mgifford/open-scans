@@ -19,8 +19,9 @@
  *   JSON object:
  *   {
  *     checkedAt: string,     // ISO timestamp
- *     outdated: [{ name, installed, latest }],
- *     upToDate: [{ name, installed, latest }],
+ *     outdated: [{ name, kind, declaredRange, installed, latest }],
+ *     upToDate: [{ name, kind, declaredRange, installed, latest }],
+ *                            // kind: "engine" or "supporting"
  *     errors: [{ name, error }]
  *   }
  */
@@ -42,6 +43,10 @@ export const ENGINE_PACKAGES = [
   "@accesslint/core",
   "sa11y"
 ];
+
+// Packages that shape scan or performance evidence without being one of the
+// accessibility engines above.
+export const SUPPORTING_PACKAGES = ["lighthouse", "playwright", "semantica11y"];
 
 /**
  * Read the declared (package.json) version range for a dependency.
@@ -102,7 +107,12 @@ async function main() {
   const upToDate = [];
   const errors = [];
 
-  for (const name of ENGINE_PACKAGES) {
+  const packages = [
+    ...ENGINE_PACKAGES.map((name) => ({ name, kind: "engine" })),
+    ...SUPPORTING_PACKAGES.map((name) => ({ name, kind: "supporting" }))
+  ];
+
+  for (const { name, kind } of packages) {
     const declaredRange = getDeclaredRange(name);
     if (!declaredRange) {
       errors.push({ name, error: "not found in package.json" });
@@ -115,9 +125,9 @@ async function main() {
       process.stderr.write(`Checking ${name} (installed ${installed})...\n`);
       const latest = fetchLatestVersion(name);
       if (compareVersions(installed, latest) < 0) {
-        outdated.push({ name, declaredRange, installed, latest });
+        outdated.push({ name, kind, declaredRange, installed, latest });
       } else {
-        upToDate.push({ name, declaredRange, installed, latest });
+        upToDate.push({ name, kind, declaredRange, installed, latest });
       }
     } catch (err) {
       errors.push({ name, error: err.message });

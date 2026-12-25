@@ -59,7 +59,8 @@ jobs:
             @siteimprove/alfa-formatter-json@latest \
             @axe-core/playwright@latest \
             accessibility-checker@latest \
-            @accesslint/core@latest
+            @accesslint/core@latest \
+            sa11y@latest
 
       - name: Run unit tests
         run: npm test
