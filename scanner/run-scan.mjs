@@ -25,6 +25,7 @@ import { redactStringsDeep } from "./redact-secrets.mjs";
 import { getEngineExecution, formatEngineExecution } from "./engine-execution.mjs";
 import { buildObservationArtifact, classifyLocator, getInstalledAxeCoreVersion, getInstalledEngineVersions, isSpecificLocator } from "./observations.mjs";
 import { collectFindingFingerprints } from "./finding-keys.mjs";
+import { EQUAL_ACCESS_FAILURE_POLICY, groupReviewItems } from "./failure-policy.mjs";
 import { buildReportSummary, formatEngineInventory } from "./report-summary.mjs";
 import { correlateObservations } from "./correlation.mjs";
 import { buildActCoverage, renderActCoverageMarkdown } from "./act-coverage.mjs";
@@ -867,6 +868,16 @@ export function annotateWithFingerprints(store, results, scanMeta) {
   }
 }
 
+/** Give review items the fingerprint they would have as a finding. */
+export function annotateReviewItems(results) {
+  for (const result of results) {
+    for (const item of result.equalAccess?.reviewItems ?? []) {
+      const locator = normalizeFindingLocator(item.xpath || item.html);
+      item.fingerprint = computeFindingFingerprint(result.finalUrl, locator, normalizeRuleKey(item));
+    }
+  }
+}
+
 /**
  * Collect the set of all fingerprints present in a set of scan results.
  *
@@ -1625,7 +1636,7 @@ export function classifyEqualAccessExplicitOutcome(issue) {
 }
 
 /**
- * Native outcome to record on a row the report counts as failed. Equal Access
+ * Native outcome of a row under the VIOLATION policy. Equal Access
  * files potential violations and manual checks under the VIOLATION policy, so
  * the row needs its own level kept to stay distinguishable from a failure.
  *
@@ -1637,6 +1648,82 @@ export function equalAccessNativeOutcome(issue) {
   const manual = String(issue?.level ?? "").toLowerCase() === "manual"
     || String(issue?.value?.[1] ?? "").toUpperCase() === "MANUAL";
   return manual ? "manual" : "potentialviolation";
+}
+
+/**
+ * Turn one Equal Access report into the stored engine result.
+ *
+ * Equal Access files potential violations and manual checks under the VIOLATION
+ * policy. Those need a person to decide, so they are kept as reviewItems and
+ * counted as cantTell. They are not failures.
+ *
+ * @param {object} report - accessibility-checker report
+ * @param {{captureEarl?: boolean}} [options]
+ * @returns {object}
+ */
+export function buildEqualAccessResult(report, { captureEarl = false } = {}) {
+  const issues = Array.isArray(report?.results) ? report.results : [];
+  const failures = [];
+  const reviewItems = [];
+  const failedSet = new Set();
+
+  for (const issue of issues) {
+    const policy = String(issue?.value?.[0] ?? "").toUpperCase();
+    const confidence = String(issue?.value?.[1] ?? "").toUpperCase();
+    if (policy !== "VIOLATION" && confidence !== "FAIL") continue;
+    const nativeOutcome = equalAccessNativeOutcome(issue);
+    const entry = {
+      rule: String(issue?.ruleId ?? "unknown-rule"),
+      xpath: extractEqualAccessXPath(issue),
+      html: issue?.snippet || null,
+      message: issue?.message || null,
+      nativeOutcome
+    };
+    if (nativeOutcome === "failed") {
+      failures.push(entry);
+      failedSet.add(issue);
+    } else {
+      reviewItems.push(entry);
+    }
+  }
+
+  const summaryCounts = report?.summary?.counts || {};
+  const equalAccessResult = {
+    executed: true,
+    error: null,
+    counts: {
+      passed: Number(summaryCounts.pass ?? 0),
+      failed: failures.length,
+      cantTell: Number(summaryCounts.potentialviolation ?? 0) + Number(summaryCounts.manual ?? 0),
+      inapplicable: Number(summaryCounts.ignored ?? 0)
+    },
+    failurePolicy: EQUAL_ACCESS_FAILURE_POLICY,
+    failedRules: [...new Set(failures.map((failure) => failure.rule))].sort(),
+    passedRules: [],
+    failures,
+    reviewItems,
+    outcomeCount: Number(report?.numExecuted ?? failures.length),
+    uniqueFailedCount: failures.length,
+    duplicateFailedCount: 0
+  };
+
+  if (captureEarl) {
+    // Recommendations are advisory, not an EARL pass/fail outcome, so the
+    // classifier returns null for them. The colour scheme comes from the
+    // result's scan context when outcomes are collected.
+    equalAccessResult[EARL_EXPLICIT_OUTCOMES] = issues.flatMap((issue) => {
+      const outcome = failedSet.has(issue) ? null : classifyEqualAccessExplicitOutcome(issue);
+      return outcome ? [{
+        outcome,
+        rule: String(issue?.ruleId ?? "unknown-rule"),
+        xpath: extractEqualAccessXPath(issue),
+        message: issue?.message || null,
+        ruleUrl: issue?.ruleUrl || null,
+        standardsReferences: []
+      }] : [];
+    });
+  }
+  return equalAccessResult;
 }
 
 async function runEqualAccessAudit(url, captureEarl = false) {
@@ -1656,70 +1743,7 @@ async function runEqualAccessAudit(url, captureEarl = false) {
       return await checker.getCompliance(url, `scan-${Date.now()}`);
     });
 
-    const report = scanResult?.report;
-    const issues = Array.isArray(report?.results) ? report.results : [];
-    const failedIssues = issues.filter((issue) => {
-      const policy = String(issue?.value?.[0] ?? "").toUpperCase();
-      const confidence = String(issue?.value?.[1] ?? "").toUpperCase();
-      return policy === "VIOLATION" || confidence === "FAIL";
-    });
-
-    const failedRules = new Set();
-    const failures = [];
-
-    for (const issue of failedIssues) {
-      const rule = String(issue?.ruleId ?? "unknown-rule");
-      failedRules.add(rule);
-      failures.push({
-        rule,
-        xpath: extractEqualAccessXPath(issue),
-        html: issue?.snippet || null,
-        message: issue?.message || null,
-        nativeOutcome: equalAccessNativeOutcome(issue)
-      });
-    }
-
-    const explicitOutcomes = [];
-    if (captureEarl) {
-      const failedSet = new Set(failedIssues);
-      for (const issue of issues) {
-        if (failedSet.has(issue)) continue;
-        // recommendation/potentialrecommendation are advisory, not an EARL
-        // pass/fail outcome. They are not converted into one here.
-        const outcome = classifyEqualAccessExplicitOutcome(issue);
-        if (!outcome) continue;
-        explicitOutcomes.push({
-          outcome,
-          rule: String(issue?.ruleId ?? "unknown-rule"),
-          xpath: extractEqualAccessXPath(issue),
-          message: issue?.message || null,
-          ruleUrl: issue?.ruleUrl || null,
-          standardsReferences: [],
-          colorScheme: scanContext?.colorScheme ?? null
-        });
-      }
-    }
-
-    const summaryCounts = report?.summary?.counts || {};
-
-    const equalAccessResult = {
-      executed: true,
-      error: null,
-      counts: {
-        passed: Number(summaryCounts.pass ?? 0),
-        failed: failedIssues.length,
-        cantTell: Number(summaryCounts.potentialviolation ?? 0) + Number(summaryCounts.manual ?? 0),
-        inapplicable: Number(summaryCounts.ignored ?? 0)
-      },
-      failedRules: [...failedRules].sort(),
-      passedRules: [],
-      failures,
-      outcomeCount: Number(report?.numExecuted ?? failedIssues.length),
-      uniqueFailedCount: failedIssues.length,
-      duplicateFailedCount: 0
-    };
-    if (captureEarl) equalAccessResult[EARL_EXPLICIT_OUTCOMES] = explicitOutcomes;
-    return equalAccessResult;
+    return buildEqualAccessResult(scanResult?.report, { captureEarl });
   } catch (error) {
     // Check if this is a navigation error that exhausted retries
     const errorMessage = error instanceof Error ? error.message : String(error);
@@ -2940,6 +2964,11 @@ export function toMarkdownReport(summary, axeVersion = "4.11") {
   lines.push(`- axe outcomes: ${summary.axeTotals.passed} passed, ${summary.axeTotals.failed} failed, ${summary.axeTotals.cantTell} cantTell, ${summary.axeTotals.inapplicable} inapplicable`);
   if (summary.equalAccessTotals) {
     lines.push(`- Equal Access outcomes: ${summary.equalAccessTotals.passed} passed, ${summary.equalAccessTotals.failed} failed (${summary.equalAccessTotals.uniqueFailed} unique, ${summary.equalAccessTotals.duplicates} duplicate), ${summary.equalAccessTotals.cantTell} cantTell, ${summary.equalAccessTotals.inapplicable} inapplicable`);
+    const reviewGroups = groupReviewItems(summary.results);
+    if (reviewGroups.length > 0) {
+      const reviewTotal = reviewGroups.reduce((total, group) => total + group.count, 0);
+      lines.push(`- Equal Access items to review (not failures): ${reviewTotal} across ${reviewGroups.length} rule(s): ${reviewGroups.slice(0, 5).map((group) => `${escapeMarkdown(group.rule)} (${group.count})`).join(", ")}${reviewGroups.length > 5 ? ", …" : ""}`);
+    }
   }
   if (summary.accesslintTotals) {
     lines.push(`- AccessLint outcomes: ${summary.accesslintTotals.passed} passed, ${summary.accesslintTotals.failed} failed (${summary.accesslintTotals.uniqueFailed} unique, ${summary.accesslintTotals.duplicates} duplicate), ${summary.accesslintTotals.cantTell} cantTell, ${summary.accesslintTotals.inapplicable} inapplicable`);
@@ -4740,6 +4769,13 @@ async function main() {
 
   // Collect fingerprints seen in the current scan
   const currFingerprintKeys = collectFingerprintsFromResults(results);
+
+  // Findings that are now review items were still observed, so they must not be
+  // listed as gone.
+  annotateReviewItems(results);
+  for (const result of results) {
+    for (const item of result.equalAccess?.reviewItems ?? []) prevFingerprintKeys.delete(item.fingerprint);
+  }
 
   // Compute change-tracking statistics
   const changeTracking = computeChangeTracking(prevFingerprintKeys, currFingerprintKeys, fingerprintStore);

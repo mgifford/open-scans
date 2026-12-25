@@ -1,4 +1,5 @@
 import { ROLES, SEVERITY, wcagScUrl, getDisabilitiesFromScs, getFpsData, FPS_SOURCES } from "./rule-metadata.mjs";
+import { groupReviewItems } from "./failure-policy.mjs";
 import { formatAlfaRule } from "./alfa-rule-metadata.mjs";
 import { getActRuleIds } from "./act-mapping.mjs";
 import { getEqualAccessRuleName } from "./equalaccess-rule-metadata.mjs";
@@ -859,6 +860,20 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     : earlExportStatus?.status === "failed"
       ? `<p class="reliability-note" role="note"><strong>EARL export failed.</strong> The optional EARL 1.0 JSON-LD file was not generated; the ordinary report and findings are unchanged. This is not a clean result. ${escapeHtml(earlExportStatus.error ?? "See the export coverage manifest for details.")}</p>`
       : "";
+
+  const reviewGroups = groupReviewItems(summary?.results);
+  const reviewItemCount = reviewGroups.reduce((total, group) => total + group.count, 0);
+  const equalAccessReviewHtml = reviewItemCount === 0 ? "" : `<section id="equal-access-review" aria-labelledby="equal-access-review-heading">
+        <h3 id="equal-access-review-heading" tabindex="-1">Equal Access items to review</h3>
+        <p>Equal Access could not decide these ${reviewItemCount} item${reviewItemCount === 1 ? "" : "s"}. They need a person to check them and are not counted as failures.</p>
+        <details class="review-items">
+          <summary>Review items by rule (${reviewGroups.length})</summary>
+          <ul>
+            ${reviewGroups.map((group) => `<li><strong>${escapeHtml(getEqualAccessRuleName(group.rule) || group.message || group.rule)}</strong> (<code>${escapeHtml(group.rule)}</code>): ${group.count} on ${group.pages.length} page${group.pages.length === 1 ? "" : "s"}${group.pages[0] ? `, for example <a href="${escapeHtml(group.pages[0])}">${escapeHtml(group.pages[0])}</a>` : ""}</li>`).join("\n            ")}
+          </ul>
+          <p>Each item's element is listed under <code>equalAccess.reviewItems</code> in <code>report.json</code>.</p>
+        </details>
+      </section>`;
 
   const technologyEvidenceStatus = summary?.technologyEvidence ?? null;
   const technologyEvidenceHtml = technologyEvidenceStatus?.generated === true
@@ -2477,6 +2492,10 @@ ${reflowFlagged.map((r) => {
       border-radius: 0 6px 6px 0;
     }
     .changes-summary { margin: 0 0 1rem; }
+    .review-items { overflow-wrap: anywhere; }
+    .review-items ul { margin: 0.75rem 1rem; padding-left: 1rem; }
+    .review-items li { margin-bottom: 0.5rem; }
+    .review-items > p { margin: 0.75rem 1rem; }
     .reliability-note {
       border-inline-start: 4px solid var(--moderate);
       padding: 0.65rem 0.9rem;
@@ -2749,6 +2768,7 @@ ${engineAccordionHtml}
       </p>
       ${earlExportHtml}
       ${technologyEvidenceHtml}
+      ${equalAccessReviewHtml}
     <section aria-labelledby="section-summary">
       <h2 id="section-summary" class="section-heading" tabindex="-1">
         Assessment summary
@@ -2778,7 +2798,7 @@ ${engineAccordionHtml}
             </li>
             <li>
               <strong>Manual testing needed:</strong>
-              ${manualTestingCount} axe incomplete finding${manualTestingCount === 1 ? '' : 's'}
+              ${manualTestingCount} axe incomplete finding${manualTestingCount === 1 ? '' : 's'}${reviewItemCount > 0 ? `, <a href="#equal-access-review">${reviewItemCount} Equal Access item${reviewItemCount === 1 ? '' : 's'} to review</a>` : ''}
             </li>
             <li>
               <strong>Total: <span class="stat-inline">${totalIssues}</span></strong>

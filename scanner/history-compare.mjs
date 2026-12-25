@@ -25,6 +25,8 @@ import { createHash } from "node:crypto";
 import { readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 
+import { failurePolicyDiffers } from "./failure-policy.mjs";
+
 export const HISTORY_COMPARISON_VERSION = "history-comparison/1";
 
 const ATTRIBUTIONS = Object.freeze({
@@ -57,6 +59,20 @@ export function continuityKey(issue) {
   const actRuleIds = Array.isArray(issue?.actRuleIds) ? [...issue.actRuleIds].sort() : [];
   const mechanism = actRuleIds.length > 0 ? `act:${actRuleIds.join("+")}` : issue.family;
   return JSON.stringify([issue.url, mechanism, path]);
+}
+
+/** Artifacts written before the policy was recorded have no field. That means
+ * the old counting rule, but only when Equal Access actually ran. */
+function countingPolicy(artifact) {
+  const recorded = artifact?.scan?.equalAccessFailurePolicy;
+  if (recorded) return recorded;
+  const execution = artifact?.scan?.engineExecution ?? {};
+  const status = (execution.equalAccess ?? execution.equalaccess)?.status;
+  return status === "executed" || status === "partial" ? "unrecorded" : null;
+}
+
+function countingRuleChanged(previous, current) {
+  return failurePolicyDiffers(countingPolicy(previous), countingPolicy(current));
 }
 
 function compareMetadata(previous, current) {
@@ -98,6 +114,13 @@ function compareMetadata(previous, current) {
         });
       }
     }
+  }
+
+  if (countingRuleChanged(previous, current)) {
+    differences.push({
+      kind: ATTRIBUTIONS.engineReporting,
+      detail: "Equal Access potential violations and manual checks are counted differently"
+    });
   }
 
   const previousContext = JSON.stringify(previous?.scan?.scanContext ?? null);
@@ -326,6 +349,15 @@ export function assessComparability(previous, current, {
     }
   } else {
     reasons.push("engine versions are not recorded in both executions");
+  }
+
+  if (countingRuleChanged(previous, current)) {
+    confounders.push({
+      kind: ATTRIBUTIONS.engineReporting,
+      field: "equalAccess",
+      previous: countingPolicy(previous),
+      current: countingPolicy(current)
+    });
   }
 
   if (previousReference?.datasetDigest && currentReference?.datasetDigest &&

@@ -112,11 +112,13 @@ export function aggregateSystemicPatterns(trendItems) {
  */
 export function renderTrendSparkline(analysis, maxWidth = 300) {
   const points = [];
+  const changes = [0];
   if (analysis.baselineTotals) {
     points.push(analysis.baselineTotals.combined);
   }
   for (const d of analysis.diffs || []) {
     points.push(d.to.totals.combined);
+    changes.push(d.change ?? d.to.totals.combined - (points[points.length - 2] ?? d.to.totals.combined));
   }
   if (points.length < 2) {
     return `<span class="sparkline-none">${points.length === 1 ? `${points[0]} violations (1 scan)` : "No data"}</span>`;
@@ -134,8 +136,7 @@ export function renderTrendSparkline(analysis, maxWidth = 300) {
     const bh = Math.max(1, Math.round((v / maxVal) * chartH));
     const x = padL + i * spacing + (spacing - barW) / 2;
     const y = padT + chartH - bh;
-    const prev = i > 0 ? points[i - 1] : v;
-    const cls = i === 0 ? "spark-bar-baseline" : v < prev ? "spark-bar-improving" : v > prev ? "spark-bar-worsening" : "spark-bar-stable";
+    const cls = i === 0 ? "spark-bar-baseline" : changes[i] < 0 ? "spark-bar-improving" : changes[i] > 0 ? "spark-bar-worsening" : "spark-bar-stable";
     return `<rect class="${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${bh}" rx="1"/>`;
   }).join("");
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block" focusable="false" aria-hidden="true">${bars}</svg>`;
@@ -165,7 +166,11 @@ export function generateTrendsHtml(trendItems) {
     const trend = analysis.overallTrend || "";
     const emoji = trendEmoji[trend] || "—";
     const tdClass = trendClass[trend] || "";
-    const change = latest && baseline ? latest.combined - baseline.combined : null;
+    const countingNote = (analysis.diffs ?? []).find((diff) => diff.note)?.note ?? null;
+    // Scan-to-scan changes already leave out an engine whose counting changed.
+    const change = !latest || !baseline ? null
+      : countingNote ? analysis.diffs.reduce((total, diff) => total + diff.change, 0)
+        : latest.combined - baseline.combined;
     const changeStr = change === null ? "—"
       : change === 0 ? "±0"
         : change > 0 ? `+${change}` : `${change}`;
@@ -178,7 +183,7 @@ export function generateTrendsHtml(trendItems) {
         <td>${escapeHtml(scanTitle || `Issue #${issueNumber}`)}</td>
         <td class="trend-cell ${escapeHtml(tdClass)}">${emoji} ${escapeHtml(trend || "—")}</td>
         <td class="num">${latest ? latest.combined : "—"}</td>
-        <td class="num ${escapeHtml(changeCls)}">${escapeHtml(changeStr)}</td>
+        <td class="num ${escapeHtml(changeCls)}">${escapeHtml(changeStr)}${countingNote ? `<br><small>${escapeHtml(countingNote)}.</small>` : ""}</td>
         <td class="num">${scans}</td>
         <td class="sparkline-cell">${sparkline}</td>
         <td>${reportLink}</td>

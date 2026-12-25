@@ -8,6 +8,7 @@
  * @module report-summary
  */
 
+import { COUNTING_CHANGE_NOTE, equalAccessCountingChanged } from "./failure-policy.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -280,6 +281,10 @@ function compareFindings(current, previous, currentAudit = null) {
     }
     if (currentVersion.length === 0 || previousVersion.length === 0) {
       limitations.push(`${ENGINE_LABELS[engine] ?? engine} version metadata is incomplete`);
+    }
+    if (engine === "equalAccess" && equalAccessCountingChanged(previous, current)) {
+      limitations.push(COUNTING_CHANGE_NOTE);
+      continue;
     }
     comparableEngines.push(engine);
     const currentKeys = currentFindings.get(engine) ?? new Set();

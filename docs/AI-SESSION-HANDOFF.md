@@ -45,6 +45,34 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
+## 2026-12-25 Equal Access review items are no longer failures
+
+- **Branch:** `claude/modest-wozniak-sk7mn3`, follow-up to the #533 evaluation.
+- **What changed:** Equal Access potential violations and manual checks are kept
+  as `equalAccess.reviewItems` and counted as cantTell only. They leave failure
+  counts, findings, priorities and exports of findings. The report lists them by
+  rule under supporting evidence (`#equal-access-review`).
+- **Comparisons:** each Equal Access result records `failurePolicy`
+  (`scanner/failure-policy.mjs`). When two scans used different policies, the
+  report summary, trends, history and scan comparison leave Equal Access out and
+  say why, so the lower count is not shown as an improvement. Totals for older
+  scans are not rewritten.
+- **Also fixed:** the opt-in EARL capture read an undefined `scanContext`; the
+  old filter had kept that line from running.
+- **Verified:** `npm run lint` exit 0; `npm test` 1628 pass, 5 skipped, 0 fail.
+  A live two-page all-engine scan gave 4 Equal Access failures and 19 review
+  items (23 failures before), with the comparison to the older scan reporting
+  nothing new or gone. Checkpoint reuse with the EARL export on: one of two pages
+  reused gave 308 assertions, both reused gave 78 (failures only). Both were
+  `partial`, invented no passes, matched the full scan's finding fingerprints and
+  passed the evaluator. Report checked in Chromium only; see
+  `docs/REPORT-INFORMATION-ARCHITECTURE.md`.
+- **Unverified / known gaps:** no screen-reader or cross-browser check. The
+  scheduled trend workflow edit was not run. Equal Access rows with policy
+  `RECOMMENDATION` and confidence `FAIL` still count as failures.
+- **Next safe step:** keep the EARL export opt-in. After release, confirm the
+  first scheduled scan with an older baseline shows the counting-change note.
+
 ## 2026-12-25 EARL export defects from the #533 evaluation
 
 - **Issue / branch:** [#533](https://github.com/mgifford/open-scans/issues/533),
@@ -64,13 +92,11 @@ schemas or tests. Process lessons from this workstream are in
   A two-page all-engine opt-in scan before and after the fix: 19 of 23 Equal
   Access failures became cantTell, status went from `complete` to `partial`,
   and ordinary counts, IDs and fingerprints did not change.
-- **Unverified / known gaps:** the ordinary report still counts Equal Access
-  review items as failures. Observations stored before this change cannot be
+- **Unverified / known gaps:** (ordinary counts and checkpoint reuse were
+  resolved in the entry above.) Observations stored before this change cannot be
   separated and still export as failed. Equal Access `pass` rows are not
   requested in `.achecker.yml`, so exports with that engine stay `partial`.
-  Checkpoint reuse was not exercised on a live scan.
-- **Next safe step:** decide separately whether ordinary Equal Access failure
-  counts should exclude review items; that shifts counts and trends. Do not add
+- **Next safe step:** do not add
   `pass` to `reportLevels` first: the current failure filter accepts every
   `VIOLATION` policy row and would count passes as failures. Keep the export
   opt-in.
@@ -462,8 +488,9 @@ consider them.
   engine locator alone and remain unmatched or unsupported.
 - [ ] **Cross-project target identity.** Open Scans DOM target ids and Goose
   occurrence fingerprints are not unified; locator matching is the fallback.
-- [ ] **Per-target manual-review retention.** Axe incomplete and Equal Access
-  potential/manual outcomes remain counts, not target-level observations.
+- [ ] **Per-target manual-review retention.** Axe incomplete outcomes remain
+  counts. Equal Access potential/manual items are kept per target in
+  `equalAccess.reviewItems` but are not observations.
 - [ ] **Phase 5 complementary evidence.** Guidepup/AI evidence consumption,
   assistive-technology integration and shared evidence with Accessibility
   Skills are assessed but not implemented. Do not add a second AI evaluation

@@ -14,6 +14,8 @@
 import { readdirSync, readFileSync, existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { COUNTING_CHANGE_NOTE, equalAccessCountingChanged } from "./failure-policy.mjs";
+
 const DEFAULT_LIMIT = 5;
 const DEFAULT_SYSTEMIC_THRESHOLD = 3;
 
@@ -101,7 +103,13 @@ export function computeDiff(baseline, current) {
   const baselineTotals = computeTotals(baseline);
   const currentTotals = computeTotals(current);
 
-  const change = currentTotals.combined - baselineTotals.combined;
+  // When the counting rule changed, the Equal Access difference says nothing
+  // about the site. Leave it out instead of reporting an improvement.
+  const countingChanged = equalAccessCountingChanged(baseline, current);
+  const equalAccessChange = countingChanged ? null : currentTotals.equalAccess - baselineTotals.equalAccess;
+  const change = countingChanged
+    ? (currentTotals.combined - currentTotals.equalAccess) - (baselineTotals.combined - baselineTotals.equalAccess)
+    : currentTotals.combined - baselineTotals.combined;
 
   return {
     from: { scannedAt: baselineTotals.scannedAt, totals: baselineTotals },
@@ -111,10 +119,11 @@ export function computeDiff(baseline, current) {
     perScanner: {
       alfa: currentTotals.alfa - baselineTotals.alfa,
       axe: currentTotals.axe - baselineTotals.axe,
-      equalAccess: currentTotals.equalAccess - baselineTotals.equalAccess,
+      equalAccess: equalAccessChange,
       qualweb: currentTotals.qualweb - baselineTotals.qualweb,
       accesslint: currentTotals.accesslint - baselineTotals.accesslint,
     },
+    ...(countingChanged ? { note: COUNTING_CHANGE_NOTE } : {}),
   };
 }
 
@@ -313,8 +322,10 @@ export function formatTrendComment(analysis, scanTitle = "") {
       : "Unknown";
     const changeStr =
       diff.change === 0 ? "±0" : diff.change > 0 ? `+${diff.change}` : `${diff.change}`;
-    lines.push(`| ${date} | ${diff.to.totals.combined} | ${changeStr} |`);
+    lines.push(`| ${date} | ${diff.to.totals.combined} | ${changeStr}${diff.note ? " \\*" : ""} |`);
   }
+  const countingNote = analysis.diffs.find((diff) => diff.note)?.note;
+  if (countingNote) lines.push("", `\\* ${countingNote}.`);
 
   lines.push(
     "",
