@@ -28,6 +28,18 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          # reports/ holds several gigabytes. Only the reports the tests
+          # use as fixtures are needed; add a line here when a test reads another.
+          sparse-checkout: |
+            /*
+            !/reports/
+            /reports/issues/issue-398/2026-11-19T11-41-22-579Z/
+            /reports/issues/issue-401/2026-12-13T10-33-29-109Z/
+            /reports/issues/issue-473/2026-12-09T07-27-59-522Z/
+            /reports/issues/issue-473/2026-12-09T08-57-25-210Z/
+            /reports/issues/issue-473/2026-12-09T12-31-39-587Z/
+          sparse-checkout-cone-mode: false
 
       - name: Setup Node
         uses: actions/setup-node@v6

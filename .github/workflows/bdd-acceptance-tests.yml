@@ -32,6 +32,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          # reports/ holds several gigabytes that this job does not read.
+          sparse-checkout: |
+            /*
+            !/reports/
+          sparse-checkout-cone-mode: false
 
       - name: Setup Node
         uses: actions/setup-node@v6

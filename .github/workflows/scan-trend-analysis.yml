@@ -36,17 +36,8 @@ jobs:
       github.event.workflow_run.conclusion == 'success'
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-
-      - name: Setup Node
-        uses: actions/setup-node@v6
-        with:
-          node-version: 26
-
-      - name: Install dependencies
-        run: npm ci
-
+      # This runs after every scheduler run and usually finds no opted-in issue,
+      # so look before spending time on the checkout and install.
       - name: Determine issues to analyse
         id: select-issues
         uses: actions/github-script@v8
@@ -80,6 +71,20 @@ jobs:
             core.setOutput('issue_numbers', JSON.stringify(eligible));
         env:
           MANUAL_ISSUE_NUMBER: ${{ inputs.issue_number || '' }}
+
+      - name: Checkout repository
+        if: steps.select-issues.outputs.issue_numbers != '[]'
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        if: steps.select-issues.outputs.issue_numbers != '[]'
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26
+
+      - name: Install dependencies
+        if: steps.select-issues.outputs.issue_numbers != '[]'
+        run: npm ci
 
       - name: Analyse trends and post comments
         if: steps.select-issues.outputs.issue_numbers != '[]'
