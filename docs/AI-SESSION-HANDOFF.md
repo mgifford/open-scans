@@ -83,6 +83,26 @@ schemas or tests. Process lessons from this workstream are in
   baselines. Feature commit `a3a69ff9`; PR
   [#539](https://github.com/mgifford/open-scans/pull/539).
 
+## 2026-12-25 scheduled wrap-up checkpoint
+
+- **Branch / PR:** `deps/non-engine-upgrades-2026-12-25`, clean at code head
+  `7724a128` and 3 commits ahead of `origin/main` (0 behind), no stashes, no
+  rebase or merge in progress. PR
+  [#539](https://github.com/mgifford/open-scans/pull/539) is open and not a
+  draft. No code changed in this checkpoint; this handoff note is the only
+  addition.
+- **Verified at this checkpoint:** `npm run wrap-up` — clean, 0 stashes,
+  1 open PR. `npm run lint` — exit 0. `node --test tests/unit/*.test.mjs` —
+  1633 pass, 1 skip, 0 fail (1634 tests), exit 0; the skip is the opt-in
+  Sa11y browser integration. PR CI at `7724a128` — Lint and unit tests,
+  BDD Acceptance Tests, AccessLint and all three CodeQL checks passed.
+- **Still unverified:** the gaps in the entry above remain: no live
+  Lighthouse 13.9.1 performance run or live scan, and tests ran on Node
+  v22.23.5 while `package.json` requires >=26.
+- **Next safe step:** review and merge PR #539 (do not auto-merge), then run
+  one controlled performance scan with Lighthouse 13.9.1 and check its
+  evidence before comparing with the 13.6.0 baselines.
+
 ## 2026-12-25 Equal Access review items are no longer failures
 
 - **Branch:** `claude/modest-wozniak-sk7mn3`, follow-up to the #533 evaluation.
