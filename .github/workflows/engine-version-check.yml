@@ -1,13 +1,15 @@
-# Monthly accessibility engine version check.
+# Monthly accessibility engine and ACT rule check.
 #
-# Compares the installed version of each accessibility scanning engine
-# dependency (ALFA, axe-core, IBM Equal Access, AccessLint, QualWeb) against
-# the latest version published to npm, and opens a GitHub issue listing any
-# that are behind. This project's manually curated rule metadata
-# (scanner/alfa-rule-metadata.mjs, scanner/rule-metadata.mjs,
-# scanner/equalaccess-rule-metadata.mjs) can drift out of sync with an
-# engine's actual rule set as new versions ship, so catching outdated engines
-# early is also a prompt to re-verify that metadata.
+# - Compares the installed version of each accessibility engine (ALFA,
+#   axe-core, IBM Equal Access, AccessLint, Sa11y) and supporting package
+#   (Lighthouse, Playwright, Semantica11y) with the latest npm release.
+# - Compares the W3C ACT rule list and the published engine-to-ACT mappings
+#   with the stored copies in scanner/data/.
+#
+# Differences go into one tracking issue. Nothing is upgraded or remapped here:
+# engine upgrades and mapping changes need human review, including the manually
+# curated rule metadata (scanner/alfa-rule-metadata.mjs,
+# scanner/rule-metadata.mjs, scanner/equalaccess-rule-metadata.mjs).
 #
 # Schedule: 1st of every month at 09:00 UTC. Can also be triggered manually.
 #
@@ -41,57 +43,41 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
 
       - name: Check engine versions
-        id: check
         run: node scanner/check-engine-versions.mjs > .tmp-engine-versions.json
+
+      - name: Check ACT rules and mappings
+        run: node scanner/check-act-rules.mjs > .tmp-act-rules.json
+
+      - name: Render report
+        run: node scanner/version-check-report.mjs .tmp-engine-versions.json .tmp-act-rules.json > .tmp-version-report.json
 
       - name: Create or update tracking issue
         uses: actions/github-script@v8
         with:
           script: |
             const { readFileSync } = require('fs');
-            const result = JSON.parse(readFileSync('.tmp-engine-versions.json', 'utf8'));
-
-            const today = new Date().toISOString().slice(0, 10);
+            const { needsIssue, hasErrors, body } = JSON.parse(
+              readFileSync('.tmp-version-report.json', 'utf8')
+            );
             const title = 'Accessibility engine version check';
 
-            if (result.outdated.length === 0) {
-              console.log('All accessibility engines are up to date.');
-              core.summary.addRaw(`## ✅ All accessibility engines are up to date (checked ${today})`);
-              await core.summary.write();
+            await core.summary.addRaw(`## ${title}\n\n${body}\n`).write();
+
+            if (hasErrors) {
+              core.warning('Some sources could not be checked; see the run summary.');
+            }
+            if (!needsIssue) {
+              console.log(hasErrors
+                ? 'No differences found in the sources that could be checked.'
+                : 'Engines, supporting packages and ACT data are up to date.');
               return;
             }
-
-            const rows = result.outdated
-              .map(e => `| \`${e.name}\` | ${e.installed} | ${e.latest} |`)
-              .join('\n');
-
-            const errorRows = result.errors.length
-              ? '\n\n**Errors while checking:**\n' +
-                result.errors.map(e => `- \`${e.name}\`: ${e.error}`).join('\n')
-              : '';
-
-            const body = [
-              `Automated check on ${today} found ${result.outdated.length} accessibility scanning ` +
-                `engine dependenc${result.outdated.length === 1 ? 'y' : 'ies'} behind the latest npm release.`,
-              '',
-              '| Package | Installed | Latest |',
-              '| :--- | :--- | :--- |',
-              rows,
-              errorRows,
-              '',
-              '**Before upgrading:**',
-              '- Check the release notes for rule additions, removals, or renumbering.',
-              '- Re-verify manually curated rule metadata against the new version ' +
-                '(`scanner/alfa-rule-metadata.mjs`, `scanner/rule-metadata.mjs`, ' +
-                '`scanner/equalaccess-rule-metadata.mjs`) — see the ALFA SIA-R65/SIA-R83 ' +
-                'audit for the kind of drift that can accumulate.',
-              '- Run `npm test` and `npm run test:playwright` after upgrading.',
-              '',
-              '_This issue is generated monthly by `.github/workflows/engine-version-check.yml`. ' +
-                'Closing it is fine — a new one will be opened next month if engines are still outdated._',
-            ].join('\n');
 
             // Avoid opening duplicate issues if last month's is still open.
             const existing = await github.rest.issues.listForRepo({
@@ -120,6 +106,3 @@ jobs:
               });
               console.log(`Issue created: ${issue.data.html_url}`);
             }
-
-            core.summary.addRaw(`## ⚠️ ${result.outdated.length} accessibility engine(s) outdated\n\n${rows}`);
-            await core.summary.write();
