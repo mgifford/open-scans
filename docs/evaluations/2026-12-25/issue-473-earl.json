@@ -1,0 +1,36 @@
+{
+  "evaluatedAt": "2026-12-25T18:50:36.301Z",
+  "sourceDir": "/Users/mgifford/open-scans/reports/issues/issue-473/2026-12-13T17-35-02-670Z",
+  "artifactDir": "/tmp/open-scans-eval-473-ZqRleG",
+  "source": {
+    "issueNumber": 473,
+    "scanTitle": "https://www.toronto.ca/",
+    "scannedAt": "2026-12-13T17:26:39.160Z",
+    "requestedEngines": [
+      "axe",
+      "alfa"
+    ],
+    "observations": 2166
+  },
+  "artifactBytes": {
+    "earl": 7884139,
+    "coverage": 19600,
+    "evidence": 867
+  },
+  "status": "partial",
+  "statusReasons": [
+    "axe: explicit pass/cantTell/inapplicable detail was not collected",
+    "alfa: explicit pass/cantTell/inapplicable detail was not collected"
+  ],
+  "jsonld": {
+    "loaderCalls": 0,
+    "expandedNodes": 2198,
+    "assertions": 2166
+  },
+  "checks": {
+    "passed": 21,
+    "failed": []
+  },
+  "warnings": [],
+  "result": "pass"
+}

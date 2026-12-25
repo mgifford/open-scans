@@ -1,0 +1,137 @@
+{
+  "evaluatedAt": "2026-12-25T18:50:36.513Z",
+  "sourceDir": "/Users/mgifford/open-scans/reports/issues/issue-473/2026-12-13T17-35-02-670Z",
+  "artifactDir": "/tmp/open-scans-eval-473-ZqRleG",
+  "source": {
+    "issueNumber": 473,
+    "scanTitle": "https://www.toronto.ca/",
+    "scannedAt": "2026-12-13T17:26:39.160Z",
+    "observedEngines": [
+      "axe",
+      "alfa"
+    ],
+    "sourceObservations": 2166
+  },
+  "artifact": {
+    "bytes": 17651919,
+    "status": "complete",
+    "pages": 50,
+    "pagesDetected": 49,
+    "pagesUnknown": 1,
+    "pagesUnobserved": 0,
+    "observations": 2166,
+    "componentCandidates": 0,
+    "sourceHypotheses": 8478,
+    "candidateGroups": 0,
+    "technologies": [
+      {
+        "technologyId": "bootstrap",
+        "name": "Bootstrap",
+        "kind": "design-system",
+        "pages": 49,
+        "observationsOnDetectedPages": 2120
+      },
+      {
+        "technologyId": "jquery",
+        "name": "jQuery",
+        "kind": "js-library",
+        "pages": 48,
+        "observationsOnDetectedPages": 2099
+      },
+      {
+        "technologyId": "wordpress",
+        "name": "WordPress",
+        "kind": "cms",
+        "pages": 48,
+        "observationsOnDetectedPages": 2099
+      }
+    ],
+    "caps": {
+      "limits": {
+        "maxObservations": 5000,
+        "maxTechnologiesPerPage": 20,
+        "maxSignalsPerTechnology": 12,
+        "maxAncestors": 5,
+        "maxClassTokens": 12,
+        "maxEvidenceEntries": 20000
+      },
+      "evidenceEntries": {
+        "max": 20000,
+        "used": 1718,
+        "limitReached": false
+      },
+      "pageTechnologiesOmitted": 0,
+      "pageSignalsOmitted": 0,
+      "observations": {
+        "max": 5000,
+        "candidates": 2166,
+        "included": 2166,
+        "omitted": 0
+      },
+      "truncated": false
+    },
+    "coverage": {
+      "sourceObservations": 2166,
+      "includedObservations": 2166,
+      "omittedObservations": 0,
+      "observationsByEngine": {
+        "axe": 116,
+        "alfa": 2050
+      },
+      "sourceObservationCountByEngine": {
+        "axe": 116,
+        "alfa": 2050
+      },
+      "documents": {
+        "total": 50,
+        "withCapturedSnapshot": 50,
+        "snapshotUnavailable": 0,
+        "snapshotTruncated": 0,
+        "snapshotHashMismatches": 0
+      },
+      "engines": {
+        "requested": [
+          "axe",
+          "alfa"
+        ],
+        "versions": {
+          "alfa": "0.84.2",
+          "equalAccess": null,
+          "accesslint": null,
+          "sa11y": "5.1.0",
+          "axe": "4.14.0"
+        },
+        "execution": {
+          "axe": {
+            "status": "executed",
+            "error": null,
+            "executedRuns": 50,
+            "failedRuns": 0
+          },
+          "alfa": {
+            "status": "executed",
+            "error": null,
+            "executedRuns": 50,
+            "failedRuns": 0
+          }
+        }
+      },
+      "statusValues": [
+        "unknown",
+        "associated",
+        "candidate-component",
+        "reproduced",
+        "confirmed",
+        "rejected"
+      ],
+      "omittedObservationByEngine": {},
+      "note": "Only existing rendered HTML was read. No extra network request, script interaction, browser launch or device fingerprinting occurred."
+    }
+  },
+  "checks": {
+    "passed": 55,
+    "failed": []
+  },
+  "warnings": [],
+  "result": "pass"
+}
