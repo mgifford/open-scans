@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import {
+  escapeHtml,
   parseUrls,
   isValidUrl,
   validateUrl,
@@ -327,4 +328,8 @@ test('applyGitHubUrlLimit returns empty tooLong for an empty input', () => {
 
   assert.strictEqual(result.fitting.length, 0);
   assert.strictEqual(result.tooLong.length, 0);
+});
+
+test('escapeHtml: typed text cannot add markup to the page', () => {
+  assert.equal(escapeHtml('<img src=x onerror="a()"> & more'), '&lt;img src=x onerror=&quot;a()&quot;&gt; &amp; more');
 });

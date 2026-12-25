@@ -73,11 +73,12 @@ function decodeHtmlEntities(text) {
   return String(text ?? "")
     .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
     .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number.parseInt(dec, 10)))
-    .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")
     .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">");
+    .replace(/&gt;/g, ">")
+    // Last, so "&amp;lt;" becomes "&lt;" and is not decoded twice.
+    .replace(/&amp;/g, "&");
 }
 
 /**
@@ -3051,10 +3052,10 @@ ${engineAccordionHtml}
 
     function getEnvironment() {
       const ua = navigator.userAgent;
-      const edgeMatch = ua.match(/Edg\\/([\d.]+)/);
-      const chromeMatch = ua.match(/Chrome\\/([\d.]+)/);
-      const firefoxMatch = ua.match(/Firefox\\/([\d.]+)/);
-      const safariMatch = ua.match(/Version\\/([\d.]+).*Safari/);
+      const edgeMatch = ua.match(/Edg\\/([\\d.]+)/);
+      const chromeMatch = ua.match(/Chrome\\/([\\d.]+)/);
+      const firefoxMatch = ua.match(/Firefox\\/([\\d.]+)/);
+      const safariMatch = ua.match(/Version\\/([\\d.]+).*Safari/);
       if (edgeMatch) return \`Microsoft Edge version \${edgeMatch[1]}\`;
       if (chromeMatch) return \`Chrome version \${chromeMatch[1]}\`;
       if (firefoxMatch) return \`Firefox version \${firefoxMatch[1]}\`;
