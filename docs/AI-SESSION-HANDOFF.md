@@ -1,6 +1,6 @@
 # AI session handoff and learnings
 
-**Last updated:** 2026-12-24
+**Last updated:** 2026-12-25
 **Current checkpoint:** `4df1a07b` on `main` — optional EARL 1.0 JSON-LD export
 (#526, PR [#529](https://github.com/mgifford/open-scans/pull/529), merged).
 **Previous checkpoint:** `79a45c8b` on `main` — technology and component evidence
@@ -40,6 +40,59 @@ schemas or tests. Process lessons from this workstream are in
 [LESSONS-LEARNED-2026-12-11.md](LESSONS-LEARNED-2026-12-11.md).
 
 ---
+
+## 2026-12-25 accessibility engine dependency upgrade (#360)
+
+- **Issue:** automated monthly check
+  [#360](https://github.com/mgifford/open-scans/issues/360). Branch
+  `deps/engine-version-360`; no live scan, schedule change or upstream comment.
+- **What changed:** `@siteimprove/alfa-cli`,
+  `@siteimprove/alfa-formatter-earl` and `@siteimprove/alfa-formatter-json`
+  0.84.2 → 0.84.5 (installed alfa-rules 0.121.0), `@axe-core/playwright`
+  4.14.0 → 4.14.1 (nested axe-core 4.14.1), `accessibility-checker`
+  4.0.30 → 4.0.36, `@accesslint/core` 0.17.0 → 0.21.0, and `sa11y`
+  5.1.0 → 5.2.2. The lockfile changes stay within these package trees.
+  Updated direct versions in `SBOM.md`, regenerated `docs/ENGINE-PROFILES.md`
+  from its JSON, and refreshed Sa11y version references and version-bound
+  tests.
+- **Metadata audit:** ALFA's 89 default rules are unchanged from 0.119.0 to
+  0.121.0; the 15 added rules are experimental only and the CLI does not run
+  them. No default rule was removed or renumbered. Comparing curated metadata
+  with installed rule requirements and the published descriptions found one
+  level error: SIA-R7 (3.1.2 Language of Parts) was labelled A and is now AA in
+  `scanner/alfa-rule-metadata.mjs` and `scanner/rule-metadata.mjs`, with a test
+  assertion. SIA-R64's published page still lists 2.4.6, but upstream PR #1300
+  removed that mapping and the installed rule declares only 1.3.1, so the
+  metadata keeps 1.3.1. axe-core 4.14.1 is a patch release with no rule
+  add/remove/renumber; Equal Access 4.0.30 → 4.0.36 and AccessLint
+  0.17.0 → 0.21.0 keep their rule-id sets (174 and 95). Sa11y 5.2.2 adds six
+  native checks (`TABLES_SINGLE_COLUMN`, `TABLES_SINGLE_CELL`,
+  `META_TITLE_UNDESCRIPTIVE`, `EMBED_VIDEO_AUTOPLAY`,
+  `SVG_NO_ACCESSIBLE_NAME`, `SUMMARY_EMPTY`); there is no curated Sa11y rule
+  metadata table to update.
+- **Version provenance fix:** after the upgrade the hoisted root `axe-core` is
+  4.14.0 (via lighthouse) while `@axe-core/playwright` loads its nested
+  4.14.1. Added `getInstalledAxeCoreVersion()` and used it for engine version
+  records and the Markdown report version, with a regression test. Engine
+  profiles now record the axe-core version that actually runs (4.14.1).
+- **Verified:** `npm run lint` exit 0. Targeted metadata/profile/observations/
+  Sa11y/version tests — 102 pass, 1 skip, 0 fail. `npm test` after installing
+  both required browsers into temporary caches — 1609 pass, 1 skip, 0 fail;
+  `npm run test:playwright` — 4 pass, 0 fail. The skip is the opt-in Sa11y
+  browser integration. `node scanner/check-engine-versions.mjs` with an npm
+  cache override — 7 up to date, 0 outdated, 0 errors. Manual audit covered
+  ALFA 0.121.0, axe-core 4.14.0/4.14.1, Equal Access 4.0.30/4.0.36 and
+  AccessLint 0.17.0/0.21.0.
+- **Unverified / known gaps:** no live scan used the upgraded engines and no
+  ACT lab run was refreshed. Stored ACT mapping versions and `versionAligned`
+  values were not regenerated; AccessLint's report now matches 0.21.0 but the
+  stored mappings still record 0.17.0. Tests ran on Node v22.23.5 while the
+  package declares Node >=26. The temporary Playwright/Puppeteer browser
+  caches are outside the repository.
+- **Next safe step:** run one controlled all-engine scan, check the recorded
+  versions and any new Sa11y check ids, then decide whether to refresh ACT
+  mapping version provenance from that new evidence. Feature commit
+  `67af0ede`; this handoff is the second commit. PR uses `Fixes #360`.
 
 ## 2026-12-24 optional EARL 1.0 JSON-LD export (#526)
 
