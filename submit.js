@@ -13,6 +13,9 @@ const SCAN_PREFIX_REGEX = /^scan:\s*/i;
 // GitHub's server rejects URLs that exceed ~8192 characters; 8000 provides a safe margin
 const MAX_GITHUB_URL_LENGTH = 8000;
 
+// Wait for a pause in typing before announcing the URL count to screen readers
+const URL_STATUS_DELAY_MS = 1000;
+
 // File extensions that indicate non-web documents which cannot be accessibility-scanned
 const NON_WEB_EXTENSIONS = new Set([
   // Documents
@@ -271,6 +274,7 @@ function initForm() {
   const previewDiv = document.getElementById("preview");
   const urlCountDiv = document.getElementById("url-count");
   const urlListDiv = document.getElementById("url-list");
+  const urlStatus = document.getElementById("url-status");
   const submitButton = document.getElementById("submit-button");
   const loadingDiv = document.getElementById("loading");
   const errorDiv = document.getElementById("error-message");
@@ -282,6 +286,16 @@ function initForm() {
   const colorSchemeSelect = document.getElementById("scan-color-scheme");
   const browserSelect = document.getElementById("scan-browser");
   let resolvedBrowser = null;
+  let urlStatusTimer;
+
+  function announceUrlStatus(message) {
+    clearTimeout(urlStatusTimer);
+    if (!message) {
+      urlStatus.textContent = "";
+      return;
+    }
+    urlStatusTimer = setTimeout(() => { urlStatus.textContent = message; }, URL_STATUS_DELAY_MS);
+  }
 
   function getBrowserChoice() {
     const browser = browserSelect?.value || DEFAULT_BROWSER;
@@ -337,6 +351,7 @@ function initForm() {
     if (urls.length === 0) {
       previewDiv.classList.remove("visible");
       submitButton.disabled = false;
+      announceUrlStatus("");
       return;
     }
 
@@ -372,6 +387,7 @@ function initForm() {
     
     if (accepted.length === 0) {
       urlCountDiv.className = "url-count invalid";
+      urlCountDiv.textContent += " — Enter at least one valid URL to continue";
       submitButton.disabled = true;
     } else if (accepted.length > 500) {
       urlCountDiv.className = "url-count invalid";
@@ -381,6 +397,8 @@ function initForm() {
       urlCountDiv.className = "url-count valid";
       submitButton.disabled = false;
     }
+
+    announceUrlStatus(urlCountDiv.textContent);
 
     // Update URL list
     urlListDiv.innerHTML = "";
@@ -413,6 +431,9 @@ function initForm() {
   // Handle form submission
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+
+    // The result of submitting matters more than a pending URL count
+    clearTimeout(urlStatusTimer);
 
     // Hide previous messages
     errorDiv.classList.remove("visible");

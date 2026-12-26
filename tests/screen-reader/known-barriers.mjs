@@ -5,22 +5,10 @@
  * can block new regressions without hiding old problems. When a barrier stops
  * reproducing, the test fails until its entry and wrapper are removed.
  *
+ * Entry: `"barrier-id": { summary: "What is not announced", wcag: "4.1.3 Status Messages (AA)" }`.
  * `wcag` is a candidate mapping for a person to confirm, not a verdict.
  */
-export const KNOWN_BARRIERS = {
-  "submit-url-check-silent": {
-    summary: "After URLs are entered, the accepted and rejected count appears on screen but is not announced. If every URL is rejected, the submit button is also disabled without explanation.",
-    wcag: "4.1.3 Status Messages (AA)"
-  },
-  "submit-error-silent": {
-    summary: "When submission fails, the error message appears on screen but is not announced, and focus does not move to it.",
-    wcag: "4.1.3 Status Messages (AA)"
-  },
-  "submit-success-silent": {
-    summary: "When submission succeeds, the message that GitHub is about to open is not announced.",
-    wcag: "4.1.3 Status Messages (AA)"
-  }
-};
+export const KNOWN_BARRIERS = {};
 
 /**
  * Run an expectation that is known to fail.

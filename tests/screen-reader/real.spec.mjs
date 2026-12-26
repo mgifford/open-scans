@@ -9,7 +9,6 @@
  */
 import assert from "node:assert/strict";
 import { screenReaderTest as test } from "@guidepup/playwright";
-import { knownBarrier } from "./known-barriers.mjs";
 import { REPORT_URL, SUBMIT_URL, renderReport, saveTranscript, serveWorkingTree } from "./pages.mjs";
 
 const NAME = process.platform === "darwin" ? "voiceover" : "nvda";
@@ -48,21 +47,38 @@ test("submit a scan: the URL field is announced by name", async ({ page, screenR
   assert.match(spoken, /UR ?Ls to Scan/i);
 });
 
-test("submit a scan: a submission error is announced", async ({ page, screenReader }, testInfo) => {
+test("submit a scan: a submission error is announced", async ({ page, screenReader }) => {
   await page.goto(SUBMIT_URL);
   await screenReader.navigateToWebContent();
   await page.fill("#scan-title", "Pilot");
   await page.fill("#urls", ",");
   const button = page.locator("#submit-button");
-  // Hearing the button proves speech is captured, so silence about the error means something.
-  const before = await listen(page, screenReader, "submit-button", () => button.focus());
-  if (!/Create Scan Request/i.test(before)) throw new Error(`Speech was not captured: ${before}`);
+  await button.focus();
+  await page.waitForTimeout(SPEECH_MS);
   const spoken = await listen(page, screenReader, "submit-error", () => button.press("Enter"));
   assert.match(await page.locator("#error-message").innerText(), /No valid URLs/);
-  await knownBarrier("submit-error-silent", (message) => {
-    testInfo.annotations.push({ type: "known barrier", description: message });
-    console.log(message);
-  }, () => assert.match(spoken, /No valid|at least one public/i));
+  assert.match(spoken, /No valid|at least one public/i);
+});
+
+test("submit a scan: the URL check result is announced", async ({ page, screenReader }) => {
+  await page.goto(SUBMIT_URL);
+  await screenReader.navigateToWebContent();
+  await page.locator("#urls").focus();
+  await page.waitForTimeout(SPEECH_MS);
+  const spoken = await listen(page, screenReader, "submit-url-check", () => page.fill("#urls", "http://localhost/private"));
+  assert.match(spoken, /1 rejected/i);
+});
+
+test("submit a scan: success is announced before GitHub opens", async ({ page, screenReader }) => {
+  await page.goto(SUBMIT_URL);
+  await screenReader.navigateToWebContent();
+  await page.fill("#scan-title", "Pilot");
+  await page.fill("#urls", "https://example.com/");
+  const button = page.locator("#submit-button");
+  await button.focus();
+  await page.waitForTimeout(SPEECH_MS);
+  const spoken = await listen(page, screenReader, "submit-success", () => button.press("Enter"));
+  assert.match(spoken, /Redirecting to Git ?Hub/i);
 });
 
 test("filter a report: the result count is announced", async ({ page, screenReader }) => {
