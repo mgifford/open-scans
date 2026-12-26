@@ -15,6 +15,9 @@ import { REPORT_URL, SUBMIT_URL, renderReport, saveTranscript, serveWorkingTree 
 const NAME = process.platform === "darwin" ? "voiceover" : "nvda";
 const METHOD = NAME === "voiceover" ? "Guidepup driving VoiceOver with Playwright WebKit" : "Guidepup driving NVDA with Playwright Chromium";
 
+// Polite announcements wait for current speech to finish, which can take seconds.
+const SPEECH_MS = 8000;
+
 test.use({ screenReaderStartOptions: { capture: true } });
 test.beforeAll(() => renderReport());
 test.beforeEach(({ page }) => serveWorkingTree(page));
@@ -24,7 +27,7 @@ async function listen(page, screenReader, label, action) {
   await screenReader.clearSpokenPhraseLog();
   const { spokenPhrase } = await screenReader.capture(async () => {
     await action();
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(SPEECH_MS);
   });
   const phrases = [spokenPhrase, ...await screenReader.spokenPhraseLog()].filter(Boolean);
   saveTranscript(`${NAME}-${label}`, METHOD, phrases);
@@ -63,6 +66,7 @@ test("filter a report: the result count is announced", async ({ page, screenRead
   await screenReader.navigateToWebContent();
   await page.locator("#remediation-backlog > summary").press("Enter");
   await page.locator("#filter-priority").focus();
+  await page.waitForTimeout(SPEECH_MS);
   const spoken = await listen(page, screenReader, "report-filter", () => page.selectOption("#filter-priority", "P0"));
   assert.match(spoken, /Showing \d+ of \d+ remediation groups/i);
 });
