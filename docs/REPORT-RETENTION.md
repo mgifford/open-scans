@@ -102,6 +102,9 @@ repository.
 
 ## Stage 2 (not implemented)
 
+A detailed draft, with current sizes and the effect on links, is in
+[REPORT-ARCHIVE-PLAN.md](REPORT-ARCHIVE-PLAN.md).
+
 1. Upload the archives to a GitHub Release or archive repository.
 2. Verify the asset SHA-256.
 3. Add `reports/archive-index.json` and a small archive page linking each release asset.
