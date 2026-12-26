@@ -87,6 +87,22 @@ schemas or tests. Process lessons from this workstream are in
   #533; keep the export opt-in until the blind comparison and a default-size
   decision are made.
 
+## 2026-12-26 code samples in ten old reports shown as text
+
+- Nine `report.html` files from 4 to 10 March 2026 (issues 52, 58, 61 to 66 and 69) put code
+  samples from the scanned sites into the page as live HTML. Some loaded images and frames from those
+  sites, and issue 69 contained their inline event handlers. Triple backticks in the Markdown
+  had thrown the old converter out of step. Their bodies were rebuilt from the unchanged `report.md`.
+- One February report (issue 18) lost the word `<html>` from three messages. Fixed by hand.
+- `report.json`, `report.md` and `report.csv` were not changed.
+
+**Verified:** every code sample and all other text match `report.md`, and Chromium loads the
+nine pages with no outside requests or script errors.
+
+**Still open:** the archives for issues 62 and 63 in the `reports-archive-2026` release hold
+the old pages. A maintainer has to delete those two files before the tool can upload them again.
+Long table text still scrolls sideways at 320px, as before.
+
 ## 2026-12-26 report archive tool and smaller deploy checkout
 
 - `deploy-pages.yml` no longer checks out report JSON (#549). Not yet confirmed by a
@@ -99,10 +115,11 @@ schemas or tests. Process lessons from this workstream are in
 including the largest candidate (67.9 MB, 7.7 MB as a ZIP), were archived and matched, using a
 local folder in place of GitHub releases.
 
-**Not verified:** the workflow and real uploads. A stand-in `gh` only confirmed which commands run.
+**Trial:** three reports (issues 1, 62 and 63) were uploaded with the workflow, downloaded
+separately and matched. Nobody has opened them on Windows, macOS or Linux desktops yet.
 
-**Next safe step:** run the workflow with 3 reports and uploading off, then, with the
-maintainer's approval, with uploading on. Do not remove any report before the link pages exist.
+**Next safe step:** replace the archives for issues 62 and 63 (see the entry above), then archive
+the rest with the maintainer's approval. Do not remove any report before the link pages exist.
 
 ## 2026-12-26 scan process exits after a page times out (#546)
 
