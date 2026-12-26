@@ -87,6 +87,32 @@ schemas or tests. Process lessons from this workstream are in
   #533; keep the export opt-in until the blind comparison and a default-size
   decision are made.
 
+## 2026-12-26 scan process exits after a page times out (#546)
+
+- **Branch:** `claude/blissful-franklin-skhzji`, based on `fc64054b`.
+- **Cause:** a page that reached the 60-second limit was no longer waited for, but
+  its scan carried on. An Equal Access scan that starts after the browser pool was
+  closed opens a new browser that nothing closes, and Node then never exits. A
+  direct test of `accessibility-checker` 4.0.36 showed this. It fits the logs of the
+  failed runs, but those logs do not name the leftover process.
+- **What changed:** at the limit, `scanOneUrl` closes the shared browser, stops ALFA,
+  and starts no further engine or retry for that page. When `main()` is done,
+  `exitAfterGrace()` ends the process after at most 5 seconds and names on stderr
+  what was still open. The page and fetch timers no longer keep a finished process
+  waiting.
+- **Limits:** a running Equal Access or Sa11y scan cannot be interrupted, so it may
+  still overlap with the retry. The 60-second limit itself is unchanged.
+- **Verified:** `npm run lint` exit 0; full unit suite 1648 tests, 1643 pass, 5
+  skipped, 0 fail. The new `tests/unit/scan-process-exit.test.mjs` fails without
+  `exitAfterGrace()`. Local Chromium scans with a page that timed out ended 14 to 26
+  seconds after they started, with complete JSON and no browser left running.
+- **Unverified:** a scheduled audit on GitHub with a page that times out.
+- **Next safe step:** after the next scheduled audit of issue #401, check that the
+  job ends within a minute of its `complete` event. If `/defects/` still times out,
+  consider a longer limit for large pages; it took 56 of 60 seconds when it worked.
+
+---
+
 ## 2026-12-25 less checkout work in four workflows
 
 - **Branch:** `claude/blissful-franklin-skhzji`, based on `fa4cb39`.
@@ -113,13 +139,9 @@ schemas or tests. Process lessons from this workstream are in
   install and analysis steps have not run on GitHub with this change.
 - **Seen while checking, not caused by this change:** scheduler run
   [51925797885](https://github.com/mgifford/open-scans/actions/runs/51925797885)
-  is marked failed. The issue #401 audit saved its last page at 09:10 UTC, but the
-  scan step kept running until its 95-minute limit stopped it at 10:42 (exit 124).
-  The report was still published and the audit is recorded as finished, 50 of 50
-  pages. The cause is not known; an Equal Access `TargetCloseError` was logged
-  just before the last page.
-- **Next safe step:** find out why the scan process did not exit after its last
-  page. It used about 90 minutes of runner time for no extra results.
+  is marked failed because the scan process did not exit. See the entry on issue
+  #546 above. An earlier version of this entry said the last page had been saved at
+  that point; in fact `/defects/` had timed out, and the recovery step scanned it.
 
 ---
 

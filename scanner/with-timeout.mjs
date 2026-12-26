@@ -41,3 +41,21 @@ export function withTimeout(promise, timeoutMs) {
     );
   });
 }
+
+/**
+ * Let the process end by itself, but no later than `graceMs` from now.
+ *
+ * Call this when all output is written. The timer is unreferenced, so a process
+ * with nothing open still ends at once. If something was left open, such as a
+ * browser, it is named on stderr and the process exits anyway instead of
+ * running until the workflow's time limit.
+ *
+ * @param {number} [graceMs]
+ */
+export function exitAfterGrace(graceMs = 5000) {
+  setTimeout(() => {
+    const open = process.getActiveResourcesInfo().join(", ");
+    console.error(`[exit] Scan finished; exiting with background work still open: ${open}`);
+    process.exit();
+  }, graceMs).unref();
+}
