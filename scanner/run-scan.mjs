@@ -18,7 +18,7 @@ import { generateRemediationSuggestions, formatRemediationMarkdown } from "./ai-
 import { loadScanHistory, analyseTrends } from "./analyse-trends.mjs";
 import { runReflowRisk } from "./reflow-risk.mjs";
 import { runSemantica11yAudit, createSemantica11yBaseError } from "./semantica11y-audit.mjs";
-import { withTimeout } from "./with-timeout.mjs";
+import { exitAfterGrace, withTimeout } from "./with-timeout.mjs";
 import { isUrlInScope } from "./scope.mjs";
 import { computeA11yPatternFingerprint, computeA11yOccurrenceFingerprint } from "./fingerprint-core.mjs";
 import { redactStringsDeep } from "./redact-secrets.mjs";
@@ -266,11 +266,12 @@ const MAX_FAILURES_PER_RULE = 5;
  */
 function createTimeoutSignal(timeoutMs) {
   const controller = new AbortController();
-  setTimeout(() => controller.abort(), timeoutMs);
+  // An unfinished request keeps the process alive by itself; this timer must not.
+  setTimeout(() => controller.abort(), timeoutMs).unref();
   return controller.signal;
 }
 
-export function runCommand(command, args, timeoutMs = 120000, { killGraceMs = 5000 } = {}) {
+export function runCommand(command, args, timeoutMs = 120000, { killGraceMs = 5000, signal = null } = {}) {
   return new Promise((resolve) => {
     const child = spawn(command, args, {
       stdio: ["ignore", "pipe", "pipe"]
@@ -284,10 +285,12 @@ export function runCommand(command, args, timeoutMs = 120000, { killGraceMs = 50
     const finish = (result) => {
       clearTimeout(timer);
       if (killTimer) clearTimeout(killTimer);
+      signal?.removeEventListener("abort", stop);
       resolve(result);
     };
 
-    const timer = setTimeout(() => {
+    const stop = () => {
+      if (timedOut) return;
       timedOut = true;
       child.kill("SIGTERM");
       // A stuck browser/ALFA child can ignore SIGTERM. Without a hard kill the
@@ -300,7 +303,11 @@ export function runCommand(command, args, timeoutMs = 120000, { killGraceMs = 50
           // already gone
         }
       }, killGraceMs);
-    }, timeoutMs);
+    };
+
+    const timer = setTimeout(stop, timeoutMs);
+    if (signal?.aborted) stop();
+    else signal?.addEventListener("abort", stop, { once: true });
 
     child.stdout.on("data", (chunk) => {
       stdout += chunk.toString();
@@ -381,9 +388,10 @@ function isNavigationError(error) {
  * @param {Function} fn - Async function to retry
  * @param {number} maxRetries - Maximum number of retries (default: 2)
  * @param {number} baseDelay - Base delay in ms for exponential backoff (default: 1000)
+ * @param {AbortSignal|null} signal - Stops further retries once aborted
  * @returns {Promise} Result from the function
  */
-async function retryOnNavigationError(fn, maxRetries = 2, baseDelay = 1000) {
+export async function retryOnNavigationError(fn, maxRetries = 2, baseDelay = 1000, signal = null) {
   let lastError = null;
   
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
@@ -397,8 +405,8 @@ async function retryOnNavigationError(fn, maxRetries = 2, baseDelay = 1000) {
         throw error;
       }
       
-      // Don't retry if we've exhausted attempts
-      if (attempt === maxRetries) {
+      // Don't retry if we've exhausted attempts, or nobody is waiting any more
+      if (attempt === maxRetries || signal?.aborted) {
         break;
       }
       
@@ -406,6 +414,7 @@ async function retryOnNavigationError(fn, maxRetries = 2, baseDelay = 1000) {
       const delay = baseDelay * Math.pow(2, attempt);
       console.error(`Navigation error detected, retrying in ${delay}ms (retry ${attempt + 1} of ${maxRetries})...`);
       await new Promise(resolve => setTimeout(resolve, delay));
+      if (signal?.aborted) break;
     }
   }
   
@@ -956,7 +965,7 @@ export function computeChangeTracking(prevKeys, currKeys, store) {
   };
 }
 
-async function runAlfaAudit(url, captureEarl = false) {
+async function runAlfaAudit(url, captureEarl = false, signal = null) {
   const args = [
     alfaCliPath,
     "audit",
@@ -967,7 +976,7 @@ async function runAlfaAudit(url, captureEarl = false) {
     url
   ];
 
-  const run = await runCommand(process.execPath, args, TIMEOUTS.ALFA_COMMAND_TIMEOUT);
+  const run = await runCommand(process.execPath, args, TIMEOUTS.ALFA_COMMAND_TIMEOUT, { signal });
   const base = {
     executed: false,
     error: null,
@@ -1726,7 +1735,7 @@ export function buildEqualAccessResult(report, { captureEarl = false } = {}) {
   return equalAccessResult;
 }
 
-async function runEqualAccessAudit(url, captureEarl = false) {
+async function runEqualAccessAudit(url, captureEarl = false, signal = null) {
   const base = createScannerBaseError(null);
 
   try {
@@ -1741,7 +1750,7 @@ async function runEqualAccessAudit(url, captureEarl = false) {
     // Wrap the actual scanning with retry logic for navigation errors
     const scanResult = await retryOnNavigationError(async () => {
       return await checker.getCompliance(url, `scan-${Date.now()}`);
-    });
+    }, undefined, undefined, signal);
 
     return buildEqualAccessResult(scanResult?.report, { captureEarl });
   } catch (error) {
@@ -2011,9 +2020,19 @@ async function scanOneUrl(
   let shouldRunReflow = !preserved || retryKeys.has("reflowRisk");
   let shouldRunSemantica11y = !preserved || retryKeys.has("semantica11y");
 
+  // Aborted when the time limit is reached. Promise.race only stops waiting; without this the
+  // scan carries on in the background. It then competes with the retry, and an Equal Access scan
+  // that starts after its browser pool was closed opens a browser that nothing closes (#546).
+  const abandon = new AbortController();
+  const runEngine = (audit) => {
+    abandon.signal.throwIfAborted();
+    return audit();
+  };
+
   // Create a promise that rejects on per-URL timeout
+  let urlTimer;
   const timeoutPromise = new Promise((_, reject) => {
-    setTimeout(() => {
+    urlTimer = setTimeout(() => {
       reject(new Error(`URL scan exceeded ${TIMEOUTS.PER_URL_TIMEOUT / 1000}s timeout`));
     }, TIMEOUTS.PER_URL_TIMEOUT);
   });
@@ -2106,6 +2125,9 @@ async function scanOneUrl(
               timeout: TIMEOUTS.PLAYWRIGHT_LAUNCH_TIMEOUT,
               ...(localExecutable ? { executablePath: localExecutable } : {})
             });
+            const closeShared = () => sharedPlaywrightBrowser.close().catch(() => {});
+            if (abandon.signal.aborted) await closeShared();
+            else abandon.signal.addEventListener("abort", closeShared, { once: true });
           }
         } catch {
           // Fall through with sharedPlaywrightBrowser = null; each audit
@@ -2118,30 +2140,30 @@ async function scanOneUrl(
       const axe = browserSkipReason
         ? createScannerBaseError(browserSkipReason)
         : scannersToRun.runAxe
-          ? await runAxeAudit(finalUrl, pageLoadDelayMs, scanContext, null, sharedPlaywrightBrowser, captureEarl)
+          ? await runEngine(() => runAxeAudit(finalUrl, pageLoadDelayMs, scanContext, null, sharedPlaywrightBrowser, captureEarl))
           : createScannerBaseError("Skipped (not requested)");
       const alfa = scannersToRun.runAlfa
-        ? await runAlfaAudit(finalUrl, captureEarl)
+        ? await runEngine(() => runAlfaAudit(finalUrl, captureEarl, abandon.signal))
         : createScannerBaseError("Skipped (not requested)");
       const equalAccess = browserSkipReason
         ? createScannerBaseError(browserSkipReason)
         : scannersToRun.runEqualAccess
-          ? await runEqualAccessAudit(finalUrl, captureEarl)
+          ? await runEngine(() => runEqualAccessAudit(finalUrl, captureEarl, abandon.signal))
           : createScannerBaseError("Skipped (not requested)");
       const accesslint = browserSkipReason
         ? createScannerBaseError(browserSkipReason)
         : scannersToRun.runAccesslint
-          ? await runAccessLintAudit(finalUrl, pageLoadDelayMs, scanContext, sharedPlaywrightBrowser)
+          ? await runEngine(() => runAccessLintAudit(finalUrl, pageLoadDelayMs, scanContext, sharedPlaywrightBrowser))
           : createScannerBaseError("Skipped (not requested)");
       const sa11y = browserSkipReason
         ? createScannerBaseError(browserSkipReason)
         : scannersToRun.runSa11y
-          ? await runSa11yAudit(finalUrl, { pageLoadDelayMs, scanContext, captureExplicitOutcomes: captureEarl })
+          ? await runEngine(() => runSa11yAudit(finalUrl, { pageLoadDelayMs, scanContext, captureExplicitOutcomes: captureEarl }))
           : createScannerBaseError("Skipped (not requested)");
       const qualweb = browserSkipReason
         ? createScannerBaseError(browserSkipReason)
         : scannersToRun.runQualWeb
-          ? await runQualWebAudit(finalUrl)
+          ? await runEngine(() => runQualWebAudit(finalUrl))
           : createScannerBaseError("Skipped (not requested)");
       // Reflow risk always runs for HTML content — it's a lightweight
       // indicator, not an opt-in rule engine (see determineScannersToRun).
@@ -2149,7 +2171,7 @@ async function scanOneUrl(
         ? createReflowRiskBaseError("Skipped (not requested)")
         : browserSkipReason
           ? createReflowRiskBaseError(browserSkipReason)
-          : await runReflowRiskAudit(finalUrl, scanContext, sharedPlaywrightBrowser);
+          : await runEngine(() => runReflowRiskAudit(finalUrl, scanContext, sharedPlaywrightBrowser));
 
       if (sharedPlaywrightBrowser) {
         await sharedPlaywrightBrowser.close().catch(() => {});
@@ -2262,6 +2284,7 @@ async function scanOneUrl(
     return await Promise.race([scanPromise, timeoutPromise]);
   } catch (timeoutError) {
     // Handle per-URL timeout
+    abandon.abort();
     const baseErrorResult = createScannerBaseError("URL scan timeout exceeded");
 
     const timeoutResult = {
@@ -2297,6 +2320,7 @@ async function scanOneUrl(
     return mergeEngineResults(timeoutResult, preserved, [...retryKeys], allEngineKeys);
   } finally {
     clearInterval(heartbeat);
+    clearTimeout(urlTimer);
   }
 }
 
@@ -5483,7 +5507,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     }
   });
 
-  main().catch((error) => {
+  // The report and the JSON on stdout are complete once main() returns, so nothing left open in
+  // the background is worth waiting for.
+  main().then(() => exitAfterGrace()).catch((error) => {
     console.error(error);
     process.exit(1);
   });
