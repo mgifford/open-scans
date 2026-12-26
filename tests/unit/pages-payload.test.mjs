@@ -57,3 +57,14 @@ test("the custom Pages deploy stages a JSON-free artifact", () => {
   assert.match(workflow, /path: '\.pages-site'/, "deploy must upload the staged directory");
   assert.doesNotMatch(workflow, /path: '\.'/, "deploy must not upload the whole repository");
 });
+
+test("the custom Pages deploy does not check out the report JSON it leaves out", () => {
+  const workflow = readRepoFile(".github/workflows/deploy-pages.yml");
+  const checkout = workflow.slice(workflow.indexOf("uses: actions/checkout"), workflow.indexOf("- name: Setup Pages"));
+  // Cone mode ignores negated patterns, which would bring the JSON back.
+  assert.match(checkout, /sparse-checkout-cone-mode: false/);
+  assert.match(checkout, /sparse-checkout: \|\n\s+\/\*\n/, "everything else must still be checked out");
+  const skipped = [...checkout.matchAll(/^\s+!\/(\S+)$/gm)].map((match) => match[1]);
+  const unpublished = [...workflow.matchAll(/--exclude='(reports\/[^']+)'/g)].map((match) => match[1]);
+  assert.deepEqual(skipped, unpublished, "only files the site leaves out may be missing from the checkout");
+});
