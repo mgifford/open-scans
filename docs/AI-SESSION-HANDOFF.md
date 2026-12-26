@@ -102,10 +102,24 @@ schemas or tests. Process lessons from this workstream are in
   `npm run lint` pass; `npm run test:bdd` 4 scenarios pass without `reports/`.
   In a scratch repository, `plan-audits.mjs` ran and its state commit rebased
   over a concurrent report commit and pushed without removing any report.
-- **Unverified:** the scheduler and trend workflows have not run on GitHub with
-  this change.
-- **Next safe step:** after merge, check that the next scheduler run commits its
-  `audit-state` and that its commit deletes nothing under `reports/`.
+- **Merged:** PR [#541](https://github.com/mgifford/open-scans/pull/541) is
+  squash-merged as `4e8a0a02`.
+- **Verified on GitHub (2026-12-26):** all six scheduler runs since the merge
+  planned successfully. Three had audits due and committed their `audit-state`
+  (`0a59f726`, `8f585668`, `13c47d4b`). No commit on `main` since the merge
+  deletes anything under `reports/`. Trend runs with no opted-in issue skip the
+  checkout and install, and succeed.
+- **Unverified:** a trend run that finds an opted-in issue, so the checkout,
+  install and analysis steps have not run on GitHub with this change.
+- **Seen while checking, not caused by this change:** scheduler run
+  [51925797885](https://github.com/mgifford/open-scans/actions/runs/51925797885)
+  is marked failed. The issue #401 audit saved its last page at 09:10 UTC, but the
+  scan step kept running until its 95-minute limit stopped it at 10:42 (exit 124).
+  The report was still published and the audit is recorded as finished, 50 of 50
+  pages. The cause is not known; an Equal Access `TargetCloseError` was logged
+  just before the last page.
+- **Next safe step:** find out why the scan process did not exit after its last
+  page. It used about 90 minutes of runner time for no extra results.
 
 ---
 
