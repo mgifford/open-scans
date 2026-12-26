@@ -126,6 +126,11 @@
       font-size: 0.875em;
     }
     
+    pre, code {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    
     blockquote {
       border-left: 4px solid #d0d7de;
       padding-left: 1rem;
@@ -283,25 +288,17 @@ These HTML patterns cause the same accessibility errors across multiple pages. <
 <strong>Issue</strong>: Target has insufficient size
 
 <strong>HTML Pattern</strong>:
-<p>
-``<code>html
-&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;
-</p>
-</code>`<code>
+<pre><code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></pre>
 
 <strong>XPath</strong> (use in browser DevTools):
-</code>`<code>
-<p>
-/button[@id="goa-button--notifications-close"]
-</p>
-</code>`<code>
+<pre><code>/button[@id="goa-button--notifications-close"]</code></pre>
 
 <strong>How to Replicate</strong>:
 <p>
 1. Open any affected page in your browser
 2. Press F12 to open DevTools
 3. Go to Console tab
-4. Run: </code>$x('/button[@id="goa-button--notifications-close"]')<code>
+4. Run: <code>$x('/button[@id="goa-button--notifications-close"]')</code>
 5. The element will be highlighted
 </p>
 
@@ -324,25 +321,17 @@ These HTML patterns cause the same accessibility errors across multiple pages. <
 <strong>Issue</strong>: Target has insufficient size
 
 <strong>HTML Pattern</strong>:
-</code>`<code>html
-<p>
-&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;
-</p>
-</code>`<code>
+<pre><code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></pre>
 
 <strong>XPath</strong> (use in browser DevTools):
-</code>`<code>
-<p>
-/a
-</p>
-</code>`<code>
+<pre><code>/a</code></pre>
 
 <strong>How to Replicate</strong>:
 <p>
 1. Open any affected page in your browser
 2. Press F12 to open DevTools
 3. Go to Console tab
-4. Run: </code>$x('/a')<code>
+4. Run: <code>$x('/a')</code>
 5. The element will be highlighted
 </p>
 
@@ -365,25 +354,17 @@ These HTML patterns cause the same accessibility errors across multiple pages. <
 <strong>Issue</strong>: Target has insufficient size
 
 <strong>HTML Pattern</strong>:
-</code>`<code>html
-<p>
-&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;
-</p>
-</code>`<code>
+<pre><code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></pre>
 
 <strong>XPath</strong> (use in browser DevTools):
-</code>`<code>
-<p>
-/button[@id="goa-search-button"]
-</p>
-</code>`<code>
+<pre><code>/button[@id="goa-search-button"]</code></pre>
 
 <strong>How to Replicate</strong>:
 <p>
 1. Open any affected page in your browser
 2. Press F12 to open DevTools
 3. Go to Console tab
-4. Run: </code>$x('/button[@id="goa-search-button"]')<code>
+4. Run: <code>$x('/button[@id="goa-search-button"]')</code>
 5. The element will be highlighted
 </p>
 
@@ -406,25 +387,17 @@ These HTML patterns cause the same accessibility errors across multiple pages. <
 <strong>Issue</strong>: Target has insufficient size
 
 <strong>HTML Pattern</strong>:
-</code>`<code>html
-<p>
-&lt;a href="https://www.alberta.ca/alberta-ca-account"&gt;Alberta.ca Account&lt;/a&gt;
-</p>
-</code>`<code>
+<pre><code>&lt;a href="https://www.alberta.ca/alberta-ca-account"&gt;Alberta.ca Account&lt;/a&gt;</code></pre>
 
 <strong>XPath</strong> (use in browser DevTools):
-</code>`<code>
-<p>
-/a
-</p>
-</code>`<code>
+<pre><code>/a</code></pre>
 
 <strong>How to Replicate</strong>:
 <p>
 1. Open any affected page in your browser
 2. Press F12 to open DevTools
 3. Go to Console tab
-4. Run: </code>$x('/a')<code>
+4. Run: <code>$x('/a')</code>
 5. The element will be highlighted
 </p>
 
@@ -447,25 +420,17 @@ These HTML patterns cause the same accessibility errors across multiple pages. <
 <strong>Issue</strong>: Target has insufficient size
 
 <strong>HTML Pattern</strong>:
-</code>`<code>html
-<p>
-&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;
-</p>
-</code>`<code>
+<pre><code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></pre>
 
 <strong>XPath</strong> (use in browser DevTools):
-</code>`<code>
-<p>
-/button[@class="goa-button--notifications"]
-</p>
-</code>`<code>
+<pre><code>/button[@class="goa-button--notifications"]</code></pre>
 
 <strong>How to Replicate</strong>:
 <p>
 1. Open any affected page in your browser
 2. Press F12 to open DevTools
 3. Go to Console tab
-4. Run: </code>$x('/button[@class="goa-button--notifications"]')<code>
+4. Run: <code>$x('/button[@class="goa-button--notifications"]')</code>
 5. The element will be highlighted
 </p>
 
@@ -488,25 +453,17 @@ These HTML patterns cause the same accessibility errors across multiple pages. <
 <strong>Issue</strong>: Target has insufficient size
 
 <strong>HTML Pattern</strong>:
-</code>`<code>html
-<p>
-&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;
-</p>
-</code>`<code>
+<pre><code>&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;</code></pre>
 
 <strong>XPath</strong> (use in browser DevTools):
-</code>`<code>
-<p>
-/a[@class="menu_footer__link"]
-</p>
-</code>`<code>
+<pre><code>/a[@class="menu_footer__link"]</code></pre>
 
 <strong>How to Replicate</strong>:
 <p>
 1. Open any affected page in your browser
 2. Press F12 to open DevTools
 3. Go to Console tab
-4. Run: </code>$x('/a[@class="menu_footer__link"]')<code>
+4. Run: <code>$x('/a[@class="menu_footer__link"]')</code>
 5. The element will be highlighted
 </p>
 
@@ -529,25 +486,17 @@ These HTML patterns cause the same accessibility errors across multiple pages. <
 <strong>Issue</strong>: Target has insufficient size
 
 <strong>HTML Pattern</strong>:
-</code>`<code>html
-<p>
-&lt;a href="/staff-directory.cfm" class="menu_footer__link"&gt;Staff directory&lt;/a&gt;
-</p>
-</code>`<code>
+<pre><code>&lt;a href="/staff-directory.cfm" class="menu_footer__link"&gt;Staff directory&lt;/a&gt;</code></pre>
 
 <strong>XPath</strong> (use in browser DevTools):
-</code>`<code>
-<p>
-/a[@class="menu_footer__link"]
-</p>
-</code>`<code>
+<pre><code>/a[@class="menu_footer__link"]</code></pre>
 
 <strong>How to Replicate</strong>:
 <p>
 1. Open any affected page in your browser
 2. Press F12 to open DevTools
 3. Go to Console tab
-4. Run: </code>$x('/a[@class="menu_footer__link"]')<code>
+4. Run: <code>$x('/a[@class="menu_footer__link"]')</code>
 5. The element will be highlighted
 </p>
 
@@ -570,25 +519,17 @@ These HTML patterns cause the same accessibility errors across multiple pages. <
 <strong>Issue</strong>: Target has insufficient size
 
 <strong>HTML Pattern</strong>:
-</code>`<code>html
-<p>
-&lt;a href="/usingthissite" class="menu_about-links__link" data-drupal-link-system-path="node/5864"&gt;Using Alberta.ca&lt;/a&gt;
-</p>
-</code>`<code>
+<pre><code>&lt;a href="/usingthissite" class="menu_about-links__link" data-drupal-link-system-path="node/5864"&gt;Using Alberta.ca&lt;/a&gt;</code></pre>
 
 <strong>XPath</strong> (use in browser DevTools):
-</code>`<code>
-<p>
-/a[@class="menu_about-links__link"]
-</p>
-</code>`<code>
+<pre><code>/a[@class="menu_about-links__link"]</code></pre>
 
 <strong>How to Replicate</strong>:
 <p>
 1. Open any affected page in your browser
 2. Press F12 to open DevTools
 3. Go to Console tab
-4. Run: </code>$x('/a[@class="menu_about-links__link"]')<code>
+4. Run: <code>$x('/a[@class="menu_about-links__link"]')</code>
 5. The element will be highlighted
 </p>
 
@@ -611,25 +552,17 @@ These HTML patterns cause the same accessibility errors across multiple pages. <
 <strong>Issue</strong>: Target has insufficient size
 
 <strong>HTML Pattern</strong>:
-</code>`<code>html
-<p>
-&lt;a href="/disclaimer" class="menu_about-links__link" data-drupal-link-system-path="node/2990"&gt;Disclaimer&lt;/a&gt;
-</p>
-</code>`<code>
+<pre><code>&lt;a href="/disclaimer" class="menu_about-links__link" data-drupal-link-system-path="node/2990"&gt;Disclaimer&lt;/a&gt;</code></pre>
 
 <strong>XPath</strong> (use in browser DevTools):
-</code>`<code>
-<p>
-/a[@class="menu_about-links__link"]
-</p>
-</code>`<code>
+<pre><code>/a[@class="menu_about-links__link"]</code></pre>
 
 <strong>How to Replicate</strong>:
 <p>
 1. Open any affected page in your browser
 2. Press F12 to open DevTools
 3. Go to Console tab
-4. Run: </code>$x('/a[@class="menu_about-links__link"]')<code>
+4. Run: <code>$x('/a[@class="menu_about-links__link"]')</code>
 5. The element will be highlighted
 </p>
 
@@ -652,25 +585,17 @@ These HTML patterns cause the same accessibility errors across multiple pages. <
 <strong>Issue</strong>: Target has insufficient size
 
 <strong>HTML Pattern</strong>:
-</code>`<code>html
-<p>
-&lt;a href="/privacystatement" class="menu_about-links__link" data-drupal-link-system-path="node/4931"&gt;Privacy&lt;/a&gt;
-</p>
-</code>`<code>
+<pre><code>&lt;a href="/privacystatement" class="menu_about-links__link" data-drupal-link-system-path="node/4931"&gt;Privacy&lt;/a&gt;</code></pre>
 
 <strong>XPath</strong> (use in browser DevTools):
-</code>`<code>
-<p>
-/a[@class="menu_about-links__link"]
-</p>
-</code>`<code>
+<pre><code>/a[@class="menu_about-links__link"]</code></pre>
 
 <strong>How to Replicate</strong>:
 <p>
 1. Open any affected page in your browser
 2. Press F12 to open DevTools
 3. Go to Console tab
-4. Run: </code>$x('/a[@class="menu_about-links__link"]')<code>
+4. Run: <code>$x('/a[@class="menu_about-links__link"]')</code>
 5. The element will be highlighted
 </p>
 
@@ -693,25 +618,17 @@ These HTML patterns cause the same accessibility errors across multiple pages. <
 <strong>Issue</strong>: Target has insufficient size
 
 <strong>HTML Pattern</strong>:
-</code>`<code>html
-<p>
-&lt;a href="/accessibility" class="menu_about-links__link" data-drupal-link-system-path="node/761"&gt;Accessibility&lt;/a&gt;
-</p>
-</code>`<code>
+<pre><code>&lt;a href="/accessibility" class="menu_about-links__link" data-drupal-link-system-path="node/761"&gt;Accessibility&lt;/a&gt;</code></pre>
 
 <strong>XPath</strong> (use in browser DevTools):
-</code>`<code>
-<p>
-/a[@class="menu_about-links__link"]
-</p>
-</code>`<code>
+<pre><code>/a[@class="menu_about-links__link"]</code></pre>
 
 <strong>How to Replicate</strong>:
 <p>
 1. Open any affected page in your browser
 2. Press F12 to open DevTools
 3. Go to Console tab
-4. Run: </code>$x('/a[@class="menu_about-links__link"]')<code>
+4. Run: <code>$x('/a[@class="menu_about-links__link"]')</code>
 5. The element will be highlighted
 </p>
 
@@ -734,25 +651,17 @@ These HTML patterns cause the same accessibility errors across multiple pages. <
 <strong>Issue</strong>: The element does not have a unique ID
 
 <strong>HTML Pattern</strong>:
-</code>`<code>html
-<p>
-&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;
-</p>
-</code>`<code>
+<pre><code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></pre>
 
 <strong>XPath</strong> (use in browser DevTools):
-</code>`<code>
-<p>
-/div[@id="goa-quicklinks"]
-</p>
-</code>`<code>
+<pre><code>/div[@id="goa-quicklinks"]</code></pre>
 
 <strong>How to Replicate</strong>:
 <p>
 1. Open any affected page in your browser
 2. Press F12 to open DevTools
 3. Go to Console tab
-4. Run: </code>$x('/div[@id="goa-quicklinks"]')<code>
+4. Run: <code>$x('/div[@id="goa-quicklinks"]')</code>
 5. The element will be highlighted
 </p>
 
@@ -775,25 +684,17 @@ These HTML patterns cause the same accessibility errors across multiple pages. <
 <strong>Issue</strong>: The element does not have a unique ID
 
 <strong>HTML Pattern</strong>:
-</code>`<code>html
-<p>
-&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;
-</p>
-</code>`<code>
+<pre><code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></pre>
 
 <strong>XPath</strong> (use in browser DevTools):
-</code>`<code>
-<p>
-/nav[@id="goa-quicklinks"]
-</p>
-</code>`<code>
+<pre><code>/nav[@id="goa-quicklinks"]</code></pre>
 
 <strong>How to Replicate</strong>:
 <p>
 1. Open any affected page in your browser
 2. Press F12 to open DevTools
 3. Go to Console tab
-4. Run: </code>$x('/nav[@id="goa-quicklinks"]')<code>
+4. Run: <code>$x('/nav[@id="goa-quicklinks"]')</code>
 5. The element will be highlighted
 </p>
 
@@ -816,25 +717,17 @@ These HTML patterns cause the same accessibility errors across multiple pages. <
 <strong>Issue</strong>: The element does not have a unique ID
 
 <strong>HTML Pattern</strong>:
-</code>`<code>html
-<p>
-&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;
-</p>
-</code>`<code>
+<pre><code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></pre>
 
 <strong>XPath</strong> (use in browser DevTools):
-</code>`<code>
-<p>
-/div[@id="goa-aboutlinks"]
-</p>
-</code>`<code>
+<pre><code>/div[@id="goa-aboutlinks"]</code></pre>
 
 <strong>How to Replicate</strong>:
 <p>
 1. Open any affected page in your browser
 2. Press F12 to open DevTools
 3. Go to Console tab
-4. Run: </code>$x('/div[@id="goa-aboutlinks"]')<code>
+4. Run: <code>$x('/div[@id="goa-aboutlinks"]')</code>
 5. The element will be highlighted
 </p>
 
@@ -857,25 +750,17 @@ These HTML patterns cause the same accessibility errors across multiple pages. <
 <strong>Issue</strong>: The element does not have a unique ID
 
 <strong>HTML Pattern</strong>:
-</code>`<code>html
-<p>
-&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;
-</p>
-</code>`<code>
+<pre><code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></pre>
 
 <strong>XPath</strong> (use in browser DevTools):
-</code>`<code>
-<p>
-/nav[@id="goa-aboutlinks"]
-</p>
-</code>`<code>
+<pre><code>/nav[@id="goa-aboutlinks"]</code></pre>
 
 <strong>How to Replicate</strong>:
 <p>
 1. Open any affected page in your browser
 2. Press F12 to open DevTools
 3. Go to Console tab
-4. Run: </code>$x('/nav[@id="goa-aboutlinks"]')<code>
+4. Run: <code>$x('/nav[@id="goa-aboutlinks"]')</code>
 5. The element will be highlighted
 </p>
 
@@ -1079,28 +964,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/west-coast-oil-pipeline" class="card-link" rel="bookmark">West Coast Oil Pipeline</a><code></li>
-<li>XPath: </code>/a[@class="card-link"]<code></li>
+<li>HTML: <code>&lt;a href="/west-coast-oil-pipeline" class="card-link" rel="bookmark"&gt;West Coast Oil Pipeline&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="card-link"]</code></li>
 </ul>
 <em>... and 2 more failures for this rule</em>
 
@@ -1108,28 +993,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -1157,28 +1042,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="https://alis.alberta.ca/occinfo/jobs-in-alberta/job-alerts/" class="card-link" target="_blank">Non-government jobs</a><code></li>
-<li>XPath: </code>/a[@class="card-link"]<code></li>
+<li>HTML: <code>&lt;a href="https://alis.alberta.ca/occinfo/jobs-in-alberta/job-alerts/" class="card-link" target="_blank"&gt;Non-government jobs&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="card-link"]</code></li>
 </ul>
 <em>... and 3 more failures for this rule</em>
 
@@ -1186,28 +1071,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -1235,28 +1120,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020">Ministries</a><code></li>
-<li>XPath: </code>/a[@class="menu_footer__link"]<code></li>
+<li>HTML: <code>&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="menu_footer__link"]</code></li>
 </ul>
 <em>... and 1 more failures for this rule</em>
 
@@ -1264,28 +1149,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -1313,28 +1198,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020">Ministries</a><code></li>
-<li>XPath: </code>/a[@class="menu_footer__link"]<code></li>
+<li>HTML: <code>&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="menu_footer__link"]</code></li>
 </ul>
 <em>... and 1 more failures for this rule</em>
 
@@ -1342,28 +1227,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -1384,8 +1269,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The line height of the paragraph is less than 1.5</li>
-<li>HTML: </code><p>...</p><code></li>
-<li>XPath: </code>/p<code></li>
+<li>HTML: <code>&lt;p&gt;...&lt;/p&gt;</code></li>
+<li>XPath: <code>/p</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r83" target="_blank" rel="noopener">SIA-R83: Text can be resized to 200% without loss of content</a></h4>
 
@@ -1398,28 +1283,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020">Ministries</a><code></li>
-<li>XPath: </code>/a[@class="menu_footer__link"]<code></li>
+<li>HTML: <code>&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="menu_footer__link"]</code></li>
 </ul>
 <em>... and 1 more failures for this rule</em>
 
@@ -1427,28 +1312,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -1476,28 +1361,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/ahcip" class="language-link is-active" hreflang="en" data-drupal-link-system-path="node/1243" aria-current="page">English</a><code></li>
-<li>XPath: </code>/a[@class="language-link is-active"]<code></li>
+<li>HTML: <code>&lt;a href="/ahcip" class="language-link is-active" hreflang="en" data-drupal-link-system-path="node/1243" aria-current="page"&gt;English&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="language-link is-active"]</code></li>
 </ul>
 <em>... and 5 more failures for this rule</em>
 
@@ -1505,28 +1390,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -1554,28 +1439,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a class="goa-cta" href="https://account.alberta.ca/ui/sign-in/signin" target="_blank" aria-label="Access your Alberta.ca Account">Sign in or create an Alberta.ca Account</a><code></li>
-<li>XPath: </code>/a[@class="goa-cta"]<code></li>
+<li>HTML: <code>&lt;a class="goa-cta" href="https://account.alberta.ca/ui/sign-in/signin" target="_blank" aria-label="Access your Alberta.ca Account"&gt;Sign in or create an Alberta.ca Account&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="goa-cta"]</code></li>
 </ul>
 <em>... and 4 more failures for this rule</em>
 
@@ -1583,40 +1468,40 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The visible text content of the element is not included within its accessible name</li>
-<li>HTML: </code><a class="goa-cta" href="https://account.alberta.ca/ui/sign-in/signin" target="_blank" aria-label="Access your Alberta.ca Account">Sign in or create an Alberta.ca Account</a><code></li>
-<li>XPath: </code>/a[@class="goa-cta"]<code></li>
+<li>HTML: <code>&lt;a class="goa-cta" href="https://account.alberta.ca/ui/sign-in/signin" target="_blank" aria-label="Access your Alberta.ca Account"&gt;Sign in or create an Alberta.ca Account&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="goa-cta"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r3" target="_blank" rel="noopener">SIA-R3: lang attribute has a valid language code</a></h4>
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="accordions" class="goa-accordion goa-accordion--toolbar-active ">...</div><code></li>
-<li>XPath: </code>/div[@id="accordions"]<code></li>
+<li>HTML: <code>&lt;div id="accordions" class="goa-accordion goa-accordion--toolbar-active "&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="accordions"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -1649,8 +1534,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/government-news.aspx">Government news</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/government-news.aspx"&gt;Government news&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -1673,28 +1558,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020">Ministries</a><code></li>
-<li>XPath: </code>/a[@class="menu_footer__link"]<code></li>
+<li>HTML: <code>&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="menu_footer__link"]</code></li>
 </ul>
 <em>... and 1 more failures for this rule</em>
 
@@ -1702,28 +1587,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -1751,28 +1636,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020">Ministries</a><code></li>
-<li>XPath: </code>/a[@class="menu_footer__link"]<code></li>
+<li>HTML: <code>&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="menu_footer__link"]</code></li>
 </ul>
 <em>... and 2 more failures for this rule</em>
 
@@ -1780,28 +1665,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -1829,28 +1714,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020">Ministries</a><code></li>
-<li>XPath: </code>/a[@class="menu_footer__link"]<code></li>
+<li>HTML: <code>&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="menu_footer__link"]</code></li>
 </ul>
 <em>... and 2 more failures for this rule</em>
 
@@ -1858,28 +1743,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -1907,28 +1792,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020">Ministries</a><code></li>
-<li>XPath: </code>/a[@class="menu_footer__link"]<code></li>
+<li>HTML: <code>&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="menu_footer__link"]</code></li>
 </ul>
 <em>... and 1 more failures for this rule</em>
 
@@ -1936,28 +1821,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -1985,28 +1870,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a class="goa-cta" href="mailto:CutRedTape@gov.ab.ca?subject=Cut%20Red%20Tape%20Idea">Email us your idea</a><code></li>
-<li>XPath: </code>/a[@class="goa-cta"]<code></li>
+<li>HTML: <code>&lt;a class="goa-cta" href="mailto:CutRedTape@gov.ab.ca?subject=Cut%20Red%20Tape%20Idea"&gt;Email us your idea&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="goa-cta"]</code></li>
 </ul>
 <em>... and 3 more failures for this rule</em>
 
@@ -2014,28 +1899,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -2061,8 +1946,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The line height of the paragraph is less than 1.5</li>
-<li>HTML: </code><p>Our government has met its commitment to cut red t...</p><code></li>
-<li>XPath: </code>/p<code></li>
+<li>HTML: <code>&lt;p&gt;Our government has met its commitment to cut red t...&lt;/p&gt;</code></li>
+<li>XPath: <code>/p</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r83" target="_blank" rel="noopener">SIA-R83: Text can be resized to 200% without loss of content</a></h4>
 
@@ -2075,28 +1960,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020">Ministries</a><code></li>
-<li>XPath: </code>/a[@class="menu_footer__link"]<code></li>
+<li>HTML: <code>&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="menu_footer__link"]</code></li>
 </ul>
 <em>... and 1 more failures for this rule</em>
 
@@ -2104,28 +1989,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -2153,28 +2038,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020">Ministries</a><code></li>
-<li>XPath: </code>/a[@class="menu_footer__link"]<code></li>
+<li>HTML: <code>&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="menu_footer__link"]</code></li>
 </ul>
 <em>... and 1 more failures for this rule</em>
 
@@ -2182,28 +2067,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -2231,28 +2116,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020">Ministries</a><code></li>
-<li>XPath: </code>/a[@class="menu_footer__link"]<code></li>
+<li>HTML: <code>&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="menu_footer__link"]</code></li>
 </ul>
 <em>... and 1 more failures for this rule</em>
 
@@ -2260,28 +2145,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -2309,28 +2194,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/west-coast-oil-pipeline" class="card-link" rel="bookmark">West Coast Oil Pipeline</a><code></li>
-<li>XPath: </code>/a[@class="card-link"]<code></li>
+<li>HTML: <code>&lt;a href="/west-coast-oil-pipeline" class="card-link" rel="bookmark"&gt;West Coast Oil Pipeline&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="card-link"]</code></li>
 </ul>
 <em>... and 2 more failures for this rule</em>
 
@@ -2338,28 +2223,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -2387,28 +2272,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020">Ministries</a><code></li>
-<li>XPath: </code>/a[@class="menu_footer__link"]<code></li>
+<li>HTML: <code>&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="menu_footer__link"]</code></li>
 </ul>
 <em>... and 1 more failures for this rule</em>
 
@@ -2416,28 +2301,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -2465,28 +2350,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020">Ministries</a><code></li>
-<li>XPath: </code>/a[@class="menu_footer__link"]<code></li>
+<li>HTML: <code>&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="menu_footer__link"]</code></li>
 </ul>
 <em>... and 1 more failures for this rule</em>
 
@@ -2494,28 +2379,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -2543,28 +2428,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020">Ministries</a><code></li>
-<li>XPath: </code>/a[@class="menu_footer__link"]<code></li>
+<li>HTML: <code>&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="menu_footer__link"]</code></li>
 </ul>
 <em>... and 1 more failures for this rule</em>
 
@@ -2572,28 +2457,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -2621,28 +2506,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020">Ministries</a><code></li>
-<li>XPath: </code>/a[@class="menu_footer__link"]<code></li>
+<li>HTML: <code>&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="menu_footer__link"]</code></li>
 </ul>
 <em>... and 1 more failures for this rule</em>
 
@@ -2650,28 +2535,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -2699,28 +2584,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="https://open.alberta.ca/publications" class="card-link" target="_blank">Search for publications</a><code></li>
-<li>XPath: </code>/a[@class="card-link"]<code></li>
+<li>HTML: <code>&lt;a href="https://open.alberta.ca/publications" class="card-link" target="_blank"&gt;Search for publications&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="card-link"]</code></li>
 </ul>
 <em>... and 2 more failures for this rule</em>
 
@@ -2728,28 +2613,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -2777,28 +2662,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/article-premiers-statement-in-the-legislative-assembly" class="card-link" rel="bookmark">Premier’s statement in the Legislative Assembly</a><code></li>
-<li>XPath: </code>/a[@class="card-link"]<code></li>
+<li>HTML: <code>&lt;a href="/article-premiers-statement-in-the-legislative-assembly" class="card-link" rel="bookmark"&gt;Premier’s statement in the Legislative Assembly&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="card-link"]</code></li>
 </ul>
 <em>... and 4 more failures for this rule</em>
 
@@ -2806,28 +2691,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -2855,8 +2740,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/government-news.aspx">Government news</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/government-news.aspx"&gt;Government news&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -2879,28 +2764,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020">Ministries</a><code></li>
-<li>XPath: </code>/a[@class="menu_footer__link"]<code></li>
+<li>HTML: <code>&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="menu_footer__link"]</code></li>
 </ul>
 <em>... and 1 more failures for this rule</em>
 
@@ -2908,28 +2793,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -2957,25 +2842,25 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/contact-government">Contact government</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/contact-government"&gt;Contact government&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-section-menu--links" data-current="table-of-contents" aria-expanded="false">Table of contents</button><code></li>
-<li>XPath: </code>/button[@class="goa-section-menu--links"]<code></li>
+<li>HTML: <code>&lt;button class="goa-section-menu--links" data-current="table-of-contents" aria-expanded="false"&gt;Table of contents&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-section-menu--links"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button name="search" id="search-goa-button" class="bodysearch goa-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="search-goa-button"]<code></li>
+<li>HTML: <code>&lt;button name="search" id="search-goa-button" class="bodysearch goa-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="search-goa-button"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r3" target="_blank" rel="noopener">SIA-R3: lang attribute has a valid language code</a></h4>
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><button id="search-goa-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="search-goa-button"]<code></li>
+<li>HTML: <code>&lt;button id="search-goa-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="search-goa-button"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r66" target="_blank" rel="noopener">SIA-R66: Text has enhanced contrast with its background</a></h4>
 
@@ -2993,28 +2878,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /><code></li>
-<li>XPath: </code>/button[@id="goa-button--notifications-close"]<code></li>
+<li>HTML: <code>&lt;button id="goa-button--notifications-close" class="goa-button--close" aria-expanded="true" aria-label="Close notification" tabindex="0" value="close" /&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-button--notifications-close"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/" title="Home" rel="home">...</a><code></li>
-<li>XPath: </code>/a<code></li>
+<li>HTML: <code>&lt;a href="/" title="Home" rel="home"&gt;...&lt;/a&gt;</code></li>
+<li>XPath: <code>/a</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button id="goa-search-button" aria-label="Search">...</button><code></li>
-<li>XPath: </code>/button[@id="goa-search-button"]<code></li>
+<li>HTML: <code>&lt;button id="goa-search-button" aria-label="Search"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@id="goa-search-button"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1">...</button><code></li>
-<li>XPath: </code>/button[@class="goa-button--notifications"]<code></li>
+<li>HTML: <code>&lt;button class="goa-button--notifications" aria-label="Notification message expanded" tabindex="-1"&gt;...&lt;/button&gt;</code></li>
+<li>XPath: <code>/button[@class="goa-button--notifications"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Target has insufficient size</li>
-<li>HTML: </code><a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020">Ministries</a><code></li>
-<li>XPath: </code>/a[@class="menu_footer__link"]<code></li>
+<li>HTML: <code>&lt;a href="/ministries" class="menu_footer__link" data-drupal-link-system-path="node/7020"&gt;Ministries&lt;/a&gt;</code></li>
+<li>XPath: <code>/a[@class="menu_footer__link"]</code></li>
 </ul>
 <em>... and 1 more failures for this rule</em>
 
@@ -3022,28 +2907,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-quicklinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-quicklinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-quicklinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-quicklinks"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><div id="goa-aboutlinks" class="goa-list">...</div><code></li>
-<li>XPath: </code>/div[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;div id="goa-aboutlinks" class="goa-list"&gt;...&lt;/div&gt;</code></li>
+<li>XPath: <code>/div[@id="goa-aboutlinks"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: The element does not have a unique ID</li>
-<li>HTML: </code><nav role="navigation" id="goa-aboutlinks" class="goa-list">...</nav><code></li>
-<li>XPath: </code>/nav[@id="goa-aboutlinks"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-aboutlinks" class="goa-list"&gt;...&lt;/nav&gt;</code></li>
+<li>XPath: <code>/nav[@id="goa-aboutlinks"]</code></li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r56" target="_blank" rel="noopener">SIA-R56: Landmarks with the same role are distinguishable</a></h4>
 
 <strong>Failure 1:</strong>
-<ul><li>Message: Some </code>navigation<code> have the same name.</li>
+<ul><li>Message: Some <code>navigation</code> have the same name.</li>
 </ul>
 <h4>Rule: <a href="https://alfa.siteimprove.com/rules/sia-r57" target="_blank" rel="noopener">SIA-R57: Landmarks don't repeat the same content</a></h4>
 
@@ -3074,36 +2959,36 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: ARIA role should be appropriate for the element</li>
-<li>HTML: </code><img loading="lazy" src="/system/files/styles/card_image_regular/private/emergency-alert-app-grey_0.jpg?itok=ROL0At7i" alt="Alberta Emergency Alert app icon" title="Alberta Emergency Alert app grey" class="image-style-card-image-regular img-lazy" decoding="async" role="presentation"><code></li>
-<li>XPath: </code>.goa-column-25-50-100.goa-card:nth-child(3) > .goa-thumb > .image-style-card-image-regular.img-lazy[loading="lazy"]<code></li>
+<li>HTML: <code>&lt;img loading="lazy" src="/system/files/styles/card_image_regular/private/emergency-alert-app-grey_0.jpg?itok=ROL0At7i" alt="Alberta Emergency Alert app icon" title="Alberta Emergency Alert app grey" class="image-style-card-image-regular img-lazy" decoding="async" role="presentation"&gt;</code></li>
+<li>XPath: <code>.goa-column-25-50-100.goa-card:nth-child(3) &gt; .goa-thumb &gt; .image-style-card-image-regular.img-lazy[loading="lazy"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: ARIA role should be appropriate for the element</li>
-<li>HTML: </code><img loading="lazy" src="/system/files/styles/card_image_regular/private/edu-sn-bicycle-750x422.jpg?itok=ZJri4-qq" alt="Illustration of a student wearing a helmet and using a bicycle " class="image-style-card-image-regular img-lazy" decoding="async" role="presentation"><code></li>
-<li>XPath: </code>.goa-column-25-50-100.goa-card:nth-child(4) > .goa-thumb > .image-style-card-image-regular.img-lazy[loading="lazy"]<code></li>
+<li>HTML: <code>&lt;img loading="lazy" src="/system/files/styles/card_image_regular/private/edu-sn-bicycle-750x422.jpg?itok=ZJri4-qq" alt="Illustration of a student wearing a helmet and using a bicycle " class="image-style-card-image-regular img-lazy" decoding="async" role="presentation"&gt;</code></li>
+<li>XPath: <code>.goa-column-25-50-100.goa-card:nth-child(4) &gt; .goa-thumb &gt; .image-style-card-image-regular.img-lazy[loading="lazy"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: ARIA role should be appropriate for the element</li>
-<li>HTML: </code><img loading="lazy" src="/system/files/styles..." alt="Image of a medical b..." class="image-style-card-ima..." decoding="async" role="presentation"><code></li>
-<li>XPath: </code>.goa-card.goa-column-33-33-100:nth-child(5) > .goa-thumb > .image-style-card-image-regular.img-lazy[loading="lazy"]<code></li>
+<li>HTML: <code>&lt;img loading="lazy" src="/system/files/styles..." alt="Image of a medical b..." class="image-style-card-ima..." decoding="async" role="presentation"&gt;</code></li>
+<li>XPath: <code>.goa-card.goa-column-33-33-100:nth-child(5) &gt; .goa-thumb &gt; .image-style-card-image-regular.img-lazy[loading="lazy"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: ARIA role should be appropriate for the element</li>
-<li>HTML: </code><img loading="lazy" src="/system/files/styles/card_image_regular/private/fp-wildfire-intelligence.jpg?itok=vc4L3FeI" alt="Multi-coloured diagonal panels showing lightning storm, and sunny blue skies" class="image-style-card-image-regular img-lazy" decoding="async" role="presentation"><code></li>
-<li>XPath: </code>.goa-card.goa-column-33-33-100:nth-child(6) > .goa-thumb > .image-style-card-image-regular.img-lazy[loading="lazy"]<code></li>
+<li>HTML: <code>&lt;img loading="lazy" src="/system/files/styles/card_image_regular/private/fp-wildfire-intelligence.jpg?itok=vc4L3FeI" alt="Multi-coloured diagonal panels showing lightning storm, and sunny blue skies" class="image-style-card-image-regular img-lazy" decoding="async" role="presentation"&gt;</code></li>
+<li>XPath: <code>.goa-card.goa-column-33-33-100:nth-child(6) &gt; .goa-thumb &gt; .image-style-card-image-regular.img-lazy[loading="lazy"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: ARIA role should be appropriate for the element</li>
-<li>HTML: </code><img loading="lazy" src="/system/files/styles/card_image_regular/private/tbf-red-tape-scissors-black-card%20%281%29.jpg?itok=T3H2KIpj" alt="Gold scissors cut red tape laying on a black table." class="image-style-card-image-regular img-lazy" decoding="async" role="presentation"><code></li>
-<li>XPath: </code>.goa-card.goa-column-33-33-100:nth-child(7) > .goa-thumb > .image-style-card-image-regular.img-lazy[loading="lazy"]<code></li>
+<li>HTML: <code>&lt;img loading="lazy" src="/system/files/styles/card_image_regular/private/tbf-red-tape-scissors-black-card%20%281%29.jpg?itok=T3H2KIpj" alt="Gold scissors cut red tape laying on a black table." class="image-style-card-image-regular img-lazy" decoding="async" role="presentation"&gt;</code></li>
+<li>XPath: <code>.goa-card.goa-column-33-33-100:nth-child(7) &gt; .goa-thumb &gt; .image-style-card-image-regular.img-lazy[loading="lazy"]</code></li>
 </ul>
 <h4>Rule: <a href="https://dequeuniversity.com/rules/axe/4.11/landmark-unique?application=playwright" target="_blank" rel="noopener">landmark-unique</a></h4>
 <strong>Impact</strong>: moderate
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/find-a-job</h3>
 
@@ -3112,8 +2997,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/all-services</h3>
 
@@ -3122,8 +3007,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/canada-post-service-interruption</h3>
 
@@ -3132,8 +3017,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/agriculture</h3>
 
@@ -3142,8 +3027,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/ahcip</h3>
 
@@ -3152,8 +3037,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav><code></li>
-<li>XPath: </code>.goa-languages > nav<code></li>
+<li>HTML: <code>&lt;nav&gt;</code></li>
+<li>XPath: <code>.goa-languages &gt; nav</code></li>
 </ul>
 <h3>https://alberta.ca/alberta-ca-account</h3>
 
@@ -3162,28 +3047,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Elements must meet minimum color contrast ratio thresholds</li>
-<li>HTML: </code><button class="" aria-expanded="false">Request an ante-mortem inspection by video</button><code></li>
-<li>XPath: </code>#accordion6309 > h3 > button<code></li>
+<li>HTML: <code>&lt;button class="" aria-expanded="false"&gt;Request an ante-mortem inspection by video&lt;/button&gt;</code></li>
+<li>XPath: <code>#accordion6309 &gt; h3 &gt; button</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Elements must meet minimum color contrast ratio thresholds</li>
-<li>HTML: </code><button class="" aria-expanded="false">Develop nutrient management plans for crop production</button><code></li>
-<li>XPath: </code>#accordion6310 > h3 > button<code></li>
+<li>HTML: <code>&lt;button class="" aria-expanded="false"&gt;Develop nutrient management plans for crop production&lt;/button&gt;</code></li>
+<li>XPath: <code>#accordion6310 &gt; h3 &gt; button</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Elements must meet minimum color contrast ratio thresholds</li>
-<li>HTML: </code><button class="" aria-expanded="false">Agriculture and forestry</button><code></li>
-<li>XPath: </code>#accordion49347 > h3 > button<code></li>
+<li>HTML: <code>&lt;button class="" aria-expanded="false"&gt;Agriculture and forestry&lt;/button&gt;</code></li>
+<li>XPath: <code>#accordion49347 &gt; h3 &gt; button</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Elements must meet minimum color contrast ratio thresholds</li>
-<li>HTML: </code><button class="" aria-expanded="false">Digital services and applications</button><code></li>
-<li>XPath: </code>#accordion49348 > h3 > button<code></li>
+<li>HTML: <code>&lt;button class="" aria-expanded="false"&gt;Digital services and applications&lt;/button&gt;</code></li>
+<li>XPath: <code>#accordion49348 &gt; h3 &gt; button</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Elements must meet minimum color contrast ratio thresholds</li>
-<li>HTML: </code><button class="" aria-expanded="false">Environmental services</button><code></li>
-<li>XPath: </code>#accordion49349 > h3 > button<code></li>
+<li>HTML: <code>&lt;button class="" aria-expanded="false"&gt;Environmental services&lt;/button&gt;</code></li>
+<li>XPath: <code>#accordion49349 &gt; h3 &gt; button</code></li>
 </ul>
 <em>... and 32 more failures for this rule</em>
 
@@ -3192,8 +3077,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/announcements.cfm?xID=95735120C00EF-B4D2-523E-653AFC3B7691D90A</h3>
 
@@ -3202,8 +3087,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: All page content should be contained by landmarks</li>
-<li>HTML: </code><div class="ab-footer"><code></li>
-<li>XPath: </code>.ab-footer<code></li>
+<li>HTML: <code>&lt;div class="ab-footer"&gt;</code></li>
+<li>XPath: <code>.ab-footer</code></li>
 </ul>
 <h3>https://alberta.ca/business-and-economic-development</h3>
 
@@ -3212,8 +3097,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/contact-government</h3>
 
@@ -3222,8 +3107,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/contact.cfm</h3>
 
@@ -3232,8 +3117,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/culture-topic</h3>
 
@@ -3242,8 +3127,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/cut-red-tape</h3>
 
@@ -3252,28 +3137,28 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Elements must meet minimum color contrast ratio thresholds</li>
-<li>HTML: </code><button class="" aria-expanded="false">2026 News releases</button><code></li>
-<li>XPath: </code>#accordion73134 > .goa-title > button<code></li>
+<li>HTML: <code>&lt;button class="" aria-expanded="false"&gt;2026 News releases&lt;/button&gt;</code></li>
+<li>XPath: <code>#accordion73134 &gt; .goa-title &gt; button</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: Elements must meet minimum color contrast ratio thresholds</li>
-<li>HTML: </code><button class="" aria-expanded="false">2025 News releases</button><code></li>
-<li>XPath: </code>#accordion73133 > .goa-title > button<code></li>
+<li>HTML: <code>&lt;button class="" aria-expanded="false"&gt;2025 News releases&lt;/button&gt;</code></li>
+<li>XPath: <code>#accordion73133 &gt; .goa-title &gt; button</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: Elements must meet minimum color contrast ratio thresholds</li>
-<li>HTML: </code><button class="" aria-expanded="false">2024 News releases</button><code></li>
-<li>XPath: </code>#accordion56532 > .goa-title > button<code></li>
+<li>HTML: <code>&lt;button class="" aria-expanded="false"&gt;2024 News releases&lt;/button&gt;</code></li>
+<li>XPath: <code>#accordion56532 &gt; .goa-title &gt; button</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: Elements must meet minimum color contrast ratio thresholds</li>
-<li>HTML: </code><button class="" aria-expanded="false">2023 News releases</button><code></li>
-<li>XPath: </code>#accordion12411 > .goa-title > button<code></li>
+<li>HTML: <code>&lt;button class="" aria-expanded="false"&gt;2023 News releases&lt;/button&gt;</code></li>
+<li>XPath: <code>#accordion12411 &gt; .goa-title &gt; button</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: Elements must meet minimum color contrast ratio thresholds</li>
-<li>HTML: </code><button class="" aria-expanded="false">2022 News releases</button><code></li>
-<li>XPath: </code>#accordion12412 > .goa-title > button<code></li>
+<li>HTML: <code>&lt;button class="" aria-expanded="false"&gt;2022 News releases&lt;/button&gt;</code></li>
+<li>XPath: <code>#accordion12412 &gt; .goa-title &gt; button</code></li>
 </ul>
 <em>... and 3 more failures for this rule</em>
 
@@ -3282,8 +3167,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/emergency-preparedness-disaster-response-and-public-safety-topic</h3>
 
@@ -3292,8 +3177,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/employment-topic</h3>
 
@@ -3302,8 +3187,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/energy-topic</h3>
 
@@ -3312,8 +3197,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/government-of-alberta</h3>
 
@@ -3322,36 +3207,36 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: ARIA role should be appropriate for the element</li>
-<li>HTML: </code><img loading="lazy" src="/system/files/styles/card_image_regular/private/emergency-alert-app-grey_0.jpg?itok=ROL0At7i" alt="Alberta Emergency Alert app icon" title="Alberta Emergency Alert app grey" class="image-style-card-image-regular img-lazy" decoding="async" role="presentation"><code></li>
-<li>XPath: </code>.goa-column-25-50-100.goa-card:nth-child(3) > .goa-thumb > .image-style-card-image-regular.img-lazy[loading="lazy"]<code></li>
+<li>HTML: <code>&lt;img loading="lazy" src="/system/files/styles/card_image_regular/private/emergency-alert-app-grey_0.jpg?itok=ROL0At7i" alt="Alberta Emergency Alert app icon" title="Alberta Emergency Alert app grey" class="image-style-card-image-regular img-lazy" decoding="async" role="presentation"&gt;</code></li>
+<li>XPath: <code>.goa-column-25-50-100.goa-card:nth-child(3) &gt; .goa-thumb &gt; .image-style-card-image-regular.img-lazy[loading="lazy"]</code></li>
 </ul>
 <strong>Failure 2:</strong>
 <ul><li>Message: ARIA role should be appropriate for the element</li>
-<li>HTML: </code><img loading="lazy" src="/system/files/styles/card_image_regular/private/edu-sn-bicycle-750x422.jpg?itok=ZJri4-qq" alt="Illustration of a student wearing a helmet and using a bicycle " class="image-style-card-image-regular img-lazy" decoding="async" role="presentation"><code></li>
-<li>XPath: </code>.goa-column-25-50-100.goa-card:nth-child(4) > .goa-thumb > .image-style-card-image-regular.img-lazy[loading="lazy"]<code></li>
+<li>HTML: <code>&lt;img loading="lazy" src="/system/files/styles/card_image_regular/private/edu-sn-bicycle-750x422.jpg?itok=ZJri4-qq" alt="Illustration of a student wearing a helmet and using a bicycle " class="image-style-card-image-regular img-lazy" decoding="async" role="presentation"&gt;</code></li>
+<li>XPath: <code>.goa-column-25-50-100.goa-card:nth-child(4) &gt; .goa-thumb &gt; .image-style-card-image-regular.img-lazy[loading="lazy"]</code></li>
 </ul>
 <strong>Failure 3:</strong>
 <ul><li>Message: ARIA role should be appropriate for the element</li>
-<li>HTML: </code><img loading="lazy" src="/system/files/styles..." alt="Image of a medical b..." class="image-style-card-ima..." decoding="async" role="presentation"><code></li>
-<li>XPath: </code>.goa-card.goa-column-33-33-100:nth-child(5) > .goa-thumb > .image-style-card-image-regular.img-lazy[loading="lazy"]<code></li>
+<li>HTML: <code>&lt;img loading="lazy" src="/system/files/styles..." alt="Image of a medical b..." class="image-style-card-ima..." decoding="async" role="presentation"&gt;</code></li>
+<li>XPath: <code>.goa-card.goa-column-33-33-100:nth-child(5) &gt; .goa-thumb &gt; .image-style-card-image-regular.img-lazy[loading="lazy"]</code></li>
 </ul>
 <strong>Failure 4:</strong>
 <ul><li>Message: ARIA role should be appropriate for the element</li>
-<li>HTML: </code><img loading="lazy" src="/system/files/styles/card_image_regular/private/fp-wildfire-intelligence.jpg?itok=vc4L3FeI" alt="Multi-coloured diagonal panels showing lightning storm, and sunny blue skies" class="image-style-card-image-regular img-lazy" decoding="async" role="presentation"><code></li>
-<li>XPath: </code>.goa-card.goa-column-33-33-100:nth-child(6) > .goa-thumb > .image-style-card-image-regular.img-lazy[loading="lazy"]<code></li>
+<li>HTML: <code>&lt;img loading="lazy" src="/system/files/styles/card_image_regular/private/fp-wildfire-intelligence.jpg?itok=vc4L3FeI" alt="Multi-coloured diagonal panels showing lightning storm, and sunny blue skies" class="image-style-card-image-regular img-lazy" decoding="async" role="presentation"&gt;</code></li>
+<li>XPath: <code>.goa-card.goa-column-33-33-100:nth-child(6) &gt; .goa-thumb &gt; .image-style-card-image-regular.img-lazy[loading="lazy"]</code></li>
 </ul>
 <strong>Failure 5:</strong>
 <ul><li>Message: ARIA role should be appropriate for the element</li>
-<li>HTML: </code><img loading="lazy" src="/system/files/styles/card_image_regular/private/tbf-red-tape-scissors-black-card%20%281%29.jpg?itok=T3H2KIpj" alt="Gold scissors cut red tape laying on a black table." class="image-style-card-image-regular img-lazy" decoding="async" role="presentation"><code></li>
-<li>XPath: </code>.goa-card.goa-column-33-33-100:nth-child(7) > .goa-thumb > .image-style-card-image-regular.img-lazy[loading="lazy"]<code></li>
+<li>HTML: <code>&lt;img loading="lazy" src="/system/files/styles/card_image_regular/private/tbf-red-tape-scissors-black-card%20%281%29.jpg?itok=T3H2KIpj" alt="Gold scissors cut red tape laying on a black table." class="image-style-card-image-regular img-lazy" decoding="async" role="presentation"&gt;</code></li>
+<li>XPath: <code>.goa-card.goa-column-33-33-100:nth-child(7) &gt; .goa-thumb &gt; .image-style-card-image-regular.img-lazy[loading="lazy"]</code></li>
 </ul>
 <h4>Rule: <a href="https://dequeuniversity.com/rules/axe/4.11/landmark-unique?application=playwright" target="_blank" rel="noopener">landmark-unique</a></h4>
 <strong>Impact</strong>: moderate
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/housing-topic</h3>
 
@@ -3360,8 +3245,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/indigenous-relations-topic</h3>
 
@@ -3370,8 +3255,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/justice-topic</h3>
 
@@ -3380,8 +3265,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/municipalities-topic</h3>
 
@@ -3390,8 +3275,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/open-government-program</h3>
 
@@ -3400,8 +3285,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/premier.aspx</h3>
 
@@ -3410,8 +3295,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/release.cfm?xID=956393BF7AAE1-FC58-0121-F6ACBF2A8BCD7A5B</h3>
 
@@ -3420,8 +3305,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: All page content should be contained by landmarks</li>
-<li>HTML: </code><div class="ab-footer"><code></li>
-<li>XPath: </code>.ab-footer<code></li>
+<li>HTML: <code>&lt;div class="ab-footer"&gt;</code></li>
+<li>XPath: <code>.ab-footer</code></li>
 </ul>
 <h3>https://alberta.ca/social-media-directory</h3>
 
@@ -3430,8 +3315,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]<code></li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 <h3>https://alberta.ca/tourism-sport-and-outdoor-recreation</h3>
 
@@ -3440,8 +3325,8 @@ Complete scan results for all tested pages:
 
 <strong>Failure 1:</strong>
 <ul><li>Message: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</li>
-<li>HTML: </code><nav role="navigation" id="goa-quicklinks" class="goa-list"><code></li>
-<li>XPath: </code>.goa-list:nth-child(1) > nav[role="navigation"]`</li>
+<li>HTML: <code>&lt;nav role="navigation" id="goa-quicklinks" class="goa-list"&gt;</code></li>
+<li>XPath: <code>.goa-list:nth-child(1) &gt; nav[role="navigation"]</code></li>
 </ul>
 
     
