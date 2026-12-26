@@ -1,0 +1,39 @@
+{
+  "evaluatedAt": "2026-12-26T16:52:19.081Z",
+  "sourceDir": "/Users/mgifford/open-scans/.tmp/earl-live-533c/out",
+  "artifactDir": "/Users/mgifford/open-scans/.tmp/earl-live-533c/out",
+  "source": {
+    "issueNumber": 533,
+    "scanTitle": "Independent export evaluation live scan - Accessible University",
+    "scannedAt": "2026-12-26T16:50:12.619Z",
+    "requestedEngines": [
+      "axe",
+      "alfa",
+      "equalAccess",
+      "accesslint",
+      "sa11y"
+    ],
+    "observations": 499
+  },
+  "artifactBytes": {
+    "earl": 9666657,
+    "coverage": 13086,
+    "evidence": 4093169
+  },
+  "status": "partial",
+  "statusReasons": [
+    "equalAccess: the engine counted results it did not name (passed: 2622, cantTell: 4)",
+    "equalAccess: explicit pass/cantTell/inapplicable detail was collected for only some results (for example, checkpoint-reused results or levels the engine did not list)"
+  ],
+  "jsonld": {
+    "loaderCalls": 0,
+    "expandedNodes": 3439,
+    "assertions": 3199
+  },
+  "checks": {
+    "passed": 20,
+    "failed": []
+  },
+  "warnings": [],
+  "result": "pass"
+}

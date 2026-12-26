@@ -1,0 +1,145 @@
+{
+  "evaluatedAt": "2026-12-26T16:52:19.236Z",
+  "sourceDir": "/Users/mgifford/open-scans/.tmp/earl-live-533c/out",
+  "artifactDir": "/Users/mgifford/open-scans/.tmp/earl-live-533c/out",
+  "source": {
+    "issueNumber": 533,
+    "scanTitle": "Independent export evaluation live scan - Accessible University",
+    "scannedAt": "2026-12-26T16:50:12.619Z",
+    "observedEngines": [
+      "all"
+    ],
+    "sourceObservations": 499
+  },
+  "artifact": {
+    "bytes": 2844398,
+    "status": "complete",
+    "pages": 2,
+    "pagesDetected": 2,
+    "pagesUnknown": 0,
+    "pagesUnobserved": 0,
+    "observations": 499,
+    "componentCandidates": 0,
+    "sourceHypotheses": 998,
+    "candidateGroups": 0,
+    "technologies": [
+      {
+        "technologyId": "bootstrap",
+        "name": "Bootstrap",
+        "kind": "design-system",
+        "pages": 2,
+        "observationsOnDetectedPages": 499
+      }
+    ],
+    "caps": {
+      "limits": {
+        "maxObservations": 5000,
+        "maxTechnologiesPerPage": 20,
+        "maxSignalsPerTechnology": 12,
+        "maxAncestors": 5,
+        "maxClassTokens": 12,
+        "maxEvidenceEntries": 20000
+      },
+      "evidenceEntries": {
+        "max": 20000,
+        "used": 135,
+        "limitReached": false
+      },
+      "pageTechnologiesOmitted": 0,
+      "pageSignalsOmitted": 0,
+      "observations": {
+        "max": 5000,
+        "candidates": 499,
+        "included": 499,
+        "omitted": 0
+      },
+      "truncated": false
+    },
+    "coverage": {
+      "sourceObservations": 499,
+      "includedObservations": 499,
+      "omittedObservations": 0,
+      "observationsByEngine": {
+        "axe": 77,
+        "alfa": 229,
+        "equalAccess": 63,
+        "accesslint": 55,
+        "sa11y": 75
+      },
+      "sourceObservationCountByEngine": {
+        "axe": 77,
+        "alfa": 229,
+        "equalAccess": 63,
+        "accesslint": 55,
+        "sa11y": 75
+      },
+      "documents": {
+        "total": 2,
+        "withCapturedSnapshot": 2,
+        "snapshotUnavailable": 0,
+        "snapshotTruncated": 0,
+        "snapshotHashMismatches": 0
+      },
+      "engines": {
+        "requested": [
+          "all"
+        ],
+        "versions": {
+          "alfa": "0.84.5",
+          "equalAccess": "4.0.36",
+          "accesslint": "0.21.0",
+          "sa11y": "5.2.2",
+          "axe": "4.14.1"
+        },
+        "execution": {
+          "axe": {
+            "status": "executed",
+            "error": null,
+            "executedRuns": 2,
+            "failedRuns": 0
+          },
+          "alfa": {
+            "status": "executed",
+            "error": null,
+            "executedRuns": 2,
+            "failedRuns": 0
+          },
+          "equalAccess": {
+            "status": "executed",
+            "error": null,
+            "executedRuns": 2,
+            "failedRuns": 0
+          },
+          "accesslint": {
+            "status": "executed",
+            "error": null,
+            "executedRuns": 2,
+            "failedRuns": 0
+          },
+          "sa11y": {
+            "status": "executed",
+            "error": null,
+            "executedRuns": 2,
+            "failedRuns": 0
+          }
+        }
+      },
+      "statusValues": [
+        "unknown",
+        "associated",
+        "candidate-component",
+        "reproduced",
+        "confirmed",
+        "rejected"
+      ],
+      "omittedObservationByEngine": {},
+      "note": "Only existing rendered HTML was read. No extra network request, script interaction, browser launch or device fingerprinting occurred."
+    }
+  },
+  "checks": {
+    "passed": 55,
+    "failed": []
+  },
+  "warnings": [],
+  "result": "pass"
+}
