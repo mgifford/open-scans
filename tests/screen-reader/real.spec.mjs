@@ -22,14 +22,21 @@ test.use({ screenReaderStartOptions: { capture: true } });
 test.beforeAll(() => renderReport());
 test.beforeEach(({ page }) => serveWorkingTree(page));
 
-/** Perform an action and return everything spoken because of it. */
+/**
+ * Perform an action and return what was spoken because of it. VoiceOver only
+ * exposes its latest phrase, so sample often or a later usage hint replaces
+ * the phrase that matters.
+ */
 async function listen(page, screenReader, label, action) {
   await screenReader.clearSpokenPhraseLog();
-  const { spokenPhrase } = await screenReader.capture(async () => {
-    await action();
-    await page.waitForTimeout(SPEECH_MS);
-  });
-  const phrases = [spokenPhrase, ...await screenReader.spokenPhraseLog()].filter(Boolean);
+  const phrases = [];
+  const sample = async (step) => {
+    const { spokenPhrase } = await screenReader.capture(step);
+    if (spokenPhrase && spokenPhrase !== phrases.at(-1)) phrases.push(spokenPhrase);
+  };
+  await sample(action);
+  const end = Date.now() + SPEECH_MS;
+  while (Date.now() < end) await sample(() => page.waitForTimeout(250));
   saveTranscript(`${NAME}-${label}`, METHOD, phrases);
   return phrases.join(" | ");
 }
@@ -47,14 +54,11 @@ test("submit a scan: a submission error is announced", async ({ page, screenRead
   await page.fill("#scan-title", "Pilot");
   await page.fill("#urls", ",");
   const button = page.locator("#submit-button");
-  const spoken = await listen(page, screenReader, "submit-error", async () => {
-    await button.focus();
-    await page.waitForTimeout(1500);
-    await button.press("Enter");
-  });
+  // Hearing the button proves speech is captured, so silence about the error means something.
+  const before = await listen(page, screenReader, "submit-button", () => button.focus());
+  if (!/Create Scan Request/i.test(before)) throw new Error(`Speech was not captured: ${before}`);
+  const spoken = await listen(page, screenReader, "submit-error", () => button.press("Enter"));
   assert.match(await page.locator("#error-message").innerText(), /No valid URLs/);
-  // Hearing the button proves speech was captured, so silence about the error means something.
-  if (!/Create Scan Request/i.test(spoken)) throw new Error(`Speech was not captured: ${spoken}`);
   await knownBarrier("submit-error-silent", (message) => {
     testInfo.annotations.push({ type: "known barrier", description: message });
     console.log(message);
