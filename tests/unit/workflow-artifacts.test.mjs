@@ -194,7 +194,7 @@ test("trend analysis looks for opted-in issues before it checks out the reposito
 });
 
 test("jobs that do not read published reports leave them out of the checkout", () => {
-  for (const file of ["bdd-acceptance-tests.yml", "scheduled-scan-queue.yml", "unit-tests.yml"]) {
+  for (const file of ["bdd-acceptance-tests.yml", "scheduled-scan-queue.yml", "screen-reader-pilot.yml", "unit-tests.yml"]) {
     const workflow = readFileSync(new URL(`../../.github/workflows/${file}`, import.meta.url), "utf8");
     const firstCheckout = workflow.slice(workflow.indexOf("uses: actions/checkout"), workflow.indexOf("- name: Setup Node"));
     assert.match(firstCheckout, /\/\*\n\s+!\/reports\/\n/, `${file} must exclude reports/`);

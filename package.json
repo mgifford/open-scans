@@ -29,6 +29,8 @@
     "run:validate": "node scanner/validate-targets.mjs",
     "test": "node --test tests/unit/*.test.mjs",
     "test:bdd": "cucumber-js --import tests/bdd/steps/**/*.mjs tests/bdd/features/**/*.feature",
+    "test:screen-reader": "node --test tests/screen-reader/virtual.test.mjs",
+    "test:screen-reader:real": "playwright test --config=playwright.screen-reader.config.mjs",
     "test:playwright": "node --test tests/unit/playwright-accessibility.test.mjs",
     "validate:assessment-report": "node scripts/validate-assessment-report.mjs",
     "validate:display-preferences": "node scripts/validate-display-preferences.mjs",
@@ -75,6 +77,10 @@
     "semantica11y": "^1.1.1"
   },
   "devDependencies": {
+    "@guidepup/guidepup": "0.41.1",
+    "@guidepup/playwright": "0.22.0",
+    "@guidepup/setup": "0.30.0",
+    "@guidepup/virtual-screen-reader": "0.33.0",
     "@playwright/test": "^1.66.1",
     "jsonld": "9.0.0"
   }
