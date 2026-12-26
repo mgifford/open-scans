@@ -87,6 +87,23 @@ schemas or tests. Process lessons from this workstream are in
   #533; keep the export opt-in until the blind comparison and a default-size
   decision are made.
 
+## 2026-12-26 report archive tool and smaller deploy checkout
+
+- `deploy-pages.yml` no longer checks out report JSON (#549). Not yet confirmed by a
+  deployment on GitHub.
+- `scripts/publish-report-archives.mjs` and the manual **Archive Old Reports** workflow
+  upload old reports to releases and check each download file by file. They cannot delete
+  or replace anything. See `docs/REPORT-ARCHIVE-PLAN.md`.
+
+**Verified:** 1,657 tests: 1,652 pass, 0 fail, 5 skipped. Lint passes. Four real reports,
+including the largest candidate (67.9 MB, 7.7 MB as a ZIP), were archived and matched, using a
+local folder in place of GitHub releases.
+
+**Not verified:** the workflow and real uploads. A stand-in `gh` only confirmed which commands run.
+
+**Next safe step:** run the workflow with 3 reports and uploading off, then, with the
+maintainer's approval, with uploading on. Do not remove any report before the link pages exist.
+
 ## 2026-12-26 scan process exits after a page times out (#546)
 
 - **Branch:** `claude/blissful-franklin-skhzji`, based on `fc64054b`.

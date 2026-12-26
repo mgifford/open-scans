@@ -41,7 +41,7 @@ The cutoff and keep-count are arguments; these are the defaults.
 ## Archive format and location
 
 - Create one compressed archive per report directory:
-  `issue-<n>__<timestamp>.tar.gz`.
+  `issue-<n>__<timestamp>.zip`.
 - Upload the archive to **GitHub Releases** (this repository or a dedicated
   `open-scans-archive` repository). Release assets live outside Git history.
 - Write a manifest with the source path, archive name, SHA-256, size and timestamp.
@@ -49,8 +49,7 @@ The cutoff and keep-count are arguments; these are the defaults.
 - Do **not** commit the archives to `main`.
 - Do **not** use GitHub Actions artifacts as the archive: they expire.
 
-The stage-1 script uses `tar -czf`. If the project standardises on `.zip`, the pipeline can
-switch without changing the selection policy.
+ZIP opens without extra software on Windows and macOS.
 
 ## Deletion gate
 
@@ -100,9 +99,9 @@ The plan reports the cutoff, the number of directories kept live, the candidates
 total size, and the largest candidates. The script does not upload, delete or modify the
 repository.
 
-## Stage 2 (not implemented)
+## Stage 2 (upload tool built, nothing uploaded)
 
-A detailed draft, with current sizes and the effect on links, is in
+Current sizes, the effect on links and how to run the upload tool are in
 [REPORT-ARCHIVE-PLAN.md](REPORT-ARCHIVE-PLAN.md).
 
 1. Upload the archives to a GitHub Release or archive repository.

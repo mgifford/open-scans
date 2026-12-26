@@ -14,13 +14,16 @@
  *
  * @module archive-old-reports
  */
-import { createHash } from "node:crypto";
-import { createReadStream, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { spawnSync } from "node:child_process";
-import { pipeline } from "node:stream/promises";
 
-import { DEFAULT_KEEP_LATEST, DEFAULT_RETENTION_DAYS, selectArchivableReports } from "../scanner/report-archive.mjs";
+import { createArchive, sha256 } from "../scanner/report-archive-publish.mjs";
+import {
+  DEFAULT_KEEP_LATEST,
+  DEFAULT_RETENTION_DAYS,
+  reportsUsedByTests,
+  selectArchivableReports
+} from "../scanner/report-archive.mjs";
 
 function parseArgs(argv) {
   const args = {
@@ -47,12 +50,6 @@ function parseArgs(argv) {
   return args;
 }
 
-async function sha256(filePath) {
-  const hash = createHash("sha256");
-  await pipeline(createReadStream(filePath), hash);
-  return hash.digest("hex");
-}
-
 function usage() {
   return `Usage: node scripts/archive-old-reports.mjs [options]
 
@@ -60,13 +57,13 @@ Options:
   --root=DIR              Report issues directory (default: reports/issues)
   --older-than-days=N     Cutoff in days (default: ${DEFAULT_RETENTION_DAYS})
   --keep-latest=N         Keep the newest N scans per issue (default: ${DEFAULT_KEEP_LATEST})
-  --zip-out=DIR           Create .tar.gz files in DIR; no files are deleted
+  --zip-out=DIR           Create .zip files in DIR; no files are deleted
   --limit=N               With --zip-out, archive only the first N candidates
   --json                  Print the plan as JSON
   --json-out=FILE         Write the plan as JSON to FILE (avoids npm banner noise)
 
-This command is read-only. Uploading archives and deleting live directories are
-separate, reviewed steps.`;
+This command never uploads or deletes. scripts/publish-report-archives.mjs uploads;
+deleting live directories is a separate, reviewed step.`;
 }
 
 function formatBytes(bytes) {
@@ -90,7 +87,10 @@ async function main() {
   const plan = selectArchivableReports({
     root: resolve(args.root),
     olderThanDays: args.olderThanDays,
-    keepLatest: args.keepLatest
+    keepLatest: args.keepLatest,
+    exclude: reportsUsedByTests(
+      readFileSync(new URL("../.github/workflows/unit-tests.yml", import.meta.url), "utf8")
+    )
   });
 
   const result = {
@@ -105,10 +105,7 @@ async function main() {
     const selected = args.limit ? plan.candidates.slice(0, args.limit) : plan.candidates;
     for (const candidate of selected) {
       const outPath = join(result.zipOut, candidate.archiveName);
-      const tar = spawnSync("tar", ["-czf", outPath, "-C", candidate.path, "."], { encoding: "utf8" });
-      if (tar.status !== 0) {
-        throw new Error(`tar failed for ${candidate.path}: ${tar.error?.message ?? tar.stderr}`);
-      }
+      createArchive(candidate, outPath);
       const sha = await sha256(outPath);
       result.archives.push({
         issue: candidate.issue,

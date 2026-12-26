@@ -12,7 +12,7 @@
  * @module report-archive
  */
 
-import { readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 export const DEFAULT_RETENTION_DAYS = 60;
@@ -34,6 +34,23 @@ export function parseReportTimestamp(name) {
     Number(second),
     Number(millisecond)
   ));
+}
+
+/**
+ * Reports the unit tests read, taken from the checkout list in unit-tests.yml.
+ * They must never be archived, however old they get.
+ *
+ * @param {string} workflow - text of .github/workflows/unit-tests.yml
+ * @returns {Set<string>} "issue-N/<stamp>" keys
+ */
+export function reportsUsedByTests(workflow) {
+  const keys = new Set(
+    [...workflow.matchAll(/^\s*\/reports\/issues\/(issue-\d+\/[^/\s]+)\/\s*$/gm)].map((match) => match[1])
+  );
+  if (keys.size === 0) {
+    throw new Error("No test reports found in unit-tests.yml; refusing to plan without that list");
+  }
+  return keys;
 }
 
 function directorySize(path) {
@@ -77,13 +94,17 @@ export function listReportDirectories(issueDir) {
  * Select report directories older than the cutoff after keeping the most recent
  * N per issue. Pure with respect to the filesystem: it only reads sizes.
  *
- * @param {{root?: string, now?: Date, olderThanDays?: number, keepLatest?: number}} options
+ * Directories without a report.json are never selected: those are not scans, or
+ * they hold only the page that points to an archived report.
+ *
+ * @param {{root?: string, now?: Date, olderThanDays?: number, keepLatest?: number, exclude?: Set<string>}} options
  */
 export function selectArchivableReports({
   root = "reports/issues",
   now = new Date(),
   olderThanDays = DEFAULT_RETENTION_DAYS,
-  keepLatest = DEFAULT_KEEP_LATEST
+  keepLatest = DEFAULT_KEEP_LATEST,
+  exclude = new Set()
 } = {}) {
   const keep = Math.max(1, Math.floor(Number(keepLatest) || DEFAULT_KEEP_LATEST));
   const days = Math.max(0, Number(olderThanDays) || 0);
@@ -115,13 +136,15 @@ export function selectArchivableReports({
     for (const directory of directories) {
       if (protectedPaths.has(directory.path)) continue;
       if (directory.timestamp >= cutoff) continue;
+      if (exclude.has(`${issueEntry.name}/${directory.stamp}`)) continue;
+      if (!existsSync(join(directory.path, "report.json"))) continue;
       candidates.push({
         issue: issueEntry.name,
         stamp: directory.stamp,
         path: directory.path,
         timestamp: directory.timestamp.toISOString(),
         bytes: directory.bytes,
-        archiveName: `${issueEntry.name}__${directory.stamp}.tar.gz`
+        archiveName: `${issueEntry.name}__${directory.stamp}.zip`
       });
     }
   }

@@ -1,0 +1,67 @@
+# Copies old scan reports to GitHub releases and checks every copy.
+#
+# Manual only. It never deletes or commits anything: the checked list of
+# archives is a workflow artifact, for a maintainer to review and add in a pull
+# request. See docs/REPORT-ARCHIVE-PLAN.md.
+#
+# Permissions:
+#   contents: write - create releases and upload archives
+
+name: Archive Old Reports
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "How many reports, oldest first"
+        type: number
+        default: 3
+      publish:
+        description: "Upload them. Leave off to list them only."
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: archive-reports
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    name: Archive old reports
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26
+
+      - name: Archive and check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIMIT: ${{ inputs.limit }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          mkdir -p .tmp
+          if [ -f reports/archive-index.json ]; then cp reports/archive-index.json .tmp/archive-index.json; fi
+          ARGS=("--limit=$LIMIT")
+          if [ "$PUBLISH" = "true" ]; then ARGS+=(--publish "--repo=$GITHUB_REPOSITORY"); fi
+          node scripts/publish-report-archives.mjs "${ARGS[@]}"
+
+      - name: Upload the checked list
+        if: always() && inputs.publish
+        uses: actions/upload-artifact@v4
+        with:
+          name: archive-index
+          path: .tmp/archive-index.json
+          include-hidden-files: true
+          if-no-files-found: ignore
