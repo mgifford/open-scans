@@ -11,7 +11,6 @@ import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { chromium } from "playwright";
 import { resolvePlaywrightExecutable } from "../../scanner/playwright-executable.mjs";
-import { knownBarrier } from "./known-barriers.mjs";
 import {
   REPORT_URL, SUBMIT_URL, renderReport, saveTranscript, serveWorkingTree, startVirtualScreenReader
 } from "./pages.mjs";
@@ -67,14 +66,15 @@ test("submit a scan: the URL check result is announced", async (t) => {
   const reader = await startVirtualScreenReader(page);
   await page.locator("#urls").focus();
   await reader.clear();
-  await page.fill("#urls", "http://localhost/private");
-  await settle(page);
+  await page.locator("#urls").pressSequentially("http://localhost/private", { delay: 20 });
+  await page.waitForTimeout(1500); // The count is announced after a pause in typing.
 
   assert.match(await page.locator("#url-count").innerText(), /1 rejected/, "the result is on screen");
   assert.equal(await page.locator("#submit-button").isDisabled(), true);
   const phrases = await reader.log();
   saveTranscript("submit-url-check", METHOD, phrases);
-  await knownBarrier("submit-url-check-silent", (m) => t.diagnostic(m), () => heard(phrases, /1 rejected/));
+  assert.equal(phrases.filter((phrase) => /rejected/.test(phrase)).length, 1, "announced once, not on every key");
+  heard(phrases, /^polite: .*1 rejected.*Enter at least one valid URL/);
 });
 
 test("submit a scan: a submission error is announced", async (t) => {
@@ -89,7 +89,7 @@ test("submit a scan: a submission error is announced", async (t) => {
   assert.match(await page.locator("#error-message").innerText(), /No valid URLs/, "the error is on screen");
   const phrases = await reader.log();
   saveTranscript("submit-error", METHOD, phrases);
-  await knownBarrier("submit-error-silent", (m) => t.diagnostic(m), () => heard(phrases, /No valid URLs/));
+  heard(phrases, /^assertive: No valid URLs/);
 });
 
 test("submit a scan: success is announced before GitHub opens", async (t) => {
@@ -104,7 +104,7 @@ test("submit a scan: success is announced before GitHub opens", async (t) => {
   assert.equal(await page.locator("#success-message").isVisible(), true, "the message is on screen");
   const phrases = await reader.log();
   saveTranscript("submit-success", METHOD, phrases);
-  await knownBarrier("submit-success-silent", (m) => t.diagnostic(m), () => heard(phrases, /GitHub/));
+  heard(phrases, /^polite: .*Redirecting to GitHub/s);
 });
 
 test("filter a report: controls are named and the result count is announced", async (t) => {

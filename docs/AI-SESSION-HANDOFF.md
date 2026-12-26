@@ -48,9 +48,9 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
-## 2026-12-26 screen reader pilot (branch, not merged)
+## 2026-12-26 screen reader pilot (#552, merged)
 
-- **Branch:** `claude/eloquent-ramanujan-jzyjaf`. No pull request yet.
+- **Merged:** [#552](https://github.com/mgifford/open-scans/pull/552) as `1ce8c659`.
 - **What changed:** Guidepup checks for submitting a scan, filtering a report and
   opening a finding. See [SCREEN-READER-PILOT.md](SCREEN-READER-PILOT.md). Four
   exact dev dependencies were added. No scanner, report or site code changed.
@@ -58,16 +58,16 @@ schemas or tests. Process lessons from this workstream are in
   WebKit (4/4) and NVDA with Chromium (4/4) all passed. Locally on Node 22, lint
   and the full unit suite exited 0. Adding live-region roles and removing a label
   in a temporary copy made the virtual tests fail as intended.
-- **Barriers found, not fixed:** the submit form does not announce its URL check,
-  its error or its success message. The error was also silent in VoiceOver and
-  NVDA; the other two were checked only in the simulation.
+- **Barriers found:** the submit form did not announce its URL check, its error or
+  its success message. The follow-up change makes them live regions, waits for a
+  pause in typing before announcing the count, and explains the disabled button.
+  All three are now asserted in the simulation, VoiceOver and NVDA tests.
 - **Known instability:** in earlier runs VoiceOver twice failed to start, and two
   macOS jobs were cancelled because no hosted runner was available.
-- **Not verified:** the monthly schedule and pull request trigger (they need the
-  workflow on `main` and a pull request), JAWS, Firefox, mobile screen readers,
-  and any session with a screen reader user.
-- **Next safe step:** review and merge, then fix the three barriers and remove
-  their entries from `known-barriers.mjs`.
+- **Not verified:** the monthly schedule, JAWS, Firefox, mobile screen readers, and
+  any session with a screen reader user.
+- **Next safe step:** read the first monthly transcripts and decide whether to
+  reuse the workflow on other sites.
 
 ## 2026-12-26 live opt-in EARL export evaluation (#533)
 
