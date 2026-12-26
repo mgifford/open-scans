@@ -47,7 +47,8 @@ schemas or tests. Process lessons from this workstream are in
 
 ## 2026-12-26 live opt-in EARL export evaluation (#533)
 
-- **Branch:** `eval/earl-live-533-2026-12-26`, based on `1ac22dc6`.
+- **Branch / PR:** `eval/earl-live-533-2026-12-26`, based on `1ac22dc6`; PR
+  [#543](https://github.com/mgifford/open-scans/pull/543).
 - **What changed:** added `docs/evaluations/2026-12-26/` with evaluator
   output, the coverage manifest and a short report for a two-page all-engine
   live scan with `EARL:` and `TECH:` enabled. Updated `docs/EARL-EXPORT.md`,
