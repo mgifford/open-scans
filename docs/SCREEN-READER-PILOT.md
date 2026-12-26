@@ -25,6 +25,11 @@ by hand before a significant release.
 Each run uploads transcripts of what was spoken. Read them: awkward or
 repetitive speech can pass every check.
 
+A failed VoiceOver job is not always a barrier. Hosted macOS runners can be
+unavailable, and VoiceOver sometimes fails to start. Read the log before acting:
+"VoiceOver cannot be started" is a tool failure, while an `AssertionError` shows
+what was spoken instead.
+
 ## Known barriers
 
 Barriers found but not yet fixed are listed in

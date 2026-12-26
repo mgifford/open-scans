@@ -11,8 +11,8 @@ export default withGuidepup({
   testMatch: "real.spec.mjs",
   outputDir: ".tmp/screen-reader/playwright",
   timeout: 3 * 60 * 1000,
-  // Real screen readers are timing-sensitive. A retry is reported as "flaky", not hidden.
-  retries: 1,
+  // VoiceOver sometimes fails to start on hosted runners. A retry is reported as "flaky", not hidden.
+  retries: 2,
   reporter: [["list"]],
   use: { trace: "off" },
   projects: [project]
