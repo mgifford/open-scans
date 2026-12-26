@@ -10,7 +10,7 @@
   "timeZone": "America/Toronto",
   "deadlineAt": "2026-12-27T05:00:00.000Z",
   "createdAt": "2026-12-26T05:58:21.124Z",
-  "status": "running",
+  "status": "queued",
   "recovered": true,
   "recoveredAt": "2026-12-26T05:58:21.124Z",
   "scope": {
@@ -143,45 +143,40 @@
   "execution": {
     "unit": "url-evaluation",
     "plannedEvaluations": 100,
-    "completedEvaluations": 60,
+    "completedEvaluations": 70,
     "failedEvaluations": 30,
-    "pendingEvaluations": 10,
-    "reusedEvaluations": 0,
+    "pendingEvaluations": 0,
+    "reusedEvaluations": 60,
     "attempts": 2,
-    "failures": 1,
+    "failures": 2,
     "maxAttempts": 3,
     "lastAttemptAt": "2026-12-26T09:05:59.279Z",
-    "notBefore": "2026-12-26T09:05:59.279Z",
+    "notBefore": "2026-12-26T09:59:58.709Z",
     "coverage": "partial",
     "excludedEvaluations": 0
   },
   "publication": {
     "status": "partial",
-    "reportPath": "reports/issues/issue-68/2026-12-26T07-20-22-217Z/report.html",
-    "publishedAt": "2026-12-26T07:20:33.723Z"
+    "reportPath": "reports/issues/issue-68/2026-12-26T09-30-35-208Z/report.html",
+    "publishedAt": "2026-12-26T09:30:47.154Z"
   },
-  "lease": {
-    "attemptId": "51925797885-issue-68-2026-12-26T05-00-00-000Z",
-    "workerId": "github-run-51925797885",
-    "acquiredAt": "2026-12-26T09:05:59.279Z",
-    "expiresAt": "2026-12-26T12:05:59.279Z"
-  },
+  "lease": null,
   "terminalReason": null,
-  "revision": 3,
-  "updatedAt": "2026-12-26T09:05:59.279Z",
+  "revision": 4,
+  "updatedAt": "2026-12-26T09:30:47.154Z",
   "completedAt": null,
   "engineCoverage": {
     "axe": {
-      "planned": 90,
-      "completed": 88,
+      "planned": 100,
+      "completed": 98,
       "retryPending": 1,
       "terminalFailures": 0,
       "excluded": 0,
       "unsupported": 1
     },
     "accesslint": {
-      "planned": 90,
-      "completed": 59,
+      "planned": 100,
+      "completed": 69,
       "retryPending": 30,
       "terminalFailures": 0,
       "excluded": 0,
@@ -215,7 +210,7 @@
   "checkpointRef": {
     "path": "checkpoints/checkpoint.ndjson.gz",
     "encoding": "gzip",
-    "sha256": "f71546a1f374b312e82f42a1b9135a6702daf9fc83becce48dec5120a9e471bd",
-    "recordedAt": "2026-12-26T07:20:33.713Z"
+    "sha256": "106c5c2d3406f1952d131f5b8e818a179670b2125c880358d5cb76721a9a87e5",
+    "recordedAt": "2026-12-26T09:30:47.143Z"
   }
 }

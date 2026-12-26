@@ -3,43 +3,6 @@
   "diffs": [
     {
       "from": {
-        "scannedAt": "2026-12-12T23:25:56.295Z",
-        "totals": {
-          "alfa": 0,
-          "axe": 177,
-          "equalAccess": 7299,
-          "qualweb": 0,
-          "accesslint": 0,
-          "combined": 7476,
-          "scannedAt": "2026-12-12T23:25:56.295Z",
-          "scannedCount": 100
-        }
-      },
-      "to": {
-        "scannedAt": "2026-12-19T07:03:16.266Z",
-        "totals": {
-          "alfa": 2136,
-          "axe": 177,
-          "equalAccess": 0,
-          "qualweb": 0,
-          "accesslint": 0,
-          "combined": 2313,
-          "scannedAt": "2026-12-19T07:03:16.266Z",
-          "scannedCount": 100
-        }
-      },
-      "change": -5163,
-      "trend": "improving",
-      "perScanner": {
-        "alfa": 2136,
-        "axe": 0,
-        "equalAccess": -7299,
-        "qualweb": 0,
-        "accesslint": 0
-      }
-    },
-    {
-      "from": {
         "scannedAt": "2026-12-19T07:03:16.266Z",
         "totals": {
           "alfa": 2136,
@@ -148,23 +111,47 @@
         "qualweb": 0,
         "accesslint": 440
       }
+    },
+    {
+      "from": {
+        "scannedAt": "2026-12-26T07:19:52.654Z",
+        "totals": {
+          "alfa": 0,
+          "axe": 168,
+          "equalAccess": 0,
+          "qualweb": 0,
+          "accesslint": 440,
+          "combined": 608,
+          "scannedAt": "2026-12-26T07:19:52.654Z",
+          "scannedCount": 90
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-26T09:30:06.648Z",
+        "totals": {
+          "alfa": 0,
+          "axe": 176,
+          "equalAccess": 0,
+          "qualweb": 0,
+          "accesslint": 510,
+          "combined": 686,
+          "scannedAt": "2026-12-26T09:30:06.648Z",
+          "scannedCount": 100
+        }
+      },
+      "change": 78,
+      "trend": "worsening",
+      "perScanner": {
+        "alfa": 0,
+        "axe": 8,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": 70
+      }
     }
   ],
   "latestDiff": {
     "from": {
-      "scannedAt": "2026-12-19T16:12:16.827Z",
-      "totals": {
-        "alfa": 2136,
-        "axe": 177,
-        "equalAccess": 0,
-        "qualweb": 0,
-        "accesslint": 0,
-        "combined": 2313,
-        "scannedAt": "2026-12-19T16:12:16.827Z",
-        "scannedCount": 100
-      }
-    },
-    "to": {
       "scannedAt": "2026-12-26T07:19:52.654Z",
       "totals": {
         "alfa": 0,
@@ -177,43 +164,56 @@
         "scannedCount": 90
       }
     },
-    "change": -1705,
-    "trend": "improving",
+    "to": {
+      "scannedAt": "2026-12-26T09:30:06.648Z",
+      "totals": {
+        "alfa": 0,
+        "axe": 176,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": 510,
+        "combined": 686,
+        "scannedAt": "2026-12-26T09:30:06.648Z",
+        "scannedCount": 100
+      }
+    },
+    "change": 78,
+    "trend": "worsening",
     "perScanner": {
-      "alfa": -2136,
-      "axe": -9,
+      "alfa": 0,
+      "axe": 8,
       "equalAccess": 0,
       "qualweb": 0,
-      "accesslint": 440
+      "accesslint": 70
     }
   },
-  "overallTrend": "improving",
-  "improvingCount": 2,
-  "worseningCount": 0,
+  "overallTrend": "worsening",
+  "improvingCount": 1,
+  "worseningCount": 1,
   "latestTotals": {
     "alfa": 0,
-    "axe": 168,
+    "axe": 176,
     "equalAccess": 0,
     "qualweb": 0,
-    "accesslint": 440,
-    "combined": 608,
-    "scannedAt": "2026-12-26T07:19:52.654Z",
-    "scannedCount": 90
+    "accesslint": 510,
+    "combined": 686,
+    "scannedAt": "2026-12-26T09:30:06.648Z",
+    "scannedCount": 100
   },
   "baselineTotals": {
-    "alfa": 0,
+    "alfa": 2136,
     "axe": 177,
-    "equalAccess": 7299,
+    "equalAccess": 0,
     "qualweb": 0,
     "accesslint": 0,
-    "combined": 7476,
-    "scannedAt": "2026-12-12T23:25:56.295Z",
+    "combined": 2313,
+    "scannedAt": "2026-12-19T07:03:16.266Z",
     "scannedCount": 100
   },
   "latestSystemicPatterns": [
     {
       "ruleId": "axe:svg-img-alt",
-      "pageCount": 55,
+      "pageCount": 65,
       "pages": [
         "https://www.london.gov.uk/",
         "https://www.london.gov.uk/events/2016-03-18/find-your-london/find-your-london-festival-map",
