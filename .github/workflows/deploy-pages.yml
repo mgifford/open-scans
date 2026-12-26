@@ -53,6 +53,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # The site leaves out the reports' JSON (see "Stage published site"), so do not
+          # check it out either. That skips about 4.5 of 5.7 GB on disk and most of the download.
+          # Keep both lists the same.
+          sparse-checkout: |
+            /*
+            !/reports/**/*.json
+            !/reports/**/*.json.gz
+          # Cone mode ignores the patterns above.
+          sparse-checkout-cone-mode: false
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
