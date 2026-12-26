@@ -3,43 +3,6 @@
   "diffs": [
     {
       "from": {
-        "scannedAt": "2026-12-13T18:08:31.806Z",
-        "totals": {
-          "alfa": 1648,
-          "axe": 34,
-          "equalAccess": 399,
-          "qualweb": 0,
-          "accesslint": 24,
-          "combined": 2105,
-          "scannedAt": "2026-12-13T18:08:31.806Z",
-          "scannedCount": 50
-        }
-      },
-      "to": {
-        "scannedAt": "2026-12-19T06:52:02.654Z",
-        "totals": {
-          "alfa": 1637,
-          "axe": 4,
-          "equalAccess": 893,
-          "qualweb": 0,
-          "accesslint": 38,
-          "combined": 2572,
-          "scannedAt": "2026-12-19T06:52:02.654Z",
-          "scannedCount": 50
-        }
-      },
-      "change": 467,
-      "trend": "worsening",
-      "perScanner": {
-        "alfa": -11,
-        "axe": -30,
-        "equalAccess": 494,
-        "qualweb": 0,
-        "accesslint": 14
-      }
-    },
-    {
-      "from": {
         "scannedAt": "2026-12-19T06:52:02.654Z",
         "totals": {
           "alfa": 1637,
@@ -149,23 +112,47 @@
         "accesslint": 0
       },
       "note": "Equal Access was left out of this comparison: potential violations and manual checks were counted as failures in one scan and as review items in the other"
+    },
+    {
+      "from": {
+        "scannedAt": "2026-12-26T06:32:18.129Z",
+        "totals": {
+          "alfa": 1653,
+          "axe": 4,
+          "equalAccess": 204,
+          "qualweb": 0,
+          "accesslint": 38,
+          "combined": 1899,
+          "scannedAt": "2026-12-26T06:32:18.129Z",
+          "scannedCount": 50
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-26T10:44:23.840Z",
+        "totals": {
+          "alfa": 2038,
+          "axe": 4,
+          "equalAccess": 372,
+          "qualweb": 0,
+          "accesslint": 38,
+          "combined": 2452,
+          "scannedAt": "2026-12-26T10:44:23.840Z",
+          "scannedCount": 50
+        }
+      },
+      "change": 553,
+      "trend": "worsening",
+      "perScanner": {
+        "alfa": 385,
+        "axe": 0,
+        "equalAccess": 168,
+        "qualweb": 0,
+        "accesslint": 0
+      }
     }
   ],
   "latestDiff": {
     "from": {
-      "scannedAt": "2026-12-19T17:49:33.086Z",
-      "totals": {
-        "alfa": 1637,
-        "axe": 4,
-        "equalAccess": 893,
-        "qualweb": 0,
-        "accesslint": 38,
-        "combined": 2572,
-        "scannedAt": "2026-12-19T17:49:33.086Z",
-        "scannedCount": 50
-      }
-    },
-    "to": {
       "scannedAt": "2026-12-26T06:32:18.129Z",
       "totals": {
         "alfa": 1653,
@@ -178,44 +165,56 @@
         "scannedCount": 50
       }
     },
-    "change": 16,
+    "to": {
+      "scannedAt": "2026-12-26T10:44:23.840Z",
+      "totals": {
+        "alfa": 2038,
+        "axe": 4,
+        "equalAccess": 372,
+        "qualweb": 0,
+        "accesslint": 38,
+        "combined": 2452,
+        "scannedAt": "2026-12-26T10:44:23.840Z",
+        "scannedCount": 50
+      }
+    },
+    "change": 553,
     "trend": "worsening",
     "perScanner": {
-      "alfa": 16,
+      "alfa": 385,
       "axe": 0,
-      "equalAccess": null,
+      "equalAccess": 168,
       "qualweb": 0,
       "accesslint": 0
-    },
-    "note": "Equal Access was left out of this comparison: potential violations and manual checks were counted as failures in one scan and as review items in the other"
+    }
   },
   "overallTrend": "worsening",
   "improvingCount": 0,
   "worseningCount": 2,
   "latestTotals": {
-    "alfa": 1653,
+    "alfa": 2038,
     "axe": 4,
-    "equalAccess": 204,
+    "equalAccess": 372,
     "qualweb": 0,
     "accesslint": 38,
-    "combined": 1899,
-    "scannedAt": "2026-12-26T06:32:18.129Z",
+    "combined": 2452,
+    "scannedAt": "2026-12-26T10:44:23.840Z",
     "scannedCount": 50
   },
   "baselineTotals": {
-    "alfa": 1648,
-    "axe": 34,
-    "equalAccess": 399,
+    "alfa": 1637,
+    "axe": 4,
+    "equalAccess": 893,
     "qualweb": 0,
-    "accesslint": 24,
-    "combined": 2105,
-    "scannedAt": "2026-12-13T18:08:31.806Z",
+    "accesslint": 38,
+    "combined": 2572,
+    "scannedAt": "2026-12-19T06:52:02.654Z",
     "scannedCount": 50
   },
   "latestSystemicPatterns": [
     {
       "ruleId": "https://alfa.siteimprove.com/rules/sia-r111",
-      "pageCount": 49,
+      "pageCount": 50,
       "pages": [
         "https://mgifford.github.io/record-a-goose-sighting/",
         "https://mgifford.github.io/record-a-goose-sighting/search/",
@@ -231,7 +230,7 @@
     },
     {
       "ruleId": "https://alfa.siteimprove.com/rules/sia-r66",
-      "pageCount": 15,
+      "pageCount": 16,
       "pages": [
         "https://mgifford.github.io/record-a-goose-sighting/lab/",
         "https://mgifford.github.io/record-a-goose-sighting/steps/start/",
@@ -242,7 +241,7 @@
         "https://mgifford.github.io/record-a-goose-sighting/wombat/",
         "https://mgifford.github.io/record-a-goose-sighting/paca/",
         "https://mgifford.github.io/record-a-goose-sighting/steps/keyboard-practice/",
-        "https://mgifford.github.io/record-a-goose-sighting/controls/"
+        "https://mgifford.github.io/record-a-goose-sighting/defects/"
       ]
     },
     {
