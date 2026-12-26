@@ -1,0 +1,134 @@
+name: Screen reader pilot
+
+# Pull requests that can change what is announced get the Virtual Screen Reader,
+# a simulation. VoiceOver and NVDA run monthly, on demand (use before a release)
+# and when the pilot itself changes. See docs/SCREEN-READER-PILOT.md.
+
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'submit.js'
+      - 'scan-context.js'
+      - 'site-preferences.js'
+      - 'scanner/interactive-report.mjs'
+      - 'scanner/remediation-*.mjs'
+      - 'scanner/preferences.mjs'
+      - 'scanner/assessment/**'
+      - 'scripts/render-report-fixture.mjs'
+      - 'tests/screen-reader/**'
+      - 'playwright.screen-reader.config.mjs'
+      - '.github/workflows/screen-reader-pilot.yml'
+  push:
+    paths:
+      - 'tests/screen-reader/**'
+      - 'playwright.screen-reader.config.mjs'
+      - '.github/workflows/screen-reader-pilot.yml'
+  schedule:
+    - cron: '23 10 3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screen-reader-pilot-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  virtual:
+    name: Virtual Screen Reader (simulation)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with: &checkout
+          sparse-checkout: |
+            /*
+            !/reports/
+            /reports/issues/issue-401/2026-12-13T10-33-29-109Z/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        timeout-minutes: 10
+        env:
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "120000"
+        run: npx playwright install --with-deps chromium
+
+      - name: Run key tasks
+        run: npm run test:screen-reader
+
+      - name: Upload transcripts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: virtual-transcripts
+          path: .tmp/screen-reader/*.json
+          include-hidden-files: true
+          retention-days: 30
+
+  real:
+    name: ${{ matrix.reader }} (automated)
+    if: github.event_name != 'pull_request'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, reader: VoiceOver, asset: voiceover, browser: webkit }
+          - { os: windows-latest, reader: NVDA, asset: nvda, browser: chromium }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      # The assessment catalogue is hashed, so Windows must not convert line endings.
+      - name: Keep line endings
+        run: git config --global core.autocrlf false
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with: *checkout
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install browser
+        timeout-minutes: 10
+        env:
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "120000"
+        run: npx playwright install ${{ matrix.browser }}
+
+      - name: Set up ${{ matrix.reader }}
+        timeout-minutes: 10
+        run: npx guidepup setup --ci
+
+      - name: Install ${{ matrix.reader }} assets
+        timeout-minutes: 10
+        run: npx guidepup install ${{ matrix.asset }}
+
+      - name: Run key tasks
+        run: npm run test:screen-reader:real
+
+      - name: Upload transcripts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.asset }}-transcripts
+          path: .tmp/screen-reader/*.json
+          include-hidden-files: true
+          retention-days: 90

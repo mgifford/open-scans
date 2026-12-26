@@ -34,6 +34,14 @@ This document tracks primary software components used by `open-scans`, including
 | `semantica11y` | `^1.1.1` | `1.1.1` | MIT |
 | `@playwright/test` | `^1.66.1` | `1.66.1` | Apache-2.0 |
 | `jsonld` | `9.0.0` (dev-only) | `9.0.0` | BSD-3-Clause |
+| `@guidepup/guidepup` | `0.41.1` (dev-only) | `0.41.1` | MIT |
+| `@guidepup/playwright` | `0.22.0` (dev-only) | `0.22.0` | MIT |
+| `@guidepup/setup` | `0.30.0` (dev-only) | `0.30.0` | MIT |
+| `@guidepup/virtual-screen-reader` | `0.33.0` (dev-only) | `0.33.0` | MIT |
+
+The `@guidepup/*` packages are used only by the screen reader pilot
+([docs/SCREEN-READER-PILOT.md](docs/SCREEN-READER-PILOT.md)), never by a scan.
+Versions are exact because announcement wording can change between releases.
 
 `jsonld` is a dev-only dependency used by the offline EARL export tests to
 decode exported JSON-LD with an independent consumer. It is already present as
