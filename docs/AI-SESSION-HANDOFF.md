@@ -45,6 +45,40 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
+## 2026-12-26 live opt-in EARL export evaluation (#533)
+
+- **Branch:** `eval/earl-live-533-2026-12-26`, based on `1ac22dc6`.
+- **What changed:** added `docs/evaluations/2026-12-26/` with evaluator
+  output, the coverage manifest and a short report for a two-page all-engine
+  live scan with `EARL:` and `TECH:` enabled. Updated `docs/EARL-EXPORT.md`,
+  `docs/TECHNOLOGY-OBSERVATION.md` and the 2026-12-25 evaluation pointer. No
+  scanner code or test changes.
+- **Live scan:** 2/2 Accessible University pages, 499 observations, 3,199
+  assertions (499 failed, 2,426 passed, 97 cantTell, 177 inapplicable),
+  2,700 explicit outcome assertions; 20/20 applicable EARL checks and 55/55
+  technology checks passed. `status: partial` because Equal Access has unnamed
+  counts; AccessLint remains aggregate-only. The export-off control wrote no
+  opt-in files and matched counts, metrics and HTML IDs; `report.json` gained
+  only the additive `earlExport` and `technologyEvidence` keys.
+- **Environment:** Node v22.23.5; Chromium headless shell 1260 via
+  `PUPPETEER_EXECUTABLE_PATH`. Without that variable the first run exited 1 at
+  Equal Access cleanup (`chrome-headless-shell 156.0.8078.47` missing); the
+  scan above is the successful rerun. No code changed for the existing
+  environment issue.
+- **Verified:** `npm run lint` exit 0; targeted export/evaluation tests 50 pass,
+  0 fail. Full `node --test tests/unit/*.test.mjs` with
+  `PUPPETEER_EXECUTABLE_PATH` set to Chromium headless shell 1260 — 1644
+  tests, 1643 pass, 1 skip, 0 fail, exit 0. Without that variable the live
+  `run-scan-output` test failed on the existing missing
+  `chrome-headless-shell (ver. 156.0.8078.47)` error (1642 pass, 1 fail,
+  1 skip).
+- **Unverified / known gaps:** the blind Record a Goose Sighting comparison is
+  still not done; one Chromium scan of two demonstration pages only; no
+  screen-reader or cross-browser check. The export stays opt-in.
+- **Next safe step:** review the live evidence and decide whether to close
+  #533; keep the export opt-in until the blind comparison and a default-size
+  decision are made.
+
 ## 2026-12-25 less checkout work in four workflows
 
 - **Branch:** `claude/blissful-franklin-skhzji`, based on `fa4cb39`.
