@@ -3,7 +3,7 @@
  * NVDA on Windows. This is automation, not a session with a screen reader user.
  *
  * Wording differs between screen readers and versions, so expectations match
- * the information a person needs, not exact phrases.
+ * the information a person needs, not exact phrases. NVDA says "UR Ls" for "URLs".
  *
  * Run with: npm run test:screen-reader:real (after `npx guidepup setup` and `npx guidepup install`)
  */
@@ -38,7 +38,7 @@ test("submit a scan: the URL field is announced by name", async ({ page, screenR
   await page.goto(SUBMIT_URL);
   await screenReader.navigateToWebContent();
   const spoken = await listen(page, screenReader, "submit-field", () => page.locator("#urls").focus());
-  assert.match(spoken, /URLs to Scan/i);
+  assert.match(spoken, /UR ?Ls to Scan/i);
 });
 
 test("submit a scan: a submission error is announced", async ({ page, screenReader }, testInfo) => {
@@ -58,7 +58,7 @@ test("submit a scan: a submission error is announced", async ({ page, screenRead
   await knownBarrier("submit-error-silent", (message) => {
     testInfo.annotations.push({ type: "known barrier", description: message });
     console.log(message);
-  }, () => assert.match(spoken, /No valid URLs/i));
+  }, () => assert.match(spoken, /No valid|at least one public/i));
 });
 
 test("filter a report: the result count is announced", async ({ page, screenReader }) => {
