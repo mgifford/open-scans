@@ -1,11 +1,13 @@
 # AI session handoff and learnings
 
-**Last updated:** 2026-12-25
-**Active evaluation PR (not merged):** [#534](https://github.com/mgifford/open-scans/pull/534)
-on `docs/independent-evaluation-2026-12-25` — first independent export
-evaluation and EARL coverage engine-scoping fix. Commits `c3e1ab19` (fix) and
-`82fd27d2` (evaluation tools/results); `main` base is `9cdd6bec`.
-**Current checkpoint:** `4df1a07b` on `main` — optional EARL 1.0 JSON-LD export
+**Last updated:** 2026-12-26
+**Current checkpoint:** `5ee22025` on `main` — live opt-in EARL export
+evaluation (#533, PR [#543](https://github.com/mgifford/open-scans/pull/543),
+merged).
+**Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
+— the blind Record a Goose Sighting comparison and the default-size decision
+remain open; the export stays opt-in.
+**Previous checkpoint:** `4df1a07b` on `main` — optional EARL 1.0 JSON-LD export
 (#526, PR [#529](https://github.com/mgifford/open-scans/pull/529), merged).
 **Previous checkpoint:** `79a45c8b` on `main` — technology and component evidence
 (#527, PR [#530](https://github.com/mgifford/open-scans/pull/530), merged).
@@ -39,6 +41,7 @@ was verified, not the full requirement set.
 This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests. Process lessons from this workstream are in
+[LESSONS-LEARNED-2026-12-26.md](LESSONS-LEARNED-2026-12-26.md),
 [LESSONS-LEARNED-2026-12-20.md](LESSONS-LEARNED-2026-12-20.md),
 [LESSONS-LEARNED-2026-12-16.md](LESSONS-LEARNED-2026-12-16.md) and
 [LESSONS-LEARNED-2026-12-11.md](LESSONS-LEARNED-2026-12-11.md).
@@ -47,8 +50,12 @@ schemas or tests. Process lessons from this workstream are in
 
 ## 2026-12-26 live opt-in EARL export evaluation (#533)
 
-- **Branch / PR:** `eval/earl-live-533-2026-12-26`, based on `1ac22dc6`; PR
-  [#543](https://github.com/mgifford/open-scans/pull/543).
+- **Merged:** PR [#543](https://github.com/mgifford/open-scans/pull/543) is
+  squash-merged as `5ee22025` on 2026-12-26 (branch
+  `eval/earl-live-533-2026-12-26`, commits `64b81c0b`, `45fda03a`, `32f53642`;
+  the local and remote branches were deleted). Issue #533 remains open for the
+  blind Record a Goose Sighting comparison and the default-size decision; the
+  export stays opt-in.
 - **What changed:** added `docs/evaluations/2026-12-26/` with evaluator
   output, the coverage manifest and a short report for a two-page all-engine
   live scan with `EARL:` and `TECH:` enabled. Updated `docs/EARL-EXPORT.md`,
@@ -298,11 +305,11 @@ schemas or tests. Process lessons from this workstream are in
   [#536](https://github.com/mgifford/open-scans/pull/536) uses `Fixes #360`.
 ## 2026-12-25 independent export evaluation and EARL coverage fix
 
-- **Branch / PR:** `docs/independent-evaluation-2026-12-25` at `82fd27d2` (fix
-  commit `c3e1ab19`), PR
-  [#534](https://github.com/mgifford/open-scans/pull/534). Open, not merged.
-  This is evaluation-only follow-up; no live scan, default enablement or
-  external reporting.
+- **Merged:** PR [#534](https://github.com/mgifford/open-scans/pull/534) is
+  squash-merged as `8c6791ba` on 2026-12-25 (branch
+  `docs/independent-evaluation-2026-12-25`, commits `c3e1ab19` and `82fd27d2`;
+  the local and remote branches were deleted). This is evaluation-only
+  follow-up; no live scan, default enablement or external reporting.
 - **What changed:** Added independent evaluators
   `scripts/evaluate-earl-export.mjs` and
   `scripts/evaluate-technology-observation.mjs`, evaluation results under

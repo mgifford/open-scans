@@ -97,3 +97,4 @@ profile or workflow changes.
 - [Evidence reporting, reference controls and merge hygiene (2026-12-11)](LESSONS-LEARNED-2026-12-11.md)
 - [Consolidated reporting, scheduler operations and merge hygiene (2026-12-16)](LESSONS-LEARNED-2026-12-16.md)
 - [Explicit scan scope, real fixtures and post-merge hygiene (2026-12-20)](LESSONS-LEARNED-2026-12-20.md)
+- [Evidence exports, independent evaluation and a clean finish (2026-12-26)](LESSONS-LEARNED-2026-12-26.md)
