@@ -29,9 +29,10 @@ Deployments still succeed today, but the site is over that limit.
 
 ## Do first: smaller checkouts, with nothing deleted
 
-`deploy-pages.yml` downloads every report's JSON, then leaves all of it out of the site. That is
-about 4.5 GB of the 5.7 GB it checks out, for 46 runs in the last 30 days. The checkout takes 58
-of the job's 107 seconds.
+`deploy-pages.yml` checks out every report's JSON, then leaves all of it out of the site. That is
+about 4.5 GB of the 5.7 GB written to disk, for 46 runs in the last 30 days. Files are compressed
+for the download, so that part is smaller: 72 MB instead of 346 MB in a trial. The checkout takes
+58 of the job's 107 seconds.
 
 Leaving `reports/**/*.json` and `*.json.gz` out of that checkout would avoid most of this. It
 needs no archive and is easy to undo. The scan workflows also check out everything, but they
