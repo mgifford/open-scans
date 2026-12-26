@@ -48,6 +48,27 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
+## 2026-12-26 screen reader pilot (branch, not merged)
+
+- **Branch:** `claude/eloquent-ramanujan-jzyjaf`. No pull request yet.
+- **What changed:** Guidepup checks for submitting a scan, filtering a report and
+  opening a finding. See [SCREEN-READER-PILOT.md](SCREEN-READER-PILOT.md). Four
+  exact dev dependencies were added. No scanner, report or site code changed.
+- **Verified:** Actions run `52023964604`: Virtual Screen Reader, VoiceOver with
+  WebKit (4/4) and NVDA with Chromium (4/4) all passed. Locally on Node 22, lint
+  and the full unit suite exited 0. Adding live-region roles and removing a label
+  in a temporary copy made the virtual tests fail as intended.
+- **Barriers found, not fixed:** the submit form does not announce its URL check,
+  its error or its success message. The error was also silent in VoiceOver and
+  NVDA; the other two were checked only in the simulation.
+- **Known instability:** in earlier runs VoiceOver twice failed to start, and two
+  macOS jobs were cancelled because no hosted runner was available.
+- **Not verified:** the monthly schedule and pull request trigger (they need the
+  workflow on `main` and a pull request), JAWS, Firefox, mobile screen readers,
+  and any session with a screen reader user.
+- **Next safe step:** review and merge, then fix the three barriers and remove
+  their entries from `known-barriers.mjs`.
+
 ## 2026-12-26 live opt-in EARL export evaluation (#533)
 
 - **Merged:** PR [#543](https://github.com/mgifford/open-scans/pull/543) is
