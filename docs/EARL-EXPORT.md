@@ -263,10 +263,13 @@ failure and the counts-only rule.
 
 A local independent evaluation on stored reports (2026-12-25) used an
 independent JSON-LD expander with remote fetching blocked. It found and led to
-the fix for unrequested engines leaking into coverage; the current checked-in
-result JSON is green. Explicit-outcome capture on a live opt-in scan and the
-blind evaluation remain open. See
-[`docs/evaluations/2026-12-25/README.md`](./evaluations/2026-12-25/README.md).
+the fix for unrequested engines leaking into coverage. A two-page all-engine
+live scan with the opt-in on 2026-12-26 produced 3,199 assertions, including
+2,700 explicit outcomes, and passed 20/20 applicable evaluator checks; status
+stayed `partial` because Equal Access still has unnamed aggregate counts;
+AccessLint remains aggregate-only. The blind evaluation remains open. See
+[`docs/evaluations/2026-12-25/README.md`](./evaluations/2026-12-25/README.md)
+and [`docs/evaluations/2026-12-26/README.md`](./evaluations/2026-12-26/README.md).
 
 ## Independent evaluation checklist
 

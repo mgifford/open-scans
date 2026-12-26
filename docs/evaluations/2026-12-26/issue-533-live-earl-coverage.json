@@ -1,0 +1,452 @@
+{
+  "schemaVersion": "open-scans-earl-coverage/1",
+  "generatedAt": "2026-12-26T16:50:12.619Z",
+  "synthetic": false,
+  "exporter": {
+    "name": "open-scans",
+    "module": "scanner/earl-export.mjs",
+    "exportSchemaVersion": "open-scans-earl/1",
+    "evidenceSchemaVersion": "open-scans-earl-evidence/1",
+    "jsonldContextVersion": "open-scans-earl-context/1",
+    "extensionNamespace": "https://mgifford.github.io/open-scans/ns/earl#"
+  },
+  "status": "partial",
+  "statusReasons": [
+    "equalAccess: the engine counted results it did not name (passed: 2622, cantTell: 4)",
+    "equalAccess: explicit pass/cantTell/inapplicable detail was collected for only some results (for example, checkpoint-reused results or levels the engine did not list)"
+  ],
+  "source": {
+    "reportArtifact": "report.json",
+    "observationsArtifact": "observations.json",
+    "evidenceArtifact": "earl-evidence.json",
+    "coverageArtifact": "earl-coverage.json",
+    "earlArtifact": "earl.jsonld",
+    "reportProfile": null,
+    "observationsSchemaVersion": "a11y-observation/1",
+    "reportScannedAt": "2026-12-26T16:50:12.619Z",
+    "observationsGeneratedAt": "2026-12-26T16:50:12.738Z",
+    "issueNumber": 533,
+    "scanTitle": "Independent export evaluation live scan - Accessible University",
+    "actRegistry": {
+      "schemaVersion": "act-registry/1",
+      "generatedAt": "2026-11-23T14:04:19.263Z",
+      "coverage": {
+        "actRules": 59,
+        "withTitle": 15,
+        "withRuleType": 15,
+        "verifiedMappings": 192,
+        "candidateMappings": 0,
+        "enginesWithMappings": [
+          "accesslint",
+          "alfa",
+          "axe",
+          "equalAccess",
+          "sa11y"
+        ]
+      }
+    }
+  },
+  "scope": {
+    "scannedAt": "2026-12-26T16:50:12.619Z",
+    "scanContext": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "viewportPreset": "desktop",
+      "colorScheme": "both",
+      "browser": "chromium"
+    },
+    "totalSubmitted": 2,
+    "acceptedCount": 2,
+    "scannedCount": 2,
+    "completedResults": 2,
+    "failedResults": 0,
+    "rejectedCount": 0,
+    "interrupted": false,
+    "skippedDueToTimeout": 0,
+    "skippedDueToPageCap": 0,
+    "skippedDueToErrAborted": 0,
+    "scanUrlCap": 100,
+    "submittedUrls": [
+      "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "https://openassessittoolkit.github.io/accessible_u/after_u.html"
+    ],
+    "finalUrls": [
+      "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+      "https://openassessittoolkit.github.io/accessible_u/after_u.html"
+    ],
+    "documents": {
+      "pages": 2,
+      "available": 2,
+      "documentHashes": [
+        "53b8c75b36a6180664940d6a6a0dd095028a17f34eefe00bbbdd9671c5146249",
+        "3885f12b61ea36e224cb9cc13062003af338e58461570d8fcfa32ff539b737c0"
+      ]
+    }
+  },
+  "engines": {
+    "requested": [
+      "axe",
+      "alfa",
+      "equalAccess",
+      "accesslint",
+      "sa11y"
+    ],
+    "enginesRequestedRaw": [
+      "all"
+    ],
+    "versions": {
+      "alfa": "0.84.5",
+      "equalAccess": "4.0.36",
+      "accesslint": "0.21.0",
+      "sa11y": "5.2.2",
+      "axe": "4.14.1"
+    },
+    "execution": {
+      "axe": {
+        "status": "executed",
+        "error": null,
+        "executedRuns": 2,
+        "failedRuns": 0
+      },
+      "alfa": {
+        "status": "executed",
+        "error": null,
+        "executedRuns": 2,
+        "failedRuns": 0
+      },
+      "equalAccess": {
+        "status": "executed",
+        "error": null,
+        "executedRuns": 2,
+        "failedRuns": 0
+      },
+      "accesslint": {
+        "status": "executed",
+        "error": null,
+        "executedRuns": 2,
+        "failedRuns": 0
+      },
+      "sa11y": {
+        "status": "executed",
+        "error": null,
+        "executedRuns": 2,
+        "failedRuns": 0
+      }
+    },
+    "perEngine": {
+      "axe": {
+        "executionStatus": "executed",
+        "execution": {
+          "status": "executed",
+          "error": null,
+          "executedRuns": 2,
+          "failedRuns": 0
+        },
+        "captureMode": "captured",
+        "nativeCounts": {
+          "passed": 1143,
+          "failed": 77,
+          "cantTell": 10,
+          "inapplicable": 86,
+          "warnings": 0
+        },
+        "assertedCounts": {
+          "failed": 77,
+          "passed": 1143,
+          "cantTell": 10,
+          "inapplicable": 86,
+          "untested": 0
+        },
+        "observationCounts": {
+          "failed": 77,
+          "passed": 0,
+          "cantTell": 0,
+          "inapplicable": 0,
+          "untested": 0
+        },
+        "explicitOutcomeCounts": {
+          "failed": 0,
+          "passed": 1143,
+          "cantTell": 10,
+          "inapplicable": 86,
+          "untested": 0
+        },
+        "omittedByAssertionCap": {},
+        "reviewItemsAssertedAsCantTell": 0,
+        "aggregateOnly": {},
+        "differenceReasons": []
+      },
+      "alfa": {
+        "executionStatus": "executed",
+        "execution": {
+          "status": "executed",
+          "error": null,
+          "executedRuns": 2,
+          "failedRuns": 0
+        },
+        "captureMode": "captured",
+        "nativeCounts": {
+          "passed": 1274,
+          "failed": 229,
+          "cantTell": 43,
+          "inapplicable": 91,
+          "warnings": 0
+        },
+        "assertedCounts": {
+          "failed": 229,
+          "passed": 1274,
+          "cantTell": 43,
+          "inapplicable": 91,
+          "untested": 0
+        },
+        "observationCounts": {
+          "failed": 229,
+          "passed": 0,
+          "cantTell": 0,
+          "inapplicable": 0,
+          "untested": 0
+        },
+        "explicitOutcomeCounts": {
+          "failed": 0,
+          "passed": 1274,
+          "cantTell": 43,
+          "inapplicable": 91,
+          "untested": 0
+        },
+        "omittedByAssertionCap": {},
+        "reviewItemsAssertedAsCantTell": 0,
+        "aggregateOnly": {},
+        "differenceReasons": []
+      },
+      "equalAccess": {
+        "executionStatus": "executed",
+        "execution": {
+          "status": "executed",
+          "error": null,
+          "executedRuns": 2,
+          "failedRuns": 0
+        },
+        "captureMode": "partial",
+        "nativeCounts": {
+          "passed": 2622,
+          "failed": 63,
+          "cantTell": 48,
+          "inapplicable": 0,
+          "warnings": 0
+        },
+        "assertedCounts": {
+          "failed": 63,
+          "passed": 0,
+          "cantTell": 44,
+          "inapplicable": 0,
+          "untested": 0
+        },
+        "observationCounts": {
+          "failed": 63,
+          "passed": 0,
+          "cantTell": 0,
+          "inapplicable": 0,
+          "untested": 0
+        },
+        "explicitOutcomeCounts": {
+          "failed": 0,
+          "passed": 0,
+          "cantTell": 44,
+          "inapplicable": 0,
+          "untested": 0
+        },
+        "omittedByAssertionCap": {},
+        "reviewItemsAssertedAsCantTell": 0,
+        "aggregateOnly": {
+          "passed": 2622,
+          "cantTell": 4
+        },
+        "differenceReasons": [
+          "passed: 2622 native count(s) are not represented by an explicit source result",
+          "cantTell: 4 native count(s) are not represented by an explicit source result"
+        ]
+      },
+      "accesslint": {
+        "executionStatus": "executed",
+        "execution": {
+          "status": "executed",
+          "error": null,
+          "executedRuns": 2,
+          "failedRuns": 0
+        },
+        "captureMode": "aggregate-only",
+        "nativeCounts": {
+          "passed": 133,
+          "failed": 55,
+          "cantTell": 0,
+          "inapplicable": 0,
+          "warnings": 0
+        },
+        "assertedCounts": {
+          "failed": 55,
+          "passed": 0,
+          "cantTell": 0,
+          "inapplicable": 0,
+          "untested": 0
+        },
+        "observationCounts": {
+          "failed": 55,
+          "passed": 0,
+          "cantTell": 0,
+          "inapplicable": 0,
+          "untested": 0
+        },
+        "explicitOutcomeCounts": null,
+        "omittedByAssertionCap": {},
+        "reviewItemsAssertedAsCantTell": 0,
+        "aggregateOnly": {
+          "passed": 133
+        },
+        "differenceReasons": [
+          "passed: 133 aggregate-only count(s) were not converted to named assertions"
+        ]
+      },
+      "sa11y": {
+        "executionStatus": "executed",
+        "execution": {
+          "status": "executed",
+          "error": null,
+          "executedRuns": 2,
+          "failedRuns": 0
+        },
+        "captureMode": "captured",
+        "nativeCounts": {
+          "passed": 9,
+          "failed": 75,
+          "cantTell": 0,
+          "inapplicable": 0,
+          "warnings": 19
+        },
+        "assertedCounts": {
+          "failed": 75,
+          "passed": 9,
+          "cantTell": 0,
+          "inapplicable": 0,
+          "untested": 0
+        },
+        "observationCounts": {
+          "failed": 75,
+          "passed": 0,
+          "cantTell": 0,
+          "inapplicable": 0,
+          "untested": 0
+        },
+        "explicitOutcomeCounts": {
+          "failed": 0,
+          "passed": 9,
+          "cantTell": 0,
+          "inapplicable": 0,
+          "untested": 0
+        },
+        "omittedByAssertionCap": {},
+        "reviewItemsAssertedAsCantTell": 0,
+        "aggregateOnly": {},
+        "differenceReasons": []
+      }
+    }
+  },
+  "counts": {
+    "assertions": 3199,
+    "assertionsByOutcome": {
+      "failed": 499,
+      "passed": 2426,
+      "cantTell": 97,
+      "inapplicable": 177,
+      "untested": 0
+    },
+    "assertionsByEngine": {
+      "axe": 1316,
+      "alfa": 1637,
+      "equalAccess": 107,
+      "accesslint": 55,
+      "sa11y": 84
+    },
+    "sourceObservations": 499,
+    "observationsExported": 499,
+    "observationsNotExported": 0,
+    "advisoryObservationsNotMapped": 0,
+    "explicitOutcomeRecords": 2700,
+    "explicitOutcomeAssertions": 2700,
+    "explicitOutcomeRecordsOmittedByCap": 0,
+    "unmappedExplicitOutcomes": 0,
+    "aggregateOnlyByEngine": {
+      "axe": {},
+      "alfa": {},
+      "equalAccess": {
+        "passed": 2622,
+        "cantTell": 4
+      },
+      "accesslint": {
+        "passed": 133
+      },
+      "sa11y": {}
+    },
+    "aggregateOnlyTotal": {
+      "passed": 2755,
+      "failed": 0,
+      "cantTell": 4,
+      "inapplicable": 0
+    },
+    "observationsByOutcome": {
+      "failed": 499,
+      "cantTell": 0,
+      "advisory": 0
+    },
+    "targets": {
+      "resolved": 264,
+      "ambiguous": 3,
+      "unresolved": 2,
+      "unsupported": 0,
+      "unverified": 230
+    }
+  },
+  "caps": {
+    "maxAssertions": 10000,
+    "candidateAssertions": 3199,
+    "exportedAssertions": 3199,
+    "omittedAssertions": 0,
+    "omittedByEarlierExport": 0,
+    "truncated": false,
+    "omittedByEngineOutcome": {}
+  },
+  "reconciliation": {
+    "sourceObservationIdsPresentInAssertions": true,
+    "explicitOutcomeIdsPresentInAssertions": true,
+    "everyAssertionHasSource": true,
+    "everyAssertionHasOutcome": true,
+    "observationsAccountedFor": true,
+    "explicitOutcomesAccountedFor": true,
+    "advisoryOutcomeIsNotMappedToPassOrFailure": true,
+    "countDifferencePolicy": "Native counts are reconciled as exported assertions + cap omissions + aggregateOnly, plus reviewItemsAssertedAsCantTell for the failed count. Aggregate-only counts are never converted into named pass assertions."
+  },
+  "outcomeVocabulary": {
+    "failed": "earl:failed",
+    "passed": "earl:passed",
+    "cantTell": "earl:cantTell",
+    "inapplicable": "earl:inapplicable",
+    "untested": "earl:untested",
+    "note": "Advisory and unreviewed wording is not coerced into a pass or failure. No outcome is invented for an unobserved rule."
+  },
+  "limitations": [
+    "EARL 1.0 is a W3C Working Group Note, not a Recommendation.",
+    "An assertion is one engine's explicit result for one native rule; it is not a WCAG conformance claim.",
+    "An engine's silence, failure or aggregate count is not a pass.",
+    "No node-level pass is created from an aggregate count. Untested is only used where the engine explicitly reported it.",
+    "The existing report, observations, fingerprints and finding IDs are unchanged by this additional export."
+  ],
+  "independentEvaluationChecklist": [
+    "Decode earl.jsonld with an independent JSON-LD consumer using the embedded local context (no remote context fetch).",
+    "Check every earl:Assertion has assertedBy, subject, test, mode and result, and result.outcome is an EARL outcome IRI.",
+    "Match every assertion's source ID to observations.json or earl-evidence.json; confirm omitted/capped counts.",
+    "Compare report.json, report.html, report IDs and counts with the export disabled: they must not change.",
+    "Review ACT mappings separately: verified mappings are evidence-linked; candidate mappings are not equivalence assertions.",
+    "Confirm historical exports and capped/failed/skipped engines are reported as partial or empty, never as clean passes."
+  ]
+}

@@ -265,8 +265,12 @@ node --test tests/unit/technology-observation.test.mjs \
 A local independent evaluation on stored reports (2026-12-25) passed the
 structural/reference checks after one EARL coverage fix was applied. It also
 found no real-report component candidates yet and recorded output-size and
-live-opt-in gaps. See
-[`docs/evaluations/2026-12-25/README.md`](./evaluations/2026-12-25/README.md).
+live-opt-in gaps. A two-page all-engine live opt-in scan on 2026-12-26 passed
+the technology evaluator 55/55 checks, with 499/499 observations included,
+Bootstrap detected on both pages, and still no component candidates or groups.
+See
+[`docs/evaluations/2026-12-25/README.md`](./evaluations/2026-12-25/README.md)
+and [`docs/evaluations/2026-12-26/README.md`](./evaluations/2026-12-26/README.md).
 
 ## Evaluation checklist
 

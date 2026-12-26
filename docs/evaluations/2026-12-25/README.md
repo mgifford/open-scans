@@ -4,6 +4,11 @@ Status: **first-pass evaluation, not default enablement**. The evaluation used
 stored evidence only. No live scan, browser launch, network request or external
 reporting was performed.
 
+**Follow-up:** a live opt-in scan on 2026-12-26 supplied the explicit-outcome
+evidence noted as missing below; see
+[the live follow-up](../2026-12-26/README.md). The stored-report findings in
+this file remain the record of the first pass.
+
 This is the independent follow-up called for by
 [issue #526](https://github.com/mgifford/open-scans/issues/526) and
 [issue #527](https://github.com/mgifford/open-scans/issues/527). The exporters

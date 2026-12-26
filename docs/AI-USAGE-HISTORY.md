@@ -116,6 +116,7 @@ maintainer review.
 | Real-evidence run | Evaluated stored evidence for issue-521, issue-473 and the capped issue-436 case; recorded machine-readable results under `docs/evaluations/2026-12-25/` |
 | Defect found and fixed | Found that EARL coverage included every installed engine version as if requested; scoped coverage to requested/observed engines, added a regression test, re-exported and re-evaluated (21/21 checks on both reports) |
 | Gaps recorded | Historical exports lack explicit outcomes; no real-report component candidates were produced; default-cap artifact size reached 50.7 MB; no live opt-in scan or blind Goose-lab comparison was performed |
+| Live follow-up (2026-12-26) | A two-page all-engine opt-in scan produced 3,199 EARL assertions, including 2,700 explicit outcomes; the independent evaluator passed 20/20 applicable checks and an export-off control matched counts and IDs |
 
 ### December 2026: optional EARL 1.0 JSON-LD export (#526)
 
