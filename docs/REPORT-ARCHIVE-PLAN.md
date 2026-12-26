@@ -1,6 +1,6 @@
 # Plan for archiving old reports (stage 2)
 
-**Status:** draft for review, 2026-12-26. Nothing has been built, uploaded or deleted.
+**Status:** 2026-12-26. Steps 1 and 2 are built. No report has been uploaded or deleted.
 
 This is the detail behind stage 2 of [the retention policy](REPORT-RETENTION.md). The policy
 decides what to archive. This plan covers how to do it without breaking links, and what it saves.
@@ -57,9 +57,10 @@ so they could stay where they are instead.
 
 Each step is a separate pull request or a reviewed manual run.
 
-1. **Smaller deploy checkout**, as above.
+1. **Smaller deploy checkout**, as above. Done in [#549](https://github.com/mgifford/open-scans/pull/549).
 2. **Build the archive tool.** It creates the archives, uploads them to a GitHub release, downloads
-   each one again and compares its SHA-256. It has no delete option.
+   each one again and compares its SHA-256. It has no delete option. Built: see
+   [Using the archive tool](#using-the-archive-tool).
 3. **Trial with three reports.** Upload them, check them, and open the downloads on Windows, macOS
    and Linux. Nothing is removed from `main`.
 4. **Archive all 135** and commit `reports/archive-index.json`: issue, scan date, download link,
@@ -71,16 +72,35 @@ Each step is a separate pull request or a reviewed manual run.
 
 Later rounds repeat steps 4 to 6. They should stay manual until at least two rounds have gone well.
 
+## Using the archive tool
+
+`scripts/publish-report-archives.mjs` does steps 3 and 4. Run it on GitHub with the **Archive Old
+Reports** workflow, which starts only by hand:
+
+1. Choose how many reports, oldest first. The default is 3.
+2. Leave **Upload them** off to see the list only. Turn it on to upload.
+3. Download the `archive-index` artifact from the finished run. It lists every archive that passed.
+
+For each report, the tool makes a ZIP, checks it, uploads it, downloads it from its public address,
+and compares every file with the original. It stops at the first problem, and keeps the results from
+before it. A repeated run checks files that were already uploaded instead of replacing them.
+
+Archives go in one release per year, such as `reports-archive-2026`. The workflow does not commit
+anything. For step 4, a maintainer adds the index to the repository as `reports/archive-index.json`,
+and later runs continue from it.
+
 ## Code that must change before step 6
 
 | File | Why |
 | :--- | :--- |
 | `scanner/generate-reports-html.mjs` | Lists a report only if it finds `report.json`, so archived reports would disappear and log an error. |
-| `scanner/report-archive.mjs` | Would select the small link pages for archiving again. |
+
+`scanner/report-archive.mjs` no longer selects folders without a `report.json`, so it leaves the
+small link pages alone.
 
 Trend analysis and issue comments use the newest four or five scans, which always stay. The five
 reports used by the unit tests are too recent to be selected, but they would be one day. The tool
-should refuse to archive any report listed in `unit-tests.yml`.
+never selects a report listed in `unit-tests.yml`.
 
 ## Accessibility of the archive
 
@@ -118,7 +138,7 @@ Archiving once is not enough. After step 6, look at:
 | Question | Recommendation |
 | :--- | :--- |
 | Where should archives live? | Releases in this repository. A second repository adds upkeep and needs its own access. |
-| ZIP or `tar.gz`? | ZIP. It opens without extra software on Windows and macOS. The planning tool makes `tar.gz` today, so this is a small change. |
+| ZIP or `tar.gz`? | ZIP. It opens without extra software on Windows and macOS. Done. |
 | Keep the CSV files at their old addresses? | Yes. They cost 7.6 MB and keep those links working. |
 | Is 60 days right? | Yes, for the first round. 30 days would move 1.77 GB instead of 1.48 GB. |
 

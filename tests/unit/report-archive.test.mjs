@@ -61,7 +61,7 @@ test("selectArchivableReports keeps the newest N per issue and the age cutoff", 
     );
     assert.equal(plan.totals.bytes, 90);
     assert.equal(plan.totals.candidateBytes, 40);
-    assert.equal(plan.candidates[0].archiveName, "issue-2__2026-07-01T00-00-00-000Z.tar.gz");
+    assert.equal(plan.candidates[0].archiveName, "issue-2__2026-07-01T00-00-00-000Z.zip");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
