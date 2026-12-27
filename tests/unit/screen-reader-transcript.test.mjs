@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { resolveScanArgs } from "../../scanner/assessment/collectors/capture.mjs";
 import { parseScanIssue } from "../../scanner/parse-issue.mjs";
 import {
-  TRANSCRIPT_FILE, countUnnamed, formatTranscript, writeScreenReaderTranscript
+  TRANSCRIPT_FILE, formatTranscript, selectPages, writeScreenReaderTranscript
 } from "../../scanner/screen-reader-transcript.mjs";
 import { formatIssueBody } from "../../submit.js";
 
@@ -43,8 +43,19 @@ test("the title, issue form, submit form, flag and environment opt in", () => {
   assert.equal(resolveScanArgs(["event.json"], { OPEN_SCANS_SCREEN_READER_TRANSCRIPT: "1" }).screenReaderTranscript, true);
 });
 
-test("only announcements with no name are counted", () => {
-  assert.deepEqual(countUnnamed(["link", "link, Home", "button", "link", "paragraph"]), { link: 2, button: 1 });
+test("pages come from different parts of the site, starting with the first scanned", () => {
+  const site = "https://example.com";
+  const alerts = Array.from({ length: 9 }, (_, index) => `${site}/alert/${index}`);
+  assert.deepEqual(
+    selectPages([`${site}/`, ...alerts, `${site}/parks/a`, `${site}/parks/b`, `${site}/tax`], 5),
+    [`${site}/`, `${site}/alert/0`, `${site}/parks/a`, `${site}/tax`, `${site}/alert/1`]
+  );
+  // A shared language folder does not hide the sections below it.
+  assert.deepEqual(
+    selectPages([`${site}/en/news/a`, `${site}/en/news/b`, `${site}/en/parks/a`], 2),
+    [`${site}/en/news/a`, `${site}/en/parks/a`]
+  );
+  assert.deepEqual(selectPages(alerts, 10), alerts);
 });
 
 test("the file states its limits and never hides an unread page", () => {
@@ -67,7 +78,12 @@ test("a page is read in a real browser, even when it blocks added scripts", asyn
     if (request.url === "/hang") return; // Never answers.
     response.setHeader("content-type", "text/html");
     response.setHeader("content-security-policy", "default-src 'none'; require-trusted-types-for 'script'");
-    response.end('<!doctype html><html lang="en"><title>Sample</title><h1>Hello</h1><a href="/x"></a><button>Save</button>');
+    response.end('<!doctype html><html lang="en"><title>Sample</title><h1>Hello</h1><a href="/x"></a><button>Save</button><input type="submit" value="Send">'
+      + '<select><option value="">Pick one</option></select><select><option value="on">On</option></select>'
+      + '<select aria-label="Theme"><option value="dark">Dark</option></select>'
+      + '<label>City <input value="Hamilton"></label><input value="Hamilton"><input placeholder="Search">'
+      + '<div role="slider" tabindex="0" aria-valuenow="5"></div><input type="checkbox">'
+      + '<label><input type="checkbox" value="Agree"> Agree</label><img src="data:," alt="">');
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const outputDir = mkdtempSync(join(tmpdir(), "sr-transcript-"));
@@ -90,7 +106,9 @@ test("a page is read in a real browser, even when it blocks added scripts", asyn
   const text = readFileSync(join(outputDir, TRANSCRIPT_FILE), "utf8");
   assert.match(text, /^heading, Hello, level 1$/m);
   assert.match(text, /^button, Save$/m);
-  assert.match(text, /Announced by role only: 1 link/);
+  assert.match(text, /Controls and images with no name: 1 link, 2 combobox, 1 textbox, 1 slider, 1 checkbox$/m);
+  assert.match(text, /Fields named only by a placeholder: 1 textbox$/m);
+  assert.match(text, /^link \[no name\]$/m);
   assert.match(text, /^end of document$/m);
   assert.match(text, /NOT READ/);
 

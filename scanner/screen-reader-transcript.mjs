@@ -22,34 +22,79 @@ export const TRANSCRIPT_LIMITS = Object.freeze({
   totalMs: 300_000
 });
 
-// Announced on its own, one of these means the control or image has no name.
-const NAMED_ROLES = new Set([
+// Controls and images that need a name to make sense when announced.
+const NAMED_ROLES = [
   "button", "checkbox", "combobox", "image", "img", "link", "listbox", "menuitem",
   "radio", "searchbox", "slider", "spinbutton", "switch", "tab", "textbox"
-]);
+];
 
-/** Count announcements that consist only of a role, such as "link". */
-export function countUnnamed(phrases) {
-  const counts = {};
-  for (const phrase of phrases) {
-    if (NAMED_ROLES.has(phrase)) counts[phrase] = (counts[phrase] ?? 0) + 1;
+/** Leading URL parts, from the whole site down to the page itself. */
+function urlSections(url) {
+  const { origin, pathname } = new URL(url);
+  const parts = pathname.split("/").filter(Boolean);
+  return [origin, ...parts.map((_, index) => `${origin}/${parts.slice(0, index + 1).join("/")}`)];
+}
+
+/**
+ * Choose pages from as many parts of the site as possible.
+ *
+ * Starts with the first page scanned, then keeps taking the page whose sections
+ * have been used least, so ten near-identical news pages do not fill the list.
+ * Ties go to the page scanned first.
+ */
+export function selectPages(urls, maxPages) {
+  const used = new Map();
+  const waiting = urls.map((url) => ({ url, sections: urlSections(url) }));
+  const chosen = [];
+  while (chosen.length < maxPages && waiting.length > 0) {
+    let best = 0;
+    for (let index = 1; index < waiting.length; index += 1) {
+      const a = waiting[index].sections;
+      const b = waiting[best].sections;
+      for (let depth = 0; depth < Math.max(a.length, b.length); depth += 1) {
+        const difference = (used.get(a[depth]) ?? 0) - (used.get(b[depth]) ?? 0);
+        if (difference < 0) best = index;
+        if (difference !== 0) break;
+      }
+    }
+    const [{ url, sections }] = waiting.splice(best, 1);
+    for (const section of sections) used.set(section, (used.get(section) ?? 0) + 1);
+    chosen.push(url);
   }
-  return counts;
+  return chosen;
 }
 
 /** Runs in the page: read from the start until the end, a limit or the deadline. */
-async function readPage({ source, maxPhrases, maxPhraseChars, budgetMs }) {
+async function readPage({ source, namedRoles, maxPhrases, maxPhraseChars, budgetMs }) {
   const deadline = Date.now() + budgetMs;
   const url = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
   const { virtual } = await import(url);
   URL.revokeObjectURL(url);
   await virtual.start({ container: document.body });
   const phrases = [];
+  const unnamed = {};
+  const placeholderOnly = {};
+  // The simulator reads a field's value where a missing name would be, so a
+  // field whose only text is its value has no name. Elsewhere, such as a checkbox
+  // labelled "Parks" with the value "Parks", a match means nothing.
+  const valueRoles = ["combobox", "listbox", "searchbox", "spinbutton", "textbox"];
+  const hasName = async (role) => {
+    const text = await virtual.itemText();
+    return text !== "" && !(valueRoles.includes(role) && text === virtual.activeNode?.value);
+  };
   let complete = false;
   try {
     while (phrases.length < maxPhrases && Date.now() < deadline) {
       const phrase = (await virtual.lastSpokenPhrase()).replace(/\s+/g, " ").trim();
-      if (phrase) phrases.push(phrase.length > maxPhraseChars ? `${phrase.slice(0, maxPhraseChars)}…` : phrase);
+      const role = phrase.split(", ", 1)[0];
+      let note = "";
+      if (namedRoles.includes(role) && !(await hasName(role))) {
+        const placeholder = virtual.activeNode?.getAttribute?.("placeholder")?.trim();
+        const counts = placeholder ? placeholderOnly : unnamed;
+        counts[role] = (counts[role] ?? 0) + 1;
+        note = placeholder ? " [placeholder only]" : " [no name]";
+      }
+      if (phrase) phrases.push((phrase.length > maxPhraseChars ? `${phrase.slice(0, maxPhraseChars)}…` : phrase) + note);
       if (phrase === "end of document") {
         complete = true;
         break;
@@ -59,7 +104,7 @@ async function readPage({ source, maxPhrases, maxPhraseChars, budgetMs }) {
   } finally {
     await virtual.stop();
   }
-  return { title: document.title, phrases, complete };
+  return { title: document.title, phrases, complete, unnamed, placeholderOnly };
 }
 
 function withDeadline(promise, ms) {
@@ -77,8 +122,8 @@ function withDeadline(promise, ms) {
  */
 export async function captureTranscripts({ pages, scanContext = {}, limits = {}, env = process.env }) {
   const caps = { ...TRANSCRIPT_LIMITS, ...limits };
-  const targets = [...new Map(pages.map((page) => [page.finalUrl || page.url, page])).entries()];
-  const selected = targets.slice(0, caps.maxPages);
+  const targets = new Map(pages.map((page) => [page.finalUrl || page.url, page]));
+  const selected = selectPages([...targets.keys()], caps.maxPages);
   // Always Chromium: every scan workflow installs it, and one browser keeps
   // transcripts comparable when the scan itself picked a browser at random.
   const browserName = "chromium";
@@ -95,7 +140,7 @@ export async function captureTranscripts({ pages, scanContext = {}, limits = {},
   const started = Date.now();
   const captured = [];
   try {
-    for (const [url, target] of selected) {
+    for (const url of selected) {
       const remaining = Math.min(caps.pageMs, caps.totalMs - (Date.now() - started));
       if (remaining <= 0) {
         captured.push({ url, error: "time limit reached before this page" });
@@ -111,16 +156,17 @@ export async function captureTranscripts({ pages, scanContext = {}, limits = {},
           });
           const page = await context.newPage();
           await page.goto(url, { waitUntil: "load", timeout: remaining });
-          await page.waitForTimeout(target.pageLoadDelayMs ?? 2000);
+          await page.waitForTimeout(targets.get(url).pageLoadDelayMs ?? 2000);
           return page.evaluate(readPage, {
             source,
+            namedRoles: NAMED_ROLES,
             maxPhrases: caps.maxPhrases,
             maxPhraseChars: caps.maxPhraseChars,
             budgetMs: Math.round(remaining / 2)
           });
         };
         const result = await withDeadline(read(), remaining);
-        captured.push({ url, ...result, unnamed: countUnnamed(result.phrases) });
+        captured.push({ url, ...result });
       } catch (error) {
         captured.push({ url, error: String(error?.message ?? error).split("\n")[0].slice(0, 300) });
       } finally {
@@ -131,8 +177,11 @@ export async function captureTranscripts({ pages, scanContext = {}, limits = {},
   } finally {
     await withDeadline(browser.close(), 10_000).catch(() => {});
   }
-  return { browser: browserName, pages: captured, notAttempted: targets.length - selected.length };
+  return { browser: browserName, pages: captured, notAttempted: targets.size - selected.length };
 }
+
+const formatCounts = (counts = {}) =>
+  Object.entries(counts).map(([role, count]) => `${count} ${role}`).join(", ") || "none found";
 
 export function formatTranscript({ browser, pages, notAttempted }) {
   const lines = [
@@ -143,10 +192,15 @@ export function formatTranscript({ browser, pages, notAttempted }) {
     "findings or a WCAG result, and does not replace testing with screen reader users.",
     "It can read content inside closed <details> elements that people would not hear.",
     "",
+    "[no name] and [placeholder only] are notes added by Open Scans, not announced. They mark",
+    "a control or image with no name, or a field whose only name is its placeholder text.",
+    "Check them by hand.",
+    "",
     "While reading, check: do names make sense out of context? Is the order logical?",
     "Is anything repeated, missing or announced only as \"link\", \"button\" or \"image\"?"
   ];
-  if (notAttempted > 0) lines.push("", `${notAttempted} more scanned page(s) were not read because of the page limit.`);
+  if (notAttempted > 0) lines.push("", `${notAttempted} more scanned page(s) were not read because of the page limit.`,
+    "Pages were chosen from as many parts of the site as possible.");
   for (const page of pages) {
     lines.push("", "=".repeat(72), page.url);
     if (page.error) {
@@ -154,8 +208,8 @@ export function formatTranscript({ browser, pages, notAttempted }) {
       continue;
     }
     lines.push(`Title: ${page.title || "(none)"}`);
-    const unnamed = Object.entries(page.unnamed).map(([role, count]) => `${count} ${role}`);
-    lines.push(`Announced by role only: ${unnamed.length ? unnamed.join(", ") : "none found"}`);
+    lines.push(`Controls and images with no name: ${formatCounts(page.unnamed)}`);
+    lines.push(`Fields named only by a placeholder: ${formatCounts(page.placeholderOnly)}`);
     if (!page.complete) lines.push("INCOMPLETE: reading stopped at a limit before the end of the page.");
     lines.push("", ...page.phrases);
   }
