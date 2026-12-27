@@ -3,7 +3,9 @@
 **Status:** P0 contract merged in
 [#567](https://github.com/mgifford/open-scans/pull/567); the opt-in P1a–P1c
 passive collector is documented in [USER-PREFERENCE-PASSIVE.md](USER-PREFERENCE-PASSIVE.md).
-Neither change adds a report field.
+P1c did not add a report field. P3a now adds an optional, bounded
+`userPreferenceEvidence` report summary; see
+[USER-PREFERENCE-REPORT.md](USER-PREFERENCE-REPORT.md).
 
 **Decision record:** [ADR-001](adr/ADR-001-user-preference-evidence-contract.md)
 
@@ -14,6 +16,7 @@ Neither change adds a report field.
 - [Synthetic example](examples/user-preference-evidence/sample.json) and [measurement baseline](examples/user-preference-evidence/baseline.json)
 - [P1a/P1b passive collector and its standalone artifact](USER-PREFERENCE-PASSIVE.md)
 - [P1c dependency-free recognizer and bounded JSONL batch](USER-PREFERENCE-RECOGNITION.md)
+- [P3a optional report summary and accessible section](USER-PREFERENCE-REPORT.md)
 - [Tests](../tests/unit/user-preference-evidence.test.mjs)
 
 ## Scope and standards boundary
@@ -186,8 +189,8 @@ meaning. The bounded main-document CSSOM slice writes a standalone
 `user-preference-evidence.json` collection only when explicitly requested.
 Missing scopes are explicit `not-run`/`partial`; observed needs an observation;
 no-signal needs a completed inspection. Do not fetch an already-delivered
-resource again, execute remote code, or record secrets. Do not add a default
-report field until P3. Exact scope, caps and usage are in
+resource again, execute remote code, or record secrets. P1c added no default
+report field; P3a adds the optional summary described below. Exact scope, caps and usage are in
 [USER-PREFERENCE-PASSIVE.md](USER-PREFERENCE-PASSIVE.md).
 
 **P2 — broader preference research.** Language, locale, formatting, units,
@@ -195,12 +198,15 @@ reduced data and personalization can extend the research dimension without
 turning every row into a 9.7 obligation. They are independent of the core
 contract and must not gate P1 or the independent review.
 
-**P3 — reporting.** Add an optional, versioned `userPreferenceEvidence`
+**P3a — reporting (implemented optional summary).** Add an optional, versioned `userPreferenceEvidence`
 summary/reference from the shared structured evidence. Old reports with no
 field mean unavailable, not zero. Preserve legacy media-query fields and
 historical counts; use “implementation signal observed” rather than “support”
 for new descriptive labels. No conformance percentage or score. Validate the
-report fixture and anchors before publishing.
+report fixture and anchors before publishing. The page-count summary, HTML
+supporting-evidence section and Markdown rendering are documented in
+[USER-PREFERENCE-REPORT.md](USER-PREFERENCE-REPORT.md); broader aggregate,
+historical and workflow reporting remains later work.
 
 A breaking meaning/schema change requires a new version (`/2`), not an
 in-place edit. Additive fields in version 1 require a schema update and new

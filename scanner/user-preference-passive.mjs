@@ -877,7 +877,7 @@ export function buildUserPreferenceEvidenceCollection({
     limitations: [
       "This collection is research evidence about inspected source material. It is not a pass/fail assessment of any page, preference or EN 301 549 clause.",
       "Pages listed in notCollected were reused from a checkpoint, skipped or failed before passive evidence was captured. They are unknown, not negative results.",
-      "The collection is generated only when the optional scan flag or environment variable is set. It is not part of report.json or the published HTML."
+      "The collection is generated only when the optional scan flag or environment variable is set. Its page documents are not embedded in report.json or the published HTML; report.json may carry a bounded page-count summary when generated."
     ]
   };
   return collection;

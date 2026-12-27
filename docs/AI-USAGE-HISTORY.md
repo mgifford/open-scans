@@ -118,6 +118,22 @@ maintainer review.
 | Gaps recorded | Historical exports lack explicit outcomes; no real-report component candidates were produced; default-cap artifact size reached 50.7 MB; no live opt-in scan or blind Goose-lab comparison was performed |
 | Live follow-up (2026-12-26) | A two-page all-engine opt-in scan produced 3,199 EARL assertions, including 2,700 explicit outcomes; the independent evaluator passed 20/20 applicable checks and an export-off control matched counts and IDs |
 
+### December 2026: user-preference P3a optional report summary (#556)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Page-count summary | Added a versioned additive `userPreferenceEvidence` report summary derived only from the optional passive collection; distinct pages, outcomes and signal kinds stay separate and unknown pages are not zero |
+| Accessible report | Added a static supporting-evidence heading and captioned table to HTML/Markdown, a failure note, a relative artifact link and a visible focus outline for scrollable table regions |
+| Compatibility | Left legacy media-query fields, counts, paths, navigation order and anchors unchanged; reports without the field keep no section |
+| Verification | Added summary/count/render integration tests, a report fixture option and summary example; Chromium validation and report size metrics are recorded in docs/REPORT-INFORMATION-ARCHITECTURE.md |
+
+No score, conformance percentage, new browser work or model call was added.
+This is reference/report integration only; broader source, language, platform
+and profile work remains later.
+
 ### December 2026: user-preference P1c shared recognizer and provenance (#556, PR #573)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human

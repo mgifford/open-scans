@@ -1,8 +1,10 @@
 # P1c: dependency-free preference recognition and bounded JSONL
 
-**Status:** implemented for review. This is the shared-consumer slice requested by
+**Status:** merged in [#573](https://github.com/mgifford/open-scans/pull/573). This is the shared-consumer slice requested by
 the downstream note on [#556](https://github.com/mgifford/open-scans/issues/556#issuecomment-8109425623).
-It does not add a report field or make Playwright a requirement for consumers.
+It did not add a report field and does not make Playwright a requirement for
+consumers. P3a now adds an optional report summary and supporting section from
+the evidence it collects; see [USER-PREFERENCE-REPORT.md](USER-PREFERENCE-REPORT.md).
 
 ## Pure module
 
@@ -132,5 +134,5 @@ documents.
 
 Static raw-HTML/CSS source scanning, DOM control-label matching, HTTP-header
 recognition, JS/runtime instrumentation, frames, shadow roots, platform
-verification, report integration and browser-profile execution remain later
-slices. No report field, default browser work or network request was added.
+verification, broader report aggregation and browser-profile execution remain
+later slices. P1c itself added no report field, browser work or network request.

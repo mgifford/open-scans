@@ -654,3 +654,35 @@ items to every page, so its counts are synthetic.
 report. The new section had no axe violations in light, dark or 320px views,
 `scrollWidth = clientWidth = 320`, and its disclosure opened from the keyboard
 without JavaScript. No screen-reader or cross-browser check was done.
+
+## User-preference evidence (2026-12-27)
+
+The optional P3a section is rendered only when `summary.userPreferenceEvidence`
+exists. It sits inside supporting evidence, after the optional transcript and
+before Equal Access review items, as `<section id="user-preference-evidence">`.
+The generated summary itself comes from `user-preference-evidence.json`; its
+page objects, selectors and source URLs stay in that sidecar.
+
+Measured on the issue #461 fixture with the synthetic
+`report-summary-sample.json` summary (one page, eight preference rows).
+
+| Measure | Before (no field) | With generated summary |
+|---|---:|---:|
+| HTML bytes | 2,098,358 | 2,102,799 |
+| HTML gzip bytes | 194,912 | 195,638 |
+| DOM elements | 14,230 | 14,326 |
+| Inline JavaScript bytes | 115,699 | 115,699 |
+| Generation time, 5-run median (ms) | 58.6 | 57.5 |
+
+The delta is +4,441 HTML bytes (+0.21%), +726 gzip bytes (+0.37%) and +96 DOM
+elements (+0.67%); JavaScript is unchanged. Generation timing is not a
+controlled benchmark. Reports without the field are unchanged and get no
+section.
+
+`scripts/validate-remediation-report.mjs` passed in Chromium on the generated
+report: 25 remediation cards, no axe violations in light/dark (two
+`color-contrast` nodes incomplete), 320px reflow `scrollWidth = clientWidth =
+320`, 25 cards and links without JavaScript, filters and downloads, print, and
+forced-colours checks. This was Chromium only; no screen-reader or
+cross-browser claim is made. The table is a named, keyboard-scrollable region
+with caption, column headers and row headers.
