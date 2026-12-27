@@ -138,6 +138,8 @@ schemas or tests. Process lessons from this workstream are in
   combobox, and nine of its ten pages were alerts. Unnamed items are now read from
   the simulator, and pages are spread across the site. Transcripts made before this
   fix can undercount.
+- **Fixed after #568:** the simulator says nothing for date, time, password, file
+  and colour fields. The transcript now marks where each one is.
 - **Not verified:** a scheduled scan with the option; the new checkbox and report
   link with a real screen reader.
 

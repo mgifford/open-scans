@@ -34,6 +34,8 @@ It adds no findings, counts or scores, and does not change the rest of the repor
   still needed.
 - It always uses Chromium, even when the scan uses Firefox or WebKit.
 - It reads the page as loaded. It does not open menus, submit forms or follow links.
+- It cannot read date, time, month, week, password, file or colour fields. The
+  transcript marks where each one is, so check them by hand.
 - It can read content inside closed `<details>` elements, which people would not hear.
   It reads only the top document, not content inside frames.
 - It covers up to 10 scanned pages, chosen from as many parts of the site as possible, 1,500 announcements a page and about 5
