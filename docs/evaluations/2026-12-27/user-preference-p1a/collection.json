@@ -1,0 +1,645 @@
+{
+  "schemaVersion": "user-preference-evidence-collection/1",
+  "registryVersion": "user-preferences/1",
+  "registryDigest": "dca43142b8201d710476d82f7812a25cf37becb8c34e35735ebb6ea64514e289",
+  "generatedAt": "2026-12-27T02:18:42.968Z",
+  "collector": {
+    "id": "open-scans-user-preference-passive/1",
+    "version": "1.0.0",
+    "limits": {
+      "maxStyleSheets": 64,
+      "maxRules": 4000,
+      "maxDeclarationsExamined": 20000,
+      "maxStyleAttributes": 500,
+      "maxMediaEntries": 500,
+      "maxDeclarationEntries": 500,
+      "maxObservationsPerPreference": 60,
+      "maxSourceStringLength": 500,
+      "timeBudgetMs": 1500,
+      "evaluateTimeoutMs": 5000
+    }
+  },
+  "scan": {
+    "issueNumber": 9901,
+    "issueUrl": "https://github.com/mgifford/open-scans/issues/9901",
+    "scanTitle": "P1a passive preferences calibration",
+    "scannedAt": "2026-12-27T02:18:42.968Z",
+    "browser": "chromium",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "colorScheme": "both"
+  },
+  "pages": [
+    {
+      "schemaVersion": "user-preference-evidence/1",
+      "registryVersion": "user-preferences/1",
+      "registryDigest": "dca43142b8201d710476d82f7812a25cf37becb8c34e35735ebb6ea64514e289",
+      "synthetic": false,
+      "generatedAt": "2026-12-27T02:15:33.514Z",
+      "collector": {
+        "id": "open-scans-user-preference-passive/1",
+        "version": "1.0.0"
+      },
+      "context": {
+        "url": "https://health.maryland.gov/Pages/Home.aspx",
+        "browser": "chromium",
+        "browserVersion": "161.0.8219.4",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "requestedPreferenceProfile": "color-scheme:light",
+        "verifiedPreferenceProfile": null,
+        "provenance": "existing-navigation-passive-inspection"
+      },
+      "inspections": [
+        {
+          "inspectionId": "insp-color-scheme-source",
+          "preferenceId": "colorScheme",
+          "scope": "main-document CSSOM, style attributes and media attributes for colour scheme",
+          "outcome": "observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-contrast-source",
+          "preferenceId": "contrast",
+          "scope": "main-document CSSOM and media attributes for contrast",
+          "outcome": "not-observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-focus-outline-source",
+          "preferenceId": "focus",
+          "scope": "main-document outline declarations that may suppress a focus indicator",
+          "outcome": "not-observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-forced-colors-source",
+          "preferenceId": "forcedColors",
+          "scope": "main-document CSSOM, style attributes and media attributes for forced colours",
+          "outcome": "not-observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-reduced-motion-source",
+          "preferenceId": "reducedMotion",
+          "scope": "main-document CSSOM and media attributes for reduced motion",
+          "outcome": "observed",
+          "reason": null,
+          "limitations": []
+        }
+      ],
+      "observations": [
+        {
+          "preferenceId": "colorScheme",
+          "inspectionId": "insp-color-scheme-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-media",
+          "value": "(prefers-color-scheme: dark)",
+          "source": {
+            "url": "https://health.maryland.gov/Pages/Home.aspx",
+            "framePath": [],
+            "selector": null,
+            "condition": "(prefers-color-scheme: dark)"
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "0069581640dc88ff1f251ead0246e5a6bfdc600c5ad19e1af400863fa5dea2b6"
+        },
+        {
+          "preferenceId": "reducedMotion",
+          "inspectionId": "insp-reduced-motion-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-media",
+          "value": "(prefers-reduced-motion: reduce)",
+          "source": {
+            "url": "https://health.maryland.gov/Pages/Home.aspx",
+            "framePath": [],
+            "selector": null,
+            "condition": "(prefers-reduced-motion: reduce)"
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "4c5ac345b72afb6f9decf731d36eec5834cbca5e689368a290d4c9b0a3c01157"
+        }
+      ],
+      "limitations": [
+        "Only the top-level document's accessible CSSOM, inline style attributes and media attributes were inspected. Shadow roots, frames, scripts, HTTP headers, source bodies, page interactions and real platform settings were not inspected.",
+        "A declaration or media query is an implementation or risk signal. It does not establish that the declaration applies, that a user preference is respected, or that the page meets EN 301 549 clause 9.7.",
+        "This passive capture used the existing navigation. It made no additional browser launch, navigation, asset request, interaction or preference emulation.",
+        "Only colorScheme, forcedColors, reducedMotion, contrast and focus outline candidates were inspected. Other preferences in the registry were not inspected in P1a."
+      ],
+      "redaction": {
+        "applied": false,
+        "removed": []
+      }
+    },
+    {
+      "schemaVersion": "user-preference-evidence/1",
+      "registryVersion": "user-preferences/1",
+      "registryDigest": "dca43142b8201d710476d82f7812a25cf37becb8c34e35735ebb6ea64514e289",
+      "synthetic": false,
+      "generatedAt": "2026-12-27T02:16:14.603Z",
+      "collector": {
+        "id": "open-scans-user-preference-passive/1",
+        "version": "1.0.0"
+      },
+      "context": {
+        "url": "https://health.maryland.gov/Pages/boards.ASPX",
+        "browser": "chromium",
+        "browserVersion": "161.0.8219.4",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "requestedPreferenceProfile": "color-scheme:light",
+        "verifiedPreferenceProfile": null,
+        "provenance": "existing-navigation-passive-inspection"
+      },
+      "inspections": [
+        {
+          "inspectionId": "insp-color-scheme-source",
+          "preferenceId": "colorScheme",
+          "scope": "main-document CSSOM, style attributes and media attributes for colour scheme",
+          "outcome": "observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-contrast-source",
+          "preferenceId": "contrast",
+          "scope": "main-document CSSOM and media attributes for contrast",
+          "outcome": "not-observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-focus-outline-source",
+          "preferenceId": "focus",
+          "scope": "main-document outline declarations that may suppress a focus indicator",
+          "outcome": "not-observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-forced-colors-source",
+          "preferenceId": "forcedColors",
+          "scope": "main-document CSSOM, style attributes and media attributes for forced colours",
+          "outcome": "not-observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-reduced-motion-source",
+          "preferenceId": "reducedMotion",
+          "scope": "main-document CSSOM and media attributes for reduced motion",
+          "outcome": "observed",
+          "reason": null,
+          "limitations": []
+        }
+      ],
+      "observations": [
+        {
+          "preferenceId": "reducedMotion",
+          "inspectionId": "insp-reduced-motion-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-media",
+          "value": "(prefers-reduced-motion: reduce)",
+          "source": {
+            "url": "https://health.maryland.gov/Pages/boards.ASPX",
+            "framePath": [],
+            "selector": null,
+            "condition": "(prefers-reduced-motion: reduce)"
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "e29c621b2f871990c7bfb2994a47a030f5ea256d1462e86bcaa34a75a7e4798d"
+        },
+        {
+          "preferenceId": "colorScheme",
+          "inspectionId": "insp-color-scheme-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-media",
+          "value": "(prefers-color-scheme: dark)",
+          "source": {
+            "url": "https://health.maryland.gov/Pages/boards.ASPX",
+            "framePath": [],
+            "selector": null,
+            "condition": "(prefers-color-scheme: dark)"
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "eededc9f72a5990761f4ee0c530cea0ffdba9d9f34195323335380a5ffc634fd"
+        }
+      ],
+      "limitations": [
+        "Only the top-level document's accessible CSSOM, inline style attributes and media attributes were inspected. Shadow roots, frames, scripts, HTTP headers, source bodies, page interactions and real platform settings were not inspected.",
+        "A declaration or media query is an implementation or risk signal. It does not establish that the declaration applies, that a user preference is respected, or that the page meets EN 301 549 clause 9.7.",
+        "This passive capture used the existing navigation. It made no additional browser launch, navigation, asset request, interaction or preference emulation.",
+        "Only colorScheme, forcedColors, reducedMotion, contrast and focus outline candidates were inspected. Other preferences in the registry were not inspected in P1a."
+      ],
+      "redaction": {
+        "applied": false,
+        "removed": []
+      }
+    },
+    {
+      "schemaVersion": "user-preference-evidence/1",
+      "registryVersion": "user-preferences/1",
+      "registryDigest": "dca43142b8201d710476d82f7812a25cf37becb8c34e35735ebb6ea64514e289",
+      "synthetic": false,
+      "generatedAt": "2026-12-27T02:16:56.058Z",
+      "collector": {
+        "id": "open-scans-user-preference-passive/1",
+        "version": "1.0.0"
+      },
+      "context": {
+        "url": "https://health.maryland.gov/Pages/departments.ASPX",
+        "browser": "chromium",
+        "browserVersion": "161.0.8219.4",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "requestedPreferenceProfile": "color-scheme:light",
+        "verifiedPreferenceProfile": null,
+        "provenance": "existing-navigation-passive-inspection"
+      },
+      "inspections": [
+        {
+          "inspectionId": "insp-color-scheme-source",
+          "preferenceId": "colorScheme",
+          "scope": "main-document CSSOM, style attributes and media attributes for colour scheme",
+          "outcome": "observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-contrast-source",
+          "preferenceId": "contrast",
+          "scope": "main-document CSSOM and media attributes for contrast",
+          "outcome": "not-observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-focus-outline-source",
+          "preferenceId": "focus",
+          "scope": "main-document outline declarations that may suppress a focus indicator",
+          "outcome": "not-observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-forced-colors-source",
+          "preferenceId": "forcedColors",
+          "scope": "main-document CSSOM, style attributes and media attributes for forced colours",
+          "outcome": "not-observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-reduced-motion-source",
+          "preferenceId": "reducedMotion",
+          "scope": "main-document CSSOM and media attributes for reduced motion",
+          "outcome": "observed",
+          "reason": null,
+          "limitations": []
+        }
+      ],
+      "observations": [
+        {
+          "preferenceId": "colorScheme",
+          "inspectionId": "insp-color-scheme-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-media",
+          "value": "(prefers-color-scheme: dark)",
+          "source": {
+            "url": "https://health.maryland.gov/Pages/departments.ASPX",
+            "framePath": [],
+            "selector": null,
+            "condition": "(prefers-color-scheme: dark)"
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "41af6838937d18d39061ce58665a04391151cc74c03fdbc832d96667f9b0319b"
+        },
+        {
+          "preferenceId": "reducedMotion",
+          "inspectionId": "insp-reduced-motion-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-media",
+          "value": "(prefers-reduced-motion: reduce)",
+          "source": {
+            "url": "https://health.maryland.gov/Pages/departments.ASPX",
+            "framePath": [],
+            "selector": null,
+            "condition": "(prefers-reduced-motion: reduce)"
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "bf13288b54c1e9f688ba2d59e7648c204ee10bd6108b4eab8d3264fed8e565a0"
+        }
+      ],
+      "limitations": [
+        "Only the top-level document's accessible CSSOM, inline style attributes and media attributes were inspected. Shadow roots, frames, scripts, HTTP headers, source bodies, page interactions and real platform settings were not inspected.",
+        "A declaration or media query is an implementation or risk signal. It does not establish that the declaration applies, that a user preference is respected, or that the page meets EN 301 549 clause 9.7.",
+        "This passive capture used the existing navigation. It made no additional browser launch, navigation, asset request, interaction or preference emulation.",
+        "Only colorScheme, forcedColors, reducedMotion, contrast and focus outline candidates were inspected. Other preferences in the registry were not inspected in P1a."
+      ],
+      "redaction": {
+        "applied": false,
+        "removed": []
+      }
+    },
+    {
+      "schemaVersion": "user-preference-evidence/1",
+      "registryVersion": "user-preferences/1",
+      "registryDigest": "dca43142b8201d710476d82f7812a25cf37becb8c34e35735ebb6ea64514e289",
+      "synthetic": false,
+      "generatedAt": "2026-12-27T02:17:38.388Z",
+      "collector": {
+        "id": "open-scans-user-preference-passive/1",
+        "version": "1.0.0"
+      },
+      "context": {
+        "url": "https://health.maryland.gov/pages/about.aspx",
+        "browser": "chromium",
+        "browserVersion": "161.0.8219.4",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "requestedPreferenceProfile": "color-scheme:light",
+        "verifiedPreferenceProfile": null,
+        "provenance": "existing-navigation-passive-inspection"
+      },
+      "inspections": [
+        {
+          "inspectionId": "insp-color-scheme-source",
+          "preferenceId": "colorScheme",
+          "scope": "main-document CSSOM, style attributes and media attributes for colour scheme",
+          "outcome": "observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-contrast-source",
+          "preferenceId": "contrast",
+          "scope": "main-document CSSOM and media attributes for contrast",
+          "outcome": "not-observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-focus-outline-source",
+          "preferenceId": "focus",
+          "scope": "main-document outline declarations that may suppress a focus indicator",
+          "outcome": "not-observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-forced-colors-source",
+          "preferenceId": "forcedColors",
+          "scope": "main-document CSSOM, style attributes and media attributes for forced colours",
+          "outcome": "not-observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-reduced-motion-source",
+          "preferenceId": "reducedMotion",
+          "scope": "main-document CSSOM and media attributes for reduced motion",
+          "outcome": "observed",
+          "reason": null,
+          "limitations": []
+        }
+      ],
+      "observations": [
+        {
+          "preferenceId": "colorScheme",
+          "inspectionId": "insp-color-scheme-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-media",
+          "value": "(prefers-color-scheme: dark)",
+          "source": {
+            "url": "https://health.maryland.gov/pages/about.aspx",
+            "framePath": [],
+            "selector": null,
+            "condition": "(prefers-color-scheme: dark)"
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "a671f9014a405b6b2f6d139ca9f45dbeef7736a6149eb94053c74caa0fb45f85"
+        },
+        {
+          "preferenceId": "reducedMotion",
+          "inspectionId": "insp-reduced-motion-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-media",
+          "value": "(prefers-reduced-motion: reduce)",
+          "source": {
+            "url": "https://health.maryland.gov/pages/about.aspx",
+            "framePath": [],
+            "selector": null,
+            "condition": "(prefers-reduced-motion: reduce)"
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "b055850fc1e77de03c2cc8c2c50d944273e47487751adcaf261396d168781289"
+        }
+      ],
+      "limitations": [
+        "Only the top-level document's accessible CSSOM, inline style attributes and media attributes were inspected. Shadow roots, frames, scripts, HTTP headers, source bodies, page interactions and real platform settings were not inspected.",
+        "A declaration or media query is an implementation or risk signal. It does not establish that the declaration applies, that a user preference is respected, or that the page meets EN 301 549 clause 9.7.",
+        "This passive capture used the existing navigation. It made no additional browser launch, navigation, asset request, interaction or preference emulation.",
+        "Only colorScheme, forcedColors, reducedMotion, contrast and focus outline candidates were inspected. Other preferences in the registry were not inspected in P1a."
+      ],
+      "redaction": {
+        "applied": false,
+        "removed": []
+      }
+    },
+    {
+      "schemaVersion": "user-preference-evidence/1",
+      "registryVersion": "user-preferences/1",
+      "registryDigest": "dca43142b8201d710476d82f7812a25cf37becb8c34e35735ebb6ea64514e289",
+      "synthetic": false,
+      "generatedAt": "2026-12-27T02:18:25.858Z",
+      "collector": {
+        "id": "open-scans-user-preference-passive/1",
+        "version": "1.0.0"
+      },
+      "context": {
+        "url": "https://health.maryland.gov/COVID/Pages/default.aspx",
+        "browser": "chromium",
+        "browserVersion": "161.0.8219.4",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "requestedPreferenceProfile": "color-scheme:light",
+        "verifiedPreferenceProfile": null,
+        "provenance": "existing-navigation-passive-inspection"
+      },
+      "inspections": [
+        {
+          "inspectionId": "insp-color-scheme-source",
+          "preferenceId": "colorScheme",
+          "scope": "main-document CSSOM, style attributes and media attributes for colour scheme",
+          "outcome": "observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-contrast-source",
+          "preferenceId": "contrast",
+          "scope": "main-document CSSOM and media attributes for contrast",
+          "outcome": "not-observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-focus-outline-source",
+          "preferenceId": "focus",
+          "scope": "main-document outline declarations that may suppress a focus indicator",
+          "outcome": "not-observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-forced-colors-source",
+          "preferenceId": "forcedColors",
+          "scope": "main-document CSSOM, style attributes and media attributes for forced colours",
+          "outcome": "not-observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-reduced-motion-source",
+          "preferenceId": "reducedMotion",
+          "scope": "main-document CSSOM and media attributes for reduced motion",
+          "outcome": "observed",
+          "reason": null,
+          "limitations": []
+        }
+      ],
+      "observations": [
+        {
+          "preferenceId": "reducedMotion",
+          "inspectionId": "insp-reduced-motion-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-media",
+          "value": "(prefers-reduced-motion: reduce)",
+          "source": {
+            "url": "https://health.maryland.gov/COVID/Pages/default.aspx",
+            "framePath": [],
+            "selector": null,
+            "condition": "(prefers-reduced-motion: reduce)"
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "0097f697f04ea81ebb0f202b4e65cd5f3cd2ef83e810f15e2f7caebb62a364ff"
+        },
+        {
+          "preferenceId": "colorScheme",
+          "inspectionId": "insp-color-scheme-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-media",
+          "value": "(prefers-color-scheme: dark)",
+          "source": {
+            "url": "https://health.maryland.gov/COVID/Pages/default.aspx",
+            "framePath": [],
+            "selector": null,
+            "condition": "(prefers-color-scheme: dark)"
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "f7cb89ff37683f0cf2dffc833a755f30f4b233ca130c4215bfc43f998f51c869"
+        }
+      ],
+      "limitations": [
+        "Only the top-level document's accessible CSSOM, inline style attributes and media attributes were inspected. Shadow roots, frames, scripts, HTTP headers, source bodies, page interactions and real platform settings were not inspected.",
+        "A declaration or media query is an implementation or risk signal. It does not establish that the declaration applies, that a user preference is respected, or that the page meets EN 301 549 clause 9.7.",
+        "This passive capture used the existing navigation. It made no additional browser launch, navigation, asset request, interaction or preference emulation.",
+        "Only colorScheme, forcedColors, reducedMotion, contrast and focus outline candidates were inspected. Other preferences in the registry were not inspected in P1a."
+      ],
+      "redaction": {
+        "applied": false,
+        "removed": []
+      }
+    }
+  ],
+  "notCollected": [],
+  "summary": {
+    "pagesRequested": 5,
+    "pagesWithEvidence": 5,
+    "pagesNotCollected": 0,
+    "inspections": 25,
+    "observations": 10,
+    "inspectionsByOutcome": {
+      "observed": 10,
+      "not-observed": 15,
+      "partial": 0,
+      "not-run": 0,
+      "unsupported": 0,
+      "error": 0,
+      "not-applicable": 0
+    },
+    "observationsBySignalKind": {
+      "implementation": 10,
+      "metadata": 0,
+      "environment": 0,
+      "feature-present": 0,
+      "weak-signal": 0,
+      "override-candidate": 0,
+      "blocker-candidate": 0,
+      "native-accommodation": 0,
+      "preference-control": 0,
+      "site-personalization": 0
+    }
+  },
+  "limitations": [
+    "This collection is research evidence about inspected source material. It is not a pass/fail assessment of any page, preference or EN 301 549 clause.",
+    "Pages listed in notCollected were reused from a checkpoint, skipped or failed before passive evidence was captured. They are unknown, not negative results.",
+    "The collection is generated only when the optional scan flag or environment variable is set. It is not part of report.json or the published HTML."
+  ]
+}

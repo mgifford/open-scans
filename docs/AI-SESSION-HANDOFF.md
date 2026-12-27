@@ -1,7 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-27
-**Current checkpoint:** `286e9c5d` on `main` — screen reader transcript fixes
+**Current checkpoint:** `62284d23` on `main` — P1b passive user-preference coverage
+(#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merged).
+**Previous checkpoint:** `286e9c5d` on `main` — screen reader transcript fixes
 (PR [#570](https://github.com/mgifford/open-scans/pull/570), merged).
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
@@ -55,10 +57,41 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
+## 2026-12-27 user-preference P1b coverage and P1a calibration (#556, PR #571)
+
+- **Merged:** [#571](https://github.com/mgifford/open-scans/pull/571) as
+  `62284d23` on 2026-12-27. The rest of this entry was written before the merge.
+- **What changed:** extended the P1a passive collector (version `1.1.0`) to
+  `prefers-reduced-transparency`, `prefers-reduced-data` and `monochrome`, plus
+  `light-dark()` and system-colour keywords in colour-bearing declarations.
+  Added string/url lookalike filtering, expanded pure/browser tests, sample and
+  measurement. Added a five-page P1a calibration record under
+  `docs/evaluations/2026-12-27/user-preference-p1a/`.
+- **Calibration result:** five Maryland Department of Health pages, one fetch
+  each; 5/5 had evidence, 25 inspections (10 observed, 15 not-observed), 10
+  implementation observations, 0 partial/error/notCollected. Repeated inline
+  media blocks dedupe to one page-level signal. This is one site, not an
+  accuracy or conformance sample.
+- **Verified:** `npm run lint` passed. Passive tests 13 passed. Full `npm test`
+  on local Node v22.23.5: 1,686 tests, 1,685 passed, 1 skipped, 0 failed,
+  exit 0. Expanded fixture measurement: 4.231 ms median (3.031–20.038 ms),
+  zero requests during capture, 8 inspections, 15 observations and a
+  19,403-byte collection. Existing JSON Schema contracts validate the page and
+  collection; the historical P1a calibration collection also validates.
+- **Not verified / open:** no report integration, issue-form/workflow opt-in,
+  source-body fallback, JS/runtime, HTTP headers, frames, shadow roots,
+  matchMedia verification, real OS/AT test or user testing. The larger #556
+  remains open. CI passed for the implementation commit: CodeQL analyses,
+  AccessLint, and Lint and unit tests. Human review is pending.
+- **Next safe step:** review PR #571. After it lands, the next useful slice is
+  P3a additive report summary/reference (old reports unavailable, not zero) or
+  a separately scoped source-fallback slice; do not jump to #560 profiles.
+
 ## 2026-12-27 user-preference P1a passive evidence (#556, PR #569)
 
-- **Merged:** [#569](https://github.com/mgifford/open-scans/pull/569) as `f9fc2c8`
-  on 2026-12-27. The rest of this entry was written before the merge.
+- **Merged:** [#569](https://github.com/mgifford/open-scans/pull/569) as
+  `f9fc2c8c` on 2026-12-27. Branch `feat/user-preference-passive-p1a` had
+  implementation commit `318de909` and the handoff follow-up.
 - **What changed:** added the opt-in P1a collector for accessible main-document
   CSSOM/style/media attributes, covering colour scheme, forced colours,
   reduced motion, contrast and outline-suppression candidates. It reuses the P0
@@ -78,12 +111,12 @@ schemas or tests. Process lessons from this workstream are in
 - **Not verified / open:** no report integration, issue-form/workflow opt-in,
   source-body fallback, JS/runtime, HTTP headers, frames, shadow roots,
   matchMedia verification, real OS/AT test or user testing. This is a narrow
-  P1a slice; the larger #556 remains open. CI passed for the implementation
-  commit: CodeQL analyses, AccessLint, Lint and unit tests, Virtual Screen
-  Reader simulation and bdd-acceptance. Human review is pending.
-- **Next safe step:** review PR #569 and run its controlled fixture. If it
-  lands, keep the next slice narrow and preserve the default-off/report-free
-  boundary; independent review remains a gate before #560 profile execution.
+  P1a slice; the larger #556 remains open. CI passed before merge: CodeQL
+  analyses, AccessLint, Lint and unit tests, Virtual Screen Reader simulation
+  and bdd-acceptance.
+- **Next safe step:** the P1b follow-up is in PR #571; keep the next slice
+  narrow and preserve the default-off/report-free boundary. Independent
+  review remains a gate before #560 profile execution.
 
 ## 2026-12-27 user-preference evidence P0 contract (#555, PR #567)
 

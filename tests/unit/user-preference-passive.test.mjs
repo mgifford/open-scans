@@ -10,8 +10,10 @@ import {
   USER_PREFERENCE_PAGE_EVIDENCE,
   USER_PREFERENCE_PASSIVE_FILE,
   USER_PREFERENCE_PASSIVE_LIMITS,
+  USER_PREFERENCE_PASSIVE_PREFERENCES,
   passivePreferencesInQuery,
   passiveSignalForDeclaration,
+  passiveSignalsForDeclaration,
   buildFailedUserPreferenceEvidenceArtifact,
   buildUserPreferenceEvidenceArtifact,
   buildUserPreferenceEvidenceCollection,
@@ -110,6 +112,12 @@ test("media feature recognition is boundary-aware and case-insensitive", () => {
   assert.deepEqual(passivePreferencesInQuery("(prefers-reduced-motion: reduce)"), ["reducedMotion"]);
   assert.deepEqual(passivePreferencesInQuery("(forced-colors: active)"), ["forcedColors"]);
   assert.deepEqual(
+    passivePreferencesInQuery("(prefers-reduced-transparency: reduce)"),
+    ["reducedTransparency"]
+  );
+  assert.deepEqual(passivePreferencesInQuery("(prefers-reduced-data: reduce)"), ["reducedData"]);
+  assert.deepEqual(passivePreferencesInQuery("(monochrome: 1)"), ["monochrome"]);
+  assert.deepEqual(
     passivePreferencesInQuery("(prefers-color-scheme: dark) and (prefers-contrast: more)"),
     ["colorScheme", "contrast"]
   );
@@ -118,6 +126,19 @@ test("media feature recognition is boundary-aware and case-insensitive", () => {
   assert.deepEqual(passivePreferencesInQuery("prefers-color-scheme-extra"), []);
   assert.deepEqual(passivePreferencesInQuery("prefers-contrastx"), []);
   assert.deepEqual(passivePreferencesInQuery(""), []);
+  assert.deepEqual(
+    USER_PREFERENCE_PASSIVE_PREFERENCES.map((entry) => entry.id),
+    [
+      "colorScheme",
+      "forcedColors",
+      "reducedMotion",
+      "reducedTransparency",
+      "reducedData",
+      "monochrome",
+      "contrast",
+      "focus"
+    ]
+  );
 });
 
 test("declaration signals distinguish implementation, override candidate and a focus weak signal", () => {
@@ -145,6 +166,90 @@ test("declaration signals distinguish implementation, override candidate and a f
   assert.equal(passiveSignalForDeclaration("outline", "2px solid currentColor"), null);
   assert.equal(passiveSignalForDeclaration("outline-width", "2px"), null);
   assert.equal(passiveSignalForDeclaration("background", "dark"), null);
+
+  assert.deepEqual(passiveSignalsForDeclaration("color", "light-dark(#111, #eee)"), [
+    { preferenceId: "colorScheme", signalKind: "implementation", confidence: "observed" }
+  ]);
+  assert.deepEqual(passiveSignalsForDeclaration("border-color", "CanvasText"), [
+    { preferenceId: "forcedColors", signalKind: "implementation", confidence: "observed" }
+  ]);
+  assert.deepEqual(
+    passiveSignalsForDeclaration("background", "light-dark(Canvas, CanvasText)"),
+    [
+      { preferenceId: "colorScheme", signalKind: "implementation", confidence: "observed" },
+      { preferenceId: "forcedColors", signalKind: "implementation", confidence: "observed" }
+    ]
+  );
+  assert.deepEqual(passiveSignalsForDeclaration("content", '"light-dark(Canvas, CanvasText)"'), []);
+  assert.deepEqual(
+    passiveSignalsForDeclaration("background-image", 'url("data:image/svg+xml,<svg fill=\\"Canvas\\"></svg>")'),
+    []
+  );
+});
+
+test("P1b media features and token declarations produce separate implementation observations", () => {
+  const artifact = build(
+    baseRaw({
+      mediaSignals: [
+        {
+          text: "(prefers-reduced-transparency: reduce)",
+          url: "https://example.invalid/page",
+          selector: null,
+          mechanism: "css-media",
+          condition: "(prefers-reduced-transparency: reduce)"
+        },
+        {
+          text: "(prefers-reduced-data: reduce)",
+          url: "https://example.invalid/page",
+          selector: null,
+          mechanism: "css-media",
+          condition: "(prefers-reduced-data: reduce)"
+        },
+        {
+          text: "(monochrome: 1)",
+          url: "https://example.invalid/page",
+          selector: null,
+          mechanism: "css-media",
+          condition: "(monochrome: 1)"
+        }
+      ],
+      declarations: [
+        {
+          property: "color",
+          value: "light-dark(#111, #eee)",
+          selector: ".info",
+          url: "https://example.invalid/style.css",
+          condition: null
+        },
+        {
+          property: "border-color",
+          value: "CanvasText",
+          selector: ".info",
+          url: "https://example.invalid/style.css",
+          condition: null
+        },
+        {
+          property: "content",
+          value: '"light-dark(Canvas, CanvasText)"',
+          selector: ".info",
+          url: "https://example.invalid/style.css",
+          condition: null
+        }
+      ]
+    })
+  );
+  assert.deepEqual(validateUserPreferenceEvidence(artifact), { ok: true, errors: [] });
+  assert.equal(byPreference(artifact, "reducedTransparency").outcome, "observed");
+  assert.equal(byPreference(artifact, "reducedData").outcome, "observed");
+  assert.equal(byPreference(artifact, "monochrome").outcome, "observed");
+  assert.equal(byPreference(artifact, "colorScheme").outcome, "observed");
+  assert.equal(byPreference(artifact, "forcedColors").outcome, "observed");
+  assert.equal(artifact.observations.length, 5);
+  assert.equal(
+    artifact.observations.some((entry) => entry.value.includes("content:")),
+    false,
+    "lookalike text in a non-colour property is not evidence"
+  );
 });
 
 test("the raw builder produces explicit coverage, candidate semantics and stable deduped observations", () => {
@@ -523,16 +628,17 @@ test("the committed passive example and measurement satisfy the same collection 
   assert.equal(PASSIVE_SAMPLE.pages.length, 1);
   assert.equal(PASSIVE_SAMPLE.pages[0].synthetic, true);
   assert.equal(PASSIVE_SAMPLE.pages[0].context.url, "https://example.invalid/passive-fixture");
-  assert.equal(PASSIVE_SAMPLE.summary.observations, 7);
-  assert.equal(PASSIVE_SAMPLE.summary.inspectionsByOutcome.observed, 4);
+  assert.equal(PASSIVE_SAMPLE.summary.observations, 15);
+  assert.equal(PASSIVE_SAMPLE.summary.inspectionsByOutcome.observed, 7);
   assert.equal(PASSIVE_SAMPLE.summary.inspectionsByOutcome["not-observed"], 1);
   assert.equal(PASSIVE_SAMPLE.pages[0].observations.some((entry) => entry.signalKind === "override-candidate"), true);
+  assert.equal(PASSIVE_SAMPLE.pages[0].observations.some((entry) => entry.value.includes("light-dark(")), true);
 
   assert.equal(PASSIVE_MEASUREMENT.measurementVersion, "user-preference-passive-measurement/1");
   assert.equal(PASSIVE_MEASUREMENT.networkRequestsDuringCapture, 0);
   assert.equal(PASSIVE_MEASUREMENT.artifact.pages, 1);
-  assert.equal(PASSIVE_MEASUREMENT.artifact.inspections, 5);
-  assert.equal(PASSIVE_MEASUREMENT.artifact.observations, 7);
-  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 11494);
+  assert.equal(PASSIVE_MEASUREMENT.artifact.inspections, 8);
+  assert.equal(PASSIVE_MEASUREMENT.artifact.observations, 15);
+  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 19403);
   assert.ok(PASSIVE_MEASUREMENT.captureMs.median > 0);
 });
