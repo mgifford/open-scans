@@ -1,7 +1,7 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-27
-**Current checkpoint:** `62284d23` on `main` — P1b passive user-preference coverage
+**Current checkpoint:** `62284d20` on `main` — P1b passive user-preference coverage
 (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merged).
 **Previous checkpoint:** `286e9c5d` on `main` — screen reader transcript fixes
 (PR [#570](https://github.com/mgifford/open-scans/pull/570), merged).
@@ -60,7 +60,7 @@ schemas or tests. Process lessons from this workstream are in
 ## 2026-12-27 user-preference P1b coverage and P1a calibration (#556, PR #571)
 
 - **Merged:** [#571](https://github.com/mgifford/open-scans/pull/571) as
-  `62284d23` on 2026-12-27. The rest of this entry was written before the merge.
+  `62284d20` on 2026-12-27. The rest of this entry was written before the merge.
 - **What changed:** extended the P1a passive collector (version `1.1.0`) to
   `prefers-reduced-transparency`, `prefers-reduced-data` and `monochrome`, plus
   `light-dark()` and system-colour keywords in colour-bearing declarations.
