@@ -1,0 +1,919 @@
+/**
+ * P1a passive user-preference evidence.
+ *
+ * Reads only material already present in the existing Playwright page visit:
+ * accessible main-document CSSOM, inline style attributes and media attributes.
+ * It does not launch a browser, navigate, fetch, emulate a preference, inspect
+ * frames or shadow roots, run source text through a language model or decide
+ * compliance.
+ *
+ * @module user-preference-passive
+ */
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { redactSecrets } from "./redact-secrets.mjs";
+import { withTimeout } from "./with-timeout.mjs";
+import {
+  USER_PREFERENCE_REGISTRY,
+  USER_PREFERENCE_REGISTRY_DIGEST,
+  USER_PREFERENCE_REGISTRY_VERSION,
+  USER_PREFERENCE_EVIDENCE_SCHEMA_VERSION,
+  createUserPreferenceObservation,
+  normalizeUserPreferenceEvidence,
+  sanitizeUserPreferenceEvidenceUrl,
+  validateUserPreferenceEvidence
+} from "./user-preference-evidence.mjs";
+
+export const USER_PREFERENCE_PASSIVE_COLLECTOR = Object.freeze({
+  id: "open-scans-user-preference-passive/1",
+  version: "1.0.0"
+});
+export const USER_PREFERENCE_EVIDENCE_COLLECTION_SCHEMA_VERSION =
+  "user-preference-evidence-collection/1";
+export const USER_PREFERENCE_PASSIVE_FILE = "user-preference-evidence.json";
+export const USER_PREFERENCE_PAGE_EVIDENCE = Symbol.for("open-scans.userPreferenceEvidence.page");
+
+/**
+ * The narrow P1a surface. This is not the full registry: only the four legacy
+ * media features plus an outline-suppression review candidate are inspected.
+ */
+export const USER_PREFERENCE_PASSIVE_PREFERENCES = Object.freeze([
+  {
+    id: "colorScheme",
+    inspectionId: "insp-color-scheme-source",
+    scope: "main-document CSSOM, style attributes and media attributes for colour scheme"
+  },
+  {
+    id: "forcedColors",
+    inspectionId: "insp-forced-colors-source",
+    scope: "main-document CSSOM, style attributes and media attributes for forced colours"
+  },
+  {
+    id: "reducedMotion",
+    inspectionId: "insp-reduced-motion-source",
+    scope: "main-document CSSOM and media attributes for reduced motion"
+  },
+  {
+    id: "contrast",
+    inspectionId: "insp-contrast-source",
+    scope: "main-document CSSOM and media attributes for contrast"
+  },
+  {
+    id: "focus",
+    inspectionId: "insp-focus-outline-source",
+    scope: "main-document outline declarations that may suppress a focus indicator"
+  }
+]);
+
+export const USER_PREFERENCE_PASSIVE_LIMITS = Object.freeze({
+  maxStyleSheets: 64,
+  maxRules: 4000,
+  maxDeclarationsExamined: 20000,
+  maxStyleAttributes: 500,
+  maxMediaEntries: 500,
+  maxDeclarationEntries: 500,
+  maxObservationsPerPreference: 60,
+  maxSourceStringLength: 500,
+  timeBudgetMs: 1500,
+  evaluateTimeoutMs: 5000
+});
+
+const MEDIA_TARGETS = Object.freeze([
+  { feature: "prefers-color-scheme", preferenceId: "colorScheme" },
+  { feature: "forced-colors", preferenceId: "forcedColors" },
+  { feature: "prefers-contrast", preferenceId: "contrast" },
+  { feature: "prefers-reduced-motion", preferenceId: "reducedMotion" }
+]);
+
+// This source is passed into evaluate as a string; the pure Node helper below
+// and the browser collector use the same boundary-aware expression.
+export const PASSIVE_MEDIA_PATTERN_SOURCE =
+  "(?<![a-z0-9_-])(?:prefers-color-scheme|forced-colors|prefers-contrast|prefers-reduced-motion)(?![a-z0-9_-])";
+
+const ROOT_LIMITATIONS = Object.freeze([
+  "Only the top-level document's accessible CSSOM, inline style attributes and media attributes were inspected. Shadow roots, frames, scripts, HTTP headers, source bodies, page interactions and real platform settings were not inspected.",
+  "A declaration or media query is an implementation or risk signal. It does not establish that the declaration applies, that a user preference is respected, or that the page meets EN 301 549 clause 9.7.",
+  "This passive capture used the existing navigation. It made no additional browser launch, navigation, asset request, interaction or preference emulation.",
+  "Only colorScheme, forcedColors, reducedMotion, contrast and focus outline candidates were inspected. Other preferences in the registry were not inspected in P1a."
+]);
+
+const INSPECTION_OUTCOME_IDS = Object.freeze([
+  "observed",
+  "not-observed",
+  "partial",
+  "not-run",
+  "unsupported",
+  "error",
+  "not-applicable"
+]);
+
+const COLLECTION_ROOT_KEYS = Object.freeze([
+  "schemaVersion",
+  "registryVersion",
+  "registryDigest",
+  "generatedAt",
+  "collector",
+  "scan",
+  "pages",
+  "notCollected",
+  "summary",
+  "limitations"
+]);
+
+function clip(value, max = USER_PREFERENCE_PASSIVE_LIMITS.maxSourceStringLength) {
+  const text = String(value ?? "");
+  return text.length > max ? text.slice(0, max) : text;
+}
+
+function safeString(value, max = USER_PREFERENCE_PASSIVE_LIMITS.maxSourceStringLength) {
+  return clip(redactSecrets(String(value ?? "")), max);
+}
+
+function unique(values) {
+  return [...new Set(values)];
+}
+
+/**
+ * Return the P1a preference ids named by a CSS media query string.
+ * It is a lexical feature-name check, not a media-query validity or support
+ * check. Unknown features, comments and lookalike identifiers are ignored.
+ *
+ * @param {unknown} query
+ * @returns {string[]}
+ */
+export function passivePreferencesInQuery(query) {
+  const text = String(query ?? "");
+  const pattern = new RegExp(PASSIVE_MEDIA_PATTERN_SOURCE, "gi");
+  const found = new Map(MEDIA_TARGETS.map((entry) => [entry.feature, entry.preferenceId]));
+  return unique(
+    [...text.matchAll(pattern)]
+      .map((match) => found.get(match[0].toLowerCase()))
+      .filter(Boolean)
+  );
+}
+
+/**
+ * Classify one CSS declaration for the narrow P1a surface. `outline` removal is
+ * a weak review signal, not a focus failure. A forced-colour opt-out is only
+ * a candidate for manual essentiality review.
+ *
+ * @param {string} property
+ * @param {string} value
+ * @returns {{ preferenceId: string, signalKind: string, confidence: string } | null}
+ */
+export function passiveSignalForDeclaration(property, value) {
+  const prop = String(property ?? "").trim().toLowerCase();
+  const val = String(value ?? "").trim().toLowerCase();
+
+  if (prop === "color-scheme" && /\b(?:light|dark)\b/.test(val)) {
+    return { preferenceId: "colorScheme", signalKind: "implementation", confidence: "observed" };
+  }
+  if (prop === "forced-color-adjust" && val === "none") {
+    return { preferenceId: "forcedColors", signalKind: "override-candidate", confidence: "candidate" };
+  }
+  if (prop === "outline-style" && val === "none") {
+    return { preferenceId: "focus", signalKind: "weak-signal", confidence: "candidate" };
+  }
+  if (prop === "outline-width" && /^0(?:\.0+)?(?:[a-z%]+)?$/.test(val)) {
+    return { preferenceId: "focus", signalKind: "weak-signal", confidence: "candidate" };
+  }
+  if (prop === "outline") {
+    const tokens = val.split(/\s+/);
+    if (tokens.includes("none") || tokens.some((token) => /^0(?:\.0+)?(?:[a-z%]+)?$/.test(token))) {
+      return { preferenceId: "focus", signalKind: "weak-signal", confidence: "candidate" };
+    }
+  }
+  return null;
+}
+
+function sourceForObservation({ url, selector = null, condition = null }, pageUrl) {
+  return {
+    url: url || pageUrl || null,
+    framePath: [],
+    selector: selector === null || selector === undefined ? null : safeString(selector),
+    condition: condition === null || condition === undefined ? null : safeString(condition)
+  };
+}
+
+function cleanObservationUrl(rawUrl, baseUrl, removed) {
+  if (typeof rawUrl !== "string" || rawUrl.trim() === "") return null;
+  let parsed;
+  try {
+    parsed = new URL(rawUrl, baseUrl || undefined);
+  } catch {
+    return null;
+  }
+  if (!["http:", "https:"].includes(parsed.protocol)) return null;
+  if (parsed.username || parsed.password) removed.add("userinfo");
+  if (parsed.search) removed.add("query");
+  if (parsed.hash) removed.add("fragment");
+  return sanitizeUserPreferenceEvidenceUrl(parsed.href);
+}
+
+function coverageIssuesFrom(raw) {
+  if (!raw || typeof raw !== "object" || !raw.coverage || typeof raw.coverage !== "object") {
+    return ["No valid passive capture coverage was returned; absence cannot be concluded."];
+  }
+  const coverage = raw?.coverage ?? {};
+  const issues = [];
+  if (!Array.isArray(raw.mediaSignals) || !Array.isArray(raw.declarations)) {
+    issues.push("The passive capture did not return the expected media and declaration arrays; absence cannot be concluded.");
+  }
+  if (Number(coverage.cssomDeniedSheets) > 0) {
+    issues.push(`${Number(coverage.cssomDeniedSheets)} stylesheet(s) could not be read through CSSOM; their rules are uninspected.`);
+  }
+  if (Number(coverage.ruleReadErrors) > 0) {
+    issues.push(`${Number(coverage.ruleReadErrors)} CSS rule(s) could not be inspected.`);
+  }
+  if (Array.isArray(coverage.limitsReached) && coverage.limitsReached.length > 0) {
+    issues.push(`Collection caps were reached: ${coverage.limitsReached.join(", ")}. Unvisited material is unknown.`);
+  }
+  if (coverage.timeBudgetReached === true) {
+    issues.push("The passive inspection time budget was reached; remaining CSSOM material was not inspected.");
+  }
+  return unique(issues);
+}
+
+function observationLimitations(preferenceId, signalKind) {
+  const limitations = [
+    "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome."
+  ];
+  if (preferenceId === "forcedColors" && signalKind === "override-candidate") {
+    limitations.push("Essentiality and the actual effect on an accessible control have not been reviewed.");
+  }
+  if (preferenceId === "focus") {
+    limitations.push("A keyboard focus interaction test is still required; an outline declaration is not a focus failure by itself.");
+  }
+  if (signalKind === "implementation") {
+    limitations.push("No preference emulation or real-platform verification was performed in this passive capture.");
+  }
+  return limitations;
+}
+
+function inspectionFor(preference, observations, issues, reasonOverride = null) {
+  if (reasonOverride) {
+    return {
+      inspectionId: preference.inspectionId,
+      preferenceId: preference.id,
+      scope: preference.scope,
+      outcome: "error",
+      reason: safeString(reasonOverride, 500),
+      limitations: ["Passive inspection failed; no page evidence is available from this scope."]
+    };
+  }
+  if (issues.length > 0) {
+    return {
+      inspectionId: preference.inspectionId,
+      preferenceId: preference.id,
+      scope: preference.scope,
+      outcome: "partial",
+      reason: safeString(issues.join(" "), 500),
+      limitations: ["Partial coverage is not evidence that a signal is absent."]
+    };
+  }
+  return {
+    inspectionId: preference.inspectionId,
+    preferenceId: preference.id,
+    scope: preference.scope,
+    outcome: observations.length > 0 ? "observed" : "not-observed",
+    reason: null,
+    limitations: []
+  };
+}
+
+function contextFor(options) {
+  return {
+    url: options.pageUrl,
+    browser: options.browser || "unknown",
+    browserVersion: options.browserVersion || "unknown",
+    viewport: options.viewport || { width: 1280, height: 800 },
+    requestedPreferenceProfile: options.requestedPreferenceProfile ?? null,
+    verifiedPreferenceProfile: null,
+    provenance: options.provenance || "existing-navigation-passive-inspection"
+  };
+}
+
+/**
+ * Turn a raw browser capture into a validated page-level evidence document.
+ * This function is pure and performs no I/O.
+ *
+ * @param {object} raw
+ * @param {object} options
+ * @returns {object}
+ */
+export function buildUserPreferenceEvidenceArtifact(raw, options = {}) {
+  const limits = { ...USER_PREFERENCE_PASSIVE_LIMITS, ...(options.limits ?? {}) };
+  const pageUrl = options.pageUrl || raw?.pageUrl || null;
+  const issues = coverageIssuesFrom(raw);
+  const candidates = [];
+  const redactionRemoved = new Set();
+
+  for (const entry of Array.isArray(raw?.mediaSignals) ? raw.mediaSignals : []) {
+    if (entry?.mechanism !== "css-media" && entry?.mechanism !== "html-attribute") continue;
+    for (const preferenceId of passivePreferencesInQuery(entry.text)) {
+      const value = safeString(entry.text, limits.maxSourceStringLength);
+      const condition = safeString(entry.condition || entry.text, limits.maxSourceStringLength);
+      candidates.push(
+        createUserPreferenceObservation({
+          preferenceId,
+          inspectionId: USER_PREFERENCE_PASSIVE_PREFERENCES.find((item) => item.id === preferenceId).inspectionId,
+          signalKind: "implementation",
+          confidence: "observed",
+          mechanism: entry.mechanism,
+          value,
+          source: sourceForObservation(
+            {
+              url: cleanObservationUrl(entry.url || pageUrl, pageUrl, redactionRemoved),
+              selector: entry.selector ?? null,
+              condition
+            },
+            pageUrl
+          ),
+          limitations: observationLimitations(preferenceId, "implementation")
+        })
+      );
+    }
+  }
+
+  for (const entry of Array.isArray(raw?.declarations) ? raw.declarations : []) {
+    const classification = passiveSignalForDeclaration(entry?.property, entry?.value);
+    if (!classification) continue;
+    const preference = USER_PREFERENCE_PASSIVE_PREFERENCES.find((item) => item.id === classification.preferenceId);
+    candidates.push(
+      createUserPreferenceObservation({
+        preferenceId: classification.preferenceId,
+        inspectionId: preference.inspectionId,
+        signalKind: classification.signalKind,
+        confidence: classification.confidence,
+        mechanism: "css-declaration",
+        value: safeString(`${entry.property}: ${entry.value}`, limits.maxSourceStringLength),
+        source: sourceForObservation(
+          {
+            url: cleanObservationUrl(entry.url || pageUrl, pageUrl, redactionRemoved),
+            selector: entry.selector ?? null,
+            condition: entry.condition ?? null
+          },
+          pageUrl
+        ),
+        limitations: observationLimitations(classification.preferenceId, classification.signalKind)
+      })
+    );
+  }
+
+  const byId = new Map();
+  for (const candidate of candidates) {
+    if (!byId.has(candidate.observationId)) byId.set(candidate.observationId, candidate);
+  }
+  const deduped = [...byId.values()];
+  const observations = [];
+  let observationCapHit = false;
+  for (const preference of USER_PREFERENCE_PASSIVE_PREFERENCES) {
+    const matches = deduped.filter((entry) => entry.preferenceId === preference.id);
+    if (matches.length > limits.maxObservationsPerPreference) observationCapHit = true;
+    observations.push(...matches.slice(0, limits.maxObservationsPerPreference));
+    if (observations.length > limits.maxObservationsPerPreference * USER_PREFERENCE_PASSIVE_PREFERENCES.length) {
+      observations.length = limits.maxObservationsPerPreference * USER_PREFERENCE_PASSIVE_PREFERENCES.length;
+      observationCapHit = true;
+    }
+  }
+  if (observationCapHit) {
+    issues.push(`Per-preference observation cap (${limits.maxObservationsPerPreference}) was reached; further matching observations were omitted.`);
+  }
+
+  const inspections = USER_PREFERENCE_PASSIVE_PREFERENCES.map((preference) =>
+    inspectionFor(preference, observations.filter((entry) => entry.preferenceId === preference.id), issues)
+  );
+
+  const draft = {
+    schemaVersion: USER_PREFERENCE_EVIDENCE_SCHEMA_VERSION,
+    registryVersion: USER_PREFERENCE_REGISTRY_VERSION,
+    registryDigest: USER_PREFERENCE_REGISTRY_DIGEST,
+    synthetic: options.synthetic === true,
+    generatedAt: options.generatedAt || new Date().toISOString(),
+    collector: { id: USER_PREFERENCE_PASSIVE_COLLECTOR.id, version: USER_PREFERENCE_PASSIVE_COLLECTOR.version },
+    context: contextFor({ ...options, pageUrl }),
+    inspections,
+    observations,
+    limitations: [...ROOT_LIMITATIONS],
+    redaction: {
+      applied: redactionRemoved.size > 0,
+      removed: [...redactionRemoved].sort()
+    }
+  };
+  return normalizeUserPreferenceEvidence(draft, { registry: USER_PREFERENCE_REGISTRY });
+}
+
+/**
+ * Produce a valid page evidence document for a failed passive capture. This
+ * makes the failure visible without changing the ordinary scan or its report.
+ */
+export function buildFailedUserPreferenceEvidenceArtifact(error, options = {}) {
+  const reason = safeString(error?.message || error || "Passive capture failed", 500);
+  const draft = {
+    schemaVersion: USER_PREFERENCE_EVIDENCE_SCHEMA_VERSION,
+    registryVersion: USER_PREFERENCE_REGISTRY_VERSION,
+    registryDigest: USER_PREFERENCE_REGISTRY_DIGEST,
+    synthetic: options.synthetic === true,
+    generatedAt: options.generatedAt || new Date().toISOString(),
+    collector: { id: USER_PREFERENCE_PASSIVE_COLLECTOR.id, version: USER_PREFERENCE_PASSIVE_COLLECTOR.version },
+    context: contextFor(options),
+    inspections: USER_PREFERENCE_PASSIVE_PREFERENCES.map((preference) =>
+      inspectionFor(preference, [], [], reason)
+    ),
+    observations: [],
+    limitations: [
+      ...ROOT_LIMITATIONS,
+      "The passive capture failed before usable source evidence could be produced. This is not evidence that the page lacks a signal."
+    ],
+    redaction: { applied: false, removed: [] }
+  };
+  return normalizeUserPreferenceEvidence(draft, { registry: USER_PREFERENCE_REGISTRY });
+}
+
+/**
+ * Browser-side traversal. Keep this function self-contained: Playwright
+ * serializes it into the page and it must not close over Node imports.
+ */
+async function evaluatePassiveDocument(page, limits, mediaPatternSource) {
+  const result = await page.evaluate(
+    ({ limits: caps, mediaPatternSource: patternSource }) => {
+      const out = {
+        pageUrl: location.href,
+        mediaSignals: [],
+        declarations: [],
+        coverage: {
+          sheetsListed: 0,
+          sheetsRead: 0,
+          rulesVisited: 0,
+          declarationsExamined: 0,
+          styleAttributesSeen: 0,
+          cssomDeniedSheets: 0,
+          ruleReadErrors: 0,
+          limitsReached: [],
+          timeBudgetReached: false
+        }
+      };
+
+      const startedAt = performance.now();
+      const targetPattern = new RegExp(patternSource, "i");
+      const targetProperties = new Set([
+        "color-scheme",
+        "forced-color-adjust",
+        "outline",
+        "outline-style",
+        "outline-width"
+      ]);
+      const visitedSheets = new WeakMap();
+      const seenMedia = new Set();
+      const seenDeclarations = new Set();
+
+      function clip(value, max) {
+        const text = String(value == null ? "" : value);
+        return text.length > max ? text.slice(0, max) : text;
+      }
+
+      function absoluteUrl(value, fallback) {
+        try {
+          return new URL(value || "", fallback || location.href).href;
+        } catch {
+          return fallback || location.href;
+        }
+      }
+
+      function overBudget() {
+        if (performance.now() - startedAt <= caps.timeBudgetMs && out.coverage.timeBudgetReached === false) {
+          return false;
+        }
+        out.coverage.timeBudgetReached = true;
+        return true;
+      }
+
+      function limit(name) {
+        if (!out.coverage.limitsReached.includes(name)) out.coverage.limitsReached.push(name);
+      }
+
+      function elementPath(element) {
+        const parts = [];
+        let node = element;
+        for (let depth = 0; node && node.nodeType === 1 && depth < 4; depth += 1) {
+          let part = node.tagName.toLowerCase();
+          if (node.id) {
+            part += `#${node.id}`;
+          } else if (node.parentElement) {
+            const siblings = Array.from(node.parentElement.children).filter(
+              (child) => child.tagName === node.tagName
+            );
+            if (siblings.length > 1) part += `:nth-of-type(${siblings.indexOf(node) + 1})`;
+          }
+          parts.unshift(part);
+          node = node.parentElement;
+        }
+        return parts.join(" > ");
+      }
+
+      function addMedia(text, url, selector, mechanism, condition) {
+        if (!text || !targetPattern.test(text)) return;
+        const resolvedUrl = absoluteUrl(url, location.href);
+        const cleanText = clip(text, caps.maxSourceStringLength);
+        const cleanSelector = selector === null || selector === undefined
+          ? null
+          : clip(selector, caps.maxSourceStringLength);
+        const cleanCondition = clip(condition || text, caps.maxSourceStringLength);
+        const key = JSON.stringify([cleanText, resolvedUrl, cleanSelector, mechanism, cleanCondition]);
+        if (seenMedia.has(key)) return;
+        if (out.mediaSignals.length >= caps.maxMediaEntries) {
+          limit("maxMediaEntries");
+          return;
+        }
+        seenMedia.add(key);
+        out.mediaSignals.push({
+          text: cleanText,
+          url: resolvedUrl,
+          selector: cleanSelector,
+          mechanism,
+          condition: cleanCondition
+        });
+      }
+
+      function addDeclarations(style, selector, url, conditions) {
+        if (!style) return;
+        const condition = clip(conditions.filter(Boolean).join(" and "), caps.maxSourceStringLength);
+        for (let index = 0; index < style.length; index += 1) {
+          if (overBudget()) return;
+          if (out.coverage.declarationsExamined >= caps.maxDeclarationsExamined) {
+            limit("maxDeclarationsExamined");
+            return;
+          }
+          out.coverage.declarationsExamined += 1;
+          const property = style.item(index);
+          if (!targetProperties.has(property)) continue;
+          const value = style.getPropertyValue(property);
+          const cleanProperty = clip(property, caps.maxSourceStringLength);
+          const cleanValue = clip(value, caps.maxSourceStringLength);
+          const cleanSelector = clip(selector || "", caps.maxSourceStringLength) || null;
+          const cleanUrl = absoluteUrl(url, location.href);
+          const key = JSON.stringify([cleanProperty, cleanValue, cleanSelector, cleanUrl, condition]);
+          if (seenDeclarations.has(key)) continue;
+          if (out.declarations.length >= caps.maxDeclarationEntries) {
+            limit("maxDeclarationEntries");
+            return;
+          }
+          seenDeclarations.add(key);
+          out.declarations.push({
+            property: cleanProperty,
+            value: cleanValue,
+            selector: cleanSelector,
+            url: cleanUrl,
+            condition: condition || null
+          });
+        }
+      }
+
+      function readMedia(mediaList) {
+        try {
+          return mediaList && mediaList.mediaText ? mediaList.mediaText : "";
+        } catch {
+          return "";
+        }
+      }
+
+      function visitRule(rule, conditions, sourceUrl) {
+        if (!rule || overBudget()) return;
+        if (out.coverage.rulesVisited >= caps.maxRules) {
+          limit("maxRules");
+          return;
+        }
+        out.coverage.rulesVisited += 1;
+        let localConditions = conditions;
+        let ownMedia = "";
+        try {
+          ownMedia = readMedia(rule.media);
+        } catch {
+          out.coverage.ruleReadErrors += 1;
+        }
+        if (ownMedia && ownMedia.toLowerCase() !== "all") {
+          addMedia(ownMedia, sourceUrl, null, "css-media", [...conditions, ownMedia].join(" and "));
+          localConditions = [...conditions, ownMedia];
+        }
+        try {
+          if (rule.selectorText && rule.style) {
+            addDeclarations(rule.style, rule.selectorText, sourceUrl, localConditions);
+          }
+        } catch {
+          out.coverage.ruleReadErrors += 1;
+        }
+        let nestedSheet = null;
+        try {
+          nestedSheet = rule.styleSheet || null;
+        } catch {
+          out.coverage.ruleReadErrors += 1;
+        }
+        if (nestedSheet) visitSheet(nestedSheet, localConditions, sourceUrl);
+        let nestedRules = null;
+        try {
+          nestedRules = rule.cssRules || null;
+        } catch {
+          out.coverage.ruleReadErrors += 1;
+        }
+        if (nestedRules) {
+          for (const nested of Array.from(nestedRules)) {
+            if (overBudget()) break;
+            visitRule(nested, localConditions, sourceUrl);
+          }
+        }
+      }
+
+      function visitSheet(sheet, conditions, fallbackUrl) {
+        if (!sheet || overBudget()) return;
+        let sheetUrl = fallbackUrl;
+        try {
+          sheetUrl = absoluteUrl(sheet.href, fallbackUrl);
+        } catch {
+          sheetUrl = fallbackUrl;
+        }
+        const conditionKey = conditions.join("\u0001");
+        let seen = visitedSheets.get(sheet);
+        if (!seen) {
+          seen = new Set();
+          visitedSheets.set(sheet, seen);
+        }
+        if (seen.has(conditionKey)) return;
+        seen.add(conditionKey);
+
+        let sheetMedia = "";
+        try {
+          sheetMedia = readMedia(sheet.media);
+        } catch {
+          out.coverage.ruleReadErrors += 1;
+        }
+        let localConditions = conditions;
+        if (sheetMedia && sheetMedia.toLowerCase() !== "all") {
+          addMedia(sheetMedia, sheetUrl, null, "css-media", [...conditions, sheetMedia].join(" and "));
+          localConditions = [...conditions, sheetMedia];
+        }
+        let rules;
+        try {
+          rules = sheet.cssRules;
+        } catch {
+          out.coverage.cssomDeniedSheets += 1;
+          return;
+        }
+        out.coverage.sheetsRead += 1;
+        for (const rule of Array.from(rules || [])) {
+          if (overBudget()) break;
+          visitRule(rule, localConditions, sheetUrl);
+        }
+      }
+
+      try {
+        const styleSheets = Array.from(document.styleSheets || []);
+        const adopted = Array.from(document.adoptedStyleSheets || []);
+        const allSheets = [...styleSheets, ...adopted];
+        out.coverage.sheetsListed = allSheets.length;
+        for (const sheet of allSheets) {
+          if (out.coverage.sheetsRead + out.coverage.cssomDeniedSheets >= caps.maxStyleSheets) {
+            limit("maxStyleSheets");
+            break;
+          }
+          if (overBudget()) break;
+          visitSheet(sheet, [], location.href);
+        }
+      } catch {
+        out.coverage.ruleReadErrors += 1;
+      }
+
+      try {
+        const elements = Array.from(document.querySelectorAll("[style], link[media], style[media], source[media]"));
+        for (const element of elements) {
+          if (overBudget()) break;
+          const tag = element.tagName.toLowerCase();
+          if (element.hasAttribute("style")) {
+            if (out.coverage.styleAttributesSeen >= caps.maxStyleAttributes) {
+              limit("maxStyleAttributes");
+            } else {
+              out.coverage.styleAttributesSeen += 1;
+              addDeclarations(element.style, elementPath(element), location.href, ["style attribute"]);
+            }
+          }
+          if (element.hasAttribute("media")) {
+            const mediaText = element.getAttribute("media") || "";
+            // Link/style stylesheet media is read through sheet.media; the
+            // explicit attribute is still useful for elements with no sheet.
+            if ((tag === "source" || !element.sheet) && targetPattern.test(mediaText)) {
+              addMedia(
+                mediaText,
+                tag === "link" ? absoluteUrl(element.href, location.href) : location.href,
+                elementPath(element),
+                "html-attribute",
+                mediaText
+              );
+            }
+          }
+        }
+      } catch {
+        out.coverage.ruleReadErrors += 1;
+      }
+
+      return out;
+    },
+    { limits, mediaPatternSource }
+  );
+  return result;
+}
+
+/**
+ * Collect one page's P1a evidence using the existing page. Extra navigation,
+ * requests, emulation and script interaction do not occur here.
+ */
+export async function collectUserPreferenceEvidenceFromPage(page, options = {}) {
+  const limits = { ...USER_PREFERENCE_PASSIVE_LIMITS, ...(options.limits ?? {}) };
+  const fallbackUrl = options.pageUrl || (() => {
+    try {
+      return page.url();
+    } catch {
+      return null;
+    }
+  })();
+
+  try {
+    const evaluated = await withTimeout(
+      evaluatePassiveDocument(page, limits, PASSIVE_MEDIA_PATTERN_SOURCE),
+      limits.evaluateTimeoutMs
+    );
+    if (evaluated.timedOut) {
+      return buildFailedUserPreferenceEvidenceArtifact(
+        new Error(`Passive CSSOM inspection timed out after ${limits.evaluateTimeoutMs}ms`),
+        { ...options, pageUrl: fallbackUrl }
+      );
+    }
+    return buildUserPreferenceEvidenceArtifact(evaluated.value, {
+      ...options,
+      pageUrl: evaluated.value?.pageUrl || fallbackUrl
+    });
+  } catch (error) {
+    return buildFailedUserPreferenceEvidenceArtifact(error, { ...options, pageUrl: fallbackUrl });
+  }
+}
+
+function notCollectedReason(result) {
+  const withoutUrls = (value) => safeString(String(value ?? "").replace(/https?:\/\/[^\s)]+/gi, "[url]"), 300);
+  if (result?.error) {
+    return withoutUrls(`Page scan failed before passive inspection: ${result.error}`);
+  }
+  if (result?.axe?.error) {
+    return withoutUrls(`Page inspection did not complete: ${result.axe.error}`);
+  }
+  return "Page was reused from a checkpoint, skipped or not opened for passive inspection in this run.";
+}
+
+/**
+ * Separate page evidence carried on the hidden result symbol from pages for
+ * which no passive evidence exists. This keeps the evidence out of report.json
+ * and checkpoints while making missing coverage explicit.
+ */
+export function partitionUserPreferenceEvidenceResults(results = []) {
+  const pages = [];
+  const notCollected = [];
+  for (const result of results) {
+    const evidence = result?.axe?.[USER_PREFERENCE_PAGE_EVIDENCE];
+    if (evidence) {
+      pages.push(evidence);
+    } else {
+      notCollected.push({
+        url: sanitizeUserPreferenceEvidenceUrl(result?.finalUrl || result?.submittedUrl),
+        reason: notCollectedReason(result)
+      });
+    }
+  }
+  return { pages, notCollected };
+}
+
+/**
+ * Create the collection envelope for one scan. `pages` are page-level
+ * `user-preference-evidence/1` documents; `notCollected` records requested
+ * pages that produced no document (for example checkpoint reuse).
+ */
+export function buildUserPreferenceEvidenceCollection({
+  pages = [],
+  notCollected = [],
+  generatedAt = new Date().toISOString(),
+  scan = {},
+  limits = USER_PREFERENCE_PASSIVE_LIMITS
+} = {}) {
+  const normalizedPages = pages.map((pageEvidence) => {
+    const result = validateUserPreferenceEvidence(pageEvidence, { registry: USER_PREFERENCE_REGISTRY });
+    if (!result.ok) {
+      throw new Error(`Invalid page evidence in collection: ${result.errors.join("; ")}`);
+    }
+    return pageEvidence;
+  });
+
+  const inspectionsByOutcome = Object.fromEntries(INSPECTION_OUTCOME_IDS.map((id) => [id, 0]));
+  const observationsBySignalKind = Object.fromEntries(
+    USER_PREFERENCE_REGISTRY.vocabulary.signalKinds.map((entry) => [entry.id, 0])
+  );
+  let inspectionCount = 0;
+  let observationCount = 0;
+  for (const pageEvidence of normalizedPages) {
+    for (const inspection of pageEvidence.inspections) {
+      inspectionsByOutcome[inspection.outcome] += 1;
+      inspectionCount += 1;
+    }
+    for (const observation of pageEvidence.observations) {
+      observationsBySignalKind[observation.signalKind] += 1;
+      observationCount += 1;
+    }
+  }
+
+  const collection = {
+    schemaVersion: USER_PREFERENCE_EVIDENCE_COLLECTION_SCHEMA_VERSION,
+    registryVersion: USER_PREFERENCE_REGISTRY_VERSION,
+    registryDigest: USER_PREFERENCE_REGISTRY_DIGEST,
+    generatedAt,
+    collector: {
+      id: USER_PREFERENCE_PASSIVE_COLLECTOR.id,
+      version: USER_PREFERENCE_PASSIVE_COLLECTOR.version,
+      limits: { ...limits }
+    },
+    scan: {
+      issueNumber: Number.isInteger(scan.issueNumber) ? scan.issueNumber : null,
+      issueUrl: typeof scan.issueUrl === "string"
+        ? sanitizeUserPreferenceEvidenceUrl(scan.issueUrl)
+        : null,
+      scanTitle: typeof scan.scanTitle === "string" ? safeString(scan.scanTitle, 500) : null,
+      scannedAt: typeof scan.scannedAt === "string" ? scan.scannedAt : null,
+      browser: typeof scan.browser === "string" ? scan.browser : "unknown",
+      viewport: scan.viewport && Number.isInteger(scan.viewport.width) && Number.isInteger(scan.viewport.height)
+        ? { width: scan.viewport.width, height: scan.viewport.height }
+        : { width: 1280, height: 800 },
+      colorScheme: typeof scan.colorScheme === "string" ? scan.colorScheme : "unknown"
+    },
+    pages: normalizedPages,
+    notCollected: notCollected.map((entry) => ({
+      url: entry?.url ? sanitizeUserPreferenceEvidenceUrl(entry.url) : null,
+      reason: safeString(entry?.reason || "No passive evidence was captured in this run.", 300)
+    })),
+    summary: {
+      pagesRequested: normalizedPages.length + notCollected.length,
+      pagesWithEvidence: normalizedPages.length,
+      pagesNotCollected: notCollected.length,
+      inspections: inspectionCount,
+      observations: observationCount,
+      inspectionsByOutcome,
+      observationsBySignalKind
+    },
+    limitations: [
+      "This collection is research evidence about inspected source material. It is not a pass/fail assessment of any page, preference or EN 301 549 clause.",
+      "Pages listed in notCollected were reused from a checkpoint, skipped or failed before passive evidence was captured. They are unknown, not negative results.",
+      "The collection is generated only when the optional scan flag or environment variable is set. It is not part of report.json or the published HTML."
+    ]
+  };
+  return collection;
+}
+
+/**
+ * Validate the collection envelope and its page documents.
+ */
+export function validateUserPreferenceEvidenceCollection(collection) {
+  const errors = [];
+  if (!collection || typeof collection !== "object" || Array.isArray(collection)) {
+    return { ok: false, errors: ["collection: must be an object"] };
+  }
+  for (const key of Object.keys(collection)) {
+    if (!COLLECTION_ROOT_KEYS.includes(key)) errors.push(`collection: unexpected property '${key}'`);
+  }
+  for (const key of COLLECTION_ROOT_KEYS) {
+    if (!(key in collection)) errors.push(`collection: missing required '${key}'`);
+  }
+  if (collection.schemaVersion !== USER_PREFERENCE_EVIDENCE_COLLECTION_SCHEMA_VERSION) {
+    errors.push(`collection.schemaVersion: expected ${USER_PREFERENCE_EVIDENCE_COLLECTION_SCHEMA_VERSION}`);
+  }
+  if (collection.registryVersion !== USER_PREFERENCE_REGISTRY_VERSION) errors.push("collection.registryVersion: mismatch");
+  if (collection.registryDigest !== USER_PREFERENCE_REGISTRY_DIGEST) errors.push("collection.registryDigest: mismatch");
+  if (!Array.isArray(collection.pages)) errors.push("collection.pages: must be an array");
+  else {
+    for (const [index, page] of collection.pages.entries()) {
+      const result = validateUserPreferenceEvidence(page, { registry: USER_PREFERENCE_REGISTRY });
+      if (!result.ok) errors.push(`collection.pages[${index}]: ${result.errors.join("; ")}`);
+    }
+  }
+  if (!Array.isArray(collection.notCollected)) errors.push("collection.notCollected: must be an array");
+  if (!collection.summary || typeof collection.summary !== "object") errors.push("collection.summary: must be an object");
+  if (!Array.isArray(collection.limitations)) errors.push("collection.limitations: must be an array");
+  return { ok: errors.length === 0, errors };
+}
+
+/**
+ * Write the optional collection beside the other report artifacts. The report
+ * writer does not call this unless the explicit flag is present.
+ */
+export function writeUserPreferenceEvidenceCollection(outputDir, collection) {
+  const validation = validateUserPreferenceEvidenceCollection(collection);
+  if (!validation.ok) throw new Error(validation.errors.join("; "));
+  mkdirSync(outputDir, { recursive: true });
+  const path = join(outputDir, USER_PREFERENCE_PASSIVE_FILE);
+  const bytes = Buffer.byteLength(JSON.stringify(collection, null, 2) + "\n");
+  writeFileSync(path, JSON.stringify(collection, null, 2) + "\n", "utf8");
+  return { path, bytes };
+}

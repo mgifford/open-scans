@@ -1,6 +1,9 @@
 # User-preference evidence: P0 contract and repository inventory
 
-**Status:** proposed contract for review, P0 of [#554](https://github.com/mgifford/open-scans/issues/554) and [#555](https://github.com/mgifford/open-scans/issues/555). This change adds no collector and no report field.
+**Status:** P0 contract merged in
+[#567](https://github.com/mgifford/open-scans/pull/567); the opt-in P1a passive
+collector is documented in [USER-PREFERENCE-PASSIVE.md](USER-PREFERENCE-PASSIVE.md).
+Neither change adds a report field.
 
 **Decision record:** [ADR-001](adr/ADR-001-user-preference-evidence-contract.md)
 
@@ -9,6 +12,7 @@
 - [Registry](../scanner/data/user-preferences.json) and [registry schema](../scanner/data/user-preferences.schema.json)
 - [Validator/normalizer](../scanner/user-preference-evidence.mjs) and [evidence schema](../scanner/schemas/user-preference-evidence.schema.json)
 - [Synthetic example](examples/user-preference-evidence/sample.json) and [measurement baseline](examples/user-preference-evidence/baseline.json)
+- [P1a passive collector and its standalone artifact](USER-PREFERENCE-PASSIVE.md)
 - [Tests](../tests/unit/user-preference-evidence.test.mjs)
 
 ## Scope and standards boundary
@@ -176,11 +180,14 @@ Full source evidence belongs in an opt-in sidecar with retention limits.
 
 ## Compatibility and migration plan
 
-**P1 — passive collection.** Keep existing fields and meaning. Produce the
-standalone evidence document from a bounded reviewed slice. Missing scopes are
-explicit `not-run`/`partial`; observed needs an observation; no-signal needs a
-completed inspection. Do not fetch an already-delivered resource again, execute
-remote code, or record secrets. Do not add a default report field until P3.
+**P1a — passive collection (implemented opt-in).** Keep existing fields and
+meaning. The bounded main-document CSSOM slice writes a standalone
+`user-preference-evidence.json` collection only when explicitly requested.
+Missing scopes are explicit `not-run`/`partial`; observed needs an observation;
+no-signal needs a completed inspection. Do not fetch an already-delivered
+resource again, execute remote code, or record secrets. Do not add a default
+report field until P3. Exact scope, caps and usage are in
+[USER-PREFERENCE-PASSIVE.md](USER-PREFERENCE-PASSIVE.md).
 
 **P2 — broader preference research.** Language, locale, formatting, units,
 reduced data and personalization can extend the research dimension without
@@ -205,6 +212,7 @@ Run:
 
 ```sh
 node --test tests/unit/user-preference-evidence.test.mjs
+node --test tests/unit/user-preference-passive.test.mjs
 npm run lint
 ```
 
@@ -220,7 +228,8 @@ Unresolved before later implementation:
 - There is no published shared package or consumer API. EU Plus Government
   Scans and VITAL Core cannot yet pin this local module; ownership, versioning,
   release and Python consumption need separate review.
-- There is no collector, report integration, browser/profile probe, real-OS
-  testing or user testing in P0. The example is synthetic.
+- P1a has an opt-in passive collector and standalone artifact, but there is no
+  report integration, browser/profile probe, real-OS testing or user testing.
+  The example is synthetic.
 - Independent review must come before opt-in profile execution (#560); it is
   not something to defer to the final #562 phase.
