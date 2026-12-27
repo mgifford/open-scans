@@ -8,6 +8,9 @@
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
+**Open PR:** [#573](https://github.com/mgifford/open-scans/pull/573) on
+`feat/user-preference-p1c-shared-detector` — P1c shared recognizer, JSONL batch
+and provenance (#556), not merged.
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
 **Previous checkpoint:** `0a868300` on `main` — user-preference evidence P0
@@ -57,6 +60,35 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
+## 2026-12-27 user-preference P1c shared recognizer and provenance (#556, PR #573)
+
+- **Open PR:** [#573](https://github.com/mgifford/open-scans/pull/573), branch
+  `feat/user-preference-p1c-shared-detector`, implementation commit `d6a6f510`;
+  this handoff note follows it on the same branch. Not merged.
+- **What changed:** extracted P1a/P1b media, declaration and token recognition
+  into a zero-import pure module; added golden vectors and a bounded JSONL CLI;
+  added additive optional `context.pageKey`, `source.origin`, `source.sameOrigin`
+  and `notCollected[].pageKey`, with passive collector version `1.2.0`. The
+  evidence URLs stay redacted and old v1 documents remain valid.
+- **Verified:** `npm run lint` passed. P1c tests 6 passed; recognition, passive,
+  P0 and collector tests passed (51 combined). Full `npm test` on local Node
+  v22.23.5: 1,692 tests, 1,691 passed, 1 skipped, 0 failed, exit 0. Two mixed
+  records and a 500-record local batch returned exit 0; a malformed batch
+  returned ordered errors and exit 1. Updated fixture measurement: 2.751 ms
+  median capture, zero requests, 8 inspections, 15 observations and a
+  20,723-byte collection. Page/collection documents validate independently
+  against JSON Schema 2020-12.
+- **Not verified / open:** the pure recognizer accepts extracted CSSOM-style
+  inputs only; static raw HTML/CSS scanning, headers, control labels, JS/runtime,
+  frames, shadow roots, report integration, platform/AT testing and profile
+  execution remain later work. The larger #556 remains open. CI passed for the
+  implementation commit: CodeQL analyses, AccessLint, Lint and unit tests, and
+  bdd-acceptance. Human review is pending.
+- **Next safe step:** review PR #573. After it lands, downstream EU Plus/VITAL
+  consumers can pin the recognition vectors and face a clear page-key/origin
+  contract; report integration (P3a) and a separately scoped source-fallback
+  slice are the next useful increments. Do not jump to #560 profiles.
+
 ## 2026-12-27 user-preference P1b coverage and P1a calibration (#556, PR #571)
 
 - **Merged:** [#571](https://github.com/mgifford/open-scans/pull/571) as
@@ -83,9 +115,8 @@ schemas or tests. Process lessons from this workstream are in
   matchMedia verification, real OS/AT test or user testing. The larger #556
   remains open. CI passed for the implementation commit: CodeQL analyses,
   AccessLint, and Lint and unit tests. Human review is pending.
-- **Next safe step:** review PR #571. After it lands, the next useful slice is
-  P3a additive report summary/reference (old reports unavailable, not zero) or
-  a separately scoped source-fallback slice; do not jump to #560 profiles.
+- **Next safe step:** the P1c follow-up is PR #573; keep report integration and
+  profile execution behind their own reviews.
 
 ## 2026-12-27 user-preference P1a passive evidence (#556, PR #569)
 

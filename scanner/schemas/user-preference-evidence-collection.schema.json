@@ -92,6 +92,7 @@
         "required": ["url", "reason"],
         "properties": {
           "url": { "type": ["string", "null"] },
+          "pageKey": { "type": "string", "minLength": 1, "maxLength": 300 },
           "reason": { "type": "string", "minLength": 1 }
         }
       }

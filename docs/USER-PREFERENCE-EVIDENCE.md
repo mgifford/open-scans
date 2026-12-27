@@ -1,7 +1,7 @@
 # User-preference evidence: P0 contract and repository inventory
 
 **Status:** P0 contract merged in
-[#567](https://github.com/mgifford/open-scans/pull/567); the opt-in P1a/P1b
+[#567](https://github.com/mgifford/open-scans/pull/567); the opt-in P1a–P1c
 passive collector is documented in [USER-PREFERENCE-PASSIVE.md](USER-PREFERENCE-PASSIVE.md).
 Neither change adds a report field.
 
@@ -13,6 +13,7 @@ Neither change adds a report field.
 - [Validator/normalizer](../scanner/user-preference-evidence.mjs) and [evidence schema](../scanner/schemas/user-preference-evidence.schema.json)
 - [Synthetic example](examples/user-preference-evidence/sample.json) and [measurement baseline](examples/user-preference-evidence/baseline.json)
 - [P1a/P1b passive collector and its standalone artifact](USER-PREFERENCE-PASSIVE.md)
+- [P1c dependency-free recognizer and bounded JSONL batch](USER-PREFERENCE-RECOGNITION.md)
 - [Tests](../tests/unit/user-preference-evidence.test.mjs)
 
 ## Scope and standards boundary
@@ -180,7 +181,7 @@ Full source evidence belongs in an opt-in sidecar with retention limits.
 
 ## Compatibility and migration plan
 
-**P1a/P1b — passive collection (implemented opt-in).** Keep existing fields and
+**P1a–P1c — passive collection and shared recognition (implemented opt-in).** Keep existing fields and
 meaning. The bounded main-document CSSOM slice writes a standalone
 `user-preference-evidence.json` collection only when explicitly requested.
 Missing scopes are explicit `not-run`/`partial`; observed needs an observation;

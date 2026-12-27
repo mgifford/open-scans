@@ -10,10 +10,24 @@
  * @module user-preference-passive
  */
 import { mkdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 
 import { redactSecrets } from "./redact-secrets.mjs";
 import { withTimeout } from "./with-timeout.mjs";
+import {
+  PASSIVE_MEDIA_PATTERN_SOURCE,
+  PASSIVE_VALUE_TOKEN_PATTERN_SOURCE,
+  passivePreferencesInQuery,
+  passiveSignalsForDeclaration
+} from "./user-preference-recognition.mjs";
+export {
+  PASSIVE_MEDIA_PATTERN_SOURCE,
+  PASSIVE_VALUE_TOKEN_PATTERN_SOURCE,
+  passivePreferencesInQuery,
+  passiveSignalsForDeclaration,
+  passiveSignalForDeclaration
+} from "./user-preference-recognition.mjs";
 import {
   USER_PREFERENCE_REGISTRY,
   USER_PREFERENCE_REGISTRY_DIGEST,
@@ -27,12 +41,33 @@ import {
 
 export const USER_PREFERENCE_PASSIVE_COLLECTOR = Object.freeze({
   id: "open-scans-user-preference-passive/1",
-  version: "1.1.0"
+  version: "1.2.0"
 });
 export const USER_PREFERENCE_EVIDENCE_COLLECTION_SCHEMA_VERSION =
   "user-preference-evidence-collection/1";
 export const USER_PREFERENCE_PASSIVE_FILE = "user-preference-evidence.json";
 export const USER_PREFERENCE_PAGE_EVIDENCE = Symbol.for("open-scans.userPreferenceEvidence.page");
+export const USER_PREFERENCE_PAGE_KEY_VERSION = "open-scans-page/1";
+
+/**
+ * Stable, opaque page identity derived from the unredacted page URL, including
+ * addressing query parameters but not the fragment. The evidence URL remains
+ * separately redacted. This is a page/evidence correlation key, not a finding
+ * fingerprint or a security boundary.
+ */
+export function createUserPreferencePageKey(value) {
+  try {
+    const url = new URL(value);
+    if (!["http:", "https:"].includes(url.protocol)) return null;
+    url.username = "";
+    url.password = "";
+    url.hash = "";
+    const digest = createHash("sha256").update(url.href).digest("hex");
+    return `${USER_PREFERENCE_PAGE_KEY_VERSION}:${digest}`;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * The passive surface. This is not the full registry: it covers the P1b media
@@ -94,54 +129,6 @@ export const USER_PREFERENCE_PASSIVE_LIMITS = Object.freeze({
   evaluateTimeoutMs: 5000
 });
 
-const MEDIA_TARGETS = Object.freeze([
-  { feature: "prefers-color-scheme", preferenceId: "colorScheme" },
-  { feature: "forced-colors", preferenceId: "forcedColors" },
-  { feature: "prefers-contrast", preferenceId: "contrast" },
-  { feature: "prefers-reduced-motion", preferenceId: "reducedMotion" },
-  { feature: "prefers-reduced-transparency", preferenceId: "reducedTransparency" },
-  { feature: "prefers-reduced-data", preferenceId: "reducedData" },
-  { feature: "monochrome", preferenceId: "monochrome" }
-]);
-
-// This source is passed into evaluate as a string; the pure Node helper below
-// and the browser collector use the same boundary-aware expression.
-export const PASSIVE_MEDIA_PATTERN_SOURCE =
-  "(?<![a-z0-9_-])(?:prefers-color-scheme|forced-colors|prefers-contrast|prefers-reduced-motion|prefers-reduced-transparency|prefers-reduced-data|monochrome)(?![a-z0-9_-])";
-
-const SYSTEM_COLOR_NAMES = Object.freeze([
-  "AccentColor",
-  "AccentColorText",
-  "ActiveText",
-  "ButtonBorder",
-  "ButtonFace",
-  "ButtonText",
-  "Canvas",
-  "CanvasText",
-  "Field",
-  "FieldText",
-  "GrayText",
-  "Highlight",
-  "HighlightText",
-  "LinkText",
-  "Mark",
-  "MarkText",
-  "SelectedItem",
-  "SelectedItemText",
-  "VisitedText"
-]);
-
-// Passed to evaluate for cheap candidate filtering; the pure classifier below
-// re-checks property context and removes string/url lookalikes.
-export const PASSIVE_VALUE_TOKEN_PATTERN_SOURCE =
-  `(?:(?<![a-z0-9_-])light-dark\\s*\\(|(?<![a-z0-9_-])(?:${SYSTEM_COLOR_NAMES.join("|")})(?![a-z0-9_-]))`;
-
-const LIGHT_DARK_PATTERN = /(?<![a-z0-9_-])light-dark\s*\(/i;
-const SYSTEM_COLOR_PATTERN = new RegExp(
-  `(?<![a-z0-9_-])(?:${SYSTEM_COLOR_NAMES.join("|")})(?![a-z0-9_-])`,
-  "i"
-);
-
 const ROOT_LIMITATIONS = Object.freeze([
   "Only the top-level document's accessible CSSOM, inline style attributes and media attributes were inspected. Shadow roots, frames, scripts, HTTP headers, source bodies, page interactions and real platform settings were not inspected.",
   "A declaration or media query is an implementation or risk signal. It does not establish that the declaration applies, that a user preference is respected, or that the page meets EN 301 549 clause 9.7.",
@@ -185,119 +172,27 @@ function unique(values) {
   return [...new Set(values)];
 }
 
-/**
- * Return the P1a preference ids named by a CSS media query string.
- * It is a lexical feature-name check, not a media-query validity or support
- * check. Unknown features, comments and lookalike identifiers are ignored.
- *
- * @param {unknown} query
- * @returns {string[]}
- */
-export function passivePreferencesInQuery(query) {
-  const text = String(query ?? "");
-  const pattern = new RegExp(PASSIVE_MEDIA_PATTERN_SOURCE, "gi");
-  const found = new Map(MEDIA_TARGETS.map((entry) => [entry.feature, entry.preferenceId]));
-  return unique(
-    [...text.matchAll(pattern)]
-      .map((match) => found.get(match[0].toLowerCase()))
-      .filter(Boolean)
-  );
-}
-
-function propertyMayCarryColorValue(property) {
-  const prop = String(property ?? "").trim().toLowerCase();
-  return (
-    prop.startsWith("--") ||
-    prop === "fill" ||
-    prop === "stroke" ||
-    prop.includes("color") ||
-    prop === "background" ||
-    prop.startsWith("background-") ||
-    prop.startsWith("border") ||
-    prop.startsWith("outline") ||
-    prop.startsWith("box-shadow") ||
-    prop.startsWith("text-shadow") ||
-    prop.startsWith("column-rule") ||
-    prop.startsWith("text-decoration") ||
-    prop.startsWith("text-emphasis") ||
-    prop.startsWith("filter")
-  );
-}
-
-function stripCssStringAndUrlLookalikes(value) {
-  return String(value ?? "")
-    .replace(/url\([^)]*\)/gi, " ")
-    .replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, " ");
-}
-
-/**
- * Classify all P1b signals carried by one CSS declaration. A declaration can
- * produce more than one signal (for example light-dark(Canvas, CanvasText)).
- * Outline removal is a weak review signal, not a focus failure. A forced-colour
- * opt-out is only a candidate for manual essentiality review.
- *
- * @param {string} property
- * @param {string} value
- * @returns {{ preferenceId: string, signalKind: string, confidence: string }[]}
- */
-export function passiveSignalsForDeclaration(property, value) {
-  const prop = String(property ?? "").trim().toLowerCase();
-  const val = String(value ?? "").trim().toLowerCase();
-  const signals = [];
-  const seen = new Set();
-  const add = (preferenceId, signalKind, confidence) => {
-    const key = `${preferenceId}\u0000${signalKind}\u0000${confidence}`;
-    if (seen.has(key)) return;
-    seen.add(key);
-    signals.push({ preferenceId, signalKind, confidence });
-  };
-
-  if (prop === "color-scheme" && /\b(?:light|dark)\b/.test(val)) {
-    add("colorScheme", "implementation", "observed");
-  }
-  if (prop === "forced-color-adjust" && val === "none") {
-    add("forcedColors", "override-candidate", "candidate");
-  }
-  if (prop === "outline-style" && val === "none") {
-    add("focus", "weak-signal", "candidate");
-  }
-  if (prop === "outline-width" && /^0(?:\.0+)?(?:[a-z%]+)?$/.test(val)) {
-    add("focus", "weak-signal", "candidate");
-  }
-  if (prop === "outline") {
-    const tokens = val.split(/\s+/);
-    if (tokens.includes("none") || tokens.some((token) => /^0(?:\.0+)?(?:[a-z%]+)?$/.test(token))) {
-      add("focus", "weak-signal", "candidate");
-    }
-  }
-
-  if (propertyMayCarryColorValue(prop)) {
-    const tokenValue = stripCssStringAndUrlLookalikes(val);
-    if (LIGHT_DARK_PATTERN.test(tokenValue)) {
-      add("colorScheme", "implementation", "observed");
-    }
-    if (SYSTEM_COLOR_PATTERN.test(tokenValue)) {
-      add("forcedColors", "implementation", "observed");
-    }
-  }
-
-  return signals;
-}
-
-/**
- * Single-signal convenience wrapper kept for callers that need one primary
- * classification. Use passiveSignalsForDeclaration to retain every signal.
- */
-export function passiveSignalForDeclaration(property, value) {
-  return passiveSignalsForDeclaration(property, value)[0] ?? null;
-}
-
 function sourceForObservation({ url, selector = null, condition = null }, pageUrl) {
+  const sourceUrl = url || pageUrl || null;
+  let origin = null;
+  let pageOrigin = null;
+  try {
+    if (sourceUrl) origin = new URL(sourceUrl).origin;
+  } catch {
+    origin = null;
+  }
+  try {
+    if (pageUrl) pageOrigin = new URL(pageUrl).origin;
+  } catch {
+    pageOrigin = null;
+  }
   return {
-    url: url || pageUrl || null,
+    url: sourceUrl,
     framePath: [],
     selector: selector === null || selector === undefined ? null : safeString(selector),
-    condition: condition === null || condition === undefined ? null : safeString(condition)
+    condition: condition === null || condition === undefined ? null : safeString(condition),
+    origin,
+    sameOrigin: origin !== null && pageOrigin !== null ? origin === pageOrigin : null
   };
 }
 
@@ -388,6 +283,7 @@ function inspectionFor(preference, observations, issues, reasonOverride = null) 
 }
 
 function contextFor(options) {
+  const pageKey = options.pageKey || createUserPreferencePageKey(options.pageUrl);
   return {
     url: options.pageUrl,
     browser: options.browser || "unknown",
@@ -395,7 +291,8 @@ function contextFor(options) {
     viewport: options.viewport || { width: 1280, height: 800 },
     requestedPreferenceProfile: options.requestedPreferenceProfile ?? null,
     verifiedPreferenceProfile: null,
-    provenance: options.provenance || "existing-navigation-passive-inspection"
+    provenance: options.provenance || "existing-navigation-passive-inspection",
+    ...(pageKey ? { pageKey } : {})
   };
 }
 
@@ -891,8 +788,10 @@ export function partitionUserPreferenceEvidenceResults(results = []) {
     if (evidence) {
       pages.push(evidence);
     } else {
+      const pageUrl = result?.finalUrl || result?.submittedUrl || null;
       notCollected.push({
-        url: sanitizeUserPreferenceEvidenceUrl(result?.finalUrl || result?.submittedUrl),
+        url: sanitizeUserPreferenceEvidenceUrl(pageUrl),
+        pageKey: createUserPreferencePageKey(pageUrl),
         reason: notCollectedReason(result)
       });
     }
@@ -963,6 +862,7 @@ export function buildUserPreferenceEvidenceCollection({
     pages: normalizedPages,
     notCollected: notCollected.map((entry) => ({
       url: entry?.url ? sanitizeUserPreferenceEvidenceUrl(entry.url) : null,
+      ...(entry?.pageKey ? { pageKey: entry.pageKey } : {}),
       reason: safeString(entry?.reason || "No passive evidence was captured in this run.", 300)
     })),
     summary: {

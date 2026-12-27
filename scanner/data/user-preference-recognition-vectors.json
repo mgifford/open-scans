@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "user-preference-recognition-vectors/1",
+  "recognitionVersion": "open-scans-user-preference-recognition/1",
+  "purpose": "Author-written golden vectors for the dependency-free recognizer. These are test expectations, not scan results or conformance findings.",
+  "vectors": [
+    {
+      "id": "media-feature-boundaries-and-values",
+      "purpose": "Feature names are case/spacing safe; hyphen, suffix and prefix lookalikes are rejected; all current supported features are covered.",
+      "input": {
+        "media": [
+          "( PREFERS-COLOR-SCHEME : DARK )",
+          "not-prefers-color-scheme",
+          "--prefers-reduced-motion",
+          "prefers-contrastx",
+          "(prefers-reduced-data: reduce)",
+          "(monochrome: 1)",
+          "(forced-colors: active)",
+          "(prefers-reduced-transparency: reduce)",
+          "(prefers-contrast: more)",
+          "(prefers-reduced-motion: no-preference)"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "matches": [
+          { "input": "media", "index": 0, "preferenceId": "colorScheme", "signalKind": "implementation", "confidence": "observed" },
+          { "input": "media", "index": 4, "preferenceId": "reducedData", "signalKind": "implementation", "confidence": "observed" },
+          { "input": "media", "index": 5, "preferenceId": "monochrome", "signalKind": "implementation", "confidence": "observed" },
+          { "input": "media", "index": 6, "preferenceId": "forcedColors", "signalKind": "implementation", "confidence": "observed" },
+          { "input": "media", "index": 7, "preferenceId": "reducedTransparency", "signalKind": "implementation", "confidence": "observed" },
+          { "input": "media", "index": 8, "preferenceId": "contrast", "signalKind": "implementation", "confidence": "observed" },
+          { "input": "media", "index": 9, "preferenceId": "reducedMotion", "signalKind": "implementation", "confidence": "observed" }
+        ]
+      }
+    },
+    {
+      "id": "media-multiple-preferences-one-query",
+      "purpose": "One combined media query retains every named preference in a deterministic order.",
+      "input": {
+        "media": ["(prefers-color-scheme: dark) and (prefers-contrast: more)"]
+      },
+      "expected": {
+        "ok": true,
+        "matches": [
+          { "input": "media", "index": 0, "preferenceId": "colorScheme", "signalKind": "implementation", "confidence": "observed" },
+          { "input": "media", "index": 0, "preferenceId": "contrast", "signalKind": "implementation", "confidence": "observed" }
+        ]
+      }
+    },
+    {
+      "id": "override-only-is-not-positive-implementation",
+      "purpose": "The real-world override-only case has no implementation match; it is not counted as a positive preference signal.",
+      "input": {
+        "declarations": [
+          { "property": "forced-color-adjust", "value": "none" }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "matches": [
+          { "input": "declaration", "index": 0, "preferenceId": "forcedColors", "signalKind": "override-candidate", "confidence": "candidate" }
+        ]
+      }
+    },
+    {
+      "id": "declaration-colour-scheme-and-system-colour",
+      "purpose": "Positive declarations are classified separately, and one declaration can carry two signal kinds for different preferences.",
+      "input": {
+        "declarations": [
+          { "property": "color-scheme", "value": "light dark" },
+          { "property": "color", "value": "light-dark(#111, #eee)" },
+          { "property": "background", "value": "light-dark(Canvas, CanvasText)" },
+          { "property": "border-color", "value": "CanvasText" }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "matches": [
+          { "input": "declaration", "index": 0, "preferenceId": "colorScheme", "signalKind": "implementation", "confidence": "observed" },
+          { "input": "declaration", "index": 1, "preferenceId": "colorScheme", "signalKind": "implementation", "confidence": "observed" },
+          { "input": "declaration", "index": 2, "preferenceId": "colorScheme", "signalKind": "implementation", "confidence": "observed" },
+          { "input": "declaration", "index": 2, "preferenceId": "forcedColors", "signalKind": "implementation", "confidence": "observed" },
+          { "input": "declaration", "index": 3, "preferenceId": "forcedColors", "signalKind": "implementation", "confidence": "observed" }
+        ]
+      }
+    },
+    {
+      "id": "declaration-text-and-url-lookalikes",
+      "purpose": "Quoted strings, URL payloads, CSS variables and non-colour properties do not become token evidence.",
+      "input": {
+        "declarations": [
+          { "property": "content", "value": "\"light-dark(Canvas, CanvasText)\"" },
+          { "property": "background-image", "value": "url(\"data:image/svg+xml,<svg fill=\\\"Canvas\\\"></svg>\")" },
+          { "property": "color", "value": "var(--Canvas)" },
+          { "property": "animation-name", "value": "Canvas" },
+          { "property": "--preference-prose", "value": "\"light-dark()\"" }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "matches": []
+      }
+    },
+    {
+      "id": "declaration-outline-removal-is-weak",
+      "purpose": "Outline suppression is retained as a weak review signal, never as a focus failure or a preference verdict.",
+      "input": {
+        "declarations": [
+          { "property": "outline-style", "value": "none" },
+          { "property": "outline", "value": "0" },
+          { "property": "outline", "value": "2px solid currentColor" }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "matches": [
+          { "input": "declaration", "index": 0, "preferenceId": "focus", "signalKind": "weak-signal", "confidence": "candidate" },
+          { "input": "declaration", "index": 1, "preferenceId": "focus", "signalKind": "weak-signal", "confidence": "candidate" }
+        ]
+      }
+    }
+  ]
+}
