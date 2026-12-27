@@ -39,6 +39,7 @@ export function resolveScanArgs(argv = process.argv.slice(2), env = process.env)
   let fullEvidenceFlag = false;
   let earlExportFlag = false;
   let technologyEvidenceFlag = false;
+  let userPreferenceEvidenceFlag = false;
   let screenReaderTranscriptFlag = false;
   let resumeFlag = false;
   let auditManifestPath = null;
@@ -54,6 +55,8 @@ export function resolveScanArgs(argv = process.argv.slice(2), env = process.env)
       earlExportFlag = true;
     } else if (value === "--technology-evidence") {
       technologyEvidenceFlag = true;
+    } else if (value === "--user-preference-evidence") {
+      userPreferenceEvidenceFlag = true;
     } else if (value === "--screen-reader-transcript") {
       screenReaderTranscriptFlag = true;
     } else if (value === "--resume") {
@@ -85,6 +88,8 @@ export function resolveScanArgs(argv = process.argv.slice(2), env = process.env)
   const earlExportEnv = TRUTHY.has(earlExportEnvValue);
   const technologyEvidenceEnvValue = String(env?.OPEN_SCANS_TECHNOLOGY_EVIDENCE ?? "").trim().toLowerCase();
   const technologyEvidenceEnv = TRUTHY.has(technologyEvidenceEnvValue);
+  const userPreferenceEvidenceEnvValue = String(env?.OPEN_SCANS_USER_PREFERENCE_EVIDENCE ?? "").trim().toLowerCase();
+  const userPreferenceEvidenceEnv = TRUTHY.has(userPreferenceEvidenceEnvValue);
   const screenReaderTranscriptEnvValue = String(env?.OPEN_SCANS_SCREEN_READER_TRANSCRIPT ?? "").trim().toLowerCase();
 
   return {
@@ -98,6 +103,8 @@ export function resolveScanArgs(argv = process.argv.slice(2), env = process.env)
     earlExportSource: earlExportFlag ? "flag" : earlExportEnv ? "env" : null,
     technologyEvidence: technologyEvidenceFlag || technologyEvidenceEnv,
     technologyEvidenceSource: technologyEvidenceFlag ? "flag" : technologyEvidenceEnv ? "env" : null,
+    userPreferenceEvidence: userPreferenceEvidenceFlag || userPreferenceEvidenceEnv,
+    userPreferenceEvidenceSource: userPreferenceEvidenceFlag ? "flag" : userPreferenceEvidenceEnv ? "env" : null,
     screenReaderTranscript: screenReaderTranscriptFlag || TRUTHY.has(screenReaderTranscriptEnvValue),
     resume: resumeFlag,
     auditManifestPath,

@@ -56,6 +56,13 @@ import {
   writeTechnologyObservationArtifact
 } from "./technology-observation.mjs";
 import {
+  USER_PREFERENCE_PAGE_EVIDENCE,
+  buildUserPreferenceEvidenceCollection,
+  collectUserPreferenceEvidenceFromPage,
+  partitionUserPreferenceEvidenceResults,
+  writeUserPreferenceEvidenceCollection
+} from "./user-preference-passive.mjs";
+import {
   appendResult,
   checkpointPath,
   loadReusableResults,
@@ -1142,7 +1149,15 @@ async function acquireBrowser(pw, scanContext, sharedBrowser) {
   return { browser, ownsBrowser: true };
 }
 
-export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = buildScanContext(), htmlSnapshot = null, sharedBrowser = null, captureEarl = false) {
+export async function runAxeAudit(
+  url,
+  pageLoadDelayMs = 2000,
+  scanContext = buildScanContext(),
+  htmlSnapshot = null,
+  sharedBrowser = null,
+  captureEarl = false,
+  captureUserPreferences = false
+) {
   const base = createScannerBaseError(null);
   const timings = {
     navigationMs: 0,
@@ -1220,6 +1235,36 @@ export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = bui
       timings.navigationMs = Date.now() - navigationStarted;
       timings.settleDelayMs = pageLoadDelayMs;
       timings.loadedFromSnapshot = loadedFromSnapshot;
+
+      let userPreferenceEvidence = null;
+      if (captureUserPreferences) {
+        try {
+          let browserVersion = "unknown";
+          try {
+            browserVersion = browser.version() || "unknown";
+          } catch {
+            browserVersion = "unknown";
+          }
+          userPreferenceEvidence = await collectUserPreferenceEvidenceFromPage(page, {
+            pageUrl: page.url() || url,
+            browser: scanContext.browser,
+            browserVersion,
+            viewport: scanContext.viewport,
+            // This is the colour-scheme state of the initial page context,
+            // before the legacy dark-mode emulation below changes the page.
+            requestedPreferenceProfile:
+              scanContext.colorScheme === "dark" ? "color-scheme:dark" : "color-scheme:light",
+            generatedAt: new Date().toISOString(),
+            provenance: "existing-navigation-passive-inspection"
+          });
+        } catch (error) {
+          // Optional evidence must never turn a valid accessibility audit into
+          // a failed page. The collection will list this page as not collected.
+          console.error(
+            `[user-preferences] passive capture failed for ${url}: ${error instanceof Error ? error.message : String(error)}`
+          );
+        }
+      }
 
       const mediaQuerySupport = await detectMediaQuerySupport(page);
       const darkSupported = mediaQuerySupport.darkMode;
@@ -1372,6 +1417,7 @@ export async function runAxeAudit(url, pageLoadDelayMs = 2000, scanContext = bui
         timings
       };
       if (captureEarl) axeResult[EARL_EXPLICIT_OUTCOMES] = allResults.explicitOutcomes;
+      if (captureUserPreferences) axeResult[USER_PREFERENCE_PAGE_EVIDENCE] = userPreferenceEvidence;
       return axeResult;
     } catch (error) {
       if (ownsBrowser) {
@@ -2018,6 +2064,7 @@ async function scanOneUrl(
   const preserved = options.preservedResult ?? null;
   const allEngineKeys = options.allEngineKeys ?? requestedEngineKeys(engines);
   const captureEarl = options.captureEarl === true;
+  const captureUserPreferences = options.captureUserPreferenceEvidence === true;
   let shouldRunReflow = !preserved || retryKeys.has("reflowRisk");
   let shouldRunSemantica11y = !preserved || retryKeys.has("semantica11y");
 
@@ -2141,7 +2188,7 @@ async function scanOneUrl(
       const axe = browserSkipReason
         ? createScannerBaseError(browserSkipReason)
         : scannersToRun.runAxe
-          ? await runEngine(() => runAxeAudit(finalUrl, pageLoadDelayMs, scanContext, null, sharedPlaywrightBrowser, captureEarl))
+          ? await runEngine(() => runAxeAudit(finalUrl, pageLoadDelayMs, scanContext, null, sharedPlaywrightBrowser, captureEarl, captureUserPreferences))
           : createScannerBaseError("Skipped (not requested)");
       const alfa = scannersToRun.runAlfa
         ? await runEngine(() => runAlfaAudit(finalUrl, captureEarl, abandon.signal))
@@ -4172,6 +4219,7 @@ async function main() {
   let fullEvidence = scanArgs.fullEvidence === true;
   let earlRequested = scanArgs.earlExport === true;
   let technologyEvidenceRequested = scanArgs.technologyEvidence === true;
+  const userPreferenceEvidenceRequested = scanArgs.userPreferenceEvidence === true;
   if (fullEvidence) {
     console.error(`[report] full evidence profile (${scanArgs.fullEvidenceSource ?? "requested"}); compact is the default`);
   }
@@ -4181,8 +4229,11 @@ async function main() {
   if (technologyEvidenceRequested) {
     console.error(`[technology] optional technology observation evidence requested (${scanArgs.technologyEvidenceSource ?? "requested"})`);
   }
+  if (userPreferenceEvidenceRequested) {
+    console.error(`[user-preferences] optional passive user-preference evidence requested (${scanArgs.userPreferenceEvidenceSource ?? "requested"})`);
+  }
   if (!issueEventPath) {
-    console.error("Usage: node scanner/run-scan.mjs <issue-event-json-file> [output-dir] [--assisted] [--full-evidence] [--earl-export] [--technology-evidence] [--screen-reader-transcript] [--resume] [--audit-manifest=<path>]");
+    console.error("Usage: node scanner/run-scan.mjs <issue-event-json-file> [output-dir] [--assisted] [--full-evidence] [--earl-export] [--technology-evidence] [--user-preference-evidence] [--screen-reader-transcript] [--resume] [--audit-manifest=<path>]");
     process.exit(1);
   }
 
@@ -4414,6 +4465,7 @@ async function main() {
         scopeForRedirects,
         {
           captureEarl: earlRequested,
+          captureUserPreferenceEvidence: userPreferenceEvidenceRequested,
           preservedResult: reusable,
           retryKeys: retryPlan.retry,
           allEngineKeys: retryPlan.keys,
@@ -4453,6 +4505,7 @@ async function main() {
       scopeForRedirects,
       {
         captureEarl: earlRequested,
+        captureUserPreferenceEvidence: userPreferenceEvidenceRequested,
         auditId: auditId ?? "audit",
         attemptId: process.env.OPEN_SCANS_ATTEMPT_ID || "attempt",
         browserProfileId: scanContext.browser,
@@ -4478,6 +4531,7 @@ async function main() {
         scopeForRedirects,
         {
           captureEarl: earlRequested,
+          captureUserPreferenceEvidence: userPreferenceEvidenceRequested,
           preservedResult: result.error ? null : result,
           retryKeys,
           allEngineKeys: engineRetry.keys,
@@ -5227,6 +5281,38 @@ async function main() {
       markdownContent +=
         `\n\n**Technology evidence failed:** ${message.slice(0, 200)}. ` +
         `The ordinary report and findings are unchanged; this is not a clean result.\n`;
+    }
+  }
+
+  // Optional P1a passive user-preference evidence. Its page objects travel on
+  // a hidden result symbol so they never enter report.json, the report
+  // profile, checkpoints or the public HTML. The file is written only here,
+  // after all scans and only when the explicit flag/environment opt-in is set.
+  if (userPreferenceEvidenceRequested) {
+    try {
+      const partitioned = partitionUserPreferenceEvidenceResults(results);
+      const collection = buildUserPreferenceEvidenceCollection({
+        ...partitioned,
+        generatedAt: scannedAt,
+        scan: {
+          issueNumber: request.issueNumber,
+          issueUrl: request.issueUrl,
+          scanTitle: request.scanTitle || request.issueTitle,
+          scannedAt,
+          browser: scanContext.browser,
+          viewport: scanContext.viewport,
+          colorScheme: scanContext.colorScheme
+        }
+      });
+      const written = writeUserPreferenceEvidenceCollection(outputDir, collection);
+      console.error(
+        `[user-preferences] wrote passive evidence for ${collection.summary.pagesWithEvidence}/${collection.summary.pagesRequested} page(s), ` +
+        `${collection.summary.observations} observation(s); ${collection.summary.pagesNotCollected} not collected → ${written.path}`
+      );
+    } catch (error) {
+      console.error(
+        `[user-preferences] optional passive evidence failed: ${error instanceof Error ? error.message : String(error)}`
+      );
     }
   }
 

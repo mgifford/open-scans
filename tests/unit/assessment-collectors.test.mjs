@@ -594,6 +594,8 @@ test("resolveScanArgs keeps positional arguments and gates on flag or environmen
     earlExportSource: null,
     technologyEvidence: false,
     technologyEvidenceSource: null,
+    userPreferenceEvidence: false,
+    userPreferenceEvidenceSource: null,
     screenReaderTranscript: false,
     resume: false,
     auditManifestPath: null,
@@ -621,6 +623,11 @@ test("resolveScanArgs keeps positional arguments and gates on flag or environmen
   assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_TECHNOLOGY_EVIDENCE: "1" }).technologyEvidence, true);
   assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_TECHNOLOGY_EVIDENCE: "yes" }).technologyEvidenceSource, "env");
   assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_TECHNOLOGY_EVIDENCE: "0" }).technologyEvidence, false);
+  assert.equal(resolveScanArgs(["event.json", "out", "--user-preference-evidence"], {}).userPreferenceEvidence, true);
+  assert.equal(resolveScanArgs(["event.json", "out", "--user-preference-evidence"], {}).userPreferenceEvidenceSource, "flag");
+  assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_USER_PREFERENCE_EVIDENCE: "1" }).userPreferenceEvidence, true);
+  assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_USER_PREFERENCE_EVIDENCE: "yes" }).userPreferenceEvidenceSource, "env");
+  assert.equal(resolveScanArgs(["event.json", "out"], { OPEN_SCANS_USER_PREFERENCE_EVIDENCE: "0" }).userPreferenceEvidence, false);
 
   const resumable = resolveScanArgs(
     ["event.json", "out", "--resume", "--audit-manifest=.tmp/audit-state/manifest.json"],

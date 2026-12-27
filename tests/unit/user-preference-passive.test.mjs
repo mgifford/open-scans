@@ -1,0 +1,538 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+import { runAxeAudit } from "../../scanner/run-scan.mjs";
+import {
+  USER_PREFERENCE_PAGE_EVIDENCE,
+  USER_PREFERENCE_PASSIVE_FILE,
+  USER_PREFERENCE_PASSIVE_LIMITS,
+  passivePreferencesInQuery,
+  passiveSignalForDeclaration,
+  buildFailedUserPreferenceEvidenceArtifact,
+  buildUserPreferenceEvidenceArtifact,
+  buildUserPreferenceEvidenceCollection,
+  collectUserPreferenceEvidenceFromPage,
+  partitionUserPreferenceEvidenceResults,
+  validateUserPreferenceEvidenceCollection,
+  writeUserPreferenceEvidenceCollection
+} from "../../scanner/user-preference-passive.mjs";
+import {
+  USER_PREFERENCE_REGISTRY_DIGEST,
+  validateUserPreferenceEvidence
+} from "../../scanner/user-preference-evidence.mjs";
+
+const FIXTURE_HTML = readFileSync(
+  new URL("../../scanner/data/user-preference-passive-fixture.html", import.meta.url),
+  "utf8"
+);
+const PASSIVE_SAMPLE = JSON.parse(
+  readFileSync(new URL("../../docs/examples/user-preference-evidence/passive-sample.json", import.meta.url), "utf8")
+);
+const PASSIVE_MEASUREMENT = JSON.parse(
+  readFileSync(new URL("../../docs/examples/user-preference-evidence/passive-measurement.json", import.meta.url), "utf8")
+);
+
+function coverage(overrides = {}) {
+  return {
+    sheetsListed: 1,
+    sheetsRead: 1,
+    rulesVisited: 4,
+    declarationsExamined: 10,
+    styleAttributesSeen: 0,
+    cssomDeniedSheets: 0,
+    ruleReadErrors: 0,
+    limitsReached: [],
+    timeBudgetReached: false,
+    ...overrides
+  };
+}
+
+function baseRaw(overrides = {}) {
+  return {
+    pageUrl: "https://example.invalid/page",
+    mediaSignals: [],
+    declarations: [],
+    coverage: coverage(),
+    ...overrides
+  };
+}
+
+function build(raw, options = {}) {
+  return buildUserPreferenceEvidenceArtifact(raw, {
+    pageUrl: "https://example.invalid/page",
+    browser: "chromium",
+    browserVersion: "test-version",
+    viewport: { width: 1280, height: 800 },
+    requestedPreferenceProfile: "color-scheme:light",
+    generatedAt: "2026-12-27T00:00:00.000Z",
+    ...options
+  });
+}
+
+function byPreference(artifact, id) {
+  return artifact.inspections.find((entry) => entry.preferenceId === id);
+}
+
+async function startServer(handler) {
+  const server = createServer(handler);
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  return {
+    server,
+    url: `http://127.0.0.1:${server.address().port}/`,
+    close: () => new Promise((resolve) => server.close(resolve))
+  };
+}
+
+async function launchChromium(t) {
+  let chromium;
+  try {
+    ({ chromium } = await import("playwright"));
+  } catch (error) {
+    t.skip(`Skipping passive browser test: ${error.message}`);
+    return null;
+  }
+  try {
+    const browser = await chromium.launch({ headless: true });
+    return { browser, chromium };
+  } catch (error) {
+    t.skip(`Skipping passive browser test: ${error.message}`);
+    return null;
+  }
+}
+
+test("media feature recognition is boundary-aware and case-insensitive", () => {
+  assert.deepEqual(passivePreferencesInQuery("( PREFERS-COLOR-SCHEME : DARK )"), ["colorScheme"]);
+  assert.deepEqual(passivePreferencesInQuery("(prefers-contrast: no-preference)"), ["contrast"]);
+  assert.deepEqual(passivePreferencesInQuery("(prefers-reduced-motion: reduce)"), ["reducedMotion"]);
+  assert.deepEqual(passivePreferencesInQuery("(forced-colors: active)"), ["forcedColors"]);
+  assert.deepEqual(
+    passivePreferencesInQuery("(prefers-color-scheme: dark) and (prefers-contrast: more)"),
+    ["colorScheme", "contrast"]
+  );
+  assert.deepEqual(passivePreferencesInQuery("not-prefers-color-scheme"), []);
+  assert.deepEqual(passivePreferencesInQuery("--prefers-reduced-motion"), []);
+  assert.deepEqual(passivePreferencesInQuery("prefers-color-scheme-extra"), []);
+  assert.deepEqual(passivePreferencesInQuery("prefers-contrastx"), []);
+  assert.deepEqual(passivePreferencesInQuery(""), []);
+});
+
+test("declaration signals distinguish implementation, override candidate and a focus weak signal", () => {
+  assert.deepEqual(passiveSignalForDeclaration("color-scheme", "light dark"), {
+    preferenceId: "colorScheme",
+    signalKind: "implementation",
+    confidence: "observed"
+  });
+  assert.deepEqual(passiveSignalForDeclaration("forced-color-adjust", "none"), {
+    preferenceId: "forcedColors",
+    signalKind: "override-candidate",
+    confidence: "candidate"
+  });
+  assert.equal(passiveSignalForDeclaration("forced-color-adjust", "auto"), null);
+  assert.deepEqual(passiveSignalForDeclaration("outline-style", "none"), {
+    preferenceId: "focus",
+    signalKind: "weak-signal",
+    confidence: "candidate"
+  });
+  assert.deepEqual(passiveSignalForDeclaration("outline", "0"), {
+    preferenceId: "focus",
+    signalKind: "weak-signal",
+    confidence: "candidate"
+  });
+  assert.equal(passiveSignalForDeclaration("outline", "2px solid currentColor"), null);
+  assert.equal(passiveSignalForDeclaration("outline-width", "2px"), null);
+  assert.equal(passiveSignalForDeclaration("background", "dark"), null);
+});
+
+test("the raw builder produces explicit coverage, candidate semantics and stable deduped observations", () => {
+  const artifact = build(
+    baseRaw({
+      mediaSignals: [
+        {
+          text: "(PREFERS-COLOR-SCHEME: dark)",
+          url: "https://example.invalid/page",
+          selector: null,
+          mechanism: "css-media",
+          condition: "(PREFERS-COLOR-SCHEME: dark)"
+        },
+        {
+          text: "(PREFERS-COLOR-SCHEME: dark)",
+          url: "https://example.invalid/page",
+          selector: null,
+          mechanism: "css-media",
+          condition: "(PREFERS-COLOR-SCHEME: dark)"
+        },
+        {
+          text: "(prefers-contrast: no-preference)",
+          url: "https://example.invalid/style.css",
+          selector: null,
+          mechanism: "css-media",
+          condition: "(prefers-contrast: no-preference)"
+        },
+        {
+          text: "(prefers-contrast: no-preference)",
+          url: "https://example.invalid/page",
+          selector: "source",
+          mechanism: "html-attribute",
+          condition: "(prefers-contrast: no-preference)"
+        }
+      ],
+      declarations: [
+        {
+          property: "forced-color-adjust",
+          value: "none",
+          selector: ".swatch",
+          url: "https://example.invalid/style.css",
+          condition: "(forced-colors: active)"
+        },
+        {
+          property: "outline",
+          value: "none",
+          selector: "button:focus",
+          url: "https://example.invalid/style.css",
+          condition: null
+        },
+        {
+          property: "outline",
+          value: "2px solid currentColor",
+          selector: "button:focus-visible",
+          url: "https://example.invalid/style.css",
+          condition: null
+        },
+        {
+          property: "color-scheme",
+          value: "light dark",
+          selector: ":root",
+          url: "https://example.invalid/style.css",
+          condition: null
+        }
+      ]
+    })
+  );
+
+  assert.deepEqual(validateUserPreferenceEvidence(artifact), { ok: true, errors: [] });
+  assert.equal(artifact.registryDigest, USER_PREFERENCE_REGISTRY_DIGEST);
+  assert.equal(byPreference(artifact, "colorScheme").outcome, "observed");
+  assert.equal(byPreference(artifact, "contrast").outcome, "observed");
+  assert.equal(byPreference(artifact, "forcedColors").outcome, "observed");
+  assert.equal(byPreference(artifact, "focus").outcome, "observed");
+  assert.equal(byPreference(artifact, "reducedMotion").outcome, "not-observed");
+
+  const colorObs = artifact.observations.filter((entry) => entry.preferenceId === "colorScheme");
+  assert.equal(colorObs.filter((entry) => entry.mechanism === "css-media").length, 1, "exact duplicate signal deduped");
+  assert.equal(colorObs.filter((entry) => entry.mechanism === "css-declaration").length, 1);
+  assert.equal(artifact.observations.filter((entry) => entry.preferenceId === "contrast").length, 2, "two provenances retained");
+  const override = artifact.observations.find((entry) => entry.signalKind === "override-candidate");
+  assert.ok(override);
+  assert.equal(override.confidence, "candidate");
+  assert.equal(override.preferenceId, "forcedColors");
+  assert.equal(artifact.observations.some((entry) => "verdict" in entry || "outcome" in entry), false);
+});
+
+test("partial CSSOM and caps stay partial rather than becoming absence", () => {
+  const partial = build(baseRaw({ coverage: coverage({ cssomDeniedSheets: 1 }) }));
+  assert.equal(partial.inspections.every((entry) => entry.outcome === "partial"), true);
+  assert.equal(partial.inspections.every((entry) => /CSSOM/.test(entry.reason)), true);
+  assert.equal(partial.observations.length, 0);
+
+  const capped = build(
+    baseRaw({
+      mediaSignals: [
+        "(prefers-color-scheme: dark)",
+        "(prefers-color-scheme: no-preference)",
+        "(prefers-reduced-motion: reduce)"
+      ].map((text, index) => ({
+        text,
+        url: `https://example.invalid/${index}.css`,
+        selector: null,
+        mechanism: "css-media",
+        condition: text
+      }))
+    }),
+    { limits: { ...USER_PREFERENCE_PASSIVE_LIMITS, maxObservationsPerPreference: 1 } }
+  );
+  assert.equal(byPreference(capped, "colorScheme").outcome, "partial");
+  assert.equal(capped.observations.filter((entry) => entry.preferenceId === "colorScheme").length, 1);
+  assert.match(byPreference(capped, "reducedMotion").reason, /observation cap|Collection caps/);
+
+  const malformed = build({ pageUrl: "https://example.invalid/page" });
+  assert.equal(malformed.inspections.every((entry) => entry.outcome === "partial"), true);
+  assert.match(malformed.inspections[0].reason, /No valid passive capture coverage/);
+});
+
+test("failed capture is a validated error document with explicit coverage outcomes", () => {
+  const failed = buildFailedUserPreferenceEvidenceArtifact(new Error("evaluate failed"), {
+    pageUrl: "https://example.invalid/page",
+    browser: "chromium",
+    browserVersion: "test-version",
+    viewport: { width: 1280, height: 800 },
+    generatedAt: "2026-12-27T00:00:00.000Z"
+  });
+  assert.deepEqual(validateUserPreferenceEvidence(failed), { ok: true, errors: [] });
+  assert.equal(failed.inspections.every((entry) => entry.outcome === "error"), true);
+  assert.equal(failed.observations.length, 0);
+});
+
+test("collection wraps page documents, records missing pages honestly and writes atomically enough for tests", () => {
+  const pageEvidence = build(
+    baseRaw({
+      mediaSignals: [
+        {
+          text: "(prefers-color-scheme: dark)",
+          url: "https://example.invalid/page?token=fixture",
+          selector: null,
+          mechanism: "css-media",
+          condition: "(prefers-color-scheme: dark)"
+        }
+      ]
+    })
+  );
+  assert.equal(pageEvidence.observations[0].source.url, "https://example.invalid/page");
+  assert.deepEqual(pageEvidence.redaction, { applied: true, removed: ["query"] });
+
+  const collection = buildUserPreferenceEvidenceCollection({
+    pages: [pageEvidence],
+    notCollected: [
+      { url: "https://example.invalid/cached?token=fixture", reason: "Page was reused from a checkpoint." }
+    ],
+    generatedAt: "2026-12-27T00:00:00.000Z",
+    scan: {
+      issueNumber: 1,
+      issueUrl: "https://github.com/example/repo/issues/1",
+      scanTitle: "Fixture scan",
+      scannedAt: "2026-12-27T00:00:00.000Z",
+      browser: "chromium",
+      viewport: { width: 1280, height: 800 },
+      colorScheme: "both",
+      extra: "must not leak"
+    }
+  });
+  assert.deepEqual(validateUserPreferenceEvidenceCollection(collection), { ok: true, errors: [] });
+  assert.equal(collection.summary.pagesRequested, 2);
+  assert.equal(collection.summary.pagesWithEvidence, 1);
+  assert.equal(collection.summary.pagesNotCollected, 1);
+  assert.equal(collection.summary.inspections, pageEvidence.inspections.length);
+  assert.equal(collection.summary.observations, pageEvidence.observations.length);
+  assert.equal(collection.notCollected[0].url, "https://example.invalid/cached");
+  assert.equal("extra" in collection.scan, false);
+
+  const directory = mkdtempSync(join(tmpdir(), "open-scans-user-preferences-"));
+  try {
+    const written = writeUserPreferenceEvidenceCollection(directory, collection);
+    assert.equal(written.path, join(directory, USER_PREFERENCE_PASSIVE_FILE));
+    assert.ok(written.bytes > 0);
+    assert.deepEqual(JSON.parse(readFileSync(written.path, "utf8")), collection);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+
+  const invalid = structuredClone(collection);
+  invalid.pages[0].inspections = [];
+  assert.equal(validateUserPreferenceEvidenceCollection(invalid).ok, false);
+});
+
+test("results without the hidden page channel are explicitly not collected", () => {
+  const pageEvidence = build(baseRaw());
+  const partition = partitionUserPreferenceEvidenceResults([
+    { finalUrl: "https://example.invalid/page", axe: { [USER_PREFERENCE_PAGE_EVIDENCE]: pageEvidence } },
+    {
+      finalUrl: "https://example.invalid/skipped",
+      error: "Initial fetch failed at https://example.invalid/page?token=fixture"
+    },
+    {
+      finalUrl: "https://example.invalid/cached?token=fixture",
+      axe: { error: "Skipped (not requested)" }
+    }
+  ]);
+  assert.equal(partition.pages.length, 1);
+  assert.equal(partition.pages[0], pageEvidence);
+  assert.equal(partition.notCollected.length, 2);
+  assert.match(partition.notCollected[0].reason, /Initial fetch failed/);
+  assert.doesNotMatch(partition.notCollected[0].reason, /token=fixture/);
+  assert.match(partition.notCollected[0].reason, /\[url\]/);
+  assert.equal(partition.notCollected[1].url, "https://example.invalid/cached");
+  assert.match(partition.notCollected[1].reason, /Skipped/);
+});
+
+test("Playwright passive capture uses the existing page and fetches nothing", async (t) => {
+  const launched = await launchChromium(t);
+  if (!launched) return;
+  const { browser } = launched;
+  let requests = 0;
+  const site = await startServer((request, response) => {
+    requests += 1;
+    response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    response.end(FIXTURE_HTML);
+  });
+  let context;
+  try {
+    context = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: "light" });
+    const page = await context.newPage();
+    await page.goto(site.url, { waitUntil: "load" });
+    const requestsBefore = requests;
+    const artifact = await collectUserPreferenceEvidenceFromPage(page, {
+      pageUrl: site.url,
+      browser: "chromium",
+      browserVersion: browser.version(),
+      viewport: { width: 1280, height: 800 },
+      requestedPreferenceProfile: "color-scheme:light",
+      generatedAt: "2026-12-27T00:00:00.000Z"
+    });
+    assert.equal(requests, requestsBefore, "passive capture adds no HTTP request");
+    assert.deepEqual(validateUserPreferenceEvidence(artifact), { ok: true, errors: [] });
+    assert.equal(byPreference(artifact, "colorScheme").outcome, "observed");
+    assert.equal(byPreference(artifact, "forcedColors").outcome, "observed");
+    assert.equal(byPreference(artifact, "reducedMotion").outcome, "not-observed");
+    assert.ok(artifact.observations.some((entry) => entry.signalKind === "override-candidate"));
+    assert.ok(artifact.observations.some((entry) => entry.signalKind === "weak-signal"));
+  } finally {
+    if (context) await context.close();
+    await browser.close();
+    await site.close();
+  }
+});
+
+test("an inaccessible cross-origin stylesheet makes CSSOM coverage partial in a real browser", async (t) => {
+  const launched = await launchChromium(t);
+  if (!launched) return;
+  const { browser } = launched;
+  const stylesheet = await startServer((request, response) => {
+    response.writeHead(200, { "content-type": "text/css; charset=utf-8" });
+    response.end("@media (prefers-color-scheme: dark) { body { color: white; background: #111; } }");
+  });
+  const pageServer = await startServer((request, response) => {
+    response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    response.end(`<!doctype html><html lang="en"><head><title>cross-origin</title><link rel="stylesheet" href="${stylesheet.url}theme.css"></head><body><h1>Cross origin</h1></body></html>`);
+  });
+  let context;
+  try {
+    context = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: "light" });
+    const page = await context.newPage();
+    await page.goto(pageServer.url, { waitUntil: "load" });
+    const artifact = await collectUserPreferenceEvidenceFromPage(page, {
+      pageUrl: pageServer.url,
+      browser: "chromium",
+      browserVersion: browser.version(),
+      viewport: { width: 1280, height: 800 },
+      requestedPreferenceProfile: "color-scheme:light",
+      generatedAt: "2026-12-27T00:00:00.000Z"
+    });
+    assert.deepEqual(validateUserPreferenceEvidence(artifact), { ok: true, errors: [] });
+    assert.equal(artifact.inspections.every((entry) => entry.outcome === "partial"), true);
+    assert.ok(artifact.inspections.every((entry) => /CSSOM/.test(entry.reason)));
+    assert.equal(artifact.observations.length, 0);
+  } finally {
+    if (context) await context.close();
+    await browser.close();
+    await pageServer.close();
+    await stylesheet.close();
+  }
+});
+
+test("media attributes on stylesheet, style and source elements are collected with provenance", async (t) => {
+  const launched = await launchChromium(t);
+  if (!launched) return;
+  const { browser } = launched;
+  const pixel = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
+  const site = await startServer((request, response) => {
+    if (request.url === "/theme.css") {
+      response.writeHead(200, { "content-type": "text/css; charset=utf-8" });
+      response.end("body { color: #222; }");
+      return;
+    }
+    response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    response.end(`<!doctype html><html lang="en"><head><title>media attributes</title>
+      <link rel="stylesheet" href="/theme.css" media="(prefers-color-scheme: dark)">
+      <style media="(prefers-contrast: more)">body { background: white; }</style>
+      </head><body><h1>Media attributes</h1>
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="${pixel}">
+      <img alt="pixel" src="${pixel}"></picture></body></html>`);
+  });
+  let context;
+  try {
+    context = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: "light" });
+    const page = await context.newPage();
+    await page.goto(site.url, { waitUntil: "load" });
+    const artifact = await collectUserPreferenceEvidenceFromPage(page, {
+      pageUrl: site.url,
+      browser: "chromium",
+      browserVersion: browser.version(),
+      viewport: { width: 1280, height: 800 },
+      requestedPreferenceProfile: "color-scheme:light",
+      generatedAt: "2026-12-27T00:00:00.000Z"
+    });
+    assert.deepEqual(validateUserPreferenceEvidence(artifact), { ok: true, errors: [] });
+    const colorObservation = artifact.observations.find((entry) => entry.preferenceId === "colorScheme");
+    assert.equal(colorObservation.mechanism, "css-media");
+    assert.equal(colorObservation.value, "(prefers-color-scheme: dark)");
+    assert.equal(artifact.observations.find((entry) => entry.preferenceId === "contrast").mechanism, "css-media");
+    const motionObservation = artifact.observations.find((entry) => entry.preferenceId === "reducedMotion");
+    assert.equal(motionObservation.mechanism, "html-attribute");
+    assert.match(motionObservation.source.selector, /source/);
+  } finally {
+    if (context) await context.close();
+    await browser.close();
+    await site.close();
+  }
+});
+
+test("runAxeAudit exposes passive evidence only when asked and keeps legacy media fields stable", async (t) => {
+  const site = await startServer((request, response) => {
+    response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    response.end(FIXTURE_HTML);
+  });
+  try {
+    const scanContext = {
+      viewport: { width: 1280, height: 800 },
+      colorScheme: "light",
+      browser: "chromium"
+    };
+    const off = await runAxeAudit(site.url, 0, scanContext, null, null, false, false);
+    if (!off.executed) {
+      t.skip("Chromium is not available for the runAxeAudit integration test");
+      return;
+    }
+    assert.equal(off[USER_PREFERENCE_PAGE_EVIDENCE], undefined);
+
+    const on = await runAxeAudit(site.url, 0, scanContext, null, null, false, true);
+    assert.equal(on.executed, true);
+    const evidence = on[USER_PREFERENCE_PAGE_EVIDENCE];
+    assert.ok(evidence);
+    assert.equal(evidence.context.browser, "chromium");
+    assert.equal(evidence.context.requestedPreferenceProfile, "color-scheme:light");
+    assert.equal(evidence.context.verifiedPreferenceProfile, null);
+    assert.deepEqual(validateUserPreferenceEvidence(evidence), { ok: true, errors: [] });
+    assert.ok(evidence.observations.some((entry) => entry.signalKind === "implementation"));
+    assert.ok(evidence.observations.some((entry) => entry.signalKind === "override-candidate"));
+
+    assert.deepEqual(on.mediaQuerySupport, off.mediaQuerySupport);
+    assert.equal(on.darkModeScanned, off.darkModeScanned);
+    assert.equal(on.requestedColorScheme, off.requestedColorScheme);
+    assert.equal(JSON.stringify(on).includes("user-preference-evidence/1"), false, "symbol channel stays outside JSON");
+  } finally {
+    await site.close();
+  }
+});
+
+test("the committed passive example and measurement satisfy the same collection contract", () => {
+  assert.deepEqual(validateUserPreferenceEvidenceCollection(PASSIVE_SAMPLE), { ok: true, errors: [] });
+  assert.equal(PASSIVE_SAMPLE.schemaVersion, "user-preference-evidence-collection/1");
+  assert.equal(PASSIVE_SAMPLE.pages.length, 1);
+  assert.equal(PASSIVE_SAMPLE.pages[0].synthetic, true);
+  assert.equal(PASSIVE_SAMPLE.pages[0].context.url, "https://example.invalid/passive-fixture");
+  assert.equal(PASSIVE_SAMPLE.summary.observations, 7);
+  assert.equal(PASSIVE_SAMPLE.summary.inspectionsByOutcome.observed, 4);
+  assert.equal(PASSIVE_SAMPLE.summary.inspectionsByOutcome["not-observed"], 1);
+  assert.equal(PASSIVE_SAMPLE.pages[0].observations.some((entry) => entry.signalKind === "override-candidate"), true);
+
+  assert.equal(PASSIVE_MEASUREMENT.measurementVersion, "user-preference-passive-measurement/1");
+  assert.equal(PASSIVE_MEASUREMENT.networkRequestsDuringCapture, 0);
+  assert.equal(PASSIVE_MEASUREMENT.artifact.pages, 1);
+  assert.equal(PASSIVE_MEASUREMENT.artifact.inspections, 5);
+  assert.equal(PASSIVE_MEASUREMENT.artifact.observations, 7);
+  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 11494);
+  assert.ok(PASSIVE_MEASUREMENT.captureMs.median > 0);
+});

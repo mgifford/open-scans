@@ -1,6 +1,6 @@
 # ADR-001: User-preference evidence is a separate research contract
 
-- **Status:** Proposed — P0 contract for review in issue [#555](https://github.com/mgifford/open-scans/issues/555)
+- **Status:** Accepted — P0 merged in [#567](https://github.com/mgifford/open-scans/pull/567). The narrow P1a passive collector is described in [USER-PREFERENCE-PASSIVE.md](../USER-PREFERENCE-PASSIVE.md).
 - **Date:** 2026-12-26
 - **Deciders:** Open Scans maintainers
 - **Related:** [#554](https://github.com/mgifford/open-scans/issues/554), [#556](https://github.com/mgifford/open-scans/issues/556), [#558](https://github.com/mgifford/open-scans/issues/558), [#559](https://github.com/mgifford/open-scans/issues/559), [contract guide](../USER-PREFERENCE-EVIDENCE.md), [registry](../../scanner/data/user-preferences.json), [evidence schema](../../scanner/schemas/user-preference-evidence.schema.json)
@@ -136,8 +136,10 @@ There are two additional constraints:
    implementation.
 2. Decide package/release ownership and an immutable consumer artifact before
    EU Plus or VITAL Core pin it.
-3. P1 implements only a reviewed passive slice and reruns the baseline recipe;
-   it may not silently widen collection or change existing fields.
+3. P1a implements only a reviewed passive slice and reruns the baseline recipe;
+   it may not silently widen collection or change existing fields. Its opt-in
+   artifacts and exact scope are documented in
+   [USER-PREFERENCE-PASSIVE.md](../USER-PREFERENCE-PASSIVE.md).
 4. P3 adds reporting only from shared structured evidence, preserving legacy
    fields and treating absent legacy coverage as unknown.
 5. Independent review is a gate before opt-in profile execution, not the final

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>P1a user-preference fixture</title>
+  <style>
+    :root { color-scheme: dark; }
+    @media (prefers-color-scheme: dark) {
+      body { color: white; background: #111; }
+    }
+    @media (forced-colors: active) {
+      .swatch { forced-color-adjust: none; }
+    }
+    @media (prefers-contrast: more) {
+      .info { border: 1px solid currentColor; }
+    }
+    button:focus { outline: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>P1a user-preference fixture</h1>
+    <p class="info" style="color-scheme: dark">A controlled fixture for passive source evidence.</p>
+    <button type="button">Continue</button>
+    <p class="swatch">Swatch</p>
+  </main>
+</body>
+</html>

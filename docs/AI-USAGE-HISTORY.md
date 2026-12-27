@@ -118,6 +118,24 @@ maintainer review.
 | Gaps recorded | Historical exports lack explicit outcomes; no real-report component candidates were produced; default-cap artifact size reached 50.7 MB; no live opt-in scan or blind Goose-lab comparison was performed |
 | Live follow-up (2026-12-26) | A two-page all-engine opt-in scan produced 3,199 EARL assertions, including 2,700 explicit outcomes; the independent evaluator passed 20/20 applicable checks and an export-off control matched counts and IDs |
 
+### December 2026: user-preference evidence P1a passive collector (#556)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Passive source collector | Added an opt-in inspection of the existing page visit's accessible main-document CSSOM, inline style attributes and media attributes; no extra launch, navigation, request, interaction or emulation |
+| Narrow preference slice | Records media/declaration evidence for colour scheme, forced colours, reduced motion and contrast, plus forced-colour opt-outs and outline-suppression candidates that require review |
+| Explicit coverage | Reuses the P0 evidence contract with observed/no-signal/partial/error inspections, caps, time budget, redaction and a `notCollected` record for checkpoint-reused or skipped pages |
+| Separate artifact | Added the versioned `user-preference-evidence-collection/1` schema and standalone `user-preference-evidence.json`; the hidden page channel stays out of report JSON, HTML, checkpoints and public outputs |
+| Observable cost | Added a committed local Chromium fixture, generated example, repeatable timing/request measurement and no-extra-request browser tests |
+| Verification | Pure and Chromium tests cover feature boundaries, declaration candidates, partial CSSOM, caps, malformed capture, redaction, collection validation and legacy field parity; results are recorded in the pull request and session handoff |
+
+The collector is opt-in by CLI flag or environment variable only. It does not
+add report fields, schedule changes, prototype code reuse or conformance
+claims.
+
 ### December 2026: user-preference evidence P0 contract (#555, PR #567)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
