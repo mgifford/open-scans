@@ -82,7 +82,8 @@ schemas or tests. Process lessons from this workstream are in
 - **Not verified / open:** no report integration, issue-form/workflow opt-in,
   source-body fallback, JS/runtime, HTTP headers, frames, shadow roots,
   matchMedia verification, real OS/AT test or user testing. The larger #556
-  remains open. CI and human review are pending.
+  remains open. CI passed for the implementation commit: CodeQL analyses,
+  AccessLint, and Lint and unit tests. Human review is pending.
 - **Next safe step:** review PR #571. After it lands, the next useful slice is
   P3a additive report summary/reference (old reports unavailable, not zero) or
   a separately scoped source-fallback slice; do not jump to #560 profiles.
