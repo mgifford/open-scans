@@ -42,6 +42,7 @@ import { buildPatternInventory, patternInventoryToCsv } from "./pattern-inventor
 import { buildAccessibilityContext, accessibilityContextToCsv } from "./accessibility-context.mjs";
 import { runSa11yAudit } from "./sa11y.mjs";
 import { resolvePlaywrightExecutable } from "./playwright-executable.mjs";
+import { writeScreenReaderTranscript } from "./screen-reader-transcript.mjs";
 import { buildReportProfile, serializeDomSnapshots } from "./report-profile.mjs";
 import {
   EARL_EXPLICIT_OUTCOMES,
@@ -4181,7 +4182,7 @@ async function main() {
     console.error(`[technology] optional technology observation evidence requested (${scanArgs.technologyEvidenceSource ?? "requested"})`);
   }
   if (!issueEventPath) {
-    console.error("Usage: node scanner/run-scan.mjs <issue-event-json-file> [output-dir] [--assisted] [--full-evidence] [--earl-export] [--technology-evidence] [--resume] [--audit-manifest=<path>]");
+    console.error("Usage: node scanner/run-scan.mjs <issue-event-json-file> [output-dir] [--assisted] [--full-evidence] [--earl-export] [--technology-evidence] [--screen-reader-transcript] [--resume] [--audit-manifest=<path>]");
     process.exit(1);
   }
 
@@ -4259,6 +4260,10 @@ async function main() {
   if (!technologyEvidenceRequested && request.technologyEvidence === true) {
     technologyEvidenceRequested = true;
     console.error("[technology] optional technology observation evidence requested by the issue field or TECH title keyword");
+  }
+  const screenReaderTranscriptRequested = scanArgs.screenReaderTranscript || request.screenReaderTranscript === true;
+  if (screenReaderTranscriptRequested) {
+    console.error("[screen-reader] optional simulated screen reader transcript requested");
   }
   const engines = request.engines || ["all"];
   // axe always runs; ensure it's reflected in the engines list for reporting
@@ -5281,6 +5286,56 @@ async function main() {
   }
   writeFileSync(overlapJsonPath, JSON.stringify(overlapReport, null, 2) + "\n", "utf8");
   writeFileSync(overlapMarkdownPath, overlapMarkdownContent, "utf8");
+
+  // The simulated screen reader transcript is opt-in and opens a few pages again.
+  // Like the collectors below, it runs after the report is on disk, so a failure
+  // here can never unpublish a valid scan.
+  if (screenReaderTranscriptRequested) {
+    const transcriptRedaction = { changed: 0 };
+    try {
+      summary.screenReaderTranscript = await writeScreenReaderTranscript({
+        outputDir,
+        scanContext,
+        redact: (value) => redactStringsDeep(value, transcriptRedaction),
+        pages: results
+          .filter((result) => !result.error && result.finalUrl)
+          .map((result) => ({
+            url: result.submittedUrl,
+            finalUrl: result.finalUrl,
+            pageLoadDelayMs: result.timings?.pageLoadDelayMs ?? pageLoadDelayMs
+          }))
+      });
+    } catch (error) {
+      summary.screenReaderTranscript = {
+        requested: true,
+        generated: false,
+        status: "failed",
+        artifact: null,
+        error: String(error?.message ?? error).split("\n")[0].slice(0, 300)
+      };
+    }
+    if (transcriptRedaction.changed > 0) {
+      console.error(`[redact] Sanitized ${transcriptRedaction.changed} string(s) in the screen reader transcript`);
+    }
+    const transcript = summary.screenReaderTranscript;
+    console.error(`[screen-reader] ${transcript.status}: ${transcript.pagesRead ?? 0} page(s) read${transcript.error ? ` (${transcript.error})` : ""}`);
+    appendFileSync(markdownPath, transcript.generated
+      ? `\nSimulated screen reader transcript (optional): [${transcript.artifact}](${transcript.artifact}). ` +
+        `${transcript.pagesRead} page(s) read, status: ${transcript.status}. For a person to review; not a finding or a WCAG result.\n`
+      : `\n**Screen reader transcript failed:** ${transcript.error}. The report and findings are unchanged; this is not a clean result.\n`, "utf8");
+    try {
+      const pendingHtmlPath = `${htmlPath}.pending`;
+      writeFileSync(pendingHtmlPath, generateInteractiveHtml(summary, remediationResult, trendData, {
+        historyComparison,
+        correlation: correlationArtifact,
+        observations: observationArtifact,
+        actCoverage: actCoverageArtifact
+      }), "utf8");
+      renameSync(pendingHtmlPath, htmlPath);
+    } catch (error) {
+      console.error(`⚠️ screen reader transcript not linked from report.html: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
 
   // Assisted collectors are opt-in and run after every automated artifact is
   // written, so a collector failure can never unpublish a valid scan. This is

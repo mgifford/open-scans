@@ -1,6 +1,6 @@
 # AI session handoff and learnings
 
-**Last updated:** 2026-12-26
+**Last updated:** 2026-12-27
 **Current checkpoint:** `5ee22025` on `main` — live opt-in EARL export
 evaluation (#533, PR [#543](https://github.com/mgifford/open-scans/pull/543),
 merged).
@@ -47,6 +47,20 @@ schemas or tests. Process lessons from this workstream are in
 [LESSONS-LEARNED-2026-12-11.md](LESSONS-LEARNED-2026-12-11.md).
 
 ---
+
+## 2026-12-27 optional screen reader transcript
+
+- **What changed:** a scan can opt in to `screen-reader-transcript.txt`, what
+  Guidepup's simulator announces on up to 10 scanned pages. Off by default;
+  a default scan opens no extra page. See
+  [SCREEN-READER-TRANSCRIPT.md](SCREEN-READER-TRANSCRIPT.md).
+- **Verified:** lint and unit tests; the pilot's simulator tests; a real two-page
+  scan of the published site with and without the option; the new form checkbox by
+  keyboard, with axe, and at 320px in Chromium.
+- **Not verified:** a run through the GitHub Actions scan workflows; the new
+  checkbox and report link with a real screen reader.
+- **Next safe step:** after merge, submit one `SCAN: SCREEN-READER:` issue and
+  check that the report links to the transcript.
 
 ## 2026-12-26 screen reader pilot (#552, merged)
 

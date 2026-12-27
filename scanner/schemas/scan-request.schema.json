@@ -77,6 +77,10 @@
       "type": "boolean",
       "description": "Explicit opt-in for bounded technology and component evidence derived from already-captured rendered HTML. Absent or false writes no technology observation artifact."
     },
+    "screenReaderTranscript": {
+      "type": "boolean",
+      "description": "Explicit opt-in for a simulated screen reader transcript of up to 10 scanned pages. Absent or false opens no extra page and writes no transcript."
+    },
     "viewport": {
       "type": "object",
       "properties": {

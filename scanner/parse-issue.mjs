@@ -328,6 +328,18 @@ export function extractBodyTechnologyEvidence(body) {
   return false;
 }
 
+/**
+ * Read the optional simulated screen reader transcript opt-in. Absence is
+ * false: the default scan must not open pages again to read them.
+ */
+export function extractBodyScreenReaderTranscript(body) {
+  if (!body) return false;
+  const named = parseAssistedValue(extractNamedValue(body, "Screen reader transcript"));
+  if (named !== null) return named;
+  const section = extractSection(body, "Screen reader transcript");
+  return Boolean(section) && /^\s*[-*]\s*\[[xX]\]/m.test(section);
+}
+
 function extractBodyScanContext(body) {
   if (!body) return {};
   const scanContextSection = extractSection(body, "Scan context");
@@ -408,7 +420,8 @@ function extractScanTitle(issueTitle) {
       assisted: false,
       fullEvidence: false,
       earlExport: false,
-      technologyEvidence: false
+      technologyEvidence: false,
+      screenReaderTranscript: false
     };
   }
 
@@ -472,6 +485,13 @@ function extractScanTitle(issueTitle) {
     scanTitle = scanTitle.replace(/\bTECH:\s*/i, "").trim();
   }
 
+  // Extract SCREEN-READER: keyword — opt-in for the simulated screen reader transcript.
+  let screenReaderTranscript = false;
+  if (/\bSCREEN[- ]READER:\s*/i.test(scanTitle)) {
+    screenReaderTranscript = true;
+    scanTitle = scanTitle.replace(/\bSCREEN[- ]READER:\s*/i, "").trim();
+  }
+
   // Extract TIME:N delay specification from the title (e.g. "TIME:5" = 5 second delay)
   // Default delay is 2 seconds to allow slow-loading pages to fully render
   const DEFAULT_PAGE_LOAD_DELAY = 2;
@@ -524,9 +544,9 @@ function extractScanTitle(issueTitle) {
     browser,
     assisted,
     fullEvidence,
-    earlExport
-,
-    technologyEvidence
+    earlExport,
+    technologyEvidence,
+    screenReaderTranscript
   };
 }
 
@@ -630,6 +650,7 @@ export function parseScanIssue(issueEvent) {
   const fullEvidence = titleInfo.fullEvidence === true || extractBodyFullEvidence(body);
   const earlExport = titleInfo.earlExport === true || extractBodyEarlExport(body);
   const technologyEvidence = titleInfo.technologyEvidence === true || extractBodyTechnologyEvidence(body);
+  const screenReaderTranscript = titleInfo.screenReaderTranscript === true || extractBodyScreenReaderTranscript(body);
   const scanContext = buildScanContext({
     viewport: bodyScanContext.viewport ?? titleInfo.viewport,
     colorScheme: bodyScanContext.colorScheme ?? titleInfo.colorScheme,
@@ -654,9 +675,9 @@ export function parseScanIssue(issueEvent) {
     browser: scanContext.browser,
     assisted,
     fullEvidence,
-    earlExport
-,
-    technologyEvidence
+    earlExport,
+    technologyEvidence,
+    screenReaderTranscript
   };
 
   const validation = validateScanRequest(request);
@@ -680,6 +701,7 @@ export function parseScanIssue(issueEvent) {
     fullEvidence,
     earlExport,
     technologyEvidence,
+    screenReaderTranscript,
     scanContext,
     needsCrawl,
     crawlBaseUrl,
@@ -757,6 +779,10 @@ export function validateScanRequest(candidate) {
 
   if (candidate.technologyEvidence !== undefined && typeof candidate.technologyEvidence !== "boolean") {
     errors.push("technologyEvidence must be a boolean");
+  }
+
+  if (candidate.screenReaderTranscript !== undefined && typeof candidate.screenReaderTranscript !== "boolean") {
+    errors.push("screenReaderTranscript must be a boolean");
   }
 
   const knownKeys = new Set(Object.keys(scanRequestSchema.properties));

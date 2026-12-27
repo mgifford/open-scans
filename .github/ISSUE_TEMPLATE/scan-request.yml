@@ -127,6 +127,18 @@ body:
           required: false
 
   - type: checkboxes
+    id: screen_reader_transcript
+    attributes:
+      label: Screen reader transcript
+      description: |
+        Optional. Opens up to 10 scanned pages again and publishes what a simulated
+        screen reader announces, for a person to read. Adds up to about 5 minutes. It is
+        not NVDA, JAWS or VoiceOver, a finding or a WCAG conformance result.
+      options:
+        - label: Publish a simulated screen reader transcript
+          required: false
+
+  - type: checkboxes
     id: full_evidence
     attributes:
       label: Full evidence (large)

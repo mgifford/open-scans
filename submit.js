@@ -175,7 +175,7 @@ export function formatScanContextSection(options = {}) {
 Viewport: ${viewportToken}
 ColorScheme: ${scanContext.colorScheme}
 Browser: ${scanContext.browser}
-`;
+${options.screenReaderTranscript ? "Screen reader transcript: yes\n" : ""}`;
 }
 
 // Format issue body for GitHub issue creation
@@ -285,6 +285,7 @@ function initForm() {
   const customViewportFields = document.getElementById("custom-viewport-fields");
   const colorSchemeSelect = document.getElementById("scan-color-scheme");
   const browserSelect = document.getElementById("scan-browser");
+  const transcriptCheckbox = document.getElementById("screen-reader-transcript");
   let resolvedBrowser = null;
   let urlStatusTimer;
 
@@ -318,7 +319,8 @@ function initForm() {
     return {
       viewport,
       colorScheme: colorSchemeSelect?.value,
-      browser: getBrowserChoice()
+      browser: getBrowserChoice(),
+      screenReaderTranscript: transcriptCheckbox?.checked === true
     };
   }
 

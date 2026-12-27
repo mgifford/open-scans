@@ -313,6 +313,10 @@ jobs:
                   fs.copyFileSync(`${scanOutputDir}/technology-observations.json`, `${reportDir}/technology-observations.json`);
                 }
 
+                if (fs.existsSync(`${scanOutputDir}/screen-reader-transcript.txt`)) {
+                  fs.copyFileSync(`${scanOutputDir}/screen-reader-transcript.txt`, `${reportDir}/screen-reader-transcript.txt`);
+                }
+
                 const trendResult = spawnSync(
                   process.execPath,
                   ['scanner/analyse-trends.mjs', 'reports/issues', String(issueNumber)],
