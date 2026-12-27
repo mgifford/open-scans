@@ -78,7 +78,9 @@ schemas or tests. Process lessons from this workstream are in
 - **Not verified / open:** no report integration, issue-form/workflow opt-in,
   source-body fallback, JS/runtime, HTTP headers, frames, shadow roots,
   matchMedia verification, real OS/AT test or user testing. This is a narrow
-  P1a slice; the larger #556 remains open. CI and human review are pending.
+  P1a slice; the larger #556 remains open. CI passed for the implementation
+  commit: CodeQL analyses, AccessLint, Lint and unit tests, Virtual Screen
+  Reader simulation and bdd-acceptance. Human review is pending.
 - **Next safe step:** review PR #569 and run its controlled fixture. If it
   lands, keep the next slice narrow and preserve the default-off/report-free
   boundary; independent review remains a gate before #560 profile execution.
