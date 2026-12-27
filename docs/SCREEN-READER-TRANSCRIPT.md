@@ -38,8 +38,11 @@ It adds no findings, counts or scores, and does not change the rest of the repor
   transcript marks where each one is, so check them by hand.
 - It can read content inside closed `<details>` elements, which people would not hear.
   It reads only the top document, not content inside frames.
-- It covers up to 10 scanned pages, chosen from as many parts of the site as possible, 1,500 announcements a page and about 5
-  minutes in total. The file says what was not read.
+- It covers up to 10 scanned pages, chosen from as many parts of the site as
+  possible, with 1,500 announcements a page and about 5 minutes in total. The file
+  says what was not read.
+- One URL starts a crawl of up to 50 pages. For a better sample, list the pages you
+  care about, or add `Pages: 1` under the URL to scan only that page.
 - It opens each page once more, so it uses extra time and energy. Leave it off
   when nobody plans to read the result.
 

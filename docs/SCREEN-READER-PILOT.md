@@ -13,7 +13,8 @@ Run the [Screen reader pilot workflow](../.github/workflows/screen-reader-pilot.
 by hand before a significant release.
 
 This page is about testing Open Scans itself. To hear what other sites announce, see the
-optional [screen reader transcript](SCREEN-READER-TRANSCRIPT.md).
+optional [screen reader transcript](SCREEN-READER-TRANSCRIPT.md). For other places
+to use Guidepup, see the [handover](GUIDEPUP-HANDOVER.md).
 
 ## What a result means
 
@@ -32,14 +33,6 @@ A failed VoiceOver job is not always a barrier. Hosted macOS runners can be
 unavailable, and VoiceOver sometimes fails to start. Read the log before acting:
 "VoiceOver cannot be started" is a tool failure, while an `AssertionError` shows
 what was spoken instead.
-
-## Known barriers
-
-Barriers found but not yet fixed are listed in
-[`known-barriers.mjs`](../tests/screen-reader/known-barriers.mjs). Each run
-reports them without failing. When one is fixed, the test fails until its entry
-is removed, so the list stays accurate. Do not add an entry to get a new
-regression through review.
 
 ## Run it locally
 
