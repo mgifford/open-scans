@@ -1,6 +1,6 @@
 {
   "schemaVersion": "act-lab-observations/2",
-  "generatedAt": "2026-12-20T12:24:18.989Z",
+  "generatedAt": "2026-12-27T13:22:38.240Z",
   "status": "insufficient-evidence",
   "evidenceStatusReason": "No fixture target could be resolved from the captured rendered HTML, so no outcome can be attributed to a target.",
   "missingFixtures": [],
@@ -9,16 +9,16 @@
   "manifestUrl": "https://mgifford.github.io/record-a-goose-sighting/lab/fixtures.json",
   "cohort": {
     "cohortVersion": "act-lab-cohort/1",
-    "key": "c46b9f4be7193446b5d4dfa1c0a0a5b41faeba0153cd3318591ce917417f9981",
+    "key": "5ab5decde7b52a8b1868a0318499615c565d8cf1fe7ccd57489839039d378139",
     "components": {
       "cohortVersion": "act-lab-cohort/1",
       "fixtures": "e6d983026d1e0ef06db73cdebb2163b4f1dd0972a0be495c1cd781bb846c5d06",
       "engines": {
-        "@axe-core/playwright": "4.14.0",
-        "@siteimprove/alfa-cli": "0.84.2",
-        "accessibility-checker": "4.0.30",
-        "@accesslint/core": "0.17.0",
-        "sa11y": "5.1.0"
+        "@axe-core/playwright": "4.14.1",
+        "@siteimprove/alfa-cli": "0.84.5",
+        "accessibility-checker": "4.0.36",
+        "@accesslint/core": "0.21.0",
+        "sa11y": "5.2.2"
       },
       "actMapping": "5f3d19683b7fb20d5653738fc254f4aec17e542368256b8d3b3b04b09ed11d6f",
       "actRegistry": "0f83b126fbae45ebbe5cccb15829b8ef0688f0c1416769fa2f6deb63b5293fa3",
@@ -31,6 +31,7 @@
     }
   },
   "trigger": [
+    "engine-versions-changed",
     "act-rules-changed"
   ],
   "engines": [
