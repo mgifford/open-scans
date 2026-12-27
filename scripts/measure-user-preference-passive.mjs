@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Measure the opt-in P1a passive collector on the committed local fixture.
+ * Measure the opt-in P1a/P1b passive collector on the committed local fixture.
  * This is a repeatable local measurement, not a public-site benchmark or a
  * promise about full-scan overhead.
  *
@@ -68,7 +68,7 @@ try {
     scan: {
       issueNumber: null,
       issueUrl: null,
-      scanTitle: "Synthetic P1a passive user-preference measurement",
+      scanTitle: "Synthetic P1a/P1b passive user-preference measurement",
       scannedAt: "2026-12-27T00:00:00.000Z",
       browser: "chromium",
       viewport: { width: 1280, height: 800 },

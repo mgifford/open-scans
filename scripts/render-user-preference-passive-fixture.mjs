@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Render the synthetic P1a passive-evidence collection example.
+ * Render the synthetic P1a/P1b passive-evidence collection example.
  *
  * This runs the real passive collector in Chromium against the committed
  * fixture. The example.invalid URL is fulfilled by Playwright routing, so no
@@ -53,7 +53,7 @@ try {
     scan: {
       issueNumber: null,
       issueUrl: null,
-      scanTitle: "Synthetic P1a passive user-preference fixture",
+      scanTitle: "Synthetic P1a/P1b passive user-preference fixture",
       scannedAt: "2026-12-27T00:00:00.000Z",
       browser: "chromium",
       viewport: { width: 1280, height: 800 },
@@ -62,7 +62,7 @@ try {
   });
   mkdirSync(dirname(output), { recursive: true });
   writeFileSync(output, `${JSON.stringify(collection, null, 2)}\n`);
-  console.error(`Wrote synthetic P1a passive evidence fixture: ${output}`);
+  console.error(`Wrote synthetic P1a/P1b passive evidence fixture: ${output}`);
 } finally {
   if (context) await context.close();
   await browser.close();

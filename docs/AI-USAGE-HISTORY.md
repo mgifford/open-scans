@@ -118,6 +118,23 @@ maintainer review.
 | Gaps recorded | Historical exports lack explicit outcomes; no real-report component candidates were produced; default-cap artifact size reached 50.7 MB; no live opt-in scan or blind Goose-lab comparison was performed |
 | Live follow-up (2026-12-26) | A two-page all-engine opt-in scan produced 3,199 EARL assertions, including 2,700 explicit outcomes; the independent evaluator passed 20/20 applicable checks and an export-off control matched counts and IDs |
 
+### December 2026: user-preference evidence P1b and P1a calibration (#556)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| P1a calibration | Ran the opt-in collector on five public Maryland Department of Health pages and recorded the bounded collection, source check and limitations; one site is not an accuracy or conformance sample |
+| P1b coverage | Extended the same passive path to `prefers-reduced-transparency`, `prefers-reduced-data`, `monochrome`, `light-dark()` and system-colour keyword use with collector version 1.1.0 |
+| Precision guardrails | Kept token matching to colour-bearing declarations, removed quoted/URL lookalikes, and retained separate implementation observations per relevant signal |
+| Tests and artefacts | Updated the committed fixture, browser and pure tests, sample and measurement; added negative token cases and a calibration record |
+| Verification | Pure and real Chromium checks, lint and full-suite results are recorded in the pull request and session handoff |
+
+The calibration result and its scope limits are in
+`docs/evaluations/2026-12-27/user-preference-p1a/`. No report field, schedule,
+network fetch, preference emulation or conformance claim was added.
+
 ### December 2026: user-preference evidence P1a passive collector (#556, PR #569)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human

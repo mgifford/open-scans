@@ -1,8 +1,9 @@
-# P1a: opt-in passive user-preference evidence
+# P1a–P1b: opt-in passive user-preference evidence
 
-**Status:** implemented in the opt-in scanner path. This is the first narrow
-collector slice proposed in [#556](https://github.com/mgifford/open-scans/issues/556);
-the full issue remains broader.
+**Status:** implemented in the opt-in scanner path. P1a merged in
+[#569](https://github.com/mgifford/open-scans/pull/569); P1b extends the same
+pass. The full [#556](https://github.com/mgifford/open-scans/issues/556) remains
+broader.
 
 **Contract:** [P0 registry and evidence model](USER-PREFERENCE-EVIDENCE.md) · [ADR-001](adr/ADR-001-user-preference-evidence-contract.md)
 
@@ -18,11 +19,13 @@ collector reads:
   `@supports`, nested rules and accessible `@import` stylesheets;
 - `color-scheme`, `forced-color-adjust` and outline-suppression declarations in
   CSS rules and inline `style` attributes;
+- `light-dark()` and system-colour keywords in colour-bearing declarations;
 - `media` attributes on `link`, `style` and `source` elements where they are
   not already represented by an accessible stylesheet;
-- media-feature names in the four feature families represented by the legacy
-  booleans: `prefers-color-scheme`, `forced-colors`, `prefers-contrast` and
-  `prefers-reduced-motion`.
+- media-feature names in all seven registered media families:
+  `prefers-color-scheme`, `forced-colors`, `prefers-contrast`,
+  `prefers-reduced-motion`, `prefers-reduced-transparency`,
+  `prefers-reduced-data` and `monochrome`.
 
 It records `outline: none`-style declarations as **weak signals for a later
 keyboard/focus test**, not as focus failures. `forced-color-adjust: none` is an
@@ -44,7 +47,7 @@ node scanner/run-scan.mjs scan-event.json report-output --user-preference-eviden
 OPEN_SCANS_USER_PREFERENCE_EVIDENCE=1 node scanner/run-scan.mjs scan-event.json report-output
 ```
 
-The opt-in is deliberately command-line/environment-only in P1a. There is no
+The opt-in is deliberately command-line/environment-only in this slice. There is no
 issue form checkbox, issue-title keyword or workflow change yet. A page reused
 from a checkpoint is listed in `notCollected` rather than receiving fabricated
 evidence.
@@ -59,17 +62,20 @@ normal report.
 
 ## What a page records
 
-Every page has inspections for these five preferences only:
+Every page has inspections for these eight preferences only:
 
-| Preference | Implementation or risk evidence in P1a |
+| Preference | Implementation or risk evidence in this slice |
 |---|---|
-| `colorScheme` | matching `prefers-color-scheme` query; positive `light`/`dark` `color-scheme` declaration |
-| `forcedColors` | matching `forced-colors` query; `forced-color-adjust: none` as an override candidate |
+| `colorScheme` | matching `prefers-color-scheme` query; positive `light`/`dark` `color-scheme` declaration; `light-dark()` in a colour value |
+| `forcedColors` | matching `forced-colors` query; `forced-color-adjust: none` as an override candidate; system-colour keyword use |
 | `reducedMotion` | matching `prefers-reduced-motion` query |
+| `reducedTransparency` | matching `prefers-reduced-transparency` query |
+| `reducedData` | matching `prefers-reduced-data` query |
+| `monochrome` | matching `monochrome` query |
 | `contrast` | matching `prefers-contrast` query |
 | `focus` | obvious `outline`/`outline-style: none` or zero-width suppression as a weak signal |
 
-Other registry preferences are **not inspected in P1a** and are absent, not
+Other registry preferences are **not inspected in this slice** and are absent, not
 reported as `not-observed`. A page document also records:
 
 - the top-level URL with query, fragment and user information removed;
@@ -77,24 +83,24 @@ reported as `not-observed`. A page document also records:
 - `requestedPreferenceProfile`: the initial context colour scheme
   (`color-scheme:light` or `color-scheme:dark`) before legacy emulation. A scan
   request of `both` still starts its first context in light;
-- `verifiedPreferenceProfile: null`: P1a does not verify a media query or
+- `verifiedPreferenceProfile: null`: this slice does not verify a media query or
   emulate a platform feature;
 - source URL, selector, media-condition chain and bounded value;
 - limitations and a redaction record.
 
 Inspection outcomes use the P0 contract's seven-value vocabulary. `observed`
 requires at least one observation. `not-observed` means only that the inspected
-material contained no P1a signal. If any CSSOM read is denied, a rule read
-fails, or a cap/time budget is reached, **all** P1a inspection outcomes on that
+material contained no passive-source signal. If any CSSOM read is denied, a rule read
+fails, or a cap/time budget is reached, **all** inspection outcomes on that
 page become `partial` with the shared reason; positive observations are still
 retained.
 A failed capture produces valid `error` inspections and no observations. A page
 reused from checkpoint or skipped before passive capture appears in the
 collection's `notCollected` list.
 
-### Deliberate P1a boundaries
+### Deliberate boundaries
 
-P1a does **not** inspect frames, open or closed shadow roots, closed shadow
+This collector does **not** inspect frames, open or closed shadow roots, closed shadow
 contents, script execution, runtime calls, HTTP headers, source bodies that were
 not already in CSSOM, image/font downloads, user-agent interface chrome, custom
 controls' behavior, or real OS/assistive-technology settings. It does not call
@@ -126,10 +132,11 @@ ran the real collector five times against the
 [local fixture](../scanner/data/user-preference-passive-fixture.html) in Chromium
 161.0.8219.4 on Node v22.23.5:
 
-- capture plus contract normalization: **4.667 ms median**
-  (3.493–61.783 ms across the five runs);
+- capture plus contract normalization: **4.231 ms median**
+  (3.031–20.038 ms across the five runs);
 - **zero network requests during capture**;
-- 11,494-byte collection, one page, five inspections and seven observations.
+- 19,403-byte collection, one page, eight inspections (7 observed, 1 not
+  observed) and 15 observations.
 
 This is a local fixture measurement, not a full scan or a public-site benchmark.
 The default-off path adds no `page.evaluate`, browser launch, navigation, request
@@ -153,10 +160,12 @@ browser cases with an explicit skip message.
 
 ## Next steps
 
-- Review P1a evidence on a small, controlled sample before widening detection.
-- P1b can evaluate source-text fallback, broader declarations, additional
-  preferences and richer source attribution. It must preserve this contract's
-  coverage and review boundaries.
+- Review the [P1a calibration](evaluations/2026-12-27/user-preference-p1a/README.md):
+  five pages from one site produced complete coverage and two implementation
+  signals per page. It is not a general accuracy claim.
+- A later slice can evaluate source-text fallback, JS/HTTP signals and richer
+  source attribution. It must preserve this contract's coverage and review
+  boundaries.
 - P3 can add a compact additive report reference/summary and accessible
   rendering, deriving it from this shared structured evidence. Old reports with
   no field stay unavailable, not zero.
