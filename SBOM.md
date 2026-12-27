@@ -37,10 +37,12 @@ This document tracks primary software components used by `open-scans`, including
 | `@guidepup/guidepup` | `0.41.1` (dev-only) | `0.41.1` | MIT |
 | `@guidepup/playwright` | `0.22.0` (dev-only) | `0.22.0` | MIT |
 | `@guidepup/setup` | `0.30.0` (dev-only) | `0.30.0` | MIT |
-| `@guidepup/virtual-screen-reader` | `0.33.0` (dev-only) | `0.33.0` | MIT |
+| `@guidepup/virtual-screen-reader` | `0.33.0` (exact) | `0.33.0` | MIT |
 
-The `@guidepup/*` packages are used only by the screen reader pilot
-([docs/SCREEN-READER-PILOT.md](docs/SCREEN-READER-PILOT.md)), never by a scan.
+`@guidepup/virtual-screen-reader` runs in a scan only when a
+[screen reader transcript](docs/SCREEN-READER-TRANSCRIPT.md) is requested. The other
+`@guidepup/*` packages are used only by the
+[screen reader pilot](docs/SCREEN-READER-PILOT.md), never by a scan.
 Versions are exact because announcement wording can change between releases.
 
 `jsonld` is a dev-only dependency used by the offline EARL export tests to

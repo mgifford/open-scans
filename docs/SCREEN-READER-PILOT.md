@@ -12,6 +12,9 @@ scan, filtering a report and opening a finding.
 Run the [Screen reader pilot workflow](../.github/workflows/screen-reader-pilot.yml)
 by hand before a significant release.
 
+This page is about testing Open Scans itself. To hear what other sites announce, see the
+optional [screen reader transcript](SCREEN-READER-TRANSCRIPT.md).
+
 ## What a result means
 
 - A pass means the expected information was spoken in that setup. It is not a

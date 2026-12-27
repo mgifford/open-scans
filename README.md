@@ -293,6 +293,7 @@ Detailed information is maintained separately to keep this README focused.
 - [Multi-engine evidence and comparisons](docs/multi-engine-evidence.md)
 - [Optional EARL 1.0 JSON-LD export](docs/EARL-EXPORT.md)
 - [Technology and component evidence](docs/TECHNOLOGY-OBSERVATION.md)
+- [Optional simulated screen reader transcript](docs/SCREEN-READER-TRANSCRIPT.md)
 - [Issue reporting architecture](docs/ISSUE-REPORTING.md)
 - [Assessment architecture](docs/ASSESSMENT-ARCHITECTURE.md)
 - [Manual assessment](docs/MANUAL-ASSESSMENT.md)

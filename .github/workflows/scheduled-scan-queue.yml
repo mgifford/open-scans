@@ -368,7 +368,8 @@ jobs:
               'earl.jsonld',
               'earl-coverage.json',
               'earl-evidence.json',
-              'technology-observations.json'
+              'technology-observations.json',
+              'screen-reader-transcript.txt'
             ]) {
               if (existsSync(`.scan-output/${optional}`)) {
                 copyFileSync(`.scan-output/${optional}`, `${reportDir}/${optional}`);

@@ -594,6 +594,7 @@ test("resolveScanArgs keeps positional arguments and gates on flag or environmen
     earlExportSource: null,
     technologyEvidence: false,
     technologyEvidenceSource: null,
+    screenReaderTranscript: false,
     resume: false,
     auditManifestPath: null,
     previousReportPath: null,

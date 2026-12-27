@@ -882,6 +882,13 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
       ? `<p class="reliability-note" role="note"><strong>Technology evidence failed.</strong> The optional technology observation artifact was not generated; the ordinary report and findings are unchanged. This is not a clean result. ${escapeHtml(technologyEvidenceStatus.error ?? "See the technology evidence output for details.")}</p>`
       : "";
 
+  const transcriptStatus = summary?.screenReaderTranscript ?? null;
+  const screenReaderTranscriptHtml = transcriptStatus?.generated === true
+    ? `<p class="finding-actions"><strong>Optional simulated screen reader transcript:</strong> <a href="${escapeHtml(transcriptStatus.artifact)}">Read the transcript of ${Number(transcriptStatus.pagesRead)} page(s)</a>${transcriptStatus.status === "partial" ? " (partial; the file lists what was not read)" : ""}. It shows what a simulator announced, for a person to review. It is not NVDA, JAWS or VoiceOver, a finding or a WCAG result.</p>`
+    : transcriptStatus?.status === "failed"
+      ? `<p class="reliability-note" role="note"><strong>Screen reader transcript failed.</strong> The optional transcript was not generated; the report and findings are unchanged. This is not a clean result. ${escapeHtml(transcriptStatus.error ?? "")}</p>`
+      : "";
+
   const mostCommonAxeHtml = (() => {
     const failures = [...consolidatedFailures]
       .filter((failure) => failure.engine === "axe")
@@ -2768,6 +2775,7 @@ ${engineAccordionHtml}
       </p>
       ${earlExportHtml}
       ${technologyEvidenceHtml}
+      ${screenReaderTranscriptHtml}
       ${equalAccessReviewHtml}
     <section aria-labelledby="section-summary">
       <h2 id="section-summary" class="section-heading" tabindex="-1">

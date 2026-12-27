@@ -22,6 +22,7 @@ for (const relative of WORKFLOWS) {
     assert.match(workflow, /earl-coverage\.json/, "optional earl-coverage.json must be copied when generated");
     assert.match(workflow, /earl-evidence\.json/, "optional earl-evidence.json must be copied when generated");
     assert.match(workflow, /technology-observations\.json/, "optional technology-observations.json must be copied when generated");
+    assert.match(workflow, /screen-reader-transcript\.txt/, "optional screen-reader-transcript.txt must be copied when generated");
   });
 }
 

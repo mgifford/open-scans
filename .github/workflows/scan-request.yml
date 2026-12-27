@@ -201,6 +201,9 @@ jobs:
           if [ -f .scan-output/technology-observations.json ]; then
             cp .scan-output/technology-observations.json "${{ steps.meta.outputs.report_dir }}/technology-observations.json"
           fi
+          if [ -f .scan-output/screen-reader-transcript.txt ]; then
+            cp .scan-output/screen-reader-transcript.txt "${{ steps.meta.outputs.report_dir }}/screen-reader-transcript.txt"
+          fi
           if [ -f .scan-output/assessment-coverage.json ]; then
             cp .scan-output/assessment-coverage.json "${{ steps.meta.outputs.report_dir }}/assessment-coverage.json"
           fi

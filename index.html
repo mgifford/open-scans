@@ -395,6 +395,11 @@
       color: var(--color-text);
     }
 
+    label.checkbox-label {
+      display: inline;
+      margin-left: 0.25rem;
+    }
+
     .help-text {
       font-size: 0.875rem;
       color: var(--color-text-muted);
@@ -838,6 +843,12 @@
                 <input type="number" id="scan-viewport-height" name="scan-viewport-height" min="1" inputmode="numeric" placeholder="844">
               </div>
             </div>
+          </div>
+
+          <div class="form-group">
+            <input type="checkbox" id="screen-reader-transcript" name="screen-reader-transcript" aria-describedby="transcript-help">
+            <label for="screen-reader-transcript" class="checkbox-label">Add a simulated screen reader transcript (optional)</label>
+            <p class="help-text" id="transcript-help">Records what a simulator announces on up to 10 pages, for a person to read. It adds up to about 5 minutes and does not replace testing with screen reader users.</p>
           </div>
 
           <div class="preview" id="preview">
