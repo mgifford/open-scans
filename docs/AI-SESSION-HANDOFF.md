@@ -1,15 +1,18 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-27
-**Current checkpoint:** `5ee22025` on `main` — live opt-in EARL export
-evaluation (#533, PR [#543](https://github.com/mgifford/open-scans/pull/543),
-merged).
+**Current checkpoint:** `0a868300` on `main` — user-preference evidence P0
+contract (#555, PR [#567](https://github.com/mgifford/open-scans/pull/567),
+merged). The latest main commits are scan checkpoints after that merge.
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
-**Open PR:** [#567](https://github.com/mgifford/open-scans/pull/567) on
-`feat/user-preference-evidence-p0` — proposed P0 user-preference evidence
-contract (#555), not merged.
+**Open PR:** [#569](https://github.com/mgifford/open-scans/pull/569) on
+`feat/user-preference-passive-p1a` — P1a opt-in passive user-preference
+evidence (#556), not merged.
+**Previous checkpoint:** `5ee22025` on `main` — live opt-in EARL export
+evaluation (#533, PR [#543](https://github.com/mgifford/open-scans/pull/543),
+merged).
 **Previous checkpoint:** `4df1a07b` on `main` — optional EARL 1.0 JSON-LD export
 (#526, PR [#529](https://github.com/mgifford/open-scans/pull/529), merged).
 **Previous checkpoint:** `79a45c8b` on `main` — technology and component evidence
@@ -51,11 +54,40 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
+## 2026-12-27 user-preference P1a passive evidence (#556, PR #569)
+
+- **Open PR:** [#569](https://github.com/mgifford/open-scans/pull/569), branch
+  `feat/user-preference-passive-p1a`, implementation commit `318de909`; this
+  handoff note follows it on the same branch. Not merged.
+- **What changed:** added the opt-in P1a collector for accessible main-document
+  CSSOM/style/media attributes, covering colour scheme, forced colours,
+  reduced motion, contrast and outline-suppression candidates. It reuses the P0
+  evidence contract, writes only a standalone
+  `user-preference-evidence.json` collection, records `notCollected` pages and
+  keeps report JSON/HTML/CSV, checkpoints, fingerprints and legacy fields
+  unchanged. Added collection schema, fixtures, sample, measurement, docs and
+  pure/Chromium tests.
+- **Verified:** `npm run lint` passed. New passive tests 12 passed; related
+  contract and collector tests passed (43 combined). Final `npm test` on local
+  Node v22.23.5: 1,685 tests, 1,684 passed, 1 skipped, 0 failed, exit 0.
+  Chromium tests showed zero requests during capture and partial coverage for
+  cross-origin CSSOM denial. Local fixture measurement: 4.667 ms median,
+  3.493–61.783 ms over 5 runs, 0 requests during capture, 11,494-byte
+  collection. Both collection and page documents validate independently against
+  JSON Schema 2020-12.
+- **Not verified / open:** no report integration, issue-form/workflow opt-in,
+  source-body fallback, JS/runtime, HTTP headers, frames, shadow roots,
+  matchMedia verification, real OS/AT test or user testing. This is a narrow
+  P1a slice; the larger #556 remains open. CI and human review are pending.
+- **Next safe step:** review PR #569 and run its controlled fixture. If it
+  lands, keep the next slice narrow and preserve the default-off/report-free
+  boundary; independent review remains a gate before #560 profile execution.
+
 ## 2026-12-27 user-preference evidence P0 contract (#555, PR #567)
 
-- **Open PR:** [#567](https://github.com/mgifford/open-scans/pull/567), branch
-  `feat/user-preference-evidence-p0`. The implementation commit is `52293daf`;
-  this handoff note follows it on the same branch. Not merged.
+- **Merged:** [#567](https://github.com/mgifford/open-scans/pull/567) as
+  `0a868300` on 2026-12-27. Branch `feat/user-preference-evidence-p0` had
+  implementation commit `52293daf` and the handoff follow-up.
 - **What changed:** a 20-row `user-preferences/1` research registry with
   controlled signal/inspection vocabularies, positive and negative controls for
   every row, and 9.7/C.9.7 as clause-wide context; a
@@ -78,17 +110,16 @@ schemas or tests. Process lessons from this workstream are in
   already-declared `@guidepup/virtual-screen-reader@0.33.0`, causing one
   unrelated pre-existing test failure. It was installed with no tracked
   dependency change; the final full suite above passed. CI uses Node 26.
-- **Not verified / open:** no real collector, browser/profile probe, report
-  rendering, OS setting or user testing exists in P0. The prototype archive's
+- **Not verified / open:** P0 added no collector, browser/profile probe, report
+  rendering, OS setting or user testing. P1a now adds a narrow opt-in passive
+  collector in PR #569. The prototype archive's
   licence/permission is unresolved; no prototype code was reused. No shared
   package or consumer API has been agreed with EU Plus Government Scans or
-  VITAL Core. CI passed on the implementation and doc commits: CodeQL
-  analyses, AccessLint, Lint and unit tests, and bdd-acceptance. Human review
-  is pending.
-- **Next safe step:** review the standards boundary, registry vocabulary and
-  licence/package blockers in #567. Do not start #556 collection or #560
-  browser profiles until the P0 contract is reviewed; independent review must
-  be a gate before profile execution.
+  VITAL Core. CI passed on the implementation and doc commits before merge:
+  CodeQL analyses, AccessLint, Lint and unit tests, and bdd-acceptance.
+- **Next safe step:** review the P1a slice in #569; keep the standards,
+  packaging and licence decisions visible. Independent review remains a gate
+  before #560 profile execution.
 
 ## 2026-12-27 optional screen reader transcript
 

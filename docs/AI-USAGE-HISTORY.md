@@ -118,7 +118,7 @@ maintainer review.
 | Gaps recorded | Historical exports lack explicit outcomes; no real-report component candidates were produced; default-cap artifact size reached 50.7 MB; no live opt-in scan or blind Goose-lab comparison was performed |
 | Live follow-up (2026-12-26) | A two-page all-engine opt-in scan produced 3,199 EARL assertions, including 2,700 explicit outcomes; the independent evaluator passed 20/20 applicable checks and an export-off control matched counts and IDs |
 
-### December 2026: user-preference evidence P1a passive collector (#556)
+### December 2026: user-preference evidence P1a passive collector (#556, PR #569)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
 maintainer review.
