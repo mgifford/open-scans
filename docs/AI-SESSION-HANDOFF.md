@@ -82,7 +82,9 @@ schemas or tests. Process lessons from this workstream are in
   rendering, OS setting or user testing exists in P0. The prototype archive's
   licence/permission is unresolved; no prototype code was reused. No shared
   package or consumer API has been agreed with EU Plus Government Scans or
-  VITAL Core. GitHub CI and human review are still pending.
+  VITAL Core. CI passed on the implementation and doc commits: CodeQL
+  analyses, AccessLint, Lint and unit tests, and bdd-acceptance. Human review
+  is pending.
 - **Next safe step:** review the standards boundary, registry vocabulary and
   licence/package blockers in #567. Do not start #556 collection or #560
   browser profiles until the P0 contract is reviewed; independent review must
