@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "user-preference-evidence/1",
+  "registryVersion": "user-preferences/1",
+  "registryDigest": "dca43142b8201d710476d82f7812a25cf37becb8c34e35735ebb6ea64514e289",
+  "synthetic": true,
+  "generatedAt": "2026-12-26T00:00:00.000Z",
+  "collector": {
+    "id": "open-scans-user-preference-p0-example",
+    "version": "0.0.0"
+  },
+  "context": {
+    "url": "https://example.invalid/guide",
+    "browser": "chromium",
+    "browserVersion": "not-run",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "requestedPreferenceProfile": "forced-colors-active",
+    "verifiedPreferenceProfile": null,
+    "provenance": "synthetic example; no collector implementation"
+  },
+  "inspections": [
+    {
+      "inspectionId": "insp-forced-colors-external-css",
+      "preferenceId": "forcedColors",
+      "scope": "external stylesheets available through CSSOM",
+      "outcome": "partial",
+      "reason": "A cross-origin stylesheet's CSSOM was not readable and no response body was captured.",
+      "limitations": [
+        "Rules that were not readable cannot be observed in this scope.",
+        "Partial coverage does not establish absence."
+      ]
+    },
+    {
+      "inspectionId": "insp-forced-colors-inline",
+      "preferenceId": "forcedColors",
+      "scope": "inline style declarations in the existing page",
+      "outcome": "observed",
+      "reason": null,
+      "limitations": []
+    },
+    {
+      "inspectionId": "insp-reduced-motion-static",
+      "preferenceId": "reducedMotion",
+      "scope": "inline styles and static source tokens in the existing page",
+      "outcome": "not-observed",
+      "reason": null,
+      "limitations": [
+        "No animation was exercised and the scope did not include external resources."
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "preferenceId": "forcedColors",
+      "inspectionId": "insp-forced-colors-external-css",
+      "signalKind": "override-candidate",
+      "confidence": "candidate",
+      "mechanism": "css-declaration",
+      "value": "forced-color-adjust: none",
+      "source": {
+        "url": "https://example.invalid/styles/theme.css",
+        "framePath": [],
+        "selector": ".swatch",
+        "condition": "(forced-colors: active)"
+      },
+      "limitations": [
+        "The declaration alone does not show that it applies to a visible element or why the colour was preserved.",
+        "Essentiality has not been reviewed."
+      ],
+      "observationId": "231c2c46af8a1f9a8dfe90da8ea45800421262d6d78a1136464eeaf84474c9fb"
+    },
+    {
+      "preferenceId": "forcedColors",
+      "inspectionId": "insp-forced-colors-inline",
+      "signalKind": "implementation",
+      "confidence": "observed",
+      "mechanism": "css-media",
+      "value": "@media (forced-colors: active)",
+      "source": {
+        "url": "https://example.invalid/guide",
+        "framePath": [],
+        "selector": null,
+        "condition": "(forced-colors: active)"
+      },
+      "limitations": [
+        "An observed declaration does not establish that the enclosed rules apply or remain usable."
+      ],
+      "observationId": "855a0f5cd9c1e6ad2fa52daf69fd8e3cd20979b0eba5a8003446b43b850fb9cc"
+    }
+  ],
+  "limitations": [
+    "Synthetic example only; it is not a scan result or evidence about a real page.",
+    "Only the listed inspection scopes were covered. Uninspected scopes remain unknown.",
+    "An override-candidate observation is a review prompt, not a failure. Essentiality has not been decided."
+  ],
+  "redaction": {
+    "applied": true,
+    "removed": [
+      "fragment",
+      "query",
+      "userinfo"
+    ]
+  }
+}
