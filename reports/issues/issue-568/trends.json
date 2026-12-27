@@ -1,0 +1,64 @@
+{
+  "error": "Insufficient history",
+  "message": "At least 2 scans are required for trend analysis",
+  "latestTotals": {
+    "alfa": 284,
+    "axe": 29,
+    "equalAccess": 0,
+    "qualweb": 0,
+    "accesslint": 0,
+    "combined": 313,
+    "scannedAt": "2026-12-27T01:36:25.215Z",
+    "scannedCount": 10
+  },
+  "latestSystemicPatterns": [
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r111",
+      "pageCount": 10,
+      "pages": [
+        "https://www.hamilton.ca/",
+        "https://www.hamilton.ca/things-do/recreation/programs",
+        "https://www.hamilton.ca/home-neighbourhood/property-taxes/property-tax-billing",
+        "https://www.hamilton.ca/home-neighbourhood/hsr/schedule-route-tools/schedules-detours",
+        "https://www.hamilton.ca/home-neighbourhood/garbage-recycling/waste-collection-schedule",
+        "https://www.hamilton.ca/home-neighbourhood/tickets-fines-penalties/parking-penalty-notice",
+        "https://www.hamilton.ca/city-council/contact-us",
+        "https://www.hamilton.ca/city-council/news-notices",
+        "https://www.hamilton.ca/city-council/jobs-city",
+        "https://www.hamilton.ca/people-programs/inclusion-diversity-equity-accessibility/accessibility-services/accessibility-0"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r57",
+      "pageCount": 10,
+      "pages": [
+        "https://www.hamilton.ca/",
+        "https://www.hamilton.ca/things-do/recreation/programs",
+        "https://www.hamilton.ca/home-neighbourhood/property-taxes/property-tax-billing",
+        "https://www.hamilton.ca/home-neighbourhood/hsr/schedule-route-tools/schedules-detours",
+        "https://www.hamilton.ca/home-neighbourhood/garbage-recycling/waste-collection-schedule",
+        "https://www.hamilton.ca/home-neighbourhood/tickets-fines-penalties/parking-penalty-notice",
+        "https://www.hamilton.ca/city-council/contact-us",
+        "https://www.hamilton.ca/city-council/news-notices",
+        "https://www.hamilton.ca/city-council/jobs-city",
+        "https://www.hamilton.ca/people-programs/inclusion-diversity-equity-accessibility/accessibility-services/accessibility-0"
+      ]
+    },
+    {
+      "ruleId": "axe:region",
+      "pageCount": 10,
+      "pages": [
+        "https://www.hamilton.ca/",
+        "https://www.hamilton.ca/things-do/recreation/programs",
+        "https://www.hamilton.ca/home-neighbourhood/property-taxes/property-tax-billing",
+        "https://www.hamilton.ca/home-neighbourhood/hsr/schedule-route-tools/schedules-detours",
+        "https://www.hamilton.ca/home-neighbourhood/garbage-recycling/waste-collection-schedule",
+        "https://www.hamilton.ca/home-neighbourhood/tickets-fines-penalties/parking-penalty-notice",
+        "https://www.hamilton.ca/city-council/contact-us",
+        "https://www.hamilton.ca/city-council/news-notices",
+        "https://www.hamilton.ca/city-council/jobs-city",
+        "https://www.hamilton.ca/people-programs/inclusion-diversity-equity-accessibility/accessibility-services/accessibility-0"
+      ]
+    }
+  ]
+}

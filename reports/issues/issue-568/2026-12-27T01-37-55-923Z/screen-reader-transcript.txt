@@ -1,0 +1,3695 @@
+Simulated screen reader transcript
+
+Method: Guidepup Virtual Screen Reader in chromium, reading each page from top to bottom.
+This is a simulation, not NVDA, JAWS or VoiceOver. It is not a list of accessibility
+findings or a WCAG result, and does not replace testing with screen reader users.
+It can read content inside closed <details> elements that people would not hear.
+
+[no name] and [placeholder only] are notes added by Open Scans, not announced. They mark
+a control or image with no name, or a field whose only name is its placeholder text.
+Check them by hand.
+
+While reading, check: do names make sense out of context? Is the order logical?
+Is anything repeated, missing or announced only as "link", "button" or "image"?
+
+========================================================================
+https://www.hamilton.ca/
+Title: Home page | City of Hamilton
+Controls and images with no name: 1 combobox
+Fields named only by a placeholder: 1 textbox
+
+document
+link, Skip to main content
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NG98MJ9" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+banner
+link, Home
+image, Home
+end of link, Home
+link, Translate this page
+button, Translate this page
+end of link, Translate this page
+button, I Want To
+button, Search
+button, Open the menu
+end of banner
+main
+article
+article
+image, City landscape of downtown buildings at night
+end of article
+LIVE. WORK. PLAY.
+heading, HAMILTON, level 1
+form
+textbox, placeholder Search by keyword... [placeholder only]
+button, Search
+Search
+end of button, Search
+end of form
+link, icon of a megaphone Happy Holidays: What's Open & Closed
+image, icon of a megaphone
+paragraph
+Happy Holidays: What's Open & Closed
+end of paragraph
+end of link, icon of a megaphone Happy Holidays: What's Open & Closed
+I want to
+form
+combobox, has popup listbox, not expanded [no name]
+option, Select Option, not selected, position 1, set size 6
+option, Apply & Report, menu_link_content:e39a1673-ebea-4c52-a2e5-2aaa51a0221f, not selected, position 2, set size 6
+option, Payments, menu_link_content:7465ef98-797b-4378-baa9-5f4f34bbc651, not selected, position 3, set size 6
+option, Reserve & Book, menu_link_content:bb78f453-fb30-4b24-af7f-9b5b400edee0, not selected, position 4, set size 6
+option, Get Involved, menu_link_content:c2b54b85-c624-4262-a7ac-5194bcf837a0, not selected, position 5, set size 6
+option, Stay Informed, menu_link_content:c889df9c-af3d-4f9c-a558-c34c0b3a5e3d, not selected, position 6, set size 6
+end of combobox, has popup listbox, not expanded
+Select an option
+list
+listitem, level 1, position 1, set size 5
+Apply & Report
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+Payments
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+Reserve & Book
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+Get Involved
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+Stay Informed
+end of listitem, level 1, position 5, set size 5
+end of list
+button, Visit Page
+end of form
+link, icon of a web browser and cursor arrow my.hamilton.ca Providing residents with a convenient and secure way to access City services from any device, at any time.
+image, icon of a web browser and cursor arrow
+my.hamilton.ca
+Providing residents with a convenient and secure way to access City services from any device, at any time.
+end of link, icon of a web browser and cursor arrow my.hamilton.ca Providing residents with a convenient and secure way to access City services from any device, at any time.
+link, illustration browser window with person outline Apply for a Job at the City Interested in a career with the City of Hamilton? Review the available postings and apply. Positions are posted weekly.
+image, illustration browser window with person outline
+Apply for a Job at the City
+Interested in a career with the City of Hamilton? Review the available postings and apply. Positions are posted weekly.
+end of link, illustration browser window with person outline Apply for a Job at the City Interested in a career with the City of Hamilton? Review the available postings and apply. Positions are posted weekly.
+link, icon of a person swimming Recreation Schedules Find registration options for swim lessons, fitness classes, leisure activities and more.
+image, icon of a person swimming
+Recreation Schedules
+Find registration options for swim lessons, fitness classes, leisure activities and more.
+end of link, icon of a person swimming Recreation Schedules Find registration options for swim lessons, fitness classes, leisure activities and more.
+link, Property Taxes Property Taxes Learn about your property tax, how it is calculated, billed & payment options available. Tax bills are mailed twice per year with installments due on the last working day of February, April, June & September.
+image, Property Taxes
+Property Taxes
+Learn about your property tax, how it is calculated, billed & payment options available. Tax bills are mailed twice per year with installments due on the last working day of February, April, June & September.
+end of link, Property Taxes Property Taxes Learn about your property tax, how it is calculated, billed & payment options available. Tax bills are mailed twice per year with installments due on the last working day of February, April, June & September.
+link, icon of a bus (front view) HSR Transit Find a bus route or plan a trip using the City's public transit system.
+image, icon of a bus (front view)
+HSR Transit
+Find a bus route or plan a trip using the City's public transit system.
+end of link, icon of a bus (front view) HSR Transit Find a bus route or plan a trip using the City's public transit system.
+link, decorative Waste Collection Calendars When is your next curbside collection day? Search by address to confirm your waste collection day and what materials are being collected.
+image, decorative
+Waste Collection Calendars
+When is your next curbside collection day? Search by address to confirm your waste collection day and what materials are being collected.
+end of link, decorative Waste Collection Calendars When is your next curbside collection day? Search by address to confirm your waste collection day and what materials are being collected.
+link, paper ticket Pay Tickets, Fines or Penalties Got a parking ticket? Learn about the tickets, fines & penalties in Hamilton and the process for paying.
+image, paper ticket
+Pay Tickets, Fines or Penalties
+Got a parking ticket? Learn about the tickets, fines & penalties in Hamilton and the process for paying.
+end of link, paper ticket Pay Tickets, Fines or Penalties Got a parking ticket? Learn about the tickets, fines & penalties in Hamilton and the process for paying.
+link, icon of person caring/supporting another person Older Adults 55+ Services The City offers a variety of programs and resources for adults ages 55 years and older living in Hamilton.
+image, icon of person caring/supporting another person
+Older Adults 55+ Services
+The City offers a variety of programs and resources for adults ages 55 years and older living in Hamilton.
+end of link, icon of person caring/supporting another person Older Adults 55+ Services The City offers a variety of programs and resources for adults ages 55 years and older living in Hamilton.
+article
+image, Holiday SKate - 2 kids wearing hockey helmets and holding hands skate
+end of article
+heading, Ward Councillor Sponsored Holiday Swims and Skates, level 2
+paragraph
+Free councillor-sponsored holiday activities are rolling out across the city for December 2026, alongside regular drop-in and community programs.
+end of paragraph
+paragraph
+Drop-in programs are a fun and positive way to practice new skills, get your daily dose of physical activity and spend time with family and friends!
+end of paragraph
+paragraph
+paragraph
+link, Holiday Events in Hamilton
+link, Drop-In Recreation Programs
+group, 1 / 4
+link, Link to City Council
+article
+image, Empty City Council Chambers, gallery seating and meeting circle
+end of article
+City Council
+Contact members of City Council, find details of Committee meetings, agendas and minutes or stream council meetings.
+end of link, Link to City Council
+end of group, 1 / 4
+group, 2 / 4
+link, Link to Public Consultation
+article
+image, mosaic of people of different ages, genders, ethnicity
+end of article
+Public Consultation
+Consistent feedback from the public helps the City to shape its key policies, programs and processes.
+end of link, Link to Public Consultation
+end of group, 2 / 4
+group, 3 / 4
+link, Link to City Dashboard
+article
+image, Skyline of Hamilton Ontario at night.
+end of article
+City Dashboard
+Learn about the services we provide, and the City's strategic priorities through key demographic & performance indicators.
+end of link, Link to City Dashboard
+end of group, 3 / 4
+group, 4 / 4
+link, Link to my.hamilton.ca Portal
+article
+image, screenshot of mobile device
+end of article
+my.hamilton.ca Portal
+Providing residents with a convenient and secure way to access City services from any device, at any time.
+end of link, Link to my.hamilton.ca Portal
+end of group, 4 / 4
+button, Previous slide, disabled
+button, Next slide, disabled
+image, icon of an online news article
+STAY INFORMED
+heading, NEWS & NOTICES, level 2
+link, All News
+link, Dec 22, 2026 Complete Application for 9620 Dickenson Road West, Glanbrook Notice of Complete Application for an Official Plan Amendment and Zoning By-law Amendment A change is proposed in your neighbourhood Proposal: The Applicant, Arcadis Inc. (c/o Jared Marcus) , is proposing to develop a 8,…
+time
+Dec 22, 2026
+end of time
+Complete Application for 9620 Dickenson Road West, Glanbrook
+paragraph
+Notice of Complete Application for an Official Plan Amendment and Zoning By-law Amendment A change is proposed in your neighbourhood Proposal: The Applicant, Arcadis Inc. (c/o Jared Marcus) , is proposing to develop a 8,157 square metre warehouse building, a 3-storey, 4,734 square metre industrial
+end of paragraph
+end of link, Dec 22, 2026 Complete Application for 9620 Dickenson Road West, Glanbrook Notice of Complete Application for an Official Plan Amendment and Zoning By-law Amendment A change is proposed in your neighbourhood Proposal: The Applicant, Arcadis Inc. (c/o Jared Marcus) , is proposing to devel…
+link, Dec 22, 2026 Public Meeting for 215 & 219 King Street West, Dundas Notice of Public Meeting of the Planning Committee for a Zoning By-Law Amendment and Draft Plan of Subdivision Have your say about the proposed development You are invited to attend and participate in the Public Meeting before …
+time
+Dec 22, 2026
+end of time
+Public Meeting for 215 & 219 King Street West, Dundas
+paragraph
+Notice of Public Meeting of the Planning Committee for a Zoning By-Law Amendment and Draft Plan of Subdivision Have your say about the proposed development You are invited to attend and participate in the Public Meeting before a decision is made on the application(s). Tuesday, January 12, 2027
+end of paragraph
+end of link, Dec 22, 2026 Public Meeting for 215 & 219 King Street West, Dundas Notice of Public Meeting of the Planning Committee for a Zoning By-Law Amendment and Draft Plan of Subdivision Have your say about the proposed development You are invited to attend and participate in the Public Meeting …
+link, Dec 22, 2026 Public Meeting for 140 Glen Echo Drive, Hamilton Notice of Public Meeting of the Planning Committee for an Official Plan Amendment and Zoning By-Law Amendment Have your say about the proposed development You are invited to attend and participate in the Public Meeting before a deci…
+time
+Dec 22, 2026
+end of time
+Public Meeting for 140 Glen Echo Drive, Hamilton
+paragraph
+Notice of Public Meeting of the Planning Committee for an Official Plan Amendment and Zoning By-Law Amendment Have your say about the proposed development You are invited to attend and participate in the Public Meeting before a decision is made on the application(s). Tuesday, January 12, 2027
+end of paragraph
+end of link, Dec 22, 2026 Public Meeting for 140 Glen Echo Drive, Hamilton Notice of Public Meeting of the Planning Committee for an Official Plan Amendment and Zoning By-Law Amendment Have your say about the proposed development You are invited to attend and participate in the Public Meeting before…
+link, Dec 21, 2026 Intention to Designate 299 Dundas St E, Flamborough (Crooker House) The City of Hamilton intends to designate 299 Dundas Street East, Flamborough under Section 29 of the Ontario Heritage Act, as being a property of cultural heritage value.
+time
+Dec 21, 2026
+end of time
+Intention to Designate 299 Dundas St E, Flamborough (Crooker House)
+paragraph
+The City of Hamilton intends to designate 299 Dundas Street East, Flamborough under Section 29 of the Ontario Heritage Act, as being a property of cultural heritage value.
+end of paragraph
+end of link, Dec 21, 2026 Intention to Designate 299 Dundas St E, Flamborough (Crooker House) The City of Hamilton intends to designate 299 Dundas Street East, Flamborough under Section 29 of the Ontario Heritage Act, as being a property of cultural heritage value.
+image, icon of Gage Park Bandshell
+WHAT'S HAPPENING
+heading, UPCOMING EVENTS, level 2
+link, All Events
+article
+Chedoke Twin Pad Arena
+link, Ward 14 Councillor Sponsored Holiday Skate
+time
+December 27, 2026, 01:30
+end of time
+-
+time
+02:30pm
+end of time
+end of article
+article
+link, Stoney Creek Arena Ward 5 Councillor Sponsored Holiday Skate December 27, 2026, 02:00 - 04:00pm
+Stoney Creek Arena
+Ward 5 Councillor Sponsored Holiday Skate
+time
+December 27, 2026, 02:00
+end of time
+-
+time
+04:00pm
+end of time
+end of link, Stoney Creek Arena Ward 5 Councillor Sponsored Holiday Skate December 27, 2026, 02:00 - 04:00pm
+end of article
+article
+link, Coronation Arena Ward 1 Councillor Sponsored Holiday Skate December 27, 2026, 02:00 - 03:30pm
+Coronation Arena
+Ward 1 Councillor Sponsored Holiday Skate
+time
+December 27, 2026, 02:00
+end of time
+-
+time
+03:30pm
+end of time
+end of link, Coronation Arena Ward 1 Councillor Sponsored Holiday Skate December 27, 2026, 02:00 - 03:30pm
+end of article
+article
+link, Sir Allan MacNab Recreation Centre Ward 14 Councillor Sponsored Holiday Swim December 28, 2026, 01:00 - 02:30pm
+Sir Allan MacNab Recreation Centre
+Ward 14 Councillor Sponsored Holiday Swim
+time
+December 28, 2026, 01:00
+end of time
+-
+time
+02:30pm
+end of time
+end of link, Sir Allan MacNab Recreation Centre Ward 14 Councillor Sponsored Holiday Swim December 28, 2026, 01:00 - 02:30pm
+end of article
+heading, Land Acknowledgement, level 2
+paragraph
+The City of Hamilton is situated upon the traditional territories of the Erie, Neutral, Huron-Wendat, Haudenosaunee and Mississaugas. This land is covered by the Dish With One Spoon Wampum Belt Covenant, which was an agreement between the Haudenosaunee and Anishinaabek to share and care for the reso…
+end of paragraph
+paragraph
+Today, the City of Hamilton is home to many Indigenous people from across Turtle Island (North America) and we recognize that we must do more to learn about the rich history of this land so that we can better understand our roles as residents, neighbours, partners and caretakers.
+end of paragraph
+paragraph
+link, Learn more about Indigenous Relations
+end of paragraph
+article
+link, Watch Hamilton Land Acknowledgement Reading (2019) on YouTube.
+image, Watch Hamilton Land Acknowledgement Reading (2019) on YouTube.
+graphics-document
+end of link, Watch Hamilton Land Acknowledgement Reading (2019) on YouTube.
+end of article
+image, Follow us
+Follow us
+heading, Get involved, level 2
+link, Follow the City on Instagram
+link, Follow the City on X
+link, Follow the City on Facebook
+link, Subscribe to Inside City of Hamilton YouTube
+X Post
+X Post
+end of article
+end of main
+form
+Was this information helpful?
+button, Yes
+button, No
+end of form
+contentinfo
+link, Home
+image, Home
+end of link, Home
+navigation, Footer (primary)
+heading, Footer (primary), level 2
+list
+listitem, level 1, position 1, set size 5
+link, People & Programs
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Home & Neighbourhood
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Build, Invest & Grow
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Things to Do
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, City & Council
+end of listitem, level 1, position 5, set size 5
+end of list
+end of navigation, Footer (primary)
+navigation, Footer (secondary)
+heading, Footer (secondary), level 2
+list
+listitem, level 1, position 1, set size 6
+link, Terms of Use
+end of listitem, level 1, position 1, set size 6
+listitem, level 1, position 2, set size 6
+link, Privacy
+end of listitem, level 1, position 2, set size 6
+listitem, level 1, position 3, set size 6
+link, Contact Us
+end of listitem, level 1, position 3, set size 6
+listitem, level 1, position 4, set size 6
+link, Translate
+end of listitem, level 1, position 4, set size 6
+listitem, level 1, position 5, set size 6
+link, Accessibility
+end of listitem, level 1, position 5, set size 6
+listitem, level 1, position 6, set size 6
+link, Media Room
+end of listitem, level 1, position 6, set size 6
+end of list
+end of navigation, Footer (secondary)
+paragraph
+Subscribe to the City of Hamilton’s updates and notifications to stay informed on latest news, events, city services and more!
+end of paragraph
+link, Subscribe to e-Updates
+list
+listitem, level 1, position 1, set size 5
+link, X
+X
+end of link, X
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Facebook
+Facebook
+end of link, Facebook
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Youtube
+Youtube
+end of link, Youtube
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Instagram
+Instagram
+end of link, Instagram
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, LinkedIn
+LinkedIn
+end of link, LinkedIn
+end of listitem, level 1, position 5, set size 5
+end of list
+paragraph
+©2024 City of Hamilton
+end of paragraph
+end of contentinfo
+status
+status
+alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+heading, Cookies, level 2
+end of alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+not busy
+end of document
+
+========================================================================
+https://www.hamilton.ca/things-do/recreation/programs
+Title: Programs | City of Hamilton
+Controls and images with no name: none found
+Fields named only by a placeholder: none found
+
+document
+link, Skip to main content
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NG98MJ9" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+banner
+link, Home
+image, Home
+end of link, Home
+link, Translate this page
+button, Translate this page
+end of link, Translate this page
+button, I Want To
+button, Search
+button, Open the menu
+end of banner
+main
+article
+image, icon of a group of people throwing a ball and being active
+Recreation
+heading, Programs, level 1
+link, icon of a megaphone Happy Holidays: What's Open & Closed
+image, icon of a megaphone
+paragraph
+Happy Holidays: What's Open & Closed
+end of paragraph
+end of link, icon of a megaphone Happy Holidays: What's Open & Closed
+navigation, Breadcrumb
+heading, Breadcrumb, level 2
+list
+listitem, level 1, position 1, set size 4
+link, Home
+end of listitem, level 1, position 1, set size 4
+listitem, level 1, position 2, set size 4
+link, Things To Do
+end of listitem, level 1, position 2, set size 4
+listitem, level 1, position 3, set size 4
+link, Recreation
+end of listitem, level 1, position 3, set size 4
+listitem, level 1, position 4, set size 4
+Programs
+end of listitem, level 1, position 4, set size 4
+end of list
+end of navigation, Breadcrumb
+list
+listitem, level 1, position 1, set size 10
+link, Recreation
+end of listitem, level 1, position 1, set size 10
+listitem, level 1, position 2, set size 10
+link, Programs, current page
+end of listitem, level 1, position 2, set size 10
+listitem, level 1, position 3, set size 10
+link, Adapted and Inclusive Programming
+end of listitem, level 1, position 3, set size 10
+listitem, level 1, position 4, set size 10
+link, Drop-In Programs
+end of listitem, level 1, position 4, set size 10
+listitem, level 1, position 5, set size 10
+link, Outdoor Programs
+end of listitem, level 1, position 5, set size 10
+listitem, level 1, position 6, set size 10
+link, Registered Programs
+end of listitem, level 1, position 6, set size 10
+listitem, level 1, position 7, set size 10
+link, Sport & Athlete Development
+end of listitem, level 1, position 7, set size 10
+listitem, level 1, position 8, set size 10
+link, Older Adult 55+ Programs
+end of listitem, level 1, position 8, set size 10
+listitem, level 1, position 9, set size 10
+link, Camp Kidaca
+end of listitem, level 1, position 9, set size 10
+listitem, level 1, position 10, set size 10
+link, The Centre - Youth Recreation
+end of listitem, level 1, position 10, set size 10
+end of list
+Related Content
+list
+listitem, level 1, position 1, set size 4
+link, link to Locations
+Locations
+end of link, link to Locations
+end of listitem, level 1, position 1, set size 4
+listitem, level 1, position 2, set size 4
+link, link to How to Register
+How to Register
+end of link, link to How to Register
+end of listitem, level 1, position 2, set size 4
+listitem, level 1, position 3, set size 4
+link, link to Customer Service
+Customer Service
+end of link, link to Customer Service
+end of listitem, level 1, position 3, set size 4
+listitem, level 1, position 4, set size 4
+link, link to Recreation Assistance Program
+Recreation Assistance Program
+end of link, link to Recreation Assistance Program
+end of listitem, level 1, position 4, set size 4
+end of list
+article
+image, Children in an indoor pool being taught to swim by an adult
+end of article
+heading, Winter Programs, level 2
+paragraph
+strong
+Registration for Winter programs starts at 8am on December 9, 10 & 11
+end of strong
+end of paragraph
+paragraph
+Programs will be available for review on Monday, November 9, 2026
+end of paragraph
+paragraph
+Programs at Senior Centres (Sackville, Flamborough, & Ancaster Seniors) will start registration on December 11.
+end of paragraph
+link, Log in to your account
+link, Browse Programs
+paragraph
+The City of Hamilton Recreation Division is pleased to offer a wide selection of programs for all ages and skill levels.
+end of paragraph
+link, Registered Programs Browse and register for sessional programs that take place over the course of several weeks.
+heading, Registered Programs, level 3
+Browse and register for sessional programs that take place over the course of several weeks.
+end of link, Registered Programs Browse and register for sessional programs that take place over the course of several weeks.
+link, Drop-In Programs Explore and participate in a variety of swim, gym and skate programs.
+heading, Drop-In Programs, level 3
+Explore and participate in a variety of swim, gym and skate programs.
+end of link, Drop-In Programs Explore and participate in a variety of swim, gym and skate programs.
+link, Older Adult 55+ Programs Explore registered, drop-in and virtual programs available for older adults 55+.
+heading, Older Adult 55+ Programs, level 3
+Explore registered, drop-in and virtual programs available for older adults 55+.
+end of link, Older Adult 55+ Programs Explore registered, drop-in and virtual programs available for older adults 55+.
+link, Adapted & Inclusive Programming Recreation offers a wide range of programs and services that are inclusive to all residents
+heading, Adapted & Inclusive Programming, level 3
+Recreation offers a wide range of programs and services that are inclusive to all residents
+end of link, Adapted & Inclusive Programming Recreation offers a wide range of programs and services that are inclusive to all residents
+link, Outdoor Programs With walking trails, skating, winter golf and disc golf, tobogganing and more, there are plenty of ways to enjoy the outdoors this winter.
+heading, Outdoor Programs, level 3
+With walking trails, skating, winter golf and disc golf, tobogganing and more, there are plenty of ways to enjoy the outdoors this winter.
+end of link, Outdoor Programs With walking trails, skating, winter golf and disc golf, tobogganing and more, there are plenty of ways to enjoy the outdoors this winter.
+link, Camp Kidaca Ontario Camps Association and HIGH FIVE® accredited full day, and week long day camp programs.
+heading, Camp Kidaca, level 3
+Ontario Camps Association and HIGH FIVE® accredited full day, and week long day camp programs.
+end of link, Camp Kidaca Ontario Camps Association and HIGH FIVE® accredited full day, and week long day camp programs.
+link, The Centre - Youth Recreation, employment and training opportunities for youth.
+heading, The Centre - Youth, level 3
+Recreation, employment and training opportunities for youth.
+end of link, The Centre - Youth Recreation, employment and training opportunities for youth.
+link, Sport & Athlete Development Resources and guidance for recreational sports programs.
+heading, Sport & Athlete Development, level 3
+Resources and guidance for recreational sports programs.
+end of link, Sport & Athlete Development Resources and guidance for recreational sports programs.
+link, Advanced Leadership Programs Learn new skills and apply existing knowledge to be at the forefront of aquatic and leadership roles.
+heading, Advanced Leadership Programs, level 3
+Learn new skills and apply existing knowledge to be at the forefront of aquatic and leadership roles.
+end of link, Advanced Leadership Programs Learn new skills and apply existing knowledge to be at the forefront of aquatic and leadership roles.
+separator, orientated horizontally, max value 100, min value 0
+heading, Accreditations, level 3
+paragraph
+strong
+Ontario Camps Association (OCA)
+end of strong
+The OCA logo identifies to campers, their families and staff that we meet industry standards – only accredited camps are able to use the OCA logo on literature and on their signs.
+end of paragraph
+paragraph
+For more information, parents can visit:
+link, www.ontariocampsassociation.ca, external link
+end of paragraph
+article
+image, OCA Logo
+end of article
+paragraph
+strong
+HIGH FIVE®
+end of strong
+The City of Hamilton Recreation Division is a HIGH FIVE® Accredited Organization and as such serves as the benchmark for excellence in children’s recreation and sport programming, focused on healthy child development and offering the highest recognized levels of quality and safety.
+end of paragraph
+paragraph
+For more information, parents can visit:
+link, www.highfive.org
+end of paragraph
+article
+image, High Five logo
+end of article
+Date modified
+time, Monday, November 30, 2026 - 09:24
+November 30, 2026
+end of time, Monday, November 30, 2026 - 09:24
+end of article
+end of main
+form
+Was this information helpful?
+button, Yes
+button, No
+end of form
+contentinfo
+link, Home
+image, Home
+end of link, Home
+navigation, Footer (primary)
+heading, Footer (primary), level 2
+list
+listitem, level 1, position 1, set size 5
+link, People & Programs
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Home & Neighbourhood
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Build, Invest & Grow
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Things to Do
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, City & Council
+end of listitem, level 1, position 5, set size 5
+end of list
+end of navigation, Footer (primary)
+navigation, Footer (secondary)
+heading, Footer (secondary), level 2
+list
+listitem, level 1, position 1, set size 6
+link, Terms of Use
+end of listitem, level 1, position 1, set size 6
+listitem, level 1, position 2, set size 6
+link, Privacy
+end of listitem, level 1, position 2, set size 6
+listitem, level 1, position 3, set size 6
+link, Contact Us
+end of listitem, level 1, position 3, set size 6
+listitem, level 1, position 4, set size 6
+link, Translate
+end of listitem, level 1, position 4, set size 6
+listitem, level 1, position 5, set size 6
+link, Accessibility
+end of listitem, level 1, position 5, set size 6
+listitem, level 1, position 6, set size 6
+link, Media Room
+end of listitem, level 1, position 6, set size 6
+end of list
+end of navigation, Footer (secondary)
+paragraph
+Subscribe to the City of Hamilton’s updates and notifications to stay informed on latest news, events, city services and more!
+end of paragraph
+link, Subscribe to e-Updates
+list
+listitem, level 1, position 1, set size 5
+link, X
+X
+end of link, X
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Facebook
+Facebook
+end of link, Facebook
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Youtube
+Youtube
+end of link, Youtube
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Instagram
+Instagram
+end of link, Instagram
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, LinkedIn
+LinkedIn
+end of link, LinkedIn
+end of listitem, level 1, position 5, set size 5
+end of list
+paragraph
+©2024 City of Hamilton
+end of paragraph
+end of contentinfo
+status
+alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+heading, Cookies, level 2
+end of alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+not busy
+end of document
+
+========================================================================
+https://www.hamilton.ca/home-neighbourhood/property-taxes/property-tax-billing
+Title: Property Tax Billing | City of Hamilton
+Controls and images with no name: none found
+Fields named only by a placeholder: none found
+
+document
+link, Skip to main content
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NG98MJ9" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+banner
+link, Home
+image, Home
+end of link, Home
+link, Translate this page
+button, Translate this page
+end of link, Translate this page
+button, I Want To
+button, Search
+button, Open the menu
+end of banner
+main
+article
+image, Understanding your tax bill
+Property Taxes
+heading, Property Tax Billing, level 1
+link, icon of a megaphone Tax Scam Alert
+image, icon of a megaphone
+paragraph
+Tax Scam Alert
+end of paragraph
+end of link, icon of a megaphone Tax Scam Alert
+link, icon of a megaphone Happy Holidays: What's Open & Closed
+image, icon of a megaphone
+paragraph
+Happy Holidays: What's Open & Closed
+end of paragraph
+end of link, icon of a megaphone Happy Holidays: What's Open & Closed
+navigation, Breadcrumb
+heading, Breadcrumb, level 2
+list
+listitem, level 1, position 1, set size 4
+link, Home
+end of listitem, level 1, position 1, set size 4
+listitem, level 1, position 2, set size 4
+link, Home & Neighbourhood
+end of listitem, level 1, position 2, set size 4
+listitem, level 1, position 3, set size 4
+link, Property Taxes
+end of listitem, level 1, position 3, set size 4
+listitem, level 1, position 4, set size 4
+Property Tax Billing
+end of listitem, level 1, position 4, set size 4
+end of list
+end of navigation, Breadcrumb
+list
+listitem, level 1, position 1, set size 11
+link, Property Taxes
+end of listitem, level 1, position 1, set size 11
+listitem, level 1, position 2, set size 11
+link, Property Tax Billing, current page
+end of listitem, level 1, position 2, set size 11
+listitem, level 1, position 3, set size 11
+link, Changes to Your Property Tax Bill
+end of listitem, level 1, position 3, set size 11
+listitem, level 1, position 4, set size 11
+link, Pay Your Property Tax
+end of listitem, level 1, position 4, set size 11
+listitem, level 1, position 5, set size 11
+link, Property Tax Billing By-laws
+end of listitem, level 1, position 5, set size 11
+listitem, level 1, position 6, set size 11
+link, Property Tax Due Dates and Penalties
+end of listitem, level 1, position 6, set size 11
+listitem, level 1, position 7, set size 11
+link, Request for Tax Certificate
+end of listitem, level 1, position 7, set size 11
+listitem, level 1, position 8, set size 11
+link, Sale of Properties for Tax Arrears
+end of listitem, level 1, position 8, set size 11
+listitem, level 1, position 9, set size 11
+link, Tax Assistance Programs
+end of listitem, level 1, position 9, set size 11
+listitem, level 1, position 10, set size 11
+link, Understanding Your Property Tax Bill
+end of listitem, level 1, position 10, set size 11
+listitem, level 1, position 11, set size 11
+link, eBilling for Property Tax
+end of listitem, level 1, position 11, set size 11
+end of list
+article
+image, Laptop on desk with cup of coffee showing eBilling portal
+end of article
+Ebilling Portal
+heading, Register for Property Tax eBilling, level 2
+paragraph
+Taxpayers can register to receive their City of Hamilton property tax bills electronically via the City’s new online eBilling portal.
+end of paragraph
+link, Learn more about eBilling
+paragraph
+Learn about your property tax bill including due dates, how to pay, making changes and available assistance programs.
+end of paragraph
+link, How to read your tax bill Helpful explanations for reading and understanding your property tax bill.
+heading, How to read your tax bill, level 3
+Helpful explanations for reading and understanding your property tax bill.
+end of link, How to read your tax bill Helpful explanations for reading and understanding your property tax bill.
+link, Pay your Property Tax The City of Hamilton offers five convenient ways to pay your property taxes.
+heading, Pay your Property Tax, level 3
+The City of Hamilton offers five convenient ways to pay your property taxes.
+end of link, Pay your Property Tax The City of Hamilton offers five convenient ways to pay your property taxes.
+link, Make changes to your property tax bill Keep your information up to date so you receive your property tax bill on time and avoid late penalties and interest charges.
+heading, Make changes to your property tax bill, level 3
+Keep your information up to date so you receive your property tax bill on time and avoid late penalties and interest charges.
+end of link, Make changes to your property tax bill Keep your information up to date so you receive your property tax bill on time and avoid late penalties and interest charges.
+link, Register for eBilling for Property Taxes The City has a new eBilling service for property tax bills that will allow taxpayers to receive their tax bills electronically.
+heading, Register for eBilling for Property Taxes, level 3
+The City has a new eBilling service for property tax bills that will allow taxpayers to receive their tax bills electronically.
+end of link, Register for eBilling for Property Taxes The City has a new eBilling service for property tax bills that will allow taxpayers to receive their tax bills electronically.
+link, Due Dates and Penalties Property tax bills are sent out twice per year, in early February and early June. Learn about the payment due dates and penalties.
+heading, Due Dates and Penalties, level 3
+Property tax bills are sent out twice per year, in early February and early June. Learn about the payment due dates and penalties.
+end of link, Due Dates and Penalties Property tax bills are sent out twice per year, in early February and early June. Learn about the payment due dates and penalties.
+link, Tax Assistance Programs There are various tax assistance programs available for residential taxpayers based on age or income.
+heading, Tax Assistance Programs, level 3
+There are various tax assistance programs available for residential taxpayers based on age or income.
+end of link, Tax Assistance Programs There are various tax assistance programs available for residential taxpayers based on age or income.
+link, Request for Tax Certificate A tax certificate is generally purchased by lawyers dealing with property sales or when a mortgage is being approved for a property.
+heading, Request for Tax Certificate, level 3
+A tax certificate is generally purchased by lawyers dealing with property sales or when a mortgage is being approved for a property.
+end of link, Request for Tax Certificate A tax certificate is generally purchased by lawyers dealing with property sales or when a mortgage is being approved for a property.
+link, Sale of Properties for Tax Arrears If property taxes are two calendar years in arrears, the City can register a lien or Tax Arrears Certificate on title.
+heading, Sale of Properties for Tax Arrears, level 3
+If property taxes are two calendar years in arrears, the City can register a lien or Tax Arrears Certificate on title.
+end of link, Sale of Properties for Tax Arrears If property taxes are two calendar years in arrears, the City can register a lien or Tax Arrears Certificate on title.
+link, Property Tax Billing By-laws Review the City's property tax billing by-laws
+heading, Property Tax Billing By-laws, level 3
+Review the City's property tax billing by-laws
+end of link, Property Tax Billing By-laws Review the City's property tax billing by-laws
+article
+image, Example of City of Hamilton tax bill - first page
+end of article
+Find out How to
+heading, Understand your Property Tax Bill, level 2
+paragraph
+Get a breakdown of the specific parts of your bill, and what the different tax class codes mean.
+end of paragraph
+link, Understanding your Property Tax Bill
+Date modified
+time, Tuesday, April 8, 2025 - 10:06
+April 08, 2025
+end of time, Tuesday, April 8, 2025 - 10:06
+end of article
+end of main
+form
+Was this information helpful?
+button, Yes
+button, No
+end of form
+contentinfo
+link, Home
+image, Home
+end of link, Home
+navigation, Footer (primary)
+heading, Footer (primary), level 2
+list
+listitem, level 1, position 1, set size 5
+link, People & Programs
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Home & Neighbourhood
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Build, Invest & Grow
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Things to Do
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, City & Council
+end of listitem, level 1, position 5, set size 5
+end of list
+end of navigation, Footer (primary)
+navigation, Footer (secondary)
+heading, Footer (secondary), level 2
+list
+listitem, level 1, position 1, set size 6
+link, Terms of Use
+end of listitem, level 1, position 1, set size 6
+listitem, level 1, position 2, set size 6
+link, Privacy
+end of listitem, level 1, position 2, set size 6
+listitem, level 1, position 3, set size 6
+link, Contact Us
+end of listitem, level 1, position 3, set size 6
+listitem, level 1, position 4, set size 6
+link, Translate
+end of listitem, level 1, position 4, set size 6
+listitem, level 1, position 5, set size 6
+link, Accessibility
+end of listitem, level 1, position 5, set size 6
+listitem, level 1, position 6, set size 6
+link, Media Room
+end of listitem, level 1, position 6, set size 6
+end of list
+end of navigation, Footer (secondary)
+paragraph
+Subscribe to the City of Hamilton’s updates and notifications to stay informed on latest news, events, city services and more!
+end of paragraph
+link, Subscribe to e-Updates
+list
+listitem, level 1, position 1, set size 5
+link, X
+X
+end of link, X
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Facebook
+Facebook
+end of link, Facebook
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Youtube
+Youtube
+end of link, Youtube
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Instagram
+Instagram
+end of link, Instagram
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, LinkedIn
+LinkedIn
+end of link, LinkedIn
+end of listitem, level 1, position 5, set size 5
+end of list
+paragraph
+©2024 City of Hamilton
+end of paragraph
+end of contentinfo
+status
+alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+heading, Cookies, level 2
+end of alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+not busy
+end of document
+
+========================================================================
+https://www.hamilton.ca/city-council/contact-us
+Title: Contact Us | City of Hamilton
+Controls and images with no name: none found
+Fields named only by a placeholder: none found
+
+document
+link, Skip to main content
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NG98MJ9" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+banner
+link, Home
+image, Home
+end of link, Home
+link, Translate this page
+button, Translate this page
+end of link, Translate this page
+button, I Want To
+button, Search
+button, Open the menu
+end of banner
+main
+article
+image, icon of a web page and speech bubble/help text.
+City & Council
+heading, Contact Us, level 1
+link, icon of a megaphone Happy Holidays: What's Open & Closed
+image, icon of a megaphone
+paragraph
+Happy Holidays: What's Open & Closed
+end of paragraph
+end of link, icon of a megaphone Happy Holidays: What's Open & Closed
+navigation, Breadcrumb
+heading, Breadcrumb, level 2
+list
+listitem, level 1, position 1, set size 3
+link, Home
+end of listitem, level 1, position 1, set size 3
+listitem, level 1, position 2, set size 3
+link, City & Council
+end of listitem, level 1, position 2, set size 3
+listitem, level 1, position 3, set size 3
+Contact Us
+end of listitem, level 1, position 3, set size 3
+end of list
+end of navigation, Breadcrumb
+list
+listitem, level 1, position 1, set size 3
+link, City & Council
+end of listitem, level 1, position 1, set size 3
+listitem, level 1, position 2, set size 3
+link, Contact Us, current page
+end of listitem, level 1, position 2, set size 3
+listitem, level 1, position 3, set size 3
+link, Municipal Service Centres
+end of listitem, level 1, position 3, set size 3
+end of list
+Related Content
+list
+listitem, level 1, position 1, set size 2
+link, link to City Directory
+City Directory
+end of link, link to City Directory
+end of listitem, level 1, position 1, set size 2
+listitem, level 1, position 2, set size 2
+link, link to Senior Leadership Team
+Senior Leadership Team
+end of link, link to Senior Leadership Team
+end of listitem, level 1, position 2, set size 2
+end of list
+paragraph
+City of Hamilton offices are open
+strong
+Monday to Friday from 8:30 am to 4:30 pm
+end of strong
+and are closed on all statutory holidays.
+end of paragraph
+paragraph
+These hours do not apply to facilities, programs and services that normally operate outside of core business hours.
+end of paragraph
+image, icon of two people at a service counter
+heading, In-Person, level 2
+paragraph
+Visit City Hall or a
+link, Municipal Service Centre, Municipal Service Centres
+end of paragraph
+image, icon of a customer service representative
+heading, By Phone, level 2
+paragraph
+link, Call 905-546-2489
+strong
+Call 905-546-2489
+end of strong
+end of link, Call 905-546-2489
+end of paragraph
+paragraph
+The Bell Canada Relay Service is available to assist in placing a call from persons who use a TTY/teletypewriter.
+end of paragraph
+paragraph
+strong
+For TTY, type 711 for the operator
+end of strong
+. The operator will also assist in placing VCO (Voice Carry Over) and HCO (Hearing Carry Over) calls. There is no charge for local calls.
+end of paragraph
+paragraph
+strong
+Translation is available in 149 languages
+end of strong
+. When calling, callers can identify their language preference to be connected to the appropriate interpreter.
+end of paragraph
+image, icon of a phone and 24 hour clock
+heading, Emergency After Hours Service, level 2
+paragraph
+link, Call 905-546-2489
+strong
+Call 905-546-2489
+end of strong
+end of link, Call 905-546-2489
+end of paragraph
+paragraph
+Monday to Friday 4:30 pm to 8:30 am and weekends.
+end of paragraph
+paragraph
+Call for after hours emergencies involving roads, water mains, sewer systems, public health and safety issues.
+end of paragraph
+image, Icon of hand holding phone with approved screen
+heading, Online Form, level 2
+paragraph
+link, Ask a Question, External link to my.hamilton.ca
+end of paragraph
+paragraph
+link, Report a Problem, External link to my.hamilton.ca
+end of paragraph
+image, icon of a postal mailbox
+heading, By Mail, level 2
+paragraph
+strong
+Hamilton City Hall
+end of strong
+71 Main Street West
+Hamilton, Ontario
+L8P 4Y5
+end of paragraph
+image, icon of an envelope
+heading, By Email, level 2
+paragraph
+For
+strong
+individual City departments
+end of strong
+, use the
+link, alphabetical department contact list, City Directory
+end of paragraph
+paragraph
+For
+strong
+HSR Transit customer service inquiries
+end of strong
+:
+link, hsrserve@hamilton.ca
+end of paragraph
+paragraph
+For
+strong
+Public Health inquiries
+end of strong
+:
+link, publichealth@hamilton.ca
+end of paragraph
+paragraph
+For
+strong
+Recreation registration issues:
+end of strong
+link, recreation@hamilton.ca
+end of paragraph
+paragraph
+For
+strong
+technical issues when applying for Jobs online:
+end of strong
+link, talent@hamilton.ca, email
+end of paragraph
+paragraph
+For
+strong
+technical problems using hamilton.ca
+end of strong
+:
+link, webrequest@hamilton.ca
+end of paragraph
+Date modified
+time, Wednesday, September 16, 2026 - 09:34
+September 16, 2026
+end of time, Wednesday, September 16, 2026 - 09:34
+end of article
+end of main
+form
+Was this information helpful?
+button, Yes
+button, No
+end of form
+contentinfo
+link, Home
+image, Home
+end of link, Home
+navigation, Footer (primary)
+heading, Footer (primary), level 2
+list
+listitem, level 1, position 1, set size 5
+link, People & Programs
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Home & Neighbourhood
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Build, Invest & Grow
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Things to Do
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, City & Council
+end of listitem, level 1, position 5, set size 5
+end of list
+end of navigation, Footer (primary)
+navigation, Footer (secondary)
+heading, Footer (secondary), level 2
+list
+listitem, level 1, position 1, set size 6
+link, Terms of Use
+end of listitem, level 1, position 1, set size 6
+listitem, level 1, position 2, set size 6
+link, Privacy
+end of listitem, level 1, position 2, set size 6
+listitem, level 1, position 3, set size 6
+link, Contact Us, current page
+end of listitem, level 1, position 3, set size 6
+listitem, level 1, position 4, set size 6
+link, Translate
+end of listitem, level 1, position 4, set size 6
+listitem, level 1, position 5, set size 6
+link, Accessibility
+end of listitem, level 1, position 5, set size 6
+listitem, level 1, position 6, set size 6
+link, Media Room
+end of listitem, level 1, position 6, set size 6
+end of list
+end of navigation, Footer (secondary)
+paragraph
+Subscribe to the City of Hamilton’s updates and notifications to stay informed on latest news, events, city services and more!
+end of paragraph
+link, Subscribe to e-Updates
+list
+listitem, level 1, position 1, set size 5
+link, X
+X
+end of link, X
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Facebook
+Facebook
+end of link, Facebook
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Youtube
+Youtube
+end of link, Youtube
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Instagram
+Instagram
+end of link, Instagram
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, LinkedIn
+LinkedIn
+end of link, LinkedIn
+end of listitem, level 1, position 5, set size 5
+end of list
+paragraph
+©2024 City of Hamilton
+end of paragraph
+end of contentinfo
+status
+alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+heading, Cookies, level 2
+end of alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+not busy
+end of document
+
+========================================================================
+https://www.hamilton.ca/people-programs/inclusion-diversity-equity-accessibility/accessibility-services/accessibility-0
+Title: Accessibility Feedback/Complaint Form | City of Hamilton
+Controls and images with no name: none found
+Fields named only by a placeholder: none found
+
+document
+link, Skip to main content
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NG98MJ9" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+banner
+link, Home
+image, Home
+end of link, Home
+link, Translate this page
+button, Translate this page
+end of link, Translate this page
+button, I Want To
+button, Search
+button, Open the menu
+end of banner
+main
+article
+image, icon of person using a wheelchair, wheel is a heart shape
+Accessibility Services
+heading, Accessibility Feedback/Complaint Form, level 1
+navigation, Breadcrumb
+heading, Breadcrumb, level 2
+list
+listitem, level 1, position 1, set size 5
+link, Home
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, People & Programs
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Inclusion, Diversity, Equity & Accessibility
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Accessibility Services
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+Accessibility Feedback/Complaint Form
+end of listitem, level 1, position 5, set size 5
+end of list
+end of navigation, Breadcrumb
+list
+listitem, level 1, position 1, set size 6
+link, Inclusion, Diversity, Equity & Accessibility
+end of listitem, level 1, position 1, set size 6
+listitem, level 1, position 2, set size 6
+link, Accessibility Services
+end of listitem, level 1, position 2, set size 6
+listitem, level 1, position 3, set size 6
+link, Accessibility Feedback/Complaint Form, current page
+end of listitem, level 1, position 3, set size 6
+listitem, level 1, position 4, set size 6
+link, Accessibility Guidelines & Policies
+end of listitem, level 1, position 4, set size 6
+listitem, level 1, position 5, set size 6
+link, Accessibility Statement
+end of listitem, level 1, position 5, set size 6
+listitem, level 1, position 6, set size 6
+link, Multi-Year Accessibility Plan
+end of listitem, level 1, position 6, set size 6
+end of list
+form
+paragraph
+The City of Hamilton strives to improve accessibility for our residents and visitors with disabilities.
+end of paragraph
+paragraph
+We welcome your feedback, comments, questions, complaints and suggestions about the provision of our goods, services and programs to persons with disabilities.
+end of paragraph
+separator, orientated horizontally, max value 100, min value 0
+paragraph
+Answers to fields and questions with an asterisk ( * ) are mandatory
+end of paragraph
+group, This is a:
+This is a:
+This is a:
+end, This is a:
+radio, Complaint, not checked, position 1, set size 4
+Complaint
+radio, Compliment, not checked, position 2, set size 4
+Compliment
+radio, Suggestion, not checked, position 3, set size 4
+Suggestion
+radio, Question, not checked, position 4, set size 4
+Question
+end of group, This is a:
+Date:
+Date:
+Description of your concern, complaint or suggestion:
+For complaints/concerns, please include the location and date the incident occurred.
+textbox, Description of your concern, complaint or suggestion:, For complaints/concerns, please include the location and date the incident occurred., required
+group, Contact Information
+Contact Information
+Contact Information
+end, Contact Information
+group, Your Contact Information
+Your Contact Information
+Your Contact Information
+end, Your Contact Information
+Name
+textbox, Name
+Email
+textbox, Email
+Phone
+textbox, Phone
+Address
+textbox, Address
+ZIP/Postal Code
+textbox, ZIP/Postal Code
+Fax
+textbox, Fax
+end of group, Your Contact Information
+end of group, Contact Information
+group, Would you like us to inform you of the outcome of your feedback?
+Would you like us to inform you of the outcome of your feedback?
+Would you like us to inform you of the outcome of your feedback?
+end, Would you like us to inform you of the outcome of your feedback?
+radio, Yes, not checked, position 1, set size 2
+Yes
+radio, No, not checked, position 2, set size 2
+No
+end of group, Would you like us to inform you of the outcome of your feedback?
+paragraph
+Notice of Collection
+end of paragraph
+separator, orientated horizontally, max value 100, min value 0
+paragraph
+Personal information on this form is collected under the authority of Section 238 of the Municipal Act, 2001, S.O.2001, c.25 (as amended) and will be used to respond to the feedback provided and for reporting requirements pursuant to O/Reg. 429/07 Customer Service Standards.
+end of paragraph
+paragraph
+Questions about this collection should be directed to:
+strong
+Human Rights, Diversity and Inclusion
+end of strong
+120 King Street West, 9th Floor,
+Hamilton, ON L8P 4V2
+Tel:
+link, 905-546-2424 ext. 8080
+Fax: 905-546-2062
+Email:
+link, aoda@hamilton.ca, email link
+end of paragraph
+button, Submit
+end of form
+Date modified
+time, Saturday, September 17, 2022 - 11:42
+September 17, 2022
+end of time, Saturday, September 17, 2022 - 11:42
+end of article
+end of main
+form
+Was this information helpful?
+button, Yes
+button, No
+end of form
+contentinfo
+link, Home
+image, Home
+end of link, Home
+navigation, Footer (primary)
+heading, Footer (primary), level 2
+list
+listitem, level 1, position 1, set size 5
+link, People & Programs
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Home & Neighbourhood
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Build, Invest & Grow
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Things to Do
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, City & Council
+end of listitem, level 1, position 5, set size 5
+end of list
+end of navigation, Footer (primary)
+navigation, Footer (secondary)
+heading, Footer (secondary), level 2
+list
+listitem, level 1, position 1, set size 6
+link, Terms of Use
+end of listitem, level 1, position 1, set size 6
+listitem, level 1, position 2, set size 6
+link, Privacy
+end of listitem, level 1, position 2, set size 6
+listitem, level 1, position 3, set size 6
+link, Contact Us
+end of listitem, level 1, position 3, set size 6
+listitem, level 1, position 4, set size 6
+link, Translate
+end of listitem, level 1, position 4, set size 6
+listitem, level 1, position 5, set size 6
+link, Accessibility
+end of listitem, level 1, position 5, set size 6
+listitem, level 1, position 6, set size 6
+link, Media Room
+end of listitem, level 1, position 6, set size 6
+end of list
+end of navigation, Footer (secondary)
+paragraph
+Subscribe to the City of Hamilton’s updates and notifications to stay informed on latest news, events, city services and more!
+end of paragraph
+link, Subscribe to e-Updates
+list
+listitem, level 1, position 1, set size 5
+link, X
+X
+end of link, X
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Facebook
+Facebook
+end of link, Facebook
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Youtube
+Youtube
+end of link, Youtube
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Instagram
+Instagram
+end of link, Instagram
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, LinkedIn
+LinkedIn
+end of link, LinkedIn
+end of listitem, level 1, position 5, set size 5
+end of list
+paragraph
+©2024 City of Hamilton
+end of paragraph
+end of contentinfo
+status
+alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+heading, Cookies, level 2
+end of alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+not busy
+end of document
+
+========================================================================
+https://www.hamilton.ca/home-neighbourhood/hsr/schedule-route-tools/schedules-detours
+Title: Schedules & Detours | City of Hamilton
+Controls and images with no name: 2 combobox
+Fields named only by a placeholder: 1 textbox
+
+document
+link, Skip to main content
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NG98MJ9" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+banner
+link, Home
+image, Home
+end of link, Home
+link, Translate this page
+button, Translate this page
+end of link, Translate this page
+button, I Want To
+button, Search
+button, Open the menu
+end of banner
+main
+article
+image, icon of mobile app
+Schedule & Route Tools
+heading, Schedules & Detours, level 1
+link, icon of a megaphone Happy Holidays: What's Open & Closed
+image, icon of a megaphone
+paragraph
+Happy Holidays: What's Open & Closed
+end of paragraph
+end of link, icon of a megaphone Happy Holidays: What's Open & Closed
+navigation, Breadcrumb
+heading, Breadcrumb, level 2
+list
+listitem, level 1, position 1, set size 5
+link, Home
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Home & Neighbourhood
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, HSR
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Schedule & Route Tools
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+Schedules & Detours
+end of listitem, level 1, position 5, set size 5
+end of list
+end of navigation, Breadcrumb
+list
+listitem, level 1, position 1, set size 8
+link, HSR
+end of listitem, level 1, position 1, set size 8
+listitem, level 1, position 2, set size 8
+link, Schedule & Route Tools
+end of listitem, level 1, position 2, set size 8
+listitem, level 1, position 3, set size 8
+link, Schedules & Detours, current page
+end of listitem, level 1, position 3, set size 8
+listitem, level 1, position 4, set size 8
+link, HSR Holiday Schedules
+end of listitem, level 1, position 4, set size 8
+listitem, level 1, position 5, set size 8
+link, Trip Planning Tools
+end of listitem, level 1, position 5, set size 8
+listitem, level 1, position 6, set size 8
+link, HSR myRide On-Demand
+end of listitem, level 1, position 6, set size 8
+listitem, level 1, position 7, set size 8
+link, Trans-Cab
+end of listitem, level 1, position 7, set size 8
+listitem, level 1, position 8, set size 8
+link, Hamilton Tiger-Cats & HSR
+end of listitem, level 1, position 8, set size 8
+end of list
+article
+image, Illustration of a light rail transit vehicle
+end of article
+Main & Ottawa Closure
+paragraph
+What residents, businesses, HSR customers and pedestrians need to know during construction.
+end of paragraph
+paragraph
+link, Get the latest updates, Main & Ottawa Closure Updates
+end of paragraph
+article
+image, decorative blue line
+end of article
+Thank you for taking transit and riding the HSR!
+paragraph
+For inquiries or alternative formats contact HSR Information.
+link, Call 905-546-2489, phone
+end of paragraph
+article
+image, woman and child sitting on a bus dressed for winter
+end of article
+heading, Bus News Winter 2026/27, level 2
+paragraph
+strong
+Starting Sunday, December 27, 2026, there will be changes to service and schedules on some HSR routes.
+end of strong
+Check your departure time at
+link, hamilton.ca/HSRschedules, Schedules & Detours
+strong
+hamilton.ca/HSRschedules
+end of strong
+end of link, hamilton.ca/HSRschedules, Schedules & Detours
+or in your favourite trip planning app before you travel.
+end of paragraph
+link, Read the Winter Bus News
+heading, Bus Stop Changes, level 2
+paragraph
+A few stops will be will be closed this summer, but service will be provided at new stop locations or at alternative stops close by. Several stops will also be renamed.
+end of paragraph
+button, Review Bus Stop Changes
+heading, Real-time & PDF Schedule Route Information, level 2
+list
+listitem, level 1, position 1, set size 4
+Navigation apps such as
+link, Apple Maps, external link to Apple Maps
+and
+link, Google Maps, external link to Google Maps
+end of listitem, level 1, position 1, set size 4
+listitem, level 1, position 2, set size 4
+Real-time transit apps such as
+link, Transit App, external link to Transit
+(The City of Hamilton does not own, operate, or endorse third‑party transit apps. Information provided through these apps is for convenience only.)
+end of listitem, level 1, position 2, set size 4
+listitem, level 1, position 3, set size 4
+link, HSR service disruptions alert map, external link to alert map
+end of listitem, level 1, position 3, set size 4
+listitem, level 1, position 4, set size 4
+Download PDF schedules below
+end of listitem, level 1, position 4, set size 4
+end of list
+paragraph
+Schedules are also available in alternate formats upon request. Please contact HSR Customer Service at
+link, hsrserve@hamilton.ca, email
+strong
+hsrserve@hamilton.ca
+end of strong
+end of link, hsrserve@hamilton.ca, email
+for assistance.
+end of paragraph
+form
+combobox, All, has popup listbox, not expanded [no name]
+option, All Routes, All, selected, position 1, set size 37
+option, 1 - KING, 597, not selected, position 2, set size 37
+option, 2 - BARTON, 598, not selected, position 3, set size 37
+option, 3 - CANNON, 599, not selected, position 4, set size 37
+option, 4 - BAYFRONT, 600, not selected, position 5, set size 37
+option, 5 - DELAWARE, 601, not selected, position 6, set size 37
+option, 6 - ABERDEEN, 602, not selected, position 7, set size 37
+option, 7 - LOCKE, 603, not selected, position 8, set size 37
+option, 8 - YORK, 604, not selected, position 9, set size 37
+option, 9 - ROCK GARDENS, 605, not selected, position 10, set size 37
+option, 10 - B LINE EXPRESS, 606, not selected, position 11, set size 37
+option, 11 - PARKDALE, 607, not selected, position 12, set size 37
+option, 12 - WENTWORTH, 608, not selected, position 13, set size 37
+option, 16 - ANCASTER, 609, not selected, position 14, set size 37
+option, 18 - WATERDOWN MOUNTAINEER, 610, not selected, position 15, set size 37
+option, 20 - A-LINE EXPRESS, 611, not selected, position 16, set size 37
+option, 21 - UPPER KENILWORTH, 612, not selected, position 17, set size 37
+option, 22 - UPPER OTTAWA, 613, not selected, position 18, set size 37
+option, 23 - UPPER GAGE, 614, not selected, position 19, set size 37
+option, 24 - UPPER SHERMAN, 615, not selected, position 20, set size 37
+option, 25 - UPPER WENTWORTH, 616, not selected, position 21, set size 37
+option, 26 - UPPER WELLINGTON, 617, not selected, position 22, set size 37
+option, 27 - UPPER JAMES, 618, not selected, position 23, set size 37
+option, 33 - SANATORIUM, 619, not selected, position 24, set size 37
+option, 34 - UPPER PARADISE, 620, not selected, position 25, set size 37
+option, 35 - COLLEGE, 621, not selected, position 26, set size 37
+option, 41 - MOHAWK, 622, not selected, position 27, set size 37
+option, 42 - MOHAWK EAST, 623, not selected, position 28, set size 37
+option, 43 - STONE CHURCH, 624, not selected, position 29, set size 37
+option, 44 - RYMAL, 625, not selected, position 30, set size 37
+option, 51 - UNIVERSITY, 626, not selected, position 31, set size 37
+option, 52 - DUNDAS LOCAL, 627, not selected, position 32, set size 37
+option, 55 - STONEY CREEK CENTRAL, 628, not selected, position 33, set size 37
+option, 56 - CENTENNIAL, 629, not selected, position 34, set size 37
+option, STONEY CREEK INDUSTRIAL EXTRA, 663, not selected, position 35, set size 37
+option, 99 - WATERFRONT SHUTTLE, 631, not selected, position 36, set size 37
+option, 00 - FESTIVAL SHUTTLE, 640, not selected, position 37, set size 37
+end of combobox, All, has popup listbox, not expanded
+All Routes
+textbox, placeholder Search... [placeholder only]
+list
+listitem, level 1, position 1, set size 37
+All Routes
+end of listitem, level 1, position 1, set size 37
+listitem, level 1, position 2, set size 37
+1 - KING
+end of listitem, level 1, position 2, set size 37
+listitem, level 1, position 3, set size 37
+2 - BARTON
+end of listitem, level 1, position 3, set size 37
+listitem, level 1, position 4, set size 37
+3 - CANNON
+end of listitem, level 1, position 4, set size 37
+listitem, level 1, position 5, set size 37
+4 - BAYFRONT
+end of listitem, level 1, position 5, set size 37
+listitem, level 1, position 6, set size 37
+5 - DELAWARE
+end of listitem, level 1, position 6, set size 37
+listitem, level 1, position 7, set size 37
+6 - ABERDEEN
+end of listitem, level 1, position 7, set size 37
+listitem, level 1, position 8, set size 37
+7 - LOCKE
+end of listitem, level 1, position 8, set size 37
+listitem, level 1, position 9, set size 37
+8 - YORK
+end of listitem, level 1, position 9, set size 37
+listitem, level 1, position 10, set size 37
+9 - ROCK GARDENS
+end of listitem, level 1, position 10, set size 37
+listitem, level 1, position 11, set size 37
+10 - B LINE EXPRESS
+end of listitem, level 1, position 11, set size 37
+listitem, level 1, position 12, set size 37
+11 - PARKDALE
+end of listitem, level 1, position 12, set size 37
+listitem, level 1, position 13, set size 37
+12 - WENTWORTH
+end of listitem, level 1, position 13, set size 37
+listitem, level 1, position 14, set size 37
+16 - ANCASTER
+end of listitem, level 1, position 14, set size 37
+listitem, level 1, position 15, set size 37
+18 - WATERDOWN MOUNTAINEER
+end of listitem, level 1, position 15, set size 37
+listitem, level 1, position 16, set size 37
+20 - A-LINE EXPRESS
+end of listitem, level 1, position 16, set size 37
+listitem, level 1, position 17, set size 37
+21 - UPPER KENILWORTH
+end of listitem, level 1, position 17, set size 37
+listitem, level 1, position 18, set size 37
+22 - UPPER OTTAWA
+end of listitem, level 1, position 18, set size 37
+listitem, level 1, position 19, set size 37
+23 - UPPER GAGE
+end of listitem, level 1, position 19, set size 37
+listitem, level 1, position 20, set size 37
+24 - UPPER SHERMAN
+end of listitem, level 1, position 20, set size 37
+listitem, level 1, position 21, set size 37
+25 - UPPER WENTWORTH
+end of listitem, level 1, position 21, set size 37
+listitem, level 1, position 22, set size 37
+26 - UPPER WELLINGTON
+end of listitem, level 1, position 22, set size 37
+listitem, level 1, position 23, set size 37
+27 - UPPER JAMES
+end of listitem, level 1, position 23, set size 37
+listitem, level 1, position 24, set size 37
+33 - SANATORIUM
+end of listitem, level 1, position 24, set size 37
+listitem, level 1, position 25, set size 37
+34 - UPPER PARADISE
+end of listitem, level 1, position 25, set size 37
+listitem, level 1, position 26, set size 37
+35 - COLLEGE
+end of listitem, level 1, position 26, set size 37
+listitem, level 1, position 27, set size 37
+41 - MOHAWK
+end of listitem, level 1, position 27, set size 37
+listitem, level 1, position 28, set size 37
+42 - MOHAWK EAST
+end of listitem, level 1, position 28, set size 37
+listitem, level 1, position 29, set size 37
+43 - STONE CHURCH
+end of listitem, level 1, position 29, set size 37
+listitem, level 1, position 30, set size 37
+44 - RYMAL
+end of listitem, level 1, position 30, set size 37
+listitem, level 1, position 31, set size 37
+51 - UNIVERSITY
+end of listitem, level 1, position 31, set size 37
+listitem, level 1, position 32, set size 37
+52 - DUNDAS LOCAL
+end of listitem, level 1, position 32, set size 37
+listitem, level 1, position 33, set size 37
+55 - STONEY CREEK CENTRAL
+end of listitem, level 1, position 33, set size 37
+listitem, level 1, position 34, set size 37
+56 - CENTENNIAL
+end of listitem, level 1, position 34, set size 37
+listitem, level 1, position 35, set size 37
+STONEY CREEK INDUSTRIAL EXTRA
+end of listitem, level 1, position 35, set size 37
+listitem, level 1, position 36, set size 37
+99 - WATERFRONT SHUTTLE
+end of listitem, level 1, position 36, set size 37
+listitem, level 1, position 37, set size 37
+00 - FESTIVAL SHUTTLE
+end of listitem, level 1, position 37, set size 37
+end of list
+combobox, All, has popup listbox, not expanded [no name]
+option, Schedule type, All, selected, position 1, set size 6
+option, Regular, 47, not selected, position 2, set size 6
+option, Detour, 51, not selected, position 3, set size 6
+option, Shuttles, 49, not selected, position 4, set size 6
+option, Extra Service, 48, not selected, position 5, set size 6
+option, Holiday, 50, not selected, position 6, set size 6
+end of combobox, All, has popup listbox, not expanded
+Schedule type
+list
+listitem, level 1, position 1, set size 6
+Schedule type
+end of listitem, level 1, position 1, set size 6
+listitem, level 1, position 2, set size 6
+Regular
+end of listitem, level 1, position 2, set size 6
+listitem, level 1, position 3, set size 6
+Detour
+end of listitem, level 1, position 3, set size 6
+listitem, level 1, position 4, set size 6
+Shuttles
+end of listitem, level 1, position 4, set size 6
+listitem, level 1, position 5, set size 6
+Extra Service
+end of listitem, level 1, position 5, set size 6
+listitem, level 1, position 6, set size 6
+Holiday
+end of listitem, level 1, position 6, set size 6
+end of list
+button, Search
+end of form
+article
+comms-update-informing-council-ongoing-IESO-regional-electricity-planning-Appendix-B-Hamilton-Area.pdf
+link, comms-update-informing-council-ongoing-IESO-regional-electricity-planning-Appendix-B-Hamilton-Area.pdf
+(PDF, 3.01 MB)
+end of article
+article
+comms-update-informing-council-ongoing-IESO-regional-electricity-planning-Appendix-C-Niagara-bulk.pdf
+link, comms-update-informing-council-ongoing-IESO-regional-electricity-planning-Appendix-C-Niagara-bulk.pdf
+(PDF, 1.07 MB)
+end of article
+article
+Route 1 - King
+paragraph
+Services lower Hamilton east - west from Hamilton GO in the west to Eastgate Square in the east. The KING 1A route also services West Hamilton Loop to Hamilton GO on weekdays only.
+end of paragraph
+paragraph
+strong
+Note: This route is affected by the Main & Ottawa closure. For full detour details, stop impacts, and service updates visit
+end of strong
+link, hamilton.ca/MainOttawa, Main & Ottawa Closure: Updates
+strong
+hamilton.ca/MainOttawa
+end of strong
+end of link, hamilton.ca/MainOttawa, Main & Ottawa Closure: Updates
+end of paragraph
+Operating hours
+paragraph
+7 days a week from the early morning until after midnight.
+end of paragraph
+Effective
+time
+Sep 06, 2026
+end of time
+Schedule type
+Regular
+link, hsr-route-1-KING-Fall-2026-Schedule.pdf
+(PDF, 372.09 KB)
+end of article
+article
+Route 1 - King (Christmas Day)
+paragraph
+Services lower Hamilton east - west from Hamilton GO in the west to Eastgate Square in the east. The KING 1A route also services University Plaza to Hamilton GO.
+end of paragraph
+Operating hours
+paragraph
+Early morning until after 9 pm.
+end of paragraph
+Effective
+time
+Dec 25, 2026
+end of time
+Schedule type
+Holiday
+link, hsr-route-1-king-christmas-12252026.pdf
+(PDF, 99.18 KB)
+end of article
+article
+Route 1 - King (Winter)
+paragraph
+Services lower Hamilton east - west from Hamilton GO in the west to Eastgate Square in the east. The KING 1A route also services West Hamilton Loop to Hamilton GO on weekdays only.
+end of paragraph
+paragraph
+strong
+Note: This route is affected by the Main & Ottawa closure. For full detour details, stop impacts, and service updates visit
+end of strong
+link, hamilton.ca/MainOttawa, Main & Ottawa Closure: Updates
+strong
+hamilton.ca/MainOttawa
+end of strong
+end of link, hamilton.ca/MainOttawa, Main & Ottawa Closure: Updates
+end of paragraph
+paragraph
+Operating hours
+paragraph
+7 days a week from the early morning until after midnight. Schedule effective December 27, 2026
+end of paragraph
+Effective
+time
+Dec 27, 2026
+end of time
+Schedule type
+Regular
+link, hsr-route-1-king-winter-2627.pdf
+(PDF, 294.72 KB)
+end of article
+article
+Route 2 - Barton
+paragraph
+An east - west route that stretches from downtown Hamilton in the west to Stoney Creek in the east.
+link, Stoney Creek Trans-Cab Service, Trans-Cab
+strong
+Stoney Creek Trans-Cab Service
+end of strong
+end of link, Stoney Creek Trans-Cab Service, Trans-Cab
+operates Weekdays, Saturdays and Sundays as an extension of Route 2 when in service.
+end of paragraph
+Operating hours
+paragraph
+7 days a week from the early morning until after midnight. Schedule effective December 29, 2024.
+end of paragraph
+Effective
+time
+Dec 29, 2024
+end of time
+Schedule type
+Regular
+link, hsr-route-2-barton-dec2024.pdf
+(PDF, 264.74 KB)
+end of article
+article
+Route 2 - Barton (Christmas Day)
+paragraph
+An east - west route that stretches from downtown Hamilton in the west to Stoney Creek in the east.
+link, Stoney Creek Trans-Cab Service, Trans-Cab
+strong
+Stoney Creek Trans-Cab Service
+end of strong
+end of link, Stoney Creek Trans-Cab Service, Trans-Cab
+operates Weekdays, Saturdays and Sundays as an extension of Route 2 when in service.
+end of paragraph
+Operating hours
+paragraph
+Early morning until after 9 pm
+end of paragraph
+Effective
+time
+Dec 25, 2026
+end of time
+Schedule type
+Holiday
+link, hsr-route-2-barton-christmas-12252026.pdf
+(PDF, 68.83 KB)
+end of article
+article
+Route 2 - Barton (Winter)
+paragraph
+An east - west route that stretches from downtown Hamilton in the west to Stoney Creek in the east.
+link, Stoney Creek Trans-Cab Service, Trans-Cab
+strong
+Stoney Creek Trans-Cab Service
+end of strong
+end of link, Stoney Creek Trans-Cab Service, Trans-Cab
+operates Weekdays, Saturdays and Sundays as an extension of Route 2 when in service.
+end of paragraph
+Operating hours
+paragraph
+7 days a week from the early morning until after midnight. Schedule effective December 27, 2026.
+end of paragraph
+Effective
+time
+Dec 27, 2026
+end of time
+Schedule type
+Regular
+link, hsr-route-2-barton-winter-2627.pdf
+(PDF, 280.35 KB)
+end of article
+article
+Route 3 - Cannon
+paragraph
+An east-west route that travels from downtown Hamilton in the west to just past Parkdale Ave. in the east.
+end of paragraph
+Operating hours
+paragraph
+7 days a week from the early morning until after midnight.
+end of paragraph
+Effective
+time
+Sep 06, 2026
+end of time
+Schedule type
+Regular
+link, hsr-route-3-CANNON-Fall-2026-Schedule.pdf
+(PDF, 191.42 KB)
+end of article
+article
+Route 3 - Cannon (Christmas Day)
+paragraph
+An east-west route that travels from downtown Hamilton in the west to just past Parkdale Ave. in the east.
+end of paragraph
+Operating hours
+paragraph
+Early morning until after 9 pm.
+end of paragraph
+Effective
+time
+Dec 25, 2026
+end of time
+Schedule type
+Holiday
+link, hsr-route-3-cannon-christmas-12252026.pdf
+(PDF, 65.63 KB)
+end of article
+article
+Route 4 - Bayfront
+paragraph
+Both an east-west and a north-south route servicing the north end of the city from downtown to the Greenhill area near Red Hill Valley.
+end of paragraph
+Operating hours
+paragraph
+7 days a week from early morning until after midnight. Schedule effective April 26, 2026.
+end of paragraph
+Effective
+time
+Apr 26, 2026
+end of time
+Schedule type
+Regular
+link, hsr-route-4-BAYFRONT-apr26.pdf
+(PDF, 195.92 KB)
+end of article
+article
+Detour of Routes 4 - Bayfront, 7 - Locke, 8 - York, 9 - Rock Garden for Bay St. Closure
+paragraph
+strong
+ROUTE 4 BAYFRONT
+end of strong
+end of paragraph
+list
+listitem, level 1, position 1, set size 2
+strong
+Westbound:
+end of strong
+No detour required.
+end of listitem, level 1, position 1, set size 2
+listitem, level 1, position 2, set size 2
+strong
+Eastbound:
+end of strong
+Right on Main Street, left on James Street, resume regular routing on James Street north of York Boulevard Street/Cannon Street.
+end of listitem, level 1, position 2, set size 2
+end of list
+paragraph
+strong
+Route 7 Locke
+end of strong
+end of paragraph
+list
+listitem, level 1, position 1, set size 2
+strong
+Westbound :
+end of strong
+No detour required.
+end of listitem, level 1, position 1, set size 2
+listitem, level 1, position 2, set size 2
+strong
+Eastbound:
+end of strong
+Continue east on Main Street, left on John Street, left on Rebecca Street, left on James Street and resume regular route south of Rebecca Street.
+end of listitem, level 1, position 2, set size 2
+end of list
+paragraph
+strong
+Route 8 York, ROUTE 9 Rock Gardens (Seasonal)
+end of strong
+end of paragraph
+list
+listitem, level 1, position 1, set size 2
+strong
+Westbound:
+end of strong
+Turn left on King Street, right on Hess Street, left on Cannon Street, and then resume regular routing.
+end of listitem, level 1, position 1, set size 2
+listitem, level 1, position 2, set size 2
+strong
+Eastbound:
+end of strong
+No detour required.
+end of listitem, level 1, position 2, set size 2
+end of list
+paragraph
+strong
+Out of service stops
+end of strong
+end of paragraph
+list
+listitem, level 1, position 1, set size 6
+Bay St. opposite George St. (Routes 4, 7)
+end of listitem, level 1, position 1, set size 6
+listitem, level 1, position 2, set size 6
+Bay St. at King St. (Routes 4, 7, 8, 9)
+end of listitem, level 1, position 2, set size 6
+listitem, level 1, position 3, set size 6
+York Blvd. Opposite Park St. (Routes 4, 7)
+end of listitem, level 1, position 3, set size 6
+listitem, level 1, position 4, set size 6
+York Blvd. Opposite Macnab St. (Routes 4, 7)
+end of listitem, level 1, position 4, set size 6
+listitem, level 1, position 5, set size 6
+Bay St. at Vine St. (Routes 8, 9)
+end of listitem, level 1, position 5, set size 6
+listitem, level 1, position 6, set size 6
+Cannon St. at Hess St. (Routes 8, 9)
+end of listitem, level 1, position 6, set size 6
+end of list
+paragraph
+strong
+Next Available Stop
+end of strong
+end of paragraph
+list
+listitem, level 1, position 1, set size 1
+James St. at Rebecca St. (Route 4)
+end of listitem, level 1, position 1, set size 1
+end of list
+Operating hours
+paragraph
+Tuesday, November 10 to Thursday, November 12 from 9 am to 4 pm daily
+end of paragraph
+Effective
+time
+Nov 09, 2026
+end of time
+Schedule type
+Detour
+link, hsr-detour-Route-4-7-8-9-for-bay-st-closure-11102026.pdf
+(PDF, 166.2 KB)
+end of article
+article
+Detour of Route 4 - Bayfront for construction
+list
+listitem, level 1, position 1, set size 2
+strong
+Northbound
+end of strong
+– From King Street and Nash Road, buses will:
+list
+listitem, level 2, position 1, set size 5
+continue east on King Street
+end of listitem, level 2, position 1, set size 5
+listitem, level 2, position 2, set size 5
+turn left on Owen Place
+end of listitem, level 2, position 2, set size 5
+listitem, level 2, position 3, set size 5
+left on Greenford Drive
+end of listitem, level 2, position 3, set size 5
+listitem, level 2, position 4, set size 5
+left on Dover Drive
+end of listitem, level 2, position 4, set size 5
+listitem, level 2, position 5, set size 5
+right on Nash Road and resume regular route.
+end of listitem, level 2, position 5, set size 5
+end of list
+end of listitem, level 1, position 1, set size 2
+listitem, level 1, position 2, set size 2
+strong
+Southbound
+end of strong
+– From Nash Road and Rainbow Drive, buses will:
+list
+listitem, level 2, position 1, set size 5
+turn right on Rainbow Drive
+end of listitem, level 2, position 1, set size 5
+listitem, level 2, position 2, set size 5
+left on Orphir Road
+end of listitem, level 2, position 2, set size 5
+listitem, level 2, position 3, set size 5
+left on Potruff Road
+end of listitem, level 2, position 3, set size 5
+listitem, level 2, position 4, set size 5
+left on King Street
+end of listitem, level 2, position 4, set size 5
+listitem, level 2, position 5, set size 5
+right on Quigley Road and resume regular route.
+end of listitem, level 2, position 5, set size 5
+end of list
+end of listitem, level 1, position 2, set size 2
+end of list
+paragraph
+strong
+Out of Service Stops
+end of strong
+end of paragraph
+list
+listitem, level 1, position 1, set size 2
+strong
+Route 4 Bayfront Northbound
+end of strong
+list
+listitem, level 2, position 1, set size 4
+At 105 Nash Road
+end of listitem, level 2, position 1, set size 4
+listitem, level 2, position 2, set size 4
+Nash Road opposite Denten Street
+end of listitem, level 2, position 2, set size 4
+listitem, level 2, position 3, set size 4
+Nash Road opposite Rainbow Drive
+end of listitem, level 2, position 3, set size 4
+listitem, level 2, position 4, set size 4
+Nash Road at King Street
+end of listitem, level 2, position 4, set size 4
+end of list
+end of listitem, level 1, position 1, set size 2
+listitem, level 1, position 2, set size 2
+strong
+Route 4 Bayfront Southbound
+end of strong
+list
+listitem, level 2, position 1, set size 2
+Nash Road at King Street
+end of listitem, level 2, position 1, set size 2
+listitem, level 2, position 2, set size 2
+At 2673 King Street
+end of listitem, level 2, position 2, set size 2
+end of list
+end of listitem, level 1, position 2, set size 2
+end of list
+paragraph
+strong
+Alternate Stops
+end of strong
+end of paragraph
+list
+listitem, level 1, position 1, set size 1
+strong
+Route 4 Bayfront Northbound
+end of strong
+list
+listitem, level 2, position 1, set size 1
+King Street at Nash Road
+end of listitem, level 2, position 1, set size 1
+end of list
+end of listitem, level 1, position 1, set size 1
+end of list
+Operating hours
+paragraph
+6 am to 5 pm from August 31 to December 21, 2026
+end of paragraph
+Effective
+time
+Aug 31, 2026
+end of time
+Schedule type
+Detour
+link, hsr-detour-Route-4-bayfront-map-08312026.pdf
+(PDF, 173.51 KB)
+end of article
+article
+Detour of Routes 4 Bayfront, 7 Locke, 8 York & 9 Rock Gardens for TD Coliseum Events
+paragraph
+strong
+Route 4 Bayfront - Eastbound Detour From Bay St at Main St
+end of strong
+Right on Main St, left on James St, resume regular routing north of York Blvd/Cannon St.
+end of paragraph
+paragraph
+strong
+Route 7 Locke - Eastbound Detour from Bay St at Main St.
+end of strong
+Continue east on Main St, left on John St, left on Rebecca St, left on James St, resume regular routing south of Rebecca St.
+end of paragraph
+paragraph
+strong
+Route 8 York - Westbound Detour from Bay St at King St
+end of strong
+Left on King St, right on Hess St, left on Cannon St, resume regular routing west of Hess St.
+end of paragraph
+paragraph
+strong
+Route 9 Rock Gardens Westbound Detour from Bay Street at King St.
+end of strong
+Turn left on King Street, right on Hess Street, left on Cannon Street and resume regular routing on Cannon Street west of Hess Street
+end of paragraph
+paragraph
+strong
+Stops out of Service
+end of strong
+end of paragraph
+paragraph
+Westbound
+end of paragraph
+list
+listitem, level 1, position 1, set size 3
+Bay at King (route 8, 9)
+end of listitem, level 1, position 1, set size 3
+listitem, level 1, position 2, set size 3
+Bay at Vine (route 8, 9)
+end of listitem, level 1, position 2, set size 3
+listitem, level 1, position 3, set size 3
+Cannon at Hess (route 8, 9)
+end of listitem, level 1, position 3, set size 3
+end of list
+paragraph
+Eastbound
+end of paragraph
+list
+listitem, level 1, position 1, set size 4
+Bay opposite George (route 4 and 7)
+end of listitem, level 1, position 1, set size 4
+listitem, level 1, position 2, set size 4
+Bay at King (routes 4 and 7)
+end of listitem, level 1, position 2, set size 4
+listitem, level 1, position 3, set size 4
+York opposite Park (routes 4 and 7)
+end of listitem, level 1, position 3, set size 4
+listitem, level 1, position 4, set size 4
+York opposite MacNab (routes 4 and 7)
+end of listitem, level 1, position 4, set size 4
+end of list
+paragraph
+strong
+Temporary Stops
+end of strong
+end of paragraph
+list
+listitem, level 1, position 1, set size 5
+Main Street at Bay Street (route 7)
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+Main Street at MacNab Street (route 7)
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+John Street at King William Street (route 7)
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+Rebecca Street at Hughson Street (route 7)
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+James Street at Rebecca Street (route 4)
+end of listitem, level 1, position 5, set size 5
+end of list
+paragraph
+link, TD Coliseum Event Schedule, External link to TD Coliseum
+end of paragraph
+Operating hours
+paragraph
+In Effect During TD Coliseum concerts & non-sporting events starting approximately 2 hours before event start time & ending approximately 1 hour after the event concludes.
+Expect Downtown Delays Heavy traffic is expected after events along:
+• King Street (John Street to Hwy 403)
+• Main Street (Bay Street to Wellington Street)
+• Bay Street (Hunter Street to Cannon Street)
+• James Street (York Boulevard to Mountain accesses)
+• Cannon Street / York Boulevard (Bay Street to Hwy 403)
+end of paragraph
+Effective
+time
+Mar 09, 2026
+end of time
+Schedule type
+Detour
+link, hsr-detour-Routes-4-bayfront-7-locke-8-york-9-rock-gardens-TD-coliseum-events.pdf
+(PDF, 189.95 KB)
+end of article
+article
+Route 4 - Bayfront (Christmas Day)
+paragraph
+Both an east-west and a north-south route servicing the north end of the city from downtown to the Greenhill area near Red Hill Valley.
+end of paragraph
+Operating hours
+paragraph
+Early morning to late evening
+end of paragraph
+Effective
+time
+Dec 25, 2026
+end of time
+Schedule type
+Holiday
+link, hsr-route-4-bayfront-christmas-12252026.pdf
+(PDF, 78.07 KB)
+end of article
+article
+Route 5 - Delaware
+paragraph
+Serves east - west lower Hamilton including Dundas, Ancaster and Stoney Creek.
+end of paragraph
+Operating hours
+paragraph
+7 days a week from early morning until after midnight. Effective September 6, 2026
+end of paragraph
+Effective
+time
+Sep 06, 2026
+end of time
+Schedule type
+Regular
+link, hsr-route-5-DELAWARE-Fall-2026-Schedule_0.pdf
+(PDF, 553.27 KB)
+end of article
+article
+Route 5 - Delaware (Christmas Day)
+paragraph
+Serves east - west lower Hamilton including Dundas, Ancaster and Stoney Creek.
+end of paragraph
+Operating hours
+paragraph
+Early morning to late evening.
+end of paragraph
+Effective
+time
+Dec 25, 2026
+end of time
+Schedule type
+Holiday
+link, hsr-route-5-delaware-christmas-12252026.pdf
+(PDF, 135.7 KB)
+end of article
+article
+Route 6 - Aberdeen
+paragraph
+Both an east-west and a north-south route servicing the south-west end of the city from then downtown. This route is interlined with 7 Locke and 8 York.
+end of paragraph
+Operating hours
+paragraph
+7 days a week from early morning until after midnight.
+end of paragraph
+Effective
+time
+Sep 06, 2026
+end of time
+Schedule type
+Regular
+link, hsr-route-6-ABERDEEN-Fall-2026-Schedule.pdf
+(PDF, 285.41 KB)
+end of article
+article
+Route 6 - Aberdeen (Christmas Day)
+paragraph
+Both an east-west and a north-south route servicing the south-west end of the city from then downtown. This route is interlined with 7 Locke and 8 York.
+end of paragraph
+Operating hours
+paragraph
+Early morning to late evening.
+end of paragraph
+Effective
+time
+Dec 25, 2026
+end of time
+Schedule type
+Holiday
+link, hsr-route-6-aberdeen-christmas-12252026.pdf
+(PDF, 58.05 KB)
+end of article
+article
+Detour of Route 6 - Aberdeen for Boxing Day Run
+list
+listitem, level 1, position 1, set size 2
+strong
+Eastbound
+end of strong
+– From the temporary end-of-line on Macklin Street, north of King Street (Macklin at Glen bus stop), right on King Street and resume regular routing.
+end of listitem, level 1, position 1, set size 2
+listitem, level 1, position 2, set size 2
+strong
+Westbound
+end of strong
+– From Longwood Road and Glen Road, right on Glen Road, right on Macklin Street to the temporary end-of-line on Macklin Street, north of King Street (Macklin at Glen bus stop).
+end of listitem, level 1, position 2, set size 2
+end of list
+paragraph
+strong
+Stops Out of Service
+end of strong
+end of paragraph
+paragraph
+strong
+Eastbound
+end of strong
+end of paragraph
+list
+listitem, level 1, position 1, set size 4
+PRINCESS POINT LOOP
+end of listitem, level 1, position 1, set size 4
+listitem, level 1, position 2, set size 4
+MACKLIN at KAY DRAGE PARK
+end of listitem, level 1, position 2, set size 4
+listitem, level 1, position 3, set size 4
+At 100 MACKLIN
+end of listitem, level 1, position 3, set size 4
+listitem, level 1, position 4, set size 4
+MACKLIN at CORONATION ARENA
+end of listitem, level 1, position 4, set size 4
+end of list
+paragraph
+strong
+Westbound
+end of strong
+end of paragraph
+list
+listitem, level 1, position 1, set size 4
+LONGWOOD at EDGEVALE
+end of listitem, level 1, position 1, set size 4
+listitem, level 1, position 2, set size 4
+LONGWOOD at NORWOOD
+end of listitem, level 1, position 2, set size 4
+listitem, level 1, position 3, set size 4
+LONGWOOD at FRANKLIN
+end of listitem, level 1, position 3, set size 4
+listitem, level 1, position 4, set size 4
+PRINCESS POINT LOOP
+end of listitem, level 1, position 4, set size 4
+end of list
+paragraph
+strong
+Temporary Stops
+end of strong
+end of paragraph
+list
+listitem, level 1, position 1, set size 2
+strong
+Eastbound:
+end of strong
+MACKLIN at GLEN (route 6 - temporary start-of-line)
+end of listitem, level 1, position 1, set size 2
+listitem, level 1, position 2, set size 2
+strong
+Westbound:
+end of strong
+MACKLIN at GLEN (route 6 - temporary end-of-line)
+end of listitem, level 1, position 2, set size 2
+end of list
+Operating hours
+paragraph
+12 noon to 2 pm
+end of paragraph
+Effective
+time
+Dec 26, 2026
+end of time
+Schedule type
+Detour
+link, hsr-detour-Route-6-Aberdeen-map-12262026.pdf.pdf
+(PDF, 198.83 KB)
+end of article
+navigation, Pagination
+heading, Pagination, level 4
+list
+listitem, level 1, position 1, set size 6
+link, Current page 1, Current page, current page
+Current page
+1
+end of link, Current page 1, Current page, current page
+end of listitem, level 1, position 1, set size 6
+listitem, level 1, position 2, set size 6
+link, Page 2, Go to page 2
+Page
+2
+end of link, Page 2, Go to page 2
+end of listitem, level 1, position 2, set size 6
+listitem, level 1, position 3, set size 6
+link, Page 3, Go to page 3
+Page
+3
+end of link, Page 3, Go to page 3
+end of listitem, level 1, position 3, set size 6
+listitem, level 1, position 4, set size 6
+link, Page 4, Go to page 4
+Page
+4
+end of link, Page 4, Go to page 4
+end of listitem, level 1, position 4, set size 6
+listitem, level 1, position 5, set size 6
+link, Page 5, Go to page 5
+Page
+5
+end of link, Page 5, Go to page 5
+end of listitem, level 1, position 5, set size 6
+listitem, level 1, position 6, set size 6
+link, Next page, Go to next page
+Next page
+graphics-document
+end of link, Next page, Go to next page
+end of listitem, level 1, position 6, set size 6
+end of list
+end of navigation, Pagination
+Date Modified
+time, Monday, December 21, 2026 - 15:26
+December 21, 2026
+end of time, Monday, December 21, 2026 - 15:26
+end of article
+end of main
+form
+Was this information helpful?
+button, Yes
+button, No
+end of form
+contentinfo
+link, Home
+image, Home
+end of link, Home
+navigation, Footer (primary)
+heading, Footer (primary), level 2
+list
+listitem, level 1, position 1, set size 5
+link, People & Programs
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Home & Neighbourhood
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Build, Invest & Grow
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Things to Do
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, City & Council
+end of listitem, level 1, position 5, set size 5
+end of list
+end of navigation, Footer (primary)
+navigation, Footer (secondary)
+heading, Footer (secondary), level 2
+list
+listitem, level 1, position 1, set size 6
+link, Terms of Use
+end of listitem, level 1, position 1, set size 6
+listitem, level 1, position 2, set size 6
+link, Privacy
+end of listitem, level 1, position 2, set size 6
+listitem, level 1, position 3, set size 6
+link, Contact Us
+end of listitem, level 1, position 3, set size 6
+listitem, level 1, position 4, set size 6
+link, Translate
+end of listitem, level 1, position 4, set size 6
+listitem, level 1, position 5, set size 6
+link, Accessibility
+end of listitem, level 1, position 5, set size 6
+listitem, level 1, position 6, set size 6
+link, Media Room
+end of listitem, level 1, position 6, set size 6
+end of list
+end of navigation, Footer (secondary)
+paragraph
+Subscribe to the City of Hamilton’s updates and notifications to stay informed on latest news, events, city services and more!
+end of paragraph
+link, Subscribe to e-Updates
+list
+listitem, level 1, position 1, set size 5
+link, X
+X
+end of link, X
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Facebook
+Facebook
+end of link, Facebook
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Youtube
+Youtube
+end of link, Youtube
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Instagram
+Instagram
+end of link, Instagram
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, LinkedIn
+LinkedIn
+end of link, LinkedIn
+end of listitem, level 1, position 5, set size 5
+end of list
+paragraph
+©2024 City of Hamilton
+end of paragraph
+end of contentinfo
+status
+alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+heading, Cookies, level 2
+end of alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+not busy
+end of document
+
+========================================================================
+https://www.hamilton.ca/city-council/news-notices
+Title: News & Notices | City of Hamilton
+Controls and images with no name: none found
+Fields named only by a placeholder: none found
+
+document
+link, Skip to main content
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NG98MJ9" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+banner
+link, Home
+image, Home
+end of link, Home
+link, Translate this page
+button, Translate this page
+end of link, Translate this page
+button, I Want To
+button, Search
+button, Open the menu
+end of banner
+main
+article
+image, icon of a paper airplane
+City & Council
+heading, News & Notices, level 1
+link, icon of a megaphone Happy Holidays: What's Open & Closed
+image, icon of a megaphone
+paragraph
+Happy Holidays: What's Open & Closed
+end of paragraph
+end of link, icon of a megaphone Happy Holidays: What's Open & Closed
+navigation, Breadcrumb
+heading, Breadcrumb, level 2
+list
+listitem, level 1, position 1, set size 3
+link, Home
+end of listitem, level 1, position 1, set size 3
+listitem, level 1, position 2, set size 3
+link, City & Council
+end of listitem, level 1, position 2, set size 3
+listitem, level 1, position 3, set size 3
+News & Notices
+end of listitem, level 1, position 3, set size 3
+end of list
+end of navigation, Breadcrumb
+list
+listitem, level 1, position 1, set size 8
+link, City & Council
+end of listitem, level 1, position 1, set size 8
+listitem, level 1, position 2, set size 8
+link, News & Notices, current page
+end of listitem, level 1, position 2, set size 8
+listitem, level 1, position 3, set size 8
+link, News Releases
+end of listitem, level 1, position 3, set size 8
+listitem, level 1, position 4, set size 8
+link, Media Room
+end of listitem, level 1, position 4, set size 8
+listitem, level 1, position 5, set size 8
+link, Ministry Orders
+end of listitem, level 1, position 5, set size 8
+listitem, level 1, position 6, set size 8
+link, Council Communication Updates
+end of listitem, level 1, position 6, set size 8
+listitem, level 1, position 7, set size 8
+link, Social Media
+end of listitem, level 1, position 7, set size 8
+listitem, level 1, position 8, set size 8
+link, Subscribe to E-Updates
+end of listitem, level 1, position 8, set size 8
+end of list
+article
+image, Abstract postal envelope icons on modern laptop background, e-mail and marketing concept.
+end of article
+Subscribe to e-Updates
+paragraph
+Sign up for free email updates and notifications from the City and stay informed on news, programs, events and services.
+end of paragraph
+paragraph
+link, Subscribe, Subscribe to E-Updates
+end of paragraph
+heading, Keeping you informed, level 2
+paragraph
+The City values the role that the media play in communicating information about City services, programs and initiatives to the public.
+end of paragraph
+link, icon of a speech bubble with the letter i for information Virtual Media Briefings Designed to provide local media with the latest updates on the City of Hamilton.
+image, icon of a speech bubble with the letter i for information
+heading, Virtual Media Briefings, level 3
+Designed to provide local media with the latest updates on the City of Hamilton.
+end of link, icon of a speech bubble with the letter i for information Virtual Media Briefings Designed to provide local media with the latest updates on the City of Hamilton.
+link, icon of an online news article News Releases The City values the role that the media play in communicating information about City services, programs and initiatives to the public.
+image, icon of an online news article
+heading, News Releases, level 3
+The City values the role that the media play in communicating information about City services, programs and initiatives to the public.
+end of link, icon of an online news article News Releases The City values the role that the media play in communicating information about City services, programs and initiatives to the public.
+link, icon of a message or notice with a pin in it Public Notices The City provides notice to the public about budgets, by-law changes, environmental assessments, fees, heritage designations, highway closure or permanent alterations, public auctions, etc.
+image, icon of a message or notice with a pin in it
+heading, Public Notices, level 3
+The City provides notice to the public about budgets, by-law changes, environmental assessments, fees, heritage designations, highway closure or permanent alterations, public auctions, etc.
+end of link, icon of a message or notice with a pin in it Public Notices The City provides notice to the public about budgets, by-law changes, environmental assessments, fees, heritage designations, highway closure or permanent alterations, public auctions, etc.
+link, icon of a mobile phone with an alert or update Council Communication Updates Official updates provided to City Council and Committees to update them on existing City projects and initiatives.
+image, icon of a mobile phone with an alert or update
+heading, Council Communication Updates, level 3
+Official updates provided to City Council and Committees to update them on existing City projects and initiatives.
+end of link, icon of a mobile phone with an alert or update Council Communication Updates Official updates provided to City Council and Committees to update them on existing City projects and initiatives.
+link, icon of a person, shield and checkmark signifying compliance Ministry Orders Ministries may order the City to perform certain work or activities, implement a plan for achieving compliance with a requirement or requirements under a particular Act deemed necessary.
+image, icon of a person, shield and checkmark signifying compliance
+heading, Ministry Orders, level 3
+Ministries may order the City to perform certain work or activities, implement a plan for achieving compliance with a requirement or requirements under a particular Act deemed necessary.
+end of link, icon of a person, shield and checkmark signifying compliance Ministry Orders Ministries may order the City to perform certain work or activities, implement a plan for achieving compliance with a requirement or requirements under a particular Act deemed necessary.
+link, icon of a photo with heart and comment bubble signifying engagement or online interaction Social Media A major part of how the City of Hamilton connects with residents, visitors, investors and media, sharing real-time information on programs, services, news, events and during emergency respons…
+image, icon of a photo with heart and comment bubble signifying engagement or online interaction
+heading, Social Media, level 3
+A major part of how the City of Hamilton connects with residents, visitors, investors and media, sharing real-time information on programs, services, news, events and during emergency response.
+end of link, icon of a photo with heart and comment bubble signifying engagement or online interaction Social Media A major part of how the City of Hamilton connects with residents, visitors, investors and media, sharing real-time information on programs, services, news, events and during emergency …
+link, icon of a speech bubble with the letter i for information Communications & Media Relations Contacts If you’ve read or heard a story concerning the City of Hamilton, and you’d like more information, be sure to contact one of our Communications Officer
+image, icon of a speech bubble with the letter i for information
+heading, Communications & Media Relations Contacts, level 3
+If you’ve read or heard a story concerning the City of Hamilton, and you’d like more information, be sure to contact one of our Communications Officer
+end of link, icon of a speech bubble with the letter i for information Communications & Media Relations Contacts If you’ve read or heard a story concerning the City of Hamilton, and you’d like more information, be sure to contact one of our Communications Officer
+Date modified
+time, Friday, June 14, 2024 - 12:22
+June 14, 2024
+end of time, Friday, June 14, 2024 - 12:22
+end of article
+end of main
+form
+Was this information helpful?
+button, Yes
+button, No
+end of form
+contentinfo
+link, Home
+image, Home
+end of link, Home
+navigation, Footer (primary)
+heading, Footer (primary), level 2
+list
+listitem, level 1, position 1, set size 5
+link, People & Programs
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Home & Neighbourhood
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Build, Invest & Grow
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Things to Do
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, City & Council
+end of listitem, level 1, position 5, set size 5
+end of list
+end of navigation, Footer (primary)
+navigation, Footer (secondary)
+heading, Footer (secondary), level 2
+list
+listitem, level 1, position 1, set size 6
+link, Terms of Use
+end of listitem, level 1, position 1, set size 6
+listitem, level 1, position 2, set size 6
+link, Privacy
+end of listitem, level 1, position 2, set size 6
+listitem, level 1, position 3, set size 6
+link, Contact Us
+end of listitem, level 1, position 3, set size 6
+listitem, level 1, position 4, set size 6
+link, Translate
+end of listitem, level 1, position 4, set size 6
+listitem, level 1, position 5, set size 6
+link, Accessibility
+end of listitem, level 1, position 5, set size 6
+listitem, level 1, position 6, set size 6
+link, Media Room
+end of listitem, level 1, position 6, set size 6
+end of list
+end of navigation, Footer (secondary)
+paragraph
+Subscribe to the City of Hamilton’s updates and notifications to stay informed on latest news, events, city services and more!
+end of paragraph
+link, Subscribe to e-Updates
+list
+listitem, level 1, position 1, set size 5
+link, X
+X
+end of link, X
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Facebook
+Facebook
+end of link, Facebook
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Youtube
+Youtube
+end of link, Youtube
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Instagram
+Instagram
+end of link, Instagram
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, LinkedIn
+LinkedIn
+end of link, LinkedIn
+end of listitem, level 1, position 5, set size 5
+end of list
+paragraph
+©2024 City of Hamilton
+end of paragraph
+end of contentinfo
+status
+alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+heading, Cookies, level 2
+end of alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+not busy
+end of document
+
+========================================================================
+https://www.hamilton.ca/home-neighbourhood/garbage-recycling/waste-collection-schedule
+Title: Waste Collection Schedule | City of Hamilton
+Controls and images with no name: 1 image
+Fields named only by a placeholder: none found
+
+document
+link, Skip to main content
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NG98MJ9" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+banner
+link, Home
+image, Home
+end of link, Home
+link, Translate this page
+button, Translate this page
+end of link, Translate this page
+button, I Want To
+button, Search
+button, Open the menu
+end of banner
+main
+article
+image [no name]
+Garbage & Recycling
+heading, Waste Collection Schedule, level 1
+link, icon of a megaphone Happy Holidays: What's Open & Closed
+image, icon of a megaphone
+paragraph
+Happy Holidays: What's Open & Closed
+end of paragraph
+end of link, icon of a megaphone Happy Holidays: What's Open & Closed
+navigation, Breadcrumb
+heading, Breadcrumb, level 2
+list
+listitem, level 1, position 1, set size 4
+link, Home
+end of listitem, level 1, position 1, set size 4
+listitem, level 1, position 2, set size 4
+link, Home & Neighbourhood
+end of listitem, level 1, position 2, set size 4
+listitem, level 1, position 3, set size 4
+link, Garbage & Recycling
+end of listitem, level 1, position 3, set size 4
+listitem, level 1, position 4, set size 4
+Waste Collection Schedule
+end of listitem, level 1, position 4, set size 4
+end of list
+end of navigation, Breadcrumb
+list
+listitem, level 1, position 1, set size 10
+link, Home & Neighbourhood
+end of listitem, level 1, position 1, set size 10
+listitem, level 1, position 2, set size 10
+link, Garbage & Recycling
+end of listitem, level 1, position 2, set size 10
+listitem, level 1, position 3, set size 10
+link, Apartment Waste
+end of listitem, level 1, position 3, set size 10
+listitem, level 1, position 4, set size 10
+link, Blue Box & Recycling
+end of listitem, level 1, position 4, set size 10
+listitem, level 1, position 5, set size 10
+link, Business Waste
+end of listitem, level 1, position 5, set size 10
+listitem, level 1, position 6, set size 10
+link, Garbage & Bulk Items
+end of listitem, level 1, position 6, set size 10
+listitem, level 1, position 7, set size 10
+link, Green Bin & Composting
+end of listitem, level 1, position 7, set size 10
+listitem, level 1, position 8, set size 10
+link, Waste & Recycling Facilities
+end of listitem, level 1, position 8, set size 10
+listitem, level 1, position 9, set size 10
+link, Waste Collection Schedule, current page
+end of listitem, level 1, position 9, set size 10
+listitem, level 1, position 10, set size 10
+link, Yard Waste
+end of listitem, level 1, position 10, set size 10
+end of list
+heading, Holiday Waste Collection Calendar, level 2
+paragraph
+Your waste pickup will occur one day later than regularly scheduled if it falls on or after these holidays.
+end of paragraph
+paragraph
+strong
+New Year’s Day
+end of strong
+Thursday, Jan 1, 2026
+Pickup for the week will occur one day later if your collection day falls on Thursday, or Friday.
+end of paragraph
+paragraph
+strong
+Family Day
+end of strong
+Monday, Feb 16, 2026
+Pickup for the week will occur one day later than regularly scheduled.
+end of paragraph
+paragraph
+strong
+Good Friday
+end of strong
+Friday, April 3, 2026
+Pickup will occur on Saturday, April 4, 2026.
+end of paragraph
+paragraph
+strong
+Easter Monday
+end of strong
+Monday, April 6, 2026
+No change to waste collection schedule.
+end of paragraph
+paragraph
+strong
+Victoria Day
+end of strong
+Monday, May 18, 2026
+​​​​​Pickup for the week will occur one day later than regularly scheduled.
+end of paragraph
+paragraph
+strong
+Canada Day
+end of strong
+Wednesday, July 1, 2026
+Pickup for the week will occur one day later if your collection day falls on a Wednesday, Thursday, or Friday.
+end of paragraph
+paragraph
+strong
+Civic Holiday
+end of strong
+Monday, August 3, 2026
+Pickup for the week will occur one day later than regularly scheduled.
+end of paragraph
+paragraph
+strong
+Labour Day
+end of strong
+Monday, September 7, 2026
+Pickup for the week will occur one day later than regularly scheduled.
+end of paragraph
+paragraph
+strong
+Thanksgiving
+end of strong
+Monday, October 12, 2026
+Pickup for the week will occur one day later than regularly scheduled.
+end of paragraph
+paragraph
+strong
+Christmas
+end of strong
+Friday, December 25, 2026
+Pickup will occur one day later, on Saturday, December 26, 2026.
+end of paragraph
+heading, Find your Collection Schedule, level 2
+paragraph
+In the "My Schedule" tab, enter your address to find your collection day.
+end of paragraph
+paragraph
+Ensure both, location services and cookies are enabled on your device and browser.
+end of paragraph
+paragraph
+Recycle Coach App
+&nbsp;
+end, Recycle Coach App
+end of paragraph
+Date modified
+time, Wednesday, November 4, 2026 - 16:32
+November 04, 2026
+end of time, Wednesday, November 4, 2026 - 16:32
+end of article
+end of main
+form
+Was this information helpful?
+button, Yes
+button, No
+end of form
+contentinfo
+link, Home
+image, Home
+end of link, Home
+navigation, Footer (primary)
+heading, Footer (primary), level 2
+list
+listitem, level 1, position 1, set size 5
+link, People & Programs
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Home & Neighbourhood
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Build, Invest & Grow
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Things to Do
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, City & Council
+end of listitem, level 1, position 5, set size 5
+end of list
+end of navigation, Footer (primary)
+navigation, Footer (secondary)
+heading, Footer (secondary), level 2
+list
+listitem, level 1, position 1, set size 6
+link, Terms of Use
+end of listitem, level 1, position 1, set size 6
+listitem, level 1, position 2, set size 6
+link, Privacy
+end of listitem, level 1, position 2, set size 6
+listitem, level 1, position 3, set size 6
+link, Contact Us
+end of listitem, level 1, position 3, set size 6
+listitem, level 1, position 4, set size 6
+link, Translate
+end of listitem, level 1, position 4, set size 6
+listitem, level 1, position 5, set size 6
+link, Accessibility
+end of listitem, level 1, position 5, set size 6
+listitem, level 1, position 6, set size 6
+link, Media Room
+end of listitem, level 1, position 6, set size 6
+end of list
+end of navigation, Footer (secondary)
+paragraph
+Subscribe to the City of Hamilton’s updates and notifications to stay informed on latest news, events, city services and more!
+end of paragraph
+link, Subscribe to e-Updates
+list
+listitem, level 1, position 1, set size 5
+link, X
+X
+end of link, X
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Facebook
+Facebook
+end of link, Facebook
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Youtube
+Youtube
+end of link, Youtube
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Instagram
+Instagram
+end of link, Instagram
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, LinkedIn
+LinkedIn
+end of link, LinkedIn
+end of listitem, level 1, position 5, set size 5
+end of list
+paragraph
+©2024 City of Hamilton
+end of paragraph
+end of contentinfo
+status
+alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+heading, Cookies, level 2
+end of alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+not busy
+end of document
+
+========================================================================
+https://www.hamilton.ca/city-council/jobs-city
+Title: Jobs at the City | City of Hamilton
+Controls and images with no name: none found
+Fields named only by a placeholder: none found
+
+document
+link, Skip to main content
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NG98MJ9" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+banner
+link, Home
+image, Home
+end of link, Home
+link, Translate this page
+button, Translate this page
+end of link, Translate this page
+button, I Want To
+button, Search
+button, Open the menu
+end of banner
+main
+article
+image, illustration browser window with person outline
+City & Council
+heading, Jobs at the City, level 1
+link, icon of a megaphone Happy Holidays: What's Open & Closed
+image, icon of a megaphone
+paragraph
+Happy Holidays: What's Open & Closed
+end of paragraph
+end of link, icon of a megaphone Happy Holidays: What's Open & Closed
+navigation, Breadcrumb
+heading, Breadcrumb, level 2
+list
+listitem, level 1, position 1, set size 3
+link, Home
+end of listitem, level 1, position 1, set size 3
+listitem, level 1, position 2, set size 3
+link, City & Council
+end of listitem, level 1, position 2, set size 3
+listitem, level 1, position 3, set size 3
+Jobs at the City
+end of listitem, level 1, position 3, set size 3
+end of list
+end of navigation, Breadcrumb
+list
+listitem, level 1, position 1, set size 8
+link, City & Council
+end of listitem, level 1, position 1, set size 8
+listitem, level 1, position 2, set size 8
+link, Jobs at the City, current page
+end of listitem, level 1, position 2, set size 8
+listitem, level 1, position 3, set size 8
+link, Applying for a Job
+end of listitem, level 1, position 3, set size 8
+listitem, level 1, position 4, set size 8
+link, Employee Resources
+end of listitem, level 1, position 4, set size 8
+listitem, level 1, position 5, set size 8
+link, Recruitment Opportunities
+end of listitem, level 1, position 5, set size 8
+listitem, level 1, position 6, set size 8
+link, Student Opportunities
+end of listitem, level 1, position 6, set size 8
+listitem, level 1, position 7, set size 8
+link, Training & Certification
+end of listitem, level 1, position 7, set size 8
+listitem, level 1, position 8, set size 8
+link, Volunteer Opportunities
+end of listitem, level 1, position 8, set size 8
+end of list
+article
+image, decorative blue banner
+end of article
+Contact us
+paragraph
+For technical difficulties, issues, questions or accommodations with an application made online
+end of paragraph
+paragraph
+link, Email talent@hamilton.ca, email
+Email
+talent@hamilton.ca
+end of link, Email talent@hamilton.ca, email
+end of paragraph
+article
+image, Abstract postal envelope icons on modern laptop background, e-mail and marketing concept.
+end of article
+Subscribe to Job e-Updates
+paragraph
+If you are looking for a new opportunity to build a career in public service, your journey starts with us. Subscribe to receive job postings and open recruitments from the City.
+end of paragraph
+paragraph
+link, Subscribe, Subscribe to E-Updates
+end of paragraph
+article
+image, Woman sitting at desk with computer and building drawings
+end of article
+heading, Current Job Postings, level 2
+paragraph
+Interested in a career with the City of Hamilton? Review the available postings and apply. Positions are posted weekly.
+end of paragraph
+link, Browse current job postings
+link, How to Apply for a Job
+paragraph
+The City of Hamilton provides a rewarding and inclusive work environment. Consider joining the City to start your career in public service.
+end of paragraph
+link, illustration magnifying glass Current Opportunities Review the available positions at the City.
+image, illustration magnifying glass
+heading, Current Opportunities, level 3
+Review the available positions at the City.
+end of link, illustration magnifying glass Current Opportunities Review the available positions at the City.
+link, Illustration browser window with person and check boxes Applying for a Job Learn how to apply and start your new career at the City
+image, Illustration browser window with person and check boxes
+heading, Applying for a Job, level 3
+Learn how to apply and start your new career at the City
+end of link, Illustration browser window with person and check boxes Applying for a Job Learn how to apply and start your new career at the City
+link, illustration multiple people in magnifying glass Recruitment Opportunities Learn about the City lead recruitment for certain positions
+image, illustration multiple people in magnifying glass
+heading, Recruitment Opportunities, level 3
+Learn about the City lead recruitment for certain positions
+end of link, illustration multiple people in magnifying glass Recruitment Opportunities Learn about the City lead recruitment for certain positions
+link, employee badge Employee Resources Review collective agreements, pay and benefits which are competitive with similarly sized municipalities.
+image, employee badge
+heading, Employee Resources, level 3
+Review collective agreements, pay and benefits which are competitive with similarly sized municipalities.
+end of link, employee badge Employee Resources Review collective agreements, pay and benefits which are competitive with similarly sized municipalities.
+link, illustration heart in hands in magnifying glass Volunteer Opportunities Review the available volunteer positions at one of our lodges, recreation, or to become a food advisor our trillium awards judge.
+image, illustration heart in hands in magnifying glass
+heading, Volunteer Opportunities, level 3
+Review the available volunteer positions at one of our lodges, recreation, or to become a food advisor our trillium awards judge.
+end of link, illustration heart in hands in magnifying glass Volunteer Opportunities Review the available volunteer positions at one of our lodges, recreation, or to become a food advisor our trillium awards judge.
+link, illustration student in a magnifying glass Student Opportunities Review the available positions open to students for a co-op placement, summer job or a post-secondary placement
+image, illustration student in a magnifying glass
+heading, Student Opportunities, level 3
+Review the available positions open to students for a co-op placement, summer job or a post-secondary placement
+end of link, illustration student in a magnifying glass Student Opportunities Review the available positions open to students for a co-op placement, summer job or a post-secondary placement
+link, illustration of certificate Training & Certification Review the training and certification programs offered by the City
+image, illustration of certificate
+heading, Training & Certification, level 3
+Review the training and certification programs offered by the City
+end of link, illustration of certificate Training & Certification Review the training and certification programs offered by the City
+Explore Jobs At The City
+heading, Featured Recruitments & Services, level 2
+group, 1 / 3
+link, Link to Summer Student Recruitment
+article
+image, Recreation - Summer Student Position Promotion
+end of article
+Summer Student Recruitment
+The City of Hamilton accepts applications in December for summer student jobs for actively enrolled students.
+end of link, Link to Summer Student Recruitment
+end of group, 1 / 3
+group, 2 / 3
+link, Link to Fast-track Paramedic Recruitment
+article
+image, Book a paramedic for your event
+end of article
+Fast-track Paramedic Recruitment
+Review the paramedic job details, requirements and the differences between the traditional and fast-track paramedic recruitment process.
+end of link, Link to Fast-track Paramedic Recruitment
+end of group, 2 / 3
+group, 3 / 3
+link, Link to Volunteer Firefighter Recruitment
+article
+image, Firefighter packing fire hose on truck
+end of article
+Volunteer Firefighter Recruitment
+Looking for highly motivated, community-minded team players to become volunteer firefighters.
+end of link, Link to Volunteer Firefighter Recruitment
+end of group, 3 / 3
+button, Previous slide, disabled
+button, Next slide, disabled
+Date modified
+time, Wednesday, October 21, 2026 - 15:01
+October 21, 2026
+end of time, Wednesday, October 21, 2026 - 15:01
+end of article
+end of main
+form
+Was this information helpful?
+button, Yes
+button, No
+end of form
+contentinfo
+link, Home
+image, Home
+end of link, Home
+navigation, Footer (primary)
+heading, Footer (primary), level 2
+list
+listitem, level 1, position 1, set size 5
+link, People & Programs
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Home & Neighbourhood
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Build, Invest & Grow
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Things to Do
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, City & Council
+end of listitem, level 1, position 5, set size 5
+end of list
+end of navigation, Footer (primary)
+navigation, Footer (secondary)
+heading, Footer (secondary), level 2
+list
+listitem, level 1, position 1, set size 6
+link, Terms of Use
+end of listitem, level 1, position 1, set size 6
+listitem, level 1, position 2, set size 6
+link, Privacy
+end of listitem, level 1, position 2, set size 6
+listitem, level 1, position 3, set size 6
+link, Contact Us
+end of listitem, level 1, position 3, set size 6
+listitem, level 1, position 4, set size 6
+link, Translate
+end of listitem, level 1, position 4, set size 6
+listitem, level 1, position 5, set size 6
+link, Accessibility
+end of listitem, level 1, position 5, set size 6
+listitem, level 1, position 6, set size 6
+link, Media Room
+end of listitem, level 1, position 6, set size 6
+end of list
+end of navigation, Footer (secondary)
+paragraph
+Subscribe to the City of Hamilton’s updates and notifications to stay informed on latest news, events, city services and more!
+end of paragraph
+link, Subscribe to e-Updates
+list
+listitem, level 1, position 1, set size 5
+link, X
+X
+end of link, X
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Facebook
+Facebook
+end of link, Facebook
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Youtube
+Youtube
+end of link, Youtube
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Instagram
+Instagram
+end of link, Instagram
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, LinkedIn
+LinkedIn
+end of link, LinkedIn
+end of listitem, level 1, position 5, set size 5
+end of list
+paragraph
+©2024 City of Hamilton
+end of paragraph
+end of contentinfo
+status
+alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+heading, Cookies, level 2
+end of alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+not busy
+end of document
+
+========================================================================
+https://www.hamilton.ca/home-neighbourhood/tickets-fines-penalties/parking-penalty-notice
+Title: Parking Penalty Notice | City of Hamilton
+Controls and images with no name: none found
+Fields named only by a placeholder: none found
+
+document
+link, Skip to main content
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NG98MJ9" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+banner
+link, Home
+image, Home
+end of link, Home
+link, Translate this page
+button, Translate this page
+end of link, Translate this page
+button, I Want To
+button, Search
+button, Open the menu
+end of banner
+main
+article
+image, paper ticket
+Tickets, Fines & Penalties
+heading, Parking Penalty Notice, level 1
+link, icon of a megaphone Happy Holidays: What's Open & Closed
+image, icon of a megaphone
+paragraph
+Happy Holidays: What's Open & Closed
+end of paragraph
+end of link, icon of a megaphone Happy Holidays: What's Open & Closed
+navigation, Breadcrumb
+heading, Breadcrumb, level 2
+list
+listitem, level 1, position 1, set size 4
+link, Home
+end of listitem, level 1, position 1, set size 4
+listitem, level 1, position 2, set size 4
+link, Home & Neighbourhood
+end of listitem, level 1, position 2, set size 4
+listitem, level 1, position 3, set size 4
+link, Tickets, Fines & Penalties
+end of listitem, level 1, position 3, set size 4
+listitem, level 1, position 4, set size 4
+Parking Penalty Notice
+end of listitem, level 1, position 4, set size 4
+end of list
+end of navigation, Breadcrumb
+list
+listitem, level 1, position 1, set size 5
+link, Home & Neighbourhood
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Tickets, Fines & Penalties
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Administrative Penalty Notice
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Parking Penalty Notice, current page
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, Provincial Offences Notice
+end of listitem, level 1, position 5, set size 5
+end of list
+article
+image, decorative blue banner
+end of article
+Contact Us
+paragraph
+strong
+For more information
+end of strong
+Email
+link, aps@hamilton.ca, email
+or
+link, Call 905-540-6000, phone number
+end of paragraph
+paragraph
+strong
+TEXT SCAM ALERT
+end of strong
+strong
+Be wary of fake text messages pretending to be from City of Hamilton Parking.
+end of strong
+These messages contain harmful links. The City does not send text messages about parking violations/tickets or issue reminders through a third party. Avoid clicking links asking for payments or personal information.
+end of paragraph
+paragraph
+Also known as a parking ticket, a Penalty Notice is issued for all parking offences under the City of Hamilton's
+link, Administrative Penalty By-law No. 17-225(PDF, 1.23 MB)
+Administrative Penalty By-law No. 17-225
+(PDF, 1.23 MB)
+end of link, Administrative Penalty By-law No. 17-225(PDF, 1.23 MB)
+. Penalty Notices were issued starting August, 2015 and replaced the ‘Parking Infraction Notice’.
+end of paragraph
+paragraph
+A person will have 15 days to either pay or request a review of the penalty. Failure to pay or have the penalty reviewed within 15 days will result in additional administrative fees being added to the penalty and the potential that you will be unable to renew (or receive a new) license plate validat…
+end of paragraph
+heading, How to pay Penalty Notices, level 2
+paragraph
+There are 3 ways to pay your Penalty Notice:
+end of paragraph
+heading, Online, level 3
+paragraph
+You will need to pay a non-refundable fee for each transaction. Fees payable are $1.75.
+end of paragraph
+paragraph
+Your payment must be processed before the due date on your parking ticket or it may be rejected and subject to additional fees. Payments made Monday to Friday, excluding holidays, before 8:30 pm will be processed the same business day, otherwise bill payments will be processed the next business day.
+end of paragraph
+paragraph
+link, Pay your parking ticket online
+strong
+Pay your parking ticket online
+end of strong
+end of link, Pay your parking ticket online
+end of paragraph
+heading, In person, level 3
+paragraph
+You can pay your parking ticket with cash, cheque, money order, debit or credit cards at any Municipal Service Centre. You can leave your cheque or money order payment in the drop boxes, but
+strong
+do not leave cash in the drop boxes
+end of strong
+. Hours vary by location.
+end of paragraph
+paragraph
+link, Find a Municipal Service Centre
+end of paragraph
+heading, By mail, level 3
+paragraph
+By mailing a cheque to the address noted on the parking ticket. Make your cheque payable to the City of Hamilton. Do not post-date your cheque.
+end of paragraph
+heading, Dispute the Parking Penalty Notice, level 2
+paragraph
+A Screening Officer may affirm, reduce or cancel the penalty or provide additional time to pay the fine.
+end of paragraph
+paragraph
+Request screening by emailing
+link, aps@hamilton.ca, email
+or
+link, calling 905-540-6000, phone number
+.
+end of paragraph
+heading, Request a hearing, level 3
+paragraph
+Decisions of the Screening Officer may be appealed further to a Hearing Officer. You will have 15 days from the date of your Screening to request an appointment with the Hearing Officer.
+end of paragraph
+paragraph
+A Hearing Officer may affirm, reduce or cancel the decision of the Screening Officer. All decisions made by the Hearing Officer are final and binding. There is no further option for appeal.
+end of paragraph
+heading, Administrative fees, level 3
+paragraph
+Additional Administrative Fees will be applied to those who fail to pay or dispute their tickets by the payment or dispute due dates. Fee amounts are set under the City of Hamilton User Fees and Charges By-law as follows:
+end of paragraph
+paragraph
+strong
+Registered owner search fee $31
+end of strong
+To be applied to motorists who fail to pay or dispute their parking penalty within the 15 day time limit and require a second notice.
+end of paragraph
+paragraph
+strong
+Late payment fee $47
+end of strong
+To be applied to parking penalties that have not been paid or disputed within 45 days of issuance of the parking penalty.
+end of paragraph
+paragraph
+strong
+Fail to attend Hearing $136
+end of strong
+Will be applied to those who set a Hearing date and fail to attend.
+end of paragraph
+paragraph
+strong
+Plate denial fee $16
+end of strong
+Applied to parking penalties that have been convicted and not paid within 75 days of issuance of the parking penalty.
+end of paragraph
+paragraph
+Outstanding parking tickets will be sent to the Ministry of Transportation (MTO). MTO may add additional fees. You will be unable to renew or receive a new license plate validation sticker until all outstanding fines have been paid. Additional notifications are sent regarding your outstanding parkin…
+end of paragraph
+Date modified
+time, Thursday, July 2, 2026 - 16:04
+July 02, 2026
+end of time, Thursday, July 2, 2026 - 16:04
+end of article
+end of main
+form
+Was this information helpful?
+button, Yes
+button, No
+end of form
+contentinfo
+link, Home
+image, Home
+end of link, Home
+navigation, Footer (primary)
+heading, Footer (primary), level 2
+list
+listitem, level 1, position 1, set size 5
+link, People & Programs
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Home & Neighbourhood
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Build, Invest & Grow
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Things to Do
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, City & Council
+end of listitem, level 1, position 5, set size 5
+end of list
+end of navigation, Footer (primary)
+navigation, Footer (secondary)
+heading, Footer (secondary), level 2
+list
+listitem, level 1, position 1, set size 6
+link, Terms of Use
+end of listitem, level 1, position 1, set size 6
+listitem, level 1, position 2, set size 6
+link, Privacy
+end of listitem, level 1, position 2, set size 6
+listitem, level 1, position 3, set size 6
+link, Contact Us
+end of listitem, level 1, position 3, set size 6
+listitem, level 1, position 4, set size 6
+link, Translate
+end of listitem, level 1, position 4, set size 6
+listitem, level 1, position 5, set size 6
+link, Accessibility
+end of listitem, level 1, position 5, set size 6
+listitem, level 1, position 6, set size 6
+link, Media Room
+end of listitem, level 1, position 6, set size 6
+end of list
+end of navigation, Footer (secondary)
+paragraph
+Subscribe to the City of Hamilton’s updates and notifications to stay informed on latest news, events, city services and more!
+end of paragraph
+link, Subscribe to e-Updates
+list
+listitem, level 1, position 1, set size 5
+link, X
+X
+end of link, X
+end of listitem, level 1, position 1, set size 5
+listitem, level 1, position 2, set size 5
+link, Facebook
+Facebook
+end of link, Facebook
+end of listitem, level 1, position 2, set size 5
+listitem, level 1, position 3, set size 5
+link, Youtube
+Youtube
+end of link, Youtube
+end of listitem, level 1, position 3, set size 5
+listitem, level 1, position 4, set size 5
+link, Instagram
+Instagram
+end of link, Instagram
+end of listitem, level 1, position 4, set size 5
+listitem, level 1, position 5, set size 5
+link, LinkedIn
+LinkedIn
+end of link, LinkedIn
+end of listitem, level 1, position 5, set size 5
+end of list
+paragraph
+©2024 City of Hamilton
+end of paragraph
+end of contentinfo
+status
+alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+heading, Cookies, level 2
+end of alertdialog, Cookie compliance banner, We use cookies and similar technologies to help personalise content, tailor and measure ads and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookies Policy
+not busy
+end of document

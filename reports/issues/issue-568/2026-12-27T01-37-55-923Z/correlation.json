@@ -1,0 +1,761 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2026-12-27T01:36:26.533Z",
+  "issueNumber": 568,
+  "scanTitle": "City of Hamilton key pages",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 313,
+    "repeatedObservations": 0,
+    "correlatedObservations": 14,
+    "singleEngineObservations": 7,
+    "insufficientEvidenceObservations": 292,
+    "notComparableObservations": 0,
+    "correlatedIssues": 7,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 7,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 7,
+    "relatedFindings": 0,
+    "targetDisagreements": 4
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 313,
+    "rawObservations": 313,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [
+    {
+      "url": "https://www.hamilton.ca/home-neighbourhood/garbage-recycling/waste-collection-schedule",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:bb6c593611e1faccab5eca12943b09962a7f1423e07aa3251c770c184b154e77:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/img[1]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "02414eecaef62bae20879d3462688fe2ffae099d0dbc331af01bcea08a388406",
+        "bbfb00cb22a1d3a7c1b7a957ae1cabb70d5e469d859019d758d37aa5ad1cb771"
+      ],
+      "observations": [
+        {
+          "observationId": "02414eecaef62bae20879d3462688fe2ffae099d0dbc331af01bcea08a388406",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r2",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/img[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/4/alfa/failures/25"
+        },
+        {
+          "observationId": "bbfb00cb22a1d3a7c1b7a957ae1cabb70d5e469d859019d758d37aa5ad1cb771",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": ".icon > .field--name-field-media-image-1.field--type-image.field--label-hidden > .field__item > img[width=\"45\"][height=\"45\"][loading=\"lazy\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/4/axe/failures/1"
+        }
+      ],
+      "correlatedIssueId": "e858b2d3bf770a87c4df1e741d5cf6587eb773b9475a894d52fc27ab7ccefec5",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://www.hamilton.ca/",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:830ebfdc8866077e6ce1fcb0f93718422c742fff93cca8c1f9a1836288c6e010:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/a[1]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "727a7fc41a6d56d630492f7f61539fcaf0b33fb81e548bda2323b4d15ae9ea76",
+        "d1a7f60fac5dde8fe7814436924ad87631498cf3a930fb5abe2fe3ed7dbbbedd"
+      ],
+      "observations": [
+        {
+          "observationId": "727a7fc41a6d56d630492f7f61539fcaf0b33fb81e548bda2323b4d15ae9ea76",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label-content-name-mismatch",
+          "nativeLocator": "a[href$=\"engage.hamilton.ca/\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/1"
+        },
+        {
+          "observationId": "d1a7f60fac5dde8fe7814436924ad87631498cf3a930fb5abe2fe3ed7dbbbedd",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r14",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/21"
+        }
+      ],
+      "correlatedIssueId": "f611f90c67d01f556adadbbe747a150b8965e931d901a424aeb53da63613cdcd",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://www.hamilton.ca/",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:830ebfdc8866077e6ce1fcb0f93718422c742fff93cca8c1f9a1836288c6e010:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[2]/div[1]/div[1]/form[1]/div[1]/div[1]/select[1]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "13587ee21916c76541fce830e84ed170b19e5d0de42d6a8bf920d90441c50d94",
+        "aed98f8b883c41398fc85d12e00066575a1074ef2a5dab7a1bbac4ef7163749c"
+      ],
+      "observations": [
+        {
+          "observationId": "13587ee21916c76541fce830e84ed170b19e5d0de42d6a8bf920d90441c50d94",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[2]/div[1]/div[1]/form[1]/div[1]/div[1]/select[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/27"
+        },
+        {
+          "observationId": "aed98f8b883c41398fc85d12e00066575a1074ef2a5dab7a1bbac4ef7163749c",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "select-name",
+          "nativeLocator": "#edit-menu-item--level-0",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/6"
+        }
+      ],
+      "correlatedIssueId": "93f64c885c97f8ce774b6c967f0463296754f7e6581346facb24ad57937e694b",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://www.hamilton.ca/city-council/jobs-city",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:78bd900f71e7d09fbe640d0a7229081f7a7a025f48138a9bd48207064690f872:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[3]/div[2]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/a[1]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "72bfc346e0d5ec31af41b9a17431f6f15b96eeae208fbe23e1bd0337d51852e8",
+        "c775de538dc35b32f9b3da9fced69c12bd821e184fc8c0ed33b5fae075f9a0eb"
+      ],
+      "observations": [
+        {
+          "observationId": "72bfc346e0d5ec31af41b9a17431f6f15b96eeae208fbe23e1bd0337d51852e8",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label-content-name-mismatch",
+          "nativeLocator": ".swiper-slide-active > .image-cta-card > a[data-once=\"external-links\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/axe/failures/0"
+        },
+        {
+          "observationId": "c775de538dc35b32f9b3da9fced69c12bd821e184fc8c0ed33b5fae075f9a0eb",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r14",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[3]/div[2]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/alfa/failures/23"
+        }
+      ],
+      "correlatedIssueId": "9fd00dcfec91c5135b77bd2d8cc3e5a124431e9c3afaf17069bb9b66d1fcd900",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://www.hamilton.ca/city-council/jobs-city",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:78bd900f71e7d09fbe640d0a7229081f7a7a025f48138a9bd48207064690f872:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[3]/div[2]/div[4]/div[1]/div[1]/div[1]/div[2]/div[1]/a[1]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "31024bcd2330cb5d29689ea533a219b2a4ff61ab92afed6d02778674703163ef",
+        "d61faf37d9fb673b8d46edb2d23f8d85b40af6b5ab3bcaa5f81ef0b6cec17857"
+      ],
+      "observations": [
+        {
+          "observationId": "31024bcd2330cb5d29689ea533a219b2a4ff61ab92afed6d02778674703163ef",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label-content-name-mismatch",
+          "nativeLocator": ".swiper-slide-next > .image-cta-card > a[data-once=\"external-links\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/axe/failures/1"
+        },
+        {
+          "observationId": "d61faf37d9fb673b8d46edb2d23f8d85b40af6b5ab3bcaa5f81ef0b6cec17857",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r14",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[3]/div[2]/div[4]/div[1]/div[1]/div[1]/div[2]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/alfa/failures/24"
+        }
+      ],
+      "correlatedIssueId": "907562e44d1531df012b98670be10dd7011493ed5c737c93d6889b1c20e8ee0f",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://www.hamilton.ca/home-neighbourhood/hsr/schedule-route-tools/schedules-detours",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:cf2e27d1703b6ec1036196cd8cb229168790b36709010ea7c5a57dd75e668ac7:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[2]/div[2]/div[5]/div[1]/div[1]/div[1]/form[1]/div[1]/div[1]/select[1]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a2d7dca106df58537d8865415f5ce644a4d3b286bc0546f67c9007b813fb4a51",
+        "fa7c00449c924a4d316e8b4ed13a9149f83816411bcd55252cc36b839dc2198b"
+      ],
+      "observations": [
+        {
+          "observationId": "a2d7dca106df58537d8865415f5ce644a4d3b286bc0546f67c9007b813fb4a51",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "select-name",
+          "nativeLocator": "#edit-field-routes",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/axe/failures/4"
+        },
+        {
+          "observationId": "fa7c00449c924a4d316e8b4ed13a9149f83816411bcd55252cc36b839dc2198b",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[2]/div[2]/div[5]/div[1]/div[1]/div[1]/form[1]/div[1]/div[1]/select[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/alfa/failures/34"
+        }
+      ],
+      "correlatedIssueId": "6d22a678c90b5eedf8e1b556a1525df36873cca2e7a6c3130763b9b66e363612",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://www.hamilton.ca/home-neighbourhood/hsr/schedule-route-tools/schedules-detours",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:cf2e27d1703b6ec1036196cd8cb229168790b36709010ea7c5a57dd75e668ac7:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[2]/div[2]/div[5]/div[1]/div[1]/div[1]/form[1]/div[1]/div[2]/select[1]",
+      "engines": [
+        "alfa",
+        "axe"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "51963380fce78370f07ff42f4afe8b906b2b3ea71269dbb96b1796e2ab7746d2",
+        "b2c131a36de654a885ea1e8393af5d3dc2bdf1107f82305ed4115f87240ffb7f"
+      ],
+      "observations": [
+        {
+          "observationId": "51963380fce78370f07ff42f4afe8b906b2b3ea71269dbb96b1796e2ab7746d2",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "select-name",
+          "nativeLocator": "#edit-type",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/axe/failures/5"
+        },
+        {
+          "observationId": "b2c131a36de654a885ea1e8393af5d3dc2bdf1107f82305ed4115f87240ffb7f",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r8",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[2]/div[2]/div[5]/div[1]/div[1]/div[1]/form[1]/div[1]/div[2]/select[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/alfa/failures/35"
+        }
+      ],
+      "correlatedIssueId": "e75a539586536b6a436e93206ac453984c19d6744b3ddcc88a80038da5abcf7f",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    }
+  ],
+  "singles": [
+    {
+      "url": "https://www.hamilton.ca/",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:830ebfdc8866077e6ce1fcb0f93718422c742fff93cca8c1f9a1836288c6e010:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[4]/div[1]/a[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1c78291dbdb1ab4fd8869051cbfd952175817b311e84771b83a9d087a2258cd3"
+      ],
+      "observations": [
+        {
+          "observationId": "1c78291dbdb1ab4fd8869051cbfd952175817b311e84771b83a9d087a2258cd3",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r14",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[4]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/23"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.hamilton.ca/",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:830ebfdc8866077e6ce1fcb0f93718422c742fff93cca8c1f9a1836288c6e010:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/a[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2845047d640e87e2d9aa36ed7889a8472775fd62152f0d82da7de3d9e506fedb"
+      ],
+      "observations": [
+        {
+          "observationId": "2845047d640e87e2d9aa36ed7889a8472775fd62152f0d82da7de3d9e506fedb",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r14",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/22"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.hamilton.ca/home-neighbourhood/hsr/schedule-route-tools/schedules-detours",
+      "family": "act:0ssw9k",
+      "familyLabel": "ACT 0ssw9k",
+      "targetId": "dom:v1:cf2e27d1703b6ec1036196cd8cb229168790b36709010ea7c5a57dd75e668ac7:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[2]/div[2]/div[5]/div[1]/div[1]/div[1]/form[1]/div[1]/div[1]/div[1]/div[1]/ul[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "0ssw9k"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4a9ad157b4b7a25d0bc8de2ad138e8cfcbdc86c2ba101c39654f598631b7fa05"
+      ],
+      "observations": [
+        {
+          "observationId": "4a9ad157b4b7a25d0bc8de2ad138e8cfcbdc86c2ba101c39654f598631b7fa05",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "scrollable-region-focusable",
+          "nativeLocator": ".js-form-item-field-routes > .nice-select.form-select > .nice-select-dropdown > .list",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/axe/failures/2"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.hamilton.ca/",
+      "family": "act:0ssw9k",
+      "familyLabel": "ACT 0ssw9k",
+      "targetId": "dom:v1:830ebfdc8866077e6ce1fcb0f93718422c742fff93cca8c1f9a1836288c6e010:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[2]/div[1]/div[1]/form[1]/div[1]/div[1]/div[1]/div[1]/ul[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "0ssw9k"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7c70bb1fd5e88fae05d961f84fa7f20ad58188b447b9be7b7772bf9c22d2458a"
+      ],
+      "observations": [
+        {
+          "observationId": "7c70bb1fd5e88fae05d961f84fa7f20ad58188b447b9be7b7772bf9c22d2458a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "scrollable-region-focusable",
+          "nativeLocator": ".list",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/5"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.hamilton.ca/",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:830ebfdc8866077e6ce1fcb0f93718422c742fff93cca8c1f9a1836288c6e010:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/a[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b8809786f0cd7d50a26dadebb791c3d88d485d7602ee211505124b57d30ff23f"
+      ],
+      "observations": [
+        {
+          "observationId": "b8809786f0cd7d50a26dadebb791c3d88d485d7602ee211505124b57d30ff23f",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r14",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/20"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.hamilton.ca/city-council/jobs-city",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:78bd900f71e7d09fbe640d0a7229081f7a7a025f48138a9bd48207064690f872:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[3]/div[2]/div[4]/div[1]/div[1]/div[1]/div[3]/div[1]/a[1]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "bf3adec36f5c84a302ace09318ef628ae77de17a86be93f43eecb7a8f780f86c"
+      ],
+      "observations": [
+        {
+          "observationId": "bf3adec36f5c84a302ace09318ef628ae77de17a86be93f43eecb7a8f780f86c",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r14",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[3]/div[2]/div[4]/div[1]/div[1]/div[1]/div[3]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/alfa/failures/25"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.hamilton.ca/home-neighbourhood/hsr/schedule-route-tools/schedules-detours",
+      "family": "act:0ssw9k",
+      "familyLabel": "ACT 0ssw9k",
+      "targetId": "dom:v1:cf2e27d1703b6ec1036196cd8cb229168790b36709010ea7c5a57dd75e668ac7:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[2]/div[2]/div[5]/div[1]/div[1]/div[1]/form[1]/div[1]/div[2]/div[1]/div[1]/ul[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "0ssw9k"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "cbba37e5240891792097c4ae70f549ea56ba24c5124f8b4a85c407bb8a7a6f29"
+      ],
+      "observations": [
+        {
+          "observationId": "cbba37e5240891792097c4ae70f549ea56ba24c5124f8b4a85c407bb8a7a6f29",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "scrollable-region-focusable",
+          "nativeLocator": ".js-form-item-type > .nice-select.form-select > .nice-select-dropdown > .list",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/axe/failures/3"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    }
+  ],
+  "related": [],
+  "disagreements": [
+    {
+      "classification": "target-disagreement",
+      "url": "https://www.hamilton.ca/",
+      "family": "act:2ee8b8",
+      "targets": [
+        {
+          "targetId": "dom:v1:830ebfdc8866077e6ce1fcb0f93718422c742fff93cca8c1f9a1836288c6e010:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/a[1]",
+          "observationIds": [
+            "b8809786f0cd7d50a26dadebb791c3d88d485d7602ee211505124b57d30ff23f"
+          ]
+        },
+        {
+          "targetId": "dom:v1:830ebfdc8866077e6ce1fcb0f93718422c742fff93cca8c1f9a1836288c6e010:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/a[1]",
+          "observationIds": [
+            "727a7fc41a6d56d630492f7f61539fcaf0b33fb81e548bda2323b4d15ae9ea76",
+            "d1a7f60fac5dde8fe7814436924ad87631498cf3a930fb5abe2fe3ed7dbbbedd"
+          ]
+        },
+        {
+          "targetId": "dom:v1:830ebfdc8866077e6ce1fcb0f93718422c742fff93cca8c1f9a1836288c6e010:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/a[1]",
+          "observationIds": [
+            "2845047d640e87e2d9aa36ed7889a8472775fd62152f0d82da7de3d9e506fedb"
+          ]
+        },
+        {
+          "targetId": "dom:v1:830ebfdc8866077e6ce1fcb0f93718422c742fff93cca8c1f9a1836288c6e010:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[4]/div[1]/a[1]",
+          "observationIds": [
+            "1c78291dbdb1ab4fd8869051cbfd952175817b311e84771b83a9d087a2258cd3"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://www.hamilton.ca/city-council/jobs-city",
+      "family": "act:2ee8b8",
+      "targets": [
+        {
+          "targetId": "dom:v1:78bd900f71e7d09fbe640d0a7229081f7a7a025f48138a9bd48207064690f872:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[3]/div[2]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/a[1]",
+          "observationIds": [
+            "72bfc346e0d5ec31af41b9a17431f6f15b96eeae208fbe23e1bd0337d51852e8",
+            "c775de538dc35b32f9b3da9fced69c12bd821e184fc8c0ed33b5fae075f9a0eb"
+          ]
+        },
+        {
+          "targetId": "dom:v1:78bd900f71e7d09fbe640d0a7229081f7a7a025f48138a9bd48207064690f872:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[3]/div[2]/div[4]/div[1]/div[1]/div[1]/div[2]/div[1]/a[1]",
+          "observationIds": [
+            "31024bcd2330cb5d29689ea533a219b2a4ff61ab92afed6d02778674703163ef",
+            "d61faf37d9fb673b8d46edb2d23f8d85b40af6b5ab3bcaa5f81ef0b6cec17857"
+          ]
+        },
+        {
+          "targetId": "dom:v1:78bd900f71e7d09fbe640d0a7229081f7a7a025f48138a9bd48207064690f872:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[3]/div[2]/div[4]/div[1]/div[1]/div[1]/div[3]/div[1]/a[1]",
+          "observationIds": [
+            "bf3adec36f5c84a302ace09318ef628ae77de17a86be93f43eecb7a8f780f86c"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://www.hamilton.ca/home-neighbourhood/hsr/schedule-route-tools/schedules-detours",
+      "family": "act:0ssw9k",
+      "targets": [
+        {
+          "targetId": "dom:v1:cf2e27d1703b6ec1036196cd8cb229168790b36709010ea7c5a57dd75e668ac7:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[2]/div[2]/div[5]/div[1]/div[1]/div[1]/form[1]/div[1]/div[1]/div[1]/div[1]/ul[1]",
+          "observationIds": [
+            "4a9ad157b4b7a25d0bc8de2ad138e8cfcbdc86c2ba101c39654f598631b7fa05"
+          ]
+        },
+        {
+          "targetId": "dom:v1:cf2e27d1703b6ec1036196cd8cb229168790b36709010ea7c5a57dd75e668ac7:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[2]/div[2]/div[5]/div[1]/div[1]/div[1]/form[1]/div[1]/div[2]/div[1]/div[1]/ul[1]",
+          "observationIds": [
+            "cbba37e5240891792097c4ae70f549ea56ba24c5124f8b4a85c407bb8a7a6f29"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    },
+    {
+      "classification": "target-disagreement",
+      "url": "https://www.hamilton.ca/home-neighbourhood/hsr/schedule-route-tools/schedules-detours",
+      "family": "act:e086e5",
+      "targets": [
+        {
+          "targetId": "dom:v1:cf2e27d1703b6ec1036196cd8cb229168790b36709010ea7c5a57dd75e668ac7:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[2]/div[2]/div[5]/div[1]/div[1]/div[1]/form[1]/div[1]/div[1]/select[1]",
+          "observationIds": [
+            "a2d7dca106df58537d8865415f5ce644a4d3b286bc0546f67c9007b813fb4a51",
+            "fa7c00449c924a4d316e8b4ed13a9149f83816411bcd55252cc36b839dc2198b"
+          ]
+        },
+        {
+          "targetId": "dom:v1:cf2e27d1703b6ec1036196cd8cb229168790b36709010ea7c5a57dd75e668ac7:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[2]/div[2]/div[5]/div[1]/div[1]/div[1]/form[1]/div[1]/div[2]/select[1]",
+          "observationIds": [
+            "51963380fce78370f07ff42f4afe8b906b2b3ea71269dbb96b1796e2ab7746d2",
+            "b2c131a36de654a885ea1e8393af5d3dc2bdf1107f82305ed4115f87240ffb7f"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    }
+  ],
+  "notComparable": []
+}
