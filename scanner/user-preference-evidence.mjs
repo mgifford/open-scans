@@ -149,7 +149,14 @@ const INSPECTION_KEYS = Object.freeze([
   "limitations"
 ]);
 
-const SOURCE_KEYS = Object.freeze(["url", "framePath", "selector", "condition"]);
+const SOURCE_KEYS = Object.freeze([
+  "url",
+  "framePath",
+  "selector",
+  "condition",
+  "origin",
+  "sameOrigin"
+]);
 
 export class UserPreferenceEvidenceError extends Error {
   constructor(errors) {
@@ -580,6 +587,22 @@ function validateSource(source, where, errors) {
       errors.push(`${where}.${field}: must be a string or null`);
     }
   }
+  if (source.origin !== undefined && source.origin !== null) {
+    if (!isString(source.origin, { nonEmpty: true })) {
+      errors.push(`${where}.origin: must be an origin string or null`);
+    } else {
+      try {
+        if (new URL(source.origin).origin !== source.origin) {
+          errors.push(`${where}.origin: must contain only scheme, host and effective port`);
+        }
+      } catch {
+        errors.push(`${where}.origin: must be a valid origin`);
+      }
+    }
+  }
+  if (source.sameOrigin !== undefined && source.sameOrigin !== null && typeof source.sameOrigin !== "boolean") {
+    errors.push(`${where}.sameOrigin: must be boolean or null`);
+  }
 }
 
 function validateContext(context, errors) {
@@ -597,7 +620,8 @@ function validateContext(context, errors) {
       "viewport",
       "requestedPreferenceProfile",
       "verifiedPreferenceProfile",
-      "provenance"
+      "provenance",
+      "pageKey"
     ],
     where,
     errors
@@ -622,6 +646,9 @@ function validateContext(context, errors) {
     }
   }
   requireString(context.provenance, `${where}.provenance`, errors);
+  if (context.pageKey !== undefined && !isString(context.pageKey, { nonEmpty: true })) {
+    errors.push(`${where}.pageKey: must be a non-empty string when present`);
+  }
 }
 
 function validateRedaction(redaction, errors) {

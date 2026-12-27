@@ -1,11 +1,14 @@
-# P1a–P1b: opt-in passive user-preference evidence
+# P1a–P1c: opt-in passive user-preference evidence
 
 **Status:** implemented in the opt-in scanner path. P1a merged in
-[#569](https://github.com/mgifford/open-scans/pull/569); P1b extends the same
-pass. The full [#556](https://github.com/mgifford/open-scans/issues/556) remains
-broader.
+[#569](https://github.com/mgifford/open-scans/pull/569), P1b merged in
+[#571](https://github.com/mgifford/open-scans/pull/571), and P1c adds the shared
+pure recognizer, batch interface and page/origin provenance. The full
+[#556](https://github.com/mgifford/open-scans/issues/556) remains broader.
+The passive collector is version `1.2.0`.
 
 **Contract:** [P0 registry and evidence model](USER-PREFERENCE-EVIDENCE.md) · [ADR-001](adr/ADR-001-user-preference-evidence-contract.md)
+**Shared consumer interface:** [P1c recognition and JSONL](USER-PREFERENCE-RECOGNITION.md)
 
 ## What this slice does
 
@@ -85,7 +88,11 @@ reported as `not-observed`. A page document also records:
   request of `both` still starts its first context in light;
 - `verifiedPreferenceProfile: null`: this slice does not verify a media query or
   emulate a platform feature;
-- source URL, selector, media-condition chain and bounded value;
+- source URL, source origin, same-origin comparison, selector,
+  media-condition chain and bounded value;
+- a separate opaque `pageKey` derived from the unredacted page URL (fragment
+  removed, addressing query retained); the evidence URL itself remains
+  redacted;
 - limitations and a redaction record.
 
 Inspection outcomes use the P0 contract's seven-value vocabulary. `observed`
@@ -132,10 +139,10 @@ ran the real collector five times against the
 [local fixture](../scanner/data/user-preference-passive-fixture.html) in Chromium
 161.0.8219.4 on Node v22.23.5:
 
-- capture plus contract normalization: **4.231 ms median**
-  (3.031–20.038 ms across the five runs);
+- capture plus contract normalization: **2.751 ms median**
+  (2.565–23.56 ms across the five runs);
 - **zero network requests during capture**;
-- 19,403-byte collection, one page, eight inspections (7 observed, 1 not
+- 20,723-byte collection, one page, eight inspections (7 observed, 1 not
   observed) and 15 observations.
 
 This is a local fixture measurement, not a full scan or a public-site benchmark.

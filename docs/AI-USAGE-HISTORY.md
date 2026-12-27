@@ -118,6 +118,23 @@ maintainer review.
 | Gaps recorded | Historical exports lack explicit outcomes; no real-report component candidates were produced; default-cap artifact size reached 50.7 MB; no live opt-in scan or blind Goose-lab comparison was performed |
 | Live follow-up (2026-12-26) | A two-page all-engine opt-in scan produced 3,199 EARL assertions, including 2,700 explicit outcomes; the independent evaluator passed 20/20 applicable checks and an export-off control matched counts and IDs |
 
+### December 2026: user-preference P1c shared recognizer and provenance (#556)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Dependency-free recognizer | Moved media-feature, declaration and token recognition into a module with no imports, browser APIs or filesystem access; kept the passive wrapper as a compatibility re-export |
+| Bounded JSONL batch | Added a readline CLI that accepts parsed media/declaration records, preserves ids and ordering, reports malformed/oversized inputs, caps records and exits nonzero after errors |
+| Golden vectors | Added hand-written vectors for boundaries, override-only input, multi-signal declarations, lookalike strings/urls and focus weak signals |
+| Page provenance | Added an opaque URL-derived `pageKey` distinct from the redacted evidence URL, `source.origin`/`sameOrigin` attribution and `notCollected` page keys as additive optional fields |
+| Verification | Added pure, CLI, provenance and compatibility tests; full lint and suite results are recorded in the pull request and session handoff |
+
+Pure recognition handles already-extracted CSSOM-style inputs only. Static
+raw-source scanning, headers/control labels, report integration and profile
+execution remain later slices.
+
 ### December 2026: user-preference evidence P1b and P1a calibration (#556, PR #571)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human

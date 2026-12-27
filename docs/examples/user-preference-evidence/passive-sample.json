@@ -5,7 +5,7 @@
   "generatedAt": "2026-12-27T00:00:00.000Z",
   "collector": {
     "id": "open-scans-user-preference-passive/1",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "limits": {
       "maxStyleSheets": 64,
       "maxRules": 4000,
@@ -40,7 +40,7 @@
       "generatedAt": "2026-12-27T00:00:00.000Z",
       "collector": {
         "id": "open-scans-user-preference-passive/1",
-        "version": "1.1.0"
+        "version": "1.2.0"
       },
       "context": {
         "url": "https://example.invalid/passive-fixture",
@@ -52,7 +52,8 @@
         },
         "requestedPreferenceProfile": "color-scheme:light",
         "verifiedPreferenceProfile": null,
-        "provenance": "synthetic loopback fixture; no public-site scan"
+        "provenance": "synthetic loopback fixture; no public-site scan",
+        "pageKey": "open-scans-page/1:64870ca64cbe705c142c839753aefa4c142f8ad83d71e5fde269e60648feb781"
       },
       "inspections": [
         {
@@ -132,7 +133,9 @@
             "url": "https://example.invalid/passive-fixture",
             "framePath": [],
             "selector": ".info",
-            "condition": null
+            "condition": null,
+            "origin": "https://example.invalid",
+            "sameOrigin": true
           },
           "limitations": [
             "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
@@ -151,7 +154,9 @@
             "url": "https://example.invalid/passive-fixture",
             "framePath": [],
             "selector": ".info",
-            "condition": null
+            "condition": null,
+            "origin": "https://example.invalid",
+            "sameOrigin": true
           },
           "limitations": [
             "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
@@ -170,7 +175,9 @@
             "url": "https://example.invalid/passive-fixture",
             "framePath": [],
             "selector": null,
-            "condition": "(monochrome: 1)"
+            "condition": "(monochrome: 1)",
+            "origin": "https://example.invalid",
+            "sameOrigin": true
           },
           "limitations": [
             "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
@@ -189,7 +196,9 @@
             "url": "https://example.invalid/passive-fixture",
             "framePath": [],
             "selector": ".swatch",
-            "condition": "(forced-colors: active)"
+            "condition": "(forced-colors: active)",
+            "origin": "https://example.invalid",
+            "sameOrigin": true
           },
           "limitations": [
             "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
@@ -208,7 +217,9 @@
             "url": "https://example.invalid/passive-fixture",
             "framePath": [],
             "selector": ".info",
-            "condition": null
+            "condition": null,
+            "origin": "https://example.invalid",
+            "sameOrigin": true
           },
           "limitations": [
             "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
@@ -227,7 +238,9 @@
             "url": "https://example.invalid/passive-fixture",
             "framePath": [],
             "selector": null,
-            "condition": "(forced-colors: active)"
+            "condition": "(forced-colors: active)",
+            "origin": "https://example.invalid",
+            "sameOrigin": true
           },
           "limitations": [
             "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
@@ -246,7 +259,9 @@
             "url": "https://example.invalid/passive-fixture",
             "framePath": [],
             "selector": null,
-            "condition": "(prefers-color-scheme: dark)"
+            "condition": "(prefers-color-scheme: dark)",
+            "origin": "https://example.invalid",
+            "sameOrigin": true
           },
           "limitations": [
             "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
@@ -265,7 +280,9 @@
             "url": "https://example.invalid/passive-fixture",
             "framePath": [],
             "selector": ".info",
-            "condition": null
+            "condition": null,
+            "origin": "https://example.invalid",
+            "sameOrigin": true
           },
           "limitations": [
             "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
@@ -284,7 +301,9 @@
             "url": "https://example.invalid/passive-fixture",
             "framePath": [],
             "selector": null,
-            "condition": "(prefers-reduced-data: reduce)"
+            "condition": "(prefers-reduced-data: reduce)",
+            "origin": "https://example.invalid",
+            "sameOrigin": true
           },
           "limitations": [
             "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
@@ -303,7 +322,9 @@
             "url": "https://example.invalid/passive-fixture",
             "framePath": [],
             "selector": "button:focus",
-            "condition": null
+            "condition": null,
+            "origin": "https://example.invalid",
+            "sameOrigin": true
           },
           "limitations": [
             "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
@@ -322,7 +343,9 @@
             "url": "https://example.invalid/passive-fixture",
             "framePath": [],
             "selector": "html > body > main > p:nth-of-type(1)",
-            "condition": "style attribute"
+            "condition": "style attribute",
+            "origin": "https://example.invalid",
+            "sameOrigin": true
           },
           "limitations": [
             "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
@@ -341,7 +364,9 @@
             "url": "https://example.invalid/passive-fixture",
             "framePath": [],
             "selector": null,
-            "condition": "(prefers-reduced-transparency: reduce)"
+            "condition": "(prefers-reduced-transparency: reduce)",
+            "origin": "https://example.invalid",
+            "sameOrigin": true
           },
           "limitations": [
             "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
@@ -360,7 +385,9 @@
             "url": "https://example.invalid/passive-fixture",
             "framePath": [],
             "selector": ":root",
-            "condition": null
+            "condition": null,
+            "origin": "https://example.invalid",
+            "sameOrigin": true
           },
           "limitations": [
             "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
@@ -379,7 +406,9 @@
             "url": "https://example.invalid/passive-fixture",
             "framePath": [],
             "selector": null,
-            "condition": "(prefers-contrast: more)"
+            "condition": "(prefers-contrast: more)",
+            "origin": "https://example.invalid",
+            "sameOrigin": true
           },
           "limitations": [
             "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
@@ -398,7 +427,9 @@
             "url": "https://example.invalid/passive-fixture",
             "framePath": [],
             "selector": ".info",
-            "condition": null
+            "condition": null,
+            "origin": "https://example.invalid",
+            "sameOrigin": true
           },
           "limitations": [
             "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",

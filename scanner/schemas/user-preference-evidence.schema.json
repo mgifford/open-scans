@@ -63,7 +63,13 @@
         },
         "requestedPreferenceProfile": { "type": ["string", "null"] },
         "verifiedPreferenceProfile": { "type": ["string", "null"] },
-        "provenance": { "type": "string", "minLength": 1 }
+        "provenance": { "type": "string", "minLength": 1 },
+        "pageKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Opaque stable page identity distinct from the redacted evidence URL."
+        }
       }
     },
     "inspections": {
@@ -193,7 +199,9 @@
             "url": { "type": ["string", "null"] },
             "framePath": { "type": "array", "items": { "type": "string" } },
             "selector": { "type": ["string", "null"] },
-            "condition": { "type": ["string", "null"] }
+            "condition": { "type": ["string", "null"] },
+            "origin": { "type": ["string", "null"], "pattern": "^https?://[^/?#]+$" },
+            "sameOrigin": { "type": ["boolean", "null"] }
           }
         },
         "limitations": { "type": "array", "items": { "type": "string", "minLength": 1 } }
