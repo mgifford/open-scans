@@ -89,7 +89,9 @@ schemas or tests. Process lessons from this workstream are in
   runtime signals, language, profiles and platform verification remain later.
   The full issue #461 fixture was not rewritten because its baseline predates
   unrelated generator drift on main; measurements came from freshly generated
-  copies. The larger #556 remains open. CI and human review are pending.
+  copies. The larger #556 remains open. CI passed for the implementation commit:
+  CodeQL analyses, AccessLint, Lint and unit tests, bdd-acceptance and the
+  virtual screen-reader simulation. Human review is pending.
 - **Next safe step:** review PR #574. Then consider whether the next increment
   is a separately scoped source-fallback slice or richer aggregation; do not
   jump to #560 profiles.
