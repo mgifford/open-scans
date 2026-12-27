@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "a11y-observation/1",
+  "generatedAt": "2026-12-27T00:22:03.027Z",
+  "issueNumber": 564,
+  "scanTitle": "Open Scans home page",
+  "scan": {
+    "scannedAt": "2026-12-27T00:22:02.989Z",
+    "scanContext": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "viewportPreset": "desktop",
+      "colorScheme": "both",
+      "browser": "chromium"
+    },
+    "enginesRequested": [
+      "axe"
+    ],
+    "engineExecution": {
+      "axe": {
+        "status": "executed",
+        "error": null,
+        "executedRuns": 1,
+        "failedRuns": 0
+      }
+    },
+    "engineVersions": {
+      "alfa": "0.84.5",
+      "equalAccess": "4.0.36",
+      "accesslint": "0.21.0",
+      "sa11y": "5.2.2",
+      "axe": "4.14.1"
+    },
+    "equalAccessFailurePolicy": null
+  },
+  "documents": [
+    {
+      "url": "https://mgifford.github.io/open-scans/",
+      "available": true,
+      "documentHash": "7f0ce11b8d2b0ffc494c339b5d90ad9426887b6ac19ff697882d2bb50bf18df2",
+      "nodes": 202
+    }
+  ],
+  "counts": {
+    "rawFailures": 0,
+    "observations": 0,
+    "repeatedWithinEngine": 0,
+    "crossEngineEquivalent": 0,
+    "relatedFindings": 0,
+    "provisionalIssues": 0,
+    "unknownRuleObservations": 0,
+    "unknownRuleByEngine": {},
+    "resolvedObservations": 0,
+    "distinctResolvedTargets": 0,
+    "unresolvedTargets": 0,
+    "ambiguousLocators": 0,
+    "byEngine": {},
+    "byLocatorType": {
+      "xpath": 0,
+      "css": 0,
+      "html": 0,
+      "none": 0
+    }
+  },
+  "reconciliation": {
+    "rawFailuresEqualObservations": true,
+    "groupingPreservesObservations": true,
+    "crossEngineEquivalentVerified": false,
+    "note": "Cross-engine equivalents stay at zero until target resolution and rule-semantics checks prove them. A shared locator string, WCAG criterion or ACT rule is not proof."
+  },
+  "observations": []
+}

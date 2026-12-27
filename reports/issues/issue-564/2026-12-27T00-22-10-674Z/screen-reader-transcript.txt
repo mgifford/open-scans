@@ -1,0 +1,229 @@
+Simulated screen reader transcript
+
+Method: Guidepup Virtual Screen Reader in chromium, reading each page from top to bottom.
+This is a simulation, not NVDA, JAWS or VoiceOver. It is not a list of accessibility
+findings or a WCAG result, and does not replace testing with screen reader users.
+It can read content inside closed <details> elements that people would not hear.
+
+While reading, check: do names make sense out of context? Is the order logical?
+Is anything repeated, missing or announced only as "link", "button" or "image"?
+
+========================================================================
+https://mgifford.github.io/open-scans/
+Title: Open Scans — accessibility evidence, not a compliance score
+Announced by role only: none found
+
+document
+banner
+link, Skip to main content
+navigation, Accessibility tools suite
+link, Top Task Finder
+link, Open Scans, current page
+link, Alt Text Scan
+end of navigation, Accessibility tools suite
+navigation, Site navigation
+link, Submit URLs
+link, View Reports
+link, Trends
+link, Methodology
+end of navigation, Site navigation
+Theme
+combobox, Theme, system, Saved on this device. System follows your device setting., has popup listbox, not expanded
+option, System, system, not selected, position 1, set size 3
+option, Light, light, not selected, position 2, set size 3
+option, Dark, dark, not selected, position 3, set size 3
+end of combobox, Theme, system, Saved on this device. System follows your device setting., has popup listbox, not expanded
+paragraph
+Saved on this device. System follows your device setting.
+end of paragraph
+end of banner
+main
+region, Open Scans
+heading, Open Scans, level 1
+paragraph
+An open source accessibility evaluation and research project. Run multiple testing engines against public URLs and inspect reproducible evidence. Open Scans does not establish WCAG conformance, and more reported findings do not necessarily mean better testing.
+end of paragraph
+paragraph
+strong
+WCAG 2.2 Level AA is the primary target.
+end of strong
+Automatic findings are potential barriers that need interpretation and, where necessary, human review.
+link, Read the methodology and its limitations
+.
+end of paragraph
+list, How it works
+listitem, level 1, position 1, set size 4
+strong
+Submit URLs
+end of strong
+Enter up to 500 URLs below. A GitHub issue is created automatically.
+end of listitem, level 1, position 1, set size 4
+listitem, level 1, position 2, set size 4
+strong
+CI scans
+end of strong
+GitHub Actions runs the selected accessibility engines on every URL and records execution and version evidence.
+end of listitem, level 1, position 2, set size 4
+listitem, level 1, position 3, set size 4
+strong
+Reports published
+end of strong
+Interactive HTML reports are published to GitHub Pages within minutes.
+end of listitem, level 1, position 3, set size 4
+listitem, level 1, position 4, set size 4
+strong
+Track trends
+end of strong
+Recurring scans show how accessibility improves (or worsens) over time.
+end of listitem, level 1, position 4, set size 4
+end of list, How it works
+navigation, View results
+link, 📄 View all reports
+link, 📊 View trends
+link, 📋 Methodology
+link, ⭐ GitHub
+end of navigation, View results
+end of region, Open Scans
+region, Scan activity
+heading, Scan activity, level 2
+Scan activity statistics
+541
+Total scans
+34,093
+URLs scanned
+206
+Issues tracked
+12/26/2026
+Most recent scan
+Weekly violations chart
+list, Weekly violations bar chart
+listitem, Oct 5: 9494 violations, level 1, position 1, set size 12
+group
+Oct 5
+end of group
+end of listitem, Oct 5: 9494 violations, level 1, position 1, set size 12
+listitem, Oct 12: 7814 violations, level 1, position 2, set size 12
+group
+Oct 12
+end of group
+end of listitem, Oct 12: 7814 violations, level 1, position 2, set size 12
+listitem, Oct 19: 4057 violations, level 1, position 3, set size 12
+group
+Oct 19
+end of group
+end of listitem, Oct 19: 4057 violations, level 1, position 3, set size 12
+listitem, Oct 26: 10807 violations, level 1, position 4, set size 12
+group
+Oct 26
+end of group
+end of listitem, Oct 26: 10807 violations, level 1, position 4, set size 12
+listitem, Nov 2: 10565 violations, level 1, position 5, set size 12
+group
+Nov 2
+end of group
+end of listitem, Nov 2: 10565 violations, level 1, position 5, set size 12
+listitem, Nov 9: 35360 violations, level 1, position 6, set size 12
+group
+Nov 9
+end of group
+end of listitem, Nov 9: 35360 violations, level 1, position 6, set size 12
+listitem, Nov 16: 38226 violations, level 1, position 7, set size 12
+group
+Nov 16
+end of group
+end of listitem, Nov 16: 38226 violations, level 1, position 7, set size 12
+listitem, Nov 23: 21400 violations, level 1, position 8, set size 12
+group
+Nov 23
+end of group
+end of listitem, Nov 23: 21400 violations, level 1, position 8, set size 12
+listitem, Nov 30: 21963 violations, level 1, position 9, set size 12
+group
+Nov 30
+end of group
+end of listitem, Nov 30: 21963 violations, level 1, position 9, set size 12
+listitem, Dec 7: 78715 violations, level 1, position 10, set size 12
+group
+Dec 7
+end of group
+end of listitem, Dec 7: 78715 violations, level 1, position 10, set size 12
+listitem, Dec 14: 59946 violations, level 1, position 11, set size 12
+group
+Dec 14
+end of group
+end of listitem, Dec 14: 59946 violations, level 1, position 11, set size 12
+listitem, Dec 21: 40864 violations, level 1, position 12, set size 12
+group
+Dec 21
+end of group
+end of listitem, Dec 21: 40864 violations, level 1, position 12, set size 12
+end of list, Weekly violations bar chart
+end, Weekly violations chart
+end, Scan activity statistics
+end of region, Scan activity
+region, Submit a New Scan
+heading, Submit a New Scan, level 2
+paragraph
+Enter up to 500 URLs to scan for accessibility issues using multiple WCAG 2.2 checking engines
+end of paragraph
+form
+Scan Title
+paragraph
+A descriptive name for this scan batch (e.g., "GSA.gov Homepage and Key Pages")
+end of paragraph
+textbox, Scan Title, placeholder My Accessibility Scan, required
+URLs to Scan
+paragraph
+Enter URLs one per line or comma-separated. Maximum 100 URLs.
+Only public HTTPS/HTTP URLs are accepted. Local, private, and internal URLs will be rejected.
+end of paragraph
+textbox, URLs to Scan, placeholder https://example.com https://example.com/about https://example.com/contact, required
+heading, Scan Context, level 3
+paragraph
+Choose a viewport, color mode, and browser so the scan can be reproduced later.
+end of paragraph
+Viewport
+combobox, Viewport, desktop, has popup listbox, not expanded
+option, Default desktop (1280×800), desktop, not selected, position 1, set size 6
+option, Tablet portrait (768×1024), tablet-portrait, not selected, position 2, set size 6
+option, Tablet landscape (1024×768), tablet-landscape, not selected, position 3, set size 6
+option, Mobile portrait (390×844), mobile-portrait, not selected, position 4, set size 6
+option, Mobile landscape (844×390), mobile-landscape, not selected, position 5, set size 6
+option, Custom (WxH), custom, not selected, position 6, set size 6
+end of combobox, Viewport, desktop, has popup listbox, not expanded
+Color scheme
+combobox, Color scheme, both, has popup listbox, not expanded
+option, Auto-detect / both, both, not selected, position 1, set size 3
+option, Light only, light, not selected, position 2, set size 3
+option, Dark only, dark, not selected, position 3, set size 3
+end of combobox, Color scheme, both, has popup listbox, not expanded
+Browser
+combobox, Browser, random, has popup listbox, not expanded
+option, Random browser (one per scan), random, selected, position 1, set size 4
+option, Chromium, chromium, not selected, position 2, set size 4
+option, Firefox, firefox, not selected, position 3, set size 4
+option, WebKit (Safari-like), webkit, not selected, position 4, set size 4
+end of combobox, Browser, random, has popup listbox, not expanded
+checkbox, Add a simulated screen reader transcript (optional), Records what a simulator announces on up to 10 pages, for a person to read. It adds up to about 5 minutes and does not replace testing with screen reader users., not checked
+Add a simulated screen reader transcript (optional)
+paragraph
+Records what a simulator announces on up to 10 pages, for a person to read. It adds up to about 5 minutes and does not replace testing with screen reader users.
+end of paragraph
+status
+button, Create Scan Request
+alert
+status
+end of form
+end of region, Submit a New Scan
+end of main
+contentinfo
+paragraph
+link, Methodology
+·
+link, Reports
+·
+link, Join our GitHub Community
+end of paragraph
+link, Share on LinkedIn
+end of contentinfo
+end of document
