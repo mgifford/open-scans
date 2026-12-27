@@ -13,8 +13,9 @@ remain open; the export stays opt-in.
 **Open PR:** [#574](https://github.com/mgifford/open-scans/pull/574) on
 `feat/user-preference-report-p3a` — P3a optional report summary and supporting
 evidence section (#556), not merged.
-**Open PR:** scanner workflow and target-boundary hardening on
-`fix/scan-security-boundaries`, not merged.
+**Open PR:** [#575](https://github.com/mgifford/open-scans/pull/575) on
+`fix/scan-security-boundaries` — scanner workflow and target-boundary
+hardening, not merged.
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
 **Previous checkpoint:** `0a868300` on `main` — user-preference evidence P0
@@ -66,7 +67,8 @@ schemas or tests. Process lessons from this workstream are in
 
 ## 2026-12-27 scanner workflow and target-boundary hardening
 
-- **Open PR:** `fix/scan-security-boundaries`; not merged.
+- **Open PR:** [#575](https://github.com/mgifford/open-scans/pull/575) on
+  `fix/scan-security-boundaries`; not merged.
 - **What changed:** split `scan-request.yml` and `performance-scan.yml` into
   read-only `scan` jobs and separate `publish` jobs with job-scoped permissions,
   short-lived artifacts, non-persisted scan checkouts and explicit job outputs.
