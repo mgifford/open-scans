@@ -1,0 +1,59 @@
+{
+  "error": "Insufficient history",
+  "message": "At least 2 scans are required for trend analysis",
+  "latestTotals": {
+    "alfa": 0,
+    "axe": 72,
+    "equalAccess": 251,
+    "qualweb": 0,
+    "accesslint": 0,
+    "combined": 323,
+    "scannedAt": "2026-12-27T00:44:38.545Z",
+    "scannedCount": 50
+  },
+  "latestSystemicPatterns": [
+    {
+      "ruleId": "axe:region",
+      "pageCount": 50,
+      "pages": [
+        "https://www.hamilton.ca/",
+        "https://www.hamilton.ca/alert/risk-west-nile-virus-hamilton-low",
+        "https://www.hamilton.ca/alert/beach-water-quality-monitoring-has-ended-season",
+        "https://www.hamilton.ca/alert/griffin-house-closed-capital-project-works",
+        "https://www.hamilton.ca/alert/park-closures-list-park-construction-redevelopment-projects",
+        "https://www.hamilton.ca/alert/dog-park-and-free-running-area-closures",
+        "https://www.hamilton.ca/alert/trail-closures",
+        "https://www.hamilton.ca/alert/dental-health-bus-closed-due-ongoing-mechanical-issues",
+        "https://www.hamilton.ca/alert/notice-application-larvicides-west-nile-virus-control",
+        "https://www.hamilton.ca/alert/no-active-heat-warning"
+      ]
+    },
+    {
+      "ruleId": "axe:aria-allowed-attr",
+      "pageCount": 3,
+      "pages": [
+        "https://www.hamilton.ca/environmental-assessments/beach-boulevard-community-flood-remediation-study",
+        "https://www.hamilton.ca/environmental-assessments/dickenson-road-upper-james-st-glancaster-rd",
+        "https://www.hamilton.ca/environmental-assessments/twenty-road-east-upper-red-hill-valley-parkway-extensions"
+      ]
+    },
+    {
+      "ruleId": "axe:aria-prohibited-attr",
+      "pageCount": 3,
+      "pages": [
+        "https://www.hamilton.ca/environmental-assessments/beach-boulevard-community-flood-remediation-study",
+        "https://www.hamilton.ca/environmental-assessments/dickenson-road-upper-james-st-glancaster-rd",
+        "https://www.hamilton.ca/environmental-assessments/twenty-road-east-upper-red-hill-valley-parkway-extensions"
+      ]
+    },
+    {
+      "ruleId": "axe:button-name",
+      "pageCount": 3,
+      "pages": [
+        "https://www.hamilton.ca/environmental-assessments/beach-boulevard-community-flood-remediation-study",
+        "https://www.hamilton.ca/environmental-assessments/dickenson-road-upper-james-st-glancaster-rd",
+        "https://www.hamilton.ca/environmental-assessments/twenty-road-east-upper-red-hill-valley-parkway-extensions"
+      ]
+    }
+  ]
+}

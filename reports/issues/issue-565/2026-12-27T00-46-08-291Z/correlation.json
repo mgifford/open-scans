@@ -1,0 +1,321 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2026-12-27T00:44:42.497Z",
+  "issueNumber": 565,
+  "scanTitle": "https://www.hamilton.ca/",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 323,
+    "repeatedObservations": 0,
+    "correlatedObservations": 4,
+    "singleEngineObservations": 4,
+    "insufficientEvidenceObservations": 315,
+    "notComparableObservations": 0,
+    "correlatedIssues": 2,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 2,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 4,
+    "relatedFindings": 0,
+    "targetDisagreements": 1
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 323,
+    "rawObservations": 323,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [
+    {
+      "url": "https://www.hamilton.ca/",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:22bc2c1e64358f728d72b1d64aff201a1d192ff75dae9ef7fcb73e95bfc8c553:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/a[1]",
+      "engines": [
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "727a7fc41a6d56d630492f7f61539fcaf0b33fb81e548bda2323b4d15ae9ea76",
+        "aecba95d57b97073c0eabb84b9ffdb13c87ad7b53d1186858b5b54a49af22827"
+      ],
+      "observations": [
+        {
+          "observationId": "727a7fc41a6d56d630492f7f61539fcaf0b33fb81e548bda2323b4d15ae9ea76",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "label-content-name-mismatch",
+          "nativeLocator": "a[href$=\"engage.hamilton.ca/\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/1"
+        },
+        {
+          "observationId": "aecba95d57b97073c0eabb84b9ffdb13c87ad7b53d1186858b5b54a49af22827",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "label_name_visible",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/9"
+        }
+      ],
+      "correlatedIssueId": "8141ad96033d99a13583f9c3fbf05ccc92b20f7d34251c9379bf9c93d6476fd6",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    },
+    {
+      "url": "https://www.hamilton.ca/",
+      "family": "act:e086e5",
+      "familyLabel": "ACT e086e5",
+      "targetId": "dom:v1:22bc2c1e64358f728d72b1d64aff201a1d192ff75dae9ef7fcb73e95bfc8c553:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[2]/div[1]/div[1]/form[1]/div[1]/div[1]/select[1]",
+      "engines": [
+        "axe",
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "e086e5"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7a3e6898d3d366be1d31b643a6d5d31284692f7276387cbda2a2b3376f0c4471",
+        "aed98f8b883c41398fc85d12e00066575a1074ef2a5dab7a1bbac4ef7163749c"
+      ],
+      "observations": [
+        {
+          "observationId": "7a3e6898d3d366be1d31b643a6d5d31284692f7276387cbda2a2b3376f0c4471",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "input_label_exists",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[2]/div[1]/div[1]/form[1]/div[1]/div[1]/select[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/6"
+        },
+        {
+          "observationId": "aed98f8b883c41398fc85d12e00066575a1074ef2a5dab7a1bbac4ef7163749c",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "select-name",
+          "nativeLocator": "#edit-menu-item--level-0",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/6"
+        }
+      ],
+      "correlatedIssueId": "8277f64fa47e7f3c2b64fe83cc7eaf4030aaab6f9247787a75269a7928635517",
+      "classification": "agreement-fail",
+      "confidence": "medium",
+      "rationale": "Two or more engines reported the same failure mechanism on the same resolved DOM target under the same test conditions. Every participating engine rule has an ACT mapping, but at least one was published for a different engine version.",
+      "note": "No engine owns the issue; the correlated identity does not depend on scan order."
+    }
+  ],
+  "singles": [
+    {
+      "url": "https://www.hamilton.ca/",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:22bc2c1e64358f728d72b1d64aff201a1d192ff75dae9ef7fcb73e95bfc8c553:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[4]/div[1]/a[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "17bd182a0e3da97fa4f900f12503da4e56401bd3165a7d1e835a004e259252a4"
+      ],
+      "observations": [
+        {
+          "observationId": "17bd182a0e3da97fa4f900f12503da4e56401bd3165a7d1e835a004e259252a4",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "label_name_visible",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[4]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/11"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.hamilton.ca/",
+      "family": "act:0ssw9k",
+      "familyLabel": "ACT 0ssw9k",
+      "targetId": "dom:v1:22bc2c1e64358f728d72b1d64aff201a1d192ff75dae9ef7fcb73e95bfc8c553:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[2]/div[1]/div[1]/form[1]/div[1]/div[1]/div[1]/div[1]/ul[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "0ssw9k"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7c70bb1fd5e88fae05d961f84fa7f20ad58188b447b9be7b7772bf9c22d2458a"
+      ],
+      "observations": [
+        {
+          "observationId": "7c70bb1fd5e88fae05d961f84fa7f20ad58188b447b9be7b7772bf9c22d2458a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "scrollable-region-focusable",
+          "nativeLocator": ".list",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/5"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.hamilton.ca/",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:22bc2c1e64358f728d72b1d64aff201a1d192ff75dae9ef7fcb73e95bfc8c553:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/a[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "904742a0cb8dca6c1cb19b00ca67c816bb2299ed4a4321f3039babe9bfbe68bc"
+      ],
+      "observations": [
+        {
+          "observationId": "904742a0cb8dca6c1cb19b00ca67c816bb2299ed4a4321f3039babe9bfbe68bc",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "label_name_visible",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/10"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://www.hamilton.ca/",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:22bc2c1e64358f728d72b1d64aff201a1d192ff75dae9ef7fcb73e95bfc8c553:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/a[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a0a9eefa9acacbc2f6ef66a7d764f6d6f59f22252d1bb84256163a02b9436637"
+      ],
+      "observations": [
+        {
+          "observationId": "a0a9eefa9acacbc2f6ef66a7d764f6d6f59f22252d1bb84256163a02b9436637",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "label_name_visible",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/a[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/8"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    }
+  ],
+  "related": [],
+  "disagreements": [
+    {
+      "classification": "target-disagreement",
+      "url": "https://www.hamilton.ca/",
+      "family": "act:2ee8b8",
+      "targets": [
+        {
+          "targetId": "dom:v1:22bc2c1e64358f728d72b1d64aff201a1d192ff75dae9ef7fcb73e95bfc8c553:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/a[1]",
+          "observationIds": [
+            "a0a9eefa9acacbc2f6ef66a7d764f6d6f59f22252d1bb84256163a02b9436637"
+          ]
+        },
+        {
+          "targetId": "dom:v1:22bc2c1e64358f728d72b1d64aff201a1d192ff75dae9ef7fcb73e95bfc8c553:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/a[1]",
+          "observationIds": [
+            "727a7fc41a6d56d630492f7f61539fcaf0b33fb81e548bda2323b4d15ae9ea76",
+            "aecba95d57b97073c0eabb84b9ffdb13c87ad7b53d1186858b5b54a49af22827"
+          ]
+        },
+        {
+          "targetId": "dom:v1:22bc2c1e64358f728d72b1d64aff201a1d192ff75dae9ef7fcb73e95bfc8c553:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/a[1]",
+          "observationIds": [
+            "904742a0cb8dca6c1cb19b00ca67c816bb2299ed4a4321f3039babe9bfbe68bc"
+          ]
+        },
+        {
+          "targetId": "dom:v1:22bc2c1e64358f728d72b1d64aff201a1d192ff75dae9ef7fcb73e95bfc8c553:/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/section[1]/div[1]/div[1]/article[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[1]/div[4]/div[1]/a[1]",
+          "observationIds": [
+            "17bd182a0e3da97fa4f900f12503da4e56401bd3165a7d1e835a004e259252a4"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    }
+  ],
+  "notComparable": []
+}
