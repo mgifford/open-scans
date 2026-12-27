@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>P1a user-preference fixture</title>
+  <title>Passive user-preference fixture</title>
   <style>
     :root { color-scheme: dark; }
     @media (prefers-color-scheme: dark) {
@@ -11,15 +11,28 @@
     @media (forced-colors: active) {
       .swatch { forced-color-adjust: none; }
     }
+    @media (prefers-reduced-transparency: reduce) {
+      .info { background: #fff; }
+    }
+    @media (prefers-reduced-data: reduce) {
+      .swatch { background-image: none; }
+    }
+    @media (monochrome: 1) {
+      .info { border-style: solid; }
+    }
     @media (prefers-contrast: more) {
       .info { border: 1px solid currentColor; }
+    }
+    .info {
+      color: light-dark(#111, #eee);
+      border-color: CanvasText;
     }
     button:focus { outline: none; }
   </style>
 </head>
 <body>
   <main>
-    <h1>P1a user-preference fixture</h1>
+    <h1>Passive user-preference fixture</h1>
     <p class="info" style="color-scheme: dark">A controlled fixture for passive source evidence.</p>
     <button type="button">Continue</button>
     <p class="swatch">Swatch</p>

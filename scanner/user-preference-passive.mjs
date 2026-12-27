@@ -1,5 +1,5 @@
 /**
- * P1a passive user-preference evidence.
+ * P1a/P1b passive user-preference evidence.
  *
  * Reads only material already present in the existing Playwright page visit:
  * accessible main-document CSSOM, inline style attributes and media attributes.
@@ -27,7 +27,7 @@ import {
 
 export const USER_PREFERENCE_PASSIVE_COLLECTOR = Object.freeze({
   id: "open-scans-user-preference-passive/1",
-  version: "1.0.0"
+  version: "1.1.0"
 });
 export const USER_PREFERENCE_EVIDENCE_COLLECTION_SCHEMA_VERSION =
   "user-preference-evidence-collection/1";
@@ -35,8 +35,8 @@ export const USER_PREFERENCE_PASSIVE_FILE = "user-preference-evidence.json";
 export const USER_PREFERENCE_PAGE_EVIDENCE = Symbol.for("open-scans.userPreferenceEvidence.page");
 
 /**
- * The narrow P1a surface. This is not the full registry: only the four legacy
- * media features plus an outline-suppression review candidate are inspected.
+ * The passive surface. This is not the full registry: it covers the P1b media
+ * features plus closely related declarations and outline-review candidates.
  */
 export const USER_PREFERENCE_PASSIVE_PREFERENCES = Object.freeze([
   {
@@ -53,6 +53,21 @@ export const USER_PREFERENCE_PASSIVE_PREFERENCES = Object.freeze([
     id: "reducedMotion",
     inspectionId: "insp-reduced-motion-source",
     scope: "main-document CSSOM and media attributes for reduced motion"
+  },
+  {
+    id: "reducedTransparency",
+    inspectionId: "insp-reduced-transparency-source",
+    scope: "main-document CSSOM and media attributes for reduced transparency"
+  },
+  {
+    id: "reducedData",
+    inspectionId: "insp-reduced-data-source",
+    scope: "main-document CSSOM and media attributes for reduced data"
+  },
+  {
+    id: "monochrome",
+    inspectionId: "insp-monochrome-source",
+    scope: "main-document CSSOM and media attributes for monochrome display"
   },
   {
     id: "contrast",
@@ -83,19 +98,55 @@ const MEDIA_TARGETS = Object.freeze([
   { feature: "prefers-color-scheme", preferenceId: "colorScheme" },
   { feature: "forced-colors", preferenceId: "forcedColors" },
   { feature: "prefers-contrast", preferenceId: "contrast" },
-  { feature: "prefers-reduced-motion", preferenceId: "reducedMotion" }
+  { feature: "prefers-reduced-motion", preferenceId: "reducedMotion" },
+  { feature: "prefers-reduced-transparency", preferenceId: "reducedTransparency" },
+  { feature: "prefers-reduced-data", preferenceId: "reducedData" },
+  { feature: "monochrome", preferenceId: "monochrome" }
 ]);
 
 // This source is passed into evaluate as a string; the pure Node helper below
 // and the browser collector use the same boundary-aware expression.
 export const PASSIVE_MEDIA_PATTERN_SOURCE =
-  "(?<![a-z0-9_-])(?:prefers-color-scheme|forced-colors|prefers-contrast|prefers-reduced-motion)(?![a-z0-9_-])";
+  "(?<![a-z0-9_-])(?:prefers-color-scheme|forced-colors|prefers-contrast|prefers-reduced-motion|prefers-reduced-transparency|prefers-reduced-data|monochrome)(?![a-z0-9_-])";
+
+const SYSTEM_COLOR_NAMES = Object.freeze([
+  "AccentColor",
+  "AccentColorText",
+  "ActiveText",
+  "ButtonBorder",
+  "ButtonFace",
+  "ButtonText",
+  "Canvas",
+  "CanvasText",
+  "Field",
+  "FieldText",
+  "GrayText",
+  "Highlight",
+  "HighlightText",
+  "LinkText",
+  "Mark",
+  "MarkText",
+  "SelectedItem",
+  "SelectedItemText",
+  "VisitedText"
+]);
+
+// Passed to evaluate for cheap candidate filtering; the pure classifier below
+// re-checks property context and removes string/url lookalikes.
+export const PASSIVE_VALUE_TOKEN_PATTERN_SOURCE =
+  `(?:(?<![a-z0-9_-])light-dark\\s*\\(|(?<![a-z0-9_-])(?:${SYSTEM_COLOR_NAMES.join("|")})(?![a-z0-9_-]))`;
+
+const LIGHT_DARK_PATTERN = /(?<![a-z0-9_-])light-dark\s*\(/i;
+const SYSTEM_COLOR_PATTERN = new RegExp(
+  `(?<![a-z0-9_-])(?:${SYSTEM_COLOR_NAMES.join("|")})(?![a-z0-9_-])`,
+  "i"
+);
 
 const ROOT_LIMITATIONS = Object.freeze([
   "Only the top-level document's accessible CSSOM, inline style attributes and media attributes were inspected. Shadow roots, frames, scripts, HTTP headers, source bodies, page interactions and real platform settings were not inspected.",
   "A declaration or media query is an implementation or risk signal. It does not establish that the declaration applies, that a user preference is respected, or that the page meets EN 301 549 clause 9.7.",
   "This passive capture used the existing navigation. It made no additional browser launch, navigation, asset request, interaction or preference emulation.",
-  "Only colorScheme, forcedColors, reducedMotion, contrast and focus outline candidates were inspected. Other preferences in the registry were not inspected in P1a."
+  "Only colorScheme, forcedColors, contrast, reducedMotion, reducedTransparency, reducedData, monochrome and focus outline candidates were inspected. Other preferences in the registry were not inspected in this slice."
 ]);
 
 const INSPECTION_OUTCOME_IDS = Object.freeze([
@@ -153,38 +204,92 @@ export function passivePreferencesInQuery(query) {
   );
 }
 
+function propertyMayCarryColorValue(property) {
+  const prop = String(property ?? "").trim().toLowerCase();
+  return (
+    prop.startsWith("--") ||
+    prop === "fill" ||
+    prop === "stroke" ||
+    prop.includes("color") ||
+    prop === "background" ||
+    prop.startsWith("background-") ||
+    prop.startsWith("border") ||
+    prop.startsWith("outline") ||
+    prop.startsWith("box-shadow") ||
+    prop.startsWith("text-shadow") ||
+    prop.startsWith("column-rule") ||
+    prop.startsWith("text-decoration") ||
+    prop.startsWith("text-emphasis") ||
+    prop.startsWith("filter")
+  );
+}
+
+function stripCssStringAndUrlLookalikes(value) {
+  return String(value ?? "")
+    .replace(/url\([^)]*\)/gi, " ")
+    .replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, " ");
+}
+
 /**
- * Classify one CSS declaration for the narrow P1a surface. `outline` removal is
- * a weak review signal, not a focus failure. A forced-colour opt-out is only
- * a candidate for manual essentiality review.
+ * Classify all P1b signals carried by one CSS declaration. A declaration can
+ * produce more than one signal (for example light-dark(Canvas, CanvasText)).
+ * Outline removal is a weak review signal, not a focus failure. A forced-colour
+ * opt-out is only a candidate for manual essentiality review.
  *
  * @param {string} property
  * @param {string} value
- * @returns {{ preferenceId: string, signalKind: string, confidence: string } | null}
+ * @returns {{ preferenceId: string, signalKind: string, confidence: string }[]}
  */
-export function passiveSignalForDeclaration(property, value) {
+export function passiveSignalsForDeclaration(property, value) {
   const prop = String(property ?? "").trim().toLowerCase();
   const val = String(value ?? "").trim().toLowerCase();
+  const signals = [];
+  const seen = new Set();
+  const add = (preferenceId, signalKind, confidence) => {
+    const key = `${preferenceId}\u0000${signalKind}\u0000${confidence}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    signals.push({ preferenceId, signalKind, confidence });
+  };
 
   if (prop === "color-scheme" && /\b(?:light|dark)\b/.test(val)) {
-    return { preferenceId: "colorScheme", signalKind: "implementation", confidence: "observed" };
+    add("colorScheme", "implementation", "observed");
   }
   if (prop === "forced-color-adjust" && val === "none") {
-    return { preferenceId: "forcedColors", signalKind: "override-candidate", confidence: "candidate" };
+    add("forcedColors", "override-candidate", "candidate");
   }
   if (prop === "outline-style" && val === "none") {
-    return { preferenceId: "focus", signalKind: "weak-signal", confidence: "candidate" };
+    add("focus", "weak-signal", "candidate");
   }
   if (prop === "outline-width" && /^0(?:\.0+)?(?:[a-z%]+)?$/.test(val)) {
-    return { preferenceId: "focus", signalKind: "weak-signal", confidence: "candidate" };
+    add("focus", "weak-signal", "candidate");
   }
   if (prop === "outline") {
     const tokens = val.split(/\s+/);
     if (tokens.includes("none") || tokens.some((token) => /^0(?:\.0+)?(?:[a-z%]+)?$/.test(token))) {
-      return { preferenceId: "focus", signalKind: "weak-signal", confidence: "candidate" };
+      add("focus", "weak-signal", "candidate");
     }
   }
-  return null;
+
+  if (propertyMayCarryColorValue(prop)) {
+    const tokenValue = stripCssStringAndUrlLookalikes(val);
+    if (LIGHT_DARK_PATTERN.test(tokenValue)) {
+      add("colorScheme", "implementation", "observed");
+    }
+    if (SYSTEM_COLOR_PATTERN.test(tokenValue)) {
+      add("forcedColors", "implementation", "observed");
+    }
+  }
+
+  return signals;
+}
+
+/**
+ * Single-signal convenience wrapper kept for callers that need one primary
+ * classification. Use passiveSignalsForDeclaration to retain every signal.
+ */
+export function passiveSignalForDeclaration(property, value) {
+  return passiveSignalsForDeclaration(property, value)[0] ?? null;
 }
 
 function sourceForObservation({ url, selector = null, condition = null }, pageUrl) {
@@ -337,28 +442,28 @@ export function buildUserPreferenceEvidenceArtifact(raw, options = {}) {
   }
 
   for (const entry of Array.isArray(raw?.declarations) ? raw.declarations : []) {
-    const classification = passiveSignalForDeclaration(entry?.property, entry?.value);
-    if (!classification) continue;
-    const preference = USER_PREFERENCE_PASSIVE_PREFERENCES.find((item) => item.id === classification.preferenceId);
-    candidates.push(
-      createUserPreferenceObservation({
-        preferenceId: classification.preferenceId,
-        inspectionId: preference.inspectionId,
-        signalKind: classification.signalKind,
-        confidence: classification.confidence,
-        mechanism: "css-declaration",
-        value: safeString(`${entry.property}: ${entry.value}`, limits.maxSourceStringLength),
-        source: sourceForObservation(
-          {
-            url: cleanObservationUrl(entry.url || pageUrl, pageUrl, redactionRemoved),
-            selector: entry.selector ?? null,
-            condition: entry.condition ?? null
-          },
-          pageUrl
-        ),
-        limitations: observationLimitations(classification.preferenceId, classification.signalKind)
-      })
-    );
+    for (const classification of passiveSignalsForDeclaration(entry?.property, entry?.value)) {
+      const preference = USER_PREFERENCE_PASSIVE_PREFERENCES.find((item) => item.id === classification.preferenceId);
+      candidates.push(
+        createUserPreferenceObservation({
+          preferenceId: classification.preferenceId,
+          inspectionId: preference.inspectionId,
+          signalKind: classification.signalKind,
+          confidence: classification.confidence,
+          mechanism: "css-declaration",
+          value: safeString(`${entry.property}: ${entry.value}`, limits.maxSourceStringLength),
+          source: sourceForObservation(
+            {
+              url: cleanObservationUrl(entry.url || pageUrl, pageUrl, redactionRemoved),
+              selector: entry.selector ?? null,
+              condition: entry.condition ?? null
+            },
+            pageUrl
+          ),
+          limitations: observationLimitations(classification.preferenceId, classification.signalKind)
+        })
+      );
+    }
   }
 
   const byId = new Map();
@@ -435,9 +540,9 @@ export function buildFailedUserPreferenceEvidenceArtifact(error, options = {}) {
  * Browser-side traversal. Keep this function self-contained: Playwright
  * serializes it into the page and it must not close over Node imports.
  */
-async function evaluatePassiveDocument(page, limits, mediaPatternSource) {
+async function evaluatePassiveDocument(page, limits, mediaPatternSource, valuePatternSource) {
   const result = await page.evaluate(
-    ({ limits: caps, mediaPatternSource: patternSource }) => {
+    ({ limits: caps, mediaPatternSource: patternSource, valuePatternSource: tokenPatternSource }) => {
       const out = {
         pageUrl: location.href,
         mediaSignals: [],
@@ -457,6 +562,7 @@ async function evaluatePassiveDocument(page, limits, mediaPatternSource) {
 
       const startedAt = performance.now();
       const targetPattern = new RegExp(patternSource, "i");
+      const valueTokenPattern = new RegExp(tokenPatternSource, "i");
       const targetProperties = new Set([
         "color-scheme",
         "forced-color-adjust",
@@ -547,8 +653,8 @@ async function evaluatePassiveDocument(page, limits, mediaPatternSource) {
           }
           out.coverage.declarationsExamined += 1;
           const property = style.item(index);
-          if (!targetProperties.has(property)) continue;
           const value = style.getPropertyValue(property);
+          if (!targetProperties.has(property) && !valueTokenPattern.test(value)) continue;
           const cleanProperty = clip(property, caps.maxSourceStringLength);
           const cleanValue = clip(value, caps.maxSourceStringLength);
           const cleanSelector = clip(selector || "", caps.maxSourceStringLength) || null;
@@ -717,7 +823,7 @@ async function evaluatePassiveDocument(page, limits, mediaPatternSource) {
 
       return out;
     },
-    { limits, mediaPatternSource }
+    { limits, mediaPatternSource, valuePatternSource }
   );
   return result;
 }
@@ -738,7 +844,12 @@ export async function collectUserPreferenceEvidenceFromPage(page, options = {}) 
 
   try {
     const evaluated = await withTimeout(
-      evaluatePassiveDocument(page, limits, PASSIVE_MEDIA_PATTERN_SOURCE),
+      evaluatePassiveDocument(
+        page,
+        limits,
+        PASSIVE_MEDIA_PATTERN_SOURCE,
+        PASSIVE_VALUE_TOKEN_PATTERN_SOURCE
+      ),
       limits.evaluateTimeoutMs
     );
     if (evaluated.timedOut) {

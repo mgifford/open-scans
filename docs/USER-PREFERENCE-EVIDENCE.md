@@ -1,8 +1,8 @@
 # User-preference evidence: P0 contract and repository inventory
 
 **Status:** P0 contract merged in
-[#567](https://github.com/mgifford/open-scans/pull/567); the opt-in P1a passive
-collector is documented in [USER-PREFERENCE-PASSIVE.md](USER-PREFERENCE-PASSIVE.md).
+[#567](https://github.com/mgifford/open-scans/pull/567); the opt-in P1a/P1b
+passive collector is documented in [USER-PREFERENCE-PASSIVE.md](USER-PREFERENCE-PASSIVE.md).
 Neither change adds a report field.
 
 **Decision record:** [ADR-001](adr/ADR-001-user-preference-evidence-contract.md)
@@ -12,7 +12,7 @@ Neither change adds a report field.
 - [Registry](../scanner/data/user-preferences.json) and [registry schema](../scanner/data/user-preferences.schema.json)
 - [Validator/normalizer](../scanner/user-preference-evidence.mjs) and [evidence schema](../scanner/schemas/user-preference-evidence.schema.json)
 - [Synthetic example](examples/user-preference-evidence/sample.json) and [measurement baseline](examples/user-preference-evidence/baseline.json)
-- [P1a passive collector and its standalone artifact](USER-PREFERENCE-PASSIVE.md)
+- [P1a/P1b passive collector and its standalone artifact](USER-PREFERENCE-PASSIVE.md)
 - [Tests](../tests/unit/user-preference-evidence.test.mjs)
 
 ## Scope and standards boundary
@@ -180,7 +180,7 @@ Full source evidence belongs in an opt-in sidecar with retention limits.
 
 ## Compatibility and migration plan
 
-**P1a — passive collection (implemented opt-in).** Keep existing fields and
+**P1a/P1b — passive collection (implemented opt-in).** Keep existing fields and
 meaning. The bounded main-document CSSOM slice writes a standalone
 `user-preference-evidence.json` collection only when explicitly requested.
 Missing scopes are explicit `not-run`/`partial`; observed needs an observation;
@@ -228,7 +228,7 @@ Unresolved before later implementation:
 - There is no published shared package or consumer API. EU Plus Government
   Scans and VITAL Core cannot yet pin this local module; ownership, versioning,
   release and Python consumption need separate review.
-- P1a has an opt-in passive collector and standalone artifact, but there is no
+- P1a/P1b has an opt-in passive collector and standalone artifact, but there is no
   report integration, browser/profile probe, real-OS testing or user testing.
   The example is synthetic.
 - Independent review must come before opt-in profile execution (#560); it is

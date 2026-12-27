@@ -5,7 +5,7 @@
   "generatedAt": "2026-12-27T00:00:00.000Z",
   "collector": {
     "id": "open-scans-user-preference-passive/1",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "limits": {
       "maxStyleSheets": 64,
       "maxRules": 4000,
@@ -22,7 +22,7 @@
   "scan": {
     "issueNumber": null,
     "issueUrl": null,
-    "scanTitle": "Synthetic P1a passive user-preference fixture",
+    "scanTitle": "Synthetic P1a/P1b passive user-preference fixture",
     "scannedAt": "2026-12-27T00:00:00.000Z",
     "browser": "chromium",
     "viewport": {
@@ -40,7 +40,7 @@
       "generatedAt": "2026-12-27T00:00:00.000Z",
       "collector": {
         "id": "open-scans-user-preference-passive/1",
-        "version": "1.0.0"
+        "version": "1.1.0"
       },
       "context": {
         "url": "https://example.invalid/passive-fixture",
@@ -88,15 +88,96 @@
           "limitations": []
         },
         {
+          "inspectionId": "insp-monochrome-source",
+          "preferenceId": "monochrome",
+          "scope": "main-document CSSOM and media attributes for monochrome display",
+          "outcome": "observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
+          "inspectionId": "insp-reduced-data-source",
+          "preferenceId": "reducedData",
+          "scope": "main-document CSSOM and media attributes for reduced data",
+          "outcome": "observed",
+          "reason": null,
+          "limitations": []
+        },
+        {
           "inspectionId": "insp-reduced-motion-source",
           "preferenceId": "reducedMotion",
           "scope": "main-document CSSOM and media attributes for reduced motion",
           "outcome": "not-observed",
           "reason": null,
           "limitations": []
+        },
+        {
+          "inspectionId": "insp-reduced-transparency-source",
+          "preferenceId": "reducedTransparency",
+          "scope": "main-document CSSOM and media attributes for reduced transparency",
+          "outcome": "observed",
+          "reason": null,
+          "limitations": []
         }
       ],
       "observations": [
+        {
+          "preferenceId": "forcedColors",
+          "inspectionId": "insp-forced-colors-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-declaration",
+          "value": "border-bottom-color: canvastext",
+          "source": {
+            "url": "https://example.invalid/passive-fixture",
+            "framePath": [],
+            "selector": ".info",
+            "condition": null
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "1a4efc677c450d0a256298a2f2641cc94ce6177cbd3e6b173a7a73f6e2a9bda4"
+        },
+        {
+          "preferenceId": "forcedColors",
+          "inspectionId": "insp-forced-colors-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-declaration",
+          "value": "border-left-color: canvastext",
+          "source": {
+            "url": "https://example.invalid/passive-fixture",
+            "framePath": [],
+            "selector": ".info",
+            "condition": null
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "43685a9d48596c7bd60da1864ce94d7f09c739ee79d94e3a2753fff4754be3bd"
+        },
+        {
+          "preferenceId": "monochrome",
+          "inspectionId": "insp-monochrome-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-media",
+          "value": "(monochrome: 1)",
+          "source": {
+            "url": "https://example.invalid/passive-fixture",
+            "framePath": [],
+            "selector": null,
+            "condition": "(monochrome: 1)"
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "48a7005c9609750ee22fbee1b9c404f0115a2208d77f84936c65a6ed300a3512"
+        },
         {
           "preferenceId": "forcedColors",
           "inspectionId": "insp-forced-colors-source",
@@ -115,6 +196,25 @@
             "Essentiality and the actual effect on an accessible control have not been reviewed."
           ],
           "observationId": "4a7b873dfe52db2fe674ce8e0ff600a6e346846cd5a8336d34436dab4ede0584"
+        },
+        {
+          "preferenceId": "forcedColors",
+          "inspectionId": "insp-forced-colors-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-declaration",
+          "value": "border-top-color: canvastext",
+          "source": {
+            "url": "https://example.invalid/passive-fixture",
+            "framePath": [],
+            "selector": ".info",
+            "condition": null
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "590011cf22f24864bd902c5f46261d5af434c67470b92e2283c5ed734a8ad4d2"
         },
         {
           "preferenceId": "forcedColors",
@@ -155,6 +255,44 @@
           "observationId": "9045782776a678158f5a6056d9c4ca08bfdc1c881e3a603c9a8318dd81a8e7ef"
         },
         {
+          "preferenceId": "colorScheme",
+          "inspectionId": "insp-color-scheme-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-declaration",
+          "value": "color: light-dark(rgb(17, 17, 17), rgb(238, 238, 238))",
+          "source": {
+            "url": "https://example.invalid/passive-fixture",
+            "framePath": [],
+            "selector": ".info",
+            "condition": null
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "a4915dded4efeaaba125578104565ed705fce3c2c136e3ce8b435a816eb7433a"
+        },
+        {
+          "preferenceId": "reducedData",
+          "inspectionId": "insp-reduced-data-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-media",
+          "value": "(prefers-reduced-data: reduce)",
+          "source": {
+            "url": "https://example.invalid/passive-fixture",
+            "framePath": [],
+            "selector": null,
+            "condition": "(prefers-reduced-data: reduce)"
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "ad0f0e2568d02e5f2a9735f94b08d9057ae1c6893e81baf39d498e4519cf336e"
+        },
+        {
           "preferenceId": "focus",
           "inspectionId": "insp-focus-outline-source",
           "signalKind": "weak-signal",
@@ -193,6 +331,25 @@
           "observationId": "ca4087a8969b46203daf8d8e49f1677b21ef278c668eeec92cc5a9ab34bd3227"
         },
         {
+          "preferenceId": "reducedTransparency",
+          "inspectionId": "insp-reduced-transparency-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-media",
+          "value": "(prefers-reduced-transparency: reduce)",
+          "source": {
+            "url": "https://example.invalid/passive-fixture",
+            "framePath": [],
+            "selector": null,
+            "condition": "(prefers-reduced-transparency: reduce)"
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "cd07cc02ed20f4bb597fe50edc8f8d8db86d778a9a7784d43efdf3df888913b3"
+        },
+        {
           "preferenceId": "colorScheme",
           "inspectionId": "insp-color-scheme-source",
           "signalKind": "implementation",
@@ -229,13 +386,32 @@
             "No preference emulation or real-platform verification was performed in this passive capture."
           ],
           "observationId": "f218e2ead57d0c3dee07c2f2f91c67a5bd6fd19058fb9d91bbff4a59fb2cccf8"
+        },
+        {
+          "preferenceId": "forcedColors",
+          "inspectionId": "insp-forced-colors-source",
+          "signalKind": "implementation",
+          "confidence": "observed",
+          "mechanism": "css-declaration",
+          "value": "border-right-color: canvastext",
+          "source": {
+            "url": "https://example.invalid/passive-fixture",
+            "framePath": [],
+            "selector": ".info",
+            "condition": null
+          },
+          "limitations": [
+            "This is an observation in inspected material only; it does not establish applied behavior, user impact or a standards outcome.",
+            "No preference emulation or real-platform verification was performed in this passive capture."
+          ],
+          "observationId": "f2e04b4c1e36a0bacbe2be8f14cbba3b870c4d49d3fa819e524fb14e8999294e"
         }
       ],
       "limitations": [
         "Only the top-level document's accessible CSSOM, inline style attributes and media attributes were inspected. Shadow roots, frames, scripts, HTTP headers, source bodies, page interactions and real platform settings were not inspected.",
         "A declaration or media query is an implementation or risk signal. It does not establish that the declaration applies, that a user preference is respected, or that the page meets EN 301 549 clause 9.7.",
         "This passive capture used the existing navigation. It made no additional browser launch, navigation, asset request, interaction or preference emulation.",
-        "Only colorScheme, forcedColors, reducedMotion, contrast and focus outline candidates were inspected. Other preferences in the registry were not inspected in P1a."
+        "Only colorScheme, forcedColors, contrast, reducedMotion, reducedTransparency, reducedData, monochrome and focus outline candidates were inspected. Other preferences in the registry were not inspected in this slice."
       ],
       "redaction": {
         "applied": false,
@@ -248,10 +424,10 @@
     "pagesRequested": 1,
     "pagesWithEvidence": 1,
     "pagesNotCollected": 0,
-    "inspections": 5,
-    "observations": 7,
+    "inspections": 8,
+    "observations": 15,
     "inspectionsByOutcome": {
-      "observed": 4,
+      "observed": 7,
       "not-observed": 1,
       "partial": 0,
       "not-run": 0,
@@ -260,7 +436,7 @@
       "not-applicable": 0
     },
     "observationsBySignalKind": {
-      "implementation": 5,
+      "implementation": 13,
       "metadata": 0,
       "environment": 0,
       "feature-present": 0,
