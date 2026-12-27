@@ -1,16 +1,18 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-27
-**Current checkpoint:** `62284d20` on `main` — P1b passive user-preference coverage
-(#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merged).
+**Current checkpoint:** `6eedb6a0` on `main` — P1c shared preference recognizer
+(#556, PR [#573](https://github.com/mgifford/open-scans/pull/573), merged).
+**Previous checkpoint:** `62284d20` on `main` — P1b passive user-preference
+coverage (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merged).
 **Previous checkpoint:** `286e9c5d` on `main` — screen reader transcript fixes
 (PR [#570](https://github.com/mgifford/open-scans/pull/570), merged).
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
-**Open PR:** [#573](https://github.com/mgifford/open-scans/pull/573) on
-`feat/user-preference-p1c-shared-detector` — P1c shared recognizer, JSONL batch
-and provenance (#556), not merged.
+**Open PR:** [#574](https://github.com/mgifford/open-scans/pull/574) on
+`feat/user-preference-report-p3a` — P3a optional report summary and supporting
+evidence section (#556), not merged.
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
 **Previous checkpoint:** `0a868300` on `main` — user-preference evidence P0
@@ -60,11 +62,42 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
+## 2026-12-27 user-preference P3a optional report summary (#556, PR #574)
+
+- **Open PR:** [#574](https://github.com/mgifford/open-scans/pull/574), branch
+  `feat/user-preference-report-p3a`, implementation commit `ed66f694`; this
+  handoff note follows it on the same branch. Not merged.
+- **What changed:** added `userPreferenceEvidence` to `report.json` only when
+  the optional collection exists; derived a bounded report schema with distinct
+  page counts, outcomes and separated signal kinds; rendered a static
+  `#user-preference-evidence` supporting-evidence table in HTML plus a matching
+  Markdown section. Added a failure note/path, schema/example, report fixture
+  option, six tests and a visible focus outline for focusable table wrappers.
+  Legacy fields, counts, anchors, reading order and the compact profile remain
+  intact; no report with an absent field gains a section.
+- **Verified:** `npm run lint` passed. Focused preference/report tests: 187
+  passed. Full `npm test` on local Node v22.23.5: 1,698 tests, 1,697 passed,
+  1 skipped, 0 failed, exit 0. The report-summary example validates against JSON
+  Schema 2020-12. Chromium validator passed on the issue #461 fixture with the
+  synthetic summary: light/dark axe clean (2 color-contrast incomplete), 320px
+  reflow 320/320, no-JS 25 cards and links, filters/downloads, print and
+  forced-colours. Measured HTML 2,098,358 → 2,102,799 bytes (+0.21%), gzip
+  194,912 → 195,638, DOM 14,230 → 14,326, inline JS unchanged 115,699 bytes;
+  generation median 58.6 → 57.5 ms (not a controlled benchmark).
+- **Not verified / open:** this is report reference/counting only; broader
+  aggregate/history workflows, raw-source scanning, headers/control labels,
+  runtime signals, language, profiles and platform verification remain later.
+  The full issue #461 fixture was not rewritten because its baseline predates
+  unrelated generator drift on main; measurements came from freshly generated
+  copies. The larger #556 remains open. CI and human review are pending.
+- **Next safe step:** review PR #574. Then consider whether the next increment
+  is a separately scoped source-fallback slice or richer aggregation; do not
+  jump to #560 profiles.
+
 ## 2026-12-27 user-preference P1c shared recognizer and provenance (#556, PR #573)
 
-- **Open PR:** [#573](https://github.com/mgifford/open-scans/pull/573), branch
-  `feat/user-preference-p1c-shared-detector`, implementation commit `d6a6f510`;
-  this handoff note follows it on the same branch. Not merged.
+- **Merged:** [#573](https://github.com/mgifford/open-scans/pull/573) as
+  `6eedb6a0` on 2026-12-27. The rest of this entry was written before the merge.
 - **What changed:** extracted P1a/P1b media, declaration and token recognition
   into a zero-import pure module; added golden vectors and a bounded JSONL CLI;
   added additive optional `context.pageKey`, `source.origin`, `source.sameOrigin`
@@ -81,13 +114,12 @@ schemas or tests. Process lessons from this workstream are in
 - **Not verified / open:** the pure recognizer accepts extracted CSSOM-style
   inputs only; static raw HTML/CSS scanning, headers, control labels, JS/runtime,
   frames, shadow roots, report integration, platform/AT testing and profile
-  execution remain later work. The larger #556 remains open. CI passed for the
-  implementation commit: CodeQL analyses, AccessLint, Lint and unit tests, and
-  bdd-acceptance. Human review is pending.
-- **Next safe step:** review PR #573. After it lands, downstream EU Plus/VITAL
-  consumers can pin the recognition vectors and face a clear page-key/origin
-  contract; report integration (P3a) and a separately scoped source-fallback
-  slice are the next useful increments. Do not jump to #560 profiles.
+  execution remained later work at P1c. The larger #556 remains open. CI passed
+  for the implementation commit: CodeQL analyses, AccessLint, Lint and unit
+  tests, and bdd-acceptance; the PR merged.
+- **Next safe step:** report integration is now PR #574; a separately scoped
+  source-fallback slice remains an alternative next increment. Do not jump to
+  #560 profiles.
 
 ## 2026-12-27 user-preference P1b coverage and P1a calibration (#556, PR #571)
 
