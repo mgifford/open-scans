@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgifford.github.io/open-scans/schemas/user-preference-evidence.schema.json",
+  "title": "Open Scans user-preference evidence document",
+  "description": "Page-level, research-only observations with explicit inspection coverage and limitations. No field asserts a pass, failure, conformance verdict, score or human decision for a whole preference or for EN 301 549 clause 9.7.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "registryVersion",
+    "registryDigest",
+    "synthetic",
+    "generatedAt",
+    "collector",
+    "context",
+    "inspections",
+    "observations",
+    "limitations",
+    "redaction"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "user-preference-evidence/1" },
+    "registryVersion": { "type": "string", "pattern": "^user-preferences/[0-9]+$" },
+    "registryDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "synthetic": { "type": "boolean" },
+    "generatedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{3})?Z$"
+    },
+    "collector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "browser",
+        "browserVersion",
+        "viewport",
+        "requestedPreferenceProfile",
+        "verifiedPreferenceProfile",
+        "provenance"
+      ],
+      "properties": {
+        "url": { "type": "string", "pattern": "^https?://" },
+        "browser": { "type": "string", "minLength": 1 },
+        "browserVersion": { "type": "string", "minLength": 1 },
+        "viewport": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width", "height"],
+          "properties": {
+            "width": { "type": "integer", "minimum": 1 },
+            "height": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "requestedPreferenceProfile": { "type": ["string", "null"] },
+        "verifiedPreferenceProfile": { "type": ["string", "null"] },
+        "provenance": { "type": "string", "minLength": 1 }
+      }
+    },
+    "inspections": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/inspection" }
+    },
+    "observations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/observation" }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "redaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["applied", "removed"],
+      "properties": {
+        "applied": { "type": "boolean" },
+        "removed": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["userinfo", "query", "fragment"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "inspection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inspectionId", "preferenceId", "scope", "outcome", "reason", "limitations"],
+      "properties": {
+        "inspectionId": { "type": "string", "pattern": "^[a-z][a-z0-9._:-]*$" },
+        "preferenceId": {
+          "type": "string",
+          "enum": [
+            "colorScheme",
+            "forcedColors",
+            "contrast",
+            "reducedMotion",
+            "reducedTransparency",
+            "reducedData",
+            "monochrome",
+            "typography",
+            "zoom",
+            "textSpacing",
+            "focus",
+            "pointer",
+            "textCursor",
+            "colorFilters",
+            "autoplay",
+            "language",
+            "regionalFormatting",
+            "units",
+            "readingMode",
+            "personalization"
+          ]
+        },
+        "scope": { "type": "string", "minLength": 1 },
+        "outcome": {
+          "type": "string",
+          "enum": ["observed", "not-observed", "partial", "not-run", "unsupported", "error", "not-applicable"]
+        },
+        "reason": { "type": ["string", "null"] },
+        "limitations": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observationId",
+        "preferenceId",
+        "inspectionId",
+        "signalKind",
+        "confidence",
+        "mechanism",
+        "value",
+        "source",
+        "limitations"
+      ],
+      "properties": {
+        "observationId": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "preferenceId": { "type": "string", "minLength": 1 },
+        "inspectionId": { "type": "string", "minLength": 1 },
+        "signalKind": {
+          "type": "string",
+          "enum": [
+            "implementation",
+            "metadata",
+            "environment",
+            "feature-present",
+            "weak-signal",
+            "override-candidate",
+            "blocker-candidate",
+            "native-accommodation",
+            "preference-control",
+            "site-personalization"
+          ]
+        },
+        "confidence": { "type": "string", "enum": ["observed", "candidate"] },
+        "mechanism": {
+          "type": "string",
+          "enum": [
+            "css-media",
+            "css-declaration",
+            "css-source",
+            "html-attribute",
+            "html-control",
+            "script-token",
+            "runtime-call",
+            "http-request",
+            "http-response",
+            "browser-environment",
+            "platform-setting",
+            "manual-observation"
+          ]
+        },
+        "value": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "framePath", "selector", "condition"],
+          "properties": {
+            "url": { "type": ["string", "null"] },
+            "framePath": { "type": "array", "items": { "type": "string" } },
+            "selector": { "type": ["string", "null"] },
+            "condition": { "type": ["string", "null"] }
+          }
+        },
+        "limitations": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    }
+  }
+}

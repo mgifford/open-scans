@@ -118,6 +118,23 @@ maintainer review.
 | Gaps recorded | Historical exports lack explicit outcomes; no real-report component candidates were produced; default-cap artifact size reached 50.7 MB; no live opt-in scan or blind Goose-lab comparison was performed |
 | Live follow-up (2026-12-26) | A two-page all-engine opt-in scan produced 3,199 EARL assertions, including 2,700 explicit outcomes; the independent evaluator passed 20/20 applicable checks and an export-off control matched counts and IDs |
 
+### December 2026: user-preference evidence P0 contract (#555, PR #567)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Research registry | Added 20 stable preference rows with probe/source vocabularies, platform limitations, positive and negative controls and separate WCAG/WSG guidance; EN 301 549 clause 9.7 is recorded once as clause-wide context |
+| Evidence contract | Added the versioned `user-preference-evidence/1` JSON Schema and pure validator/normalizer with explicit inspection outcomes, observed vs candidate confidence, scoped no-signal states, URL redaction and native-accommodation evidence |
+| Stable identity | Added a separate content-based observation identity and documented that existing `a11y/*` finding fingerprints must not change |
+| Inventory and migration | Audited the existing media-query fields, consumers, report profile, ACT/EARL/technology boundaries and #546 timeout constraints; documented P1–P3 compatibility and proposed budgets |
+| Provenance and boundaries | Verified the pinned prototype SHA-256, recorded its unresolved licence status, reused no prototype code, and kept the contract repository-local without claiming a shared package |
+| Verification | Added pure Node tests, a synthetic evidence fixture and a reproducible baseline measurement of the committed issue-461 report; lint and test results are recorded in the pull request and session handoff |
+
+The change adds no collector, browser run, external request, model call,
+report field, schedule or conformance claim.
+
 ### December 2026: optional EARL 1.0 JSON-LD export (#526)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human

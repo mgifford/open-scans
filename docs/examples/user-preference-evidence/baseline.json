@@ -1,0 +1,65 @@
+{
+  "measurementVersion": "user-preference-baseline/1",
+  "capturedAt": "2026-12-27T01:00:04.715Z",
+  "runtime": {
+    "node": "v22.23.5"
+  },
+  "source": {
+    "path": "reports/issues/issue-461/2026-12-09T06-59-53-188Z/report.json",
+    "sha256": "30a4e96dd240310284876a330420fc9e348649fd560394515fa3734a6240e7fc",
+    "bytes": 4765847
+  },
+  "artifacts": {
+    "observations": {
+      "bytes": 7434764
+    },
+    "reportHtml": {
+      "bytes": 4190848
+    },
+    "reportMarkdown": {
+      "bytes": 729471
+    },
+    "reportCsv": {
+      "bytes": 37999
+    },
+    "domSnapshots": {
+      "bytes": 977868
+    }
+  },
+  "report": {
+    "profile": "compact",
+    "issueNumber": 461,
+    "issueTitle": "SCAN: MDH",
+    "scannedAt": "2026-12-09T06:59:11.984Z",
+    "acceptedCount": 50,
+    "scannedCount": 50,
+    "resultRecords": 50
+  },
+  "existingPreferenceSurface": {
+    "summary": {
+      "darkModeUrlCount": 20,
+      "reducedMotionUrlCount": 44,
+      "highContrastUrlCount": 0,
+      "forcedColorsUrlCount": 0,
+      "reducedTransparencyUrlCount": 0
+    },
+    "recomputed": {
+      "resultsWithMediaQuerySupport": 49,
+      "darkModeScanned": 20,
+      "mediaQuerySupportTrue": {
+        "darkMode": 20,
+        "reducedMotion": 44,
+        "highContrast": 0,
+        "forcedColors": 0,
+        "reducedTransparency": 0
+      }
+    }
+  },
+  "parseTiming": {
+    "runs": 9,
+    "medianMs": 10.073,
+    "minMs": 9.787,
+    "maxMs": 13.246
+  },
+  "note": "Existing fields are boolean presence heuristics. They are not support or conformance claims; this baseline only records current output for comparison."
+}

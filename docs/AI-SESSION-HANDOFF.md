@@ -7,6 +7,9 @@ merged).
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
+**Open PR:** [#567](https://github.com/mgifford/open-scans/pull/567) on
+`feat/user-preference-evidence-p0` — proposed P0 user-preference evidence
+contract (#555), not merged.
 **Previous checkpoint:** `4df1a07b` on `main` — optional EARL 1.0 JSON-LD export
 (#526, PR [#529](https://github.com/mgifford/open-scans/pull/529), merged).
 **Previous checkpoint:** `79a45c8b` on `main` — technology and component evidence
@@ -47,6 +50,45 @@ schemas or tests. Process lessons from this workstream are in
 [LESSONS-LEARNED-2026-12-11.md](LESSONS-LEARNED-2026-12-11.md).
 
 ---
+
+## 2026-12-27 user-preference evidence P0 contract (#555, PR #567)
+
+- **Open PR:** [#567](https://github.com/mgifford/open-scans/pull/567), branch
+  `feat/user-preference-evidence-p0`. The implementation commit is `52293daf`;
+  this handoff note follows it on the same branch. Not merged.
+- **What changed:** a 20-row `user-preferences/1` research registry with
+  controlled signal/inspection vocabularies, positive and negative controls for
+  every row, and 9.7/C.9.7 as clause-wide context; a
+  `user-preference-evidence/1` JSON Schema plus pure validator/normalizer;
+  deterministic observation IDs kept outside the frozen `a11y/*` finding
+  fingerprints; synthetic example and measured baseline; ADR and P1–P3
+  migration/budget plan. No scanner, report, workflow, engine or schedule
+  change.
+- **Verified:** `npm run lint` passed. Contract tests 11 passed, 0 failed.
+  Final `npm test` on local Node v22.23.5: 1,673 tests, 1,672 passed, 1 skipped,
+  0 failed, exit 0. Both JSON documents validate with an independent JSON Schema
+  2020-12 validator. The P0 fixture regenerates from
+  `npm run render:user-preference-fixture`; the baseline regenerates from
+  `npm run measure:user-preference-baseline -- --runs=9`.
+- **Baseline:** the committed issue-461 compact report (50 result records,
+  4,765,847-byte `report.json`): existing counts dark 20, reduced motion 44,
+  high contrast 0, forced colours 0, reduced transparency 0. JSON parse median
+  10.073 ms over 9 runs; this is not a full scan-time baseline.
+- **Environment note:** the local `node_modules` initially lacked the
+  already-declared `@guidepup/virtual-screen-reader@0.33.0`, causing one
+  unrelated pre-existing test failure. It was installed with no tracked
+  dependency change; the final full suite above passed. CI uses Node 26.
+- **Not verified / open:** no real collector, browser/profile probe, report
+  rendering, OS setting or user testing exists in P0. The prototype archive's
+  licence/permission is unresolved; no prototype code was reused. No shared
+  package or consumer API has been agreed with EU Plus Government Scans or
+  VITAL Core. CI passed on the implementation and doc commits: CodeQL
+  analyses, AccessLint, Lint and unit tests, and bdd-acceptance. Human review
+  is pending.
+- **Next safe step:** review the standards boundary, registry vocabulary and
+  licence/package blockers in #567. Do not start #556 collection or #560
+  browser profiles until the P0 contract is reviewed; independent review must
+  be a gate before profile execution.
 
 ## 2026-12-27 optional screen reader transcript
 

@@ -1,0 +1,631 @@
+{
+  "schemaVersion": "user-preference-registry/1",
+  "registryVersion": "user-preferences/1",
+  "status": "proposed-p0-contract",
+  "date": "2026-12-26",
+  "title": "Open Scans user-preference implementation registry",
+  "purpose": "Stable identifiers and research boundaries for observing whether pages contain, use or override user-preference mechanisms. A registry row, an observed signal and the absence of a signal are not conformance results.",
+  "provenance": {
+    "basis": [
+      "EN 301 549 v4.1.1 (2026-09), clause 9.7 and assessment procedure C.9.7",
+      "W3C Web Sustainability Guidelines 3.9 (separate, non-equivalent guidance)",
+      "mgifford/open-scans issue #555 and the issues it references"
+    ],
+    "prototypeArchive": {
+      "url": "https://github.com/mgifford/open-scans/raw/32c4f47304fc88621defed068af7925edc08046b/docs/research/user-preferences-2026/user-preference-detector-2026.zip",
+      "sha256": "9dd81a21fd6728cd313ce734e1a55a06ef93793fc95ccfc72d2ac669748e23ef",
+      "codeReused": false,
+      "licenseStatus": "The archive has no licence file and its README says no external-distribution licence is asserted. Do not copy its code until a maintainer records permission or a licence; this registry was written independently."
+    }
+  },
+  "normativeContext": {
+    "document": "EN 301 549",
+    "version": "v4.1.1 (2026-09)",
+    "clause": "9.7",
+    "assessmentProcedure": "C.9.7",
+    "scope": "web pages",
+    "url": "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+    "quotation": "Where ICT is, or includes, a web page, the web page shall not block the user agent's mode(s) of operation that present the web page according to user preference settings, or explicitly override user preference settings for documented platform accessibility features in these modes of operation, unless this is essential to the information or function of the web page.",
+    "interpretation": [
+      "Clause 9.7 is a clause-wide inspection requirement, not a per-feature checklist. A preference row does not create an obligation to implement that preference.",
+      "The relevant questions are whether a user-agent mode is blocked, whether a documented platform accessibility feature is explicitly overridden, and whether meeting the preference would be essential to the information or function of the page.",
+      "A missing media query, absent preference control, native browser accommodation or observed declaration does not by itself establish either a failure or conformance.",
+      "Whether a setting is a documented platform accessibility feature, whether a behavior actually blocks a mode, and whether an exception is essential require contextual or manual review.",
+      "WCAG and WSG relationships below are related criteria or guidance. They are not evidence that a signal satisfies or fails them, and WSG is not an accessibility conformance standard."
+    ]
+  },
+  "vocabulary": {
+    "signalKinds": [
+      {
+        "id": "implementation",
+        "description": "Author-provided CSS, markup or script that targets a registered preference. Presence does not show correct operation or a need for the code."
+      },
+      {
+        "id": "metadata",
+        "description": "A declaration about language, locale, scheme or another feature. It does not establish that presentation or behavior follows it."
+      },
+      {
+        "id": "environment",
+        "description": "A requested or actually observed browser, platform or capture-context state. Kept separate from page evidence."
+      },
+      {
+        "id": "feature-present",
+        "description": "A browser or platform capability exists according to a verified probe. This is not an author action."
+      },
+      {
+        "id": "weak-signal",
+        "description": "A source hint that needs corroboration before it can be treated as implementation."
+      },
+      {
+        "id": "override-candidate",
+        "description": "A declaration or behavior that might explicitly override a documented platform accessibility feature. It requires contextual review and is not a failure."
+      },
+      {
+        "id": "blocker-candidate",
+        "description": "A behavior that might block a user-agent preference mode. It requires reproduction and review and is not a failure."
+      },
+      {
+        "id": "native-accommodation",
+        "description": "A browser or platform accommodation observed to apply without author code. It may be a valid outcome and does not imply that an author query is required."
+      },
+      {
+        "id": "preference-control",
+        "description": "A site control that appears to offer a preference choice. Its label, existence and state do not prove that it works or persists."
+      },
+      {
+        "id": "site-personalization",
+        "description": "An explicit site feature for personal choice beyond a detected system setting. It may be legitimate and has no conformance value by itself."
+      }
+    ],
+    "confidenceLevels": [
+      {
+        "id": "observed",
+        "description": "The recorded property or behavior was directly present in inspected material or in a verified runtime state."
+      },
+      {
+        "id": "candidate",
+        "description": "A pattern or inference that needs validation. It is not a confirmed user-facing behavior."
+      }
+    ],
+    "inspectionOutcomes": [
+      {
+        "id": "observed",
+        "description": "A completed inspection of the declared scope produced at least one observation for this preference."
+      },
+      {
+        "id": "not-observed",
+        "description": "A completed inspection of the declared scope found no matching signal. This means only that it was not observed; it is not a failure, pass or proof of absence outside the scope."
+      },
+      {
+        "id": "partial",
+        "description": "Inspection was attempted but part of the declared material could not be inspected; a reason and limitation are required. Positive observations may still be retained."
+      },
+      {
+        "id": "not-run",
+        "description": "The scope was intentionally not inspected; a reason is required."
+      },
+      {
+        "id": "unsupported",
+        "description": "The browser, platform or collector cannot attempt this inspection; a reason is required."
+      },
+      {
+        "id": "error",
+        "description": "The inspection attempted in this scope failed; a reason is required. This is not evidence of absence."
+      },
+      {
+        "id": "not-applicable",
+        "description": "The inspection does not apply to this page or context; a reason is required."
+      }
+    ],
+    "mechanisms": [
+      { "id": "css-media", "description": "A CSS media query or media attribute." },
+      { "id": "css-declaration", "description": "A parsed CSS declaration or value." },
+      { "id": "css-source", "description": "Previously delivered CSS source inspected as text rather than through CSSOM." },
+      { "id": "html-attribute", "description": "An HTML attribute or metadata declaration." },
+      { "id": "html-control", "description": "A candidate preference control in HTML or the accessibility tree." },
+      { "id": "script-token", "description": "A bounded source token in previously delivered script; not proof of execution." },
+      { "id": "runtime-call", "description": "An observed script call, listener or state change from a verified runtime probe." },
+      { "id": "http-request", "description": "A request header, including a synthetic test header." },
+      { "id": "http-response", "description": "A response header or delivered response body." },
+      { "id": "browser-environment", "description": "A browser or page API value describing the current context." },
+      { "id": "platform-setting", "description": "A documented OS or browser setting recorded outside the page." },
+      { "id": "manual-observation", "description": "A reviewer's recorded interaction or inspection observation." }
+    ],
+    "probeTypes": [
+      { "id": "passive-existing-page", "description": "Read material from the existing page visit without a new navigation." },
+      { "id": "passive-existing-response", "description": "Read a response already delivered in the existing visit without fetching it again." },
+      { "id": "behaviour-opt-in", "description": "A separately requested controlled profile or interaction." },
+      { "id": "environment-check", "description": "Verify the requested environment or media-query state without attributing page behavior." },
+      { "id": "manual-platform", "description": "Review using a real documented OS, browser or assistive-technology setting." },
+      { "id": "not-planned", "description": "Research-only category with no planned automated collection." }
+    ],
+    "categories": [
+      "appearance",
+      "motion",
+      "typography",
+      "interaction",
+      "language-locale",
+      "data",
+      "personalization"
+    ]
+  },
+  "preferences": [
+    {
+      "id": "colorScheme",
+      "label": "Colour scheme",
+      "category": "appearance",
+      "description": "Light or dark appearance requested through the browser or platform and optionally addressed by a page.",
+      "probeTypes": ["passive-existing-page", "passive-existing-response", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["css-media", "css-declaration", "html-attribute", "html-control", "script-token", "browser-environment"],
+      "mediaFeatures": [{ "name": "prefers-color-scheme", "values": ["light", "dark"] }],
+      "candidateTokens": ["color-scheme", "light-dark()", "data-theme", "theme-color"],
+      "platformApplicability": "Browser and OS dependent. Record the actual media-query match and browser state before attributing any colour change to the page.",
+      "supportLimitations": [
+        "A declaration or query does not show that its styles apply or remain legible.",
+        "A browser may apply a colour scheme natively with no author CSS; an absent query is not a failure.",
+        "A site theme control is not evidence that the browser or platform preference is respected."
+      ],
+      "controls": {
+        "positive": [{ "id": "color-scheme-dark-response", "description": "A known page whose styles change under a verified dark preference and remain readable." }],
+        "negative": [{ "id": "color-scheme-token-only", "description": "A token in a comment or an unused stylesheet does not demonstrate a working response." }]
+      },
+      "reviewRequired": true,
+      "standards": [
+        { "framework": "WCAG", "version": "2.2", "reference": "1.4.3 Contrast (Minimum)", "relationship": "related-criterion-not-signal-verdict" },
+        { "framework": "WCAG", "version": "2.2", "reference": "1.4.11 Non-text Contrast", "relationship": "related-criterion-not-signal-verdict" }
+      ]
+    },
+    {
+      "id": "forcedColors",
+      "label": "Forced colours",
+      "category": "appearance",
+      "description": "A platform mode that replaces author colours and may change borders, focus, backgrounds and system colours.",
+      "probeTypes": ["passive-existing-page", "passive-existing-response", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["css-media", "css-declaration", "html-attribute", "html-control", "script-token", "browser-environment"],
+      "mediaFeatures": [{ "name": "forced-colors", "values": ["none", "active"] }],
+      "candidateTokens": ["forced-color-adjust", "Canvas", "CanvasText", "ButtonText", "Highlight", "AccentColor"],
+      "platformApplicability": "A real forced-colours or contrast theme is platform-specific. Chromium emulation is not a custom Windows contrast theme.",
+      "supportLimitations": [
+        "A system colour or media query is not proof of usable focus, boundaries or selected states.",
+        "forced-color-adjust: none can be legitimate for an essential swatch or image and must not be classified as a failure from the declaration alone.",
+        "Native controls may adapt without author CSS; absence of a query is not a requirement failure."
+      ],
+      "controls": {
+        "positive": [{ "id": "forced-colors-system-colours", "description": "A control with a visible border and focus indicator under a verified active forced-colours mode." }],
+        "negative": [{ "id": "forced-colors-essential-swatch", "description": "A narrowly scoped essential colour swatch preserves its colours and is recorded for review, not as a failure." }]
+      },
+      "reviewRequired": true,
+      "standards": [
+        { "framework": "WCAG", "version": "2.2", "reference": "1.4.3 Contrast (Minimum)", "relationship": "related-criterion-not-signal-verdict" },
+        { "framework": "WCAG", "version": "2.2", "reference": "1.4.11 Non-text Contrast", "relationship": "related-criterion-not-signal-verdict" },
+        { "framework": "WCAG", "version": "2.2", "reference": "2.4.7 Focus Visible", "relationship": "related-criterion-not-signal-verdict" }
+      ]
+    },
+    {
+      "id": "contrast",
+      "label": "Contrast preference",
+      "category": "appearance",
+      "description": "A platform or browser preference for more, less or custom contrast.",
+      "probeTypes": ["passive-existing-page", "passive-existing-response", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["css-media", "css-declaration", "script-token", "browser-environment"],
+      "mediaFeatures": [{ "name": "prefers-contrast", "values": ["more", "less", "custom", "no-preference"] }],
+      "candidateTokens": ["prefers-contrast", "prefers-contrast: more", "prefers-contrast: custom"],
+      "platformApplicability": "Support and values vary by browser and platform. Verify which value is active; an unsupported or unavailable probe is not absence of page support.",
+      "supportLimitations": [
+        "A preference query does not measure contrast or establish WCAG compliance.",
+        "A custom or less-contrast setting can be intentional; the resulting readability needs review.",
+        "Native browser contrast handling may need no author CSS."
+      ],
+      "controls": {
+        "positive": [{ "id": "contrast-more-readable", "description": "Content remains readable after a verified higher-contrast mode, with text and UI boundaries checked." }],
+        "negative": [{ "id": "contrast-comment-token", "description": "The word prefers-contrast in a comment or unused declaration is not evidence of use." }]
+      },
+      "reviewRequired": true,
+      "standards": [
+        { "framework": "WCAG", "version": "2.2", "reference": "1.4.3 Contrast (Minimum)", "relationship": "related-criterion-not-signal-verdict" },
+        { "framework": "WCAG", "version": "2.2", "reference": "1.4.11 Non-text Contrast", "relationship": "related-criterion-not-signal-verdict" }
+      ]
+    },
+    {
+      "id": "reducedMotion",
+      "label": "Reduced motion",
+      "category": "motion",
+      "description": "A preference to reduce non-essential motion, animation and smooth scrolling.",
+      "probeTypes": ["passive-existing-page", "passive-existing-response", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["css-media", "css-declaration", "html-attribute", "html-control", "script-token", "runtime-call", "browser-environment"],
+      "mediaFeatures": [{ "name": "prefers-reduced-motion", "values": ["reduce", "no-preference"] }],
+      "candidateTokens": ["prefers-reduced-motion", "animation", "transition", "scroll-behavior"],
+      "platformApplicability": "Reduced-motion availability and syntax vary by platform and browser. An actual reduced-motion state and the animation behavior must both be checked.",
+      "supportLimitations": [
+        "A query can be present while animations still run, and a page with no motion may need no query.",
+        "Motion can be essential to an activity or an alternative may exist; automated presence or absence cannot decide that.",
+        "An animation name or JavaScript token does not establish motion or its duration."
+      ],
+      "controls": {
+        "positive": [{ "id": "motion-reduce-stops-animation", "description": "A non-essential animation stops or becomes non-motion under a verified reduce preference." }],
+        "negative": [{ "id": "motion-reduce-unused-query", "description": "A reduced-motion query that changes no applied behavior, or a page with no motion, is not proof of a barrier." }]
+      },
+      "reviewRequired": true,
+      "standards": [
+        { "framework": "WCAG", "version": "2.2", "reference": "2.2.2 Pause, Stop, Hide", "relationship": "related-criterion-not-signal-verdict" },
+        { "framework": "WCAG", "version": "2.2", "reference": "2.3.3 Animation from Interactions", "relationship": "related-criterion-not-signal-verdict" }
+      ]
+    },
+    {
+      "id": "reducedTransparency",
+      "label": "Reduced transparency",
+      "category": "motion",
+      "description": "A preference to reduce or remove translucent surfaces so text and controls are easier to see.",
+      "probeTypes": ["passive-existing-page", "passive-existing-response", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["css-media", "css-declaration", "script-token", "browser-environment"],
+      "mediaFeatures": [{ "name": "prefers-reduced-transparency", "values": ["reduce", "no-preference"] }],
+      "candidateTokens": ["prefers-reduced-transparency", "backdrop-filter", "opacity", "rgba()"],
+      "platformApplicability": "Browser support is limited and varies. An unsupported or unverified state is not evidence that the page ignores the preference.",
+      "supportLimitations": [
+        "Transparency may be essential to an overlay presentation; a declaration is not a verdict.",
+        "An opaque page may require no query and no change.",
+        "Backdrop-filter or opacity alone does not show a legibility problem."
+      ],
+      "controls": {
+        "positive": [{ "id": "transparency-reduce-opaque", "description": "A translucent panel becomes sufficiently legible and operable under a verified reduce state." }],
+        "negative": [{ "id": "transparency-unsupported-probe", "description": "When the browser cannot expose reduced transparency, record unsupported rather than absent page support." }]
+      },
+      "reviewRequired": true,
+      "standards": []
+    },
+    {
+      "id": "reducedData",
+      "label": "Reduced data",
+      "category": "data",
+      "description": "A request or setting to reduce data use. This is personalization and WSG research; it is not a per-feature EN 301 549 clause 9.7 requirement.",
+      "probeTypes": ["passive-existing-page", "passive-existing-response", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["css-media", "css-declaration", "html-attribute", "html-control", "script-token", "runtime-call", "http-request", "http-response", "browser-environment"],
+      "mediaFeatures": [{ "name": "prefers-reduced-data", "values": ["reduce", "no-preference"] }],
+      "candidateTokens": ["prefers-reduced-data", "Save-Data", "navigator.connection.saveData", "Vary: Save-Data"],
+      "platformApplicability": "CSS feature support, Save-Data headers and site controls are distinct. A slow connection is not an explicit reduced-data preference.",
+      "supportLimitations": [
+        "Vary or Save-Data awareness does not prove that content was reduced or preserved.",
+        "Hiding an image with CSS may not prevent its download; traffic measurements and content parity both need review.",
+        "No EN 301 549 clause 9.7 verdict or energy conclusion follows from this preference."
+      ],
+      "controls": {
+        "positive": [{ "id": "reduced-data-omits-resource", "description": "A verified reduced-data preference causes a smaller resource or its omission while preserving equivalent content." }],
+        "negative": [{ "id": "reduced-data-hides-downloaded-image", "description": "An image remains downloaded while CSS hides it, or Vary changes headers with an otherwise identical response." }]
+      },
+      "reviewRequired": true,
+      "standards": [
+        { "framework": "WSG", "version": "Group Note 14 December 2026", "reference": "3.9 Use media queries that support sustainability goals", "relationship": "related-guideline-not-accessibility-requirement" }
+      ]
+    },
+    {
+      "id": "monochrome",
+      "label": "Monochrome display",
+      "category": "appearance",
+      "description": "A display or platform preference that limits colours to shades of one hue or grayscale.",
+      "probeTypes": ["passive-existing-page", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["css-media", "css-declaration", "script-token", "browser-environment", "platform-setting"],
+      "mediaFeatures": [{ "name": "monochrome", "values": ["0", "1", "positive integer"] }],
+      "candidateTokens": ["monochrome", "grayscale", "filter: grayscale"],
+      "platformApplicability": "Browser and device support is inconsistent. A browser media query probe and a real display/filter setting are not interchangeable.",
+      "supportLimitations": [
+        "A monochrome value does not prove that colour is the only carrier of meaning.",
+        "An author grayscale filter is not the same as a platform monochrome display mode.",
+        "A page without colour-only information may need no specific handling."
+      ],
+      "controls": {
+        "positive": [{ "id": "monochrome-cue-still-distinguishable", "description": "A status cue remains distinguishable through text, shape or pattern in a verified monochrome mode." }],
+        "negative": [{ "id": "monochrome-filter-token-only", "description": "A grayscale CSS filter or a comment mentioning monochrome does not establish a monochrome experience." }]
+      },
+      "reviewRequired": true,
+      "standards": [
+        { "framework": "WCAG", "version": "2.2", "reference": "1.4.1 Use of Color", "relationship": "related-criterion-not-signal-verdict" },
+        { "framework": "WCAG", "version": "2.2", "reference": "1.4.11 Non-text Contrast", "relationship": "related-criterion-not-signal-verdict" }
+      ]
+    },
+    {
+      "id": "typography",
+      "label": "Typography and text size",
+      "category": "typography",
+      "description": "User-selected font family, default or minimum text size, and font scaling.",
+      "probeTypes": ["passive-existing-page", "passive-existing-response", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["css-declaration", "html-attribute", "html-control", "script-token", "browser-environment", "platform-setting"],
+      "mediaFeatures": [],
+      "candidateTokens": ["font-family", "font-size", "text-size-adjust", "system-ui", "rem", "em"],
+      "platformApplicability": "Browser default fonts, minimum font size, page zoom and OS text scaling are different settings. Record the actual setting and how it was applied.",
+      "supportLimitations": [
+        "Relative units, system fonts or a font-family declaration alone do not show that a user setting is respected.",
+        "A layout can clip after text enlargement; a no-clipping visual check is required where relevant.",
+        "Page zoom is tracked separately from a browser's default or minimum font size."
+      ],
+      "controls": {
+        "positive": [{ "id": "typography-increased-text-readable", "description": "Text follows a verified user font or size setting and remains readable without clipping or loss." }],
+        "negative": [{ "id": "typography-relative-unit-only", "description": "A rem value or system-ui token alone is not evidence that user text settings work." }]
+      },
+      "reviewRequired": true,
+      "standards": [
+        { "framework": "WCAG", "version": "2.2", "reference": "1.4.4 Resize Text", "relationship": "related-criterion-not-signal-verdict" },
+        { "framework": "WCAG", "version": "2.2", "reference": "1.4.12 Text Spacing", "relationship": "related-criterion-not-signal-verdict" }
+      ]
+    },
+    {
+      "id": "zoom",
+      "label": "Browser zoom",
+      "category": "typography",
+      "description": "The user's browser zoom level, which scales the rendered page and affects overflow and reflow.",
+      "probeTypes": ["passive-existing-page", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["html-attribute", "css-declaration", "browser-environment", "runtime-call"],
+      "mediaFeatures": [],
+      "candidateTokens": ["user-scalable", "maximum-scale", "visualViewport.scale", "window.devicePixelRatio"],
+      "platformApplicability": "A narrow viewport simulation is not actual browser zoom. Record zoom percent, viewport and device scale separately.",
+      "supportLimitations": [
+        "The presence of a viewport meta restriction is a candidate, not proof that zoom is blocked.",
+        "Layout overflow at a simulated width does not establish actual zoom behavior.",
+        "Device pixel ratio and page zoom are different measurements."
+      ],
+      "controls": {
+        "positive": [{ "id": "zoom-200-content-available", "description": "At verified 200% browser zoom, content and controls remain usable without horizontal scrolling being required for two-dimensional content." }],
+        "negative": [{ "id": "zoom-320px-not-zoom", "description": "A 320 CSS pixel viewport does not demonstrate browser zoom behavior." }]
+      },
+      "reviewRequired": true,
+      "standards": [
+        { "framework": "WCAG", "version": "2.2", "reference": "1.4.4 Resize Text", "relationship": "related-criterion-not-signal-verdict" },
+        { "framework": "WCAG", "version": "2.2", "reference": "1.4.10 Reflow", "relationship": "related-criterion-not-signal-verdict" }
+      ]
+    },
+    {
+      "id": "textSpacing",
+      "label": "Text spacing",
+      "category": "typography",
+      "description": "A text-spacing override that can expose clipped, overlapped or truncated content.",
+      "probeTypes": ["passive-existing-page", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["css-declaration", "html-attribute", "script-token", "runtime-call"],
+      "mediaFeatures": [],
+      "candidateTokens": ["line-height", "letter-spacing", "word-spacing", "text-spacing"],
+      "platformApplicability": "This is a designed text-spacing test that may not correspond to one user preference setting. Apply the documented override and record what was changed.",
+      "supportLimitations": [
+        "A line-height declaration does not show that the page survives a text-spacing override.",
+        "Text spacing can affect fixed-height containers and clipping that require visual inspection.",
+        "An authored spacing control is not the same as the WCAG text-spacing test."
+      ],
+      "controls": {
+        "positive": [{ "id": "text-spacing-override-readable", "description": "Applying the documented spacing override leaves text readable and all content available." }],
+        "negative": [{ "id": "text-spacing-declaration-only", "description": "A line-height value in CSS is not evidence that a spacing override works." }]
+      },
+      "reviewRequired": true,
+      "standards": [
+        { "framework": "WCAG", "version": "2.2", "reference": "1.4.12 Text Spacing", "relationship": "related-criterion-not-signal-verdict" }
+      ]
+    },
+    {
+      "id": "focus",
+      "label": "Focus appearance",
+      "category": "interaction",
+      "description": "Keyboard focus indication, including whether a focus indicator remains visible under user preferences.",
+      "probeTypes": ["passive-existing-page", "passive-existing-response", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["css-media", "css-declaration", "html-attribute", "script-token", "runtime-call", "browser-environment"],
+      "mediaFeatures": [],
+      "candidateTokens": [":focus-visible", ":focus", "outline", "box-shadow"],
+      "platformApplicability": "Actual focus visibility depends on keyboard interaction, the element state and the display mode. Static CSS presence is not a focus test.",
+      "supportLimitations": [
+        "A visible selector token does not prove a usable indicator; an outline removal can be paired with an adequate replacement.",
+        "Focus may be changed by JavaScript or appear only under forced colours.",
+        "Automated checks cannot fully establish whether focus is perceptible in context."
+      ],
+      "controls": {
+        "positive": [{ "id": "focus-keyboard-indicator", "description": "Keyboard Tab movement shows a clearly perceptible indicator on each relevant control in the verified mode." }],
+        "negative": [{ "id": "focus-outline-none-no-replacement", "description": "An outline removal with no visible replacement is a risk candidate and needs interaction review, not automatic classification from CSS." }]
+      },
+      "reviewRequired": true,
+      "standards": [
+        { "framework": "WCAG", "version": "2.2", "reference": "2.4.7 Focus Visible", "relationship": "related-criterion-not-signal-verdict" },
+        { "framework": "WCAG", "version": "2.2", "reference": "2.4.11 Focus Not Obscured (Minimum)", "relationship": "related-criterion-not-signal-verdict" }
+      ]
+    },
+    {
+      "id": "pointer",
+      "label": "Pointer and target size",
+      "category": "interaction",
+      "description": "A larger pointer or a preference for larger targets; pointer size and target size are related but distinct.",
+      "probeTypes": ["passive-existing-page", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["css-media", "css-declaration", "html-attribute", "browser-environment", "platform-setting"],
+      "mediaFeatures": [{ "name": "pointer", "values": ["none", "coarse", "fine"] }, { "name": "any-pointer", "values": ["none", "coarse", "fine"] }],
+      "candidateTokens": ["pointer", "any-pointer", "min-width", "min-height", "target-size"],
+      "platformApplicability": "Pointer size, input capability and viewport width are separate facts. A mobile-width viewport does not prove a touch device or large pointer.",
+      "supportLimitations": [
+        "A pointer media query does not establish a larger native pointer preference.",
+        "Target size requires measurement of the actual interactive target and spacing.",
+        "Touch, mouse, pen and OS pointer-size settings must not be inferred from one another."
+      ],
+      "controls": {
+        "positive": [{ "id": "pointer-target-size-actual", "description": "The actual interactive target has an adequate size and spacing under the recorded input setting." }],
+        "negative": [{ "id": "pointer-width-assumption", "description": "A mobile viewport alone is not evidence of a coarse or enlarged pointer." }]
+      },
+      "reviewRequired": true,
+      "standards": [
+        { "framework": "WCAG", "version": "2.2", "reference": "2.5.8 Target Size (Minimum)", "relationship": "related-criterion-not-signal-verdict" }
+      ]
+    },
+    {
+      "id": "textCursor",
+      "label": "Text cursor",
+      "category": "interaction",
+      "description": "The visibility and size of the text insertion caret under user or platform settings.",
+      "probeTypes": ["passive-existing-page", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["css-declaration", "script-token", "browser-environment", "platform-setting"],
+      "mediaFeatures": [],
+      "candidateTokens": ["caret-color", "caret-shape", "caret", "cursor"],
+      "platformApplicability": "Text-cursor appearance is controlled by OS/browser settings and is not the same as a mouse pointer or custom CSS cursor.",
+      "supportLimitations": [
+        "A caret or cursor CSS declaration does not show that the system caret is visible.",
+        "Focus into an editable field and an actual text-cursor observation are required.",
+        "A custom cursor image is not evidence about the text insertion caret."
+      ],
+      "controls": {
+        "positive": [{ "id": "cursor-caret-visible", "description": "A visible text caret can be observed in an editable control under the recorded browser and OS settings." }],
+        "negative": [{ "id": "cursor-custom-mouse-only", "description": "A custom mouse cursor or cursor-color declaration says nothing about the text caret." }]
+      },
+      "reviewRequired": true,
+      "standards": []
+    },
+    {
+      "id": "colorFilters",
+      "label": "Colour filters",
+      "category": "appearance",
+      "description": "OS or browser colour-filter settings such as grayscale, inverted or tinted output.",
+      "probeTypes": ["manual-platform"],
+      "signalSources": ["platform-setting", "browser-environment", "manual-observation"],
+      "mediaFeatures": [],
+      "candidateTokens": ["filter", "invert", "hue-rotate"],
+      "platformApplicability": "OS colour filters and author CSS filter effects are different. A browser cannot reliably detect every OS filter, so manual verification is required.",
+      "supportLimitations": [
+        "A CSS filter or grayscale declaration is not an OS colour-filter observation.",
+        "A page may look different under a filter without losing information; visual review is required.",
+        "Automatic collection is not planned in P1 because the OS state may be unavailable to the page."
+      ],
+      "controls": {
+        "positive": [{ "id": "filter-real-platform-review", "description": "A reviewer checks content and controls under a documented OS colour filter and records the platform." }],
+        "negative": [{ "id": "filter-css-declaration-misattribution", "description": "An authored CSS filter declaration is not evidence that the user enabled an OS colour filter." }]
+      },
+      "reviewRequired": true,
+      "standards": []
+    },
+    {
+      "id": "autoplay",
+      "label": "Autoplay and media controls",
+      "category": "motion",
+      "description": "Audio or video that starts automatically, including its controls and response to motion or audio preferences.",
+      "probeTypes": ["passive-existing-page", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["html-attribute", "script-token", "runtime-call", "browser-environment", "platform-setting"],
+      "mediaFeatures": [],
+      "candidateTokens": ["autoplay", "muted", "controls", "prefers-reduced-motion"],
+      "platformApplicability": "Browser autoplay policies vary and may block playback independently of page declarations. Record the browser policy and media state.",
+      "supportLimitations": [
+        "An autoplay attribute alone does not prove that audio or video started.",
+        "An automatic animation may be essential or may have a pause control; presence is not a failure.",
+        "Browser autoplay policy is an environment fact, not page intent."
+      ],
+      "controls": {
+        "positive": [{ "id": "autoplay-controlled-stop", "description": "Moving media has a working pause/stop control or does not autoplay in the verified profile." }],
+        "negative": [{ "id": "autoplay-attribute-but-blocked", "description": "An autoplay attribute with browser-blocked playback is not evidence of autoplaying media." }]
+      },
+      "reviewRequired": true,
+      "standards": [
+        { "framework": "WCAG", "version": "2.2", "reference": "1.4.2 Audio Control", "relationship": "related-criterion-not-signal-verdict" },
+        { "framework": "WCAG", "version": "2.2", "reference": "2.2.2 Pause, Stop, Hide", "relationship": "related-criterion-not-signal-verdict" }
+      ]
+    },
+    {
+      "id": "language",
+      "label": "Language and language selection",
+      "category": "language-locale",
+      "description": "Page language metadata, advertised translations and controls for choosing content language.",
+      "probeTypes": ["passive-existing-page", "passive-existing-response", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["html-attribute", "html-control", "http-request", "http-response", "script-token", "browser-environment"],
+      "mediaFeatures": [],
+      "candidateTokens": ["lang", "dir", "hreflang", "x-default", "Content-Language", "Accept-Language"],
+      "platformApplicability": "Browser language, content language and a site language choice are separate facts. Availability of one language does not establish a requirement to offer another.",
+      "supportLimitations": [
+        "An hreflang link does not prove that a translation exists, is complete or is reachable.",
+        "A language label or flag does not prove the control works or persists.",
+        "Absence of a translation is not an EN 301 549 clause 9.7 failure."
+      ],
+      "controls": {
+        "positive": [{ "id": "language-choice-changes-content", "description": "A known language control changes the content language and direction and the selected language persists as promised." }],
+        "negative": [{ "id": "language-metadata-only", "description": "Correct lang metadata or an hreflang link alone is not evidence of a language choice or translated coverage." }]
+      },
+      "reviewRequired": true,
+      "standards": [
+        { "framework": "WCAG", "version": "2.2", "reference": "3.1.1 Language of Page", "relationship": "related-criterion-not-signal-verdict" },
+        { "framework": "WCAG", "version": "2.2", "reference": "3.1.2 Language of Parts", "relationship": "related-criterion-not-signal-verdict" }
+      ]
+    },
+    {
+      "id": "regionalFormatting",
+      "label": "Regional formatting",
+      "category": "language-locale",
+      "description": "Locale-sensitive dates, times, numbers, currencies and other formatted values.",
+      "probeTypes": ["passive-existing-page", "passive-existing-response", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["html-attribute", "script-token", "runtime-call", "browser-environment", "http-request", "http-response"],
+      "mediaFeatures": [],
+      "candidateTokens": ["Intl.NumberFormat", "Intl.DateTimeFormat", "toLocaleString", "locale", "lang"],
+      "platformApplicability": "A browser locale, page language and an explicit regional format choice are separate. Locale settings should be recorded, not inferred from geography.",
+      "supportLimitations": [
+        "Use of an Intl constructor does not show which locale it used or whether output is correct.",
+        "Changing language does not necessarily require or demonstrate regional format changes.",
+        "A generic locale does not prove a country-specific currency or customary unit preference."
+      ],
+      "controls": {
+        "positive": [{ "id": "regional-format-explicit-locale", "description": "A controlled locale context produces the expected date or number format for a declared test case." }],
+        "negative": [{ "id": "regional-locale-guess", "description": "A generic Intl token or a country code is not proof of the actual rendered format." }]
+      },
+      "reviewRequired": true,
+      "standards": []
+    },
+    {
+      "id": "units",
+      "label": "Measurement units",
+      "category": "language-locale",
+      "description": "An explicit choice of measurement units, such as metric or imperial, distinct from language and regional formatting.",
+      "probeTypes": ["passive-existing-page", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["html-attribute", "html-control", "script-token", "runtime-call", "browser-environment"],
+      "mediaFeatures": [],
+      "candidateTokens": ["unit", "units", "metric", "imperial", "measurement"],
+      "platformApplicability": "A locale does not establish a unit preference. If a site offers a choice, record the control state and the converted value.",
+      "supportLimitations": [
+        "Inferring metric or imperial from language, country or locale is not reliable.",
+        "A units control label does not prove accurate conversion or persistence.",
+        "This is a research/best-practice row, not an established EN 301 549 clause 9.7 requirement."
+      ],
+      "controls": {
+        "positive": [{ "id": "units-choice-correct", "description": "A known unit control changes the displayed value and label accurately and persists as promised." }],
+        "negative": [{ "id": "units-locale-inference", "description": "en-CA or fr-CA alone does not establish which unit system a particular site or user wants." }]
+      },
+      "reviewRequired": true,
+      "standards": []
+    },
+    {
+      "id": "readingMode",
+      "label": "Reading and distraction-free mode",
+      "category": "personalization",
+      "description": "A browser reader view, site reading mode or another low-distraction presentation.",
+      "probeTypes": ["passive-existing-page", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["html-attribute", "html-control", "script-token", "runtime-call", "browser-environment", "platform-setting"],
+      "mediaFeatures": [],
+      "candidateTokens": ["readability", "reader-mode", "article", "reading"],
+      "platformApplicability": "Browser reader modes and site-specific reading views are different. Availability is browser- and page-dependent and not automatically detectable.",
+      "supportLimitations": [
+        "Semantic article markup or a reading-mode button does not show that a working mode exists.",
+        "Reader views can remove essential controls, labels or status; actual content preservation needs review.",
+        "This is research beyond an established per-feature clause 9.7 requirement."
+      ],
+      "controls": {
+        "positive": [{ "id": "reading-mode-content-preserved", "description": "A documented reader view or site reading mode preserves essential content, controls and reading order." }],
+        "negative": [{ "id": "reading-mode-button-only", "description": "A reading-mode label or article element alone is not evidence of a working distraction-free view." }]
+      },
+      "reviewRequired": true,
+      "standards": []
+    },
+    {
+      "id": "personalization",
+      "label": "Site personalization",
+      "category": "personalization",
+      "description": "Other explicit user choices offered by a site, separate from the detected platform settings in this registry.",
+      "probeTypes": ["passive-existing-page", "behaviour-opt-in", "manual-platform"],
+      "signalSources": ["html-control", "script-token", "runtime-call", "browser-environment"],
+      "mediaFeatures": [],
+      "candidateTokens": ["data-theme", "localStorage", "cookie preference", "personalization", "preferences"],
+      "platformApplicability": "Site personalization is not automatically a documented platform accessibility feature. Record the control, user action, persistence and limits.",
+      "supportLimitations": [
+        "A storage key or dataset attribute alone does not show that it belongs to a preference or that a user can control it.",
+        "A site preference can be valid and independent of any platform accessibility setting.",
+        "Do not write human decisions into machine evidence or treat a saved setting as a verified accessible outcome."
+      ],
+      "controls": {
+        "positive": [{ "id": "personalization-explicit-choice", "description": "A known control changes the page as described and shows its persistence or reset behavior honestly." }],
+        "negative": [{ "id": "personalization-generic-storage", "description": "A generic localStorage or dataset attribute without a user-facing purpose is not evidence of personalization." }]
+      },
+      "reviewRequired": true,
+      "standards": []
+    }
+  ]
+}
