@@ -16,9 +16,35 @@ import { generateInteractiveHtml } from "../../scanner/interactive-report.mjs";
 import { buildReportProfile } from "../../scanner/report-profile.mjs";
 
 const samplePath = new URL("../../docs/examples/user-preference-evidence/passive-sample.json", import.meta.url);
-const reportPath = new URL("../../reports/issues/issue-265/2026-04-19T21-22-28-907Z/report.json", import.meta.url);
 const sampleBytes = readFileSync(samplePath).length;
 const sample = JSON.parse(readFileSync(samplePath, "utf8"));
+
+function makeReportSummary(overrides = {}) {
+  return {
+    issueNumber: 42,
+    issueUrl: "https://github.com/example/repo/issues/42",
+    scanTitle: "Test Site",
+    scannedAt: "2026-03-10T00:00:00.000Z",
+    totalElapsedMs: 120000,
+    totalSubmitted: 2,
+    acceptedCount: 2,
+    scannedCount: 2,
+    darkModeUrlCount: 1,
+    scanContext: {
+      viewport: { width: 1280, height: 800 },
+      viewportPreset: "desktop",
+      colorScheme: "both",
+      browser: "chromium"
+    },
+    results: [],
+    enhanced: {
+      consolidatedFailures: [],
+      roleStats: {},
+      severityStats: {}
+    },
+    ...overrides
+  };
+}
 
 function buildTwoPageSummary() {
   const second = structuredClone(sample.pages[0]);
@@ -151,13 +177,11 @@ test("failed and absent statuses do not fabricate a report section or turn error
 });
 
 test("the report inserts preference evidence inside supporting evidence only when the summary exists", () => {
-  const report = JSON.parse(readFileSync(reportPath, "utf8"));
   const summary = buildUserPreferenceEvidenceReportSummary(sample, { artifactBytes: sampleBytes });
-  const without = generateInteractiveHtml(report);
+  const without = generateInteractiveHtml(makeReportSummary());
   assert.equal(without.includes('id="user-preference-evidence"'), false);
 
-  report.userPreferenceEvidence = summary;
-  const withEvidence = generateInteractiveHtml(report);
+  const withEvidence = generateInteractiveHtml(makeReportSummary({ userPreferenceEvidence: summary }));
   const evidenceIndex = withEvidence.indexOf('id="user-preference-evidence"');
   assert.ok(evidenceIndex > 0);
   assert.ok(withEvidence.indexOf('id="human-assessment-heading"') < evidenceIndex);
@@ -167,8 +191,7 @@ test("the report inserts preference evidence inside supporting evidence only whe
 
 test("the compact report profile preserves the bounded summary without the page collection", () => {
   const status = buildUserPreferenceEvidenceReportSummary(sample, { artifactBytes: sampleBytes });
-  const compact = buildReportProfile({ ...sample.scan, issueNumber: 556, results: [], userPreferenceEvidence: status })
-    .summary;
+  const compact = buildReportProfile(makeReportSummary({ userPreferenceEvidence: status })).summary;
   assert.deepEqual(compact.userPreferenceEvidence, status);
   assert.equal("pages" in compact.userPreferenceEvidence, false);
   assert.equal("coverage" in compact.userPreferenceEvidence, true);
