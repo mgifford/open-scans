@@ -10,7 +10,7 @@
   "timeZone": "America/Toronto",
   "deadlineAt": "2026-12-28T05:00:00.000Z",
   "createdAt": "2026-12-27T06:36:01.436Z",
-  "status": "running",
+  "status": "finished",
   "recovered": true,
   "recoveredAt": "2026-12-27T06:36:01.436Z",
   "scope": {
@@ -87,8 +87,8 @@
   },
   "execution": {
     "unit": "url-evaluation",
-    "plannedEvaluations": 0,
-    "completedEvaluations": 0,
+    "plannedEvaluations": 45,
+    "completedEvaluations": 45,
     "failedEvaluations": 0,
     "pendingEvaluations": 0,
     "reusedEvaluations": 0,
@@ -97,21 +97,60 @@
     "maxAttempts": 3,
     "lastAttemptAt": "2026-12-27T06:36:01.436Z",
     "notBefore": "2026-12-27T06:36:01.436Z",
-    "coverage": "none"
+    "coverage": "complete",
+    "excludedEvaluations": 0
   },
   "publication": {
-    "status": "none",
-    "reportPath": null,
-    "publishedAt": null
+    "status": "complete",
+    "reportPath": "reports/issues/issue-189/2026-12-27T07-04-08-643Z/report.html",
+    "publishedAt": "2026-12-27T07:04:19.927Z"
   },
-  "lease": {
-    "attemptId": "52069716368-issue-189-2026-12-27T05-00-00-000Z",
-    "workerId": "github-run-52069716368",
-    "acquiredAt": "2026-12-27T06:36:01.436Z",
-    "expiresAt": "2026-12-27T09:36:01.436Z"
-  },
+  "lease": null,
   "terminalReason": null,
-  "revision": 1,
-  "updatedAt": "2026-12-27T06:36:01.436Z",
-  "completedAt": null
+  "revision": 2,
+  "updatedAt": "2026-12-27T07:04:19.927Z",
+  "completedAt": "2026-12-27T07:04:19.927Z",
+  "engineCoverage": {
+    "axe": {
+      "planned": 45,
+      "completed": 45,
+      "retryPending": 0,
+      "terminalFailures": 0,
+      "excluded": 0,
+      "unsupported": 0
+    },
+    "alfa": {
+      "planned": 45,
+      "completed": 45,
+      "retryPending": 0,
+      "terminalFailures": 0,
+      "excluded": 0,
+      "unsupported": 0
+    }
+  },
+  "engineVersions": {
+    "alfa": "0.84.5",
+    "equalAccess": "4.0.36",
+    "accesslint": "0.21.0",
+    "sa11y": "5.2.2",
+    "axe": "4.14.1"
+  },
+  "engineVersionsObserved": {
+    "alfa": [
+      "0.84.5"
+    ],
+    "equalAccess": [
+      "4.0.36"
+    ],
+    "accesslint": [
+      "0.21.0"
+    ],
+    "sa11y": [
+      "5.2.2"
+    ],
+    "axe": [
+      "4.14.1"
+    ]
+  },
+  "checkpointRef": null
 }
