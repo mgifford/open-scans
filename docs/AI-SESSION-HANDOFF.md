@@ -57,10 +57,14 @@ schemas or tests. Process lessons from this workstream are in
 - **Verified:** lint and unit tests; the pilot's simulator tests; a real two-page
   scan of the published site with and without the option; the new form checkbox by
   keyboard, with axe, and at 320px in Chromium.
-- **Not verified:** a run through the GitHub Actions scan workflows; the new
-  checkbox and report link with a real screen reader.
-- **Next safe step:** after merge, submit one `SCAN: SCREEN-READER:` issue and
-  check that the report links to the transcript.
+  Scans [#564](https://github.com/mgifford/open-scans/issues/564) and
+  [#565](https://github.com/mgifford/open-scans/issues/565) worked in GitHub Actions.
+- **Fixed after #565:** its "announced by role only" line missed an unnamed
+  combobox, and nine of its ten pages were alerts. Unnamed items are now read from
+  the simulator, and pages are spread across the site. Transcripts made before this
+  fix can undercount.
+- **Not verified:** a scheduled scan with the option; the new checkbox and report
+  link with a real screen reader.
 
 ## 2026-12-26 screen reader pilot (#552, merged)
 

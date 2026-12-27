@@ -22,8 +22,8 @@ Scheduled issues accept the same title keyword and body line.
 ## What you get
 
 `screen-reader-transcript.txt` is published beside the report and linked from it.
-For each page it lists every announcement from top to bottom, and counts controls
-and images announced by role only, such as "link" with no name.
+For each page it lists every announcement from top to bottom, and marks and
+counts controls and images with no name, and fields named only by a placeholder.
 
 It adds no findings, counts or scores, and does not change the rest of the report.
 
@@ -36,7 +36,7 @@ It adds no findings, counts or scores, and does not change the rest of the repor
 - It reads the page as loaded. It does not open menus, submit forms or follow links.
 - It can read content inside closed `<details>` elements, which people would not hear.
   It reads only the top document, not content inside frames.
-- It covers the first 10 scanned pages, 1,500 announcements a page and about 5
+- It covers up to 10 scanned pages, chosen from as many parts of the site as possible, 1,500 announcements a page and about 5
   minutes in total. The file says what was not read.
 - It opens each page once more, so it uses extra time and energy. Leave it off
   when nobody plans to read the result.
