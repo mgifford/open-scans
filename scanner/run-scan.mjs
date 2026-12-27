@@ -6,7 +6,9 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { parseScanIssue } from "./parse-issue.mjs";
 import { buildScanContext, formatViewportSummary, formatViewportToken } from "../scan-context.js";
-import { validateTargets } from "./validate-targets.mjs";
+import { validateTargetsWithDns } from "./validate-targets.mjs";
+import { fetchWithValidatedRedirects } from "./safe-fetch.mjs";
+import { installTargetNavigationGuard } from "./browser-target-guard.mjs";
 import { formatAlfaRule } from "./alfa-rule-metadata.mjs";
 import { parseAlfaEarl } from "./alfa-earl.mjs";
 import { getRuleMetadata, ROLES, SEVERITY, formatWcagFromTags, wcagScUrl } from "./rule-metadata.mjs";
@@ -1197,6 +1199,7 @@ export async function runAxeAudit(
         colorScheme: getRequestedColorScheme(scanContext)
       });
       const page = await context.newPage();
+      await installTargetNavigationGuard(page, { initialUrl: url });
       let loadedFromSnapshot = false;
       const navigationStarted = Date.now();
 
@@ -1468,6 +1471,7 @@ export async function runReflowRiskAudit(url, scanContext = buildScanContext(), 
     try {
       context = await browser.newContext();
       const page = await context.newPage();
+      await installTargetNavigationGuard(page, { initialUrl: url });
       try {
         await page.goto(url, {
           waitUntil: "load",
@@ -1548,6 +1552,7 @@ export async function runAccessLintAudit(url, pageLoadDelayMs = 2000, scanContex
         colorScheme: getRequestedColorScheme(scanContext)
       });
       const page = await context.newPage();
+      await installTargetNavigationGuard(page, { initialUrl: url });
       const navigationStarted = Date.now();
       // "load" waits for window.onload (all scripts and sub-resources loaded),
       // more thorough than "domcontentloaded" for JS-rendered pages.
@@ -1856,7 +1861,7 @@ async function runQualWebAudit(url) {
         },
         {
           headless: true,
-          args: ['--no-sandbox', '--disable-setuid-sandbox']
+          args: []
         }
       );
 
@@ -2089,8 +2094,7 @@ async function scanOneUrl(
   const scanPromise = (async () => {
     try {
       const fetchStarted = Date.now();
-      const response = await fetch(target.normalizedUrl, {
-        redirect: "follow",
+      const response = await fetchWithValidatedRedirects(target.normalizedUrl, {
         headers: {
           "user-agent": "alfa-scan-bot/0.1"
         },
@@ -4365,7 +4369,7 @@ async function main() {
     }
   }
 
-  const validation = validateTargets(request.requestedUrls);
+  const validation = await validateTargetsWithDns(request.requestedUrls);
   const acceptedTargets = validation.accepted;
   const { targets: scanTargets, skippedDueToPageCap } = applyScanUrlCap(acceptedTargets, SCAN_POLICY.maxUrls);
 

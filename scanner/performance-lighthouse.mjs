@@ -103,7 +103,7 @@ function lighthouseArgs({ url, request, outputPath }) {
     "--disable-full-page-screenshot",
     "--no-enable-error-reporting",
     "--quiet",
-    "--chrome-flags=--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage"
+    "--chrome-flags=--headless=new --disable-gpu --disable-dev-shm-usage"
   ];
   if (!mobile) args.push("--preset=desktop");
   for (const pattern of PRIVATE_URL_PATTERNS) {

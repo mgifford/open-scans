@@ -1,5 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { promises as dns } from "node:dns";
+
+const originalDnsLookup = dns.lookup;
+dns.lookup = async () => [{ address: "93.184.216.34", family: 4 }];
+test.after(() => {
+  dns.lookup = originalDnsLookup;
+});
 import { parseSitemapXml, filterSameOriginUrls, decodeHtmlEntities, selectStableUrls, parseRobotsForSitemaps, crawlPageLinks, crawlSiteForUrls } from "../../scanner/crawl-urls.mjs";
 
 // --- parseSitemapXml ---
