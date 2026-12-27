@@ -28,6 +28,9 @@ const NAMED_ROLES = [
   "radio", "searchbox", "slider", "spinbutton", "switch", "tab", "textbox"
 ];
 
+// The simulator passes over these without a word, so the transcript says so.
+const UNREAD_INPUTS = ["color", "date", "datetime-local", "file", "month", "password", "time", "week"];
+
 /** Leading URL parts, from the whole site down to the page itself. */
 function urlSections(url) {
   const { origin, pathname } = new URL(url);
@@ -65,7 +68,7 @@ export function selectPages(urls, maxPages) {
 }
 
 /** Runs in the page: read from the start until the end, a limit or the deadline. */
-async function readPage({ source, namedRoles, maxPhrases, maxPhraseChars, budgetMs }) {
+async function readPage({ source, namedRoles, unreadInputs, maxPhrases, maxPhraseChars, budgetMs }) {
   const deadline = Date.now() + budgetMs;
   const url = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
   const { virtual } = await import(url);
@@ -82,10 +85,32 @@ async function readPage({ source, namedRoles, maxPhrases, maxPhraseChars, budget
     const text = await virtual.itemText();
     return text !== "" && !(valueRoles.includes(role) && text === virtual.activeNode?.value);
   };
+  const shown = (element) => {
+    for (let node = element; node; node = node.parentElement) {
+      if (getComputedStyle(node).display === "none" || node.getAttribute("aria-hidden") === "true" || node.inert) return false;
+    }
+    return getComputedStyle(element).visibility === "visible";
+  };
+  const skipped = {};
+  const waiting = [...document.querySelectorAll("input:not([role])")]
+    .filter((input) => unreadInputs.includes(input.type) && shown(input));
+  // Add a note for each skipped field that comes before the item being read.
+  const noteSkippedFields = (phrase) => {
+    const node = virtual.activeNode;
+    const passed = (input) => phrase === "end of document" || (node?.contains(input)
+      ? phrase.startsWith("end")
+      : Boolean(node && input.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING));
+    while (waiting.length > 0 && passed(waiting[0])) {
+      const { type } = waiting.shift();
+      skipped[type] = (skipped[type] ?? 0) + 1;
+      phrases.push(`[${type} field: not read by the simulator]`);
+    }
+  };
   let complete = false;
   try {
     while (phrases.length < maxPhrases && Date.now() < deadline) {
       const phrase = (await virtual.lastSpokenPhrase()).replace(/\s+/g, " ").trim();
+      noteSkippedFields(phrase);
       const role = phrase.split(", ", 1)[0];
       let note = "";
       if (namedRoles.includes(role) && !(await hasName(role))) {
@@ -104,7 +129,7 @@ async function readPage({ source, namedRoles, maxPhrases, maxPhraseChars, budget
   } finally {
     await virtual.stop();
   }
-  return { title: document.title, phrases, complete, unnamed, placeholderOnly };
+  return { title: document.title, phrases, complete, unnamed, placeholderOnly, skipped };
 }
 
 function withDeadline(promise, ms) {
@@ -160,6 +185,7 @@ export async function captureTranscripts({ pages, scanContext = {}, limits = {},
           return page.evaluate(readPage, {
             source,
             namedRoles: NAMED_ROLES,
+            unreadInputs: UNREAD_INPUTS,
             maxPhrases: caps.maxPhrases,
             maxPhraseChars: caps.maxPhraseChars,
             budgetMs: Math.round(remaining / 2)
@@ -192,9 +218,12 @@ export function formatTranscript({ browser, pages, notAttempted }) {
     "findings or a WCAG result, and does not replace testing with screen reader users.",
     "It can read content inside closed <details> elements that people would not hear.",
     "",
-    "[no name] and [placeholder only] are notes added by Open Scans, not announced. They mark",
-    "a control or image with no name, or a field whose only name is its placeholder text.",
-    "Check them by hand.",
+    "Open Scans adds these notes, which are not announced. Check each one by hand:",
+    "[no name]           a control or image with no name",
+    "[placeholder only]  a field whose only name is its placeholder text",
+    "[... field: not read by the simulator]",
+    "                    a field on the page that the simulator skips; real screen readers",
+    "                    may announce it",
     "",
     "While reading, check: do names make sense out of context? Is the order logical?",
     "Is anything repeated, missing or announced only as \"link\", \"button\" or \"image\"?"
@@ -210,6 +239,7 @@ export function formatTranscript({ browser, pages, notAttempted }) {
     lines.push(`Title: ${page.title || "(none)"}`);
     lines.push(`Controls and images with no name: ${formatCounts(page.unnamed)}`);
     lines.push(`Fields named only by a placeholder: ${formatCounts(page.placeholderOnly)}`);
+    lines.push(`Fields the simulator cannot read: ${formatCounts(page.skipped)}`);
     if (!page.complete) lines.push("INCOMPLETE: reading stopped at a limit before the end of the page.");
     lines.push("", ...page.phrases);
   }

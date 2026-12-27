@@ -83,7 +83,10 @@ test("a page is read in a real browser, even when it blocks added scripts", asyn
       + '<select aria-label="Theme"><option value="dark">Dark</option></select>'
       + '<label>City <input value="Hamilton"></label><input value="Hamilton"><input placeholder="Search">'
       + '<div role="slider" tabindex="0" aria-valuenow="5"></div><input type="checkbox">'
-      + '<label><input type="checkbox" value="Agree"> Agree</label><img src="data:," alt="">');
+      + '<label><input type="checkbox" value="Agree"> Agree</label><img src="data:," alt="">'
+      + '<form aria-label="Report"><label for="d">Date</label><input id="d" type="date"></form><p>After</p>'
+      + ["color", "datetime-local", "file", "month", "password", "time", "week"].map((type) => `<input type="${type}" aria-label="${type}">`).join("")
+      + '<div style="display:none"><input type="date"></div><input type="file" aria-hidden="true">');
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const outputDir = mkdtempSync(join(tmpdir(), "sr-transcript-"));
@@ -109,6 +112,10 @@ test("a page is read in a real browser, even when it blocks added scripts", asyn
   assert.match(text, /Controls and images with no name: 1 link, 2 combobox, 1 textbox, 1 slider, 1 checkbox$/m);
   assert.match(text, /Fields named only by a placeholder: 1 textbox$/m);
   assert.match(text, /^link \[no name\]$/m);
+  assert.match(text, /^Date\n(?:Date\n)?\[date field: not read by the simulator\]\nend of form, Report$/m);
+  assert.match(text, /cannot read: 1 date, 1 color, 1 datetime-local, 1 file, 1 month, 1 password, 1 time, 1 week$/m);
+  // If the simulator starts reading one of these, the note would be wrong.
+  assert.doesNotMatch(text, /^\w+, (?:Date|color|datetime-local|file|month|password|time|week)\b/m);
   assert.match(text, /^end of document$/m);
   assert.match(text, /NOT READ/);
 
