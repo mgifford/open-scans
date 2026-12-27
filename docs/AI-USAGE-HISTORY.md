@@ -635,6 +635,17 @@ Verification was recorded in the pull requests and in `npm test` on
 validation of the #401 report. The work did not establish WCAG conformance, and
 screen-reader/cross-browser verification was not performed.
 
+### December 2026: screen reader checks with Guidepup
+
+| Work | Contribution |
+|---|---|
+| Tool | Claude Code |
+| Contribution | Simulator, VoiceOver and NVDA checks of the Open Scans interface (#552); announced messages on the submit form (#553); optional simulated transcript of scanned pages (#563, #566, #570) |
+| Verification | VoiceOver and NVDA passed 6 of 6 tasks each in GitHub Actions; three real scans published transcripts; 1,668 unit tests passed at #570 |
+| Limitations | No testing with screen reader users; the transcript is a simulation and adds no findings or conformance result; no AI runs during a scan |
+
+See [`LESSONS-LEARNED-2026-12-27.md`](LESSONS-LEARNED-2026-12-27.md).
+
 ## Accountability and verification
 
 AI-generated content must be treated as proposed work rather than authoritative evidence.

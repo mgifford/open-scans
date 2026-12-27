@@ -1,15 +1,15 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-27
-**Current checkpoint:** `0a868300` on `main` — user-preference evidence P0
-contract (#555, PR [#567](https://github.com/mgifford/open-scans/pull/567),
-merged). The latest main commits are scan checkpoints after that merge.
+**Current checkpoint:** `286e9c5d` on `main` — screen reader transcript fixes
+(PR [#570](https://github.com/mgifford/open-scans/pull/570), merged).
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
-**Open PR:** [#569](https://github.com/mgifford/open-scans/pull/569) on
-`feat/user-preference-passive-p1a` — P1a opt-in passive user-preference
-evidence (#556), not merged.
+**Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
+evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
+**Previous checkpoint:** `0a868300` on `main` — user-preference evidence P0
+contract (#555, PR [#567](https://github.com/mgifford/open-scans/pull/567), merged).
 **Previous checkpoint:** `5ee22025` on `main` — live opt-in EARL export
 evaluation (#533, PR [#543](https://github.com/mgifford/open-scans/pull/543),
 merged).
@@ -47,6 +47,7 @@ was verified, not the full requirement set.
 This is the short handoff for a future AI session. It records current behaviour,
 known pitfalls and the next safe steps. It is not a substitute for the code,
 schemas or tests. Process lessons from this workstream are in
+[LESSONS-LEARNED-2026-12-27.md](LESSONS-LEARNED-2026-12-27.md),
 [LESSONS-LEARNED-2026-12-26.md](LESSONS-LEARNED-2026-12-26.md),
 [LESSONS-LEARNED-2026-12-20.md](LESSONS-LEARNED-2026-12-20.md),
 [LESSONS-LEARNED-2026-12-16.md](LESSONS-LEARNED-2026-12-16.md) and
@@ -56,9 +57,8 @@ schemas or tests. Process lessons from this workstream are in
 
 ## 2026-12-27 user-preference P1a passive evidence (#556, PR #569)
 
-- **Open PR:** [#569](https://github.com/mgifford/open-scans/pull/569), branch
-  `feat/user-preference-passive-p1a`, implementation commit `318de909`; this
-  handoff note follows it on the same branch. Not merged.
+- **Merged:** [#569](https://github.com/mgifford/open-scans/pull/569) as `f9fc2c8`
+  on 2026-12-27. The rest of this entry was written before the merge.
 - **What changed:** added the opt-in P1a collector for accessible main-document
   CSSOM/style/media attributes, covering colour scheme, forced colours,
   reduced motion, contrast and outline-suppression candidates. It reuses the P0
@@ -123,46 +123,26 @@ schemas or tests. Process lessons from this workstream are in
   packaging and licence decisions visible. Independent review remains a gate
   before #560 profile execution.
 
-## 2026-12-27 optional screen reader transcript
+## 2026-12-27 screen reader checks with Guidepup
 
-- **What changed:** a scan can opt in to `screen-reader-transcript.txt`, what
-  Guidepup's simulator announces on up to 10 scanned pages. Off by default;
-  a default scan opens no extra page. See
-  [SCREEN-READER-TRANSCRIPT.md](SCREEN-READER-TRANSCRIPT.md).
-- **Verified:** lint and unit tests; the pilot's simulator tests; a real two-page
-  scan of the published site with and without the option; the new form checkbox by
-  keyboard, with axe, and at 320px in Chromium.
-  Scans [#564](https://github.com/mgifford/open-scans/issues/564) and
-  [#565](https://github.com/mgifford/open-scans/issues/565) worked in GitHub Actions.
-- **Fixed after #565:** its "announced by role only" line missed an unnamed
-  combobox, and nine of its ten pages were alerts. Unnamed items are now read from
-  the simulator, and pages are spread across the site. Transcripts made before this
-  fix can undercount.
-- **Fixed after #568:** the simulator says nothing for date, time, password, file
-  and colour fields. The transcript now marks where each one is.
-- **Not verified:** a scheduled scan with the option; the new checkbox and report
-  link with a real screen reader.
+Start with [GUIDEPUP-HANDOVER.md](GUIDEPUP-HANDOVER.md): where to use it next, open
+items and a prompt for the next session.
 
-## 2026-12-26 screen reader pilot (#552, merged)
-
-- **Merged:** [#552](https://github.com/mgifford/open-scans/pull/552) as `1ce8c659`.
-- **What changed:** Guidepup checks for submitting a scan, filtering a report and
-  opening a finding. See [SCREEN-READER-PILOT.md](SCREEN-READER-PILOT.md). Four
-  exact dev dependencies were added. No scanner, report or site code changed.
-- **Verified:** Actions run `52023964604`: Virtual Screen Reader, VoiceOver with
-  WebKit (4/4) and NVDA with Chromium (4/4) all passed. Locally on Node 22, lint
-  and the full unit suite exited 0. Adding live-region roles and removing a label
-  in a temporary copy made the virtual tests fail as intended.
-- **Barriers found:** the submit form did not announce its URL check, its error or
-  its success message. The follow-up change makes them live regions, waits for a
-  pause in typing before announcing the count, and explains the disabled button.
-  All three are now asserted in the simulation, VoiceOver and NVDA tests.
-- **Known instability:** in earlier runs VoiceOver twice failed to start, and two
-  macOS jobs were cancelled because no hosted runner was available.
-- **Not verified:** the monthly schedule, JAWS, Firefox, mobile screen readers, and
-  any session with a screen reader user.
-- **Next safe step:** read the first monthly transcripts and decide whether to
-  reuse the workflow on other sites.
+- **Merged:** the pilot (#552, `1ce8c659`), live-region fixes on the submit form (#553),
+  and the opt-in scan transcript (#563, with fixes in #566 and #570).
+- **Verified:** VoiceOver with WebKit and NVDA with Chromium each passed 6 of 6 tasks in
+  Actions run `52025969335`; VoiceOver needed a re-run because no macOS runner was
+  available. Scans #564, #565 and #568 published transcripts from GitHub Actions. At
+  #570, 1,668 unit tests and 6 simulator tests passed locally.
+- **Not verified:** the monthly schedule; a scheduled scan with the transcript; the
+  skipped-field notes in an Actions scan; the new checkbox and report link with a real
+  screen reader; Orca, JAWS, Firefox and mobile screen readers; any session with a
+  screen reader user.
+- **Old transcripts:** those from #564 and #565 can undercount unnamed controls, and
+  those up to #568 do not mark skipped fields.
+- **Clean-up:** the unused `known-barriers.mjs` helper was removed. Git history has it
+  (#552) if a barrier ever needs to be recorded without failing the run.
+- **Next safe step:** find out whether Orca runs on a GitHub Linux runner.
 
 ## 2026-12-26 live opt-in EARL export evaluation (#533)
 
