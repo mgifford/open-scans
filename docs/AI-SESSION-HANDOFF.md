@@ -81,8 +81,9 @@ schemas or tests. Process lessons from this workstream are in
 - **Not verified / open:** the pure recognizer accepts extracted CSSOM-style
   inputs only; static raw HTML/CSS scanning, headers, control labels, JS/runtime,
   frames, shadow roots, report integration, platform/AT testing and profile
-  execution remain later work. The larger #556 remains open. CI and human
-  review are pending.
+  execution remain later work. The larger #556 remains open. CI passed for the
+  implementation commit: CodeQL analyses, AccessLint, Lint and unit tests, and
+  bdd-acceptance. Human review is pending.
 - **Next safe step:** review PR #573. After it lands, downstream EU Plus/VITAL
   consumers can pin the recognition vectors and face a clear page-key/origin
   contract; report integration (P3a) and a separately scoped source-fallback
