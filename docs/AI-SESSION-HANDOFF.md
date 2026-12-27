@@ -82,8 +82,9 @@ schemas or tests. Process lessons from this workstream are in
   no-sandbox regression tests pass.
 - **Not verified / open:** DNS rebinding and arbitrary browser subresources/
   external engine processes are not a complete network sandbox; see
-  [SCANNER-SECURITY-BOUNDARIES.md](SCANNER-SECURITY-BOUNDARIES.md). CI and human
-  review are pending. The P3a PR #574 is still open separately.
+  [SCANNER-SECURITY-BOUNDARIES.md](SCANNER-SECURITY-BOUNDARIES.md). CI passed
+  (Lint and unit tests, bdd-acceptance, CodeQL analyses and AccessLint);
+  human review is pending. The P3a PR #574 is still open separately.
 - **Next safe step:** review this security PR before resuming feature work.
   Consider connect-time DNS pinning and full proxy-level request filtering as a
   follow-up if the threat model requires subresource or rebinding protection.
