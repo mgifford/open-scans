@@ -135,6 +135,21 @@ Residual browser/subresource and DNS-rebinding limits are documented in
 job and artifact boundary, not a claim of a complete network sandbox, are the
 primary containment for a browser process handling an untrusted page.
 
+### December 2026: user-preference P1g preference-control label candidates (#556, PR #579)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Pure control classifier | Added `classifyUserPreferenceControlLabels()` for already-extracted control descriptors and optional controls input to records/JSONL; English-first lexical matches with candidate confidence |
+| Passive DOM collection | Collected bounded interactive controls and label-related text including aria-label, aria-labelledby, associated labels, visible text, values, alt text and placeholders; retained selector provenance |
+| Verification | Added golden lookalike-negative coverage and real Chromium tests for aria-labelledby and associated labels; collector 1.5.0 fixtures regenerated |
+
+This is not an accessible-name computation or behavioural verification.
+Localized labels, control reachability and actual preference effects remain
+later work.
+
 ### December 2026: user-preference P1f stylesheet source fallback (#556, PR #578)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human

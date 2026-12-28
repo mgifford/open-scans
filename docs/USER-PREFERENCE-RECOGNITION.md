@@ -2,14 +2,17 @@
 
 **Status:** P1c merged in [#573](https://github.com/mgifford/open-scans/pull/573); the P1d CSS-source extension merged in
 [#576](https://github.com/mgifford/open-scans/pull/576). The P1e header extension merged in
-[#577](https://github.com/mgifford/open-scans/pull/577). This is the shared-consumer slice requested by
+[#577](https://github.com/mgifford/open-scans/pull/577), and P1f merged in
+[#578](https://github.com/mgifford/open-scans/pull/578). P1g preference-control
+labels are in [PR #579](https://github.com/mgifford/open-scans/pull/579). This is the shared-consumer slice requested by
 the downstream note on [#556](https://github.com/mgifford/open-scans/issues/556#issuecomment-8109425623).
 It did not add a report field and does not make Playwright a requirement for
 consumers. P3a now adds an optional report summary and supporting section from
 the evidence it collects; see [USER-PREFERENCE-REPORT.md](USER-PREFERENCE-REPORT.md).
 The P1d extension adds bounded CSS source-text recognition without changing
 existing media/declaration semantics. P1e adds selected request/response
-preference-header classification.
+preference-header classification, P1f uses CSS source only for CSSOM-denied
+stylesheets, and P1g classifies preference-control label candidates.
 
 ## Pure module
 

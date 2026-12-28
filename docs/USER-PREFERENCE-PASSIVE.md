@@ -6,7 +6,8 @@
 pure recognizer, batch interface and page/origin provenance. P1d added bounded
 CSS source text recognition, P1e added selected navigation preference headers,
 and P1f added bounded stylesheet source fallback for CSSOM-denied sheets. P1g
-adds preference-control label candidates. The full
+adds preference-control label candidates in
+[PR #579](https://github.com/mgifford/open-scans/pull/579). The full
 [#556](https://github.com/mgifford/open-scans/issues/556) remains broader.
 The passive collector is version `1.5.0`.
 
