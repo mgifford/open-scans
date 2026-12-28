@@ -135,6 +135,21 @@ Residual browser/subresource and DNS-rebinding limits are documented in
 job and artifact boundary, not a claim of a complete network sandbox, are the
 primary containment for a browser process handling an untrusted page.
 
+### December 2026: user-preference P1h color-scheme meta evidence (#556, PR #580)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Meta evidence | Reads bounded `meta[name="color-scheme"]` content in the existing passive page pass and reuses the existing light/dark declaration classifier |
+| Evidence shape | Adds `html-attribute` implementation observations with selector provenance, explicit read-error coverage and an eight-entry cap; collector 1.6.0 |
+| Verification | Extends the Chromium passive test and regenerates sample/measurement; full suite result is recorded in the PR and handoff |
+
+Meta content is declaration evidence, not proof that the presentation or
+preference behaviour follows it. Other meta, HTML/script bodies and runtime
+signals remain later.
+
 ### December 2026: user-preference P1g preference-control label candidates (#556, PR #579)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
