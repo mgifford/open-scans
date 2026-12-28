@@ -110,7 +110,8 @@ schemas or tests. Process lessons from this workstream are in
   collection. Chromium cross-origin test confirms candidate source evidence.
 - **Not verified / open:** only CSSOM-denied stylesheet bodies are used; HTML,
   scripts, other resources, subresource headers, runtime signals, controls and
-  platform settings remain later. CI and human review pending.
+  platform settings remain later. CI passed (Lint and unit tests,
+  bdd-acceptance, CodeQL analyses and AccessLint); human review pending.
 - **Next safe step:** review PR #578. Do not infer absence from partial CSSOM
   coverage or jump to #560 profiles.
 
