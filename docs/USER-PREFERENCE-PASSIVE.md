@@ -1,4 +1,4 @@
-# P1a–P1g: opt-in passive user-preference evidence
+# P1a–P1h: opt-in passive user-preference evidence
 
 **Status:** implemented in the opt-in scanner path. P1a merged in
 [#569](https://github.com/mgifford/open-scans/pull/569), P1b merged in
@@ -6,10 +6,11 @@
 pure recognizer, batch interface and page/origin provenance. P1d added bounded
 CSS source text recognition, P1e added selected navigation preference headers,
 and P1f added bounded stylesheet source fallback for CSSOM-denied sheets. P1g
-adds preference-control label candidates in
-[PR #579](https://github.com/mgifford/open-scans/pull/579). The full
+added preference-control label candidates in
+[#579](https://github.com/mgifford/open-scans/pull/579); P1h adds
+`meta[name="color-scheme"]` content. The full
 [#556](https://github.com/mgifford/open-scans/issues/556) remains broader.
-The passive collector is version `1.5.0`.
+The passive collector is version `1.6.0`.
 
 **Contract:** [P0 registry and evidence model](USER-PREFERENCE-EVIDENCE.md) · [ADR-001](adr/ADR-001-user-preference-evidence-contract.md)
 **Shared consumer interface:** [P1c recognition and JSONL](USER-PREFERENCE-RECOGNITION.md)
@@ -26,6 +27,8 @@ collector reads:
   `@supports`, nested rules and accessible `@import` stylesheets;
 - `color-scheme`, `forced-color-adjust` and outline-suppression declarations in
   CSS rules and inline `style` attributes;
+- `meta[name="color-scheme"]` content, classified with the same positive
+  `light`/`dark` declaration logic;
 - `light-dark()` and system-colour keywords in colour-bearing declarations;
 - `media` attributes on `link`, `style` and `source` elements where they are
   not already represented by an accessible stylesheet;
@@ -85,7 +88,7 @@ Every page has inspections for these eight preferences only:
 
 | Preference | Implementation or risk evidence in this slice |
 |---|---|
-| `colorScheme` | matching `prefers-color-scheme` query; positive `light`/`dark` `color-scheme` declaration; `light-dark()` in a colour value; request hint environment or response negotiation metadata |
+| `colorScheme` | matching `prefers-color-scheme` query; positive `light`/`dark` `color-scheme` declaration or meta content; `light-dark()` in a colour value; request hint environment or response negotiation metadata |
 | `forcedColors` | matching `forced-colors` query; `forced-color-adjust: none` as an override candidate; system-colour keyword use |
 | `reducedMotion` | matching `prefers-reduced-motion` query; request hint environment or response negotiation metadata |
 | `reducedTransparency` | matching `prefers-reduced-transparency` query |
@@ -203,10 +206,10 @@ ran the real collector five times against the
 [local fixture](../scanner/data/user-preference-passive-fixture.html) in Chromium
 161.0.8219.4 on Node v22.23.5:
 
-- capture plus contract normalization: **3.244 ms median**
-  (3.122–26.11 ms across the five runs);
+- capture plus contract normalization: **2.759 ms median**
+  (2.42–20.169 ms across the five runs);
 - **zero network requests during capture**;
-- 21,555-byte collection, one page, eight inspections (7 observed, 1 not
+- 21,639-byte collection, one page, eight inspections (7 observed, 1 not
   observed) and 15 observations.
 
 This is a local fixture measurement, not a full scan or a public-site benchmark.

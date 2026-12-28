@@ -658,7 +658,7 @@ test("the committed passive example and measurement satisfy the same collection 
   assert.equal(PASSIVE_MEASUREMENT.artifact.pages, 1);
   assert.equal(PASSIVE_MEASUREMENT.artifact.inspections, 8);
   assert.equal(PASSIVE_MEASUREMENT.artifact.observations, 15);
-  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 21555);
+  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 21639);
   assert.ok(PASSIVE_MEASUREMENT.captureMs.median > 0);
 });
 
@@ -668,7 +668,9 @@ test("visible preference-control labels become candidate observations with selec
   const { browser } = launched;
   const site = await startServer((request, response) => {
     response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-    response.end(`<!doctype html><html lang="en"><head><title>controls</title></head><body>
+    response.end(`<!doctype html><html lang="en"><head><title>controls</title>
+      <meta name="color-scheme" content="light dark">
+      </head><body>
       <label id="theme-label">Dark mode</label>
       <button id="theme-toggle" role="switch" aria-labelledby="theme-label">Toggle</button>
       <input id="motion-check" type="checkbox"><label for="motion-check">Reduce motion</label>
@@ -698,6 +700,11 @@ test("visible preference-control labels become candidate observations with selec
     assert.ok(candidates.some((entry) => entry.preferenceId === "reducedMotion"
       && entry.value.includes("Reduce motion")
       && entry.source.selector.includes("#motion-check")));
+    const meta = artifact.observations.find((entry) => entry.mechanism === "html-attribute"
+      && entry.preferenceId === "colorScheme");
+    assert.ok(meta);
+    assert.equal(meta.signalKind, "implementation");
+    assert.match(meta.value, /meta color-scheme: light dark/);
     assert.equal(candidates.some((entry) => entry.value.includes("Dark chocolate")), false);
     assert.equal(candidates.some((entry) => entry.value.includes("Continue")), false);
   } finally {
