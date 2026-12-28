@@ -76,6 +76,27 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
+## 2026-12-28 scheduled wrap-up checkpoint
+
+- **Checkpoint / PR:** `feat/user-preference-script-source-tokens` at `caadaca4`
+  (clean; 3 commits ahead of `origin/main`, 7 behind after `git fetch --prune`;
+  the 7 newer main commits are issue #38 scan artifacts). No stashes; no merge
+  or rebase in progress. PR [#581](https://github.com/mgifford/open-scans/pull/581)
+  is open, mergeable and not a draft.
+- **What changed:** no code changed in this checkpoint; this note is the only
+  addition. The P1i entry below records the work.
+- **Verified at this checkpoint:** `npm run wrap-up` reported 0 uncommitted
+  files, 0 stashes and 1 open PR. `npm run lint` exited 0. `node --test
+  tests/unit/*.test.mjs` on local Node v22.23.5 — 1,713 tests, 1,712 passed,
+  1 skipped, 0 failed, exit 0. No known pre-existing failure appeared. PR
+  checks at `caadaca4`: all 6 reported checks passed (Lint and unit tests,
+  AccessLint, CodeQL and its three language analyses).
+- **Not verified / open:** the P1i gaps above remain: lexical scanning only, no
+  regex-literal handling, script execution, listener/runtime evidence or
+  browser script-body capture. Human review is pending.
+- **Next safe step:** review PR #581; do not auto-merge. Do not treat a token as
+  executed or applied behaviour, and do not jump to #560 profiles.
+
 ## 2026-12-27 scanner workflow and target-boundary hardening (PR #575)
 
 - **Merged:** [#575](https://github.com/mgifford/open-scans/pull/575) as
