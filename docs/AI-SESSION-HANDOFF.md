@@ -115,7 +115,8 @@ schemas or tests. Process lessons from this workstream are in
   0 failed, exit 0. Batch path accepts `scriptSource`.
 - **Not verified / open:** lexical scan only — not a JS parser, no regex-literal
   handling, no script execution/listeners/runtime instrumentation and no
-  browser script-body capture. CI and human review pending.
+  browser script-body capture. CI passed (Lint and unit tests, CodeQL analyses
+  and AccessLint); human review pending.
 - **Next safe step:** review PR #581; do not treat a token as executed or
   applied behaviour, and do not jump to #560 profiles.
 
