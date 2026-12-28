@@ -46,7 +46,7 @@ import {
 
 export const USER_PREFERENCE_PASSIVE_COLLECTOR = Object.freeze({
   id: "open-scans-user-preference-passive/1",
-  version: "1.5.0"
+  version: "1.6.0"
 });
 export const USER_PREFERENCE_EVIDENCE_COLLECTION_SCHEMA_VERSION =
   "user-preference-evidence-collection/1";
@@ -82,7 +82,7 @@ export const USER_PREFERENCE_PASSIVE_PREFERENCES = Object.freeze([
   {
     id: "colorScheme",
     inspectionId: "insp-color-scheme-source",
-    scope: "main-document CSSOM, style attributes, media attributes, navigation preference hints and preference-control labels for colour scheme"
+    scope: "main-document CSSOM, style attributes, media attributes, color-scheme meta, navigation preference hints and preference-control labels for colour scheme"
   },
   {
     id: "forcedColors",
@@ -135,11 +135,12 @@ export const USER_PREFERENCE_PASSIVE_LIMITS = Object.freeze({
   maxControls: 200,
   maxControlLabels: 8,
   maxControlLabelLength: 200,
+  maxMetaColorSchemeEntries: 8,
   ...USER_PREFERENCE_STYLE_SOURCE_LIMITS
 });
 
 const ROOT_LIMITATIONS = Object.freeze([
-  "Only the top-level document's accessible CSSOM, inline style attributes, media attributes, visible label text of interactive controls, selected navigation request/response preference hints and bounded response bodies for stylesheets whose CSSOM rules were denied were inspected. Shadow roots, frames, scripts, other HTTP headers, other source bodies, control behavior, page interactions and real platform settings were not inspected.",
+  "Only the top-level document's accessible CSSOM, inline style attributes, media attributes, color-scheme meta content, visible label text of interactive controls, selected navigation request/response preference hints and bounded response bodies for stylesheets whose CSSOM rules were denied were inspected. Shadow roots, frames, scripts, other HTTP headers, other source bodies, control behavior, page interactions and real platform settings were not inspected.",
   "A declaration or media query is an implementation or risk signal. It does not establish that the declaration applies, that a user preference is respected, or that the page meets EN 301 549 clause 9.7.",
   "This passive capture used the existing navigation. It made no additional browser launch, navigation, asset request, interaction or preference emulation.",
   "Only colorScheme, forcedColors, contrast, reducedMotion, reducedTransparency, reducedData, monochrome and focus outline candidates were inspected. Other preferences in the registry were not inspected in this slice."
@@ -237,6 +238,9 @@ function coverageIssuesFrom(raw) {
   }
   if (Number(coverage.controlReadErrors) > 0) {
     issues.push(`${Number(coverage.controlReadErrors)} control-label candidate source(s) could not be read.`);
+  }
+  if (Number(coverage.metaReadErrors) > 0) {
+    issues.push(`${Number(coverage.metaReadErrors)} color-scheme meta source(s) could not be read.`);
   }
   if (Array.isArray(coverage.limitsReached) && coverage.limitsReached.length > 0) {
     issues.push(`Collection caps were reached: ${coverage.limitsReached.join(", ")}. Unvisited material is unknown.`);
@@ -369,6 +373,31 @@ export function buildUserPreferenceEvidenceArtifact(raw, options = {}) {
               url: cleanObservationUrl(entry.url || pageUrl, pageUrl, redactionRemoved),
               selector: entry.selector ?? null,
               condition: entry.condition ?? null
+            },
+            pageUrl
+          ),
+          limitations: observationLimitations(classification.preferenceId, classification.signalKind)
+        })
+      );
+    }
+  }
+
+  for (const entry of Array.isArray(raw?.metaSignals) ? raw.metaSignals : []) {
+    if (!entry || typeof entry.content !== "string") continue;
+    for (const classification of passiveSignalsForDeclaration("color-scheme", entry.content)) {
+      candidates.push(
+        createUserPreferenceObservation({
+          preferenceId: classification.preferenceId,
+          inspectionId: USER_PREFERENCE_PASSIVE_PREFERENCES.find((item) => item.id === classification.preferenceId).inspectionId,
+          signalKind: classification.signalKind,
+          confidence: classification.confidence,
+          mechanism: "html-attribute",
+          value: safeString(`meta color-scheme: ${entry.content}`, limits.maxSourceStringLength),
+          source: sourceForObservation(
+            {
+              url: cleanObservationUrl(entry.url || pageUrl, pageUrl, redactionRemoved),
+              selector: entry.selector ?? 'meta[name="color-scheme"]',
+              condition: 'meta[name="color-scheme"]'
             },
             pageUrl
           ),
@@ -571,6 +600,7 @@ async function evaluatePassiveDocument(page, limits, mediaPatternSource, valuePa
         pageUrl: location.href,
         mediaSignals: [],
         declarations: [],
+        metaSignals: [],
         controls: [],
         coverage: {
           sheetsListed: 0,
@@ -582,6 +612,7 @@ async function evaluatePassiveDocument(page, limits, mediaPatternSource, valuePa
           cssomDeniedSheetUrls: [],
           ruleReadErrors: 0,
           controlReadErrors: 0,
+          metaReadErrors: 0,
           limitsReached: [],
           timeBudgetReached: false
         }
@@ -900,6 +931,26 @@ async function evaluatePassiveDocument(page, limits, mediaPatternSource, valuePa
         }
       } catch {
         out.coverage.controlReadErrors += 1;
+      }
+
+      try {
+        const metaElements = Array.from(document.querySelectorAll("meta[name]"))
+          .filter((meta) => String(meta.getAttribute("name") || "").toLowerCase() === "color-scheme");
+        for (const meta of metaElements) {
+          if (out.metaSignals.length >= caps.maxMetaColorSchemeEntries) {
+            limit("maxMetaColorSchemeEntries");
+            break;
+          }
+          const content = clip(meta.getAttribute("content") || "", caps.maxSourceStringLength);
+          if (!content) continue;
+          out.metaSignals.push({
+            content,
+            url: location.href,
+            selector: elementPath(meta)
+          });
+        }
+      } catch {
+        out.coverage.metaReadErrors += 1;
       }
 
       return out;

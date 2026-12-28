@@ -1,7 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-28
-**Current checkpoint:** `bdbaaf67` on `main` — P1f stylesheet source fallback
+**Current checkpoint:** `99d0f041` on `main` — P1g preference-control label
+candidates (#556, PR [#579](https://github.com/mgifford/open-scans/pull/579), merged).
+**Previous checkpoint:** `bdbaaf67` on `main` — P1f stylesheet source fallback
 (#556, PR [#578](https://github.com/mgifford/open-scans/pull/578), merged).
 **Previous checkpoint:** `ca1d64de` on `main` — P1e navigation preference headers
 (#556, PR [#577](https://github.com/mgifford/open-scans/pull/577), merged).
@@ -20,9 +22,9 @@ coverage (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merg
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
-**Open PR:** [#579](https://github.com/mgifford/open-scans/pull/579) on
-`feat/user-preference-control-labels` — P1g preference-control label
-candidates (#556), not merged.
+**Open PR:** [#580](https://github.com/mgifford/open-scans/pull/580) on
+`feat/user-preference-meta-color-scheme` — P1h color-scheme meta evidence
+(#556), not merged.
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
 **Previous checkpoint:** `0a868300` on `main` — user-preference evidence P0
@@ -96,10 +98,30 @@ schemas or tests. Process lessons from this workstream are in
   full proxy-level request filtering as a follow-up if the threat model requires
   subresource or rebinding protection.
 
+## 2026-12-28 user-preference P1h color-scheme meta evidence (#556, PR #580)
+
+- **Open PR:** [#580](https://github.com/mgifford/open-scans/pull/580) on
+  `feat/user-preference-meta-color-scheme`; not merged.
+- **What changed:** reads up to eight `meta[name="color-scheme"]` elements in
+  the existing passive page pass and reuses the positive `light`/`dark`
+  declaration classifier. Adds `html-attribute` implementation observations
+  with selector provenance, a read-error limitation and cap; collector version
+  is `1.6.0`.
+- **Verified:** `npm run lint` passed. Passive/browser tests: 14 passed. Full
+  `npm test` on local Node v22.23.5: 1,713 tests, 1,712 passed, 1 skipped,
+  0 failed, exit 0. Chromium test covers meta evidence. Measurement is 2.759 ms
+  median, zero capture-time requests and a 21,639-byte collection.
+- **Not verified / open:** meta content is declaration evidence, not proof of
+  presentation or user-facing preference support. Other meta, HTML/script
+  bodies, runtime signals and platform settings remain later. CI passed (Lint
+  and unit tests, CodeQL analyses and AccessLint); human review pending.
+- **Next safe step:** review PR #580; do not infer absence from partial
+  coverage or jump to #560 profiles.
+
 ## 2026-12-28 user-preference P1g preference-control label candidates (#556, PR #579)
 
-- **Open PR:** [#579](https://github.com/mgifford/open-scans/pull/579) on
-  `feat/user-preference-control-labels`; not merged.
+- **Merged:** [#579](https://github.com/mgifford/open-scans/pull/579) as
+  `99d0f041` on 2026-12-28. The rest of this entry was written before the merge.
 - **What changed:** added `classifyUserPreferenceControlLabels()` for already-
   extracted control descriptors and optional `controls` input to the shared
   record/JSONL contract. The passive DOM pass now records bounded interactive
@@ -117,7 +139,7 @@ schemas or tests. Process lessons from this workstream are in
   not prove a control is reachable, correctly named or changes a preference.
   Matching is English-first; localized labels, HTML/script bodies, runtime
   signals, other resources and platform settings remain later.
-- **Next safe step:** review PR #579. Do not turn a label match into a
+- **Next safe step:** P1h is now PR #580. Do not turn a label match into a
   behavioural or conformance claim; do not jump to #560 profiles.
 
 ## 2026-12-28 user-preference P1f stylesheet source fallback (#556, PR #578)
