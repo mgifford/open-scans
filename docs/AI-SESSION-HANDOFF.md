@@ -1,7 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-28
-**Current checkpoint:** `99d0f041` on `main` — P1g preference-control label
+**Current checkpoint:** `6d123bc9` on `main` — P1h color-scheme meta evidence
+(#556, PR [#580](https://github.com/mgifford/open-scans/pull/580), merged).
+**Previous checkpoint:** `99d0f041` on `main` — P1g preference-control label
 candidates (#556, PR [#579](https://github.com/mgifford/open-scans/pull/579), merged).
 **Previous checkpoint:** `bdbaaf67` on `main` — P1f stylesheet source fallback
 (#556, PR [#578](https://github.com/mgifford/open-scans/pull/578), merged).
@@ -22,8 +24,8 @@ coverage (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merg
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
-**Open PR:** [#580](https://github.com/mgifford/open-scans/pull/580) on
-`feat/user-preference-meta-color-scheme` — P1h color-scheme meta evidence
+**Open PR:** [#581](https://github.com/mgifford/open-scans/pull/581) on
+`feat/user-preference-script-source-tokens` — P1i literal script source tokens
 (#556), not merged.
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
@@ -98,10 +100,29 @@ schemas or tests. Process lessons from this workstream are in
   full proxy-level request filtering as a follow-up if the threat model requires
   subresource or rebinding protection.
 
+## 2026-12-28 user-preference P1i literal script source tokens (#556, PR #581)
+
+- **Open PR:** [#581](https://github.com/mgifford/open-scans/pull/581) on
+  `feat/user-preference-script-source-tokens`; not merged.
+- **What changed:** added `recognizeUserPreferenceScriptSource()` for
+  already-delivered JavaScript. It masks comments and quoted examples, then
+  recognises literal `matchMedia()` queries and
+  `navigator.connection.saveData` references as candidate source tokens with
+  source offsets. Added optional `scriptSource` to the shared record/JSONL
+  contract, a golden vector and malformed-input coverage.
+- **Verified:** `npm run lint` passed. Recognition tests: 9 passed. Full
+  `npm test` on local Node v22.23.5: 1,713 tests, 1,712 passed, 1 skipped,
+  0 failed, exit 0. Batch path accepts `scriptSource`.
+- **Not verified / open:** lexical scan only — not a JS parser, no regex-literal
+  handling, no script execution/listeners/runtime instrumentation and no
+  browser script-body capture. CI and human review pending.
+- **Next safe step:** review PR #581; do not treat a token as executed or
+  applied behaviour, and do not jump to #560 profiles.
+
 ## 2026-12-28 user-preference P1h color-scheme meta evidence (#556, PR #580)
 
-- **Open PR:** [#580](https://github.com/mgifford/open-scans/pull/580) on
-  `feat/user-preference-meta-color-scheme`; not merged.
+- **Merged:** [#580](https://github.com/mgifford/open-scans/pull/580) as
+  `6d123bc9` on 2026-12-28. The rest of this entry was written before the merge.
 - **What changed:** reads up to eight `meta[name="color-scheme"]` elements in
   the existing passive page pass and reuses the positive `light`/`dark`
   declaration classifier. Adds `html-attribute` implementation observations
@@ -114,8 +135,8 @@ schemas or tests. Process lessons from this workstream are in
 - **Not verified / open:** meta content is declaration evidence, not proof of
   presentation or user-facing preference support. Other meta, HTML/script
   bodies, runtime signals and platform settings remain later. CI passed (Lint
-  and unit tests, CodeQL analyses and AccessLint); human review pending.
-- **Next safe step:** review PR #580; do not infer absence from partial
+  and unit tests, CodeQL analyses and AccessLint); the PR merged.
+- **Next safe step:** P1i is now PR #581; do not infer absence from partial
   coverage or jump to #560 profiles.
 
 ## 2026-12-28 user-preference P1g preference-control label candidates (#556, PR #579)
