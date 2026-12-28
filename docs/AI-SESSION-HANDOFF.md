@@ -113,8 +113,8 @@ schemas or tests. Process lessons from this workstream are in
   median, zero capture-time requests and a 21,639-byte collection.
 - **Not verified / open:** meta content is declaration evidence, not proof of
   presentation or user-facing preference support. Other meta, HTML/script
-  bodies, runtime signals and platform settings remain later. CI and human
-  review pending.
+  bodies, runtime signals and platform settings remain later. CI passed (Lint
+  and unit tests, CodeQL analyses and AccessLint); human review pending.
 - **Next safe step:** review PR #580; do not infer absence from partial
   coverage or jump to #560 profiles.
 
