@@ -135,6 +135,22 @@ Residual browser/subresource and DNS-rebinding limits are documented in
 job and artifact boundary, not a claim of a complete network sandbox, are the
 primary containment for a browser process handling an untrusted page.
 
+### December 2026: user-preference P1f stylesheet source fallback (#556, PR #578)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Bounded capture | Added a navigation response listener for stylesheet bodies with sheet/total byte caps and a timeout; no new request is made |
+| CSSOM fallback | Match denied stylesheet URLs to captured bodies, use the P1d CSS source recognizer, retain source URL/offset and candidate confidence; readable CSSOM is not duplicated |
+| Coverage honesty | Oversized, unreadable and timed-out capture becomes a coverage limitation; pages with denied CSSOM remain partial; collector 1.4.0 |
+| Verification | Added capture cap/failure tests and a Chromium cross-origin fallback assertion; full suite result is in the PR and handoff |
+
+Only CSSOM-denied stylesheet bodies are used. HTML, scripts, other resources,
+subresource headers, runtime signals, controls and platform settings remain
+later work.
+
 ### December 2026: user-preference P1e navigation preference headers (#556, PR #577)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human

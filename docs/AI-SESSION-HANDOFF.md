@@ -1,7 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-28
-**Current checkpoint:** `3c2923bb` on `main` — P1d CSS source recognition
+**Current checkpoint:** `ca1d64de` on `main` — P1e navigation preference headers
+(#556, PR [#577](https://github.com/mgifford/open-scans/pull/577), merged).
+**Previous checkpoint:** `3c2923bb` on `main` — P1d CSS source recognition
 (#556, PR [#576](https://github.com/mgifford/open-scans/pull/576), merged).
 **Previous checkpoint:** `135112e5` on `main` — P3a optional report summary
 (#556, PR [#574](https://github.com/mgifford/open-scans/pull/574), merged).
@@ -16,9 +18,9 @@ coverage (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merg
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
-**Open PR:** [#577](https://github.com/mgifford/open-scans/pull/577) on
-`feat/user-preference-header-signals` — P1e navigation preference headers
-(#556), not merged.
+**Open PR:** [#578](https://github.com/mgifford/open-scans/pull/578) on
+`feat/user-preference-style-source-capture` — P1f bounded CSSOM-denied
+stylesheet fallback (#556), not merged.
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
 **Previous checkpoint:** `0a868300` on `main` — user-preference evidence P0
@@ -88,14 +90,34 @@ schemas or tests. Process lessons from this workstream are in
   [SCANNER-SECURITY-BOUNDARIES.md](SCANNER-SECURITY-BOUNDARIES.md). CI passed
   (Lint and unit tests, bdd-acceptance, CodeQL analyses and AccessLint);
   PR merged. P3a also merged separately as `135112e5`.
-- **Next safe step:** review P1e PR #577. Consider connect-time DNS pinning and
+- **Next safe step:** review P1f PR #578. Consider connect-time DNS pinning and
   full proxy-level request filtering as a follow-up if the threat model requires
   subresource or rebinding protection.
 
+## 2026-12-28 user-preference P1f stylesheet source fallback (#556, PR #578)
+
+- **Open PR:** [#578](https://github.com/mgifford/open-scans/pull/578) on
+  `feat/user-preference-style-source-capture`; not merged.
+- **What changed:** added a bounded response listener for stylesheet bodies
+  already delivered by the existing navigation. It uses the P1d CSS source
+  recognizer only when CSSOM access to that sheet was denied, adds candidate
+  `css-source` observations with stylesheet URL and offset, and records capture
+  caps/timeouts/failures as coverage limitations. Collector version is `1.4.0`.
+- **Verified:** `npm run lint` passed. Recognition, passive/browser and
+  style-capture tests: 25 passed. Full `npm test` on local Node v22.23.5:
+  1,712 tests, 1,711 passed, 1 skipped, 0 failed, exit 0. Regenerated fixture
+  measurement: 3.513 ms median, zero capture-time requests, 21,186-byte
+  collection. Chromium cross-origin test confirms candidate source evidence.
+- **Not verified / open:** only CSSOM-denied stylesheet bodies are used; HTML,
+  scripts, other resources, subresource headers, runtime signals, controls and
+  platform settings remain later. CI and human review pending.
+- **Next safe step:** review PR #578. Do not infer absence from partial CSSOM
+  coverage or jump to #560 profiles.
+
 ## 2026-12-28 user-preference P1e navigation preference headers (#556, PR #577)
 
-- **Open PR:** [#577](https://github.com/mgifford/open-scans/pull/577) on
-  `feat/user-preference-header-signals`; not merged.
+- **Merged:** [#577](https://github.com/mgifford/open-scans/pull/577) as
+  `ca1d64de` on 2026-12-28. The rest of this entry was written before the merge.
 - **What changed:** added `classifyUserPreferenceHeaders()` and optional request/
   response header maps to the shared record/JSONL input. The passive collector
   now inspects the existing navigation response for the two known preference
@@ -110,10 +132,9 @@ schemas or tests. Process lessons from this workstream are in
 - **Not verified / open:** only the main navigation's selected headers are
   inspected; subresource headers, other hints, response-body capture, JS/runtime,
   controls and platform settings remain later. CI passed (Lint and unit tests,
-  CodeQL analyses and AccessLint); human review pending.
-- **Next safe step:** review PR #577. A separately bounded response-body capture
-  slice could connect P1d CSS recognition to CSSOM-denied materials; do not
-  infer absence or jump to #560 profiles.
+  CodeQL analyses and AccessLint); the PR merged.
+- **Next safe step:** the response-body fallback is now PR #578; do not infer
+  absence or jump to #560 profiles.
 
 ## 2026-12-28 user-preference P1d bounded CSS source recognition (#556, PR #576)
 
