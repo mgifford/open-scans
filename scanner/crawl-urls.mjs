@@ -1,4 +1,5 @@
 import { isNonWebDocument } from "./validate-targets.mjs";
+import { fetchWithValidatedRedirects } from "./safe-fetch.mjs";
 import { deriveScope, filterUrlsInScope, explainOutOfScope, isUrlInScope } from "./scope.mjs";
 
 const DEFAULT_CRAWL_TIMEOUT = 30000; // 30 seconds
@@ -123,10 +124,10 @@ export function selectStableUrls(items, maxCount) {
  */
 async function fetchOneSitemap(sitemapUrl, timeout) {
   try {
-    const response = await fetch(sitemapUrl, {
+    const response = await fetchWithValidatedRedirects(sitemapUrl, {
       headers: CRAWL_HEADERS,
       signal: createTimeoutSignal(timeout)
-    });
+    }, { allowNonWebDocuments: true });
     if (!response.ok) return [];
     const xml = await response.text();
     const { urls } = parseSitemapXml(xml);
@@ -164,10 +165,10 @@ export async function fetchSitemapUrls(baseUrl, timeout = DEFAULT_CRAWL_TIMEOUT)
   for (const sitemapUrl of candidates) {
     console.error(`[crawl] Fetching sitemap: ${sitemapUrl}`);
     try {
-      const response = await fetch(sitemapUrl, {
+      const response = await fetchWithValidatedRedirects(sitemapUrl, {
         headers: CRAWL_HEADERS,
         signal: createTimeoutSignal(timeout)
-      });
+      }, { allowNonWebDocuments: true });
 
       if (!response.ok) {
         console.error(`[crawl] Sitemap not found (${response.status}): ${sitemapUrl}`);
@@ -236,10 +237,10 @@ export async function fetchRobotsSitemaps(baseUrl, timeout = DEFAULT_CRAWL_TIMEO
   console.error(`[crawl] Checking robots.txt for sitemaps: ${robotsUrl}`);
 
   try {
-    const response = await fetch(robotsUrl, {
+    const response = await fetchWithValidatedRedirects(robotsUrl, {
       headers: CRAWL_HEADERS,
       signal: createTimeoutSignal(timeout)
-    });
+    }, { allowNonWebDocuments: true });
     if (!response.ok) {
       console.error(`[crawl] robots.txt not found (${response.status})`);
       return [];
@@ -273,10 +274,10 @@ export async function crawlPageLinks(url, timeout = DEFAULT_CRAWL_TIMEOUT, optio
   const scope = options.scope ?? deriveScope(url);
 
   try {
-    const response = await fetch(url, {
+    const response = await fetchWithValidatedRedirects(url, {
       headers: CRAWL_HEADERS,
       signal: createTimeoutSignal(timeout)
-    });
+    }, { allowNonWebDocuments: true });
 
     if (!response.ok) {
       console.error(`[crawl] Page not accessible (${response.status}): ${url}`);

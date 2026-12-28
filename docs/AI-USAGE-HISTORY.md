@@ -118,6 +118,23 @@ maintainer review.
 | Gaps recorded | Historical exports lack explicit outcomes; no real-report component candidates were produced; default-cap artifact size reached 50.7 MB; no live opt-in scan or blind Goose-lab comparison was performed |
 | Live follow-up (2026-12-26) | A two-page all-engine opt-in scan produced 3,199 EARL assertions, including 2,700 explicit outcomes; the independent evaluator passed 20/20 applicable checks and an export-off control matched counts and IDs |
 
+### December 2026: scanner workflow and target-boundary hardening (PR #575)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Workflow separation | Split `scan-request.yml` and `performance-scan.yml` into read-only scan jobs and separate write-capable publish jobs, using short-lived artifacts and job outputs; scan checkouts do not persist credentials |
+| Private-address policy | Blocked the reported IPv4/IPv6 and hostname bypasses, added DNS-validated target checks, and made scan/crawl fetches and Playwright navigation revalidate redirect targets |
+| Browser sandbox | Removed `--no-sandbox` and `--disable-setuid-sandbox` from QualWeb and Lighthouse launch flags |
+| Verification | Added security-boundary tests for job permissions, bypasses, DNS failures, every-hop redirect checks and the browser guard; full suite and lint are recorded in the PR and handoff |
+
+Residual browser/subresource and DNS-rebinding limits are documented in
+[SCANNER-SECURITY-BOUNDARIES.md](SCANNER-SECURITY-BOUNDARIES.md). The read-only
+job and artifact boundary, not a claim of a complete network sandbox, are the
+primary containment for a browser process handling an untrusted page.
+
 ### December 2026: user-preference P3a optional report summary (#556, PR #574)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human

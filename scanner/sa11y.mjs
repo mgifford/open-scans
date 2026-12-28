@@ -16,6 +16,7 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { resolvePlaywrightExecutable } from "./playwright-executable.mjs";
+import { installTargetNavigationGuard } from "./browser-target-guard.mjs";
 import { EARL_EXPLICIT_OUTCOMES } from "./earl-export.mjs";
 
 const require = createRequire(import.meta.url);
@@ -218,6 +219,7 @@ export async function runSa11yAudit(url, { pageLoadDelayMs = 2000, scanContext =
       colorScheme: scanContext.colorScheme === "dark" ? "dark" : "light"
     });
     const page = await context.newPage();
+    await installTargetNavigationGuard(page, { initialUrl: url });
 
     const navigationStarted = Date.now();
     await page.goto(url, { waitUntil: "load", timeout: NAV_TIMEOUT_MS });

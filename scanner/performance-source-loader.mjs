@@ -3,7 +3,7 @@ import { promises as dns } from "node:dns";
 import { readFile, realpath as realpathFs, stat } from "node:fs/promises";
 import { isIP } from "node:net";
 import { resolve, sep } from "node:path";
-import { reasonForBlockedHost } from "./validate-targets.mjs";
+import { reasonForBlockedAddress, reasonForBlockedHost } from "./validate-targets.mjs";
 import { createSourceRecord } from "./performance-evidence.mjs";
 
 const MAX_BYTES = 20 * 1024 * 1024;
@@ -32,31 +32,6 @@ function stripBrackets(hostname) {
   return String(hostname).replace(/^\[|\]$/g, "");
 }
 
-function isPrivateIPv4(address) {
-  const parts = address.split(".").map(Number);
-  if (parts.length !== 4 || parts.some((part) => !Number.isInteger(part) || part < 0 || part > 255)) return true;
-  const [a, b] = parts;
-  if (a === 0 || a === 10 || a === 127) return true;
-  if (a === 169 && b === 254) return true;
-  if (a === 172 && b >= 16 && b <= 31) return true;
-  if (a === 192 && b === 168) return true;
-  if (a === 100 && b >= 64 && b <= 127) return true;
-  if (a === 198 && (b === 18 || b === 19)) return true;
-  if (a >= 224) return true;
-  return false;
-}
-
-function isPrivateIPv6(address) {
-  const value = stripBrackets(address).toLowerCase();
-  if (value === "::1" || value === "::") return true;
-  if (value.startsWith("fc") || value.startsWith("fd")) return true;
-  if (/^fe[89ab]/.test(value)) return true;
-  if (value.startsWith("2001:db8:")) return true;
-  const mapped = value.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
-  if (mapped) return isPrivateIPv4(mapped[1]);
-  return false;
-}
-
 /**
  * Resolve a hostname and refuse it when any returned address is private,
  * loopback, link-local, multicast or a documentation/benchmark range.
@@ -73,8 +48,7 @@ export async function assertPublicHostname(hostname, timeoutMs = DEFAULT_TIMEOUT
 
   const literal = isIP(bare);
   if (literal) {
-    const isPrivate = literal === 4 ? isPrivateIPv4(bare) : isPrivateIPv6(bare);
-    if (isPrivate) {
+    if (reasonForBlockedAddress(bare)) {
       throw new EvidenceSourceError(`Address '${hostname}' is private, loopback or non-public.`, "blocked-address");
     }
     return [bare];
@@ -96,9 +70,7 @@ export async function assertPublicHostname(hostname, timeoutMs = DEFAULT_TIMEOUT
 
   for (const record of records) {
     const address = stripBrackets(record.address);
-    const version = isIP(address);
-    const isPrivate = version === 4 ? isPrivateIPv4(address) : version === 6 ? isPrivateIPv6(address) : true;
-    if (isPrivate) {
+    if (isIP(address) === 0 || reasonForBlockedAddress(address)) {
       throw new EvidenceSourceError(
         `Host '${hostname}' resolves to a private or non-public address (${address}).`,
         "blocked-address"

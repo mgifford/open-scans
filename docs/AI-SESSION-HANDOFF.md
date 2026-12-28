@@ -1,7 +1,9 @@
 # AI session handoff and learnings
 
-**Last updated:** 2026-12-27
-**Current checkpoint:** `6eedb6a0` on `main` — P1c shared preference recognizer
+**Last updated:** 2026-12-28
+**Current checkpoint:** `88ac141c` on `main` — scanner workflow and
+target-boundary hardening ([#575](https://github.com/mgifford/open-scans/pull/575), merged).
+**Previous checkpoint:** `6eedb6a0` on `main` — P1c shared preference recognizer
 (#556, PR [#573](https://github.com/mgifford/open-scans/pull/573), merged).
 **Previous checkpoint:** `62284d20` on `main` — P1b passive user-preference
 coverage (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merged).
@@ -62,6 +64,30 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
+## 2026-12-27 scanner workflow and target-boundary hardening (PR #575)
+
+- **Merged:** [#575](https://github.com/mgifford/open-scans/pull/575) as
+  `88ac141c` on 2026-12-28.
+- **What changed:** split `scan-request.yml` and `performance-scan.yml` into
+  read-only `scan` jobs and separate `publish` jobs with job-scoped permissions,
+  short-lived artifacts, non-persisted scan checkouts and explicit job outputs.
+  Removed the QualWeb/Lighthouse `--no-sandbox` flags. Hardened
+  `validate-targets.mjs` for the reported IPv4/IPv6/hostname bypasses and added
+  DNS-aware validation, manual every-hop redirect checks and a Playwright
+  navigation guard.
+- **Verified:** `npm run lint` passed. Targeted security/crawl/workflow tests:
+  137 passed. Full `npm test` on local Node v22.23.5: 1,700 tests, 1,699 passed,
+  1 skipped, 0 failed, exit 0. Workflow YAML parses; the workflow split and
+  no-sandbox regression tests pass.
+- **Not verified / open:** DNS rebinding and arbitrary browser subresources/
+  external engine processes are not a complete network sandbox; see
+  [SCANNER-SECURITY-BOUNDARIES.md](SCANNER-SECURITY-BOUNDARIES.md). CI passed
+  (Lint and unit tests, bdd-acceptance, CodeQL analyses and AccessLint);
+  PR merged. The P3a PR #574 remains open separately.
+- **Next safe step:** review PR #574 (P3a) now that main includes this security
+  work. Consider connect-time DNS pinning and full proxy-level request filtering
+  as a follow-up if the threat model requires subresource or rebinding protection.
+
 ## 2026-12-27 user-preference P3a optional report summary (#556, PR #574)
 
 - **Open PR:** [#574](https://github.com/mgifford/open-scans/pull/574), branch
@@ -76,7 +102,8 @@ schemas or tests. Process lessons from this workstream are in
   Legacy fields, counts, anchors, reading order and the compact profile remain
   intact; no report with an absent field gains a section.
 - **Verified:** `npm run lint` passed. Focused preference/report tests: 187
-  passed. Full `npm test` on local Node v22.23.5: 1,698 tests, 1,697 passed,
+  passed. Full `npm test` after merging `main` (`88ac141c`, security hardening)
+  on local Node v22.23.5: 1,706 tests, 1,705 passed,
   1 skipped, 0 failed, exit 0. The report-summary example validates against JSON
   Schema 2020-12. Chromium validator passed on the issue #461 fixture with the
   synthetic summary: light/dark axe clean (2 color-contrast incomplete), 320px
@@ -119,9 +146,8 @@ schemas or tests. Process lessons from this workstream are in
   execution remained later work at P1c. The larger #556 remains open. CI passed
   for the implementation commit: CodeQL analyses, AccessLint, Lint and unit
   tests, and bdd-acceptance; the PR merged.
-- **Next safe step:** report integration is now PR #574; a separately scoped
-  source-fallback slice remains an alternative next increment. Do not jump to
-  #560 profiles.
+- **Next safe step:** P3a is now PR #574; a separately scoped source-fallback
+  slice remains an alternative next increment. Do not jump to #560 profiles.
 
 ## 2026-12-27 user-preference P1b coverage and P1a calibration (#556, PR #571)
 
