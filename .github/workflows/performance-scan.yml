@@ -4,18 +4,22 @@ on:
   issues:
     types: [opened, edited, reopened]
 
-permissions:
-  contents: write
-  issues: write
-  actions: write
+permissions: {}
 
 concurrency:
   group: performance-repository
   cancel-in-progress: false
 
 jobs:
-  run-performance-request:
+  scan:
     if: startsWith(github.event.issue.title, 'PERF:') && github.event.issue.state == 'open'
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      valid: ${{ steps.parse.outputs.valid }}
+      mode: ${{ steps.parse.outputs.mode }}
+      exit_code: ${{ steps.run.outputs.exit_code }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
 
@@ -24,6 +28,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v6
@@ -89,9 +94,53 @@ jobs:
           fi
           exit 0
 
+      - name: Upload raw performance artifacts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: performance-raw-${{ github.event.issue.number }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .scan-output/performance/artifacts
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload performance result files
+        if: always() && steps.parse.outputs.valid == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: performance-output-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .scan-output/performance/performance-result.json
+            .scan-output/performance/performance-evidence.json
+            .scan-output/performance/performance-run.json
+            .scan-output/performance/performance-summary.md
+          if-no-files-found: ignore
+          retention-days: 1
+
+  publish:
+    needs: scan
+    if: always() && needs.scan.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Download performance result files
+        if: needs.scan.outputs.valid == 'true'
+        uses: actions/download-artifact@v7
+        with:
+          name: performance-output-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .scan-output/performance
+
       - name: Prepare report directory
         id: meta
-        if: always()
+        if: needs.scan.outputs.valid == 'true'
         run: |
           issue="${{ github.event.issue.number }}"
           stamp="$(date -u +%Y%m%dT%H%M%SZ)"
@@ -113,18 +162,9 @@ jobs:
             echo "has_evidence=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Upload raw performance artifacts
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: performance-raw-${{ github.event.issue.number }}-${{ steps.meta.outputs.stamp }}
-          path: .scan-output/performance/artifacts
-          if-no-files-found: warn
-          retention-days: 14
-
       - name: Commit performance evidence
         id: commit-perf
-        if: always() && steps.run.outputs.exit_code == '0' && steps.meta.outputs.has_evidence == 'true'
+        if: always() && needs.scan.outputs.exit_code == '0' && steps.meta.outputs.has_evidence == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -133,7 +173,7 @@ jobs:
             echo "No performance report changes to commit."
             exit 0
           fi
-          git commit -m "chore(perf): issue #${{ github.event.issue.number }} ${{ steps.parse.outputs.mode }} performance evidence"
+          git commit -m "chore(perf): issue #${{ github.event.issue.number }} ${{ needs.scan.outputs.mode }} performance evidence"
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then
               echo "pushed=true" >> "$GITHUB_OUTPUT"
@@ -155,11 +195,11 @@ jobs:
           echo "Requested Pages deployment for main."
 
       - name: Comment and close on success
-        if: always() && steps.run.outputs.exit_code == '0' && steps.meta.outputs.has_evidence == 'true'
+        if: always() && needs.scan.outputs.exit_code == '0' && steps.meta.outputs.has_evidence == 'true'
         uses: actions/github-script@v8
         env:
           REPORT_DIR: ${{ steps.meta.outputs.report_dir }}
-          MODE: ${{ steps.parse.outputs.mode }}
+          MODE: ${{ needs.scan.outputs.mode }}
         with:
           script: |
             const owner = context.repo.owner;
@@ -181,7 +221,7 @@ jobs:
             await github.rest.issues.update({ owner, repo, issue_number: context.payload.issue.number, state: "closed" });
 
       - name: Comment failure
-        if: always() && (steps.parse.outputs.valid != 'true' || steps.run.outputs.exit_code != '0')
+        if: always() && (needs.scan.outputs.valid != 'true' || needs.scan.outputs.exit_code != '0')
         uses: actions/github-script@v8
         with:
           script: |
@@ -200,5 +240,5 @@ jobs:
             });
 
       - name: Fail invalid or failed performance scan
-        if: always() && (steps.parse.outputs.valid != 'true' || steps.run.outputs.exit_code != '0')
+        if: always() && (needs.scan.outputs.valid != 'true' || needs.scan.outputs.exit_code != '0')
         run: exit 1

@@ -1,4 +1,5 @@
-import { isIP } from "node:net";
+import { promises as dns } from "node:dns";
+import { BlockList, isIP } from "node:net";
 
 // File extensions that indicate non-web documents which cannot be accessibility-scanned
 const NON_WEB_EXTENSIONS = new Set([
@@ -39,29 +40,83 @@ function normalizeUrl(rawUrl) {
   return parsed;
 }
 
-function isPrivateIPv4(hostname) {
-  const octets = hostname.split(".").map(Number);
-  if (octets.length !== 4 || octets.some((part) => Number.isNaN(part) || part < 0 || part > 255)) {
-    return false;
-  }
-
-  if (octets[0] === 10) return true;
-  if (octets[0] === 127) return true;
-  if (octets[0] === 0) return true;
-  if (octets[0] === 169 && octets[1] === 254) return true;
-  if (octets[0] === 172 && octets[1] >= 16 && octets[1] <= 31) return true;
-  if (octets[0] === 192 && octets[1] === 168) return true;
-  return false;
+const BLOCKED_IPV4 = new BlockList();
+for (const [network, prefix] of [
+  ["0.0.0.0", 8],
+  ["10.0.0.0", 8],
+  ["100.64.0.0", 10],
+  ["127.0.0.0", 8],
+  ["169.254.0.0", 16],
+  ["172.16.0.0", 12],
+  ["192.0.0.0", 24],
+  ["192.0.2.0", 24],
+  ["192.88.99.0", 24],
+  ["192.168.0.0", 16],
+  ["198.18.0.0", 15],
+  ["198.51.100.0", 24],
+  ["203.0.113.0", 24],
+  ["224.0.0.0", 4],
+  ["240.0.0.0", 4]
+]) {
+  BLOCKED_IPV4.addSubnet(network, prefix, "ipv4");
 }
 
-function isPrivateIPv6(hostname) {
-  const value = hostname.toLowerCase();
-  if (value === "::1" || value === "::") return true;
-  if (value.startsWith("fc") || value.startsWith("fd")) return true;
-  if (value.startsWith("fe8") || value.startsWith("fe9") || value.startsWith("fea") || value.startsWith("feb")) {
-    return true;
+// These include mapped/compatible IPv4, NAT64, Teredo/6to4, unique-local,
+// link-local, site-local, multicast, documentation and benchmark ranges.
+const BLOCKED_IPV6 = new BlockList();
+for (const [network, prefix] of [
+  ["::", 96],
+  ["::ffff:0:0", 96],
+  ["64:ff9b::", 96],
+  ["64:ff9b:1::", 48],
+  ["100::", 64],
+  ["2001::", 23],
+  ["2001:db8::", 32],
+  ["2002::", 16],
+  ["3fff::", 20],
+  ["fc00::", 7],
+  ["fe80::", 10],
+  ["fec0::", 10],
+  ["ff00::", 8]
+]) {
+  BLOCKED_IPV6.addSubnet(network, prefix, "ipv6");
+}
+
+const BLOCKED_HOST_SUFFIXES = Object.freeze([
+  ".localhost",
+  ".local",
+  ".internal",
+  ".localdomain",
+  ".home.arpa"
+]);
+
+function bareHostname(hostname) {
+  const value = String(hostname ?? "").trim().toLowerCase();
+  const unbracketed = value.startsWith("[") && value.endsWith("]")
+    ? value.slice(1, -1)
+    : value;
+  return unbracketed.replace(/\.+$/, "");
+}
+
+/**
+ * Explain whether a literal IPv4/IPv6 address is private, loopback, link-local,
+ * multicast, documentation-only or another non-public range. Hostnames must be
+ * resolved separately with validateTargetWithDns before a request is made.
+ * @param {string} address
+ * @returns {string|null}
+ */
+export function reasonForBlockedAddress(address) {
+  const bare = bareHostname(address);
+  if (!bare) return "empty hostname";
+  if (bare.includes("%")) return "IPv6 zone identifiers are blocked";
+  const version = isIP(bare);
+  if (version === 4) {
+    return BLOCKED_IPV4.check(bare, "ipv4") ? "private/internal IPv4 target is blocked" : null;
   }
-  return false;
+  if (version === 6) {
+    return BLOCKED_IPV6.check(bare, "ipv6") ? "private/internal IPv6 target is blocked" : null;
+  }
+  return null;
 }
 
 /**
@@ -73,28 +128,99 @@ function isPrivateIPv6(hostname) {
  * @returns {string|null}
  */
 export function reasonForBlockedHost(hostname) {
-  const normalized = hostname.toLowerCase();
-  const bareHost = normalized.startsWith("[") && normalized.endsWith("]")
-    ? normalized.slice(1, -1)
-    : normalized;
+  const bareHost = bareHostname(hostname);
   if (bareHost === "localhost" || bareHost.endsWith(".localhost")) {
     return "localhost targets are blocked";
   }
-  if (bareHost.endsWith(".local")) {
+  if (BLOCKED_HOST_SUFFIXES.some((suffix) => bareHost === suffix.slice(1) || bareHost.endsWith(suffix))) {
     return "local network hostnames are blocked";
   }
-
   const ipVersion = isIP(bareHost);
-  if (ipVersion === 4 && isPrivateIPv4(bareHost)) {
-    return "private/internal IPv4 target is blocked";
+  if (ipVersion === 0 && bareHost && !bareHost.includes(".")) {
+    return "single-label hostnames are blocked";
   }
-  if (ipVersion === 6 && isPrivateIPv6(bareHost)) {
-    return "private/internal IPv6 target is blocked";
-  }
+  const blockedAddress = reasonForBlockedAddress(bareHost);
+  if (blockedAddress) return blockedAddress;
   return null;
 }
 
-export function validateTarget(rawUrl) {
+const DEFAULT_DNS_TIMEOUT_MS = 5000;
+
+function normalizeLookupResults(records) {
+  if (!records) return [];
+  const list = Array.isArray(records) ? records : [records];
+  return list.map((record) => (
+    typeof record === "string" ? record : record?.address
+  )).filter((address) => typeof address === "string" && address.length > 0);
+}
+
+async function resolveHostname(hostname, lookup, timeoutMs) {
+  let timer;
+  try {
+    return await Promise.race([
+      lookup(hostname, { all: true, verbatim: true }),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error("DNS lookup timed out")), timeoutMs);
+      })
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+/**
+ * Validate a URL and resolve a hostname before any request. Every address must
+ * be public; unresolved hosts and mixed public/private answers are rejected.
+ * Literal IP addresses do not need a lookup.
+ *
+ * @param {unknown} rawUrl
+ * @param {{lookup?: Function, timeoutMs?: number}} [options]
+ * @returns {Promise<ReturnType<typeof validateTarget>>}
+ */
+export async function validateTargetWithDns(rawUrl, options = {}) {
+  const base = validateTarget(rawUrl, { allowNonWebDocuments: options.allowNonWebDocuments === true });
+  if (!base.accepted) return base;
+  const host = bareHostname(new URL(base.normalizedUrl).hostname);
+  if (isIP(host)) {
+    const blockedAddress = reasonForBlockedAddress(host);
+    return blockedAddress
+      ? { ...base, accepted: false, reason: blockedAddress }
+      : base;
+  }
+
+  const lookup = options.lookup ?? dns.lookup;
+  const timeoutMs = options.timeoutMs ?? DEFAULT_DNS_TIMEOUT_MS;
+  let records;
+  try {
+    records = await resolveHostname(host, lookup, timeoutMs);
+  } catch (error) {
+    return {
+      ...base,
+      accepted: false,
+      reason: `hostname could not be resolved: ${error instanceof Error ? error.message : String(error)}`
+    };
+  }
+  const addresses = normalizeLookupResults(records);
+  if (addresses.length === 0) {
+    return { ...base, accepted: false, reason: "hostname did not resolve to a public address" };
+  }
+  for (const address of addresses) {
+    if (isIP(address) === 0) {
+      return { ...base, accepted: false, reason: `hostname resolved to an invalid address '${address}'` };
+    }
+    const blockedAddress = reasonForBlockedAddress(address);
+    if (blockedAddress) {
+      return {
+        ...base,
+        accepted: false,
+        reason: `hostname resolves to a blocked address (${address}): ${blockedAddress}`
+      };
+    }
+  }
+  return base;
+}
+
+export function validateTarget(rawUrl, { allowNonWebDocuments = false } = {}) {
   try {
     const parsed = normalizeUrl(rawUrl);
     if (!["http:", "https:"].includes(parsed.protocol)) {
@@ -115,7 +241,7 @@ export function validateTarget(rawUrl) {
       };
     }
 
-    if (isNonWebDocument(parsed)) {
+    if (!allowNonWebDocuments && isNonWebDocument(parsed)) {
       return {
         accepted: false,
         reason: "non-web document URLs cannot be accessibility-scanned",
@@ -158,7 +284,26 @@ export function validateTargets(rawUrls) {
   };
 }
 
+export async function validateTargetsWithDns(rawUrls, options = {}) {
+  const lookups = new Map();
+  const lookup = options.lookup ?? dns.lookup;
+  const cachedLookup = (hostname, lookupOptions) => {
+    if (!lookups.has(hostname)) lookups.set(hostname, lookup(hostname, lookupOptions));
+    return lookups.get(hostname);
+  };
+  const results = await Promise.all(
+    rawUrls.map((rawUrl) => validateTargetWithDns(rawUrl, {
+      ...options,
+      lookup: cachedLookup
+    }))
+  );
+  return {
+    accepted: results.filter((result) => result.accepted),
+    rejected: results.filter((result) => !result.accepted)
+  };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const urls = process.argv.slice(2);
-  process.stdout.write(JSON.stringify(validateTargets(urls), null, 2));
+  process.stdout.write(JSON.stringify(await validateTargetsWithDns(urls), null, 2));
 }

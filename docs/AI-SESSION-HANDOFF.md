@@ -1,16 +1,21 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-27
-**Current checkpoint:** `62284d20` on `main` — P1b passive user-preference coverage
-(#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merged).
+**Current checkpoint:** `6eedb6a0` on `main` — P1c shared preference recognizer
+(#556, PR [#573](https://github.com/mgifford/open-scans/pull/573), merged).
+**Previous checkpoint:** `62284d20` on `main` — P1b passive user-preference
+coverage (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merged).
 **Previous checkpoint:** `286e9c5d` on `main` — screen reader transcript fixes
 (PR [#570](https://github.com/mgifford/open-scans/pull/570), merged).
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
-**Open PR:** [#573](https://github.com/mgifford/open-scans/pull/573) on
-`feat/user-preference-p1c-shared-detector` — P1c shared recognizer, JSONL batch
-and provenance (#556), not merged.
+**Open PR:** [#574](https://github.com/mgifford/open-scans/pull/574) on
+`feat/user-preference-report-p3a` — P3a optional report summary and supporting
+evidence section (#556), not merged.
+**Open PR:** [#575](https://github.com/mgifford/open-scans/pull/575) on
+`fix/scan-security-boundaries` — scanner workflow and target-boundary
+hardening, not merged.
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
 **Previous checkpoint:** `0a868300` on `main` — user-preference evidence P0
@@ -60,11 +65,34 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
+## 2026-12-27 scanner workflow and target-boundary hardening
+
+- **Open PR:** [#575](https://github.com/mgifford/open-scans/pull/575) on
+  `fix/scan-security-boundaries`; not merged.
+- **What changed:** split `scan-request.yml` and `performance-scan.yml` into
+  read-only `scan` jobs and separate `publish` jobs with job-scoped permissions,
+  short-lived artifacts, non-persisted scan checkouts and explicit job outputs.
+  Removed the QualWeb/Lighthouse `--no-sandbox` flags. Hardened
+  `validate-targets.mjs` for the reported IPv4/IPv6/hostname bypasses and added
+  DNS-aware validation, manual every-hop redirect checks and a Playwright
+  navigation guard.
+- **Verified:** `npm run lint` passed. Targeted security/crawl/workflow tests:
+  137 passed. Full `npm test` on local Node v22.23.5: 1,700 tests, 1,699 passed,
+  1 skipped, 0 failed, exit 0. Workflow YAML parses; the workflow split and
+  no-sandbox regression tests pass.
+- **Not verified / open:** DNS rebinding and arbitrary browser subresources/
+  external engine processes are not a complete network sandbox; see
+  [SCANNER-SECURITY-BOUNDARIES.md](SCANNER-SECURITY-BOUNDARIES.md). CI passed
+  (Lint and unit tests, bdd-acceptance, CodeQL analyses and AccessLint);
+  human review is pending. The P3a PR #574 is still open separately.
+- **Next safe step:** review this security PR before resuming feature work.
+  Consider connect-time DNS pinning and full proxy-level request filtering as a
+  follow-up if the threat model requires subresource or rebinding protection.
+
 ## 2026-12-27 user-preference P1c shared recognizer and provenance (#556, PR #573)
 
-- **Open PR:** [#573](https://github.com/mgifford/open-scans/pull/573), branch
-  `feat/user-preference-p1c-shared-detector`, implementation commit `d6a6f510`;
-  this handoff note follows it on the same branch. Not merged.
+- **Merged:** [#573](https://github.com/mgifford/open-scans/pull/573) as
+  `6eedb6a0` on 2026-12-27. The rest of this entry was written before the merge.
 - **What changed:** extracted P1a/P1b media, declaration and token recognition
   into a zero-import pure module; added golden vectors and a bounded JSONL CLI;
   added additive optional `context.pageKey`, `source.origin`, `source.sameOrigin`
@@ -81,13 +109,11 @@ schemas or tests. Process lessons from this workstream are in
 - **Not verified / open:** the pure recognizer accepts extracted CSSOM-style
   inputs only; static raw HTML/CSS scanning, headers, control labels, JS/runtime,
   frames, shadow roots, report integration, platform/AT testing and profile
-  execution remain later work. The larger #556 remains open. CI passed for the
-  implementation commit: CodeQL analyses, AccessLint, Lint and unit tests, and
-  bdd-acceptance. Human review is pending.
-- **Next safe step:** review PR #573. After it lands, downstream EU Plus/VITAL
-  consumers can pin the recognition vectors and face a clear page-key/origin
-  contract; report integration (P3a) and a separately scoped source-fallback
-  slice are the next useful increments. Do not jump to #560 profiles.
+  execution remained later work at P1c. The larger #556 remains open. CI passed
+  for the implementation commit: CodeQL analyses, AccessLint, Lint and unit
+  tests, and bdd-acceptance; the PR merged.
+- **Next safe step:** P3a is now PR #574; a separately scoped source-fallback
+  slice remains an alternative next increment. Do not jump to #560 profiles.
 
 ## 2026-12-27 user-preference P1b coverage and P1a calibration (#556, PR #571)
 
