@@ -118,6 +118,60 @@
           { "input": "declaration", "index": 1, "preferenceId": "focus", "signalKind": "weak-signal", "confidence": "candidate" }
         ]
       }
+    },
+    {
+      "id": "css-source-comments-strings-and-declarations",
+      "purpose": "Comments, quoted text and url() payloads do not become source evidence; real at-rule features and declarations are retained with source offsets.",
+      "input": {
+        "cssSource": "/* @media (prefers-color-scheme: dark) { .fake { color-scheme: dark; } } */\n.example::before { content: \"@media (prefers-contrast: more)\"; }\n@media (prefers-reduced-motion: reduce) { .x { animation: none; } }\n@import url(\"print.css\") screen and (prefers-reduced-transparency: reduce);\n.root { color-scheme: light dark; forced-color-adjust: none; background: light-dark(Canvas, CanvasText); }\n.quote { content: \"light-dark(Canvas)\"; }"
+      },
+      "expected": {
+        "ok": true,
+        "matches": [
+          {
+            "input": "cssSource",
+            "preferenceId": "reducedMotion",
+            "signalKind": "implementation",
+            "confidence": "observed",
+            "sourceOffset": 141
+          },
+          {
+            "input": "cssSource",
+            "preferenceId": "reducedTransparency",
+            "signalKind": "implementation",
+            "confidence": "observed",
+            "sourceOffset": 209
+          },
+          {
+            "input": "cssSource",
+            "preferenceId": "colorScheme",
+            "signalKind": "implementation",
+            "confidence": "observed",
+            "sourceOffset": 293
+          },
+          {
+            "input": "cssSource",
+            "preferenceId": "forcedColors",
+            "signalKind": "override-candidate",
+            "confidence": "candidate",
+            "sourceOffset": 319
+          },
+          {
+            "input": "cssSource",
+            "preferenceId": "colorScheme",
+            "signalKind": "implementation",
+            "confidence": "observed",
+            "sourceOffset": 346
+          },
+          {
+            "input": "cssSource",
+            "preferenceId": "forcedColors",
+            "signalKind": "implementation",
+            "confidence": "observed",
+            "sourceOffset": 346
+          }
+        ]
+      }
     }
   ]
 }

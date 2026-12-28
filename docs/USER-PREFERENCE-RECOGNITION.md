@@ -1,10 +1,12 @@
-# P1c: dependency-free preference recognition and bounded JSONL
+# P1c–P1d: dependency-free preference recognition and bounded JSONL
 
 **Status:** merged in [#573](https://github.com/mgifford/open-scans/pull/573). This is the shared-consumer slice requested by
 the downstream note on [#556](https://github.com/mgifford/open-scans/issues/556#issuecomment-8109425623).
 It did not add a report field and does not make Playwright a requirement for
 consumers. P3a now adds an optional report summary and supporting section from
 the evidence it collects; see [USER-PREFERENCE-REPORT.md](USER-PREFERENCE-REPORT.md).
+The P1d extension below adds bounded CSS source-text recognition without
+changing existing media/declaration semantics.
 
 ## Pure module
 
@@ -22,11 +24,12 @@ Exports:
 - `passiveSignalForDeclaration(property, value)` — the first signal, kept for
   existing wrapper callers.
 - `recognizeUserPreferenceRecord(record)` — validates and recognizes a bounded
-  object with `media` and `declarations` arrays.
+  object with `media`, `declarations` and optional `cssSource` input.
+- `recognizeUserPreferenceCssSource(cssSource)` — recognises bounded CSS source
+  text and returns matches with character offsets.
 - The boundary-aware source patterns and recognition version constants.
 
-The input is **already-extracted CSSOM-style data**, not raw HTML or arbitrary
-CSS text:
+The original input remains **already-extracted CSSOM-style data**:
 
 ```js
 {
@@ -35,15 +38,28 @@ CSS text:
 }
 ```
 
-This distinction matters. The module is not a CSS/HTML parser and does not claim
-to handle comments, escaped code samples or prose in raw source; those remain a
-later static-source slice. Passing raw source to these functions would not be a
-valid use of the contract.
+The distinct P1d input is CSS text that the caller already obtained, for example
+from a delivered stylesheet response:
+
+```js
+recognizeUserPreferenceCssSource("@media (prefers-reduced-motion: reduce) { ... }")
+```
+
+This is a conservative lexical scanner, not a CSS parser: comments, quoted
+strings and `url()` payloads are ignored; `@media`/`@import` feature names and
+declaration-shaped `property: value` pairs are retained with source offsets.
+It does not validate selectors, at-rules, cascade, applicability or media-query
+syntax. HTML, script text and arbitrary prose are still not accepted. A
+comment or string in a caller's HTML is not the same as CSS text and must not
+be passed as one. Malformed unterminated comments/strings and text beyond the
+60,000-character CSS source cap return `ok: false`.
 
 Golden expectations are in
 [`scanner/data/user-preference-recognition-vectors.json`](../scanner/data/user-preference-recognition-vectors.json).
 They include boundary/lookalike feature names, override-only input, combined
-queries, colour declarations, string/url lookalikes and focus weak signals.
+queries, colour declarations, string/url lookalikes, focus weak signals and a
+CSS source vector with comments, quoted examples, offsets and declaration
+matching.
 Override-only `forced-color-adjust: none` produces an `override-candidate`, not
 an `implementation` signal.
 
@@ -57,7 +73,7 @@ printf '%s\n' \\
 
 Each non-empty input line is one JSON object with a required `id` (non-empty
 string or integer), optional `media` string array and optional `declarations`
-`{ property, value }` array. Output is one object per non-empty line on stdout;
+`{ property, value }` array, and optional `cssSource` string. Output is one object per non-empty line on stdout;
 nothing is written to stdout for diagnostics.
 
 ```json
@@ -80,6 +96,7 @@ Limits in this version:
 - 500 non-empty records per invocation; 65,536 UTF-8 bytes per line;
 - `id` up to 256 characters;
 - 500 media strings and 500 declarations per record;
+- 60,000 characters per `cssSource` string;
 - 8,192 characters per media string or declaration value;
 - 128 characters per property name.
 
@@ -125,14 +142,15 @@ node --test tests/unit/user-preference-evidence.test.mjs
 npm run lint
 ```
 
-The tests check a dependency-free source module, every golden vector, malformed
-and oversized input, batch ordering/exit status, the 500-record cap, page-key
-stability, origin attribution and unchanged P0 schema validation for old
-documents.
+The tests check a dependency-free source module, every golden vector, CSS
+source comments/strings and declaration behavior, malformed and oversized
+input, batch ordering/exit status, the 500-record cap, page-key stability,
+origin attribution and unchanged P0 schema validation for old documents.
 
 ## Not in this slice
 
-Static raw-HTML/CSS source scanning, DOM control-label matching, HTTP-header
-recognition, JS/runtime instrumentation, frames, shadow roots, platform
-verification, broader report aggregation and browser-profile execution remain
-later slices. P1c itself added no report field, browser work or network request.
+Static raw-HTML scanning, DOM control-label matching, HTTP-header recognition,
+JS/runtime instrumentation, frames, shadow roots, platform verification,
+broader report aggregation and browser-profile execution remain later slices.
+This recognizer does not capture page source by itself, does not fetch styles,
+and adds no browser work or network request.

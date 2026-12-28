@@ -2,9 +2,10 @@
  * Dependency-free user-preference recognizers shared by the browser wrapper,
  * the JSONL batch interface and cross-language consumers.
  *
- * Inputs are already-extracted CSS media-query strings and CSS property/value
- * pairs. This module does not parse raw HTML/CSS, inspect a DOM, fetch a
- * resource or decide conformance. It imports nothing.
+ * Inputs are already-extracted CSS media-query strings, CSS property/value
+ * pairs, or bounded CSS source text (comments and quoted strings are ignored).
+ * It does not inspect a DOM, fetch a resource or decide conformance. It imports
+ * nothing.
  *
  * @module user-preference-recognition
  */
@@ -17,6 +18,7 @@ export const USER_PREFERENCE_RECOGNITION_BATCH_SCHEMA_VERSION =
 export const USER_PREFERENCE_RECOGNITION_LIMITS = Object.freeze({
   maxMediaItems: 500,
   maxDeclarations: 500,
+  maxCssSourceLength: 60000,
   maxStringLength: 8192,
   maxPropertyLength: 128
 });
@@ -175,6 +177,132 @@ export function passiveSignalForDeclaration(property, value) {
   return passiveSignalsForDeclaration(property, value)[0] ?? null;
 }
 
+/**
+ * Remove comments, quoted strings and url(...) payloads while preserving
+ * character offsets. Quoted examples and commented-out CSS must not become
+ * strong source evidence. Malformed, unterminated CSS is reported rather than
+ * scanned as if it were complete.
+ */
+function maskCssCommentsAndStrings(source) {
+  const text = String(source ?? "");
+  const chars = new Array(text.length);
+  let i = 0;
+  const fill = (start, end) => {
+    for (let j = start; j < end; j += 1) {
+      chars[j] = text[j] === "\n" ? "\n" : text[j] === "\r" ? "\r" : " ";
+    }
+  };
+  while (i < text.length) {
+    if (text[i] === "/" && text[i + 1] === "*") {
+      const end = text.indexOf("*/", i + 2);
+      if (end === -1) return { ok: false, error: "unterminated CSS comment" };
+      fill(i, end + 2);
+      i = end + 2;
+      continue;
+    }
+    if (text[i] === "\"" || text[i] === "'") {
+      const quote = text[i];
+      let j = i + 1;
+      let closed = false;
+      while (j < text.length) {
+        if (text[j] === "\\") {
+          j += 2;
+          continue;
+        }
+        if (text[j] === quote) {
+          closed = true;
+          j += 1;
+          break;
+        }
+        j += 1;
+      }
+      if (!closed) return { ok: false, error: "unterminated CSS string" };
+      fill(i, j);
+      i = j;
+      continue;
+    }
+    chars[i] = text[i];
+    i += 1;
+  }
+  let masked = chars.join("");
+  masked = masked.replace(/url\(\s*[^)]*\)/gi, (value) => {
+    const interiorStart = value.indexOf("(") + 1;
+    const interiorEnd = value.lastIndexOf(")");
+    return `${value.slice(0, interiorStart)}${" ".repeat(Math.max(0, interiorEnd - interiorStart))}${value.slice(interiorEnd)}`;
+  });
+  return { ok: true, masked };
+}
+
+function sourceMatchOffset(match, source) {
+  return typeof match.index === "number" && match.index >= 0 ? match.index : source.indexOf(match[0]);
+}
+
+/**
+ * Scan CSS source text that was already delivered to the caller. This is a
+ * conservative lexical scan for @media/@import feature names and declarations;
+ * it is not a CSS parser or evidence that the rule applies. Comments, quoted
+ * strings and url() payloads are ignored.
+ *
+ * @param {unknown} cssText
+ * @param {{limits?: Partial<typeof USER_PREFERENCE_RECOGNITION_LIMITS>}} [options]
+ */
+export function recognizeUserPreferenceCssSource(cssText, { limits = {} } = {}) {
+  const caps = { ...USER_PREFERENCE_RECOGNITION_LIMITS, ...limits };
+  if (typeof cssText !== "string") {
+    return { ok: false, errors: ["cssSource: must be a string"], matches: [], mediaQueries: [], declarations: [] };
+  }
+  if (cssText.length > caps.maxCssSourceLength) {
+    return {
+      ok: false,
+      errors: [`cssSource: exceeds ${caps.maxCssSourceLength} characters`],
+      matches: [],
+      mediaQueries: [],
+      declarations: []
+    };
+  }
+  const mask = maskCssCommentsAndStrings(cssText);
+  if (!mask.ok) {
+    return { ok: false, errors: [`cssSource: ${mask.error}`], matches: [], mediaQueries: [], declarations: [] };
+  }
+  const masked = mask.masked;
+  const mediaQueries = [];
+  const declarations = [];
+  const matches = [];
+  const atRulePattern = /@(media|import)\b([^;{]*)/gi;
+  for (const match of masked.matchAll(atRulePattern)) {
+    const query = match[2].trim();
+    if (!query) continue;
+    const offset = sourceMatchOffset(match, masked);
+    mediaQueries.push({ rule: `@${match[1].toLowerCase()}`, query, offset });
+    for (const preferenceId of passivePreferencesInQuery(query)) {
+      matches.push({
+        input: "cssSource",
+        preferenceId,
+        signalKind: "implementation",
+        confidence: "observed",
+        sourceOffset: offset
+      });
+    }
+  }
+  const declarationPattern = /(?:^|[;{}])\s*([-_a-zA-Z][-_a-zA-Z0-9]*)\s*:\s*([^;{}]*)(?=[;}])/g;
+  for (const match of masked.matchAll(declarationPattern)) {
+    const property = match[1].trim().toLowerCase();
+    const value = match[2].trim();
+    const offset = sourceMatchOffset(match, masked) + Math.max(0, match[0].toLowerCase().indexOf(property));
+    declarations.push({ property, value, offset });
+    for (const signal of passiveSignalsForDeclaration(property, value)) {
+      matches.push({
+        input: "cssSource",
+        preferenceId: signal.preferenceId,
+        signalKind: signal.signalKind,
+        confidence: signal.confidence,
+        sourceOffset: offset
+      });
+    }
+  }
+  return { ok: true, errors: [], matches, mediaQueries, declarations };
+}
+
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
@@ -198,13 +326,19 @@ export function recognizeUserPreferenceRecord(record, { limits = {} } = {}) {
     return { ok: false, errors: ["record: must be an object"], matches: [] };
   }
   for (const key of Object.keys(record)) {
-    if (key !== "media" && key !== "declarations") {
+    if (key !== "media" && key !== "declarations" && key !== "cssSource") {
       errors.push(`record: unexpected property '${key}'`);
     }
   }
 
   const media = record.media ?? [];
   const declarations = record.declarations ?? [];
+  const hasCssSource = record.cssSource !== undefined;
+  if (hasCssSource && typeof record.cssSource !== "string") {
+    errors.push("record.cssSource: must be a string");
+  } else if (hasCssSource && record.cssSource.length > caps.maxCssSourceLength) {
+    errors.push(`record.cssSource: exceeds ${caps.maxCssSourceLength} characters`);
+  }
   if (!Array.isArray(media)) errors.push("record.media: must be an array");
   else if (media.length > caps.maxMediaItems) {
     errors.push(`record.media: must contain at most ${caps.maxMediaItems} entries`);
@@ -260,6 +394,11 @@ export function recognizeUserPreferenceRecord(record, { limits = {} } = {}) {
     for (const signal of passiveSignalsForDeclaration(declaration.property, declaration.value)) {
       matches.push({ input: "declaration", index, ...signal });
     }
+  }
+  if (hasCssSource) {
+    const sourceResult = recognizeUserPreferenceCssSource(record.cssSource, { limits: caps });
+    if (!sourceResult.ok) return { ok: false, errors: sourceResult.errors, matches: [] };
+    matches.push(...sourceResult.matches);
   }
   return { ok: true, errors: [], matches };
 }

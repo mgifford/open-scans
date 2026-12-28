@@ -173,9 +173,10 @@ browser cases with an explicit skip message.
 - Review the [P1a calibration](evaluations/2026-12-27/user-preference-p1a/README.md):
   five pages from one site produced complete coverage and two implementation
   signals per page. It is not a general accuracy claim.
-- A later slice can evaluate source-text fallback, JS/HTTP signals and richer
-  source attribution. It must preserve this contract's coverage and review
-  boundaries.
+- The P1d pure recognizer can scan bounded delivered CSS source text; this
+  collector does not capture response bodies yet. A later slice can wire that
+  source fallback and add JS/HTTP signals while preserving this contract's
+  coverage and review boundaries.
 - P3a now adds the compact additive report reference/summary and accessible
   rendering, derived from this shared structured evidence. Old reports with no
   field stay unavailable, not zero; see
