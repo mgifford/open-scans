@@ -64,6 +64,7 @@ import {
   partitionUserPreferenceEvidenceResults,
   writeUserPreferenceEvidenceCollection
 } from "./user-preference-passive.mjs";
+import { startUserPreferenceStyleSourceCapture } from "./user-preference-style-source-capture.mjs";
 import {
   buildUserPreferenceEvidenceReportSummary,
   renderUserPreferenceEvidenceMarkdown
@@ -1204,6 +1205,9 @@ export async function runAxeAudit(
       });
       const page = await context.newPage();
       await installTargetNavigationGuard(page, { initialUrl: url });
+      const styleSourceCapture = captureUserPreferences
+        ? startUserPreferenceStyleSourceCapture(page)
+        : null;
       let loadedFromSnapshot = false;
       let navigationResponse = null;
       const navigationStarted = Date.now();
@@ -1247,6 +1251,17 @@ export async function runAxeAudit(
       let userPreferenceEvidence = null;
       if (captureUserPreferences) {
         try {
+          let capturedStyleSources = { documents: [], issues: [] };
+          if (styleSourceCapture) {
+            try {
+              capturedStyleSources = await styleSourceCapture.finish();
+            } catch (error) {
+              capturedStyleSources = {
+                documents: [],
+                issues: [`Style source capture failed: ${error instanceof Error ? error.message : String(error)}`]
+              };
+            }
+          }
           let browserVersion = "unknown";
           try {
             browserVersion = browser.version() || "unknown";
@@ -1260,6 +1275,8 @@ export async function runAxeAudit(
             viewport: scanContext.viewport,
             requestHeaders: navigationResponse?.request?.()?.headers?.() ?? {},
             responseHeaders: navigationResponse?.headers?.() ?? {},
+            styleSourceDocuments: capturedStyleSources.documents,
+            styleSourceIssues: capturedStyleSources.issues,
             // This is the colour-scheme state of the initial page context,
             // before the legacy dark-mode emulation below changes the page.
             requestedPreferenceProfile:

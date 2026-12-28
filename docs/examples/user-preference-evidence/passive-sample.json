@@ -5,7 +5,7 @@
   "generatedAt": "2026-12-27T00:00:00.000Z",
   "collector": {
     "id": "open-scans-user-preference-passive/1",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "limits": {
       "maxStyleSheets": 64,
       "maxRules": 4000,
@@ -16,7 +16,11 @@
       "maxObservationsPerPreference": 60,
       "maxSourceStringLength": 500,
       "timeBudgetMs": 1500,
-      "evaluateTimeoutMs": 5000
+      "evaluateTimeoutMs": 5000,
+      "maxStyleSourceSheets": 32,
+      "maxStyleSourceBytesPerSheet": 60000,
+      "maxStyleSourceTotalBytes": 480000,
+      "styleSourceCaptureTimeoutMs": 5000
     }
   },
   "scan": {
@@ -40,7 +44,7 @@
       "generatedAt": "2026-12-27T00:00:00.000Z",
       "collector": {
         "id": "open-scans-user-preference-passive/1",
-        "version": "1.3.0"
+        "version": "1.4.0"
       },
       "context": {
         "url": "https://example.invalid/passive-fixture",
@@ -439,7 +443,7 @@
         }
       ],
       "limitations": [
-        "Only the top-level document's accessible CSSOM, inline style attributes, media attributes and selected navigation request/response preference hints (Save-Data, Accept-CH, Critical-CH, Vary and two Sec-CH-Prefers hints) were inspected. Shadow roots, frames, scripts, other HTTP headers, source bodies, page interactions and real platform settings were not inspected.",
+        "Only the top-level document's accessible CSSOM, inline style attributes, media attributes, selected navigation request/response preference hints and bounded response bodies for stylesheets whose CSSOM rules were denied were inspected. Shadow roots, frames, scripts, other HTTP headers, other source bodies, page interactions and real platform settings were not inspected.",
         "A declaration or media query is an implementation or risk signal. It does not establish that the declaration applies, that a user preference is respected, or that the page meets EN 301 549 clause 9.7.",
         "This passive capture used the existing navigation. It made no additional browser launch, navigation, asset request, interaction or preference emulation.",
         "Only colorScheme, forcedColors, contrast, reducedMotion, reducedTransparency, reducedData, monochrome and focus outline candidates were inspected. Other preferences in the registry were not inspected in this slice."

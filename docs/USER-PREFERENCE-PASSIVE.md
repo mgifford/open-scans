@@ -1,13 +1,13 @@
-# P1a–P1e: opt-in passive user-preference evidence
+# P1a–P1f: opt-in passive user-preference evidence
 
 **Status:** implemented in the opt-in scanner path. P1a merged in
 [#569](https://github.com/mgifford/open-scans/pull/569), P1b merged in
-[#571](https://github.com/mgifford/open-scans/pull/571), and P1c adds the shared
-pure recognizer, batch interface and page/origin provenance. P1d adds bounded
-CSS source text recognition and P1e adds selected navigation preference
-headers. The full
+[#571](https://github.com/mgifford/open-scans/pull/571). P1c provided the shared
+pure recognizer, batch interface and page/origin provenance. P1d added bounded
+CSS source text recognition, P1e added selected navigation preference headers,
+and P1f adds bounded stylesheet source fallback for CSSOM-denied sheets. The full
 [#556](https://github.com/mgifford/open-scans/issues/556) remains broader.
-The passive collector is version `1.3.0`.
+The passive collector is version `1.4.0`.
 
 **Contract:** [P0 registry and evidence model](USER-PREFERENCE-EVIDENCE.md) · [ADR-001](adr/ADR-001-user-preference-evidence-contract.md)
 **Shared consumer interface:** [P1c recognition and JSONL](USER-PREFERENCE-RECOGNITION.md)
@@ -35,6 +35,9 @@ collector reads:
   `Sec-CH-Prefers-Color-Scheme`, `Sec-CH-Prefers-Reduced-Motion`,
   `Accept-CH`, `Critical-CH`, `Vary` entries for those hints or `Save-Data`,
   and `Save-Data: on`.
+- bounded response bodies of stylesheets that the existing navigation delivered
+  but whose CSSOM rules were denied; these use the P1d source recognizer only
+  as a fallback.
 
 It records `outline: none`-style declarations as **weak signals for a later
 keyboard/focus test**, not as focus failures. `forced-color-adjust: none` is an
@@ -126,12 +129,28 @@ preference-specific response was served or used. Other headers, including
 cookies and authorization values, are ignored and are not copied into the
 evidence or logs.
 
+### Stylesheet source fallback
+
+When the opt-in is enabled, a response listener records bounded CSS response
+bodies for stylesheets loaded by the existing page navigation. This adds no
+request. The body is used only when the corresponding stylesheet could not be
+read through CSSOM (for example a cross-origin sheet), so source fallback does
+not duplicate readable CSSOM observations. These observations use
+`mechanism: css-source`, `confidence: candidate`, the actual stylesheet URL
+and a source offset; selectors/cascade/applicability are not validated. The
+page remains `partial` because CSSOM rules were denied.
+
+Capture caps are 32 stylesheet responses, 60,000 bytes per sheet, 480,000 bytes
+total and 5 seconds; timeouts, oversized bodies and unreadable responses are
+recorded as coverage limitations. Only `resourceType: stylesheet` responses
+are considered.
+
 ### Deliberate boundaries
 
 This collector does **not** inspect frames, open or closed shadow roots, closed shadow
 contents, script execution, runtime calls, HTTP headers beyond that selected
-preference-hint surface, source bodies that were not already in CSSOM,
-image/font downloads, user-agent interface chrome, custom
+preference-hint surface, source bodies beyond the captured CSSOM-denied
+stylesheet fallback, image/font downloads, user-agent interface chrome, custom
 controls' behavior, or real OS/assistive-technology settings. It does not call
 `matchMedia`, emulate a preference, click a control or fetch another resource.
 Those limitations are recorded on every page and collection; they are not
@@ -163,10 +182,10 @@ ran the real collector five times against the
 [local fixture](../scanner/data/user-preference-passive-fixture.html) in Chromium
 161.0.8219.4 on Node v22.23.5:
 
-- capture plus contract normalization: **2.718 ms median**
-  (2.546–33.973 ms across the five runs);
+- capture plus contract normalization: **3.513 ms median**
+  (2.509–19.708 ms across the five runs);
 - **zero network requests during capture**;
-- 21,017-byte collection, one page, eight inspections (7 observed, 1 not
+- 21,186-byte collection, one page, eight inspections (7 observed, 1 not
   observed) and 15 observations.
 
 This is a local fixture measurement, not a full scan or a public-site benchmark.
@@ -194,10 +213,10 @@ browser cases with an explicit skip message.
 - Review the [P1a calibration](evaluations/2026-12-27/user-preference-p1a/README.md):
   five pages from one site produced complete coverage and two implementation
   signals per page. It is not a general accuracy claim.
-- The P1d pure recognizer can scan bounded delivered CSS source text; this
-  collector does not capture response bodies yet. A later slice can wire that
-  source fallback and add JS/HTTP signals while preserving this contract's
-  coverage and review boundaries.
+- P1f wires the P1d recognizer to bounded CSSOM-denied stylesheet response
+  bodies. A later slice can add HTML/script source, JS/runtime signals and
+  richer response capture while preserving this contract's coverage and review
+  boundaries.
 - P3a now adds the compact additive report reference/summary and accessible
   rendering, derived from this shared structured evidence. Old reports with no
   field stay unavailable, not zero; see
