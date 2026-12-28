@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 import {
   USER_PREFERENCE_RECOGNITION_VERSION,
+  recognizeUserPreferenceCssSource,
   recognizeUserPreferenceRecord
 } from "../../scanner/user-preference-recognition.mjs";
 import {
@@ -76,6 +77,44 @@ test("recognition rejects malformed and oversized inputs instead of silently dro
     ).ok,
     false
   );
+  assert.equal(recognizeUserPreferenceRecord({ cssSource: null }).ok, false);
+  assert.equal(recognizeUserPreferenceRecord({ cssSource: "/* unterminated" }).ok, false);
+  assert.equal(
+    recognizeUserPreferenceRecord(
+      { cssSource: "@media (prefers-color-scheme: dark) {}" },
+      { limits: { maxCssSourceLength: 10 } }
+    ).ok,
+    false
+  );
+});
+
+test("CSS source scanning ignores comments and quoted examples but keeps bounded local matches", () => {
+  const css = [
+    "/* @media (prefers-color-scheme: dark) { .fake { color-scheme: dark; } } */",
+    ".quoted::before { content: \"@media (prefers-contrast: more)\"; }",
+    "@media (prefers-reduced-motion: reduce) { .motion { animation: none; } }",
+    ".root { color-scheme: light dark; forced-color-adjust: none; }"
+  ].join("\n");
+  const result = recognizeUserPreferenceCssSource(css);
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.mediaQueries.map((entry) => entry.rule), ["@media"]);
+  assert.equal(result.mediaQueries[0].query, "(prefers-reduced-motion: reduce)");
+  assert.deepEqual(
+    result.matches.map((entry) => [entry.preferenceId, entry.signalKind]),
+    [
+      ["reducedMotion", "implementation"],
+      ["colorScheme", "implementation"],
+      ["forcedColors", "override-candidate"]
+    ]
+  );
+  assert.ok(result.matches.every((entry) => Number.isInteger(entry.sourceOffset)));
+
+  const batch = recognizeUserPreferenceBatchLine(
+    JSON.stringify({ id: "css-page", cssSource: "@media (prefers-color-scheme: dark) {}" }),
+    1
+  );
+  assert.equal(batch.ok, true);
+  assert.equal(batch.matches[0].input, "cssSource");
 });
 
 test("page keys preserve addressing queries as opaque identity while evidence URLs stay redacted", () => {
