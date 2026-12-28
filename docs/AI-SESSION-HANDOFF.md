@@ -1,7 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-28
-**Current checkpoint:** `ca1d64de` on `main` — P1e navigation preference headers
+**Current checkpoint:** `bdbaaf67` on `main` — P1f stylesheet source fallback
+(#556, PR [#578](https://github.com/mgifford/open-scans/pull/578), merged).
+**Previous checkpoint:** `ca1d64de` on `main` — P1e navigation preference headers
 (#556, PR [#577](https://github.com/mgifford/open-scans/pull/577), merged).
 **Previous checkpoint:** `3c2923bb` on `main` — P1d CSS source recognition
 (#556, PR [#576](https://github.com/mgifford/open-scans/pull/576), merged).
@@ -18,9 +20,9 @@ coverage (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merg
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
-**Open PR:** [#578](https://github.com/mgifford/open-scans/pull/578) on
-`feat/user-preference-style-source-capture` — P1f bounded CSSOM-denied
-stylesheet fallback (#556), not merged.
+**Open PR:** [#579](https://github.com/mgifford/open-scans/pull/579) on
+`feat/user-preference-control-labels` — P1g preference-control label
+candidates (#556), not merged.
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
 **Previous checkpoint:** `0a868300` on `main` — user-preference evidence P0
@@ -90,14 +92,38 @@ schemas or tests. Process lessons from this workstream are in
   [SCANNER-SECURITY-BOUNDARIES.md](SCANNER-SECURITY-BOUNDARIES.md). CI passed
   (Lint and unit tests, bdd-acceptance, CodeQL analyses and AccessLint);
   PR merged. P3a also merged separately as `135112e5`.
-- **Next safe step:** review P1f PR #578. Consider connect-time DNS pinning and
+- **Next safe step:** review P1g PR #579. Consider connect-time DNS pinning and
   full proxy-level request filtering as a follow-up if the threat model requires
   subresource or rebinding protection.
 
+## 2026-12-28 user-preference P1g preference-control label candidates (#556, PR #579)
+
+- **Open PR:** [#579](https://github.com/mgifford/open-scans/pull/579) on
+  `feat/user-preference-control-labels`; not merged.
+- **What changed:** added `classifyUserPreferenceControlLabels()` for already-
+  extracted control descriptors and optional `controls` input to the shared
+  record/JSONL contract. The passive DOM pass now records bounded interactive
+  controls and label text from `aria-label`, `title`, `aria-labelledby`,
+  associated labels, visible text, button values, alt text and placeholders.
+  English-first lexical matches become `mechanism: html-control`,
+  `signalKind: preference-control`, `confidence: candidate` observations with
+  selector provenance. Collector version is `1.5.0`.
+- **Verified:** `npm run lint` passed. Recognition + passive/browser tests: 23
+  passed. Full `npm test` on local Node v22.23.5: 1,713 tests, 1,712 passed,
+  1 skipped, 0 failed, exit 0. Regenerated measurement: 3.244 ms median, zero
+  capture-time requests, 21,555-byte collection. Chromium test covers
+  `aria-labelledby` and associated `<label>` candidates.
+- **Not verified / open:** this is not an accessible-name computation and does
+  not prove a control is reachable, correctly named or changes a preference.
+  Matching is English-first; localized labels, HTML/script bodies, runtime
+  signals, other resources and platform settings remain later.
+- **Next safe step:** review PR #579. Do not turn a label match into a
+  behavioural or conformance claim; do not jump to #560 profiles.
+
 ## 2026-12-28 user-preference P1f stylesheet source fallback (#556, PR #578)
 
-- **Open PR:** [#578](https://github.com/mgifford/open-scans/pull/578) on
-  `feat/user-preference-style-source-capture`; not merged.
+- **Merged:** [#578](https://github.com/mgifford/open-scans/pull/578) as
+  `bdbaaf67` on 2026-12-28. The rest of this entry was written before the merge.
 - **What changed:** added a bounded response listener for stylesheet bodies
   already delivered by the existing navigation. It uses the P1d CSS source
   recognizer only when CSSOM access to that sheet was denied, adds candidate
@@ -111,9 +137,9 @@ schemas or tests. Process lessons from this workstream are in
 - **Not verified / open:** only CSSOM-denied stylesheet bodies are used; HTML,
   scripts, other resources, subresource headers, runtime signals, controls and
   platform settings remain later. CI passed (Lint and unit tests,
-  bdd-acceptance, CodeQL analyses and AccessLint); human review pending.
-- **Next safe step:** review PR #578. Do not infer absence from partial CSSOM
-  coverage or jump to #560 profiles.
+  bdd-acceptance, CodeQL analyses and AccessLint); the PR merged.
+- **Next safe step:** P1g is now PR #579. Do not infer absence from partial
+  CSSOM coverage or jump to #560 profiles.
 
 ## 2026-12-28 user-preference P1e navigation preference headers (#556, PR #577)
 

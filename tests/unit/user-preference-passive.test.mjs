@@ -658,6 +658,51 @@ test("the committed passive example and measurement satisfy the same collection 
   assert.equal(PASSIVE_MEASUREMENT.artifact.pages, 1);
   assert.equal(PASSIVE_MEASUREMENT.artifact.inspections, 8);
   assert.equal(PASSIVE_MEASUREMENT.artifact.observations, 15);
-  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 21186);
+  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 21555);
   assert.ok(PASSIVE_MEASUREMENT.captureMs.median > 0);
+});
+
+test("visible preference-control labels become candidate observations with selectors", async (t) => {
+  const launched = await launchChromium(t);
+  if (!launched) return;
+  const { browser } = launched;
+  const site = await startServer((request, response) => {
+    response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    response.end(`<!doctype html><html lang="en"><head><title>controls</title></head><body>
+      <label id="theme-label">Dark mode</label>
+      <button id="theme-toggle" role="switch" aria-labelledby="theme-label">Toggle</button>
+      <input id="motion-check" type="checkbox"><label for="motion-check">Reduce motion</label>
+      <button id="lookalike">Dark chocolate recipe</button>
+      <button id="plain">Continue</button>
+    </body></html>`);
+  });
+  let context;
+  try {
+    context = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: "light" });
+    const page = await context.newPage();
+    await page.goto(site.url, { waitUntil: "load" });
+    const artifact = await collectUserPreferenceEvidenceFromPage(page, {
+      pageUrl: site.url,
+      browser: "chromium",
+      browserVersion: browser.version(),
+      viewport: { width: 1280, height: 800 },
+      requestedPreferenceProfile: "color-scheme:light",
+      generatedAt: "2026-12-28T00:00:00.000Z"
+    });
+    assert.deepEqual(validateUserPreferenceEvidence(artifact), { ok: true, errors: [] });
+    const candidates = artifact.observations.filter((entry) => entry.mechanism === "html-control");
+    assert.ok(candidates.some((entry) => entry.preferenceId === "colorScheme"
+      && entry.signalKind === "preference-control"
+      && entry.confidence === "candidate"
+      && entry.source.selector.includes("#theme-toggle")));
+    assert.ok(candidates.some((entry) => entry.preferenceId === "reducedMotion"
+      && entry.value.includes("Reduce motion")
+      && entry.source.selector.includes("#motion-check")));
+    assert.equal(candidates.some((entry) => entry.value.includes("Dark chocolate")), false);
+    assert.equal(candidates.some((entry) => entry.value.includes("Continue")), false);
+  } finally {
+    if (context) await context.close();
+    await browser.close();
+    await site.close();
+  }
 });

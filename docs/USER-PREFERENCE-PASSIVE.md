@@ -1,13 +1,15 @@
-# P1a–P1f: opt-in passive user-preference evidence
+# P1a–P1g: opt-in passive user-preference evidence
 
 **Status:** implemented in the opt-in scanner path. P1a merged in
 [#569](https://github.com/mgifford/open-scans/pull/569), P1b merged in
 [#571](https://github.com/mgifford/open-scans/pull/571). P1c provided the shared
 pure recognizer, batch interface and page/origin provenance. P1d added bounded
 CSS source text recognition, P1e added selected navigation preference headers,
-and P1f adds bounded stylesheet source fallback for CSSOM-denied sheets. The full
+and P1f added bounded stylesheet source fallback for CSSOM-denied sheets. P1g
+adds preference-control label candidates in
+[PR #579](https://github.com/mgifford/open-scans/pull/579). The full
 [#556](https://github.com/mgifford/open-scans/issues/556) remains broader.
-The passive collector is version `1.4.0`.
+The passive collector is version `1.5.0`.
 
 **Contract:** [P0 registry and evidence model](USER-PREFERENCE-EVIDENCE.md) · [ADR-001](adr/ADR-001-user-preference-evidence-contract.md)
 **Shared consumer interface:** [P1c recognition and JSONL](USER-PREFERENCE-RECOGNITION.md)
@@ -38,6 +40,8 @@ collector reads:
 - bounded response bodies of stylesheets that the existing navigation delivered
   but whose CSSOM rules were denied; these use the P1d source recognizer only
   as a fallback.
+- visible and associated label text of interactive controls whose wording
+  suggests a preference control (for example “Dark mode” or “Reduce motion”).
 
 It records `outline: none`-style declarations as **weak signals for a later
 keyboard/focus test**, not as focus failures. `forced-color-adjust: none` is an
@@ -145,6 +149,23 @@ total and 5 seconds; timeouts, oversized bodies and unreadable responses are
 recorded as coverage limitations. Only `resourceType: stylesheet` responses
 are considered.
 
+### Preference-control label candidates
+
+The collector reads a bounded set of interactive controls (button, input,
+select, option, summary and common control roles) and records label text from
+`aria-label`, `title`, `aria-labelledby` targets, associated `<label>` text,
+visible text, button values, alt text and placeholders. The pure
+`classifyUserPreferenceControlLabels()` matcher applies English-first lexical
+patterns to those labels and records `mechanism: html-control`,
+`signalKind: preference-control` and `confidence: candidate` observations.
+
+This is **not** an accessible-name computation and does not prove that a
+control is reachable, named correctly or changes a preference. Generic and
+unrelated wording is not matched, and non-English/localised word patterns are a
+later language slice. The caps are 200 controls, eight label strings per
+control and 200 characters per label. Label text is treated as untrusted data
+and serialized only after the normal evidence string bounds.
+
 ### Deliberate boundaries
 
 This collector does **not** inspect frames, open or closed shadow roots, closed shadow
@@ -182,10 +203,10 @@ ran the real collector five times against the
 [local fixture](../scanner/data/user-preference-passive-fixture.html) in Chromium
 161.0.8219.4 on Node v22.23.5:
 
-- capture plus contract normalization: **3.513 ms median**
-  (2.509–19.708 ms across the five runs);
+- capture plus contract normalization: **3.244 ms median**
+  (3.122–26.11 ms across the five runs);
 - **zero network requests during capture**;
-- 21,186-byte collection, one page, eight inspections (7 observed, 1 not
+- 21,555-byte collection, one page, eight inspections (7 observed, 1 not
   observed) and 15 observations.
 
 This is a local fixture measurement, not a full scan or a public-site benchmark.

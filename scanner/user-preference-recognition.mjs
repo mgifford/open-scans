@@ -22,6 +22,9 @@ export const USER_PREFERENCE_RECOGNITION_LIMITS = Object.freeze({
   maxHeaderEntries: 200,
   maxHeaderNameLength: 128,
   maxHeaderValueLength: 2048,
+  maxControls: 200,
+  maxControlLabels: 8,
+  maxControlLabelLength: 200,
   maxStringLength: 8192,
   maxPropertyLength: 128
 });
@@ -300,6 +303,133 @@ export function classifyUserPreferenceHeaders(input = {}, { limits = {} } = {}) 
   return { ok: true, errors: [], matches };
 }
 
+const CONTROL_LABEL_PATTERNS = Object.freeze([
+  {
+    preferenceId: "colorScheme",
+    patterns: [
+      /^(?:dark|light)$/i,
+      /\b(?:dark|light)\s+(?:mode|theme|colour scheme|color scheme)\b/i,
+      /\b(?:switch to|use)\s+(?:dark|light)\b/i,
+      /\b(?:colour|color)\s+(?:scheme|schemes|mode)\b/i,
+      /\b(?:theme|appearance)\b/i
+    ]
+  },
+  {
+    preferenceId: "forcedColors",
+    patterns: [/\bforced[- ]colou?rs?\b/i]
+  },
+  {
+    preferenceId: "contrast",
+    patterns: [
+      /\bhigh[- ]contrast\b/i,
+      /\b(?:increase|more|less|reduce)\s+contrast\b/i
+    ]
+  },
+  {
+    preferenceId: "reducedMotion",
+    patterns: [
+      /\b(?:reduce|reduced|less|minimize|disable|pause)\s+(?:motion|animations?)\b/i,
+      /\bprefers-reduced-motion\b/i
+    ]
+  },
+  {
+    preferenceId: "reducedTransparency",
+    patterns: [/\b(?:reduce|reduced|less|disable)\s+transparency\b/i]
+  },
+  {
+    preferenceId: "reducedData",
+    patterns: [/\b(?:save data|data saver|low data|reduce data)\b/i]
+  },
+  {
+    preferenceId: "monochrome",
+    patterns: [/\bmonochrome\b/i, /\bgr[ae]yscale\b/i]
+  },
+  {
+    preferenceId: "focus",
+    patterns: [
+      /\bfocus\s+(?:outline|indicator|ring|highlight|appearance)\b/i,
+      /\b(?:always show|enhance)\s+focus\b/i
+    ]
+  }
+]);
+
+function normalizeControlLabel(label) {
+  return String(label ?? "").replace(/\s+/g, " ").trim();
+}
+
+/**
+ * Classify visible label text of already-extracted interactive controls as
+ * preference-control candidates. This is deliberately not an accessible-name
+ * algorithm: callers pass labels they found, and matching is English-first and
+ * lexical. It never asserts that a control exists in an accessibility tree or
+ * that activating it changes a preference.
+ *
+ * @param {unknown} controls
+ * @param {{limits?: Partial<typeof USER_PREFERENCE_RECOGNITION_LIMITS>}} [options]
+ */
+export function classifyUserPreferenceControlLabels(controls, { limits = {} } = {}) {
+  const caps = { ...USER_PREFERENCE_RECOGNITION_LIMITS, ...limits };
+  if (controls === undefined) return { ok: true, errors: [], matches: [] };
+  if (!Array.isArray(controls)) {
+    return { ok: false, errors: ["controls: must be an array"], matches: [] };
+  }
+  if (controls.length > caps.maxControls) {
+    return { ok: false, errors: [`controls: must contain at most ${caps.maxControls} entries`], matches: [] };
+  }
+  const errors = [];
+  const matches = [];
+  for (const [index, control] of controls.entries()) {
+    if (!isRecord(control)) {
+      errors.push(`controls[${index}]: must be an object`);
+      continue;
+    }
+    for (const key of Object.keys(control)) {
+      if (!["tag", "role", "labels", "selector"].includes(key)) {
+        errors.push(`controls[${index}]: unexpected property '${key}'`);
+      }
+    }
+    const labels = control.labels;
+    if (!Array.isArray(labels)) {
+      errors.push(`controls[${index}].labels: must be an array of strings`);
+      continue;
+    }
+    if (labels.length > caps.maxControlLabels) {
+      errors.push(`controls[${index}].labels: must contain at most ${caps.maxControlLabels} entries`);
+      continue;
+    }
+    const normalized = [];
+    for (const [labelIndex, label] of labels.entries()) {
+      if (typeof label !== "string" || label.length === 0) {
+        errors.push(`controls[${index}].labels[${labelIndex}]: must be a non-empty string`);
+        continue;
+      }
+      if (label.length > caps.maxControlLabelLength) {
+        errors.push(`controls[${index}].labels[${labelIndex}]: exceeds ${caps.maxControlLabelLength} characters`);
+        continue;
+      }
+      normalized.push(normalizeControlLabel(label));
+    }
+    const found = new Set();
+    for (const label of normalized) {
+      for (const { preferenceId, patterns } of CONTROL_LABEL_PATTERNS) {
+        if (found.has(preferenceId)) continue;
+        if (!patterns.some((pattern) => pattern.test(label))) continue;
+        found.add(preferenceId);
+        matches.push({
+          input: "control",
+          index,
+          preferenceId,
+          signalKind: "preference-control",
+          confidence: "candidate",
+          label
+        });
+      }
+    }
+  }
+  if (errors.length > 0) return { ok: false, errors, matches: [] };
+  return { ok: true, errors: [], matches };
+}
+
 /**
  * Single-signal convenience wrapper. Use passiveSignalsForDeclaration to keep
  * every signal a declaration can carry.
@@ -458,7 +588,7 @@ export function recognizeUserPreferenceRecord(record, { limits = {} } = {}) {
   }
   for (const key of Object.keys(record)) {
     if (key !== "media" && key !== "declarations" && key !== "cssSource" &&
-        key !== "requestHeaders" && key !== "responseHeaders") {
+        key !== "requestHeaders" && key !== "responseHeaders" && key !== "controls") {
       errors.push(`record: unexpected property '${key}'`);
     }
   }
@@ -538,5 +668,8 @@ export function recognizeUserPreferenceRecord(record, { limits = {} } = {}) {
   }, { limits: caps });
   if (!headerResult.ok) return { ok: false, errors: headerResult.errors, matches: [] };
   matches.push(...headerResult.matches);
+  const controlResult = classifyUserPreferenceControlLabels(record.controls, { limits: caps });
+  if (!controlResult.ok) return { ok: false, errors: controlResult.errors, matches: [] };
+  matches.push(...controlResult.matches);
   return { ok: true, errors: [], matches };
 }

@@ -277,6 +277,146 @@
         "ok": true,
         "matches": []
       }
+    },
+    {
+      "id": "control-label-candidates-and-lookalikes",
+      "purpose": "Explicit interactive-control labels become candidate preference-control signals; generic or unrelated text does not.",
+      "input": {
+        "controls": [
+          {
+            "tag": "button",
+            "role": "switch",
+            "labels": [
+              "Theme settings",
+              "Toggle dark mode"
+            ],
+            "selector": "button#theme"
+          },
+          {
+            "tag": "button",
+            "labels": [
+              "Reduce motion"
+            ]
+          },
+          {
+            "tag": "button",
+            "labels": [
+              "High contrast mode"
+            ]
+          },
+          {
+            "tag": "button",
+            "labels": [
+              "Forced colors"
+            ]
+          },
+          {
+            "tag": "button",
+            "labels": [
+              "Reduce transparency"
+            ]
+          },
+          {
+            "tag": "button",
+            "labels": [
+              "Save data"
+            ]
+          },
+          {
+            "tag": "button",
+            "labels": [
+              "Monochrome"
+            ]
+          },
+          {
+            "tag": "button",
+            "labels": [
+              "Focus outline"
+            ]
+          },
+          {
+            "tag": "button",
+            "labels": [
+              "Dark chocolate recipe"
+            ]
+          },
+          {
+            "tag": "button",
+            "labels": [
+              "Focus"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "matches": [
+          {
+            "input": "control",
+            "index": 0,
+            "preferenceId": "colorScheme",
+            "signalKind": "preference-control",
+            "confidence": "candidate",
+            "label": "Theme settings"
+          },
+          {
+            "input": "control",
+            "index": 1,
+            "preferenceId": "reducedMotion",
+            "signalKind": "preference-control",
+            "confidence": "candidate",
+            "label": "Reduce motion"
+          },
+          {
+            "input": "control",
+            "index": 2,
+            "preferenceId": "contrast",
+            "signalKind": "preference-control",
+            "confidence": "candidate",
+            "label": "High contrast mode"
+          },
+          {
+            "input": "control",
+            "index": 3,
+            "preferenceId": "forcedColors",
+            "signalKind": "preference-control",
+            "confidence": "candidate",
+            "label": "Forced colors"
+          },
+          {
+            "input": "control",
+            "index": 4,
+            "preferenceId": "reducedTransparency",
+            "signalKind": "preference-control",
+            "confidence": "candidate",
+            "label": "Reduce transparency"
+          },
+          {
+            "input": "control",
+            "index": 5,
+            "preferenceId": "reducedData",
+            "signalKind": "preference-control",
+            "confidence": "candidate",
+            "label": "Save data"
+          },
+          {
+            "input": "control",
+            "index": 6,
+            "preferenceId": "monochrome",
+            "signalKind": "preference-control",
+            "confidence": "candidate",
+            "label": "Monochrome"
+          },
+          {
+            "input": "control",
+            "index": 7,
+            "preferenceId": "focus",
+            "signalKind": "preference-control",
+            "confidence": "candidate",
+            "label": "Focus outline"
+          }
+        ]
+      }
     }
   ]
 }
