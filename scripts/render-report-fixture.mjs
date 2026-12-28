@@ -31,11 +31,15 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 function parseArgs(argv) {
   const args = {
     reportDir: 'reports/issues/issue-461/2026-12-07T17-54-56-766Z',
-    out: 'docs/report-redesign/before-issue-461.html'
+    out: 'docs/report-redesign/before-issue-461.html',
+    userPreferenceSummary: null
   };
   for (const raw of argv) {
     if (raw.startsWith('--report-dir=')) args.reportDir = raw.slice('--report-dir='.length);
     else if (raw.startsWith('--out=')) args.out = raw.slice('--out='.length);
+    else if (raw.startsWith('--user-preference-summary=')) {
+      args.userPreferenceSummary = raw.slice('--user-preference-summary='.length);
+    }
     else if (raw === '--help' || raw === '-h') args.help = true;
     else throw new Error(`Unknown option: ${raw}`);
   }
@@ -105,11 +109,17 @@ function loadFixture(reportDir) {
 function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help) {
-    console.log('Usage: node scripts/render-report-fixture.mjs --report-dir=DIR --out=FILE');
+    console.log('Usage: node scripts/render-report-fixture.mjs --report-dir=DIR --out=FILE [--user-preference-summary=FILE]');
     return;
   }
 
   const fixture = loadFixture(args.reportDir);
+  if (args.userPreferenceSummary) {
+    fixture.summary.userPreferenceEvidence = readJson(resolve(REPO_ROOT, args.userPreferenceSummary));
+    if (!fixture.summary.userPreferenceEvidence) {
+      throw new Error(`Missing user-preference summary: ${args.userPreferenceSummary}`);
+    }
+  }
   const started = performance.now();
   const html = generateInteractiveHtml(
     fixture.summary,
@@ -136,7 +146,8 @@ function main() {
     hasTrend: Boolean(fixture.trendData),
     hasCorrelation: Boolean(fixture.correlationReport),
     hasRemediation: Boolean(fixture.remediationResult),
-    hasCollectors: Boolean(fixture.collectors)
+    hasCollectors: Boolean(fixture.collectors),
+    hasUserPreferenceEvidence: Boolean(fixture.summary.userPreferenceEvidence)
   }, null, 2));
 }
 

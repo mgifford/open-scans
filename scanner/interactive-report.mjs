@@ -44,6 +44,7 @@ import { readFileSync } from "node:fs";
 import { renderThemePreferenceHtml } from "./preferences.mjs";
 import { summarizeEvidence } from "./evidence-model.mjs";
 import { renderHistoryHtml } from "./history-compare.mjs";
+import { renderUserPreferenceEvidenceHtml } from "./user-preference-report.mjs";
 import {
   REPORT_EVIDENCE_CSS,
   renderEvidenceSummaryHtml,
@@ -888,6 +889,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     : transcriptStatus?.status === "failed"
       ? `<p class="reliability-note" role="note"><strong>Screen reader transcript failed.</strong> The optional transcript was not generated; the report and findings are unchanged. This is not a clean result. ${escapeHtml(transcriptStatus.error ?? "")}</p>`
       : "";
+  const userPreferenceEvidenceHtml = renderUserPreferenceEvidenceHtml(summary?.userPreferenceEvidence ?? null);
 
   const mostCommonAxeHtml = (() => {
     const failures = [...consolidatedFailures]
@@ -2028,6 +2030,7 @@ ${reflowFlagged.map((r) => {
     .priority-section h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
     .priority-section > p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
     .table-wrapper { overflow-x: auto; }
+    .table-wrapper:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
     .priority-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 
     /* ── Table of contents ── */
@@ -2776,6 +2779,7 @@ ${engineAccordionHtml}
       ${earlExportHtml}
       ${technologyEvidenceHtml}
       ${screenReaderTranscriptHtml}
+      ${userPreferenceEvidenceHtml}
       ${equalAccessReviewHtml}
     <section aria-labelledby="section-summary">
       <h2 id="section-summary" class="section-heading" tabindex="-1">

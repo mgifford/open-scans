@@ -639,6 +639,6 @@ test("the committed passive example and measurement satisfy the same collection 
   assert.equal(PASSIVE_MEASUREMENT.artifact.pages, 1);
   assert.equal(PASSIVE_MEASUREMENT.artifact.inspections, 8);
   assert.equal(PASSIVE_MEASUREMENT.artifact.observations, 15);
-  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 20723);
+  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 20811);
   assert.ok(PASSIVE_MEASUREMENT.captureMs.median > 0);
 });

@@ -37,9 +37,12 @@ affected control still need review. `color-scheme` and matched media rules are
 `implementation` observations, not proof that a rule applies or works.
 
 The output is a standalone collection at `<output-dir>/user-preference-evidence.json`.
-It is **not** added to `report.json`, `report.html`, the Markdown report, CSV,
-checkpoints or EARL/technology output. Existing `mediaQuerySupport` booleans,
-`darkModeScanned`, summary counts and scan modes are unchanged.
+Its page documents are **not** embedded in `report.json`, `report.html`, the
+Markdown report, CSV, checkpoints or EARL/technology output. P3a adds only a
+bounded page-count summary and a supporting-evidence section when the optional
+flag is on; see [USER-PREFERENCE-REPORT.md](USER-PREFERENCE-REPORT.md). Existing
+`mediaQuerySupport` booleans, `darkModeScanned`, summary counts and scan modes
+are unchanged.
 
 ## Enable
 
@@ -139,10 +142,10 @@ ran the real collector five times against the
 [local fixture](../scanner/data/user-preference-passive-fixture.html) in Chromium
 161.0.8219.4 on Node v22.23.5:
 
-- capture plus contract normalization: **2.751 ms median**
-  (2.565–23.56 ms across the five runs);
+- capture plus contract normalization: **3.599 ms median**
+  (2.528–23.673 ms across the five runs);
 - **zero network requests during capture**;
-- 20,723-byte collection, one page, eight inspections (7 observed, 1 not
+- 20,811-byte collection, one page, eight inspections (7 observed, 1 not
   observed) and 15 observations.
 
 This is a local fixture measurement, not a full scan or a public-site benchmark.
@@ -173,7 +176,8 @@ browser cases with an explicit skip message.
 - A later slice can evaluate source-text fallback, JS/HTTP signals and richer
   source attribution. It must preserve this contract's coverage and review
   boundaries.
-- P3 can add a compact additive report reference/summary and accessible
-  rendering, deriving it from this shared structured evidence. Old reports with
-  no field stay unavailable, not zero.
+- P3a now adds the compact additive report reference/summary and accessible
+  rendering, derived from this shared structured evidence. Old reports with no
+  field stay unavailable, not zero; see
+  [USER-PREFERENCE-REPORT.md](USER-PREFERENCE-REPORT.md).
 - Independent review remains a gate before opt-in profile execution (#560).

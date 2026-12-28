@@ -135,6 +135,22 @@ Residual browser/subresource and DNS-rebinding limits are documented in
 job and artifact boundary, not a claim of a complete network sandbox, are the
 primary containment for a browser process handling an untrusted page.
 
+### December 2026: user-preference P3a optional report summary (#556, PR #574)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Page-count summary | Added a versioned additive `userPreferenceEvidence` report summary derived only from the optional passive collection; distinct pages, outcomes and signal kinds stay separate and unknown pages are not zero |
+| Accessible report | Added a static supporting-evidence heading and captioned table to HTML/Markdown, a failure note, a relative artifact link and a visible focus outline for scrollable table regions |
+| Compatibility | Left legacy media-query fields, counts, paths, navigation order and anchors unchanged; reports without the field keep no section |
+| Verification | Added summary/count/render integration tests, a report fixture option and summary example; Chromium validation and report size metrics are recorded in docs/REPORT-INFORMATION-ARCHITECTURE.md |
+
+No score, conformance percentage, new browser work or model call was added.
+This is reference/report integration only; broader source, language, platform
+and profile work remains later.
+
 ### December 2026: user-preference P1c shared recognizer and provenance (#556, PR #573)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human

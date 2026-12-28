@@ -1,0 +1,285 @@
+{
+  "requested": true,
+  "generated": true,
+  "schemaVersion": "user-preference-evidence-report/1",
+  "artifact": "user-preference-evidence.json",
+  "artifactBytes": 20816,
+  "artifactSchemaVersion": "user-preference-evidence-collection/1",
+  "registryVersion": "user-preferences/1",
+  "registryDigest": "dca43142b8201d710476d82f7812a25cf37becb8c34e35735ebb6ea64514e289",
+  "collector": {
+    "id": "open-scans-user-preference-passive/1",
+    "version": "1.2.0"
+  },
+  "coverage": {
+    "pagesRequested": 1,
+    "pagesWithEvidence": 1,
+    "pagesNotCollected": 0,
+    "pagesWithIncompleteInspection": 0,
+    "inspectionCount": 8,
+    "inspectionsByOutcome": {
+      "observed": 7,
+      "not-observed": 1,
+      "partial": 0,
+      "not-run": 0,
+      "unsupported": 0,
+      "error": 0,
+      "not-applicable": 0
+    },
+    "observationCount": 15,
+    "observationsBySignalKind": {
+      "implementation": 13,
+      "metadata": 0,
+      "environment": 0,
+      "feature-present": 0,
+      "weak-signal": 1,
+      "override-candidate": 1,
+      "blocker-candidate": 0,
+      "native-accommodation": 0,
+      "preference-control": 0,
+      "site-personalization": 0
+    }
+  },
+  "preferences": [
+    {
+      "id": "colorScheme",
+      "label": "Colour scheme",
+      "pagesInspected": 1,
+      "observations": 4,
+      "pagesByOutcome": {
+        "observed": 1,
+        "not-observed": 0,
+        "partial": 0,
+        "not-run": 0,
+        "unsupported": 0,
+        "error": 0,
+        "not-applicable": 0
+      },
+      "pagesWithSignalKind": {
+        "implementation": 1,
+        "metadata": 0,
+        "environment": 0,
+        "feature-present": 0,
+        "weak-signal": 0,
+        "override-candidate": 0,
+        "blocker-candidate": 0,
+        "native-accommodation": 0,
+        "preference-control": 0,
+        "site-personalization": 0
+      },
+      "pagesWithOtherSignal": 0,
+      "pagesWithIncompleteInspection": 0
+    },
+    {
+      "id": "forcedColors",
+      "label": "Forced colours",
+      "pagesInspected": 1,
+      "observations": 6,
+      "pagesByOutcome": {
+        "observed": 1,
+        "not-observed": 0,
+        "partial": 0,
+        "not-run": 0,
+        "unsupported": 0,
+        "error": 0,
+        "not-applicable": 0
+      },
+      "pagesWithSignalKind": {
+        "implementation": 1,
+        "metadata": 0,
+        "environment": 0,
+        "feature-present": 0,
+        "weak-signal": 0,
+        "override-candidate": 1,
+        "blocker-candidate": 0,
+        "native-accommodation": 0,
+        "preference-control": 0,
+        "site-personalization": 0
+      },
+      "pagesWithOtherSignal": 0,
+      "pagesWithIncompleteInspection": 0
+    },
+    {
+      "id": "contrast",
+      "label": "Contrast preference",
+      "pagesInspected": 1,
+      "observations": 1,
+      "pagesByOutcome": {
+        "observed": 1,
+        "not-observed": 0,
+        "partial": 0,
+        "not-run": 0,
+        "unsupported": 0,
+        "error": 0,
+        "not-applicable": 0
+      },
+      "pagesWithSignalKind": {
+        "implementation": 1,
+        "metadata": 0,
+        "environment": 0,
+        "feature-present": 0,
+        "weak-signal": 0,
+        "override-candidate": 0,
+        "blocker-candidate": 0,
+        "native-accommodation": 0,
+        "preference-control": 0,
+        "site-personalization": 0
+      },
+      "pagesWithOtherSignal": 0,
+      "pagesWithIncompleteInspection": 0
+    },
+    {
+      "id": "reducedMotion",
+      "label": "Reduced motion",
+      "pagesInspected": 1,
+      "observations": 0,
+      "pagesByOutcome": {
+        "observed": 0,
+        "not-observed": 1,
+        "partial": 0,
+        "not-run": 0,
+        "unsupported": 0,
+        "error": 0,
+        "not-applicable": 0
+      },
+      "pagesWithSignalKind": {
+        "implementation": 0,
+        "metadata": 0,
+        "environment": 0,
+        "feature-present": 0,
+        "weak-signal": 0,
+        "override-candidate": 0,
+        "blocker-candidate": 0,
+        "native-accommodation": 0,
+        "preference-control": 0,
+        "site-personalization": 0
+      },
+      "pagesWithOtherSignal": 0,
+      "pagesWithIncompleteInspection": 0
+    },
+    {
+      "id": "reducedTransparency",
+      "label": "Reduced transparency",
+      "pagesInspected": 1,
+      "observations": 1,
+      "pagesByOutcome": {
+        "observed": 1,
+        "not-observed": 0,
+        "partial": 0,
+        "not-run": 0,
+        "unsupported": 0,
+        "error": 0,
+        "not-applicable": 0
+      },
+      "pagesWithSignalKind": {
+        "implementation": 1,
+        "metadata": 0,
+        "environment": 0,
+        "feature-present": 0,
+        "weak-signal": 0,
+        "override-candidate": 0,
+        "blocker-candidate": 0,
+        "native-accommodation": 0,
+        "preference-control": 0,
+        "site-personalization": 0
+      },
+      "pagesWithOtherSignal": 0,
+      "pagesWithIncompleteInspection": 0
+    },
+    {
+      "id": "reducedData",
+      "label": "Reduced data",
+      "pagesInspected": 1,
+      "observations": 1,
+      "pagesByOutcome": {
+        "observed": 1,
+        "not-observed": 0,
+        "partial": 0,
+        "not-run": 0,
+        "unsupported": 0,
+        "error": 0,
+        "not-applicable": 0
+      },
+      "pagesWithSignalKind": {
+        "implementation": 1,
+        "metadata": 0,
+        "environment": 0,
+        "feature-present": 0,
+        "weak-signal": 0,
+        "override-candidate": 0,
+        "blocker-candidate": 0,
+        "native-accommodation": 0,
+        "preference-control": 0,
+        "site-personalization": 0
+      },
+      "pagesWithOtherSignal": 0,
+      "pagesWithIncompleteInspection": 0
+    },
+    {
+      "id": "monochrome",
+      "label": "Monochrome display",
+      "pagesInspected": 1,
+      "observations": 1,
+      "pagesByOutcome": {
+        "observed": 1,
+        "not-observed": 0,
+        "partial": 0,
+        "not-run": 0,
+        "unsupported": 0,
+        "error": 0,
+        "not-applicable": 0
+      },
+      "pagesWithSignalKind": {
+        "implementation": 1,
+        "metadata": 0,
+        "environment": 0,
+        "feature-present": 0,
+        "weak-signal": 0,
+        "override-candidate": 0,
+        "blocker-candidate": 0,
+        "native-accommodation": 0,
+        "preference-control": 0,
+        "site-personalization": 0
+      },
+      "pagesWithOtherSignal": 0,
+      "pagesWithIncompleteInspection": 0
+    },
+    {
+      "id": "focus",
+      "label": "Focus appearance",
+      "pagesInspected": 1,
+      "observations": 1,
+      "pagesByOutcome": {
+        "observed": 1,
+        "not-observed": 0,
+        "partial": 0,
+        "not-run": 0,
+        "unsupported": 0,
+        "error": 0,
+        "not-applicable": 0
+      },
+      "pagesWithSignalKind": {
+        "implementation": 0,
+        "metadata": 0,
+        "environment": 0,
+        "feature-present": 0,
+        "weak-signal": 1,
+        "override-candidate": 0,
+        "blocker-candidate": 0,
+        "native-accommodation": 0,
+        "preference-control": 0,
+        "site-personalization": 0
+      },
+      "pagesWithOtherSignal": 0,
+      "pagesWithIncompleteInspection": 0
+    }
+  ],
+  "limitations": [
+    "Counts cover distinct result pages in the optional passive inspection scope. A page can appear in more than one signal-kind column; counts are not declaration occurrences.",
+    "No signal observed means no matching signal was found in the declared inspected scope. It is not a failure, a support result, or proof of absence outside that scope.",
+    "Pages in notCollected remain unknown for every preference. The full artifact carries source, coverage reasons and limits.",
+    "This collection is research evidence about inspected source material. It is not a pass/fail assessment of any page, preference or EN 301 549 clause.",
+    "Pages listed in notCollected were reused from a checkpoint, skipped or failed before passive evidence was captured. They are unknown, not negative results.",
+    "The collection is generated only when the optional scan flag or environment variable is set. Its page documents are not embedded in report.json or the published HTML; report.json may carry a bounded page-count summary when generated."
+  ]
+}

@@ -65,6 +65,10 @@ import {
   writeUserPreferenceEvidenceCollection
 } from "./user-preference-passive.mjs";
 import {
+  buildUserPreferenceEvidenceReportSummary,
+  renderUserPreferenceEvidenceMarkdown
+} from "./user-preference-report.mjs";
+import {
   appendResult,
   checkpointPath,
   loadReusableResults,
@@ -5288,10 +5292,10 @@ async function main() {
     }
   }
 
-  // Optional P1a passive user-preference evidence. Its page objects travel on
-  // a hidden result symbol so they never enter report.json, the report
-  // profile, checkpoints or the public HTML. The file is written only here,
-  // after all scans and only when the explicit flag/environment opt-in is set.
+  // Optional passive user-preference evidence. Its page objects travel on a
+  // hidden result symbol and only a bounded page-count summary enters
+  // report.json/HTML/Markdown. The sidecar is written only here, after all
+  // scans and only with the explicit flag/environment opt-in.
   if (userPreferenceEvidenceRequested) {
     try {
       const partitioned = partitionUserPreferenceEvidenceResults(results);
@@ -5309,13 +5313,27 @@ async function main() {
         }
       });
       const written = writeUserPreferenceEvidenceCollection(outputDir, collection);
+      const reportSummary = buildUserPreferenceEvidenceReportSummary(collection, {
+        artifactBytes: written.bytes
+      });
+      summary.userPreferenceEvidence = reportSummary;
+      markdownContent += renderUserPreferenceEvidenceMarkdown(reportSummary);
       console.error(
         `[user-preferences] wrote passive evidence for ${collection.summary.pagesWithEvidence}/${collection.summary.pagesRequested} page(s), ` +
         `${collection.summary.observations} observation(s); ${collection.summary.pagesNotCollected} not collected → ${written.path}`
       );
     } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      summary.userPreferenceEvidence = {
+        requested: true,
+        generated: false,
+        status: "failed",
+        artifact: null,
+        error: message.split("\n")[0].slice(0, 300)
+      };
+      markdownContent += renderUserPreferenceEvidenceMarkdown(summary.userPreferenceEvidence);
       console.error(
-        `[user-preferences] optional passive evidence failed: ${error instanceof Error ? error.message : String(error)}`
+        `[user-preferences] optional passive evidence failed: ${message}`
       );
     }
   }

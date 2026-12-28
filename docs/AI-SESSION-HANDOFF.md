@@ -1,7 +1,9 @@
 # AI session handoff and learnings
 
-**Last updated:** 2026-12-27
-**Current checkpoint:** `6eedb6a0` on `main` — P1c shared preference recognizer
+**Last updated:** 2026-12-28
+**Current checkpoint:** `88ac141c` on `main` — scanner workflow and
+target-boundary hardening ([#575](https://github.com/mgifford/open-scans/pull/575), merged).
+**Previous checkpoint:** `6eedb6a0` on `main` — P1c shared preference recognizer
 (#556, PR [#573](https://github.com/mgifford/open-scans/pull/573), merged).
 **Previous checkpoint:** `62284d20` on `main` — P1b passive user-preference
 coverage (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merged).
@@ -13,9 +15,6 @@ remain open; the export stays opt-in.
 **Open PR:** [#574](https://github.com/mgifford/open-scans/pull/574) on
 `feat/user-preference-report-p3a` — P3a optional report summary and supporting
 evidence section (#556), not merged.
-**Open PR:** [#575](https://github.com/mgifford/open-scans/pull/575) on
-`fix/scan-security-boundaries` — scanner workflow and target-boundary
-hardening, not merged.
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
 **Previous checkpoint:** `0a868300` on `main` — user-preference evidence P0
@@ -65,10 +64,10 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
-## 2026-12-27 scanner workflow and target-boundary hardening
+## 2026-12-27 scanner workflow and target-boundary hardening (PR #575)
 
-- **Open PR:** [#575](https://github.com/mgifford/open-scans/pull/575) on
-  `fix/scan-security-boundaries`; not merged.
+- **Merged:** [#575](https://github.com/mgifford/open-scans/pull/575) as
+  `88ac141c` on 2026-12-28.
 - **What changed:** split `scan-request.yml` and `performance-scan.yml` into
   read-only `scan` jobs and separate `publish` jobs with job-scoped permissions,
   short-lived artifacts, non-persisted scan checkouts and explicit job outputs.
@@ -84,10 +83,45 @@ schemas or tests. Process lessons from this workstream are in
   external engine processes are not a complete network sandbox; see
   [SCANNER-SECURITY-BOUNDARIES.md](SCANNER-SECURITY-BOUNDARIES.md). CI passed
   (Lint and unit tests, bdd-acceptance, CodeQL analyses and AccessLint);
-  human review is pending. The P3a PR #574 is still open separately.
-- **Next safe step:** review this security PR before resuming feature work.
-  Consider connect-time DNS pinning and full proxy-level request filtering as a
-  follow-up if the threat model requires subresource or rebinding protection.
+  PR merged. The P3a PR #574 remains open separately.
+- **Next safe step:** review PR #574 (P3a) now that main includes this security
+  work. Consider connect-time DNS pinning and full proxy-level request filtering
+  as a follow-up if the threat model requires subresource or rebinding protection.
+
+## 2026-12-27 user-preference P3a optional report summary (#556, PR #574)
+
+- **Open PR:** [#574](https://github.com/mgifford/open-scans/pull/574), branch
+  `feat/user-preference-report-p3a`, implementation commit `ed66f694`; this
+  handoff note follows it on the same branch. Not merged.
+- **What changed:** added `userPreferenceEvidence` to `report.json` only when
+  the optional collection exists; derived a bounded report schema with distinct
+  page counts, outcomes and separated signal kinds; rendered a static
+  `#user-preference-evidence` supporting-evidence table in HTML plus a matching
+  Markdown section. Added a failure note/path, schema/example, report fixture
+  option, six tests and a visible focus outline for focusable table wrappers.
+  Legacy fields, counts, anchors, reading order and the compact profile remain
+  intact; no report with an absent field gains a section.
+- **Verified:** `npm run lint` passed. Focused preference/report tests: 187
+  passed. Full `npm test` after merging `main` (`88ac141c`, security hardening)
+  on local Node v22.23.5: 1,706 tests, 1,705 passed,
+  1 skipped, 0 failed, exit 0. The report-summary example validates against JSON
+  Schema 2020-12. Chromium validator passed on the issue #461 fixture with the
+  synthetic summary: light/dark axe clean (2 color-contrast incomplete), 320px
+  reflow 320/320, no-JS 25 cards and links, filters/downloads, print and
+  forced-colours. Measured HTML 2,098,358 → 2,102,799 bytes (+0.21%), gzip
+  194,912 → 195,638, DOM 14,230 → 14,326, inline JS unchanged 115,699 bytes;
+  generation median 58.6 → 57.5 ms (not a controlled benchmark).
+- **Not verified / open:** this is report reference/counting only; broader
+  aggregate/history workflows, raw-source scanning, headers/control labels,
+  runtime signals, language, profiles and platform verification remain later.
+  The full issue #461 fixture was not rewritten because its baseline predates
+  unrelated generator drift on main; measurements came from freshly generated
+  copies. The larger #556 remains open. CI passed for the implementation commit:
+  CodeQL analyses, AccessLint, Lint and unit tests, bdd-acceptance and the
+  virtual screen-reader simulation. Human review is pending.
+- **Next safe step:** review PR #574. Then consider whether the next increment
+  is a separately scoped source-fallback slice or richer aggregation; do not
+  jump to #560 profiles.
 
 ## 2026-12-27 user-preference P1c shared recognizer and provenance (#556, PR #573)
 
