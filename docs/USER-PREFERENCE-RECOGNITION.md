@@ -1,10 +1,11 @@
-# P1c–P1g: dependency-free preference recognition and bounded JSONL
+# P1c–P1i: dependency-free preference recognition and bounded JSONL
 
 **Status:** P1c merged in [#573](https://github.com/mgifford/open-scans/pull/573); the P1d CSS-source extension merged in
 [#576](https://github.com/mgifford/open-scans/pull/576). The P1e header extension merged in
 [#577](https://github.com/mgifford/open-scans/pull/577), and P1f merged in
 [#578](https://github.com/mgifford/open-scans/pull/578). P1g preference-control
-labels are in [PR #579](https://github.com/mgifford/open-scans/pull/579). This is the shared-consumer slice requested by
+labels merged in [#579](https://github.com/mgifford/open-scans/pull/579), and P1h
+merged in [#580](https://github.com/mgifford/open-scans/pull/580). This is the shared-consumer slice requested by
 the downstream note on [#556](https://github.com/mgifford/open-scans/issues/556#issuecomment-8109425623).
 It did not add a report field and does not make Playwright a requirement for
 consumers. P3a now adds an optional report summary and supporting section from
@@ -12,7 +13,8 @@ the evidence it collects; see [USER-PREFERENCE-REPORT.md](USER-PREFERENCE-REPORT
 The P1d extension adds bounded CSS source-text recognition without changing
 existing media/declaration semantics. P1e adds selected request/response
 preference-header classification, P1f uses CSS source only for CSSOM-denied
-stylesheets, and P1g classifies preference-control label candidates.
+stylesheets, P1g classifies preference-control label candidates, and P1i
+recognizes literal matchMedia/saveData script tokens.
 
 ## Pure module
 
@@ -31,7 +33,8 @@ Exports:
   existing wrapper callers.
 - `recognizeUserPreferenceRecord(record)` — validates and recognizes a bounded
   object with `media`, `declarations`, optional `cssSource`, optional
-  `requestHeaders` / `responseHeaders` maps, and optional `controls`.
+  `requestHeaders` / `responseHeaders` maps, optional `controls`, and optional
+  `scriptSource`.
 - `recognizeUserPreferenceCssSource(cssSource)` — recognises bounded CSS source
   text and returns matches with character offsets.
 - `classifyUserPreferenceHeaders(input)` — classifies the selected preference
@@ -39,6 +42,9 @@ Exports:
 - `classifyUserPreferenceControlLabels(controls)` — matches English-first
   labels on already-extracted interactive controls as preference-control
   candidates.
+- `recognizeUserPreferenceScriptSource(scriptText)` — recognises literal
+  `matchMedia()` queries and `navigator.connection.saveData` references in
+  already-delivered JavaScript source.
 - The boundary-aware source patterns and recognition version constants.
 
 The original input remains **already-extracted CSSOM-style data**:
@@ -95,12 +101,29 @@ fields are retained by callers for provenance. Matching is English-first and
 lexical. It is not an accessible-name computation and does not prove that a
 control is reachable or changes a preference.
 
+The P1i script-source input is JavaScript text, for example:
+
+```js
+recognizeUserPreferenceScriptSource(
+  'window.matchMedia("(prefers-reduced-motion: reduce)").matches'
+)
+```
+
+Comments, quoted examples and dynamic `matchMedia(variable)` calls do not
+become source evidence. Literal single/double/static-template query arguments
+and `navigator.connection.saveData` references produce `implementation`
+candidates with source offsets and the token name. This is lexical scanning
+only: it is not a JS parser, does not understand regex literals, does not
+instrument or execute scripts and does not prove a listener or effect exists.
+
 Golden expectations are in
 [`scanner/data/user-preference-recognition-vectors.json`](../scanner/data/user-preference-recognition-vectors.json).
 They include boundary/lookalike feature names, override-only input, combined
 queries, colour declarations, string/url lookalikes, focus weak signals and a
 CSS source vector with comments, quoted examples, offsets and declaration
 matching.
+The script-source vector also covers ignored comment/string examples, a
+dynamic query, a literal matchMedia query and `navigator.connection.saveData`.
 Override-only `forced-color-adjust: none` produces an `override-candidate`, not
 an `implementation` signal.
 
@@ -115,7 +138,8 @@ printf '%s\n' \\
 Each non-empty input line is one JSON object with a required `id` (non-empty
 string or integer), optional `media` string array and optional `declarations`
 `{ property, value }` array, optional `cssSource` string, and optional
-`requestHeaders` / `responseHeaders` and `controls` arrays/objects. Output is one object per non-empty line on stdout;
+`requestHeaders` / `responseHeaders`, `controls` arrays/objects and optional
+`scriptSource` string. Output is one object per non-empty line on stdout;
 nothing is written to stdout for diagnostics.
 
 ```json
@@ -139,6 +163,7 @@ Limits in this version:
 - `id` up to 256 characters;
 - 500 media strings and 500 declarations per record;
 - 60,000 characters per `cssSource` string;
+- 60,000 characters per `scriptSource` string;
 - 200 request or response header entries and 2,048 characters per header value
   per record;
 - 200 control descriptors, eight label strings per control and 200 characters
@@ -195,8 +220,7 @@ origin attribution and unchanged P0 schema validation for old documents.
 
 ## Not in this slice
 
-Static raw-HTML scanning, DOM control-label matching, HTTP-header recognition,
-JS/runtime instrumentation, frames, shadow roots, platform verification,
-broader report aggregation and browser-profile execution remain later slices.
-This recognizer does not capture page source by itself, does not fetch styles,
-and adds no browser work or network request.
+Static raw-HTML scanning, JS runtime instrumentation, frames, shadow roots,
+platform verification, broader report aggregation and browser-profile execution
+remain later slices. This recognizer does not itself capture page source, does
+not fetch styles or scripts, and adds no browser work or network request.

@@ -19,6 +19,7 @@ export const USER_PREFERENCE_RECOGNITION_LIMITS = Object.freeze({
   maxMediaItems: 500,
   maxDeclarations: 500,
   maxCssSourceLength: 60000,
+  maxScriptSourceLength: 60000,
   maxHeaderEntries: 200,
   maxHeaderNameLength: 128,
   maxHeaderValueLength: 2048,
@@ -564,6 +565,153 @@ export function recognizeUserPreferenceCssSource(cssText, { limits = {} } = {}) 
   return { ok: true, errors: [], matches, mediaQueries, declarations };
 }
 
+function maskJavaScriptCommentsAndStrings(source) {
+  const text = String(source ?? "");
+  const chars = new Array(text.length);
+  let i = 0;
+  const fill = (start, end) => {
+    for (let j = start; j < end; j += 1) {
+      chars[j] = text[j] === "\n" ? "\n" : text[j] === "\r" ? "\r" : " ";
+    }
+  };
+  while (i < text.length) {
+    if (text[i] === "/" && text[i + 1] === "/") {
+      const lineEnd = text.indexOf("\n", i + 2);
+      const end = lineEnd === -1 ? text.length : lineEnd;
+      fill(i, end);
+      i = end;
+      continue;
+    }
+    if (text[i] === "/" && text[i + 1] === "*") {
+      const end = text.indexOf("*/", i + 2);
+      if (end === -1) return { ok: false, error: "unterminated JavaScript comment" };
+      fill(i, end + 2);
+      i = end + 2;
+      continue;
+    }
+    if (text[i] === "'" || text[i] === "\"" || text[i] === "`") {
+      const quote = text[i];
+      let j = i + 1;
+      let closed = false;
+      while (j < text.length) {
+        if (text[j] === "\\") {
+          j += 2;
+          continue;
+        }
+        if (text[j] === quote) {
+          closed = true;
+          j += 1;
+          break;
+        }
+        j += 1;
+      }
+      if (!closed) return { ok: false, error: "unterminated JavaScript string" };
+      fill(i, j);
+      i = j;
+      continue;
+    }
+    chars[i] = text[i];
+    i += 1;
+  }
+  return { ok: true, masked: chars.join("") };
+}
+
+function skipJavaScriptTrivia(source, start) {
+  let index = start;
+  while (index < source.length) {
+    if (/\s/.test(source[index])) {
+      index += 1;
+      continue;
+    }
+    if (source[index] === "/" && source[index + 1] === "/") {
+      const newline = source.indexOf("\n", index + 2);
+      index = newline === -1 ? source.length : newline + 1;
+      continue;
+    }
+    if (source[index] === "/" && source[index + 1] === "*") {
+      const end = source.indexOf("*/", index + 2);
+      index = end === -1 ? source.length : end + 2;
+      continue;
+    }
+    break;
+  }
+  return index;
+}
+
+function readStaticJavaScriptString(source, start) {
+  let index = skipJavaScriptTrivia(source, start);
+  const quote = source[index];
+  if (quote !== "'" && quote !== "\"" && quote !== "`") return null;
+  let value = "";
+  index += 1;
+  while (index < source.length) {
+    const char = source[index];
+    if (char === "\\") {
+      if (index + 1 >= source.length) return null;
+      if (source[index + 1] !== "\n" && source[index + 1] !== "\r") value += source[index + 1];
+      index += 2;
+      continue;
+    }
+    if (char === quote) return { value, end: index + 1 };
+    if (quote !== "`" && (char === "\n" || char === "\r")) return null;
+    if (quote === "`" && char === "$" && source[index + 1] === "{") return null;
+    value += char;
+    index += 1;
+  }
+  return null;
+}
+
+/**
+ * Scan already-delivered JavaScript source for literal matchMedia() queries
+ * and navigator.connection.saveData references. Comments and quoted code
+ * examples are ignored. This is deliberately lexical, not a JS parser or
+ * runtime proof; results are candidates only.
+ *
+ * @param {unknown} scriptText
+ * @param {{limits?: Partial<typeof USER_PREFERENCE_RECOGNITION_LIMITS>}} [options]
+ */
+export function recognizeUserPreferenceScriptSource(scriptText, { limits = {} } = {}) {
+  const caps = { ...USER_PREFERENCE_RECOGNITION_LIMITS, ...limits };
+  if (typeof scriptText !== "string") {
+    return { ok: false, errors: ["scriptSource: must be a string"], matches: [] };
+  }
+  if (scriptText.length > caps.maxScriptSourceLength) {
+    return { ok: false, errors: [`scriptSource: exceeds ${caps.maxScriptSourceLength} characters`], matches: [] };
+  }
+  const maskedResult = maskJavaScriptCommentsAndStrings(scriptText);
+  if (!maskedResult.ok) return { ok: false, errors: [`scriptSource: ${maskedResult.error}`], matches: [] };
+  const { masked } = maskedResult;
+  const matches = [];
+  const callPattern = /\bmatchMedia\s*\(/g;
+  for (const match of masked.matchAll(callPattern)) {
+    const literal = readStaticJavaScriptString(scriptText, match.index + match[0].length);
+    if (!literal) continue;
+    for (const preferenceId of passivePreferencesInQuery(literal.value)) {
+      matches.push({
+        input: "scriptSource",
+        preferenceId,
+        signalKind: "implementation",
+        confidence: "candidate",
+        token: "matchMedia",
+        query: literal.value,
+        sourceOffset: match.index
+      });
+    }
+  }
+  const saveDataPattern = /\bnavigator\s*\.\s*connection\s*\.\s*saveData\b/g;
+  for (const match of masked.matchAll(saveDataPattern)) {
+    matches.push({
+      input: "scriptSource",
+      preferenceId: "reducedData",
+      signalKind: "implementation",
+      confidence: "candidate",
+      token: "navigator.connection.saveData",
+      sourceOffset: match.index
+    });
+  }
+  return { ok: true, errors: [], matches };
+}
+
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
@@ -587,7 +735,7 @@ export function recognizeUserPreferenceRecord(record, { limits = {} } = {}) {
     return { ok: false, errors: ["record: must be an object"], matches: [] };
   }
   for (const key of Object.keys(record)) {
-    if (key !== "media" && key !== "declarations" && key !== "cssSource" &&
+    if (key !== "media" && key !== "declarations" && key !== "cssSource" && key !== "scriptSource" &&
         key !== "requestHeaders" && key !== "responseHeaders" && key !== "controls") {
       errors.push(`record: unexpected property '${key}'`);
     }
@@ -596,10 +744,16 @@ export function recognizeUserPreferenceRecord(record, { limits = {} } = {}) {
   const media = record.media ?? [];
   const declarations = record.declarations ?? [];
   const hasCssSource = record.cssSource !== undefined;
+  const hasScriptSource = record.scriptSource !== undefined;
   if (hasCssSource && typeof record.cssSource !== "string") {
     errors.push("record.cssSource: must be a string");
   } else if (hasCssSource && record.cssSource.length > caps.maxCssSourceLength) {
     errors.push(`record.cssSource: exceeds ${caps.maxCssSourceLength} characters`);
+  }
+  if (hasScriptSource && typeof record.scriptSource !== "string") {
+    errors.push("record.scriptSource: must be a string");
+  } else if (hasScriptSource && record.scriptSource.length > caps.maxScriptSourceLength) {
+    errors.push(`record.scriptSource: exceeds ${caps.maxScriptSourceLength} characters`);
   }
   if (!Array.isArray(media)) errors.push("record.media: must be an array");
   else if (media.length > caps.maxMediaItems) {
@@ -659,6 +813,11 @@ export function recognizeUserPreferenceRecord(record, { limits = {} } = {}) {
   }
   if (hasCssSource) {
     const sourceResult = recognizeUserPreferenceCssSource(record.cssSource, { limits: caps });
+    if (!sourceResult.ok) return { ok: false, errors: sourceResult.errors, matches: [] };
+    matches.push(...sourceResult.matches);
+  }
+  if (hasScriptSource) {
+    const sourceResult = recognizeUserPreferenceScriptSource(record.scriptSource, { limits: caps });
     if (!sourceResult.ok) return { ok: false, errors: sourceResult.errors, matches: [] };
     matches.push(...sourceResult.matches);
   }
