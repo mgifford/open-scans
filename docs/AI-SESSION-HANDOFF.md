@@ -109,7 +109,8 @@ schemas or tests. Process lessons from this workstream are in
   zero capture-time requests and a 21,017-byte collection.
 - **Not verified / open:** only the main navigation's selected headers are
   inspected; subresource headers, other hints, response-body capture, JS/runtime,
-  controls and platform settings remain later. CI and human review pending.
+  controls and platform settings remain later. CI passed (Lint and unit tests,
+  CodeQL analyses and AccessLint); human review pending.
 - **Next safe step:** review PR #577. A separately bounded response-body capture
   slice could connect P1d CSS recognition to CSSOM-denied materials; do not
   infer absence or jump to #560 profiles.
