@@ -1,0 +1,62 @@
+{
+  "generatedAt": "2026-12-28T20:10:39.261Z",
+  "issueNumber": 38,
+  "scanTitle": "LocalGov Drupal",
+  "scannersInUse": [
+    "axe",
+    "alfa"
+  ],
+  "scannerStats": {
+    "axe": {
+      "label": "axe",
+      "failed": 218,
+      "uniqueFailed": 216,
+      "duplicates": 2
+    },
+    "alfa": {
+      "label": "ALFA",
+      "failed": 1627,
+      "uniqueFailed": 1627,
+      "duplicates": 0
+    },
+    "equalAccess": {
+      "label": "Equal Access",
+      "failed": 0,
+      "uniqueFailed": 0,
+      "duplicates": 0
+    },
+    "accesslint": {
+      "label": "AccessLint",
+      "failed": 0,
+      "uniqueFailed": 0,
+      "duplicates": 0
+    },
+    "sa11y": {
+      "label": "sa11y",
+      "failed": 0,
+      "uniqueFailed": 0,
+      "duplicates": 0
+    },
+    "qualweb": {
+      "label": "QualWeb",
+      "failed": 0,
+      "uniqueFailed": 0,
+      "duplicates": 0
+    }
+  },
+  "matrix": {
+    "axe": {
+      "axe": 218,
+      "alfa": 0
+    },
+    "alfa": {
+      "axe": 0,
+      "alfa": 1627
+    }
+  },
+  "duplicateFindingTotals": 2,
+  "overlapEntryCount": 0,
+  "overlapEntries": [],
+  "actConsensusEntryCount": 0,
+  "actConsensusEntries": []
+}

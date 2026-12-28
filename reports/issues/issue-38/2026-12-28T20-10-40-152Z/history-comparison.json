@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "history-comparison/1",
+  "generatedAt": "2026-12-28T20:10:39.257Z",
+  "previous": {
+    "generatedAt": "2026-12-28T12:37:41.349Z",
+    "issueNumber": 38,
+    "scanTitle": "LocalGov Drupal",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 3410,
+      "repeatedObservations": 3,
+      "correlatedObservations": 73,
+      "singleEngineObservations": 67,
+      "insufficientEvidenceObservations": 3267,
+      "notComparableObservations": 0,
+      "correlatedIssues": 35,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 35,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 67,
+      "relatedFindings": 0,
+      "targetDisagreements": 12
+    }
+  },
+  "current": {
+    "generatedAt": "2026-12-28T20:10:39.225Z",
+    "issueNumber": 38,
+    "scanTitle": "LocalGov Drupal",
+    "algorithm": {
+      "correlationVersion": "correlation/1",
+      "semanticsVersion": "rule-semantics/1",
+      "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+    },
+    "scan": null,
+    "counts": {
+      "rawObservations": 1845,
+      "repeatedObservations": 2,
+      "correlatedObservations": 26,
+      "singleEngineObservations": 20,
+      "insufficientEvidenceObservations": 1797,
+      "notComparableObservations": 0,
+      "correlatedIssues": 12,
+      "verifiedEquivalentFindings": 0,
+      "versionMismatchedFindings": 12,
+      "inferredEquivalentFindings": 0,
+      "singleEngineFindings": 20,
+      "relatedFindings": 0,
+      "targetDisagreements": 4
+    }
+  },
+  "comparable": true,
+  "comparability": {
+    "status": "comparable-with-unknown-conditions",
+    "comparable": true,
+    "confounders": [],
+    "reasons": [
+      "one execution has no recorded scan context",
+      "engine versions are not recorded in both executions"
+    ]
+  },
+  "comparisonId": "fcb1cfd24508cbe1cd3f11732f8625509db6b3b73f0b25f26178be74dff5888f",
+  "metadataDifferences": [],
+  "counts": {
+    "previousIssues": 35,
+    "currentIssues": 12,
+    "persisting": 11,
+    "changed": 1,
+    "new": 0,
+    "notObserved": 23
+  },
+  "reconciliation": {
+    "currentAccountedFor": 12,
+    "currentIssues": 12,
+    "previousAccountedFor": 35,
+    "previousIssues": 35,
+    "complete": true
+  },
+  "changes": {
+    "persisting": [
+      {
+        "correlatedIssueId": "71303879cbfb7865d8660988b025e5ad3b1d0d10c9cbfc7c1ddb6babb048da1a",
+        "url": "https://www.dumfriesandgalloway.gov.uk/",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:420576eb169d8a134678b2b7e49c25831b73ca9d1246499b742b402ca771f2b2:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "95d1930925750280e2bdfc9cec8a4d1bdf4562f4e1e31b9450349a94d7a78009",
+        "url": "https://www.eastcambs.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:82d3edd2b884067e419a2caab78b38d42a8785821b77aa10064a0044d23d3f0a:/html[1]"
+      },
+      {
+        "correlatedIssueId": "6f421aa8106fbeb5e1db34bdb422815020a844cc8c94f70065d0c76e35fced1c",
+        "url": "https://www.erewash.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:b3bb11f0cc83888b7e865617eaa7e5322c0fa8ca7cc641c0c7c458660d0ef662:/html[1]"
+      },
+      {
+        "correlatedIssueId": "8455571ee02dad477db3895f4895b8f8616f62033c1fc2461180b1148ecd0c59",
+        "url": "https://www.galway.ie/en",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:6efd0d906c46a28c6cf9726c2d66dc635fe32c4bdb1c697502a556c17d1737ee:/html[1]/body[1]/div[1]/header[1]/div[1]/div[2]/button[1]"
+      },
+      {
+        "correlatedIssueId": "07beea756e1695d240f12a1f08b615e7dfb7ac59b82856466b0b9ff5732a43a5",
+        "url": "https://www.hart.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:6ff49b602cc49f2a758d53186e05debe9d8267f278532b77d4d986bbf88585fa:/html[1]"
+      },
+      {
+        "correlatedIssueId": "b7f602bef9805b20516118d779c719f7bbf97cba1a1516a1b1db94ad950476a3",
+        "url": "https://www.londoncouncils.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:4d16412aa3c2c19af82320b9ac767a878012d0804dbd7d0e45b0bb274877dcde:/html[1]"
+      },
+      {
+        "correlatedIssueId": "da039bb2e6a813f0ea3084c676ead60c5558244f85f9cf3cbf82d95f6e933949",
+        "url": "https://www.newport.gov.uk/",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:967e7a0015041abbfe8b9aadf06612e4ae65b5620fcfebb82b543120ecf9c07e:/html[1]/head[1]/meta[6]"
+      },
+      {
+        "correlatedIssueId": "b4da0ddc83338cd7cb68cf72abf23924322566aa5244ac2ef46e29f66e94ed2a",
+        "url": "https://www.northtyneside.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:86b4394f241124e79bcdfa95725d3c963510ff1a758bc8ef635b901d1b89ae6e:/html[1]"
+      },
+      {
+        "correlatedIssueId": "56290a76a23db1f868805a652dd4008255b3996126d9a89891e69d8fc3bd695f",
+        "url": "https://www.royalgreenwich.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:bd44ce8fd7be503ecdced20ede4f70a91c858df0aa48ef23d1b4da2aa640f6a8:/html[1]"
+      },
+      {
+        "correlatedIssueId": "fc318a5b9706ac0df717b1cd1bdb622454543cf37d4b990f64f34ea76242f74c",
+        "url": "https://www.staffordshire.gov.uk/",
+        "family": "act:ff89c9",
+        "targetId": "dom:v1:5dd777a9e1d939d31184e3a50bbeee141d752c17b4220327179fc03e4521ba7e:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/ul[1]/div[1]/ul[1]/li[1]/button[1]"
+      },
+      {
+        "correlatedIssueId": "290642e33aa1385d8f3b28d5952f9058801b3b96e5025a9f740fa710b7b72bd5",
+        "url": "https://www.woking.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:82d3edd2b884067e419a2caab78b38d42a8785821b77aa10064a0044d23d3f0a:/html[1]"
+      }
+    ],
+    "changed": [
+      {
+        "correlatedIssueId": "7bb9beb0e9662f7d2b442f83caba4551906b9576a6796b5cc49e764ac064a3ff",
+        "previousIssueId": "fc065c0416b99637a3425db19b32da1fb113810b463450f31f3339fbee3845fb",
+        "url": "https://www.gedling.gov.uk/",
+        "family": "act:2ee8b8",
+        "previousTargetId": "dom:v1:be7d62585d13ac811e9d240b885211078960b618b3d257d3e3dee7a71d782ee5:/html[1]/body[1]/div[2]/footer[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/form[1]/div[1]/button[1]",
+        "targetId": "dom:v1:7cd7384aedd43a2d9e699618e4002cf8863d56cc57654de94a5355d4a34b1056:/html[1]/body[1]/div[2]/footer[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/form[1]/div[1]/button[1]",
+        "attribution": [
+          {
+            "kind": "source-page-change",
+            "detail": "document hash changed"
+          }
+        ]
+      }
+    ],
+    "new": [],
+    "notObserved": [
+      {
+        "correlatedIssueId": "c850cbb710cdf90403adabafadd36d17e84ddaedb21f3f8178d847e234098385",
+        "url": "https://www.brighton-hove.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:e41cf9548fb9c69d89065fabde58890c2d80b7e9f2fc6271c65e884b7f8594d9:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "a8a9c8fa0e96b58457efea8d0f2a6439d92f37d3e365db07c87ed6ae28074f0e",
+        "url": "https://www.brighton-hove.gov.uk/",
+        "family": "act:cae760",
+        "targetId": "dom:v1:e41cf9548fb9c69d89065fabde58890c2d80b7e9f2fc6271c65e884b7f8594d9:/html[1]/body[1]/iframe[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "b40b49c840185484e3b13bd3c93b475368d014e82bff302ad83d72106cb4ae7d",
+        "url": "https://www.croydon.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:03cf0bffb111fde387a459f85025a091edd295c57da979af4634b7619112ce98:/html[1]/body[1]/div[2]/div[3]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/button[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "1ff414af9439bf475e553492f5634375c60fa468f381834fb0eb9847d52a02a4",
+        "url": "https://www.croydon.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:03cf0bffb111fde387a459f85025a091edd295c57da979af4634b7619112ce98:/html[1]/body[1]/div[2]/div[3]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/button[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "c35e9df0c421d581c9688610cd9a12c70f72d32d0ecedec810f133ee22de134a",
+        "url": "https://www.knowsley.gov.uk/",
+        "family": "act:23a2a8",
+        "targetId": "dom:v1:97257dc361390d6e149dedcfcb73ab81bf7105ccd77b34db087c340c5af20976:/html[1]/body[1]/div[2]/footer[1]/div[2]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/nav[1]/ul[1]/li[7]/a[1]/span[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "921993c06cb3e649269baa8db3f6e72f47c484bf7dba4378b9304d09a9a1c36e",
+        "url": "https://www.knowsley.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:97257dc361390d6e149dedcfcb73ab81bf7105ccd77b34db087c340c5af20976:/html[1]/body[1]/div[2]/footer[1]/div[2]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/nav[1]/ul[1]/li[7]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "f6d02197a61d0179fd0be5378561e1e94cf16da38df7c43677fcf107b031c4e7",
+        "url": "https://www.knowsley.gov.uk/",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:97257dc361390d6e149dedcfcb73ab81bf7105ccd77b34db087c340c5af20976:/html[1]/body[1]/div[2]/footer[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[1]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "ff2243613070e8029e08ebcb3e9efeaf1dbfc7e644412f00fc2b874bc0417cdd",
+        "url": "https://www.knowsley.gov.uk/",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:97257dc361390d6e149dedcfcb73ab81bf7105ccd77b34db087c340c5af20976:/html[1]/body[1]/div[2]/footer[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[2]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "8e069a53dafefaf70a8b90db6a1695c00a8830062b456c557b175366ffcbfb22",
+        "url": "https://www.knowsley.gov.uk/",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:97257dc361390d6e149dedcfcb73ab81bf7105ccd77b34db087c340c5af20976:/html[1]/body[1]/div[2]/footer[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[3]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "6293c9a1ae8f3b572e68661f38c9d6e3102a282bca4ed2e54ed33cc61ff281f4",
+        "url": "https://www.knowsley.gov.uk/",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:97257dc361390d6e149dedcfcb73ab81bf7105ccd77b34db087c340c5af20976:/html[1]/body[1]/div[2]/footer[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[4]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "105f627a01e1be84de0674f8814320d48b1f2d0bd56190c21cf3ba28174e8a7f",
+        "url": "https://www.knowsley.gov.uk/",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:97257dc361390d6e149dedcfcb73ab81bf7105ccd77b34db087c340c5af20976:/html[1]/body[1]/div[2]/footer[1]/div[4]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[5]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "162c7105a329f4f37eab787a59614d79c6897644440df54de404812cc0a7270c",
+        "url": "https://www.knowsley.gov.uk/",
+        "family": "act:ffd0e9",
+        "targetId": "dom:v1:97257dc361390d6e149dedcfcb73ab81bf7105ccd77b34db087c340c5af20976:/html[1]/body[1]/div[2]/main[1]/div[1]/div[1]/div[1]/article[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/nav[1]/h2[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "91c0f6603e0eebeefc697c78ceeee8ab9997030b566cf42d3bd812b1c0096f76",
+        "url": "https://www.lbbd.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:82d3edd2b884067e419a2caab78b38d42a8785821b77aa10064a0044d23d3f0a:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "245547434ba8f8a3a90779a2864ba1d75276f29b6c87d04ab0812c416e5ce100",
+        "url": "https://www.redcar-cleveland.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:82d3edd2b884067e419a2caab78b38d42a8785821b77aa10064a0044d23d3f0a:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "d52df1821324a8f7a6f1a05e48314db368fdbbe42a7ef9b3e7e906eeb0a305f0",
+        "url": "https://www.rutland.gov.uk/",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:886988b7a8e616216042905d47a34e4eb6a0f959fce26ac4dbde5b896c9cf002:/html[1]/body[1]/div[2]/footer[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[1]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "6c22bd1c4a3e70a3895fdc4d0851c360fbf0bb1811f344ae15de7c283c2af2df",
+        "url": "https://www.rutland.gov.uk/",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:886988b7a8e616216042905d47a34e4eb6a0f959fce26ac4dbde5b896c9cf002:/html[1]/body[1]/div[2]/footer[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[2]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "df9b3e7b1ebe5c08d43b7b26f302f229d5b417bc57103eea90d3ff5562c72b9d",
+        "url": "https://www.rutland.gov.uk/",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:886988b7a8e616216042905d47a34e4eb6a0f959fce26ac4dbde5b896c9cf002:/html[1]/body[1]/div[2]/footer[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[3]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "51d13389b80dfe14bab2ef8c12d9c02cd27afeb630718207382af0e62e6d11f7",
+        "url": "https://www.rutland.gov.uk/",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:886988b7a8e616216042905d47a34e4eb6a0f959fce26ac4dbde5b896c9cf002:/html[1]/body[1]/div[2]/footer[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[4]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "02b35a29a8302e6572733ffa2dcd659c9fcb59391e0a12b056aabf9ade425988",
+        "url": "https://www.rutland.gov.uk/",
+        "family": "act:c487ae",
+        "targetId": "dom:v1:886988b7a8e616216042905d47a34e4eb6a0f959fce26ac4dbde5b896c9cf002:/html[1]/body[1]/div[2]/footer[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/ul[1]/li[5]/a[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "3d0a2a5e55aa5f1b9e42b6997c16d2deef4f86c473ed6f046e1e781f9a01fc4b",
+        "url": "https://www.southkesteven.gov.uk/",
+        "family": "act:b5c3f8",
+        "targetId": "dom:v1:0d6ffcfcc555e5bef7561c3324ac4ffd60f420f45d74becde0a035d238b5cea3:/html[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "d92c62968a788c6f9068ab07eb9aacfa15f9a16c3c4ba10b6188d9412a36a906",
+        "url": "https://www.tipperarycoco.ie/",
+        "family": "act:bc659a",
+        "targetId": "dom:v1:65767473656f589d254feb676be556414e5fb4ba1b969436fb8f30dc3959f2dc:/html[1]/head[1]/meta[6]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "c8f53196f6cace7d11d9bfceb4850caed2ddbaacba5e5eb5fe38f33deaaa2d53",
+        "url": "https://www.walthamforest.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:9130d5f7368f6af6546a81767ce0020f7b4eaf2d11faba2a24959d80f0ec7086:/html[1]/body[1]/div[2]/div[1]/header[1]/div[1]/div[1]/div[2]/div[2]/button[2]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      },
+      {
+        "correlatedIssueId": "903f1bd061367c19aa2aee2f0710d01f8c7d397d2de362c16b973a9eb6936c28",
+        "url": "https://www.westminster.gov.uk/",
+        "family": "act:2ee8b8",
+        "targetId": "dom:v1:4f3df39c3bcc6c1310e74fd0c344248a2aaaaee0e69b36531d5baa25daeeef65:/html[1]/body[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/button[1]",
+        "note": "Not observed in this run. This is not evidence that the problem was fixed."
+      }
+    ]
+  },
+  "attribution": []
+}
