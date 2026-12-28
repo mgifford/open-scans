@@ -1,13 +1,14 @@
-# P1c–P1d: dependency-free preference recognition and bounded JSONL
+# P1c–P1e: dependency-free preference recognition and bounded JSONL
 
-**Status:** P1c merged in [#573](https://github.com/mgifford/open-scans/pull/573); the P1d CSS-source extension is
-[PR #576](https://github.com/mgifford/open-scans/pull/576). This is the shared-consumer slice requested by
+**Status:** P1c merged in [#573](https://github.com/mgifford/open-scans/pull/573); the P1d CSS-source extension merged in
+[#576](https://github.com/mgifford/open-scans/pull/576). The P1e header extension is in review on this branch. This is the shared-consumer slice requested by
 the downstream note on [#556](https://github.com/mgifford/open-scans/issues/556#issuecomment-8109425623).
 It did not add a report field and does not make Playwright a requirement for
 consumers. P3a now adds an optional report summary and supporting section from
 the evidence it collects; see [USER-PREFERENCE-REPORT.md](USER-PREFERENCE-REPORT.md).
-The P1d extension below adds bounded CSS source-text recognition without
-changing existing media/declaration semantics; it is not merged yet.
+The P1d extension adds bounded CSS source-text recognition without changing
+existing media/declaration semantics. P1e adds selected request/response
+preference-header classification.
 
 ## Pure module
 
@@ -25,9 +26,12 @@ Exports:
 - `passiveSignalForDeclaration(property, value)` — the first signal, kept for
   existing wrapper callers.
 - `recognizeUserPreferenceRecord(record)` — validates and recognizes a bounded
-  object with `media`, `declarations` and optional `cssSource` input.
+  object with `media`, `declarations`, optional `cssSource`, and optional
+  `requestHeaders` / `responseHeaders` maps.
 - `recognizeUserPreferenceCssSource(cssSource)` — recognises bounded CSS source
   text and returns matches with character offsets.
+- `classifyUserPreferenceHeaders(input)` — classifies the selected preference
+  request hints, `Save-Data` and response negotiation metadata.
 - The boundary-aware source patterns and recognition version constants.
 
 The original input remains **already-extracted CSSOM-style data**:
@@ -55,6 +59,22 @@ comment or string in a caller's HTML is not the same as CSS text and must not
 be passed as one. Malformed unterminated comments/strings and text beyond the
 60,000-character CSS source cap return `ok: false`.
 
+The P1e header input is a pair of name/value objects, for example:
+
+```js
+classifyUserPreferenceHeaders({
+  requestHeaders: { "Sec-CH-Prefers-Color-Scheme": "dark" },
+  responseHeaders: { "Accept-CH": "Sec-CH-Prefers-Color-Scheme" }
+})
+```
+
+Request `Sec-CH-Prefers-Color-Scheme`, `Sec-CH-Prefers-Reduced-Motion` and
+`Save-Data: on` are `environment` observations. Response `Accept-CH`,
+`Critical-CH` and `Vary` entries for those hints (or `Vary: Save-Data`) are
+`metadata` candidates. Other headers, including cookies and authorization, are
+ignored and are never returned in matches. This says nothing about whether a
+preference-specific response was served or used.
+
 Golden expectations are in
 [`scanner/data/user-preference-recognition-vectors.json`](../scanner/data/user-preference-recognition-vectors.json).
 They include boundary/lookalike feature names, override-only input, combined
@@ -74,7 +94,8 @@ printf '%s\n' \\
 
 Each non-empty input line is one JSON object with a required `id` (non-empty
 string or integer), optional `media` string array and optional `declarations`
-`{ property, value }` array, and optional `cssSource` string. Output is one object per non-empty line on stdout;
+`{ property, value }` array, optional `cssSource` string, and optional
+`requestHeaders` / `responseHeaders` objects. Output is one object per non-empty line on stdout;
 nothing is written to stdout for diagnostics.
 
 ```json
@@ -98,6 +119,8 @@ Limits in this version:
 - `id` up to 256 characters;
 - 500 media strings and 500 declarations per record;
 - 60,000 characters per `cssSource` string;
+- 200 request or response header entries and 2,048 characters per header value
+  per record;
 - 8,192 characters per media string or declaration value;
 - 128 characters per property name.
 

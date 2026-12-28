@@ -586,7 +586,11 @@ test("media attributes on stylesheet, style and source elements are collected wi
 
 test("runAxeAudit exposes passive evidence only when asked and keeps legacy media fields stable", async (t) => {
   const site = await startServer((request, response) => {
-    response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    response.writeHead(200, {
+      "content-type": "text/html; charset=utf-8",
+      "Accept-CH": "Sec-CH-Prefers-Color-Scheme",
+      "Vary": "Sec-CH-Prefers-Color-Scheme"
+    });
     response.end(FIXTURE_HTML);
   });
   try {
@@ -612,6 +616,11 @@ test("runAxeAudit exposes passive evidence only when asked and keeps legacy medi
     assert.deepEqual(validateUserPreferenceEvidence(evidence), { ok: true, errors: [] });
     assert.ok(evidence.observations.some((entry) => entry.signalKind === "implementation"));
     assert.ok(evidence.observations.some((entry) => entry.signalKind === "override-candidate"));
+    assert.ok(evidence.observations.some((entry) =>
+      entry.mechanism === "http-response"
+      && entry.signalKind === "metadata"
+      && entry.preferenceId === "colorScheme"
+    ));
 
     assert.deepEqual(on.mediaQuerySupport, off.mediaQuerySupport);
     assert.equal(on.darkModeScanned, off.darkModeScanned);
@@ -639,6 +648,6 @@ test("the committed passive example and measurement satisfy the same collection 
   assert.equal(PASSIVE_MEASUREMENT.artifact.pages, 1);
   assert.equal(PASSIVE_MEASUREMENT.artifact.inspections, 8);
   assert.equal(PASSIVE_MEASUREMENT.artifact.observations, 15);
-  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 20811);
+  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 21017);
   assert.ok(PASSIVE_MEASUREMENT.captureMs.median > 0);
 });

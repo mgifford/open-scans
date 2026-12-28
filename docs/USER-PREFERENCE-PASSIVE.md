@@ -1,11 +1,13 @@
-# P1a–P1c: opt-in passive user-preference evidence
+# P1a–P1e: opt-in passive user-preference evidence
 
 **Status:** implemented in the opt-in scanner path. P1a merged in
 [#569](https://github.com/mgifford/open-scans/pull/569), P1b merged in
 [#571](https://github.com/mgifford/open-scans/pull/571), and P1c adds the shared
-pure recognizer, batch interface and page/origin provenance. The full
+pure recognizer, batch interface and page/origin provenance. P1d adds bounded
+CSS source text recognition and P1e adds selected navigation preference
+headers. The full
 [#556](https://github.com/mgifford/open-scans/issues/556) remains broader.
-The passive collector is version `1.2.0`.
+The passive collector is version `1.3.0`.
 
 **Contract:** [P0 registry and evidence model](USER-PREFERENCE-EVIDENCE.md) · [ADR-001](adr/ADR-001-user-preference-evidence-contract.md)
 **Shared consumer interface:** [P1c recognition and JSONL](USER-PREFERENCE-RECOGNITION.md)
@@ -29,6 +31,10 @@ collector reads:
   `prefers-color-scheme`, `forced-colors`, `prefers-contrast`,
   `prefers-reduced-motion`, `prefers-reduced-transparency`,
   `prefers-reduced-data` and `monochrome`.
+- selected navigation request/response preference headers:
+  `Sec-CH-Prefers-Color-Scheme`, `Sec-CH-Prefers-Reduced-Motion`,
+  `Accept-CH`, `Critical-CH`, `Vary` entries for those hints or `Save-Data`,
+  and `Save-Data: on`.
 
 It records `outline: none`-style declarations as **weak signals for a later
 keyboard/focus test**, not as focus failures. `forced-color-adjust: none` is an
@@ -72,11 +78,11 @@ Every page has inspections for these eight preferences only:
 
 | Preference | Implementation or risk evidence in this slice |
 |---|---|
-| `colorScheme` | matching `prefers-color-scheme` query; positive `light`/`dark` `color-scheme` declaration; `light-dark()` in a colour value |
+| `colorScheme` | matching `prefers-color-scheme` query; positive `light`/`dark` `color-scheme` declaration; `light-dark()` in a colour value; request hint environment or response negotiation metadata |
 | `forcedColors` | matching `forced-colors` query; `forced-color-adjust: none` as an override candidate; system-colour keyword use |
-| `reducedMotion` | matching `prefers-reduced-motion` query |
+| `reducedMotion` | matching `prefers-reduced-motion` query; request hint environment or response negotiation metadata |
 | `reducedTransparency` | matching `prefers-reduced-transparency` query |
-| `reducedData` | matching `prefers-reduced-data` query |
+| `reducedData` | matching `prefers-reduced-data` query; `Save-Data: on` environment or `Vary: Save-Data` metadata |
 | `monochrome` | matching `monochrome` query |
 | `contrast` | matching `prefers-contrast` query |
 | `focus` | obvious `outline`/`outline-style: none` or zero-width suppression as a weak signal |
@@ -108,11 +114,24 @@ A failed capture produces valid `error` inspections and no observations. A page
 reused from checkpoint or skipped before passive capture appears in the
 collection's `notCollected` list.
 
+### Navigation preference headers
+
+The collector reads the existing navigation response's request and response
+headers for the small preference-hint surface only. Request
+`Sec-CH-Prefers-Color-Scheme` / `Sec-CH-Prefers-Reduced-Motion` and
+`Save-Data: on` are `environment` observations with `confidence: observed`.
+Response `Accept-CH`, `Critical-CH` and `Vary` entries are `metadata`
+observations with `confidence: candidate`; they do not show that a
+preference-specific response was served or used. Other headers, including
+cookies and authorization values, are ignored and are not copied into the
+evidence or logs.
+
 ### Deliberate boundaries
 
 This collector does **not** inspect frames, open or closed shadow roots, closed shadow
-contents, script execution, runtime calls, HTTP headers, source bodies that were
-not already in CSSOM, image/font downloads, user-agent interface chrome, custom
+contents, script execution, runtime calls, HTTP headers beyond that selected
+preference-hint surface, source bodies that were not already in CSSOM,
+image/font downloads, user-agent interface chrome, custom
 controls' behavior, or real OS/assistive-technology settings. It does not call
 `matchMedia`, emulate a preference, click a control or fetch another resource.
 Those limitations are recorded on every page and collection; they are not
@@ -131,6 +150,8 @@ The page collector is bounded by
   attributes;
 - 500 media entries, 500 declaration entries and 60 observations per
   preference;
+- 200 request or response header entries and 2,048 characters per header value
+  in the shared header classifier;
 - 500 characters per source string;
 - a 1.5-second in-page time budget with a 5-second Node-side safety timeout.
 
@@ -142,10 +163,10 @@ ran the real collector five times against the
 [local fixture](../scanner/data/user-preference-passive-fixture.html) in Chromium
 161.0.8219.4 on Node v22.23.5:
 
-- capture plus contract normalization: **3.599 ms median**
-  (2.528–23.673 ms across the five runs);
+- capture plus contract normalization: **2.718 ms median**
+  (2.546–33.973 ms across the five runs);
 - **zero network requests during capture**;
-- 20,811-byte collection, one page, eight inspections (7 observed, 1 not
+- 21,017-byte collection, one page, eight inspections (7 observed, 1 not
   observed) and 15 observations.
 
 This is a local fixture measurement, not a full scan or a public-site benchmark.

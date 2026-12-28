@@ -2,7 +2,8 @@
  * P1a/P1b passive user-preference evidence.
  *
  * Reads only material already present in the existing Playwright page visit:
- * accessible main-document CSSOM, inline style attributes and media attributes.
+ * accessible main-document CSSOM, inline style attributes, media attributes
+ * and selected navigation preference headers.
  * It does not launch a browser, navigate, fetch, emulate a preference, inspect
  * frames or shadow roots, run source text through a language model or decide
  * compliance.
@@ -18,6 +19,7 @@ import { withTimeout } from "./with-timeout.mjs";
 import {
   PASSIVE_MEDIA_PATTERN_SOURCE,
   PASSIVE_VALUE_TOKEN_PATTERN_SOURCE,
+  classifyUserPreferenceHeaders,
   passivePreferencesInQuery,
   passiveSignalsForDeclaration
 } from "./user-preference-recognition.mjs";
@@ -41,7 +43,7 @@ import {
 
 export const USER_PREFERENCE_PASSIVE_COLLECTOR = Object.freeze({
   id: "open-scans-user-preference-passive/1",
-  version: "1.2.0"
+  version: "1.3.0"
 });
 export const USER_PREFERENCE_EVIDENCE_COLLECTION_SCHEMA_VERSION =
   "user-preference-evidence-collection/1";
@@ -77,7 +79,7 @@ export const USER_PREFERENCE_PASSIVE_PREFERENCES = Object.freeze([
   {
     id: "colorScheme",
     inspectionId: "insp-color-scheme-source",
-    scope: "main-document CSSOM, style attributes and media attributes for colour scheme"
+    scope: "main-document CSSOM, style attributes, media attributes and navigation preference hints for colour scheme"
   },
   {
     id: "forcedColors",
@@ -87,7 +89,7 @@ export const USER_PREFERENCE_PASSIVE_PREFERENCES = Object.freeze([
   {
     id: "reducedMotion",
     inspectionId: "insp-reduced-motion-source",
-    scope: "main-document CSSOM and media attributes for reduced motion"
+    scope: "main-document CSSOM, media attributes and navigation preference hints for reduced motion"
   },
   {
     id: "reducedTransparency",
@@ -97,7 +99,7 @@ export const USER_PREFERENCE_PASSIVE_PREFERENCES = Object.freeze([
   {
     id: "reducedData",
     inspectionId: "insp-reduced-data-source",
-    scope: "main-document CSSOM and media attributes for reduced data"
+    scope: "main-document CSSOM, media attributes and Save-Data hint for reduced data"
   },
   {
     id: "monochrome",
@@ -130,7 +132,7 @@ export const USER_PREFERENCE_PASSIVE_LIMITS = Object.freeze({
 });
 
 const ROOT_LIMITATIONS = Object.freeze([
-  "Only the top-level document's accessible CSSOM, inline style attributes and media attributes were inspected. Shadow roots, frames, scripts, HTTP headers, source bodies, page interactions and real platform settings were not inspected.",
+  "Only the top-level document's accessible CSSOM, inline style attributes, media attributes and selected navigation request/response preference hints (Save-Data, Accept-CH, Critical-CH, Vary and two Sec-CH-Prefers hints) were inspected. Shadow roots, frames, scripts, other HTTP headers, source bodies, page interactions and real platform settings were not inspected.",
   "A declaration or media query is an implementation or risk signal. It does not establish that the declaration applies, that a user preference is respected, or that the page meets EN 301 549 clause 9.7.",
   "This passive capture used the existing navigation. It made no additional browser launch, navigation, asset request, interaction or preference emulation.",
   "Only colorScheme, forcedColors, contrast, reducedMotion, reducedTransparency, reducedData, monochrome and focus outline candidates were inspected. Other preferences in the registry were not inspected in this slice."
@@ -361,6 +363,44 @@ export function buildUserPreferenceEvidenceArtifact(raw, options = {}) {
         })
       );
     }
+  }
+
+  const headerClassification = classifyUserPreferenceHeaders({
+    requestHeaders: raw?.requestHeaders,
+    responseHeaders: raw?.responseHeaders
+  });
+  if (!headerClassification.ok) {
+    issues.push("Navigation preference header input was invalid; those headers were not treated as evidence.");
+  }
+  for (const match of headerClassification.matches) {
+    const preference = USER_PREFERENCE_PASSIVE_PREFERENCES.find((item) => item.id === match.preferenceId);
+    if (!preference) continue;
+    const isRequest = match.input === "requestHeader";
+    const limitations = observationLimitations(match.preferenceId, match.signalKind);
+    limitations.push(isRequest
+      ? "Request headers describe the capture environment; they are not author implementation evidence."
+      : "Negotiation metadata does not establish that a preference-specific response was served or used.");
+    candidates.push(
+      createUserPreferenceObservation({
+        preferenceId: match.preferenceId,
+        inspectionId: preference.inspectionId,
+        signalKind: match.signalKind,
+        confidence: match.confidence,
+        mechanism: isRequest ? "http-request" : "http-response",
+        value: safeString(isRequest
+          ? `request header ${match.header}`
+          : `response header ${match.header}: ${match.token}`, limits.maxSourceStringLength),
+        source: sourceForObservation(
+          {
+            url: pageUrl,
+            selector: null,
+            condition: `${isRequest ? "request" : "response"} header ${match.header}`
+          },
+          pageUrl
+        ),
+        limitations
+      })
+    );
   }
 
   const byId = new Map();
@@ -755,7 +795,11 @@ export async function collectUserPreferenceEvidenceFromPage(page, options = {}) 
         { ...options, pageUrl: fallbackUrl }
       );
     }
-    return buildUserPreferenceEvidenceArtifact(evaluated.value, {
+    return buildUserPreferenceEvidenceArtifact({
+      ...evaluated.value,
+      requestHeaders: options.requestHeaders,
+      responseHeaders: options.responseHeaders
+    }, {
       ...options,
       pageUrl: evaluated.value?.pageUrl || fallbackUrl
     });

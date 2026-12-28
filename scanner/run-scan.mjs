@@ -1205,13 +1205,14 @@ export async function runAxeAudit(
       const page = await context.newPage();
       await installTargetNavigationGuard(page, { initialUrl: url });
       let loadedFromSnapshot = false;
+      let navigationResponse = null;
       const navigationStarted = Date.now();
 
       // Navigate to URL with timeout.
       // "load" waits for the window.onload event (all scripts and sub-resources have loaded),
       // which is more thorough than "domcontentloaded" for JS-rendered pages.
       try {
-        await page.goto(url, {
+        navigationResponse = await page.goto(url, {
           waitUntil: "load",
           timeout: TIMEOUTS.BROWSER_NAV_TIMEOUT
         });
@@ -1257,6 +1258,8 @@ export async function runAxeAudit(
             browser: scanContext.browser,
             browserVersion,
             viewport: scanContext.viewport,
+            requestHeaders: navigationResponse?.request?.()?.headers?.() ?? {},
+            responseHeaders: navigationResponse?.headers?.() ?? {},
             // This is the colour-scheme state of the initial page context,
             // before the legacy dark-mode emulation below changes the page.
             requestedPreferenceProfile:
