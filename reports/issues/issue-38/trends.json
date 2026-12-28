@@ -3,43 +3,6 @@
   "diffs": [
     {
       "from": {
-        "scannedAt": "2026-12-15T14:12:53.485Z",
-        "totals": {
-          "alfa": 0,
-          "axe": 382,
-          "equalAccess": 0,
-          "qualweb": 0,
-          "accesslint": 8931,
-          "combined": 9313,
-          "scannedAt": "2026-12-15T14:12:53.485Z",
-          "scannedCount": 70
-        }
-      },
-      "to": {
-        "scannedAt": "2026-12-16T07:12:29.923Z",
-        "totals": {
-          "alfa": 0,
-          "axe": 380,
-          "equalAccess": 0,
-          "qualweb": 0,
-          "accesslint": 8930,
-          "combined": 9310,
-          "scannedAt": "2026-12-16T07:12:29.923Z",
-          "scannedCount": 70
-        }
-      },
-      "change": -3,
-      "trend": "improving",
-      "perScanner": {
-        "alfa": 0,
-        "axe": -2,
-        "equalAccess": 0,
-        "qualweb": 0,
-        "accesslint": -1
-      }
-    },
-    {
-      "from": {
         "scannedAt": "2026-12-16T07:12:29.923Z",
         "totals": {
           "alfa": 0,
@@ -148,23 +111,47 @@
         "qualweb": 0,
         "accesslint": -55
       }
+    },
+    {
+      "from": {
+        "scannedAt": "2026-12-21T16:29:07.716Z",
+        "totals": {
+          "alfa": 0,
+          "axe": 408,
+          "equalAccess": 0,
+          "qualweb": 0,
+          "accesslint": 8873,
+          "combined": 9281,
+          "scannedAt": "2026-12-21T16:29:07.716Z",
+          "scannedCount": 70
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-28T08:47:00.088Z",
+        "totals": {
+          "alfa": 2985,
+          "axe": 406,
+          "equalAccess": 0,
+          "qualweb": 0,
+          "accesslint": 0,
+          "combined": 3391,
+          "scannedAt": "2026-12-28T08:47:00.088Z",
+          "scannedCount": 70
+        }
+      },
+      "change": -5890,
+      "trend": "improving",
+      "perScanner": {
+        "alfa": 2985,
+        "axe": -2,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": -8873
+      }
     }
   ],
   "latestDiff": {
     "from": {
-      "scannedAt": "2026-12-21T09:14:59.655Z",
-      "totals": {
-        "alfa": 0,
-        "axe": 394,
-        "equalAccess": 0,
-        "qualweb": 0,
-        "accesslint": 8928,
-        "combined": 9322,
-        "scannedAt": "2026-12-21T09:14:59.655Z",
-        "scannedCount": 70
-      }
-    },
-    "to": {
       "scannedAt": "2026-12-21T16:29:07.716Z",
       "totals": {
         "alfa": 0,
@@ -177,43 +164,152 @@
         "scannedCount": 70
       }
     },
-    "change": -41,
+    "to": {
+      "scannedAt": "2026-12-28T08:47:00.088Z",
+      "totals": {
+        "alfa": 2985,
+        "axe": 406,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": 0,
+        "combined": 3391,
+        "scannedAt": "2026-12-28T08:47:00.088Z",
+        "scannedCount": 70
+      }
+    },
+    "change": -5890,
     "trend": "improving",
     "perScanner": {
-      "alfa": 0,
-      "axe": 14,
+      "alfa": 2985,
+      "axe": -2,
       "equalAccess": 0,
       "qualweb": 0,
-      "accesslint": -55
+      "accesslint": -8873
     }
   },
   "overallTrend": "improving",
   "improvingCount": 2,
   "worseningCount": 2,
   "latestTotals": {
-    "alfa": 0,
-    "axe": 408,
+    "alfa": 2985,
+    "axe": 406,
     "equalAccess": 0,
     "qualweb": 0,
-    "accesslint": 8873,
-    "combined": 9281,
-    "scannedAt": "2026-12-21T16:29:07.716Z",
+    "accesslint": 0,
+    "combined": 3391,
+    "scannedAt": "2026-12-28T08:47:00.088Z",
     "scannedCount": 70
   },
   "baselineTotals": {
     "alfa": 0,
-    "axe": 382,
+    "axe": 380,
     "equalAccess": 0,
     "qualweb": 0,
-    "accesslint": 8931,
-    "combined": 9313,
-    "scannedAt": "2026-12-15T14:12:53.485Z",
+    "accesslint": 8930,
+    "combined": 9310,
+    "scannedAt": "2026-12-16T07:12:29.923Z",
     "scannedCount": 70
   },
   "latestSystemicPatterns": [
     {
       "ruleId": "axe:region",
-      "pageCount": 54,
+      "pageCount": 52,
+      "pages": [
+        "https://www.luton.gov.uk/",
+        "https://www.staffordshire.gov.uk/",
+        "https://www.merton.gov.uk/",
+        "https://www.solihull.gov.uk/",
+        "https://www.woking.gov.uk/",
+        "https://www.erewash.gov.uk/",
+        "https://www.northtyneside.gov.uk/",
+        "https://www.galway.ie/en",
+        "https://www.gedling.gov.uk/",
+        "https://haringey.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r111",
+      "pageCount": 46,
+      "pages": [
+        "https://www.clarecoco.ie/",
+        "https://www.leicester.gov.uk/",
+        "https://www.luton.gov.uk/",
+        "https://www.staffordshire.gov.uk/",
+        "https://www.newark-sherwooddc.gov.uk/",
+        "https://www.leeds.gov.uk/",
+        "https://www.merton.gov.uk/",
+        "https://www.solihull.gov.uk/",
+        "https://www.kingston.gov.uk/",
+        "https://www.galway.ie/en"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r87",
+      "pageCount": 37,
+      "pages": [
+        "https://www.luton.gov.uk/",
+        "https://www.staffordshire.gov.uk/",
+        "https://www.leeds.gov.uk/",
+        "https://www.solihull.gov.uk/",
+        "https://www.woking.gov.uk/",
+        "https://www.kingston.gov.uk/",
+        "https://www.erewash.gov.uk/",
+        "https://www.northtyneside.gov.uk/",
+        "https://haringey.gov.uk/",
+        "https://carlow.ie/"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r66",
+      "pageCount": 36,
+      "pages": [
+        "https://www.clarecoco.ie/",
+        "https://www.leicester.gov.uk/",
+        "https://www.luton.gov.uk/",
+        "https://www.staffordshire.gov.uk/",
+        "https://www.newark-sherwooddc.gov.uk/",
+        "https://www.leeds.gov.uk/",
+        "https://www.merton.gov.uk/",
+        "https://www.solihull.gov.uk/",
+        "https://www.kingston.gov.uk/",
+        "https://www.gedling.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r57",
+      "pageCount": 36,
+      "pages": [
+        "https://www.luton.gov.uk/",
+        "https://www.staffordshire.gov.uk/",
+        "https://www.leeds.gov.uk/",
+        "https://www.merton.gov.uk/",
+        "https://www.solihull.gov.uk/",
+        "https://www.galway.ie/en",
+        "https://www.gedling.gov.uk/",
+        "https://haringey.gov.uk/",
+        "https://carlow.ie/",
+        "https://schools.essex.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r61",
+      "pageCount": 34,
+      "pages": [
+        "https://www.clarecoco.ie/",
+        "https://www.leicester.gov.uk/",
+        "https://www.luton.gov.uk/",
+        "https://www.staffordshire.gov.uk/",
+        "https://www.newark-sherwooddc.gov.uk/",
+        "https://www.leeds.gov.uk/",
+        "https://www.solihull.gov.uk/",
+        "https://www.kingston.gov.uk/",
+        "https://www.galway.ie/en",
+        "https://www.gedling.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r73",
+      "pageCount": 28,
       "pages": [
         "https://www.clarecoco.ie/",
         "https://www.leicester.gov.uk/",
@@ -221,48 +317,97 @@
         "https://www.staffordshire.gov.uk/",
         "https://www.merton.gov.uk/",
         "https://www.solihull.gov.uk/",
-        "https://www.woking.gov.uk/",
         "https://www.kingston.gov.uk/",
-        "https://www.erewash.gov.uk/",
-        "https://www.northtyneside.gov.uk/"
+        "https://www.galway.ie/en",
+        "https://www.gedling.gov.uk/",
+        "https://carlow.ie/"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r74",
+      "pageCount": 16,
+      "pages": [
+        "https://www.clarecoco.ie/",
+        "https://www.leicester.gov.uk/",
+        "https://www.staffordshire.gov.uk/",
+        "https://www.merton.gov.uk/",
+        "https://www.kingston.gov.uk/",
+        "https://www.southwark.gov.uk/",
+        "https://www.ipswich.gov.uk/",
+        "https://www.argyll-bute.gov.uk/",
+        "https://www.havant.gov.uk/",
+        "https://www.n-kesteven.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r78",
+      "pageCount": 15,
+      "pages": [
+        "https://www.clarecoco.ie/",
+        "https://www.merton.gov.uk/",
+        "https://www.woking.gov.uk/",
+        "https://www.galway.ie/en",
+        "https://carlow.ie/",
+        "https://laois.ie/",
+        "https://www.eastcambs.gov.uk/",
+        "https://www.n-kesteven.gov.uk/",
+        "https://www.rutland.gov.uk/",
+        "https://www.wirral.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r69",
+      "pageCount": 14,
+      "pages": [
+        "https://www.clarecoco.ie/",
+        "https://www.luton.gov.uk/",
+        "https://www.staffordshire.gov.uk/",
+        "https://www.leeds.gov.uk/",
+        "https://schools.essex.gov.uk/",
+        "https://www.northumberland.gov.uk/",
+        "https://www.cumberland.gov.uk/",
+        "https://www.havant.gov.uk/",
+        "https://www.wirral.gov.uk/",
+        "https://www.sstaffs.gov.uk/"
       ]
     },
     {
       "ruleId": "axe:landmark-one-main",
-      "pageCount": 19,
+      "pageCount": 13,
       "pages": [
-        "https://www.clarecoco.ie/",
-        "https://www.leicester.gov.uk/",
-        "https://www.merton.gov.uk/",
         "https://www.woking.gov.uk/",
-        "https://www.kingston.gov.uk/",
+        "https://www.erewash.gov.uk/",
         "https://www.northtyneside.gov.uk/",
-        "https://www.gedling.gov.uk/",
-        "https://www.southwark.gov.uk/",
+        "https://www.londoncouncils.gov.uk/",
         "https://www.royalgreenwich.gov.uk/",
-        "https://www.eastcambs.gov.uk/"
+        "https://www.eastcambs.gov.uk/",
+        "https://www.hart.gov.uk/",
+        "https://southhams.gov.uk/",
+        "https://westdevon.gov.uk/",
+        "https://www.southkesteven.gov.uk/"
       ]
     },
     {
-      "ruleId": "axe:html-has-lang",
-      "pageCount": 17,
+      "ruleId": "axe:label-content-name-mismatch",
+      "pageCount": 13,
       "pages": [
-        "https://www.clarecoco.ie/",
-        "https://www.leicester.gov.uk/",
-        "https://www.merton.gov.uk/",
-        "https://www.woking.gov.uk/",
-        "https://www.kingston.gov.uk/",
-        "https://www.northtyneside.gov.uk/",
+        "https://www.galway.ie/en",
         "https://www.gedling.gov.uk/",
+        "https://www.rbwm.gov.uk/",
         "https://www.southwark.gov.uk/",
-        "https://www.royalgreenwich.gov.uk/",
-        "https://www.eastcambs.gov.uk/"
+        "https://www.lbhf.gov.uk/",
+        "https://www.wokingham.gov.uk/",
+        "https://www.knowsley.gov.uk/",
+        "https://new.calderdale.gov.uk/",
+        "https://www.sheffield.gov.uk/",
+        "https://www.croydon.gov.uk/"
       ]
     },
     {
       "ruleId": "axe:color-contrast",
-      "pageCount": 10,
+      "pageCount": 11,
       "pages": [
+        "https://www.clarecoco.ie/",
         "https://www.staffordshire.gov.uk/",
         "https://schools.essex.gov.uk/",
         "https://laois.ie/",
@@ -271,35 +416,114 @@
         "https://www.wirral.gov.uk/",
         "https://www.sstaffs.gov.uk/",
         "https://new.calderdale.gov.uk/",
-        "https://www.milton-keynes.gov.uk/",
-        "https://www.brighton-hove.gov.uk/"
+        "https://www.milton-keynes.gov.uk/"
       ]
     },
     {
-      "ruleId": "axe:label-content-name-mismatch",
-      "pageCount": 10,
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r4",
+      "pageCount": 11,
       "pages": [
+        "https://www.woking.gov.uk/",
+        "https://www.erewash.gov.uk/",
+        "https://www.northtyneside.gov.uk/",
+        "https://www.londoncouncils.gov.uk/",
+        "https://www.royalgreenwich.gov.uk/",
+        "https://www.eastcambs.gov.uk/",
+        "https://www.hart.gov.uk/",
+        "https://www.southkesteven.gov.uk/",
+        "https://www.lbbd.gov.uk/",
+        "https://www.redcar-cleveland.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "axe:html-has-lang",
+      "pageCount": 11,
+      "pages": [
+        "https://www.woking.gov.uk/",
+        "https://www.erewash.gov.uk/",
+        "https://www.northtyneside.gov.uk/",
+        "https://www.londoncouncils.gov.uk/",
+        "https://www.royalgreenwich.gov.uk/",
+        "https://www.eastcambs.gov.uk/",
+        "https://www.hart.gov.uk/",
+        "https://www.southkesteven.gov.uk/",
+        "https://www.lbbd.gov.uk/",
+        "https://www.redcar-cleveland.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r14",
+      "pageCount": 9,
+      "pages": [
+        "https://www.kingston.gov.uk/",
         "https://www.galway.ie/en",
-        "https://www.rbwm.gov.uk/",
-        "https://www.lbhf.gov.uk/",
-        "https://www.wokingham.gov.uk/",
+        "https://www.gedling.gov.uk/",
+        "https://www.southwark.gov.uk/",
         "https://www.knowsley.gov.uk/",
-        "https://new.calderdale.gov.uk/",
         "https://www.sheffield.gov.uk/",
         "https://www.croydon.gov.uk/",
         "https://www.walthamforest.gov.uk/",
-        "https://www.westnorthants.gov.uk/"
+        "https://www.westminster.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r18",
+      "pageCount": 8,
+      "pages": [
+        "https://www.clarecoco.ie/",
+        "https://www.gedling.gov.uk/",
+        "https://www.tamworth.gov.uk/",
+        "https://www.surreyheath.gov.uk/",
+        "https://www.wokingham.gov.uk/",
+        "https://www.sstaffs.gov.uk/",
+        "https://new.calderdale.gov.uk/",
+        "https://www.bedford.gov.uk/"
       ]
     },
     {
       "ruleId": "axe:aria-allowed-role",
-      "pageCount": 5,
+      "pageCount": 6,
       "pages": [
         "https://www.staffordshire.gov.uk/",
         "https://www.easthants.gov.uk/",
+        "https://www.havant.gov.uk/",
         "https://new.calderdale.gov.uk/",
         "https://www.bedford.gov.uk/",
         "https://www.milton-keynes.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r79",
+      "pageCount": 6,
+      "pages": [
+        "https://www.erewash.gov.uk/",
+        "https://www.northtyneside.gov.uk/",
+        "https://www.londoncouncils.gov.uk/",
+        "https://www.royalgreenwich.gov.uk/",
+        "https://www.hart.gov.uk/",
+        "https://www.southkesteven.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r1",
+      "pageCount": 5,
+      "pages": [
+        "https://www.rbwm.gov.uk/",
+        "https://www.lbhf.gov.uk/",
+        "https://www.northdevon.gov.uk/",
+        "https://www.elmbridge.gov.uk/",
+        "https://www.brighton-hove.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r59",
+      "pageCount": 5,
+      "pages": [
+        "https://www.rbwm.gov.uk/",
+        "https://www.lbhf.gov.uk/",
+        "https://www.northdevon.gov.uk/",
+        "https://www.elmbridge.gov.uk/",
+        "https://www.brighton-hove.gov.uk/"
       ]
     },
     {
@@ -319,7 +543,7 @@
       "pages": [
         "https://www.staffordshire.gov.uk/",
         "https://www.argyll-bute.gov.uk/",
-        "https://www.southkesteven.gov.uk/",
+        "https://www.rutland.gov.uk/",
         "https://www.knowsley.gov.uk/"
       ]
     },
@@ -334,13 +558,13 @@
       ]
     },
     {
-      "ruleId": "axe:aria-dialog-name",
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r70",
       "pageCount": 4,
       "pages": [
-        "https://www.erewash.gov.uk/",
-        "https://www.havant.gov.uk/",
-        "https://www.sstaffs.gov.uk/",
-        "https://www.bedford.gov.uk/"
+        "https://www.woking.gov.uk/",
+        "https://www.eastcambs.gov.uk/",
+        "https://www.lbbd.gov.uk/",
+        "https://www.redcar-cleveland.gov.uk/"
       ]
     },
     {
@@ -354,23 +578,48 @@
       ]
     },
     {
-      "ruleId": "axe:heading-order",
-      "pageCount": 4,
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r80",
+      "pageCount": 3,
       "pages": [
-        "https://carlow.ie/",
-        "https://www.wokingham.gov.uk/",
-        "https://www.southkesteven.gov.uk/",
-        "https://www.bedford.gov.uk/"
+        "https://www.merton.gov.uk/",
+        "https://www.kingston.gov.uk/",
+        "https://www.rutland.gov.uk/"
       ]
     },
     {
-      "ruleId": "axe:page-has-heading-one",
-      "pageCount": 4,
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+      "pageCount": 3,
       "pages": [
-        "https://www.galwaycity.ie/",
-        "https://www.tamworth.gov.uk/",
-        "https://www.southkesteven.gov.uk/",
-        "https://www.brighton-hove.gov.uk/"
+        "https://www.dumfriesandgalloway.gov.uk/",
+        "https://www.newport.gov.uk/",
+        "https://www.tipperarycoco.ie/"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+      "pageCount": 3,
+      "pages": [
+        "https://www.dumfriesandgalloway.gov.uk/",
+        "https://www.newport.gov.uk/",
+        "https://www.tipperarycoco.ie/"
+      ]
+    },
+    {
+      "ruleId": "axe:target-size",
+      "pageCount": 3,
+      "pages": [
+        "https://www.gedling.gov.uk/",
+        "https://www.southwark.gov.uk/",
+        "https://www.lbhf.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r56",
+      "pageCount": 3,
+      "pages": [
+        "https://haringey.gov.uk/",
+        "https://www.rbkc.gov.uk/",
+        "https://www.croydon.gov.uk/"
       ]
     },
     {
@@ -383,12 +632,66 @@
       ]
     },
     {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r53",
+      "pageCount": 3,
+      "pages": [
+        "https://carlow.ie/",
+        "https://www.wokingham.gov.uk/",
+        "https://www.bedford.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "axe:heading-order",
+      "pageCount": 3,
+      "pages": [
+        "https://carlow.ie/",
+        "https://www.wokingham.gov.uk/",
+        "https://www.bedford.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r40",
+      "pageCount": 3,
+      "pages": [
+        "https://schools.essex.gov.uk/",
+        "https://www.essex.gov.uk/",
+        "https://new.calderdale.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "axe:page-has-heading-one",
+      "pageCount": 3,
+      "pages": [
+        "https://www.galwaycity.ie/",
+        "https://www.tamworth.gov.uk/",
+        "https://www.brighton-hove.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r11",
+      "pageCount": 3,
+      "pages": [
+        "https://www.argyll-bute.gov.uk/",
+        "https://www.rutland.gov.uk/",
+        "https://www.knowsley.gov.uk/"
+      ]
+    },
+    {
       "ruleId": "axe:label-title-only",
       "pageCount": 3,
       "pages": [
         "https://www.canterbury.gov.uk/",
         "https://www.essex.gov.uk/",
         "https://www.northyorks.gov.uk/"
+      ]
+    },
+    {
+      "ruleId": "axe:aria-dialog-name",
+      "pageCount": 3,
+      "pages": [
+        "https://www.havant.gov.uk/",
+        "https://www.sstaffs.gov.uk/",
+        "https://www.bedford.gov.uk/"
       ]
     }
   ]
