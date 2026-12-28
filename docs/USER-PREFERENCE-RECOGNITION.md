@@ -1,4 +1,4 @@
-# P1c–P1e: dependency-free preference recognition and bounded JSONL
+# P1c–P1g: dependency-free preference recognition and bounded JSONL
 
 **Status:** P1c merged in [#573](https://github.com/mgifford/open-scans/pull/573); the P1d CSS-source extension merged in
 [#576](https://github.com/mgifford/open-scans/pull/576). The P1e header extension merged in
@@ -27,12 +27,15 @@ Exports:
 - `passiveSignalForDeclaration(property, value)` — the first signal, kept for
   existing wrapper callers.
 - `recognizeUserPreferenceRecord(record)` — validates and recognizes a bounded
-  object with `media`, `declarations`, optional `cssSource`, and optional
-  `requestHeaders` / `responseHeaders` maps.
+  object with `media`, `declarations`, optional `cssSource`, optional
+  `requestHeaders` / `responseHeaders` maps, and optional `controls`.
 - `recognizeUserPreferenceCssSource(cssSource)` — recognises bounded CSS source
   text and returns matches with character offsets.
 - `classifyUserPreferenceHeaders(input)` — classifies the selected preference
   request hints, `Save-Data` and response negotiation metadata.
+- `classifyUserPreferenceControlLabels(controls)` — matches English-first
+  labels on already-extracted interactive controls as preference-control
+  candidates.
 - The boundary-aware source patterns and recognition version constants.
 
 The original input remains **already-extracted CSSOM-style data**:
@@ -76,6 +79,19 @@ Request `Sec-CH-Prefers-Color-Scheme`, `Sec-CH-Prefers-Reduced-Motion` and
 ignored and are never returned in matches. This says nothing about whether a
 preference-specific response was served or used.
 
+The P1g control input is an array of already-extracted control descriptors:
+
+```js
+classifyUserPreferenceControlLabels([
+  { tag: "button", role: "switch", labels: ["Dark mode"], selector: "button#theme" }
+])
+```
+
+Each descriptor needs a `labels` array; optional `tag`, `role` and `selector`
+fields are retained by callers for provenance. Matching is English-first and
+lexical. It is not an accessible-name computation and does not prove that a
+control is reachable or changes a preference.
+
 Golden expectations are in
 [`scanner/data/user-preference-recognition-vectors.json`](../scanner/data/user-preference-recognition-vectors.json).
 They include boundary/lookalike feature names, override-only input, combined
@@ -96,7 +112,7 @@ printf '%s\n' \\
 Each non-empty input line is one JSON object with a required `id` (non-empty
 string or integer), optional `media` string array and optional `declarations`
 `{ property, value }` array, optional `cssSource` string, and optional
-`requestHeaders` / `responseHeaders` objects. Output is one object per non-empty line on stdout;
+`requestHeaders` / `responseHeaders` and `controls` arrays/objects. Output is one object per non-empty line on stdout;
 nothing is written to stdout for diagnostics.
 
 ```json
@@ -122,6 +138,8 @@ Limits in this version:
 - 60,000 characters per `cssSource` string;
 - 200 request or response header entries and 2,048 characters per header value
   per record;
+- 200 control descriptors, eight label strings per control and 200 characters
+  per label per record;
 - 8,192 characters per media string or declaration value;
 - 128 characters per property name.
 

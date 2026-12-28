@@ -79,6 +79,8 @@ test("recognition rejects malformed and oversized inputs instead of silently dro
   );
   assert.equal(recognizeUserPreferenceRecord({ cssSource: null }).ok, false);
   assert.equal(recognizeUserPreferenceRecord({ cssSource: "/* unterminated" }).ok, false);
+  assert.equal(recognizeUserPreferenceRecord({ controls: "not-an-array" }).ok, false);
+  assert.equal(recognizeUserPreferenceRecord({ controls: [{ labels: [""] }] }).ok, false);
   assert.equal(
     recognizeUserPreferenceRecord(
       { cssSource: "@media (prefers-color-scheme: dark) {}" },

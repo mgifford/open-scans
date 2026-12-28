@@ -5,7 +5,7 @@
   "generatedAt": "2026-12-27T00:00:00.000Z",
   "collector": {
     "id": "open-scans-user-preference-passive/1",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "limits": {
       "maxStyleSheets": 64,
       "maxRules": 4000,
@@ -17,6 +17,9 @@
       "maxSourceStringLength": 500,
       "timeBudgetMs": 1500,
       "evaluateTimeoutMs": 5000,
+      "maxControls": 200,
+      "maxControlLabels": 8,
+      "maxControlLabelLength": 200,
       "maxStyleSourceSheets": 32,
       "maxStyleSourceBytesPerSheet": 60000,
       "maxStyleSourceTotalBytes": 480000,
@@ -44,7 +47,7 @@
       "generatedAt": "2026-12-27T00:00:00.000Z",
       "collector": {
         "id": "open-scans-user-preference-passive/1",
-        "version": "1.4.0"
+        "version": "1.5.0"
       },
       "context": {
         "url": "https://example.invalid/passive-fixture",
@@ -63,7 +66,7 @@
         {
           "inspectionId": "insp-color-scheme-source",
           "preferenceId": "colorScheme",
-          "scope": "main-document CSSOM, style attributes, media attributes and navigation preference hints for colour scheme",
+          "scope": "main-document CSSOM, style attributes, media attributes, navigation preference hints and preference-control labels for colour scheme",
           "outcome": "observed",
           "reason": null,
           "limitations": []
@@ -71,7 +74,7 @@
         {
           "inspectionId": "insp-contrast-source",
           "preferenceId": "contrast",
-          "scope": "main-document CSSOM and media attributes for contrast",
+          "scope": "main-document CSSOM, media attributes and preference-control labels for contrast",
           "outcome": "observed",
           "reason": null,
           "limitations": []
@@ -79,7 +82,7 @@
         {
           "inspectionId": "insp-focus-outline-source",
           "preferenceId": "focus",
-          "scope": "main-document outline declarations that may suppress a focus indicator",
+          "scope": "main-document outline declarations and preference-control labels that may indicate focus controls",
           "outcome": "observed",
           "reason": null,
           "limitations": []
@@ -87,7 +90,7 @@
         {
           "inspectionId": "insp-forced-colors-source",
           "preferenceId": "forcedColors",
-          "scope": "main-document CSSOM, style attributes and media attributes for forced colours",
+          "scope": "main-document CSSOM, style attributes, media attributes and preference-control labels for forced colours",
           "outcome": "observed",
           "reason": null,
           "limitations": []
@@ -95,7 +98,7 @@
         {
           "inspectionId": "insp-monochrome-source",
           "preferenceId": "monochrome",
-          "scope": "main-document CSSOM and media attributes for monochrome display",
+          "scope": "main-document CSSOM, media attributes and preference-control labels for monochrome display",
           "outcome": "observed",
           "reason": null,
           "limitations": []
@@ -103,7 +106,7 @@
         {
           "inspectionId": "insp-reduced-data-source",
           "preferenceId": "reducedData",
-          "scope": "main-document CSSOM, media attributes and Save-Data hint for reduced data",
+          "scope": "main-document CSSOM, media attributes, Save-Data hint and preference-control labels for reduced data",
           "outcome": "observed",
           "reason": null,
           "limitations": []
@@ -111,7 +114,7 @@
         {
           "inspectionId": "insp-reduced-motion-source",
           "preferenceId": "reducedMotion",
-          "scope": "main-document CSSOM, media attributes and navigation preference hints for reduced motion",
+          "scope": "main-document CSSOM, media attributes, navigation preference hints and preference-control labels for reduced motion",
           "outcome": "not-observed",
           "reason": null,
           "limitations": []
@@ -119,7 +122,7 @@
         {
           "inspectionId": "insp-reduced-transparency-source",
           "preferenceId": "reducedTransparency",
-          "scope": "main-document CSSOM and media attributes for reduced transparency",
+          "scope": "main-document CSSOM, media attributes and preference-control labels for reduced transparency",
           "outcome": "observed",
           "reason": null,
           "limitations": []
@@ -443,7 +446,7 @@
         }
       ],
       "limitations": [
-        "Only the top-level document's accessible CSSOM, inline style attributes, media attributes, selected navigation request/response preference hints and bounded response bodies for stylesheets whose CSSOM rules were denied were inspected. Shadow roots, frames, scripts, other HTTP headers, other source bodies, page interactions and real platform settings were not inspected.",
+        "Only the top-level document's accessible CSSOM, inline style attributes, media attributes, visible label text of interactive controls, selected navigation request/response preference hints and bounded response bodies for stylesheets whose CSSOM rules were denied were inspected. Shadow roots, frames, scripts, other HTTP headers, other source bodies, control behavior, page interactions and real platform settings were not inspected.",
         "A declaration or media query is an implementation or risk signal. It does not establish that the declaration applies, that a user preference is respected, or that the page meets EN 301 549 clause 9.7.",
         "This passive capture used the existing navigation. It made no additional browser launch, navigation, asset request, interaction or preference emulation.",
         "Only colorScheme, forcedColors, contrast, reducedMotion, reducedTransparency, reducedData, monochrome and focus outline candidates were inspected. Other preferences in the registry were not inspected in this slice."
