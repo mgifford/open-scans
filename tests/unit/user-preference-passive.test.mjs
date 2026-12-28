@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { runAxeAudit } from "../../scanner/run-scan.mjs";
+import { startUserPreferenceStyleSourceCapture } from "../../scanner/user-preference-style-source-capture.mjs";
 import {
   USER_PREFERENCE_PAGE_EVIDENCE,
   USER_PREFERENCE_PASSIVE_FILE,
@@ -516,19 +517,28 @@ test("an inaccessible cross-origin stylesheet makes CSSOM coverage partial in a 
   try {
     context = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: "light" });
     const page = await context.newPage();
+    const capture = startUserPreferenceStyleSourceCapture(page);
     await page.goto(pageServer.url, { waitUntil: "load" });
+    const captured = await capture.finish();
     const artifact = await collectUserPreferenceEvidenceFromPage(page, {
       pageUrl: pageServer.url,
       browser: "chromium",
       browserVersion: browser.version(),
       viewport: { width: 1280, height: 800 },
       requestedPreferenceProfile: "color-scheme:light",
-      generatedAt: "2026-12-27T00:00:00.000Z"
+      generatedAt: "2026-12-27T00:00:00.000Z",
+      styleSourceDocuments: captured.documents,
+      styleSourceIssues: captured.issues
     });
     assert.deepEqual(validateUserPreferenceEvidence(artifact), { ok: true, errors: [] });
     assert.equal(artifact.inspections.every((entry) => entry.outcome === "partial"), true);
     assert.ok(artifact.inspections.every((entry) => /CSSOM/.test(entry.reason)));
-    assert.equal(artifact.observations.length, 0);
+    const sourceObservation = artifact.observations.find((entry) => entry.mechanism === "css-source");
+    assert.ok(sourceObservation);
+    assert.equal(sourceObservation.preferenceId, "colorScheme");
+    assert.equal(sourceObservation.signalKind, "implementation");
+    assert.equal(sourceObservation.confidence, "candidate");
+    assert.match(sourceObservation.source.url, /theme\.css$/);
   } finally {
     if (context) await context.close();
     await browser.close();
@@ -648,6 +658,6 @@ test("the committed passive example and measurement satisfy the same collection 
   assert.equal(PASSIVE_MEASUREMENT.artifact.pages, 1);
   assert.equal(PASSIVE_MEASUREMENT.artifact.inspections, 8);
   assert.equal(PASSIVE_MEASUREMENT.artifact.observations, 15);
-  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 21017);
+  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 21186);
   assert.ok(PASSIVE_MEASUREMENT.captureMs.median > 0);
 });

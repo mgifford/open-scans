@@ -16,12 +16,14 @@ import { join } from "node:path";
 
 import { redactSecrets } from "./redact-secrets.mjs";
 import { withTimeout } from "./with-timeout.mjs";
+import { USER_PREFERENCE_STYLE_SOURCE_LIMITS } from "./user-preference-style-source-capture.mjs";
 import {
   PASSIVE_MEDIA_PATTERN_SOURCE,
   PASSIVE_VALUE_TOKEN_PATTERN_SOURCE,
   classifyUserPreferenceHeaders,
   passivePreferencesInQuery,
-  passiveSignalsForDeclaration
+  passiveSignalsForDeclaration,
+  recognizeUserPreferenceCssSource
 } from "./user-preference-recognition.mjs";
 export {
   PASSIVE_MEDIA_PATTERN_SOURCE,
@@ -43,7 +45,7 @@ import {
 
 export const USER_PREFERENCE_PASSIVE_COLLECTOR = Object.freeze({
   id: "open-scans-user-preference-passive/1",
-  version: "1.3.0"
+  version: "1.4.0"
 });
 export const USER_PREFERENCE_EVIDENCE_COLLECTION_SCHEMA_VERSION =
   "user-preference-evidence-collection/1";
@@ -128,11 +130,12 @@ export const USER_PREFERENCE_PASSIVE_LIMITS = Object.freeze({
   maxObservationsPerPreference: 60,
   maxSourceStringLength: 500,
   timeBudgetMs: 1500,
-  evaluateTimeoutMs: 5000
+  evaluateTimeoutMs: 5000,
+  ...USER_PREFERENCE_STYLE_SOURCE_LIMITS
 });
 
 const ROOT_LIMITATIONS = Object.freeze([
-  "Only the top-level document's accessible CSSOM, inline style attributes, media attributes and selected navigation request/response preference hints (Save-Data, Accept-CH, Critical-CH, Vary and two Sec-CH-Prefers hints) were inspected. Shadow roots, frames, scripts, other HTTP headers, source bodies, page interactions and real platform settings were not inspected.",
+  "Only the top-level document's accessible CSSOM, inline style attributes, media attributes, selected navigation request/response preference hints and bounded response bodies for stylesheets whose CSSOM rules were denied were inspected. Shadow roots, frames, scripts, other HTTP headers, other source bodies, page interactions and real platform settings were not inspected.",
   "A declaration or media query is an implementation or risk signal. It does not establish that the declaration applies, that a user preference is respected, or that the page meets EN 301 549 clause 9.7.",
   "This passive capture used the existing navigation. It made no additional browser launch, navigation, asset request, interaction or preference emulation.",
   "Only colorScheme, forcedColors, contrast, reducedMotion, reducedTransparency, reducedData, monochrome and focus outline candidates were inspected. Other preferences in the registry were not inspected in this slice."
@@ -310,6 +313,9 @@ export function buildUserPreferenceEvidenceArtifact(raw, options = {}) {
   const limits = { ...USER_PREFERENCE_PASSIVE_LIMITS, ...(options.limits ?? {}) };
   const pageUrl = options.pageUrl || raw?.pageUrl || null;
   const issues = coverageIssuesFrom(raw);
+  for (const issue of Array.isArray(raw?.styleSourceIssues) ? raw.styleSourceIssues : []) {
+    if (typeof issue === "string" && issue) issues.push(safeString(issue, 300));
+  }
   const candidates = [];
   const redactionRemoved = new Set();
 
@@ -360,6 +366,47 @@ export function buildUserPreferenceEvidenceArtifact(raw, options = {}) {
             pageUrl
           ),
           limitations: observationLimitations(classification.preferenceId, classification.signalKind)
+        })
+      );
+    }
+  }
+
+  for (const sourceDocument of Array.isArray(raw?.styleSourceDocuments) ? raw.styleSourceDocuments : []) {
+    if (!sourceDocument || typeof sourceDocument.url !== "string" || typeof sourceDocument.text !== "string") {
+      issues.push("A captured stylesheet source document was malformed and was not inspected.");
+      continue;
+    }
+    const recognized = recognizeUserPreferenceCssSource(sourceDocument.text);
+    if (!recognized.ok) {
+      issues.push(`A captured stylesheet source document could not be recognized: ${recognized.errors.join("; ")}`);
+      continue;
+    }
+    for (const match of recognized.matches) {
+      const preference = USER_PREFERENCE_PASSIVE_PREFERENCES.find((item) => item.id === match.preferenceId);
+      if (!preference) continue;
+      const excerpt = safeString(
+        sourceDocument.text.slice(match.sourceOffset, match.sourceOffset + 120).replace(/\s+/g, " ").trim(),
+        120
+      );
+      const limitations = observationLimitations(match.preferenceId, match.signalKind);
+      limitations.push("This is a static CSS source fallback for a stylesheet whose CSSOM rules were not readable; selectors, cascade and applicability were not validated.");
+      candidates.push(
+        createUserPreferenceObservation({
+          preferenceId: match.preferenceId,
+          inspectionId: preference.inspectionId,
+          signalKind: match.signalKind,
+          confidence: "candidate",
+          mechanism: "css-source",
+          value: safeString(`CSS source at offset ${match.sourceOffset}: ${excerpt}`, limits.maxSourceStringLength),
+          source: sourceForObservation(
+            {
+              url: cleanObservationUrl(sourceDocument.url, pageUrl, redactionRemoved),
+              selector: null,
+              condition: `CSS source at offset ${match.sourceOffset}`
+            },
+            pageUrl
+          ),
+          limitations
         })
       );
     }
@@ -491,6 +538,7 @@ async function evaluatePassiveDocument(page, limits, mediaPatternSource, valuePa
           declarationsExamined: 0,
           styleAttributesSeen: 0,
           cssomDeniedSheets: 0,
+          cssomDeniedSheetUrls: [],
           ruleReadErrors: 0,
           limitsReached: [],
           timeBudgetReached: false
@@ -700,6 +748,7 @@ async function evaluatePassiveDocument(page, limits, mediaPatternSource, valuePa
           rules = sheet.cssRules;
         } catch {
           out.coverage.cssomDeniedSheets += 1;
+          if (/^https?:/i.test(sheetUrl)) out.coverage.cssomDeniedSheetUrls.push(sheetUrl);
           return;
         }
         out.coverage.sheetsRead += 1;
@@ -795,10 +844,16 @@ export async function collectUserPreferenceEvidenceFromPage(page, options = {}) 
         { ...options, pageUrl: fallbackUrl }
       );
     }
+    const deniedSheetUrls = new Set(evaluated.value?.coverage?.cssomDeniedSheetUrls ?? []);
+    const styleSourceDocuments = (Array.isArray(options.styleSourceDocuments)
+      ? options.styleSourceDocuments
+      : []).filter((document) => deniedSheetUrls.has(document?.url));
     return buildUserPreferenceEvidenceArtifact({
       ...evaluated.value,
       requestHeaders: options.requestHeaders,
-      responseHeaders: options.responseHeaders
+      responseHeaders: options.responseHeaders,
+      styleSourceDocuments,
+      styleSourceIssues: deniedSheetUrls.size > 0 ? options.styleSourceIssues : []
     }, {
       ...options,
       pageUrl: evaluated.value?.pageUrl || fallbackUrl
