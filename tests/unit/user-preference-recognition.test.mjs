@@ -117,6 +117,66 @@ test("CSS source scanning ignores comments and quoted examples but keeps bounded
   assert.equal(batch.matches[0].input, "cssSource");
 });
 
+test("header recognition rejects malformed input and never echoes unrelated header values", () => {
+  assert.equal(recognizeUserPreferenceRecord({ requestHeaders: [] }).ok, false);
+  assert.equal(recognizeUserPreferenceRecord({ responseHeaders: { Vary: 42 } }).ok, false);
+  assert.equal(
+    recognizeUserPreferenceRecord(
+      { requestHeaders: { "Sec-CH-Prefers-Color-Scheme": "dark" } },
+      { limits: { maxHeaderEntries: 0 } }
+    ).ok,
+    false
+  );
+  const ignored = recognizeUserPreferenceRecord({
+    requestHeaders: { Cookie: ["session=do-not-leak", "x".repeat(3000)] },
+    responseHeaders: { "Set-Cookie": ["secret=value"], Vary: "*" }
+  });
+  assert.equal(ignored.ok, true);
+  assert.deepEqual(ignored.matches, []);
+  assert.equal(JSON.stringify(ignored).includes("do-not-leak"), false);
+});
+
+test("header observations preserve environment and negotiation metadata as separate evidence", () => {
+  const artifact = buildUserPreferenceEvidenceArtifact(
+    {
+      pageUrl: "https://example.invalid/page",
+      mediaSignals: [],
+      declarations: [],
+      requestHeaders: {
+        "Sec-CH-Prefers-Color-Scheme": "dark",
+        "Save-Data": "on",
+        Cookie: "session=do-not-leak"
+      },
+      responseHeaders: {
+        "Accept-CH": "Sec-CH-Prefers-Color-Scheme",
+        "Vary": "Sec-CH-Prefers-Color-Scheme, Save-Data"
+      },
+      coverage: coverage()
+    },
+    {
+      pageUrl: "https://example.invalid/page",
+      browser: "chromium",
+      browserVersion: "test",
+      viewport: { width: 1280, height: 800 },
+      generatedAt: "2026-12-28T00:00:00.000Z"
+    }
+  );
+  assert.deepEqual(validateUserPreferenceEvidence(artifact), { ok: true, errors: [] });
+  const request = artifact.observations.find((entry) => entry.mechanism === "http-request"
+    && entry.preferenceId === "colorScheme");
+  assert.equal(request.signalKind, "environment");
+  assert.equal(request.confidence, "observed");
+  assert.equal(request.value, "request header sec-ch-prefers-color-scheme");
+  assert.equal(request.source.condition, "request header sec-ch-prefers-color-scheme");
+  const metadata = artifact.observations.filter((entry) => entry.mechanism === "http-response"
+    && entry.preferenceId === "colorScheme");
+  assert.equal(metadata.length, 2);
+  assert.ok(metadata.every((entry) => entry.signalKind === "metadata" && entry.confidence === "candidate"));
+  assert.ok(artifact.observations.some((entry) => entry.preferenceId === "reducedData"
+    && entry.mechanism === "http-request"));
+  assert.equal(JSON.stringify(artifact).includes("do-not-leak"), false);
+});
+
 test("page keys preserve addressing queries as opaque identity while evidence URLs stay redacted", () => {
   const first = createUserPreferencePageKey(
     "https://Example.COM/path?key=SiteNotices_CookiesPolicy#section"

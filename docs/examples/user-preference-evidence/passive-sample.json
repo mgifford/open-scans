@@ -5,7 +5,7 @@
   "generatedAt": "2026-12-27T00:00:00.000Z",
   "collector": {
     "id": "open-scans-user-preference-passive/1",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "limits": {
       "maxStyleSheets": 64,
       "maxRules": 4000,
@@ -40,7 +40,7 @@
       "generatedAt": "2026-12-27T00:00:00.000Z",
       "collector": {
         "id": "open-scans-user-preference-passive/1",
-        "version": "1.2.0"
+        "version": "1.3.0"
       },
       "context": {
         "url": "https://example.invalid/passive-fixture",
@@ -59,7 +59,7 @@
         {
           "inspectionId": "insp-color-scheme-source",
           "preferenceId": "colorScheme",
-          "scope": "main-document CSSOM, style attributes and media attributes for colour scheme",
+          "scope": "main-document CSSOM, style attributes, media attributes and navigation preference hints for colour scheme",
           "outcome": "observed",
           "reason": null,
           "limitations": []
@@ -99,7 +99,7 @@
         {
           "inspectionId": "insp-reduced-data-source",
           "preferenceId": "reducedData",
-          "scope": "main-document CSSOM and media attributes for reduced data",
+          "scope": "main-document CSSOM, media attributes and Save-Data hint for reduced data",
           "outcome": "observed",
           "reason": null,
           "limitations": []
@@ -107,7 +107,7 @@
         {
           "inspectionId": "insp-reduced-motion-source",
           "preferenceId": "reducedMotion",
-          "scope": "main-document CSSOM and media attributes for reduced motion",
+          "scope": "main-document CSSOM, media attributes and navigation preference hints for reduced motion",
           "outcome": "not-observed",
           "reason": null,
           "limitations": []
@@ -439,7 +439,7 @@
         }
       ],
       "limitations": [
-        "Only the top-level document's accessible CSSOM, inline style attributes and media attributes were inspected. Shadow roots, frames, scripts, HTTP headers, source bodies, page interactions and real platform settings were not inspected.",
+        "Only the top-level document's accessible CSSOM, inline style attributes, media attributes and selected navigation request/response preference hints (Save-Data, Accept-CH, Critical-CH, Vary and two Sec-CH-Prefers hints) were inspected. Shadow roots, frames, scripts, other HTTP headers, source bodies, page interactions and real platform settings were not inspected.",
         "A declaration or media query is an implementation or risk signal. It does not establish that the declaration applies, that a user preference is respected, or that the page meets EN 301 549 clause 9.7.",
         "This passive capture used the existing navigation. It made no additional browser launch, navigation, asset request, interaction or preference emulation.",
         "Only colorScheme, forcedColors, contrast, reducedMotion, reducedTransparency, reducedData, monochrome and focus outline candidates were inspected. Other preferences in the registry were not inspected in this slice."

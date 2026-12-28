@@ -135,6 +135,21 @@ Residual browser/subresource and DNS-rebinding limits are documented in
 job and artifact boundary, not a claim of a complete network sandbox, are the
 primary containment for a browser process handling an untrusted page.
 
+### December 2026: user-preference P1e navigation preference headers (#556, PR #577)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Pure header classifier | Added exact-name classification for two Sec-CH preference hints, Save-Data: on, and response Accept-CH/Critical-CH/Vary metadata with candidate confidence |
+| Passive capture | Wired existing navigation request/response headers into evidence as http-request environment and http-response metadata observations; unrelated headers and cookie values are ignored; collector version 1.3.0 |
+| Verification | Added header golden vectors, malformed-input/privacy tests and a Chromium navigation-header integration assertion; full suite result is in the PR and handoff |
+
+Scope is limited to the main navigation's selected headers. Subresource
+headers, response-body capture, runtime signals, controls and platform
+settings remain later work.
+
 ### December 2026: user-preference P1d CSS source recognition (#556, PR #576)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human

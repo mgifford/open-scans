@@ -1,7 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-28
-**Current checkpoint:** `135112e5` on `main` — P3a optional report summary
+**Current checkpoint:** `3c2923bb` on `main` — P1d CSS source recognition
+(#556, PR [#576](https://github.com/mgifford/open-scans/pull/576), merged).
+**Previous checkpoint:** `135112e5` on `main` — P3a optional report summary
 (#556, PR [#574](https://github.com/mgifford/open-scans/pull/574), merged).
 **Previous checkpoint:** `88ac141c` on `main` — scanner workflow and
 target-boundary hardening ([#575](https://github.com/mgifford/open-scans/pull/575), merged).
@@ -14,8 +16,8 @@ coverage (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merg
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
-**Open PR:** [#576](https://github.com/mgifford/open-scans/pull/576) on
-`feat/user-preference-source-recognition` — P1d CSS source-text recognition
+**Open PR:** [#577](https://github.com/mgifford/open-scans/pull/577) on
+`feat/user-preference-header-signals` — P1e navigation preference headers
 (#556), not merged.
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
@@ -86,14 +88,37 @@ schemas or tests. Process lessons from this workstream are in
   [SCANNER-SECURITY-BOUNDARIES.md](SCANNER-SECURITY-BOUNDARIES.md). CI passed
   (Lint and unit tests, bdd-acceptance, CodeQL analyses and AccessLint);
   PR merged. P3a also merged separately as `135112e5`.
-- **Next safe step:** review P1d PR #576. Consider connect-time DNS pinning and
-  full proxy-level request filtering as a follow-up if the threat model
-  requires subresource or rebinding protection.
+- **Next safe step:** review P1e PR #577. Consider connect-time DNS pinning and
+  full proxy-level request filtering as a follow-up if the threat model requires
+  subresource or rebinding protection.
+
+## 2026-12-28 user-preference P1e navigation preference headers (#556, PR #577)
+
+- **Open PR:** [#577](https://github.com/mgifford/open-scans/pull/577) on
+  `feat/user-preference-header-signals`; not merged.
+- **What changed:** added `classifyUserPreferenceHeaders()` and optional request/
+  response header maps to the shared record/JSONL input. The passive collector
+  now inspects the existing navigation response for the two known preference
+  client hints, Save-Data, Accept-CH, Critical-CH and Vary. Request hints are
+  `environment`; response negotiation entries are `metadata` candidates.
+  Unrelated headers are ignored and never serialized. Collector version is
+  `1.3.0`; limits and samples are regenerated.
+- **Verified:** `npm run lint` passed. Recognition plus passive/browser tests:
+  22 passed. Full `npm test` on local Node v22.23.5: 1,709 tests, 1,708 passed,
+  1 skipped, 0 failed, exit 0. The regenerated measurement is 2.718 ms median,
+  zero capture-time requests and a 21,017-byte collection.
+- **Not verified / open:** only the main navigation's selected headers are
+  inspected; subresource headers, other hints, response-body capture, JS/runtime,
+  controls and platform settings remain later. CI passed (Lint and unit tests,
+  CodeQL analyses and AccessLint); human review pending.
+- **Next safe step:** review PR #577. A separately bounded response-body capture
+  slice could connect P1d CSS recognition to CSSOM-denied materials; do not
+  infer absence or jump to #560 profiles.
 
 ## 2026-12-28 user-preference P1d bounded CSS source recognition (#556, PR #576)
 
-- **Open PR:** [#576](https://github.com/mgifford/open-scans/pull/576) on
-  `feat/user-preference-source-recognition`; not merged.
+- **Merged:** [#576](https://github.com/mgifford/open-scans/pull/576) as
+  `3c2923bb` on 2026-12-28. The rest of this entry was written before the merge.
 - **What changed:** added `recognizeUserPreferenceCssSource()` and optional
   `cssSource` accepted by `recognizeUserPreferenceRecord()`/the JSONL CLI. It
   masks comments, quoted strings and `url()` payloads, then matches
@@ -107,10 +132,10 @@ schemas or tests. Process lessons from this workstream are in
   not validate selectors, cascade/applicability/syntax, and does not accept raw
   HTML, script, headers, control labels or runtime calls. The browser collector
   does not yet capture stylesheet response bodies. CI passed (Lint and unit
-  tests, CodeQL analyses and AccessLint); human review pending.
-- **Next safe step:** review PR #576. A separate bounded response-body capture
-  slice could connect the recognizer to CSSOM-denied materials; do not infer
-  absence or jump to #560 profiles.
+  tests, CodeQL analyses and AccessLint); the PR merged.
+- **Next safe step:** review P1e PR #577. A separate bounded response-body
+  capture slice could connect the recognizer to CSSOM-denied materials; do not
+  infer absence or jump to #560 profiles.
 
 ## 2026-12-27 user-preference P3a optional report summary (#556, PR #574)
 

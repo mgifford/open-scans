@@ -172,6 +172,111 @@
           }
         ]
       }
+    },
+    {
+      "id": "header-negotiation-and-environment",
+      "purpose": "Request hints and Save-Data are environment observations; response negotiation headers are metadata candidates; cookie is ignored.",
+      "input": {
+        "requestHeaders": {
+          "Sec-CH-Prefers-Color-Scheme": "dark",
+          "Sec-CH-Prefers-Reduced-Motion": "reduce",
+          "Save-Data": "on",
+          "Cookie": "session=ignore"
+        },
+        "responseHeaders": {
+          "Accept-CH": "Sec-CH-Prefers-Color-Scheme, Sec-CH-Prefers-Reduced-Motion",
+          "Critical-CH": "Sec-CH-Prefers-Color-Scheme",
+          "Vary": "Save-Data, Cookie"
+        }
+      },
+      "expected": {
+        "ok": true,
+        "matches": [
+          {
+            "input": "requestHeader",
+            "index": 0,
+            "header": "sec-ch-prefers-color-scheme",
+            "token": "sec-ch-prefers-color-scheme",
+            "preferenceId": "colorScheme",
+            "signalKind": "environment",
+            "confidence": "observed"
+          },
+          {
+            "input": "requestHeader",
+            "index": 1,
+            "header": "sec-ch-prefers-reduced-motion",
+            "token": "sec-ch-prefers-reduced-motion",
+            "preferenceId": "reducedMotion",
+            "signalKind": "environment",
+            "confidence": "observed"
+          },
+          {
+            "input": "requestHeader",
+            "index": 2,
+            "header": "save-data",
+            "token": "save-data",
+            "preferenceId": "reducedData",
+            "signalKind": "environment",
+            "confidence": "observed"
+          },
+          {
+            "input": "responseHeader",
+            "index": 0,
+            "header": "accept-ch",
+            "token": "sec-ch-prefers-color-scheme",
+            "preferenceId": "colorScheme",
+            "signalKind": "metadata",
+            "confidence": "candidate"
+          },
+          {
+            "input": "responseHeader",
+            "index": 0,
+            "header": "accept-ch",
+            "token": "sec-ch-prefers-reduced-motion",
+            "preferenceId": "reducedMotion",
+            "signalKind": "metadata",
+            "confidence": "candidate"
+          },
+          {
+            "input": "responseHeader",
+            "index": 1,
+            "header": "critical-ch",
+            "token": "sec-ch-prefers-color-scheme",
+            "preferenceId": "colorScheme",
+            "signalKind": "metadata",
+            "confidence": "candidate"
+          },
+          {
+            "input": "responseHeader",
+            "index": 2,
+            "header": "vary",
+            "token": "save-data",
+            "preferenceId": "reducedData",
+            "signalKind": "metadata",
+            "confidence": "candidate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "header-lookalikes-and-off-values",
+      "purpose": "Header names, list tokens and Save-Data values need exact boundaries; unrelated headers do not become evidence.",
+      "input": {
+        "requestHeaders": {
+          "X-Sec-CH-Prefers-Color-Scheme": "dark",
+          "Save-Data": "off",
+          "Cookie": "prefers-color-scheme=dark"
+        },
+        "responseHeaders": {
+          "X-Accept-CH": "Sec-CH-Prefers-Color-Scheme",
+          "Accept-CH": "Sec-CH-Prefers-Color-Scheme-Extra, width",
+          "Vary": "*"
+        }
+      },
+      "expected": {
+        "ok": true,
+        "matches": []
+      }
     }
   ]
 }

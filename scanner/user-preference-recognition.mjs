@@ -19,6 +19,9 @@ export const USER_PREFERENCE_RECOGNITION_LIMITS = Object.freeze({
   maxMediaItems: 500,
   maxDeclarations: 500,
   maxCssSourceLength: 60000,
+  maxHeaderEntries: 200,
+  maxHeaderNameLength: 128,
+  maxHeaderValueLength: 2048,
   maxStringLength: 8192,
   maxPropertyLength: 128
 });
@@ -167,6 +170,134 @@ export function passiveSignalsForDeclaration(property, value) {
   }
 
   return signals;
+}
+
+const PREFERENCE_CLIENT_HINTS = Object.freeze({
+  "sec-ch-prefers-color-scheme": "colorScheme",
+  "sec-ch-prefers-reduced-motion": "reducedMotion"
+});
+
+const VARIED_PREFERENCE_HEADERS = Object.freeze({
+  ...PREFERENCE_CLIENT_HINTS,
+  "save-data": "reducedData"
+});
+
+function validateHeaders(headers, field, allowedNames, caps, errors) {
+  if (headers === undefined) return {};
+  if (!isRecord(headers)) {
+    errors.push(`${field}: must be an object mapping header names to values`);
+    return {};
+  }
+  const entries = Object.entries(headers)
+    .filter(([name]) => typeof name === "string" && allowedNames.has(name.toLowerCase()));
+  if (entries.length > caps.maxHeaderEntries) {
+    errors.push(`${field}: must contain at most ${caps.maxHeaderEntries} entries`);
+    return {};
+  }
+  const normalized = {};
+  for (const [name, value] of entries) {
+    if (typeof name !== "string" || name.length === 0 || name.length > caps.maxHeaderNameLength) {
+      errors.push(`${field}: header name must be a non-empty string of at most ${caps.maxHeaderNameLength} characters`);
+      continue;
+    }
+    if (!/^[!#$%&'*+.^_`|~0-9a-z-]+$/i.test(name)) {
+      errors.push(`${field}: invalid header name '${name.slice(0, 64)}'`);
+      continue;
+    }
+    if (typeof value !== "string" || value.length > caps.maxHeaderValueLength) {
+      errors.push(`${field}.${name}: value must be a string of at most ${caps.maxHeaderValueLength} characters`);
+      continue;
+    }
+    normalized[name.toLowerCase()] = value;
+  }
+  return normalized;
+}
+
+/**
+ * Classify the small set of HTTP preference metadata relevant to this slice.
+ * Request hints and Save-Data are environment observations; Accept-CH,
+ * Critical-CH and Vary entries are negotiation metadata candidates. Inputs are
+ * name/value objects; unrelated headers (cookies, auth) are ignored and never
+ * returned in matches.
+ *
+ * @param {{requestHeaders?: Record<string,string>, responseHeaders?: Record<string,string>}} input
+ * @param {{limits?: Partial<typeof USER_PREFERENCE_RECOGNITION_LIMITS>}} [options]
+ */
+export function classifyUserPreferenceHeaders(input = {}, { limits = {} } = {}) {
+  const caps = { ...USER_PREFERENCE_RECOGNITION_LIMITS, ...limits };
+  const errors = [];
+  const requestHeaders = validateHeaders(
+    input.requestHeaders,
+    "requestHeaders",
+    new Set([...Object.keys(PREFERENCE_CLIENT_HINTS), "save-data"]),
+    caps,
+    errors
+  );
+  const responseHeaders = validateHeaders(
+    input.responseHeaders,
+    "responseHeaders",
+    new Set(["accept-ch", "critical-ch", "vary"]),
+    caps,
+    errors
+  );
+  if (errors.length > 0) return { ok: false, errors, matches: [] };
+
+  const matches = [];
+  const seen = new Set();
+  const add = (match) => {
+    const key = `${match.input}\u0000${match.index}\u0000${match.header}\u0000${match.token}\u0000${match.preferenceId}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    matches.push(match);
+  };
+
+  for (const [index, [name, value]] of Object.entries(requestHeaders).entries()) {
+    const preferenceId = PREFERENCE_CLIENT_HINTS[name];
+    if (preferenceId) {
+      add({
+        input: "requestHeader",
+        index,
+        header: name,
+        token: name,
+        preferenceId,
+        signalKind: "environment",
+        confidence: "observed"
+      });
+    } else if (name === "save-data" && value.trim().toLowerCase() === "on") {
+      add({
+        input: "requestHeader",
+        index,
+        header: name,
+        token: name,
+        preferenceId: "reducedData",
+        signalKind: "environment",
+        confidence: "observed"
+      });
+    }
+  }
+
+  for (const [index, [name, value]] of Object.entries(responseHeaders).entries()) {
+    if (name !== "accept-ch" && name !== "critical-ch" && name !== "vary") continue;
+    const mapping = name === "vary" ? VARIED_PREFERENCE_HEADERS : PREFERENCE_CLIENT_HINTS;
+    const tokens = [...new Set(
+      value.split(",").map((token) => token.trim().replace(/^"|"$/g, "").toLowerCase()).filter(Boolean)
+    )];
+    for (const token of tokens) {
+      const preferenceId = mapping[token];
+      if (!preferenceId) continue;
+      add({
+        input: "responseHeader",
+        index,
+        header: name,
+        token,
+        preferenceId,
+        signalKind: "metadata",
+        confidence: "candidate"
+      });
+    }
+  }
+
+  return { ok: true, errors: [], matches };
 }
 
 /**
@@ -326,7 +457,8 @@ export function recognizeUserPreferenceRecord(record, { limits = {} } = {}) {
     return { ok: false, errors: ["record: must be an object"], matches: [] };
   }
   for (const key of Object.keys(record)) {
-    if (key !== "media" && key !== "declarations" && key !== "cssSource") {
+    if (key !== "media" && key !== "declarations" && key !== "cssSource" &&
+        key !== "requestHeaders" && key !== "responseHeaders") {
       errors.push(`record: unexpected property '${key}'`);
     }
   }
@@ -400,5 +532,11 @@ export function recognizeUserPreferenceRecord(record, { limits = {} } = {}) {
     if (!sourceResult.ok) return { ok: false, errors: sourceResult.errors, matches: [] };
     matches.push(...sourceResult.matches);
   }
+  const headerResult = classifyUserPreferenceHeaders({
+    requestHeaders: record.requestHeaders,
+    responseHeaders: record.responseHeaders
+  }, { limits: caps });
+  if (!headerResult.ok) return { ok: false, errors: headerResult.errors, matches: [] };
+  matches.push(...headerResult.matches);
   return { ok: true, errors: [], matches };
 }
