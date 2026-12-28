@@ -106,7 +106,8 @@ schemas or tests. Process lessons from this workstream are in
 - **Not verified / open:** this is a lexical scanner, not a CSS parser. It does
   not validate selectors, cascade/applicability/syntax, and does not accept raw
   HTML, script, headers, control labels or runtime calls. The browser collector
-  does not yet capture stylesheet response bodies. CI and human review pending.
+  does not yet capture stylesheet response bodies. CI passed (Lint and unit
+  tests, CodeQL analyses and AccessLint); human review pending.
 - **Next safe step:** review PR #576. A separate bounded response-body capture
   slice could connect the recognizer to CSSOM-denied materials; do not infer
   absence or jump to #560 profiles.
