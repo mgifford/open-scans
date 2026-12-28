@@ -1,7 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-28
-**Current checkpoint:** `88ac141c` on `main` — scanner workflow and
+**Current checkpoint:** `135112e5` on `main` — P3a optional report summary
+(#556, PR [#574](https://github.com/mgifford/open-scans/pull/574), merged).
+**Previous checkpoint:** `88ac141c` on `main` — scanner workflow and
 target-boundary hardening ([#575](https://github.com/mgifford/open-scans/pull/575), merged).
 **Previous checkpoint:** `6eedb6a0` on `main` — P1c shared preference recognizer
 (#556, PR [#573](https://github.com/mgifford/open-scans/pull/573), merged).
@@ -12,9 +14,9 @@ coverage (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merg
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
-**Open PR:** [#574](https://github.com/mgifford/open-scans/pull/574) on
-`feat/user-preference-report-p3a` — P3a optional report summary and supporting
-evidence section (#556), not merged.
+**Open PR:** [#576](https://github.com/mgifford/open-scans/pull/576) on
+`feat/user-preference-source-recognition` — P1d CSS source-text recognition
+(#556), not merged.
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
 **Previous checkpoint:** `0a868300` on `main` — user-preference evidence P0
@@ -83,16 +85,36 @@ schemas or tests. Process lessons from this workstream are in
   external engine processes are not a complete network sandbox; see
   [SCANNER-SECURITY-BOUNDARIES.md](SCANNER-SECURITY-BOUNDARIES.md). CI passed
   (Lint and unit tests, bdd-acceptance, CodeQL analyses and AccessLint);
-  PR merged. The P3a PR #574 remains open separately.
-- **Next safe step:** review PR #574 (P3a) now that main includes this security
-  work. Consider connect-time DNS pinning and full proxy-level request filtering
-  as a follow-up if the threat model requires subresource or rebinding protection.
+  PR merged. P3a also merged separately as `135112e5`.
+- **Next safe step:** review P1d PR #576. Consider connect-time DNS pinning and
+  full proxy-level request filtering as a follow-up if the threat model
+  requires subresource or rebinding protection.
+
+## 2026-12-28 user-preference P1d bounded CSS source recognition (#556, PR #576)
+
+- **Open PR:** [#576](https://github.com/mgifford/open-scans/pull/576) on
+  `feat/user-preference-source-recognition`; not merged.
+- **What changed:** added `recognizeUserPreferenceCssSource()` and optional
+  `cssSource` accepted by `recognizeUserPreferenceRecord()`/the JSONL CLI. It
+  masks comments, quoted strings and `url()` payloads, then matches
+  `@media`/`@import` preludes and declaration-shaped content with source
+  offsets. Added a 60,000-character cap, unterminated-comment/string errors and
+  a CSS-source golden vector.
+- **Verified:** `npm run lint` passed. Recognition tests 7 passed. Full
+  `npm test` on local Node v22.23.5: 1,707 tests, 1,706 passed, 1 skipped, 0 failed,
+  exit 0. A JSONL smoke test with `cssSource` returned source-offset matches.
+- **Not verified / open:** this is a lexical scanner, not a CSS parser. It does
+  not validate selectors, cascade/applicability/syntax, and does not accept raw
+  HTML, script, headers, control labels or runtime calls. The browser collector
+  does not yet capture stylesheet response bodies. CI and human review pending.
+- **Next safe step:** review PR #576. A separate bounded response-body capture
+  slice could connect the recognizer to CSSOM-denied materials; do not infer
+  absence or jump to #560 profiles.
 
 ## 2026-12-27 user-preference P3a optional report summary (#556, PR #574)
 
-- **Open PR:** [#574](https://github.com/mgifford/open-scans/pull/574), branch
-  `feat/user-preference-report-p3a`, implementation commit `ed66f694`; this
-  handoff note follows it on the same branch. Not merged.
+- **Merged:** [#574](https://github.com/mgifford/open-scans/pull/574) as
+  `135112e5` on 2026-12-28. The rest of this entry was written before the merge.
 - **What changed:** added `userPreferenceEvidence` to `report.json` only when
   the optional collection exists; derived a bounded report schema with distinct
   page counts, outcomes and separated signal kinds; rendered a static
@@ -118,10 +140,10 @@ schemas or tests. Process lessons from this workstream are in
   unrelated generator drift on main; measurements came from freshly generated
   copies. The larger #556 remains open. CI passed for the implementation commit:
   CodeQL analyses, AccessLint, Lint and unit tests, bdd-acceptance and the
-  virtual screen-reader simulation. Human review is pending.
-- **Next safe step:** review PR #574. Then consider whether the next increment
-  is a separately scoped source-fallback slice or richer aggregation; do not
-  jump to #560 profiles.
+  virtual screen-reader simulation; the PR merged.
+- **Next safe step:** the separately scoped P1d pure CSS source-text slice is
+  now PR #576; the browser collector still does not capture response bodies.
+  Do not jump to #560 profiles.
 
 ## 2026-12-27 user-preference P1c shared recognizer and provenance (#556, PR #573)
 

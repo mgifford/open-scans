@@ -135,6 +135,21 @@ Residual browser/subresource and DNS-rebinding limits are documented in
 job and artifact boundary, not a claim of a complete network sandbox, are the
 primary containment for a browser process handling an untrusted page.
 
+### December 2026: user-preference P1d CSS source recognition (#556, PR #576)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Pure CSS-source scanner | Extended the dependency-free recognizer to mask comments, quoted strings and url() payloads, then scan @media/@import preludes and declaration-shaped CSS with source offsets |
+| Shared input | Added optional `cssSource` to records and the JSONL contract with a 60,000-character cap and malformed-CSS errors; existing media/declaration inputs are unchanged |
+| Verification | Added a comments/strings/offsets golden vector and malformed/oversized tests; full suite result is recorded in the PR and handoff |
+
+This is a lexical scanner only; selectors, cascade/applicability/syntax, HTML,
+headers, controls, runtime calls and browser response-body capture remain later
+work.
+
 ### December 2026: user-preference P3a optional report summary (#556, PR #574)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human

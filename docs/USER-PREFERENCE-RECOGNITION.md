@@ -1,12 +1,13 @@
 # P1c–P1d: dependency-free preference recognition and bounded JSONL
 
-**Status:** merged in [#573](https://github.com/mgifford/open-scans/pull/573). This is the shared-consumer slice requested by
+**Status:** P1c merged in [#573](https://github.com/mgifford/open-scans/pull/573); the P1d CSS-source extension is
+[PR #576](https://github.com/mgifford/open-scans/pull/576). This is the shared-consumer slice requested by
 the downstream note on [#556](https://github.com/mgifford/open-scans/issues/556#issuecomment-8109425623).
 It did not add a report field and does not make Playwright a requirement for
 consumers. P3a now adds an optional report summary and supporting section from
 the evidence it collects; see [USER-PREFERENCE-REPORT.md](USER-PREFERENCE-REPORT.md).
 The P1d extension below adds bounded CSS source-text recognition without
-changing existing media/declaration semantics.
+changing existing media/declaration semantics; it is not merged yet.
 
 ## Pure module
 
