@@ -1,7 +1,8 @@
 # P1c–P1e: dependency-free preference recognition and bounded JSONL
 
 **Status:** P1c merged in [#573](https://github.com/mgifford/open-scans/pull/573); the P1d CSS-source extension merged in
-[#576](https://github.com/mgifford/open-scans/pull/576). The P1e header extension is in review on this branch. This is the shared-consumer slice requested by
+[#576](https://github.com/mgifford/open-scans/pull/576). The P1e header extension is
+[PR #577](https://github.com/mgifford/open-scans/pull/577). This is the shared-consumer slice requested by
 the downstream note on [#556](https://github.com/mgifford/open-scans/issues/556#issuecomment-8109425623).
 It did not add a report field and does not make Playwright a requirement for
 consumers. P3a now adds an optional report summary and supporting section from
