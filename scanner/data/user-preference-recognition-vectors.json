@@ -455,6 +455,120 @@
           }
         ]
       }
+    },
+    {
+      "id": "script-source-preference-api-and-direct-listeners",
+      "purpose": "Recognizes only static navigator.preferences property/override tokens and directly chained matchMedia change listeners; comments, strings, unknown properties, non-change events and separately held MediaQueryList listeners do not match.",
+      "input": {
+        "scriptSource": "// navigator.preferences.colorScheme\nconst quoted = \"navigator.preferences.contrast\";\nconst unknown = navigator.preferences.unknownPreference;\nnavigator.preferences.colorScheme.value;\nnavigator?.preferences?.reducedMotion?.value;\nnavigator.preferences.contrast.requestOverride(\"more\");\nnavigator.preferences.reducedData.clearOverride();\nwindow.matchMedia(\"(prefers-contrast: more)\").addEventListener(\"change\", () => {});\nwindow.matchMedia(\"(monochrome: 1)\").addListener(() => {});\nwindow.matchMedia(\"(prefers-reduced-motion: reduce)\").addEventListener(\"input\", () => {});\nconst query = window.matchMedia(\"(prefers-reduced-transparency: reduce)\");\nquery.addEventListener(\"change\", () => {});"
+      },
+      "expected": {
+        "ok": true,
+        "matches": [
+          {
+            "input": "scriptSource",
+            "preferenceId": "contrast",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "matchMedia",
+            "query": "(prefers-contrast: more)",
+            "sourceOffset": 344
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "contrast",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "matchMedia-listener",
+            "query": "(prefers-contrast: more)",
+            "sourceOffset": 344
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "monochrome",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "matchMedia",
+            "query": "(monochrome: 1)",
+            "sourceOffset": 428
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "monochrome",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "matchMedia-listener",
+            "query": "(monochrome: 1)",
+            "sourceOffset": 428
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "reducedMotion",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "matchMedia",
+            "query": "(prefers-reduced-motion: reduce)",
+            "sourceOffset": 488
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "reducedTransparency",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "matchMedia",
+            "query": "(prefers-reduced-transparency: reduce)",
+            "sourceOffset": 593
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "colorScheme",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "navigator.preferences.colorScheme",
+            "sourceOffset": 143
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "reducedMotion",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "navigator.preferences.reducedMotion",
+            "sourceOffset": 184
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "contrast",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "navigator.preferences.contrast",
+            "sourceOffset": 230
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "contrast",
+            "signalKind": "override-candidate",
+            "confidence": "candidate",
+            "token": "navigator.preferences.contrast.requestOverride",
+            "sourceOffset": 230
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "reducedData",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "navigator.preferences.reducedData",
+            "sourceOffset": 286
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "reducedData",
+            "signalKind": "override-candidate",
+            "confidence": "candidate",
+            "token": "navigator.preferences.reducedData.clearOverride",
+            "sourceOffset": 286
+          }
+        ]
+      }
     }
   ]
 }

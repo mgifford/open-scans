@@ -411,6 +411,45 @@ test("delivered script source tokens become candidate observations without execu
   assert.deepEqual(artifact.redaction, { applied: true, removed: ["query"] });
 });
 
+test("preference API and direct matchMedia listener tokens stay candidate evidence", () => {
+  const artifact = build(
+    baseRaw({
+      scriptSourceDocuments: [
+        {
+          url: "https://example.invalid/preferences.js",
+          text: [
+            'navigator.preferences.colorScheme.requestOverride("dark");',
+            'window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => {});'
+          ].join("\n")
+        }
+      ]
+    })
+  );
+
+  assert.deepEqual(validateUserPreferenceEvidence(artifact), { ok: true, errors: [] });
+  const observations = artifact.observations.filter((entry) => entry.mechanism === "script-token");
+  assert.equal(observations.length, 4);
+  const api = observations.find((entry) =>
+    entry.preferenceId === "colorScheme"
+    && entry.signalKind === "implementation"
+    && entry.value.includes("navigator.preferences.colorScheme")
+  );
+  assert.ok(api);
+  assert.ok(api.limitations.some((limitation) => /User Preferences API is experimental/.test(limitation)));
+  const override = observations.find((entry) => entry.signalKind === "override-candidate");
+  assert.ok(override);
+  assert.equal(override.preferenceId, "colorScheme");
+  assert.equal(override.confidence, "candidate");
+  assert.match(override.value, /\(navigator\.preferences\.colorScheme\.requestOverride\)/);
+  const listener = observations.find((entry) =>
+    entry.preferenceId === "reducedMotion" && entry.value.includes("(matchMedia-listener)")
+  );
+  assert.ok(listener);
+  assert.equal(listener.signalKind, "implementation");
+  assert.equal(listener.confidence, "candidate");
+  assert.ok(listener.limitations.some((limitation) => /directly chained listener token/.test(limitation)));
+});
+
 test("inline script source tokens keep the top-level page URL and selector provenance", () => {
   const artifact = build(
     baseRaw({
@@ -931,7 +970,7 @@ test("the committed passive example and measurement satisfy the same collection 
   assert.equal(PASSIVE_SAMPLE.pages.length, 1);
   assert.equal(PASSIVE_SAMPLE.pages[0].synthetic, true);
   assert.equal(PASSIVE_SAMPLE.pages[0].context.url, "https://example.invalid/passive-fixture");
-  assert.equal(PASSIVE_SAMPLE.collector.version, "1.8.0");
+  assert.equal(PASSIVE_SAMPLE.collector.version, "1.9.0");
   assert.equal(PASSIVE_SAMPLE.summary.observations, 16);
   assert.equal(PASSIVE_SAMPLE.summary.inspectionsByOutcome.observed, 7);
   assert.equal(PASSIVE_SAMPLE.summary.inspectionsByOutcome["not-observed"], 1);

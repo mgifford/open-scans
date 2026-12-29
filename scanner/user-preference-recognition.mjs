@@ -661,9 +661,19 @@ function readStaticJavaScriptString(source, start) {
   return null;
 }
 
+function matchMediaChangeListener(scriptText, masked, literalEnd) {
+  const tail = masked.slice(literalEnd);
+  const call = /^\s*\)\s*(?:\?\.|\.)\s*(addEventListener|addListener)\s*\(/.exec(tail);
+  if (!call) return null;
+  if (call[1] === "addListener") return call[1];
+  const event = readStaticJavaScriptString(scriptText, literalEnd + call[0].length);
+  return event?.value === "change" ? call[1] : null;
+}
+
 /**
- * Scan already-delivered JavaScript source for literal matchMedia() queries
- * and navigator.connection.saveData references. Comments and quoted code
+ * Scan already-delivered JavaScript source for literal matchMedia() queries,
+ * direct matchMedia change listeners, navigator.connection.saveData references
+ * and User Preferences API property/override tokens. Comments and quoted code
  * examples are ignored. This is deliberately lexical, not a JS parser or
  * runtime proof; results are candidates only.
  *
@@ -697,6 +707,20 @@ export function recognizeUserPreferenceScriptSource(scriptText, { limits = {} } 
         sourceOffset: match.index
       });
     }
+    const listener = matchMediaChangeListener(scriptText, masked, literal.end);
+    if (listener) {
+      for (const preferenceId of passivePreferencesInQuery(literal.value)) {
+        matches.push({
+          input: "scriptSource",
+          preferenceId,
+          signalKind: "implementation",
+          confidence: "candidate",
+          token: "matchMedia-listener",
+          query: literal.value,
+          sourceOffset: match.index
+        });
+      }
+    }
   }
   const saveDataPattern = /\bnavigator\s*\.\s*connection\s*\.\s*saveData\b/g;
   for (const match of masked.matchAll(saveDataPattern)) {
@@ -708,6 +732,31 @@ export function recognizeUserPreferenceScriptSource(scriptText, { limits = {} } 
       token: "navigator.connection.saveData",
       sourceOffset: match.index
     });
+  }
+  const preferenceApiPattern = /\bnavigator\s*(?:\?\.|\.)\s*preferences\s*(?:\?\.|\.)\s*(colorScheme|contrast|reducedMotion|reducedTransparency|reducedData)\b/g;
+  for (const match of masked.matchAll(preferenceApiPattern)) {
+    const property = match[1];
+    matches.push({
+      input: "scriptSource",
+      preferenceId: property,
+      signalKind: "implementation",
+      confidence: "candidate",
+      token: `navigator.preferences.${property}`,
+      sourceOffset: match.index
+    });
+    const override = /^\s*(?:\?\.|\.)\s*(requestOverride|clearOverride)\s*\(/.exec(
+      masked.slice(match.index + match[0].length)
+    );
+    if (override) {
+      matches.push({
+        input: "scriptSource",
+        preferenceId: property,
+        signalKind: "override-candidate",
+        confidence: "candidate",
+        token: `navigator.preferences.${property}.${override[1]}`,
+        sourceOffset: match.index
+      });
+    }
   }
   return { ok: true, errors: [], matches };
 }

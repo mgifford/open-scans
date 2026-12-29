@@ -50,7 +50,7 @@ import {
 
 export const USER_PREFERENCE_PASSIVE_COLLECTOR = Object.freeze({
   id: "open-scans-user-preference-passive/1",
-  version: "1.8.0"
+  version: "1.9.0"
 });
 export const USER_PREFERENCE_EVIDENCE_COLLECTION_SCHEMA_VERSION =
   "user-preference-evidence-collection/1";
@@ -370,6 +370,12 @@ export function buildUserPreferenceEvidenceArtifact(raw, options = {}) {
       limitations.push(inline
         ? "This is a static inline JavaScript source token from the top-level document; execution, listener registration and runtime effect were not verified."
         : "This is a static JavaScript source token from a script response delivered by the existing navigation; execution, listener registration and runtime effect were not verified.");
+      if (match.token === "matchMedia-listener") {
+        limitations.push("This directly chained listener token does not show that the listener was registered, the callback ran or a preference effect occurred.");
+      }
+      if (String(match.token).startsWith("navigator.preferences.")) {
+        limitations.push("The User Preferences API is experimental; this token does not show that it is available or used at runtime, and the scanner did not request an override.");
+      }
       candidates.push(
         createUserPreferenceObservation({
           preferenceId: match.preferenceId,
