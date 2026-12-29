@@ -417,6 +417,44 @@
           }
         ]
       }
+    },
+    {
+      "id": "script-source-matchmedia-and-save-data",
+      "purpose": "Only literal matchMedia queries in code positions and navigator.connection.saveData become candidate script-source tokens; comments, string examples and dynamic queries do not.",
+      "input": {
+        "scriptSource": "// window.matchMedia(\"(prefers-color-scheme: dark)\")\nconst sample = \"window.matchMedia('(prefers-contrast: more)')\";\nconst query = \"(prefers-reduced-transparency: reduce)\";\nwindow.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nwindow.matchMedia(`(prefers-reduced-transparency: reduce)`).matches;\nwindow.matchMedia(query).matches;\nnavigator.connection.saveData;"
+      },
+      "expected": {
+        "ok": true,
+        "matches": [
+          {
+            "input": "scriptSource",
+            "preferenceId": "reducedMotion",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "matchMedia",
+            "query": "(prefers-reduced-motion: reduce)",
+            "sourceOffset": 180
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "reducedTransparency",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "matchMedia",
+            "query": "(prefers-reduced-transparency: reduce)",
+            "sourceOffset": 243
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "reducedData",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "navigator.connection.saveData",
+            "sourceOffset": 339
+          }
+        ]
+      }
     }
   ]
 }

@@ -135,6 +135,20 @@ Residual browser/subresource and DNS-rebinding limits are documented in
 job and artifact boundary, not a claim of a complete network sandbox, are the
 primary containment for a browser process handling an untrusted page.
 
+### December 2026: user-preference P1i literal JavaScript source tokens (#556, PR #581)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Script-source recognizer | Added dependency-free literal matchMedia query and navigator.connection.saveData recognition, masked comments and quoted examples, and retained source offsets |
+| Shared input | Added optional scriptSource to record/JSONL input with a 60,000-character cap; candidates are confidence candidate, not runtime evidence |
+| Verification | Added a golden vector with comment/string/dynamic-query negatives and malformed-input tests; full suite result is in the PR and handoff |
+
+This is lexical script-source scanning only. It does not execute or instrument
+scripts, capture script bodies or prove listener/effect behaviour.
+
 ### December 2026: user-preference P1h color-scheme meta evidence (#556, PR #580)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
