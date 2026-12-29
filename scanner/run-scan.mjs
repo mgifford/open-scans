@@ -64,7 +64,10 @@ import {
   partitionUserPreferenceEvidenceResults,
   writeUserPreferenceEvidenceCollection
 } from "./user-preference-passive.mjs";
-import { startUserPreferenceStyleSourceCapture } from "./user-preference-style-source-capture.mjs";
+import {
+  startUserPreferenceScriptSourceCapture,
+  startUserPreferenceStyleSourceCapture
+} from "./user-preference-response-source-capture.mjs";
 import {
   buildUserPreferenceEvidenceReportSummary,
   renderUserPreferenceEvidenceMarkdown
@@ -1208,6 +1211,9 @@ export async function runAxeAudit(
       const styleSourceCapture = captureUserPreferences
         ? startUserPreferenceStyleSourceCapture(page)
         : null;
+      const scriptSourceCapture = captureUserPreferences
+        ? startUserPreferenceScriptSourceCapture(page)
+        : null;
       let loadedFromSnapshot = false;
       let navigationResponse = null;
       const navigationStarted = Date.now();
@@ -1252,6 +1258,7 @@ export async function runAxeAudit(
       if (captureUserPreferences) {
         try {
           let capturedStyleSources = { documents: [], issues: [] };
+          let capturedScriptSources = { documents: [], issues: [] };
           if (styleSourceCapture) {
             try {
               capturedStyleSources = await styleSourceCapture.finish();
@@ -1259,6 +1266,16 @@ export async function runAxeAudit(
               capturedStyleSources = {
                 documents: [],
                 issues: [`Style source capture failed: ${error instanceof Error ? error.message : String(error)}`]
+              };
+            }
+          }
+          if (scriptSourceCapture) {
+            try {
+              capturedScriptSources = await scriptSourceCapture.finish();
+            } catch (error) {
+              capturedScriptSources = {
+                documents: [],
+                issues: [`Script source capture failed: ${error instanceof Error ? error.message : String(error)}`]
               };
             }
           }
@@ -1277,6 +1294,8 @@ export async function runAxeAudit(
             responseHeaders: navigationResponse?.headers?.() ?? {},
             styleSourceDocuments: capturedStyleSources.documents,
             styleSourceIssues: capturedStyleSources.issues,
+            scriptSourceDocuments: capturedScriptSources.documents,
+            scriptSourceIssues: capturedScriptSources.issues,
             // This is the colour-scheme state of the initial page context,
             // before the legacy dark-mode emulation below changes the page.
             requestedPreferenceProfile:

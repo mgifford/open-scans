@@ -6,7 +6,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { runAxeAudit } from "../../scanner/run-scan.mjs";
-import { startUserPreferenceStyleSourceCapture } from "../../scanner/user-preference-style-source-capture.mjs";
+import {
+  startUserPreferenceScriptSourceCapture,
+  startUserPreferenceStyleSourceCapture
+} from "../../scanner/user-preference-response-source-capture.mjs";
 import {
   USER_PREFERENCE_PAGE_EVIDENCE,
   USER_PREFERENCE_PASSIVE_FILE,
@@ -369,6 +372,58 @@ test("partial CSSOM and caps stay partial rather than becoming absence", () => {
   assert.match(malformed.inspections[0].reason, /No valid passive capture coverage/);
 });
 
+test("delivered script source tokens become candidate observations without execution claims", () => {
+  const artifact = build(
+    baseRaw({
+      scriptSourceDocuments: [
+        {
+          url: "https://example.invalid/theme.js?token=fixture",
+          text: [
+            "// window.matchMedia('(prefers-reduced-motion: reduce)')",
+            'window.matchMedia("(prefers-color-scheme: dark)");',
+            "if (navigator.connection) { void navigator.connection.saveData; }"
+          ].join("\n")
+        }
+      ]
+    })
+  );
+
+  assert.deepEqual(validateUserPreferenceEvidence(artifact), { ok: true, errors: [] });
+  const observations = artifact.observations.filter((entry) => entry.mechanism === "script-token");
+  assert.equal(observations.length, 2);
+  assert.ok(observations.some((entry) =>
+    entry.preferenceId === "colorScheme"
+    && entry.signalKind === "implementation"
+    && entry.confidence === "candidate"
+    && entry.source.url === "https://example.invalid/theme.js"
+    && entry.source.origin === "https://example.invalid"
+    && entry.source.sameOrigin === true
+    && /JavaScript source at offset \d+ \(matchMedia\)/.test(entry.value)
+  ));
+  assert.ok(observations.some((entry) =>
+    entry.preferenceId === "reducedData"
+    && entry.value.includes("navigator.connection.saveData")
+  ));
+  assert.ok(observations.every((entry) =>
+    entry.limitations.some((limitation) => /execution, listener registration and runtime effect/.test(limitation))
+  ));
+  assert.equal(observations.some((entry) => entry.value.includes("prefers-reduced-motion")), false);
+  assert.deepEqual(artifact.redaction, { applied: true, removed: ["query"] });
+});
+
+test("a malformed captured script document makes coverage partial instead of claiming absence", () => {
+  const artifact = build(
+    baseRaw({
+      scriptSourceDocuments: [
+        { url: "https://example.invalid/broken.js", text: 'window.matchMedia("unterminated' }
+      ]
+    })
+  );
+  assert.equal(artifact.inspections.every((entry) => entry.outcome === "partial"), true);
+  assert.match(artifact.inspections[0].reason, /captured script source document could not be recognized/);
+  assert.equal(artifact.observations.length, 0);
+});
+
 test("failed capture is a validated error document with explicit coverage outcomes", () => {
   const failed = buildFailedUserPreferenceEvidenceArtifact(new Error("evaluate failed"), {
     pageUrl: "https://example.invalid/page",
@@ -547,6 +602,68 @@ test("an inaccessible cross-origin stylesheet makes CSSOM coverage partial in a 
   }
 });
 
+test("bounded delivered script responses provide candidate tokens in a real browser", async (t) => {
+  const launched = await launchChromium(t);
+  if (!launched) return;
+  const { browser } = launched;
+  let requests = 0;
+  const site = await startServer((request, response) => {
+    requests += 1;
+    if (request.url === "/theme.js") {
+      response.writeHead(200, { "content-type": "text/javascript; charset=utf-8" });
+      response.end([
+        "// window.matchMedia('(prefers-reduced-motion: reduce)')",
+        'window.matchMedia("(prefers-color-scheme: dark)");',
+        "if (navigator.connection) { void navigator.connection.saveData; }"
+      ].join("\n"));
+      return;
+    }
+    response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    response.end("<!doctype html><html lang=\"en\"><head><title>script source</title><script src=\"/theme.js\"></script></head><body><h1>Script source</h1></body></html>");
+  });
+  let context;
+  try {
+    context = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: "light" });
+    const page = await context.newPage();
+    const capture = startUserPreferenceScriptSourceCapture(page);
+    await page.goto(site.url, { waitUntil: "load" });
+    const requestsAfterLoad = requests;
+    const captured = await capture.finish();
+    assert.equal(requests, requestsAfterLoad, "script capture adds no HTTP request");
+    assert.equal(captured.documents.length, 1);
+    assert.match(captured.documents[0].url, /theme\.js$/);
+    assert.equal(captured.stats.capturedDocuments, 1);
+    const artifact = await collectUserPreferenceEvidenceFromPage(page, {
+      pageUrl: site.url,
+      browser: "chromium",
+      browserVersion: browser.version(),
+      viewport: { width: 1280, height: 800 },
+      requestedPreferenceProfile: "color-scheme:light",
+      generatedAt: "2026-12-28T00:00:00.000Z",
+      scriptSourceDocuments: captured.documents,
+      scriptSourceIssues: captured.issues
+    });
+    assert.equal(requests, requestsAfterLoad, "passive collection adds no HTTP request");
+    assert.deepEqual(validateUserPreferenceEvidence(artifact), { ok: true, errors: [] });
+    const tokens = artifact.observations.filter((entry) => entry.mechanism === "script-token");
+    assert.ok(tokens.some((entry) =>
+      entry.preferenceId === "colorScheme"
+      && entry.signalKind === "implementation"
+      && entry.confidence === "candidate"
+      && entry.source.url === `${site.url}theme.js`
+    ));
+    assert.ok(tokens.some((entry) =>
+      entry.preferenceId === "reducedData"
+      && entry.value.includes("navigator.connection.saveData")
+    ));
+    assert.equal(tokens.some((entry) => entry.value.includes("prefers-reduced-motion")), false);
+  } finally {
+    if (context) await context.close();
+    await browser.close();
+    await site.close();
+  }
+});
+
 test("media attributes on stylesheet, style and source elements are collected with provenance", async (t) => {
   const launched = await launchChromium(t);
   if (!launched) return;
@@ -596,12 +713,17 @@ test("media attributes on stylesheet, style and source elements are collected wi
 
 test("runAxeAudit exposes passive evidence only when asked and keeps legacy media fields stable", async (t) => {
   const site = await startServer((request, response) => {
+    if (request.url === "/prefs.js") {
+      response.writeHead(200, { "content-type": "text/javascript; charset=utf-8" });
+      response.end('window.matchMedia("(prefers-reduced-motion: reduce)");');
+      return;
+    }
     response.writeHead(200, {
       "content-type": "text/html; charset=utf-8",
       "Accept-CH": "Sec-CH-Prefers-Color-Scheme",
       "Vary": "Sec-CH-Prefers-Color-Scheme"
     });
-    response.end(FIXTURE_HTML);
+    response.end(FIXTURE_HTML.replace("</body>", '<script src="/prefs.js"></script></body>'));
   });
   try {
     const scanContext = {
@@ -631,6 +753,12 @@ test("runAxeAudit exposes passive evidence only when asked and keeps legacy medi
       && entry.signalKind === "metadata"
       && entry.preferenceId === "colorScheme"
     ));
+    assert.ok(evidence.observations.some((entry) =>
+      entry.mechanism === "script-token"
+      && entry.signalKind === "implementation"
+      && entry.confidence === "candidate"
+      && entry.preferenceId === "reducedMotion"
+    ));
 
     assert.deepEqual(on.mediaQuerySupport, off.mediaQuerySupport);
     assert.equal(on.darkModeScanned, off.darkModeScanned);
@@ -658,7 +786,7 @@ test("the committed passive example and measurement satisfy the same collection 
   assert.equal(PASSIVE_MEASUREMENT.artifact.pages, 1);
   assert.equal(PASSIVE_MEASUREMENT.artifact.inspections, 8);
   assert.equal(PASSIVE_MEASUREMENT.artifact.observations, 15);
-  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 21639);
+  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 22114);
   assert.ok(PASSIVE_MEASUREMENT.captureMs.median > 0);
 });
 
