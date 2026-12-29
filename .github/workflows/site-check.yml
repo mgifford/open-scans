@@ -1,0 +1,48 @@
+name: Site check
+
+# Checks this repository's own pages before merge, with the action shared from
+# mgifford/tune-my-repos. scan-github-pages.yml scans the site only after it is
+# deployed.
+#
+# Blocks on new axe failures for WCAG 2.2 A and AA rules (light and dark mode),
+# JavaScript errors, missing files and broken internal links. Problems already
+# on the live site do not block. Incomplete axe results and sideways scrolling at
+# 320 CSS pixels are listed in the job summary for a person to review.
+#
+# Not covered: generated scan reports, keyboard use, focus and assistive
+# technology. A pass does not show WCAG conformance.
+#
+# There is no path filter, so this can become a required check without leaving
+# other pull requests waiting for a check that never runs.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site-check:
+    name: Site check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # reports/ holds several gigabytes that this job does not read.
+          sparse-checkout: |
+            /*
+            !/reports/
+          sparse-checkout-cone-mode: false
+
+      - name: Check the site
+        uses: mgifford/tune-my-repos/.github/actions/site-check@e669f155a0cce007dfc5f70cc9c3e2b7c3d2cfef
+        with:
+          pages: /  /reports.html  /trends.html  /methodology.html  /act-lab/
+          ignore-paths: /reports/
