@@ -411,6 +411,33 @@ test("delivered script source tokens become candidate observations without execu
   assert.deepEqual(artifact.redaction, { applied: true, removed: ["query"] });
 });
 
+test("inline script source tokens keep the top-level page URL and selector provenance", () => {
+  const artifact = build(
+    baseRaw({
+      inlineScripts: [
+        {
+          text: 'window.matchMedia("(prefers-reduced-motion: reduce)")',
+          selector: "html > head > script:nth-of-type(1)"
+        }
+      ]
+    })
+  );
+
+  assert.deepEqual(validateUserPreferenceEvidence(artifact), { ok: true, errors: [] });
+  const observation = artifact.observations.find((entry) => entry.mechanism === "script-token");
+  assert.ok(observation);
+  assert.equal(observation.preferenceId, "reducedMotion");
+  assert.equal(observation.signalKind, "implementation");
+  assert.equal(observation.confidence, "candidate");
+  assert.equal(observation.source.url, "https://example.invalid/page");
+  assert.equal(observation.source.selector, "html > head > script:nth-of-type(1)");
+  assert.match(observation.value, /^Inline JavaScript source at offset \d+ \(matchMedia\)/);
+  assert.match(observation.source.condition, /^Inline JavaScript source at offset \d+$/);
+  assert.ok(observation.limitations.some((limitation) =>
+    /static inline JavaScript source token from the top-level document/.test(limitation)
+  ));
+});
+
 test("a malformed captured script document makes coverage partial instead of claiming absence", () => {
   const artifact = build(
     baseRaw({
@@ -421,6 +448,19 @@ test("a malformed captured script document makes coverage partial instead of cla
   );
   assert.equal(artifact.inspections.every((entry) => entry.outcome === "partial"), true);
   assert.match(artifact.inspections[0].reason, /captured script source document could not be recognized/);
+  assert.equal(artifact.observations.length, 0);
+});
+
+test("a malformed inline script document makes coverage partial instead of claiming absence", () => {
+  const artifact = build(
+    baseRaw({
+      inlineScripts: [
+        { text: 'window.matchMedia("unterminated', selector: "html > body > script:nth-of-type(1)" }
+      ]
+    })
+  );
+  assert.equal(artifact.inspections.every((entry) => entry.outcome === "partial"), true);
+  assert.match(artifact.inspections[0].reason, /captured inline script source document could not be recognized/);
   assert.equal(artifact.observations.length, 0);
 });
 
@@ -664,6 +704,122 @@ test("bounded delivered script responses provide candidate tokens in a real brow
   }
 });
 
+test("bounded inline JavaScript source is collected from the existing DOM", async (t) => {
+  const launched = await launchChromium(t);
+  if (!launched) return;
+  const { browser } = launched;
+  let requests = 0;
+  const site = await startServer((request, response) => {
+    requests += 1;
+    if (request.url === "/empty.js") {
+      response.writeHead(200, { "content-type": "text/javascript; charset=utf-8" });
+      response.end("");
+      return;
+    }
+    response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    response.end(`<!doctype html><html lang="en"><head><title>inline scripts</title>
+      <script>window.matchMedia("(prefers-reduced-motion: reduce)");</script>
+      <script type="module">window.matchMedia("(monochrome: 1)");</script>
+      <script type="application/json">{"example":"window.matchMedia(\\"(prefers-color-scheme: dark)\\")"}</script>
+      <script type="text/x-template">window.matchMedia("(prefers-contrast: more)")</script>
+      </head><body>
+      <script src="/empty.js">window.matchMedia("(prefers-color-scheme: dark)")</script>
+      <h1>Inline scripts</h1></body></html>`);
+  });
+  let context;
+  try {
+    context = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: "light" });
+    const page = await context.newPage();
+    await page.goto(site.url, { waitUntil: "load" });
+    const requestsAfterLoad = requests;
+    const artifact = await collectUserPreferenceEvidenceFromPage(page, {
+      pageUrl: site.url,
+      browser: "chromium",
+      browserVersion: browser.version(),
+      viewport: { width: 1280, height: 800 },
+      requestedPreferenceProfile: "color-scheme:light",
+      generatedAt: "2026-12-28T00:00:00.000Z"
+    });
+    assert.equal(requests, requestsAfterLoad, "inline script inspection adds no HTTP request");
+    assert.deepEqual(validateUserPreferenceEvidence(artifact), { ok: true, errors: [] });
+    const tokens = artifact.observations.filter((entry) => entry.mechanism === "script-token");
+    assert.deepEqual(tokens.map((entry) => entry.preferenceId).sort(), ["monochrome", "reducedMotion"]);
+    assert.ok(tokens.every((entry) =>
+      entry.signalKind === "implementation"
+      && entry.confidence === "candidate"
+      && entry.source.url === site.url
+      && /^Inline JavaScript source at offset /.test(entry.value)
+      && /^html > head > script/.test(entry.source.selector)
+    ));
+  } finally {
+    if (context) await context.close();
+    await browser.close();
+    await site.close();
+  }
+});
+
+test("inline script coverage caps stay partial rather than becoming absence", async (t) => {
+  const launched = await launchChromium(t);
+  if (!launched) return;
+  const { browser } = launched;
+  const site = await startServer((request, response) => {
+    response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    response.end(`<!doctype html><html lang="en"><head><title>inline caps</title>
+      <script>window.matchMedia("(prefers-reduced-motion: reduce)");</script>
+      <script>window.matchMedia("(prefers-contrast: more)");</script>
+      </head><body><h1>Inline caps</h1></body></html>`);
+  });
+  let context;
+  try {
+    context = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: "light" });
+    const page = await context.newPage();
+    await page.goto(site.url, { waitUntil: "load" });
+    const artifact = await collectUserPreferenceEvidenceFromPage(page, {
+      pageUrl: site.url,
+      browser: "chromium",
+      browserVersion: browser.version(),
+      viewport: { width: 1280, height: 800 },
+      requestedPreferenceProfile: "color-scheme:light",
+      generatedAt: "2026-12-28T00:00:00.000Z",
+      limits: { maxInlineScripts: 1 }
+    });
+    assert.deepEqual(validateUserPreferenceEvidence(artifact), { ok: true, errors: [] });
+    assert.equal(artifact.inspections.every((entry) => entry.outcome === "partial"), true);
+    assert.match(artifact.inspections[0].reason, /maxInlineScripts/);
+    assert.equal(artifact.observations.filter((entry) => entry.mechanism === "script-token").length, 1);
+
+    const characterLimited = await collectUserPreferenceEvidenceFromPage(page, {
+      pageUrl: site.url,
+      browser: "chromium",
+      browserVersion: browser.version(),
+      viewport: { width: 1280, height: 800 },
+      requestedPreferenceProfile: "color-scheme:light",
+      generatedAt: "2026-12-28T00:00:00.000Z",
+      limits: { maxInlineScriptCharacters: 10 }
+    });
+    assert.equal(characterLimited.inspections.every((entry) => entry.outcome === "partial"), true);
+    assert.match(characterLimited.inspections[0].reason, /maxInlineScriptCharacters/);
+    assert.equal(characterLimited.observations.filter((entry) => entry.mechanism === "script-token").length, 0);
+
+    const totalLimited = await collectUserPreferenceEvidenceFromPage(page, {
+      pageUrl: site.url,
+      browser: "chromium",
+      browserVersion: browser.version(),
+      viewport: { width: 1280, height: 800 },
+      requestedPreferenceProfile: "color-scheme:light",
+      generatedAt: "2026-12-28T00:00:00.000Z",
+      limits: { maxInlineScriptTotalCharacters: 10 }
+    });
+    assert.equal(totalLimited.inspections.every((entry) => entry.outcome === "partial"), true);
+    assert.match(totalLimited.inspections[0].reason, /maxInlineScriptTotalCharacters/);
+    assert.equal(totalLimited.observations.filter((entry) => entry.mechanism === "script-token").length, 0);
+  } finally {
+    if (context) await context.close();
+    await browser.close();
+    await site.close();
+  }
+});
+
 test("media attributes on stylesheet, style and source elements are collected with provenance", async (t) => {
   const launched = await launchChromium(t);
   if (!launched) return;
@@ -775,18 +931,24 @@ test("the committed passive example and measurement satisfy the same collection 
   assert.equal(PASSIVE_SAMPLE.pages.length, 1);
   assert.equal(PASSIVE_SAMPLE.pages[0].synthetic, true);
   assert.equal(PASSIVE_SAMPLE.pages[0].context.url, "https://example.invalid/passive-fixture");
-  assert.equal(PASSIVE_SAMPLE.summary.observations, 15);
+  assert.equal(PASSIVE_SAMPLE.collector.version, "1.8.0");
+  assert.equal(PASSIVE_SAMPLE.summary.observations, 16);
   assert.equal(PASSIVE_SAMPLE.summary.inspectionsByOutcome.observed, 7);
   assert.equal(PASSIVE_SAMPLE.summary.inspectionsByOutcome["not-observed"], 1);
   assert.equal(PASSIVE_SAMPLE.pages[0].observations.some((entry) => entry.signalKind === "override-candidate"), true);
   assert.equal(PASSIVE_SAMPLE.pages[0].observations.some((entry) => entry.value.includes("light-dark(")), true);
+  assert.equal(PASSIVE_SAMPLE.pages[0].observations.some((entry) =>
+    entry.mechanism === "script-token"
+    && entry.preferenceId === "colorScheme"
+    && entry.source.selector.includes("script")
+  ), true);
 
   assert.equal(PASSIVE_MEASUREMENT.measurementVersion, "user-preference-passive-measurement/1");
   assert.equal(PASSIVE_MEASUREMENT.networkRequestsDuringCapture, 0);
   assert.equal(PASSIVE_MEASUREMENT.artifact.pages, 1);
   assert.equal(PASSIVE_MEASUREMENT.artifact.inspections, 8);
-  assert.equal(PASSIVE_MEASUREMENT.artifact.observations, 15);
-  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 22114);
+  assert.equal(PASSIVE_MEASUREMENT.artifact.observations, 16);
+  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 23648);
   assert.ok(PASSIVE_MEASUREMENT.captureMs.median > 0);
 });
 

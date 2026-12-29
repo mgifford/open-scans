@@ -1,7 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-28
-**Current checkpoint:** `41e5bf7c` on `main` — P1i literal script source tokens
+**Current checkpoint:** `08cd388f` on `main` — P1j delivered-script source capture
+(#556, PR [#583](https://github.com/mgifford/open-scans/pull/583), merged).
+**Previous checkpoint:** `41e5bf7c` on `main` — P1i literal script source tokens
 (#556, PR [#581](https://github.com/mgifford/open-scans/pull/581), merged).
 **Previous checkpoint:** `6d123bc9` on `main` — P1h color-scheme meta evidence
 (#556, PR [#580](https://github.com/mgifford/open-scans/pull/580), merged).
@@ -77,9 +79,8 @@ schemas or tests. Process lessons from this workstream are in
 
 ## 2026-12-28 user-preference P1j delivered-script source capture (#556, PR #583)
 
-- **Open PR:** [#583](https://github.com/mgifford/open-scans/pull/583) on
-  `feat/user-preference-script-source-capture` at `2cfb43aa`; not merged. The
-  preceding P1i merged as `41e5bf7c` in #581.
+- **Merged:** [#583](https://github.com/mgifford/open-scans/pull/583) as
+  `08cd388f` on 2026-12-28. The preceding P1i merged as `41e5bf7c` in #581.
 - **What changed:** generalized the bounded response-source capture helper to
   scripts, added a 32-response, 60,000-byte-per-script, 480,000-byte, 5-second
   listener for responses already delivered by the navigation, and passed
@@ -99,10 +100,11 @@ schemas or tests. Process lessons from this workstream are in
   three CodeQL analyses).
 - **Not verified / open:** static lexical scanning only; not a JavaScript
   parser, no regex-literal handling, no script execution, listener/runtime
-  evidence or effect proof; inline script text, frames and #560 profiles
-  remain later. Human review pending.
-- **Next safe step:** review PR #583; do not auto-merge. Do not treat a token
-  as executed or applied behaviour, and do not jump to #560 profiles.
+  evidence or effect proof. Inline script text, frames and #560 profiles
+  remain for later slices.
+- **Next safe step:** add bounded inline script text in the next slice; do not
+  treat a token as executed or applied behaviour, and do not jump to #560
+  profiles.
 
 ## 2026-12-28 scheduled wrap-up checkpoint
 
