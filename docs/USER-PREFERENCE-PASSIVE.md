@@ -1,4 +1,4 @@
-# P1a–P1h: opt-in passive user-preference evidence
+# P1a–P1j: opt-in passive user-preference evidence
 
 **Status:** implemented in the opt-in scanner path. P1a merged in
 [#569](https://github.com/mgifford/open-scans/pull/569), P1b merged in
@@ -8,9 +8,11 @@ CSS source text recognition, P1e added selected navigation preference headers,
 and P1f added bounded stylesheet source fallback for CSSOM-denied sheets. P1g
 added preference-control label candidates in
 [#579](https://github.com/mgifford/open-scans/pull/579); P1h adds
-`meta[name="color-scheme"]` content. The full
+`meta[name="color-scheme"]` content; P1i added literal script-source token
+recognition. This slice wires that recognizer to bounded script response
+bodies delivered by the existing navigation. The full
 [#556](https://github.com/mgifford/open-scans/issues/556) remains broader.
-The passive collector is version `1.6.0`.
+The passive collector is version `1.7.0`.
 
 **Contract:** [P0 registry and evidence model](USER-PREFERENCE-EVIDENCE.md) · [ADR-001](adr/ADR-001-user-preference-evidence-contract.md)
 **Shared consumer interface:** [P1c recognition and JSONL](USER-PREFERENCE-RECOGNITION.md)
@@ -43,6 +45,8 @@ collector reads:
 - bounded response bodies of stylesheets that the existing navigation delivered
   but whose CSSOM rules were denied; these use the P1d source recognizer only
   as a fallback.
+- bounded source text of script responses already delivered by the existing
+  navigation, using the P1i static source recognizer.
 - visible and associated label text of interactive controls whose wording
   suggests a preference control (for example “Dark mode” or “Reduce motion”).
 
@@ -152,6 +156,23 @@ total and 5 seconds; timeouts, oversized bodies and unreadable responses are
 recorded as coverage limitations. Only `resourceType: stylesheet` responses
 are considered.
 
+### Script source tokens
+
+When the opt-in is enabled, a response listener records bounded body text for
+script responses loaded by the existing navigation. This adds no request. It
+passes each body to the P1i recognizer for literal `matchMedia()` queries and
+`navigator.connection.saveData` references. Matches become `script-token`
+implementation observations with `confidence: candidate`, the script URL and
+source offset. Comments and quoted examples are ignored. This is a lexical
+scan, not a JavaScript parser, and it does not execute scripts, observe
+listeners or prove that a preference effect exists. Inline `<script>` text is
+not captured in this slice.
+
+Capture caps are 32 script responses, 60,000 bytes per script, 480,000 bytes
+total and 5 seconds; timeouts, oversized bodies and unreadable responses are
+recorded as coverage limitations. Only `resourceType: script` responses are
+considered.
+
 ### Preference-control label candidates
 
 The collector reads a bounded set of interactive controls (button, input,
@@ -174,8 +195,9 @@ and serialized only after the normal evidence string bounds.
 This collector does **not** inspect frames, open or closed shadow roots, closed shadow
 contents, script execution, runtime calls, HTTP headers beyond that selected
 preference-hint surface, source bodies beyond the captured CSSOM-denied
-stylesheet fallback, image/font downloads, user-agent interface chrome, custom
-controls' behavior, or real OS/assistive-technology settings. It does not call
+stylesheet fallback and captured delivered-script responses, inline script
+text, image/font downloads, user-agent interface chrome, custom controls'
+behavior, or real OS/assistive-technology settings. It does not call
 `matchMedia`, emulate a preference, click a control or fetch another resource.
 Those limitations are recorded on every page and collection; they are not
 evidence of absence.
@@ -197,6 +219,8 @@ The page collector is bounded by
   in the shared header classifier;
 - 500 characters per source string;
 - a 1.5-second in-page time budget with a 5-second Node-side safety timeout.
+- 32 stylesheet and 32 script response bodies, 60,000 bytes per body, 480,000
+  bytes total and a 5-second capture timeout for each resource kind.
 
 Reaching a limit sets the affected page's inspections to `partial`; nothing is
 silently promoted to `not-observed`.
@@ -206,10 +230,10 @@ ran the real collector five times against the
 [local fixture](../scanner/data/user-preference-passive-fixture.html) in Chromium
 161.0.8219.4 on Node v22.23.5:
 
-- capture plus contract normalization: **2.759 ms median**
-  (2.42–20.169 ms across the five runs);
+- capture plus contract normalization: **3.531 ms median**
+  (2.416–25.17 ms across the five runs);
 - **zero network requests during capture**;
-- 21,639-byte collection, one page, eight inspections (7 observed, 1 not
+- 22,114-byte collection, one page, eight inspections (7 observed, 1 not
   observed) and 15 observations.
 
 This is a local fixture measurement, not a full scan or a public-site benchmark.
@@ -237,10 +261,10 @@ browser cases with an explicit skip message.
 - Review the [P1a calibration](evaluations/2026-12-27/user-preference-p1a/README.md):
   five pages from one site produced complete coverage and two implementation
   signals per page. It is not a general accuracy claim.
-- P1f wires the P1d recognizer to bounded CSSOM-denied stylesheet response
-  bodies. A later slice can add HTML/script source, JS/runtime signals and
-  richer response capture while preserving this contract's coverage and review
-  boundaries.
+- This slice wires the P1i recognizer to bounded delivered-script responses.
+  A later slice can add inline script text, further source tokens, JS/runtime
+  signals and richer response capture while preserving this contract's
+  coverage and review boundaries.
 - P3a now adds the compact additive report reference/summary and accessible
   rendering, derived from this shared structured evidence. Old reports with no
   field stay unavailable, not zero; see
