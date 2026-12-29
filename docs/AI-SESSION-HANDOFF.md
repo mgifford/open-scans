@@ -76,13 +76,42 @@ schemas or tests. Process lessons from this workstream are in
 
 ---
 
+## 2026-12-28 user-preference P1j delivered-script source capture (#556, PR #583)
+
+- **Open PR:** [#583](https://github.com/mgifford/open-scans/pull/583) on
+  `feat/user-preference-script-source-capture` at `2cfb43aa`; not merged. The
+  preceding P1i merged as `41e5bf7c` in #581.
+- **What changed:** generalized the bounded response-source capture helper to
+  scripts, added a 32-response, 60,000-byte-per-script, 480,000-byte, 5-second
+  listener for responses already delivered by the navigation, and passed
+  captured text through the P1i recognizer. Literal tokens become
+  `script-token`, candidate implementation observations with URL, origin and
+  source offset. Capture limits/failures become coverage limitations; inline
+  scripts are not read. Collector is `1.7.0`; the sample and measurement were
+  regenerated.
+- **Verified:** `npm run lint` exited 0. `node --test
+  tests/unit/user-preference-response-source-capture.test.mjs
+  tests/unit/user-preference-passive.test.mjs` — 24 passed, 0 failed; Chromium
+  browser tests executed. Full `node --test tests/unit/*.test.mjs` on local
+  Node v22.23.5 — 1,720 tests, 1,719 passed, 1 skipped, 0 failed, exit 0.
+  Measurement: 3.531 ms median (2.416–25.17 ms), 0 network requests, 22,114
+  bytes, 8 inspections and 15 observations. PR checks at `2cfb43aa`: all 7
+  passed (Lint and unit tests, bdd-acceptance, AccessLint, CodeQL and all
+  three CodeQL analyses).
+- **Not verified / open:** static lexical scanning only; not a JavaScript
+  parser, no regex-literal handling, no script execution, listener/runtime
+  evidence or effect proof; inline script text, frames and #560 profiles
+  remain later. Human review pending.
+- **Next safe step:** review PR #583; do not auto-merge. Do not treat a token
+  as executed or applied behaviour, and do not jump to #560 profiles.
+
 ## 2026-12-28 scheduled wrap-up checkpoint
 
-- **Checkpoint / PR:** `feat/user-preference-script-source-tokens` at `caadaca4`
+- **Checkpoint / merge:** `feat/user-preference-script-source-tokens` at `caadaca4`
   (clean; 3 commits ahead of `origin/main`, 7 behind after `git fetch --prune`;
   the 7 newer main commits are issue #38 scan artifacts). No stashes; no merge
-  or rebase in progress. PR [#581](https://github.com/mgifford/open-scans/pull/581)
-  is open, mergeable and not a draft.
+  or rebase was in progress. Merged after this checkpoint as `41e5bf7c` in
+  [PR #581](https://github.com/mgifford/open-scans/pull/581) on 2026-12-28.
 - **What changed:** no code changed in this checkpoint; this note is the only
   addition. The P1i entry below records the work.
 - **Verified at this checkpoint:** `npm run wrap-up` reported 0 uncommitted
@@ -94,8 +123,8 @@ schemas or tests. Process lessons from this workstream are in
 - **Not verified / open:** the P1i gaps above remain: lexical scanning only, no
   regex-literal handling, script execution, listener/runtime evidence or
   browser script-body capture. Human review is pending.
-- **Next safe step:** review PR #581; do not auto-merge. Do not treat a token as
-  executed or applied behaviour, and do not jump to #560 profiles.
+- **Next safe step:** P1i merged; do not treat a token as executed or applied
+  behaviour, and do not jump to #560 profiles.
 
 ## 2026-12-27 scanner workflow and target-boundary hardening (PR #575)
 
@@ -158,7 +187,7 @@ schemas or tests. Process lessons from this workstream are in
   presentation or user-facing preference support. Other meta, HTML/script
   bodies, runtime signals and platform settings remain later. CI passed (Lint
   and unit tests, CodeQL analyses and AccessLint); the PR merged.
-- **Next safe step:** P1i is now PR #581; do not infer absence from partial
+- **Next safe step:** P1i is now merged in PR #581; do not infer absence from partial
   coverage or jump to #560 profiles.
 
 ## 2026-12-28 user-preference P1g preference-control label candidates (#556, PR #579)
