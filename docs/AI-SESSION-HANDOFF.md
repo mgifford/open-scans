@@ -1,7 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-28
-**Current checkpoint:** `55442c4a` on `main` — P1k inline JavaScript source tokens
+**Current checkpoint:** `24d388a0` on `main` — P1l preference API and listener tokens
+(#556, PR [#585](https://github.com/mgifford/open-scans/pull/585), merged).
+**Previous checkpoint:** `55442c4a` on `main` — P1k inline JavaScript source tokens
 (#556, PR [#584](https://github.com/mgifford/open-scans/pull/584), merged).
 **Previous checkpoint:** `08cd388f` on `main` — P1j delivered-script source capture
 (#556, PR [#583](https://github.com/mgifford/open-scans/pull/583), merged).
@@ -30,9 +32,6 @@ coverage (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merg
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
-**Open PR:** [#585](https://github.com/mgifford/open-scans/pull/585) on
-`feat/user-preference-script-api-tokens` — P1l preference API and listener
-tokens (#556), not merged.
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
 **Previous checkpoint:** `0a868300` on `main` — user-preference evidence P0
@@ -84,9 +83,8 @@ schemas or tests. Process lessons from this workstream are in
 
 ## 2026-12-28 user-preference P1l preference API and listener tokens (#556, PR #585)
 
-- **Open PR:** [#585](https://github.com/mgifford/open-scans/pull/585) on
-  `feat/user-preference-script-api-tokens` at `554e0db8`; not merged. The
-  preceding P1k merged as `55442c4a` in #584.
+- **Merged:** [#585](https://github.com/mgifford/open-scans/pull/585) as
+  `24d388a0` on 2026-12-28. The preceding P1k merged as `55442c4a` in #584.
 - **What changed:** adds static `navigator.preferences` property tokens for
   `colorScheme`, `contrast`, `reducedMotion`, `reducedTransparency` and
   `reducedData`, including optional chaining. Directly chained
@@ -107,8 +105,9 @@ schemas or tests. Process lessons from this workstream are in
   and a token does not prove availability or use. No script execution, listener
   registration/callback observation or effect proof. Frames, shadow roots and
   #560 profiles remain later.
-- **Next safe step:** review PR #585; do not auto-merge. Do not treat a token
-  as executed or applied behaviour, and do not jump to #560 profiles.
+- **Next safe step:** add theme-attribute source tokens in the next slice; do
+  not treat a token as executed or applied behaviour, and do not jump to #560
+  profiles.
 
 ## 2026-12-28 user-preference P1k inline JavaScript source tokens (#556, PR #584)
 

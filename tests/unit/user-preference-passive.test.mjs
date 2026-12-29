@@ -450,6 +450,34 @@ test("preference API and direct matchMedia listener tokens stay candidate eviden
   assert.ok(listener.limitations.some((limitation) => /directly chained listener token/.test(limitation)));
 });
 
+test("theme-attribute script tokens are candidate color-scheme evidence", () => {
+  const artifact = build(
+    baseRaw({
+      scriptSourceDocuments: [
+        {
+          url: "https://example.invalid/theme.js",
+          text: [
+            'document.documentElement.dataset.theme = "dark";',
+            'document.documentElement.setAttribute("data-theme", "light");'
+          ].join("\n")
+        }
+      ]
+    })
+  );
+
+  assert.deepEqual(validateUserPreferenceEvidence(artifact), { ok: true, errors: [] });
+  const observations = artifact.observations.filter((entry) => entry.mechanism === "script-token");
+  assert.equal(observations.length, 2);
+  assert.ok(observations.every((entry) =>
+    entry.preferenceId === "colorScheme"
+    && entry.signalKind === "implementation"
+    && entry.confidence === "candidate"
+    && entry.limitations.some((limitation) => /theme-state attribute token is a candidate site mechanism/.test(limitation))
+  ));
+  assert.ok(observations.some((entry) => entry.value.includes("(dataset.theme)")));
+  assert.ok(observations.some((entry) => entry.value.includes("(data-theme)")));
+});
+
 test("inline script source tokens keep the top-level page URL and selector provenance", () => {
   const artifact = build(
     baseRaw({
@@ -970,7 +998,7 @@ test("the committed passive example and measurement satisfy the same collection 
   assert.equal(PASSIVE_SAMPLE.pages.length, 1);
   assert.equal(PASSIVE_SAMPLE.pages[0].synthetic, true);
   assert.equal(PASSIVE_SAMPLE.pages[0].context.url, "https://example.invalid/passive-fixture");
-  assert.equal(PASSIVE_SAMPLE.collector.version, "1.9.0");
+  assert.equal(PASSIVE_SAMPLE.collector.version, "1.10.0");
   assert.equal(PASSIVE_SAMPLE.summary.observations, 16);
   assert.equal(PASSIVE_SAMPLE.summary.inspectionsByOutcome.observed, 7);
   assert.equal(PASSIVE_SAMPLE.summary.inspectionsByOutcome["not-observed"], 1);
@@ -987,7 +1015,7 @@ test("the committed passive example and measurement satisfy the same collection 
   assert.equal(PASSIVE_MEASUREMENT.artifact.pages, 1);
   assert.equal(PASSIVE_MEASUREMENT.artifact.inspections, 8);
   assert.equal(PASSIVE_MEASUREMENT.artifact.observations, 16);
-  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 23648);
+  assert.equal(PASSIVE_MEASUREMENT.artifact.bytes, 23650);
   assert.ok(PASSIVE_MEASUREMENT.captureMs.median > 0);
 });
 

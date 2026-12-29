@@ -672,10 +672,10 @@ function matchMediaChangeListener(scriptText, masked, literalEnd) {
 
 /**
  * Scan already-delivered JavaScript source for literal matchMedia() queries,
- * direct matchMedia change listeners, navigator.connection.saveData references
- * and User Preferences API property/override tokens. Comments and quoted code
- * examples are ignored. This is deliberately lexical, not a JS parser or
- * runtime proof; results are candidates only.
+ * direct matchMedia change listeners, navigator.connection.saveData references,
+ * User Preferences API property/override tokens and theme-attribute access.
+ * Comments and quoted code examples are ignored. This is deliberately lexical,
+ * not a JS parser or runtime proof; results are candidates only.
  *
  * @param {unknown} scriptText
  * @param {{limits?: Partial<typeof USER_PREFERENCE_RECOGNITION_LIMITS>}} [options]
@@ -757,6 +757,43 @@ export function recognizeUserPreferenceScriptSource(scriptText, { limits = {} } 
         sourceOffset: match.index
       });
     }
+  }
+  const datasetThemePattern = /\bdataset\s*(?:\?\.|\.)\s*theme\b/g;
+  for (const match of masked.matchAll(datasetThemePattern)) {
+    matches.push({
+      input: "scriptSource",
+      preferenceId: "colorScheme",
+      signalKind: "implementation",
+      confidence: "candidate",
+      token: "dataset.theme",
+      sourceOffset: match.index
+    });
+  }
+  const attributeCallPattern = /\b(?:set|get|remove|has|toggle)Attribute\s*\(/g;
+  for (const match of masked.matchAll(attributeCallPattern)) {
+    const attribute = readStaticJavaScriptString(scriptText, match.index + match[0].length);
+    if (!attribute || !/^data-theme$/i.test(attribute.value.trim())) continue;
+    matches.push({
+      input: "scriptSource",
+      preferenceId: "colorScheme",
+      signalKind: "implementation",
+      confidence: "candidate",
+      token: "data-theme",
+      sourceOffset: match.index
+    });
+  }
+  const attributeSelectorPattern = /\bquerySelector(?:All)?\s*\(/g;
+  for (const match of masked.matchAll(attributeSelectorPattern)) {
+    const selector = readStaticJavaScriptString(scriptText, match.index + match[0].length);
+    if (!selector || !/(?:^|[^\w-])data-theme(?:$|[^\w-])/i.test(selector.value)) continue;
+    matches.push({
+      input: "scriptSource",
+      preferenceId: "colorScheme",
+      signalKind: "implementation",
+      confidence: "candidate",
+      token: "data-theme",
+      sourceOffset: match.index
+    });
   }
   return { ok: true, errors: [], matches };
 }
