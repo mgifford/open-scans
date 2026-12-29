@@ -1,7 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-28
-**Current checkpoint:** `6d123bc9` on `main` — P1h color-scheme meta evidence
+**Current checkpoint:** `41e5bf7c` on `main` — P1i literal script source tokens
+(#556, PR [#581](https://github.com/mgifford/open-scans/pull/581), merged).
+**Previous checkpoint:** `6d123bc9` on `main` — P1h color-scheme meta evidence
 (#556, PR [#580](https://github.com/mgifford/open-scans/pull/580), merged).
 **Previous checkpoint:** `99d0f041` on `main` — P1g preference-control label
 candidates (#556, PR [#579](https://github.com/mgifford/open-scans/pull/579), merged).
@@ -24,9 +26,6 @@ coverage (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merg
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
-**Open PR:** [#581](https://github.com/mgifford/open-scans/pull/581) on
-`feat/user-preference-script-source-tokens` — P1i literal script source tokens
-(#556), not merged.
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
 **Previous checkpoint:** `0a868300` on `main` — user-preference evidence P0
@@ -123,8 +122,8 @@ schemas or tests. Process lessons from this workstream are in
 
 ## 2026-12-28 user-preference P1i literal script source tokens (#556, PR #581)
 
-- **Open PR:** [#581](https://github.com/mgifford/open-scans/pull/581) on
-  `feat/user-preference-script-source-tokens`; not merged.
+- **Merged:** [#581](https://github.com/mgifford/open-scans/pull/581) as
+  `41e5bf7c` on 2026-12-28. The rest of this entry was written before the merge.
 - **What changed:** added `recognizeUserPreferenceScriptSource()` for
   already-delivered JavaScript. It masks comments and quoted examples, then
   recognises literal `matchMedia()` queries and
@@ -137,9 +136,10 @@ schemas or tests. Process lessons from this workstream are in
 - **Not verified / open:** lexical scan only — not a JS parser, no regex-literal
   handling, no script execution/listeners/runtime instrumentation and no
   browser script-body capture. CI passed (Lint and unit tests, CodeQL analyses
-  and AccessLint); human review pending.
-- **Next safe step:** review PR #581; do not treat a token as executed or
-  applied behaviour, and do not jump to #560 profiles.
+  and AccessLint); the PR merged.
+- **Next safe step:** choose the next separately scoped source or runtime
+  slice; do not treat a token as executed or applied behaviour, and do not
+  jump to #560 profiles.
 
 ## 2026-12-28 user-preference P1h color-scheme meta evidence (#556, PR #580)
 

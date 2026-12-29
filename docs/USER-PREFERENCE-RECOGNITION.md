@@ -5,8 +5,8 @@
 [#577](https://github.com/mgifford/open-scans/pull/577), and P1f merged in
 [#578](https://github.com/mgifford/open-scans/pull/578). P1g preference-control
 labels merged in [#579](https://github.com/mgifford/open-scans/pull/579), and P1h
-merged in [#580](https://github.com/mgifford/open-scans/pull/580). P1i script
-source tokens are in [PR #581](https://github.com/mgifford/open-scans/pull/581). This is the shared-consumer slice requested by
+merged in [#580](https://github.com/mgifford/open-scans/pull/580), and P1i
+script source tokens merged in [#581](https://github.com/mgifford/open-scans/pull/581). This is the shared-consumer slice requested by
 the downstream note on [#556](https://github.com/mgifford/open-scans/issues/556#issuecomment-8109425623).
 It did not add a report field and does not make Playwright a requirement for
 consumers. P3a now adds an optional report summary and supporting section from
