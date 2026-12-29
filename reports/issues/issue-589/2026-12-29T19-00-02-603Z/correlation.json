@@ -1,0 +1,2855 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2026-12-29T18:58:46.304Z",
+  "issueNumber": 589,
+  "scanTitle": "Selvedge decision-memory evaluation guide (mobile)",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 147,
+    "repeatedObservations": 0,
+    "correlatedObservations": 0,
+    "singleEngineObservations": 67,
+    "insufficientEvidenceObservations": 80,
+    "notComparableObservations": 0,
+    "correlatedIssues": 0,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 0,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 67,
+    "relatedFindings": 0,
+    "targetDisagreements": 1
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 147,
+    "rawObservations": 147,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [],
+  "singles": [
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[3]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0318bfbf2a92a14e973950a1210619465f49b86e90014c07c53b769fc3c38947"
+      ],
+      "observations": [
+        {
+          "observationId": "0318bfbf2a92a14e973950a1210619465f49b86e90014c07c53b769fc3c38947",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/18"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[7]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "03d8864115a8d5a7a10efa25ceef5df014a3923dc6510cff4812f49b00b0ad0e"
+      ],
+      "observations": [
+        {
+          "observationId": "03d8864115a8d5a7a10efa25ceef5df014a3923dc6510cff4812f49b00b0ad0e",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[7]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/46"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[9]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0b41b37a54678ddb9004c5fb6b2bf8ff6abd70d945025c81130d730cd29e146f"
+      ],
+      "observations": [
+        {
+          "observationId": "0b41b37a54678ddb9004c5fb6b2bf8ff6abd70d945025c81130d730cd29e146f",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[9]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/57"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[8]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0e003147ed1b87e14d16ad358fc4d1a16e7f0e0d1f8e2df0fc5b3670e2a124bc"
+      ],
+      "observations": [
+        {
+          "observationId": "0e003147ed1b87e14d16ad358fc4d1a16e7f0e0d1f8e2df0fc5b3670e2a124bc",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[8]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/34"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[1]/span[2]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "150a1dc3f3afdde6c3500eb80d9b4b24ab8b66d47126a255735bd005bd88dba5"
+      ],
+      "observations": [
+        {
+          "observationId": "150a1dc3f3afdde6c3500eb80d9b4b24ab8b66d47126a255735bd005bd88dba5",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[1]/span[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/36"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[7]/div[1]/span[9]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1777cf2bc6fbe8f2d3b574d6b810490b27fb5d4a448e15705a3144c0eca738e2"
+      ],
+      "observations": [
+        {
+          "observationId": "1777cf2bc6fbe8f2d3b574d6b810490b27fb5d4a448e15705a3144c0eca738e2",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[7]/div[1]/span[9]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/27"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[12]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1b9b4e5fa3c1b81f1bf501623ee2b7c45c24dbf4b7f2e527b5c54d12b7c47e26"
+      ],
+      "observations": [
+        {
+          "observationId": "1b9b4e5fa3c1b81f1bf501623ee2b7c45c24dbf4b7f2e527b5c54d12b7c47e26",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[12]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/42"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1f8d39f4aca6d13c5fd33afa72ff569d74c69944f509bec18445434e0f0cc210"
+      ],
+      "observations": [
+        {
+          "observationId": "1f8d39f4aca6d13c5fd33afa72ff569d74c69944f509bec18445434e0f0cc210",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/17"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[7]/div[1]/span[3]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "20fa1cf8a2676c4841d3e01e5fb639f0fdf0f29e0f6a4f4f9494984e0bda92a9"
+      ],
+      "observations": [
+        {
+          "observationId": "20fa1cf8a2676c4841d3e01e5fb639f0fdf0f29e0f6a4f4f9494984e0bda92a9",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[7]/div[1]/span[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/24"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[5]/div[1]/span[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "217589c9b96d20a94df23c72552ddc947f08af3b7977845713bfd45d2371ce98"
+      ],
+      "observations": [
+        {
+          "observationId": "217589c9b96d20a94df23c72552ddc947f08af3b7977845713bfd45d2371ce98",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[5]/div[1]/span[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/14"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[7]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2591c01e9e9d16269481aff8ea387a8c17c66bf882b3459a88ce96fb3ac0cf2f"
+      ],
+      "observations": [
+        {
+          "observationId": "2591c01e9e9d16269481aff8ea387a8c17c66bf882b3459a88ce96fb3ac0cf2f",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[7]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/40"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[8]/div[1]/span[5]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "28b16ce1ecddd10e3ec2683e95406fb53a11690ff659eb86a3dadc0fc6a5760e"
+      ],
+      "observations": [
+        {
+          "observationId": "28b16ce1ecddd10e3ec2683e95406fb53a11690ff659eb86a3dadc0fc6a5760e",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[8]/div[1]/span[5]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/29"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[5]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2b4a40dde692d64f9468cc1a7f72815bf2157e42e96e3d53ba9edf3b16824a6e"
+      ],
+      "observations": [
+        {
+          "observationId": "2b4a40dde692d64f9468cc1a7f72815bf2157e42e96e3d53ba9edf3b16824a6e",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[5]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/5"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "382d59e4fc7a07aad46e62d2a94ab0de2040e69582221ee5cee4e5010abd9664"
+      ],
+      "observations": [
+        {
+          "observationId": "382d59e4fc7a07aad46e62d2a94ab0de2040e69582221ee5cee4e5010abd9664",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/6"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[7]/div[1]/span[5]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3b9f7c298e36c47c04b7274d8c544934bff2046a66a28cb543fc6d752d181a6c"
+      ],
+      "observations": [
+        {
+          "observationId": "3b9f7c298e36c47c04b7274d8c544934bff2046a66a28cb543fc6d752d181a6c",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[7]/div[1]/span[5]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/25"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4053c77e1bba80297e91a9f5d51fcc2ea47af75451d935dbe2c1425d76f5ba7b"
+      ],
+      "observations": [
+        {
+          "observationId": "4053c77e1bba80297e91a9f5d51fcc2ea47af75451d935dbe2c1425d76f5ba7b",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/61"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[1]/span[2]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4114211784ce47af3df1a825ed6bb81f2539482ea34873c63b96c0ccf7908ec3"
+      ],
+      "observations": [
+        {
+          "observationId": "4114211784ce47af3df1a825ed6bb81f2539482ea34873c63b96c0ccf7908ec3",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[1]/span[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/52"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[5]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4454aaad2233e22c65a8da21de71e036e6e8a3a39030bfa213face6ae5375c88"
+      ],
+      "observations": [
+        {
+          "observationId": "4454aaad2233e22c65a8da21de71e036e6e8a3a39030bfa213face6ae5375c88",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[5]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/10"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[4]/div[1]/span[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4990c8c08bf1833f4ccb2bc57b14589dcdc68e38f09528a59fb266b34a8c2026"
+      ],
+      "observations": [
+        {
+          "observationId": "4990c8c08bf1833f4ccb2bc57b14589dcdc68e38f09528a59fb266b34a8c2026",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[4]/div[1]/span[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/12"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[11]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "50472ac56202ef16125f6c57123583336c370de1c89e24e6859fee712769acd0"
+      ],
+      "observations": [
+        {
+          "observationId": "50472ac56202ef16125f6c57123583336c370de1c89e24e6859fee712769acd0",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[11]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/48"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[8]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "522c7591a85494ad46d40418bb63c3af3d7c622513c001d06928fb0e18ee9f68"
+      ],
+      "observations": [
+        {
+          "observationId": "522c7591a85494ad46d40418bb63c3af3d7c622513c001d06928fb0e18ee9f68",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[8]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/56"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[2]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "58d3ae1f68a2378a36d970d2e55d8f35190929883ecbc2704d06c5ae169df5e0"
+      ],
+      "observations": [
+        {
+          "observationId": "58d3ae1f68a2378a36d970d2e55d8f35190929883ecbc2704d06c5ae169df5e0",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/66"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[5]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "5d12b187b56584085a6ec5fb7cbd1d08477e2e19375a3f2fb1aadc91d62e666f"
+      ],
+      "observations": [
+        {
+          "observationId": "5d12b187b56584085a6ec5fb7cbd1d08477e2e19375a3f2fb1aadc91d62e666f",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[5]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/45"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[5]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "651c189259037de34968567f84ca0cbe2c5c0bf9606640bc4ed41e093ab48c5b"
+      ],
+      "observations": [
+        {
+          "observationId": "651c189259037de34968567f84ca0cbe2c5c0bf9606640bc4ed41e093ab48c5b",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[5]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/50"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[3]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "69ad8ecf00601fc5fe7e12c1e38c680a322309b07d0e77e85ab1fa417f735ed3"
+      ],
+      "observations": [
+        {
+          "observationId": "69ad8ecf00601fc5fe7e12c1e38c680a322309b07d0e77e85ab1fa417f735ed3",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/44"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[10]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "69d386d4f7be07fb48465b5c3c034d6916adcf24b099715da6c70bf19bfb3a08"
+      ],
+      "observations": [
+        {
+          "observationId": "69d386d4f7be07fb48465b5c3c034d6916adcf24b099715da6c70bf19bfb3a08",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[10]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/47"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[4]/div[1]/span[3]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6b02bf2e4fbf38c665ddaf85459e47d3df110065a8a21fde88ca507803ed5314"
+      ],
+      "observations": [
+        {
+          "observationId": "6b02bf2e4fbf38c665ddaf85459e47d3df110065a8a21fde88ca507803ed5314",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[4]/div[1]/span[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/13"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[5]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6bca509fb59dfe632c7d97888696f24fc002071bade25213f863a99704776ce1"
+      ],
+      "observations": [
+        {
+          "observationId": "6bca509fb59dfe632c7d97888696f24fc002071bade25213f863a99704776ce1",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[5]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/55"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[5]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6bd5590b3335cc7cceadeccb7d71b18fe4ff4e80e7ad89bf3b0e292a8e23233b"
+      ],
+      "observations": [
+        {
+          "observationId": "6bd5590b3335cc7cceadeccb7d71b18fe4ff4e80e7ad89bf3b0e292a8e23233b",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[5]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/39"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6d084d08579b2d5a3ae52304398f9404e89a90c03e4a75cbf7a9dda2dd6452f4"
+      ],
+      "observations": [
+        {
+          "observationId": "6d084d08579b2d5a3ae52304398f9404e89a90c03e4a75cbf7a9dda2dd6452f4",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/43"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[7]/div[1]/span[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6defafe7439cdfa4ec0db133453f7ad02b8265aa24f034300f155cd7829883c0"
+      ],
+      "observations": [
+        {
+          "observationId": "6defafe7439cdfa4ec0db133453f7ad02b8265aa24f034300f155cd7829883c0",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[7]/div[1]/span[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/23"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[2]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7665fe56354f7a73e0d7e765c3e36fb768981af58280d6378297515befab6e42"
+      ],
+      "observations": [
+        {
+          "observationId": "7665fe56354f7a73e0d7e765c3e36fb768981af58280d6378297515befab6e42",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/49"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[6]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "76dffd0af270ac82d1c5a7cfff7695cd13fe27744cc49960cd987d5d391c4eae"
+      ],
+      "observations": [
+        {
+          "observationId": "76dffd0af270ac82d1c5a7cfff7695cd13fe27744cc49960cd987d5d391c4eae",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/68"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8ab01b2f2b9454b6e97867ad6037fc7a2317a6e305f436668d23a181371d1bf4"
+      ],
+      "observations": [
+        {
+          "observationId": "8ab01b2f2b9454b6e97867ad6037fc7a2317a6e305f436668d23a181371d1bf4",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/31"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[3]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8b0b6438e9237d438066cd672d23225992e6e36ac3c6b5238ca679846c9053c4"
+      ],
+      "observations": [
+        {
+          "observationId": "8b0b6438e9237d438066cd672d23225992e6e36ac3c6b5238ca679846c9053c4",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/32"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[5]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8ff39cc08a895d0a1a49a560904ec7546f270a2cda0dae5758c0354c99e906b2"
+      ],
+      "observations": [
+        {
+          "observationId": "8ff39cc08a895d0a1a49a560904ec7546f270a2cda0dae5758c0354c99e906b2",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[5]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/19"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[4]/div[1]/span[2]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "90aaeda0fb1a7e30ecd48f2bede3f5297029d85ce5927faeb38c9f96ee9e180a"
+      ],
+      "observations": [
+        {
+          "observationId": "90aaeda0fb1a7e30ecd48f2bede3f5297029d85ce5927faeb38c9f96ee9e180a",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[4]/div[1]/span[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/58"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[8]/div[1]/span[6]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "96eefec585c65d0513f6d861b68e3e8bbedce42db7e392ceb03544f1d8340970"
+      ],
+      "observations": [
+        {
+          "observationId": "96eefec585c65d0513f6d861b68e3e8bbedce42db7e392ceb03544f1d8340970",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[8]/div[1]/span[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/30"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[5]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "97cf7e95d2c4958f1119403e7f9796a33f08551b6958e7136b43811ebd2db788"
+      ],
+      "observations": [
+        {
+          "observationId": "97cf7e95d2c4958f1119403e7f9796a33f08551b6958e7136b43811ebd2db788",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[5]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/63"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[1]/span[3]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "9e230d2088269f0dcbf0260b8884a13b3520463b0b9e584b1da6956a5d7104bd"
+      ],
+      "observations": [
+        {
+          "observationId": "9e230d2088269f0dcbf0260b8884a13b3520463b0b9e584b1da6956a5d7104bd",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[1]/span[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/53"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[7]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a1216196c4c0dacd70b6574ebac25ab567b0717e2238a33a044940c4a0775482"
+      ],
+      "observations": [
+        {
+          "observationId": "a1216196c4c0dacd70b6574ebac25ab567b0717e2238a33a044940c4a0775482",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[7]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/11"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a3b8fa2a16d79831e3ac892cc2bf6846d56e397d401b3694ff741f7d715bc3eb"
+      ],
+      "observations": [
+        {
+          "observationId": "a3b8fa2a16d79831e3ac892cc2bf6846d56e397d401b3694ff741f7d715bc3eb",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/8"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[1]/span[3]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a4d7ec18b3a8dd0e45b32b3d597db7f20c3f57c758e0994f0dacd40e3a6941b0"
+      ],
+      "observations": [
+        {
+          "observationId": "a4d7ec18b3a8dd0e45b32b3d597db7f20c3f57c758e0994f0dacd40e3a6941b0",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[1]/span[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/37"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[10]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a898420b521a7df10e2c06341e7f8111f72bf973167fad9bd20a86d505245c33"
+      ],
+      "observations": [
+        {
+          "observationId": "a898420b521a7df10e2c06341e7f8111f72bf973167fad9bd20a86d505245c33",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[10]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/21"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a92055532f409b560982bbe8858c99e08e45167ec82e2c4aed034036dddc103f"
+      ],
+      "observations": [
+        {
+          "observationId": "a92055532f409b560982bbe8858c99e08e45167ec82e2c4aed034036dddc103f",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/3"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[5]/div[1]/span[4]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "acab6e148dc57b9224d2dc92d5a55b3cd2a259419d9fd74394b8d9f46c9e348d"
+      ],
+      "observations": [
+        {
+          "observationId": "acab6e148dc57b9224d2dc92d5a55b3cd2a259419d9fd74394b8d9f46c9e348d",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[5]/div[1]/span[4]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/15"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[9]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ad596350bd605c8034c33f4f75bbfa3b041d33086249b46c830254cb7884f37f"
+      ],
+      "observations": [
+        {
+          "observationId": "ad596350bd605c8034c33f4f75bbfa3b041d33086249b46c830254cb7884f37f",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[9]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/35"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[5]/div[1]/span[6]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b13533f6b7337744ca0d6b0fb75095159f3f9fb16d1018aecc065c9592ac4392"
+      ],
+      "observations": [
+        {
+          "observationId": "b13533f6b7337744ca0d6b0fb75095159f3f9fb16d1018aecc065c9592ac4392",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[5]/div[1]/span[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/16"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[5]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b14d37b110e83d176735f41248bd007abd2c11afd9aed8788768a157233eab1e"
+      ],
+      "observations": [
+        {
+          "observationId": "b14d37b110e83d176735f41248bd007abd2c11afd9aed8788768a157233eab1e",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[5]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/67"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:2ee8b8",
+      "familyLabel": "ACT 2ee8b8",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/header[1]/div[1]/div[2]/site-search[1]/button[1]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "2ee8b8"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b3f098f45b1f87bf749875457baddd906988e14fd50d15861e974f8fac71b48b"
+      ],
+      "observations": [
+        {
+          "observationId": "b3f098f45b1f87bf749875457baddd906988e14fd50d15861e974f8fac71b48b",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "label_name_visible",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/header[1]/div[1]/div[2]/site-search[1]/button[1]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[9]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b57e3b16869f7e23c61570aa14f8798a15bd2a0ab8c45a7e5cc4f5d0228309cf"
+      ],
+      "observations": [
+        {
+          "observationId": "b57e3b16869f7e23c61570aa14f8798a15bd2a0ab8c45a7e5cc4f5d0228309cf",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[9]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/41"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[6]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b65246951c5b0d482e47657a222956c741089661990ddfd99d82903420865c19"
+      ],
+      "observations": [
+        {
+          "observationId": "b65246951c5b0d482e47657a222956c741089661990ddfd99d82903420865c19",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/51"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[5]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b9cd5a8fc7da0702eaaf4befca995e3671dc6fe84788961e3dc52f21aeeb4c1b"
+      ],
+      "observations": [
+        {
+          "observationId": "b9cd5a8fc7da0702eaaf4befca995e3671dc6fe84788961e3dc52f21aeeb4c1b",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[5]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/33"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[8]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c15e64b73d2f79601c9aa15231cfb07a64f3a3b491c5d2eae3d3fc8bf55d8f77"
+      ],
+      "observations": [
+        {
+          "observationId": "c15e64b73d2f79601c9aa15231cfb07a64f3a3b491c5d2eae3d3fc8bf55d8f77",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[8]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/64"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[3]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c264c76c0c6ff722fb97310d562817df08e1af4395a6c206b2cba44524906839"
+      ],
+      "observations": [
+        {
+          "observationId": "c264c76c0c6ff722fb97310d562817df08e1af4395a6c206b2cba44524906839",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/54"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[3]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c345fda218d995224fa3e6f5d3f20f72ade0e153d517e26bb8deb780609b01a1"
+      ],
+      "observations": [
+        {
+          "observationId": "c345fda218d995224fa3e6f5d3f20f72ade0e153d517e26bb8deb780609b01a1",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/38"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[3]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c9e9c8dbdb840a1ff31263565d17f59408d0a6adc8010446e6b4807a785255b0"
+      ],
+      "observations": [
+        {
+          "observationId": "c9e9c8dbdb840a1ff31263565d17f59408d0a6adc8010446e6b4807a785255b0",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/62"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[3]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "cf905531977ad2816e2b74d96c2b530187f9f7a8e61b7e25ca251d2515754868"
+      ],
+      "observations": [
+        {
+          "observationId": "cf905531977ad2816e2b74d96c2b530187f9f7a8e61b7e25ca251d2515754868",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/4"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[11]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d4ed2489968c0c29e2ac9232a4c0c106db8706f414a58208dd9ae7b19b1c2cf3"
+      ],
+      "observations": [
+        {
+          "observationId": "d4ed2489968c0c29e2ac9232a4c0c106db8706f414a58208dd9ae7b19b1c2cf3",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[11]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/22"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[7]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d52bfa802862606889c5183e79dd48c8087a0e1ee02b2641f4bb50eaeacb2672"
+      ],
+      "observations": [
+        {
+          "observationId": "d52bfa802862606889c5183e79dd48c8087a0e1ee02b2641f4bb50eaeacb2672",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[7]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/20"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[4]/div[1]/span[6]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d6a3863848d358ffd061763dd0cd96f7930f01137efea0b694721c27f31cb308"
+      ],
+      "observations": [
+        {
+          "observationId": "d6a3863848d358ffd061763dd0cd96f7930f01137efea0b694721c27f31cb308",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[4]/div[1]/span[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/60"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[9]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d99171be5d6d7560fbae50c07d7c11f433d3c7669db161337c4df707c6bef111"
+      ],
+      "observations": [
+        {
+          "observationId": "d99171be5d6d7560fbae50c07d7c11f433d3c7669db161337c4df707c6bef111",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[9]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/65"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[4]/div[1]/span[5]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "dc4cad702b041888114930f90071deb1c322675db52d6b0b95be794ed11408f0"
+      ],
+      "observations": [
+        {
+          "observationId": "dc4cad702b041888114930f90071deb1c322675db52d6b0b95be794ed11408f0",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[4]/div[1]/span[5]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/59"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[3]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "e5dea039ba8a616522639a1fc75b475674b7b147c19ea426a77c81f322ca2e50"
+      ],
+      "observations": [
+        {
+          "observationId": "e5dea039ba8a616522639a1fc75b475674b7b147c19ea426a77c81f322ca2e50",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/9"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[3]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ef3891560d939218932a6a18ea87efd6b0752491415115a40a84f5eaf22c8fbd"
+      ],
+      "observations": [
+        {
+          "observationId": "ef3891560d939218932a6a18ea87efd6b0752491415115a40a84f5eaf22c8fbd",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[3]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/7"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[8]/div[1]/span[2]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "f933195277bcbd5f0503fcaf8ad5ff0159fad9c1642b0ce9917721f4b01b8911"
+      ],
+      "observations": [
+        {
+          "observationId": "f933195277bcbd5f0503fcaf8ad5ff0159fad9c1642b0ce9917721f4b01b8911",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[8]/div[1]/span[2]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/28"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "familyLabel": "ACT afw4f7",
+      "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[7]/div[1]/span[8]",
+      "engines": [
+        "equalAccess"
+      ],
+      "actRuleIds": [
+        "afw4f7"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "f9e2b0f0e1ec808521ae8e444c958f1d7de002ec2a0a5c8248c2285657022295"
+      ],
+      "observations": [
+        {
+          "observationId": "f9e2b0f0e1ec808521ae8e444c958f1d7de002ec2a0a5c8248c2285657022295",
+          "engine": "equalAccess",
+          "engineLabel": "Equal Access",
+          "ruleId": "text_contrast_sufficient",
+          "nativeLocator": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[7]/div[1]/span[8]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/equalAccess/failures/26"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    }
+  ],
+  "related": [],
+  "disagreements": [
+    {
+      "classification": "target-disagreement",
+      "url": "https://selvedge.sh/guides/evaluate-decision-memory/",
+      "family": "act:afw4f7",
+      "targets": [
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[1]",
+          "observationIds": [
+            "a92055532f409b560982bbe8858c99e08e45167ec82e2c4aed034036dddc103f"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[3]",
+          "observationIds": [
+            "cf905531977ad2816e2b74d96c2b530187f9f7a8e61b7e25ca251d2515754868"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[5]",
+          "observationIds": [
+            "2b4a40dde692d64f9468cc1a7f72815bf2157e42e96e3d53ba9edf3b16824a6e"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[1]",
+          "observationIds": [
+            "382d59e4fc7a07aad46e62d2a94ab0de2040e69582221ee5cee4e5010abd9664"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[3]",
+          "observationIds": [
+            "ef3891560d939218932a6a18ea87efd6b0752491415115a40a84f5eaf22c8fbd"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[1]",
+          "observationIds": [
+            "a3b8fa2a16d79831e3ac892cc2bf6846d56e397d401b3694ff741f7d715bc3eb"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[3]",
+          "observationIds": [
+            "e5dea039ba8a616522639a1fc75b475674b7b147c19ea426a77c81f322ca2e50"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[5]",
+          "observationIds": [
+            "4454aaad2233e22c65a8da21de71e036e6e8a3a39030bfa213face6ae5375c88"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[7]",
+          "observationIds": [
+            "a1216196c4c0dacd70b6574ebac25ab567b0717e2238a33a044940c4a0775482"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[4]/div[1]/span[1]",
+          "observationIds": [
+            "4990c8c08bf1833f4ccb2bc57b14589dcdc68e38f09528a59fb266b34a8c2026"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[4]/div[1]/span[3]",
+          "observationIds": [
+            "6b02bf2e4fbf38c665ddaf85459e47d3df110065a8a21fde88ca507803ed5314"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[5]/div[1]/span[1]",
+          "observationIds": [
+            "217589c9b96d20a94df23c72552ddc947f08af3b7977845713bfd45d2371ce98"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[5]/div[1]/span[4]",
+          "observationIds": [
+            "acab6e148dc57b9224d2dc92d5a55b3cd2a259419d9fd74394b8d9f46c9e348d"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[5]/div[1]/span[6]",
+          "observationIds": [
+            "b13533f6b7337744ca0d6b0fb75095159f3f9fb16d1018aecc065c9592ac4392"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[1]",
+          "observationIds": [
+            "1f8d39f4aca6d13c5fd33afa72ff569d74c69944f509bec18445434e0f0cc210"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[10]",
+          "observationIds": [
+            "a898420b521a7df10e2c06341e7f8111f72bf973167fad9bd20a86d505245c33"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[11]",
+          "observationIds": [
+            "d4ed2489968c0c29e2ac9232a4c0c106db8706f414a58208dd9ae7b19b1c2cf3"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[3]",
+          "observationIds": [
+            "0318bfbf2a92a14e973950a1210619465f49b86e90014c07c53b769fc3c38947"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[5]",
+          "observationIds": [
+            "8ff39cc08a895d0a1a49a560904ec7546f270a2cda0dae5758c0354c99e906b2"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[6]/div[1]/span[7]",
+          "observationIds": [
+            "d52bfa802862606889c5183e79dd48c8087a0e1ee02b2641f4bb50eaeacb2672"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[7]/div[1]/span[1]",
+          "observationIds": [
+            "6defafe7439cdfa4ec0db133453f7ad02b8265aa24f034300f155cd7829883c0"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[7]/div[1]/span[3]",
+          "observationIds": [
+            "20fa1cf8a2676c4841d3e01e5fb639f0fdf0f29e0f6a4f4f9494984e0bda92a9"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[7]/div[1]/span[5]",
+          "observationIds": [
+            "3b9f7c298e36c47c04b7274d8c544934bff2046a66a28cb543fc6d752d181a6c"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[7]/div[1]/span[8]",
+          "observationIds": [
+            "f9e2b0f0e1ec808521ae8e444c958f1d7de002ec2a0a5c8248c2285657022295"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[7]/div[1]/span[9]",
+          "observationIds": [
+            "1777cf2bc6fbe8f2d3b574d6b810490b27fb5d4a448e15705a3144c0eca738e2"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[8]/div[1]/span[2]",
+          "observationIds": [
+            "f933195277bcbd5f0503fcaf8ad5ff0159fad9c1642b0ce9917721f4b01b8911"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[8]/div[1]/span[5]",
+          "observationIds": [
+            "28b16ce1ecddd10e3ec2683e95406fb53a11690ff659eb86a3dadc0fc6a5760e"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[5]/figure[1]/pre[1]/code[1]/div[8]/div[1]/span[6]",
+          "observationIds": [
+            "96eefec585c65d0513f6d861b68e3e8bbedce42db7e392ceb03544f1d8340970"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[1]",
+          "observationIds": [
+            "8ab01b2f2b9454b6e97867ad6037fc7a2317a6e305f436668d23a181371d1bf4"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[3]",
+          "observationIds": [
+            "8b0b6438e9237d438066cd672d23225992e6e36ac3c6b5238ca679846c9053c4"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[5]",
+          "observationIds": [
+            "b9cd5a8fc7da0702eaaf4befca995e3671dc6fe84788961e3dc52f21aeeb4c1b"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[8]",
+          "observationIds": [
+            "0e003147ed1b87e14d16ad358fc4d1a16e7f0e0d1f8e2df0fc5b3670e2a124bc"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[9]",
+          "observationIds": [
+            "ad596350bd605c8034c33f4f75bbfa3b041d33086249b46c830254cb7884f37f"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[1]/span[2]",
+          "observationIds": [
+            "150a1dc3f3afdde6c3500eb80d9b4b24ab8b66d47126a255735bd005bd88dba5"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[1]/span[3]",
+          "observationIds": [
+            "a4d7ec18b3a8dd0e45b32b3d597db7f20c3f57c758e0994f0dacd40e3a6941b0"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[12]",
+          "observationIds": [
+            "1b9b4e5fa3c1b81f1bf501623ee2b7c45c24dbf4b7f2e527b5c54d12b7c47e26"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[3]",
+          "observationIds": [
+            "c345fda218d995224fa3e6f5d3f20f72ade0e153d517e26bb8deb780609b01a1"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[5]",
+          "observationIds": [
+            "6bd5590b3335cc7cceadeccb7d71b18fe4ff4e80e7ad89bf3b0e292a8e23233b"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[7]",
+          "observationIds": [
+            "2591c01e9e9d16269481aff8ea387a8c17c66bf882b3459a88ce96fb3ac0cf2f"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[7]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[9]",
+          "observationIds": [
+            "b57e3b16869f7e23c61570aa14f8798a15bd2a0ab8c45a7e5cc4f5d0228309cf"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[1]",
+          "observationIds": [
+            "6d084d08579b2d5a3ae52304398f9404e89a90c03e4a75cbf7a9dda2dd6452f4"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[10]",
+          "observationIds": [
+            "69d386d4f7be07fb48465b5c3c034d6916adcf24b099715da6c70bf19bfb3a08"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[11]",
+          "observationIds": [
+            "50472ac56202ef16125f6c57123583336c370de1c89e24e6859fee712769acd0"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[3]",
+          "observationIds": [
+            "69ad8ecf00601fc5fe7e12c1e38c680a322309b07d0e77e85ab1fa417f735ed3"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[5]",
+          "observationIds": [
+            "5d12b187b56584085a6ec5fb7cbd1d08477e2e19375a3f2fb1aadc91d62e666f"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[7]",
+          "observationIds": [
+            "03d8864115a8d5a7a10efa25ceef5df014a3923dc6510cff4812f49b00b0ad0e"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[2]",
+          "observationIds": [
+            "7665fe56354f7a73e0d7e765c3e36fb768981af58280d6378297515befab6e42"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[5]",
+          "observationIds": [
+            "651c189259037de34968567f84ca0cbe2c5c0bf9606640bc4ed41e093ab48c5b"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[6]",
+          "observationIds": [
+            "b65246951c5b0d482e47657a222956c741089661990ddfd99d82903420865c19"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[1]/span[2]",
+          "observationIds": [
+            "4114211784ce47af3df1a825ed6bb81f2539482ea34873c63b96c0ccf7908ec3"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[1]/span[3]",
+          "observationIds": [
+            "9e230d2088269f0dcbf0260b8884a13b3520463b0b9e584b1da6956a5d7104bd"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[3]",
+          "observationIds": [
+            "c264c76c0c6ff722fb97310d562817df08e1af4395a6c206b2cba44524906839"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[5]",
+          "observationIds": [
+            "6bca509fb59dfe632c7d97888696f24fc002071bade25213f863a99704776ce1"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[8]",
+          "observationIds": [
+            "522c7591a85494ad46d40418bb63c3af3d7c622513c001d06928fb0e18ee9f68"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[3]/div[1]/span[9]",
+          "observationIds": [
+            "0b41b37a54678ddb9004c5fb6b2bf8ff6abd70d945025c81130d730cd29e146f"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[4]/div[1]/span[2]",
+          "observationIds": [
+            "90aaeda0fb1a7e30ecd48f2bede3f5297029d85ce5927faeb38c9f96ee9e180a"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[4]/div[1]/span[5]",
+          "observationIds": [
+            "dc4cad702b041888114930f90071deb1c322675db52d6b0b95be794ed11408f0"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[8]/figure[1]/pre[1]/code[1]/div[4]/div[1]/span[6]",
+          "observationIds": [
+            "d6a3863848d358ffd061763dd0cd96f7930f01137efea0b694721c27f31cb308"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[1]",
+          "observationIds": [
+            "4053c77e1bba80297e91a9f5d51fcc2ea47af75451d935dbe2c1425d76f5ba7b"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[3]",
+          "observationIds": [
+            "c9e9c8dbdb840a1ff31263565d17f59408d0a6adc8010446e6b4807a785255b0"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[5]",
+          "observationIds": [
+            "97cf7e95d2c4958f1119403e7f9796a33f08551b6958e7136b43811ebd2db788"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[8]",
+          "observationIds": [
+            "c15e64b73d2f79601c9aa15231cfb07a64f3a3b491c5d2eae3d3fc8bf55d8f77"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[1]/div[1]/span[9]",
+          "observationIds": [
+            "d99171be5d6d7560fbae50c07d7c11f433d3c7669db161337c4df707c6bef111"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[2]",
+          "observationIds": [
+            "58d3ae1f68a2378a36d970d2e55d8f35190929883ecbc2704d06c5ae169df5e0"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[5]",
+          "observationIds": [
+            "b14d37b110e83d176735f41248bd007abd2c11afd9aed8788768a157233eab1e"
+          ]
+        },
+        {
+          "targetId": "dom:v1:9385d5714628615747404da70e02dda56cbaf721070733ceee618744e615b650:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/div[9]/figure[1]/pre[1]/code[1]/div[2]/div[1]/span[6]",
+          "observationIds": [
+            "76dffd0af270ac82d1c5a7cfff7695cd13fe27744cc49960cd987d5d391c4eae"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    }
+  ],
+  "notComparable": []
+}

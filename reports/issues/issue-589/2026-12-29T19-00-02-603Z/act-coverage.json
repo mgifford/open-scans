@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "act-coverage/1",
+  "generatedAt": "2026-12-29T18:58:46.306Z",
+  "issueNumber": 589,
+  "scanTitle": "Selvedge decision-memory evaluation guide (mobile)",
+  "engineExecution": {
+    "axe": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 1,
+      "failedRuns": 0
+    },
+    "equalAccess": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 1,
+      "failedRuns": 0
+    }
+  },
+  "summary": {
+    "actRulesObserved": 3,
+    "multipleEngines": 1,
+    "multipleEnginesWithSilence": 0,
+    "singleEngine": 2,
+    "reviewSuggested": 2
+  },
+  "rules": [
+    {
+      "actRuleId": "afw4f7",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/afw4f7/",
+      "title": "Text has minimum contrast",
+      "ruleType": "atomic",
+      "ruleStatus": "proposed",
+      "wcag": [
+        "1.4.3"
+      ],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "color-contrast",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "text_contrast_sufficient",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "distinguishable/color-contrast",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "equalAccess",
+        "accesslint"
+      ],
+      "enginesReporting": [
+        "axe",
+        "equalAccess"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "axe": 76,
+        "equalAccess": 66
+      },
+      "findings": 142,
+      "distinctTargets": 66,
+      "coverage": "multiple-engines",
+      "reviewSuggested": false
+    },
+    {
+      "actRuleId": "09o5cg",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/09o5cg/",
+      "title": "Text has enhanced contrast",
+      "ruleType": "atomic",
+      "ruleStatus": "proposed",
+      "wcag": [
+        "1.4.6"
+      ],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "color-contrast",
+          "status": "verified"
+        },
+        {
+          "engine": "axe",
+          "ruleId": "color-contrast-enhanced",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "distinguishable/color-contrast-enhanced",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "accesslint"
+      ],
+      "enginesReporting": [
+        "axe"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "axe": 76
+      },
+      "findings": 76,
+      "distinctTargets": 0,
+      "coverage": "single-engine",
+      "reviewSuggested": true
+    },
+    {
+      "actRuleId": "2ee8b8",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/2ee8b8/",
+      "title": null,
+      "ruleType": null,
+      "ruleStatus": null,
+      "wcag": [],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "label-content-name-mismatch",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r14",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "label_name_visible",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "equalAccess"
+      ],
+      "enginesReporting": [
+        "equalAccess"
+      ],
+      "enginesSilentButExecuted": [
+        "axe"
+      ],
+      "observations": {
+        "equalAccess": 1
+      },
+      "findings": 1,
+      "distinctTargets": 1,
+      "coverage": "single-engine",
+      "reviewSuggested": true
+    }
+  ]
+}
