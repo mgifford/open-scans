@@ -1,4 +1,4 @@
-# P1a–P1j: opt-in passive user-preference evidence
+# P1a–P1k: opt-in passive user-preference evidence
 
 **Status:** implemented in the opt-in scanner path. P1a merged in
 [#569](https://github.com/mgifford/open-scans/pull/569), P1b merged in
@@ -9,10 +9,11 @@ and P1f added bounded stylesheet source fallback for CSSOM-denied sheets. P1g
 added preference-control label candidates in
 [#579](https://github.com/mgifford/open-scans/pull/579); P1h adds
 `meta[name="color-scheme"]` content; P1i added literal script-source token
-recognition. This slice wires that recognizer to bounded script response
-bodies delivered by the existing navigation. The full
+recognition; P1j wired that recognizer to bounded script response bodies
+delivered by the existing navigation. This slice adds bounded inline
+JavaScript text from the top-level document. The full
 [#556](https://github.com/mgifford/open-scans/issues/556) remains broader.
-The passive collector is version `1.7.0`.
+The passive collector is version `1.8.0`.
 
 **Contract:** [P0 registry and evidence model](USER-PREFERENCE-EVIDENCE.md) · [ADR-001](adr/ADR-001-user-preference-evidence-contract.md)
 **Shared consumer interface:** [P1c recognition and JSONL](USER-PREFERENCE-RECOGNITION.md)
@@ -47,6 +48,8 @@ collector reads:
   as a fallback.
 - bounded source text of script responses already delivered by the existing
   navigation, using the P1i static source recognizer.
+- bounded text of inline classic and module scripts already present in the
+  top-level document, using the same P1i recognizer.
 - visible and associated label text of interactive controls whose wording
   suggests a preference control (for example “Dark mode” or “Reduce motion”).
 
@@ -159,19 +162,29 @@ are considered.
 ### Script source tokens
 
 When the opt-in is enabled, a response listener records bounded body text for
-script responses loaded by the existing navigation. This adds no request. It
-passes each body to the P1i recognizer for literal `matchMedia()` queries and
-`navigator.connection.saveData` references. Matches become `script-token`
-implementation observations with `confidence: candidate`, the script URL and
-source offset. Comments and quoted examples are ignored. This is a lexical
-scan, not a JavaScript parser, and it does not execute scripts, observe
-listeners or prove that a preference effect exists. Inline `<script>` text is
-not captured in this slice.
+script responses loaded by the existing navigation. The in-page traversal also
+reads bounded `textContent` from classic and module inline `<script>` elements
+already present in the top-level document. It skips elements with `src`, empty
+blocks and non-JavaScript types such as JSON data blocks. Neither path adds a
+request or executes a script.
+
+Both kinds of text pass through the P1i recognizer for literal `matchMedia()`
+queries and `navigator.connection.saveData` references. Matches become
+`script-token` implementation observations with `confidence: candidate`, a
+source offset and source provenance. External scripts retain their response
+URL; inline scripts use the page URL and script selector. Comments and quoted
+examples are ignored. This is a lexical scan, not a JavaScript parser, and it
+does not execute scripts, observe listeners or prove that a preference effect
+exists. Inline event-handler attributes are not inspected.
 
 Capture caps are 32 script responses, 60,000 bytes per script, 480,000 bytes
 total and 5 seconds; timeouts, oversized bodies and unreadable responses are
 recorded as coverage limitations. Only `resourceType: script` responses are
 considered.
+
+Inline script caps are 32 scripts, 60,000 characters per script and 480,000
+characters total, within the shared in-page time budget. Reaching a cap is
+recorded as a coverage limitation.
 
 ### Preference-control label candidates
 
@@ -196,8 +209,8 @@ This collector does **not** inspect frames, open or closed shadow roots, closed 
 contents, script execution, runtime calls, HTTP headers beyond that selected
 preference-hint surface, source bodies beyond the captured CSSOM-denied
 stylesheet fallback and captured delivered-script responses, inline script
-text, image/font downloads, user-agent interface chrome, custom controls'
-behavior, or real OS/assistive-technology settings. It does not call
+event-handler attributes, image/font downloads, user-agent interface chrome,
+custom controls' behavior, or real OS/assistive-technology settings. It does not call
 `matchMedia`, emulate a preference, click a control or fetch another resource.
 Those limitations are recorded on every page and collection; they are not
 evidence of absence.
@@ -221,6 +234,7 @@ The page collector is bounded by
 - a 1.5-second in-page time budget with a 5-second Node-side safety timeout.
 - 32 stylesheet and 32 script response bodies, 60,000 bytes per body, 480,000
   bytes total and a 5-second capture timeout for each resource kind.
+- 32 inline scripts, 60,000 characters per script and 480,000 characters total.
 
 Reaching a limit sets the affected page's inspections to `partial`; nothing is
 silently promoted to `not-observed`.
@@ -230,11 +244,11 @@ ran the real collector five times against the
 [local fixture](../scanner/data/user-preference-passive-fixture.html) in Chromium
 161.0.8219.4 on Node v22.23.5:
 
-- capture plus contract normalization: **3.531 ms median**
-  (2.416–25.17 ms across the five runs);
+- capture plus contract normalization: **3.045 ms median**
+  (2.483–20.588 ms across the five runs);
 - **zero network requests during capture**;
-- 22,114-byte collection, one page, eight inspections (7 observed, 1 not
-  observed) and 15 observations.
+- 23,648-byte collection, one page, eight inspections (7 observed, 1 not
+  observed) and 16 observations.
 
 This is a local fixture measurement, not a full scan or a public-site benchmark.
 The default-off path adds no `page.evaluate`, browser launch, navigation, request
@@ -250,19 +264,20 @@ node --test tests/unit/user-preference-passive.test.mjs
 ```
 
 The test file includes pure vocabulary/declaration/builder/cap tests and real
-Chromium tests for no extra requests, cross-origin CSSOM denial, and the
-`runAxeAudit` integration, plus media-attribute provenance. It checks that the
-default path has no page evidence and that legacy media-query fields remain
-unchanged when capture is enabled. A machine without Chromium skips only the
-browser cases with an explicit skip message.
+Chromium tests for no extra requests, cross-origin CSSOM denial, delivered and
+inline script source limits, type filtering, and the `runAxeAudit` integration,
+plus media-attribute provenance. It checks that the default path has no page
+evidence and that legacy media-query fields remain unchanged when capture is
+enabled. A machine without Chromium skips only the browser cases with an
+explicit skip message.
 
 ## Next steps
 
 - Review the [P1a calibration](evaluations/2026-12-27/user-preference-p1a/README.md):
   five pages from one site produced complete coverage and two implementation
   signals per page. It is not a general accuracy claim.
-- This slice wires the P1i recognizer to bounded delivered-script responses.
-  A later slice can add inline script text, further source tokens, JS/runtime
+- This slice adds bounded inline JavaScript text to the delivered-script
+  response capture. A later slice can add further source tokens, JS/runtime
   signals and richer response capture while preserving this contract's
   coverage and review boundaries.
 - P3a now adds the compact additive report reference/summary and accessible

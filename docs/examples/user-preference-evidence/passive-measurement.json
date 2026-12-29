@@ -1,6 +1,6 @@
 {
   "measurementVersion": "user-preference-passive-measurement/1",
-  "capturedAt": "2026-12-29T02:45:39.566Z",
+  "capturedAt": "2026-12-29T03:23:15.188Z",
   "runtime": {
     "node": "v22.23.5",
     "browser": "161.0.8219.4"
@@ -8,17 +8,17 @@
   "fixture": "scanner/data/user-preference-passive-fixture.html",
   "runs": 5,
   "captureMs": {
-    "median": 3.531,
-    "min": 2.416,
-    "max": 25.17
+    "median": 3.045,
+    "min": 2.483,
+    "max": 20.588
   },
   "networkRequestsDuringCapture": 0,
   "artifact": {
     "pages": 1,
     "inspections": 8,
-    "observations": 15,
+    "observations": 16,
     "notCollected": 0,
-    "bytes": 22114
+    "bytes": 23648
   },
   "note": "Local Chromium fixture measurement only. It excludes browser/page-launch and full-scan costs and is not an accessibility or performance score."
 }

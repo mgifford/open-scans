@@ -50,7 +50,7 @@ import {
 
 export const USER_PREFERENCE_PASSIVE_COLLECTOR = Object.freeze({
   id: "open-scans-user-preference-passive/1",
-  version: "1.7.0"
+  version: "1.8.0"
 });
 export const USER_PREFERENCE_EVIDENCE_COLLECTION_SCHEMA_VERSION =
   "user-preference-evidence-collection/1";
@@ -86,37 +86,37 @@ export const USER_PREFERENCE_PASSIVE_PREFERENCES = Object.freeze([
   {
     id: "colorScheme",
     inspectionId: "insp-color-scheme-source",
-    scope: "main-document CSSOM, style attributes, media attributes, color-scheme meta, navigation preference hints, delivered script source tokens and preference-control labels for colour scheme"
+    scope: "main-document CSSOM, style attributes, media attributes, color-scheme meta, navigation preference hints, delivered and inline script source tokens and preference-control labels for colour scheme"
   },
   {
     id: "forcedColors",
     inspectionId: "insp-forced-colors-source",
-    scope: "main-document CSSOM, style attributes, media attributes, delivered script source tokens and preference-control labels for forced colours"
+    scope: "main-document CSSOM, style attributes, media attributes, delivered and inline script source tokens and preference-control labels for forced colours"
   },
   {
     id: "reducedMotion",
     inspectionId: "insp-reduced-motion-source",
-    scope: "main-document CSSOM, media attributes, navigation preference hints, delivered script source tokens and preference-control labels for reduced motion"
+    scope: "main-document CSSOM, media attributes, navigation preference hints, delivered and inline script source tokens and preference-control labels for reduced motion"
   },
   {
     id: "reducedTransparency",
     inspectionId: "insp-reduced-transparency-source",
-    scope: "main-document CSSOM, media attributes, delivered script source tokens and preference-control labels for reduced transparency"
+    scope: "main-document CSSOM, media attributes, delivered and inline script source tokens and preference-control labels for reduced transparency"
   },
   {
     id: "reducedData",
     inspectionId: "insp-reduced-data-source",
-    scope: "main-document CSSOM, media attributes, Save-Data hint, delivered script source tokens and preference-control labels for reduced data"
+    scope: "main-document CSSOM, media attributes, Save-Data hint, delivered and inline script source tokens and preference-control labels for reduced data"
   },
   {
     id: "monochrome",
     inspectionId: "insp-monochrome-source",
-    scope: "main-document CSSOM, media attributes, delivered script source tokens and preference-control labels for monochrome display"
+    scope: "main-document CSSOM, media attributes, delivered and inline script source tokens and preference-control labels for monochrome display"
   },
   {
     id: "contrast",
     inspectionId: "insp-contrast-source",
-    scope: "main-document CSSOM, media attributes, delivered script source tokens and preference-control labels for contrast"
+    scope: "main-document CSSOM, media attributes, delivered and inline script source tokens and preference-control labels for contrast"
   },
   {
     id: "focus",
@@ -140,12 +140,15 @@ export const USER_PREFERENCE_PASSIVE_LIMITS = Object.freeze({
   maxControlLabels: 8,
   maxControlLabelLength: 200,
   maxMetaColorSchemeEntries: 8,
+  maxInlineScripts: 32,
+  maxInlineScriptCharacters: 60000,
+  maxInlineScriptTotalCharacters: 480000,
   ...USER_PREFERENCE_STYLE_SOURCE_LIMITS,
   ...USER_PREFERENCE_SCRIPT_SOURCE_LIMITS
 });
 
 const ROOT_LIMITATIONS = Object.freeze([
-  "Only the top-level document's accessible CSSOM, inline style attributes, media attributes, color-scheme meta content, visible label text of interactive controls, selected navigation request/response preference hints, bounded response bodies for stylesheets whose CSSOM rules were denied and bounded source text of script responses delivered during navigation were inspected. Shadow roots, frames, inline script text, other HTTP headers, other source bodies, control behavior, page interactions and real platform settings were not inspected.",
+  "Only the top-level document's accessible CSSOM, inline style attributes, media attributes, color-scheme meta content, visible label text of interactive controls, selected navigation request/response preference hints, bounded response bodies for stylesheets whose CSSOM rules were denied, bounded source text of script responses delivered during navigation and bounded inline JavaScript text already present in the top-level document were inspected. Shadow roots, frames, non-JavaScript script blocks, inline event-handler attributes, other HTTP headers, other source bodies, control behavior, page interactions and real platform settings were not inspected.",
   "A declaration or media query is an implementation or risk signal. It does not establish that the declaration applies, that a user preference is respected, or that the page meets EN 301 549 clause 9.7.",
   "This passive capture used the existing navigation. It made no additional browser launch, navigation, asset request, interaction or preference emulation.",
   "Only colorScheme, forcedColors, contrast, reducedMotion, reducedTransparency, reducedData, monochrome and focus outline candidates were inspected. Other preferences in the registry were not inspected in this slice."
@@ -247,6 +250,9 @@ function coverageIssuesFrom(raw) {
   if (Number(coverage.metaReadErrors) > 0) {
     issues.push(`${Number(coverage.metaReadErrors)} color-scheme meta source(s) could not be read.`);
   }
+  if (Number(coverage.inlineScriptReadErrors) > 0) {
+    issues.push(`${Number(coverage.inlineScriptReadErrors)} inline script source(s) could not be read.`);
+  }
   if (Array.isArray(coverage.limitsReached) && coverage.limitsReached.length > 0) {
     issues.push(`Collection caps were reached: ${coverage.limitsReached.join(", ")}. Unvisited material is unknown.`);
   }
@@ -337,6 +343,54 @@ export function buildUserPreferenceEvidenceArtifact(raw, options = {}) {
   }
   const candidates = [];
   const redactionRemoved = new Set();
+
+  function addScriptSourceDocument(sourceDocument, inline) {
+    if (
+      !sourceDocument ||
+      typeof sourceDocument.text !== "string" ||
+      (!inline && typeof sourceDocument.url !== "string")
+    ) {
+      issues.push(`A captured ${inline ? "inline " : ""}script source document was malformed and was not inspected.`);
+      return;
+    }
+    const recognized = recognizeUserPreferenceScriptSource(sourceDocument.text);
+    if (!recognized.ok) {
+      issues.push(`A captured ${inline ? "inline " : ""}script source document could not be recognized: ${recognized.errors.join("; ")}`);
+      return;
+    }
+    const sourceKind = inline ? "Inline JavaScript source" : "JavaScript source";
+    for (const match of recognized.matches) {
+      const preference = USER_PREFERENCE_PASSIVE_PREFERENCES.find((item) => item.id === match.preferenceId);
+      if (!preference) continue;
+      const excerpt = safeString(
+        sourceDocument.text.slice(match.sourceOffset, match.sourceOffset + 120).replace(/\s+/g, " ").trim(),
+        120
+      );
+      const limitations = observationLimitations(match.preferenceId, match.signalKind);
+      limitations.push(inline
+        ? "This is a static inline JavaScript source token from the top-level document; execution, listener registration and runtime effect were not verified."
+        : "This is a static JavaScript source token from a script response delivered by the existing navigation; execution, listener registration and runtime effect were not verified.");
+      candidates.push(
+        createUserPreferenceObservation({
+          preferenceId: match.preferenceId,
+          inspectionId: preference.inspectionId,
+          signalKind: match.signalKind,
+          confidence: match.confidence,
+          mechanism: "script-token",
+          value: safeString(`${sourceKind} at offset ${match.sourceOffset} (${match.token}): ${excerpt}`, limits.maxSourceStringLength),
+          source: sourceForObservation(
+            {
+              url: cleanObservationUrl(inline ? pageUrl : sourceDocument.url, pageUrl, redactionRemoved),
+              selector: inline && typeof sourceDocument.selector === "string" ? sourceDocument.selector : null,
+              condition: `${sourceKind} at offset ${match.sourceOffset}`
+            },
+            pageUrl
+          ),
+          limitations
+        })
+      );
+    }
+  }
 
   for (const entry of Array.isArray(raw?.mediaSignals) ? raw.mediaSignals : []) {
     if (entry?.mechanism !== "css-media" && entry?.mechanism !== "html-attribute") continue;
@@ -457,44 +511,10 @@ export function buildUserPreferenceEvidenceArtifact(raw, options = {}) {
   }
 
   for (const sourceDocument of Array.isArray(raw?.scriptSourceDocuments) ? raw.scriptSourceDocuments : []) {
-    if (!sourceDocument || typeof sourceDocument.url !== "string" || typeof sourceDocument.text !== "string") {
-      issues.push("A captured script source document was malformed and was not inspected.");
-      continue;
-    }
-    const recognized = recognizeUserPreferenceScriptSource(sourceDocument.text);
-    if (!recognized.ok) {
-      issues.push(`A captured script source document could not be recognized: ${recognized.errors.join("; ")}`);
-      continue;
-    }
-    for (const match of recognized.matches) {
-      const preference = USER_PREFERENCE_PASSIVE_PREFERENCES.find((item) => item.id === match.preferenceId);
-      if (!preference) continue;
-      const excerpt = safeString(
-        sourceDocument.text.slice(match.sourceOffset, match.sourceOffset + 120).replace(/\s+/g, " ").trim(),
-        120
-      );
-      const limitations = observationLimitations(match.preferenceId, match.signalKind);
-      limitations.push("This is a static JavaScript source token from a script response delivered by the existing navigation; execution, listener registration and runtime effect were not verified.");
-      candidates.push(
-        createUserPreferenceObservation({
-          preferenceId: match.preferenceId,
-          inspectionId: preference.inspectionId,
-          signalKind: match.signalKind,
-          confidence: match.confidence,
-          mechanism: "script-token",
-          value: safeString(`JavaScript source at offset ${match.sourceOffset} (${match.token}): ${excerpt}`, limits.maxSourceStringLength),
-          source: sourceForObservation(
-            {
-              url: cleanObservationUrl(sourceDocument.url, pageUrl, redactionRemoved),
-              selector: null,
-              condition: `JavaScript source at offset ${match.sourceOffset}`
-            },
-            pageUrl
-          ),
-          limitations
-        })
-      );
-    }
+    addScriptSourceDocument(sourceDocument, false);
+  }
+  for (const sourceDocument of Array.isArray(raw?.inlineScripts) ? raw.inlineScripts : []) {
+    addScriptSourceDocument(sourceDocument, true);
   }
 
   const headerClassification = classifyUserPreferenceHeaders({
@@ -651,6 +671,7 @@ async function evaluatePassiveDocument(page, limits, mediaPatternSource, valuePa
         declarations: [],
         metaSignals: [],
         controls: [],
+        inlineScripts: [],
         coverage: {
           sheetsListed: 0,
           sheetsRead: 0,
@@ -662,6 +683,10 @@ async function evaluatePassiveDocument(page, limits, mediaPatternSource, valuePa
           ruleReadErrors: 0,
           controlReadErrors: 0,
           metaReadErrors: 0,
+          inlineScriptsSeen: 0,
+          inlineScriptsCaptured: 0,
+          inlineScriptCharacters: 0,
+          inlineScriptReadErrors: 0,
           limitsReached: [],
           timeBudgetReached: false
         }
@@ -1000,6 +1025,57 @@ async function evaluatePassiveDocument(page, limits, mediaPatternSource, valuePa
         }
       } catch {
         out.coverage.metaReadErrors += 1;
+      }
+
+      try {
+        const javaScriptTypes = new Set([
+          "application/ecmascript",
+          "application/javascript",
+          "application/x-ecmascript",
+          "application/x-javascript",
+          "text/ecmascript",
+          "text/javascript",
+          "text/javascript1.0",
+          "text/javascript1.1",
+          "text/javascript1.2",
+          "text/javascript1.3",
+          "text/javascript1.4",
+          "text/javascript1.5",
+          "text/jscript",
+          "text/livescript",
+          "text/x-ecmascript",
+          "text/x-javascript"
+        ]);
+        const inlineScriptElements = Array.from(document.querySelectorAll("script"));
+        for (const script of inlineScriptElements) {
+          if (overBudget()) break;
+          if (script.hasAttribute("src")) continue;
+          const rawType = String(script.getAttribute("type") || "").split(";")[0].trim().toLowerCase();
+          if (rawType && rawType !== "module" && !javaScriptTypes.has(rawType)) continue;
+          const text = script.textContent || "";
+          if (!text.trim()) continue;
+          if (out.coverage.inlineScriptsSeen >= caps.maxInlineScripts) {
+            limit("maxInlineScripts");
+            break;
+          }
+          out.coverage.inlineScriptsSeen += 1;
+          if (text.length > caps.maxInlineScriptCharacters) {
+            limit("maxInlineScriptCharacters");
+            continue;
+          }
+          if (out.coverage.inlineScriptCharacters + text.length > caps.maxInlineScriptTotalCharacters) {
+            limit("maxInlineScriptTotalCharacters");
+            break;
+          }
+          out.coverage.inlineScriptCharacters += text.length;
+          out.coverage.inlineScriptsCaptured += 1;
+          out.inlineScripts.push({
+            text,
+            selector: elementPath(script)
+          });
+        }
+      } catch {
+        out.coverage.inlineScriptReadErrors += 1;
       }
 
       return out;

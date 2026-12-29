@@ -89,14 +89,14 @@ test("the report summary counts pages, not declaration occurrences, and separate
       error: 0,
       "not-applicable": 0
     },
-    observationCount: 15,
+    observationCount: 16,
     observationsBySignalKind: sample.summary.observationsBySignalKind
   });
   assert.equal(summary.preferences.length, 8);
 
   const color = summary.preferences.find((entry) => entry.id === "colorScheme");
   assert.equal(color.pagesInspected, 1);
-  assert.equal(color.observations, 4);
+  assert.equal(color.observations, 5);
   assert.equal(color.pagesWithSignalKind.implementation, 1);
   assert.equal(color.pagesByOutcome.observed, 1);
   assert.equal(color.pagesByOutcome["not-observed"], 0);
@@ -125,7 +125,7 @@ test("not-collected and partial pages stay explicit and do not turn unknowns int
 
   const color = summary.preferences.find((entry) => entry.id === "colorScheme");
   assert.equal(color.pagesInspected, 2);
-  assert.equal(color.observations, 8);
+  assert.equal(color.observations, 10);
   assert.equal(color.pagesWithSignalKind.implementation, 2);
   assert.equal(color.pagesByOutcome.observed, 1);
   assert.equal(color.pagesByOutcome.partial, 1);

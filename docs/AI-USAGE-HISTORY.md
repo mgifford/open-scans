@@ -135,6 +135,22 @@ Residual browser/subresource and DNS-rebinding limits are documented in
 job and artifact boundary, not a claim of a complete network sandbox, are the
 primary containment for a browser process handling an untrusted page.
 
+### December 2026: user-preference P1k inline JavaScript source tokens (#556, PR #584)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Inline capture | Reads bounded `textContent` from classic and module inline `<script>` elements already in the top-level document; skips `src`, empty and non-JavaScript script blocks |
+| Static token evidence | Reuses the P1i recognizer for `script-token` candidate implementation observations with page URL, script selector, token and source offset |
+| Coverage honesty | Adds inline script count and character caps and records limits, read failures and malformed text as partial coverage; collector 1.8.0 and regenerated fixture/sample/measurement |
+| Verification | Added provenance, type-filter and cap tests, including real Chromium coverage; full results are in the PR and handoff |
+
+This is static source-token evidence only. It does not execute scripts, inspect
+inline event-handler attributes, observe listeners, or prove runtime or applied
+behaviour.
+
 ### December 2026: user-preference P1j delivered-script source capture (#556, PR #583)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
