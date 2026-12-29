@@ -135,6 +135,22 @@ Residual browser/subresource and DNS-rebinding limits are documented in
 job and artifact boundary, not a claim of a complete network sandbox, are the
 primary containment for a browser process handling an untrusted page.
 
+### December 2026: user-preference P1l preference API and listener tokens (#556, PR #585)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Preference API tokens | Added static `navigator.preferences` property matches for five experimental preference properties, including optional chaining; directly chained `requestOverride`/`clearOverride` calls become override-candidate tokens |
+| Direct listener tokens | Added `matchMedia-listener` candidates for directly chained `addEventListener("change", ...)` and legacy `addListener(...)` calls |
+| Boundaries | Comments, quoted examples, unknown properties, non-change events and separately held MediaQueryList listeners do not match; candidates do not prove the API exists, listener registration or an effect |
+| Verification | Added/extended golden vectors and passive evidence tests, including real Chromium coverage; collector 1.9.0 and regenerated sample/measurement; full results are in the PR and handoff |
+
+This remains static source-token evidence only. It does not execute scripts,
+call the User Preferences API, observe listeners, or prove runtime or applied
+behaviour.
+
 ### December 2026: user-preference P1k inline JavaScript source tokens (#556, PR #584)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human

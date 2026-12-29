@@ -1,4 +1,4 @@
-# P1c–P1i: dependency-free preference recognition and bounded JSONL
+# P1c–P1l: dependency-free preference recognition and bounded JSONL
 
 **Status:** P1c merged in [#573](https://github.com/mgifford/open-scans/pull/573); the P1d CSS-source extension merged in
 [#576](https://github.com/mgifford/open-scans/pull/576). The P1e header extension merged in
@@ -6,7 +6,10 @@
 [#578](https://github.com/mgifford/open-scans/pull/578). P1g preference-control
 labels merged in [#579](https://github.com/mgifford/open-scans/pull/579), and P1h
 merged in [#580](https://github.com/mgifford/open-scans/pull/580), and P1i
-script source tokens merged in [#581](https://github.com/mgifford/open-scans/pull/581). This is the shared-consumer slice requested by
+script source tokens merged in [#581](https://github.com/mgifford/open-scans/pull/581).
+P1j (#583) and P1k (#584) wire it into the passive collector for delivered and
+inline script text. P1l adds static User Preferences API property/override and
+direct `matchMedia()` change-listener tokens. This is the shared-consumer slice requested by
 the downstream note on [#556](https://github.com/mgifford/open-scans/issues/556#issuecomment-8109425623).
 It did not add a report field and does not make Playwright a requirement for
 consumers. P3a now adds an optional report summary and supporting section from
@@ -15,7 +18,8 @@ The P1d extension adds bounded CSS source-text recognition without changing
 existing media/declaration semantics. P1e adds selected request/response
 preference-header classification, P1f uses CSS source only for CSSOM-denied
 stylesheets, P1g classifies preference-control label candidates, and P1i
-recognizes literal matchMedia/saveData script tokens.
+recognizes literal matchMedia/saveData script tokens. P1l adds User Preferences
+API and direct `matchMedia()` change-listener token candidates.
 
 ## Pure module
 
@@ -44,8 +48,10 @@ Exports:
   labels on already-extracted interactive controls as preference-control
   candidates.
 - `recognizeUserPreferenceScriptSource(scriptText)` — recognises literal
-  `matchMedia()` queries and `navigator.connection.saveData` references in
-  already-delivered JavaScript source.
+  `matchMedia()` queries, direct `matchMedia()` change listeners,
+  `navigator.connection.saveData` references, and static
+  `navigator.preferences` property/override tokens in already-delivered
+  JavaScript source.
 - The boundary-aware source patterns and recognition version constants.
 
 The original input remains **already-extracted CSSOM-style data**:
@@ -110,12 +116,24 @@ recognizeUserPreferenceScriptSource(
 )
 ```
 
-Comments, quoted examples and dynamic `matchMedia(variable)` calls do not
-become source evidence. Literal single/double/static-template query arguments
-and `navigator.connection.saveData` references produce `implementation`
-candidates with source offsets and the token name. This is lexical scanning
-only: it is not a JS parser, does not understand regex literals, does not
-instrument or execute scripts and does not prove a listener or effect exists.
+Comments, quoted examples, dynamic `matchMedia(variable)` calls, unknown
+preference property names and listeners registered later through a separately
+held `MediaQueryList` do not become source evidence. Literal single, double or
+static-template query arguments and `navigator.connection.saveData` references
+produce `implementation` candidates with source offsets and the token name.
+A directly chained `.addEventListener("change", ...)` or legacy
+`.addListener(...)` adds a `matchMedia-listener` candidate. The experimental
+User Preferences API properties `colorScheme`, `contrast`, `reducedMotion`,
+`reducedTransparency` and `reducedData` under `navigator.preferences` produce
+implementation candidates; a directly following `.requestOverride(` or
+`.clearOverride(` also produces an `override-candidate` with candidate
+confidence. Optional chaining is accepted.
+
+This is lexical scanning only: it is not a JS parser, does not understand
+regex literals, does not instrument or execute scripts and does not prove a
+listener was registered or that an effect exists. A User Preferences API token
+does not prove the experimental API is available, used or successful; the
+scanner does not call it.
 
 Golden expectations are in
 [`scanner/data/user-preference-recognition-vectors.json`](../scanner/data/user-preference-recognition-vectors.json).
@@ -123,8 +141,9 @@ They include boundary/lookalike feature names, override-only input, combined
 queries, colour declarations, string/url lookalikes, focus weak signals and a
 CSS source vector with comments, quoted examples, offsets and declaration
 matching.
-The script-source vector also covers ignored comment/string examples, a
-dynamic query, a literal matchMedia query and `navigator.connection.saveData`.
+The script-source vectors also cover ignored comment/string examples, a
+dynamic query, a literal matchMedia query, `navigator.connection.saveData`,
+User Preferences API properties and overrides, and direct change listeners.
 Override-only `forced-color-adjust: none` produces an `override-candidate`, not
 an `implementation` signal.
 
