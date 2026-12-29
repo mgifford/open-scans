@@ -264,11 +264,12 @@ node --test tests/unit/user-preference-passive.test.mjs
 ```
 
 The test file includes pure vocabulary/declaration/builder/cap tests and real
-Chromium tests for no extra requests, cross-origin CSSOM denial, and the
-`runAxeAudit` integration, plus media-attribute provenance. It checks that the
-default path has no page evidence and that legacy media-query fields remain
-unchanged when capture is enabled. A machine without Chromium skips only the
-browser cases with an explicit skip message.
+Chromium tests for no extra requests, cross-origin CSSOM denial, delivered and
+inline script source limits, type filtering, and the `runAxeAudit` integration,
+plus media-attribute provenance. It checks that the default path has no page
+evidence and that legacy media-query fields remain unchanged when capture is
+enabled. A machine without Chromium skips only the browser cases with an
+explicit skip message.
 
 ## Next steps
 

@@ -28,6 +28,9 @@ coverage (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merg
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
+**Open PR:** [#584](https://github.com/mgifford/open-scans/pull/584) on
+`feat/user-preference-inline-script-source` — P1k inline JavaScript source
+tokens (#556), not merged.
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
 **Previous checkpoint:** `0a868300` on `main` — user-preference evidence P0
@@ -76,6 +79,30 @@ schemas or tests. Process lessons from this workstream are in
 [LESSONS-LEARNED-2026-12-11.md](LESSONS-LEARNED-2026-12-11.md).
 
 ---
+
+## 2026-12-28 user-preference P1k inline JavaScript source tokens (#556, PR #584)
+
+- **Open PR:** [#584](https://github.com/mgifford/open-scans/pull/584) on
+  `feat/user-preference-inline-script-source` at `e441bf5e`; not merged.
+- **What changed:** reads bounded `textContent` from classic and module inline
+  `<script>` elements already in the top-level document. It skips `src`
+  elements, empty blocks and non-JavaScript script types. The P1i recognizer
+  produces `script-token` candidate implementation observations with page URL,
+  script selector, token and source offset. Inline caps and read failures stay
+  `partial`; inline event-handler attributes are not inspected. Collector is
+  `1.8.0`; the synthetic fixture, sample and measurement were regenerated.
+- **Verified:** `npm run lint` exited 0. `node --test
+  tests/unit/user-preference-passive.test.mjs` — 21 passed, 0 failed; Chromium
+  browser tests executed. Full `node --test tests/unit/*.test.mjs` on local
+  Node v22.23.5 — 1,724 tests, 1,723 passed, 1 skipped, 0 failed, exit 0.
+  Measurement: 3.045 ms median (2.483–20.588 ms), 0 network requests, 23,648
+  bytes, 8 inspections and 16 observations.
+- **Not verified / open:** static lexical scanning only; not a JavaScript
+  parser, no regex-literal handling, no script execution, listener/runtime
+  evidence or effect proof; frames, shadow roots and #560 profiles remain
+  later. Human review pending.
+- **Next safe step:** review PR #584; do not auto-merge. Do not treat a token
+  as executed or applied behaviour, and do not jump to #560 profiles.
 
 ## 2026-12-28 user-preference P1j delivered-script source capture (#556, PR #583)
 
