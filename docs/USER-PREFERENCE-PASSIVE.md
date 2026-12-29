@@ -1,4 +1,4 @@
-# P1a–P1l: opt-in passive user-preference evidence
+# P1a–P1m: opt-in passive user-preference evidence
 
 **Status:** implemented in the opt-in scanner path. P1a merged in
 [#569](https://github.com/mgifford/open-scans/pull/569), P1b merged in
@@ -12,9 +12,10 @@ added preference-control label candidates in
 recognition; P1j wired that recognizer to bounded script response bodies
 delivered by the existing navigation. This slice adds bounded inline
 JavaScript text from the top-level document. P1l adds static User Preferences
-API and direct `matchMedia()` change-listener tokens. The full
+API and direct `matchMedia()` change-listener tokens. P1m adds static
+theme-attribute access tokens. The full
 [#556](https://github.com/mgifford/open-scans/issues/556) remains broader.
-The passive collector is version `1.9.0`.
+The passive collector is version `1.10.0`.
 
 **Contract:** [P0 registry and evidence model](USER-PREFERENCE-EVIDENCE.md) · [ADR-001](adr/ADR-001-user-preference-evidence-contract.md)
 **Shared consumer interface:** [P1c recognition and JSONL](USER-PREFERENCE-RECOGNITION.md)
@@ -174,7 +175,9 @@ queries and `navigator.connection.saveData` references. P1l also recognizes
 directly chained `matchMedia()` `change` listeners as `matchMedia-listener`
 tokens and static `navigator.preferences` properties. `requestOverride` and
 `clearOverride` calls directly following a recognized property become
-`override-candidate` evidence with candidate confidence. Matches become
+`override-candidate` evidence with candidate confidence. P1m recognizes
+`data-theme` attribute access, `data-theme` selectors and `dataset.theme`
+access as candidate color-scheme mechanism tokens. Matches become
 `script-token` observations with `confidence: candidate`, a source offset and
 source provenance. External scripts retain their response URL; inline scripts
 use the page URL and script selector. Comments and quoted examples are ignored.
@@ -183,7 +186,9 @@ This is a lexical scan, not a JavaScript parser, and it does not execute
 scripts, observe listener registration or callbacks, or prove that a preference
 effect exists. Listeners registered through a separately held variable are not
 matched. The User Preferences API is experimental; a token does not prove it
-is available or successful. Inline event-handler attributes are not inspected.
+is available or successful. A theme-attribute token does not show that a user
+preference chose the theme or that presentation changed. Inline event-handler
+attributes are not inspected.
 
 Capture caps are 32 script responses, 60,000 bytes per script, 480,000 bytes
 total and 5 seconds; timeouts, oversized bodies and unreadable responses are
@@ -252,10 +257,10 @@ ran the real collector five times against the
 [local fixture](../scanner/data/user-preference-passive-fixture.html) in Chromium
 161.0.8219.4 on Node v22.23.5:
 
-- capture plus contract normalization: **3.771 ms median**
-  (2.999–29.816 ms across the five runs);
+- capture plus contract normalization: **4.12 ms median**
+  (2.739–23.97 ms across the five runs);
 - **zero network requests during capture**;
-- 23,648-byte collection, one page, eight inspections (7 observed, 1 not
+- 23,650-byte collection, one page, eight inspections (7 observed, 1 not
   observed) and 16 observations.
 
 This is a local fixture measurement, not a full scan or a public-site benchmark.
@@ -284,10 +289,10 @@ explicit skip message.
 - Review the [P1a calibration](evaluations/2026-12-27/user-preference-p1a/README.md):
   five pages from one site produced complete coverage and two implementation
   signals per page. It is not a general accuracy claim.
-- P1l adds static User Preferences API and direct `matchMedia()` listener
-  tokens. A later slice can add further source tokens such as theme attributes
-  and storage associations, JS/runtime signals and richer response capture
-  while preserving this contract's coverage and review boundaries.
+- P1m adds static theme-attribute access tokens. A later slice can add further
+  source tokens such as storage associations, JS/runtime signals and richer
+  response capture while preserving this contract's coverage and review
+  boundaries.
 - P3a now adds the compact additive report reference/summary and accessible
   rendering, derived from this shared structured evidence. Old reports with no
   field stay unavailable, not zero; see

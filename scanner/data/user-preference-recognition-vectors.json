@@ -569,6 +569,82 @@
           }
         ]
       }
+    },
+    {
+      "id": "script-source-theme-attributes",
+      "purpose": "Recognizes data-theme attribute access, data-theme selectors and dataset.theme access, including optional chaining; comments, quoted examples, data object keys, unrelated attributes and unrelated selectors do not match.",
+      "input": {
+        "scriptSource": "// document.documentElement.dataset.theme = \"dark\";\nconst quoted = 'document.documentElement.setAttribute(\"data-theme\", \"dark\")';\nconst data = { \"data-theme\": \"dark\" };\ndocument.documentElement.dataset.theme = \"dark\";\ndocument.documentElement.setAttribute(\"data-theme\", \"light\");\ndocument.body.getAttribute(\"data-theme\");\ndocument.querySelector('[data-theme=\\\"dark\\\"]');\ndocument.querySelectorAll(\"[data-theme] button\");\nelement.removeAttribute(\"data-theme\");\nelement.toggleAttribute(`data-theme`);\nelement.hasAttribute(\"data-other\");\ndocument.querySelector(\"#theme\");\ndocument.documentElement.dataset.other = \"dark\";\ndocument.documentElement?.dataset?.theme;"
+      },
+      "expected": {
+        "ok": true,
+        "matches": [
+          {
+            "input": "scriptSource",
+            "preferenceId": "colorScheme",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "dataset.theme",
+            "sourceOffset": 194
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "colorScheme",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "dataset.theme",
+            "sourceOffset": 644
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "colorScheme",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "data-theme",
+            "sourceOffset": 243
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "colorScheme",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "data-theme",
+            "sourceOffset": 294
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "colorScheme",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "data-theme",
+            "sourceOffset": 429
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "colorScheme",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "data-theme",
+            "sourceOffset": 468
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "colorScheme",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "data-theme",
+            "sourceOffset": 331
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "colorScheme",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "data-theme",
+            "sourceOffset": 380
+          }
+        ]
+      }
     }
   ]
 }

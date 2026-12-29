@@ -135,6 +135,21 @@ Residual browser/subresource and DNS-rebinding limits are documented in
 job and artifact boundary, not a claim of a complete network sandbox, are the
 primary containment for a browser process handling an untrusted page.
 
+### December 2026: user-preference P1m theme-attribute source tokens (#556, PR #586)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Theme-state tokens | Added candidate `colorScheme` tokens for `dataset.theme`, static `data-theme` attribute calls and `data-theme` selectors |
+| False-positive boundaries | Comments, quoted examples, ordinary object keys, unrelated attributes and unrelated selectors do not match; optional chaining is accepted |
+| Evidence honesty | Added a limitation that theme state does not prove a chosen preference or presentation change; collector 1.10.0 and regenerated sample/measurement |
+| Verification | Added golden-vector and passive-builder coverage, including Chromium execution of the existing browser suite; full results are in the PR and handoff |
+
+This remains static source-token evidence only. It does not execute scripts,
+inspect computed style, or prove runtime or applied behaviour.
+
 ### December 2026: user-preference P1l preference API and listener tokens (#556, PR #585)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human

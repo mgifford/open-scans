@@ -1,4 +1,4 @@
-# P1c–P1l: dependency-free preference recognition and bounded JSONL
+# P1c–P1m: dependency-free preference recognition and bounded JSONL
 
 **Status:** P1c merged in [#573](https://github.com/mgifford/open-scans/pull/573); the P1d CSS-source extension merged in
 [#576](https://github.com/mgifford/open-scans/pull/576). The P1e header extension merged in
@@ -9,7 +9,8 @@ merged in [#580](https://github.com/mgifford/open-scans/pull/580), and P1i
 script source tokens merged in [#581](https://github.com/mgifford/open-scans/pull/581).
 P1j (#583) and P1k (#584) wire it into the passive collector for delivered and
 inline script text. P1l adds static User Preferences API property/override and
-direct `matchMedia()` change-listener tokens. This is the shared-consumer slice requested by
+direct `matchMedia()` change-listener tokens. P1m adds static theme-attribute
+access tokens. This is the shared-consumer slice requested by
 the downstream note on [#556](https://github.com/mgifford/open-scans/issues/556#issuecomment-8109425623).
 It did not add a report field and does not make Playwright a requirement for
 consumers. P3a now adds an optional report summary and supporting section from
@@ -19,7 +20,8 @@ existing media/declaration semantics. P1e adds selected request/response
 preference-header classification, P1f uses CSS source only for CSSOM-denied
 stylesheets, P1g classifies preference-control label candidates, and P1i
 recognizes literal matchMedia/saveData script tokens. P1l adds User Preferences
-API and direct `matchMedia()` change-listener token candidates.
+API and direct `matchMedia()` change-listener token candidates. P1m adds
+`data-theme` and `dataset.theme` candidates.
 
 ## Pure module
 
@@ -50,8 +52,8 @@ Exports:
 - `recognizeUserPreferenceScriptSource(scriptText)` — recognises literal
   `matchMedia()` queries, direct `matchMedia()` change listeners,
   `navigator.connection.saveData` references, and static
-  `navigator.preferences` property/override tokens in already-delivered
-  JavaScript source.
+  `navigator.preferences` property/override and theme-attribute tokens in
+  already-delivered JavaScript source.
 - The boundary-aware source patterns and recognition version constants.
 
 The original input remains **already-extracted CSSOM-style data**:
@@ -129,6 +131,14 @@ implementation candidates; a directly following `.requestOverride(` or
 `.clearOverride(` also produces an `override-candidate` with candidate
 confidence. Optional chaining is accepted.
 
+P1m also recognizes `dataset.theme` access and static `data-theme` names passed
+to `get`, `set`, `remove`, `has` or `toggleAttribute` and to
+`querySelector`/`querySelectorAll` selectors. These become candidate
+`colorScheme` implementation tokens. Comments, quoted examples, object keys,
+unrelated attributes and unrelated selectors do not match. A theme-attribute
+token is a candidate site mechanism, not proof of a user preference or a
+presentation change.
+
 This is lexical scanning only: it is not a JS parser, does not understand
 regex literals, does not instrument or execute scripts and does not prove a
 listener was registered or that an effect exists. A User Preferences API token
@@ -144,6 +154,7 @@ matching.
 The script-source vectors also cover ignored comment/string examples, a
 dynamic query, a literal matchMedia query, `navigator.connection.saveData`,
 User Preferences API properties and overrides, and direct change listeners.
+They also cover theme-attribute access and its lookalike negatives.
 Override-only `forced-color-adjust: none` produces an `override-candidate`, not
 an `implementation` signal.
 
