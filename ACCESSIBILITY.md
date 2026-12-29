@@ -59,6 +59,10 @@ All scans run in GitHub Actions workflows:
 - **scan-issue-queue.yml**: Daily scheduled scans + manual trigger
 - **scheduled-scan-queue.yml**: Timed issues (WEEKLY:, MONTHLY:, etc.)
 
+This project's own pages are checked too:
+- **site-check.yml**: Every pull request. Fails on new axe failures for WCAG 2.2 A and AA rules in light or dark mode, JavaScript errors, missing files and broken internal links. Incomplete axe results and sideways scrolling at 320 CSS pixels are listed for human review. Generated scan reports, keyboard use, focus and assistive technology are not covered.
+- **scan-github-pages.yml**: After each deployment and monthly.
+
 ### Behavior-Based Testing (Native Playwright Integration)
 
 This project supplements static engine scanning with native Playwright-based behavioral testing for critical WCAG compliance checks:
@@ -339,7 +343,7 @@ For a comprehensive list of vetted accessibility resources and bug reporting gui
 ### Accessibility Requirements for PRs
 
 All pull requests must:
-1. ✅ Pass automated accessibility scans (Alfa + axe-core)
+1. ✅ Pass the automated site check (axe-core, WCAG 2.2 A and AA rules)
 2. ✅ Include unit tests for new functionality
 3. ✅ Pass linting checks
 4. ✅ Follow existing code patterns

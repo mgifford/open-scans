@@ -50,6 +50,14 @@ decode exported JSON-LD with an independent consumer. It is already present as
 a transitive dependency of `@siteimprove/alfa-formatter-earl`; the direct
 devDependency pins the validator version without changing runtime scanning.
 
+### Shared site check
+
+`.github/workflows/site-check.yml` runs the `site-check` action from
+[`mgifford/tune-my-repos`](https://github.com/mgifford/tune-my-repos)
+(AGPL-3.0-or-later), pinned to a commit SHA. It installs `axe-core` `4.14.1`
+(MPL-2.0) and `playwright-core` `1.65.1` (Apache-2.0) in the CI job only, from its
+own lockfile.
+
 ### AccessLint licence
 
 AccessLint is **MIT-licensed**. On 2026-12-13 GitHub reported the recognised
