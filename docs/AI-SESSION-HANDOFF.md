@@ -88,20 +88,21 @@ schemas or tests. Process lessons from this workstream are in
 
 - **What changed:** added `.github/workflows/site-check.yml`, which runs the
   `site-check` action from `mgifford/tune-my-repos` on this site's five main
-  pages for every pull request. It is pinned to `e669f155`, a commit on that
-  repository's `claude/determined-cerf-y8lznr` branch. `ACCESSIBILITY.md` no
+  pages for every pull request. It is pinned to `493c074b`, the merge of
+  [tune-my-repos#200](https://github.com/mgifford/tune-my-repos/pull/200). `ACCESSIBILITY.md` no
   longer says pull requests must pass Alfa scans, because no workflow ran them.
 - **Verified:** run locally on the five pages, the action reported 0 blocking
   problems and exited 0. On a copy with a missing image, no alt text and a
   dark-mode contrast failure, it reported all three and exited 1.
   Compared with the live site, the pinned commit also exited 0. `npm run lint`
   exited 0. `npm test`: 1,726 tests, 1,714 passed, 12 skipped, 0 failed.
-- **Not verified / open:** the workflow has not run on GitHub Actions. axe could
+  On GitHub Actions, with the pin before that merge, all five pages passed.
+- **Not verified / open:** axe could
   not decide some results on these pages (`color-contrast`,
   `aria-prohibited-attr`); they need human review. Generated reports, keyboard
   use, focus and assistive technology are not covered.
-- **Next safe step:** merge the `tune-my-repos` change, pin the workflow to the
-  merged commit, and make "Site check" required only after it passes reliably.
+- **Next safe step:** review [#587](https://github.com/mgifford/open-scans/pull/587); make
+  "Site check" required only after it passes reliably.
 
 ## 2026-12-28 user-preference P1m theme-attribute source tokens (#556, PR #586)
 

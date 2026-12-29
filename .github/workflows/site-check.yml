@@ -42,7 +42,7 @@ jobs:
           sparse-checkout-cone-mode: false
 
       - name: Check the site
-        uses: mgifford/tune-my-repos/.github/actions/site-check@e669f155a0cce007dfc5f70cc9c3e2b7c3d2cfef
+        uses: mgifford/tune-my-repos/.github/actions/site-check@493c074b1216f657f92da3d1567ecab147f392b2
         with:
           pages: /  /reports.html  /trends.html  /methodology.html  /act-lab/
           ignore-paths: /reports/
