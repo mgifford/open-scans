@@ -3,43 +3,6 @@
   "diffs": [
     {
       "from": {
-        "scannedAt": "2026-12-16T18:07:01.050Z",
-        "totals": {
-          "alfa": 247,
-          "axe": 77,
-          "equalAccess": 115,
-          "qualweb": 0,
-          "accesslint": 56,
-          "combined": 495,
-          "scannedAt": "2026-12-16T18:07:01.050Z",
-          "scannedCount": 3
-        }
-      },
-      "to": {
-        "scannedAt": "2026-12-22T19:48:34.512Z",
-        "totals": {
-          "alfa": 309,
-          "axe": 125,
-          "equalAccess": 171,
-          "qualweb": 0,
-          "accesslint": 86,
-          "combined": 691,
-          "scannedAt": "2026-12-22T19:48:34.512Z",
-          "scannedCount": 11
-        }
-      },
-      "change": 196,
-      "trend": "worsening",
-      "perScanner": {
-        "alfa": 62,
-        "axe": 48,
-        "equalAccess": 56,
-        "qualweb": 0,
-        "accesslint": 30
-      }
-    },
-    {
-      "from": {
         "scannedAt": "2026-12-22T19:48:34.512Z",
         "totals": {
           "alfa": 309,
@@ -149,23 +112,47 @@
         "accesslint": -16
       },
       "note": "Equal Access was left out of this comparison: potential violations and manual checks were counted as failures in one scan and as review items in the other"
+    },
+    {
+      "from": {
+        "scannedAt": "2026-12-29T19:06:05.503Z",
+        "totals": {
+          "alfa": 312,
+          "axe": 125,
+          "equalAccess": 110,
+          "qualweb": 0,
+          "accesslint": 85,
+          "combined": 632,
+          "scannedAt": "2026-12-29T19:06:05.503Z",
+          "scannedCount": 11
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-29T21:38:43.149Z",
+        "totals": {
+          "alfa": 312,
+          "axe": 125,
+          "equalAccess": 110,
+          "qualweb": 0,
+          "accesslint": 85,
+          "combined": 632,
+          "scannedAt": "2026-12-29T21:38:43.149Z",
+          "scannedCount": 11
+        }
+      },
+      "change": 0,
+      "trend": "stable",
+      "perScanner": {
+        "alfa": 0,
+        "axe": 0,
+        "equalAccess": 0,
+        "qualweb": 0,
+        "accesslint": 0
+      }
     }
   ],
   "latestDiff": {
     "from": {
-      "scannedAt": "2026-12-23T00:00:41.350Z",
-      "totals": {
-        "alfa": 403,
-        "axe": 173,
-        "equalAccess": 213,
-        "qualweb": 0,
-        "accesslint": 101,
-        "combined": 890,
-        "scannedAt": "2026-12-23T00:00:41.350Z",
-        "scannedCount": 11
-      }
-    },
-    "to": {
       "scannedAt": "2026-12-29T19:06:05.503Z",
       "totals": {
         "alfa": 312,
@@ -178,20 +165,32 @@
         "scannedCount": 11
       }
     },
-    "change": -155,
-    "trend": "improving",
-    "perScanner": {
-      "alfa": -91,
-      "axe": -48,
-      "equalAccess": null,
-      "qualweb": 0,
-      "accesslint": -16
+    "to": {
+      "scannedAt": "2026-12-29T21:38:43.149Z",
+      "totals": {
+        "alfa": 312,
+        "axe": 125,
+        "equalAccess": 110,
+        "qualweb": 0,
+        "accesslint": 85,
+        "combined": 632,
+        "scannedAt": "2026-12-29T21:38:43.149Z",
+        "scannedCount": 11
+      }
     },
-    "note": "Equal Access was left out of this comparison: potential violations and manual checks were counted as failures in one scan and as review items in the other"
+    "change": 0,
+    "trend": "stable",
+    "perScanner": {
+      "alfa": 0,
+      "axe": 0,
+      "equalAccess": 0,
+      "qualweb": 0,
+      "accesslint": 0
+    }
   },
-  "overallTrend": "improving",
+  "overallTrend": "stable",
   "improvingCount": 1,
-  "worseningCount": 2,
+  "worseningCount": 1,
   "latestTotals": {
     "alfa": 312,
     "axe": 125,
@@ -199,18 +198,18 @@
     "qualweb": 0,
     "accesslint": 85,
     "combined": 632,
-    "scannedAt": "2026-12-29T19:06:05.503Z",
+    "scannedAt": "2026-12-29T21:38:43.149Z",
     "scannedCount": 11
   },
   "baselineTotals": {
-    "alfa": 247,
-    "axe": 77,
-    "equalAccess": 115,
+    "alfa": 309,
+    "axe": 125,
+    "equalAccess": 171,
     "qualweb": 0,
-    "accesslint": 56,
-    "combined": 495,
-    "scannedAt": "2026-12-16T18:07:01.050Z",
-    "scannedCount": 3
+    "accesslint": 86,
+    "combined": 691,
+    "scannedAt": "2026-12-22T19:48:34.512Z",
+    "scannedCount": 11
   },
   "latestSystemicPatterns": [
     {

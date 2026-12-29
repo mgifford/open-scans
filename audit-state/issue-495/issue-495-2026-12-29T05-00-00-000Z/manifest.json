@@ -10,7 +10,7 @@
   "timeZone": "America/Toronto",
   "deadlineAt": "2026-12-30T05:00:00.000Z",
   "createdAt": "2026-12-29T18:57:16.004Z",
-  "status": "running",
+  "status": "queued",
   "recovered": true,
   "recoveredAt": "2026-12-29T18:57:16.004Z",
   "scope": {
@@ -46,29 +46,24 @@
     "completedEvaluations": 9,
     "failedEvaluations": 2,
     "pendingEvaluations": 0,
-    "reusedEvaluations": 0,
+    "reusedEvaluations": 9,
     "attempts": 2,
-    "failures": 1,
+    "failures": 2,
     "maxAttempts": 3,
     "lastAttemptAt": "2026-12-29T21:34:51.859Z",
-    "notBefore": "2026-12-29T21:34:51.859Z",
+    "notBefore": "2026-12-29T22:06:30.952Z",
     "coverage": "partial",
     "excludedEvaluations": 0
   },
   "publication": {
     "status": "partial",
-    "reportPath": "reports/issues/issue-495/2026-12-29T19-06-06-565Z/report.html",
-    "publishedAt": "2026-12-29T19:06:19.644Z"
+    "reportPath": "reports/issues/issue-495/2026-12-29T21-38-45-311Z/report.html",
+    "publishedAt": "2026-12-29T21:39:11.546Z"
   },
-  "lease": {
-    "attemptId": "52618683640-issue-495-2026-12-29T05-00-00-000Z",
-    "workerId": "github-run-52618683640",
-    "acquiredAt": "2026-12-29T21:34:51.859Z",
-    "expiresAt": "2026-12-30T00:34:51.859Z"
-  },
+  "lease": null,
   "terminalReason": null,
-  "revision": 3,
-  "updatedAt": "2026-12-29T21:34:51.859Z",
+  "revision": 4,
+  "updatedAt": "2026-12-29T21:39:11.546Z",
   "completedAt": null,
   "engineCoverage": {
     "axe": {
@@ -139,7 +134,7 @@
   "checkpointRef": {
     "path": "checkpoints/checkpoint.ndjson.gz",
     "encoding": "gzip",
-    "sha256": "5048bfc7b4e9415387a21ee0b67d9186cc9bc9357a46a02a65178fb4cbfa1f74",
-    "recordedAt": "2026-12-29T19:06:19.629Z"
+    "sha256": "572503bfa9b0f133ab5f07dfe68e44fff4e2259cbac3e93dd305eba228f1c487",
+    "recordedAt": "2026-12-29T21:39:11.528Z"
   }
 }
