@@ -3,43 +3,6 @@
   "diffs": [
     {
       "from": {
-        "scannedAt": "2026-12-22T19:48:34.512Z",
-        "totals": {
-          "alfa": 309,
-          "axe": 125,
-          "equalAccess": 171,
-          "qualweb": 0,
-          "accesslint": 86,
-          "combined": 691,
-          "scannedAt": "2026-12-22T19:48:34.512Z",
-          "scannedCount": 11
-        }
-      },
-      "to": {
-        "scannedAt": "2026-12-22T22:04:15.550Z",
-        "totals": {
-          "alfa": 403,
-          "axe": 173,
-          "equalAccess": 213,
-          "qualweb": 0,
-          "accesslint": 101,
-          "combined": 890,
-          "scannedAt": "2026-12-22T22:04:15.550Z",
-          "scannedCount": 11
-        }
-      },
-      "change": 199,
-      "trend": "worsening",
-      "perScanner": {
-        "alfa": 94,
-        "axe": 48,
-        "equalAccess": 42,
-        "qualweb": 0,
-        "accesslint": 15
-      }
-    },
-    {
-      "from": {
         "scannedAt": "2026-12-22T22:04:15.550Z",
         "totals": {
           "alfa": 403,
@@ -149,23 +112,47 @@
         "qualweb": 0,
         "accesslint": 0
       }
+    },
+    {
+      "from": {
+        "scannedAt": "2026-12-29T21:38:43.149Z",
+        "totals": {
+          "alfa": 312,
+          "axe": 125,
+          "equalAccess": 110,
+          "qualweb": 0,
+          "accesslint": 85,
+          "combined": 632,
+          "scannedAt": "2026-12-29T21:38:43.149Z",
+          "scannedCount": 11
+        }
+      },
+      "to": {
+        "scannedAt": "2026-12-30T00:46:57.149Z",
+        "totals": {
+          "alfa": 406,
+          "axe": 173,
+          "equalAccess": 126,
+          "qualweb": 0,
+          "accesslint": 100,
+          "combined": 805,
+          "scannedAt": "2026-12-30T00:46:57.149Z",
+          "scannedCount": 11
+        }
+      },
+      "change": 173,
+      "trend": "worsening",
+      "perScanner": {
+        "alfa": 94,
+        "axe": 48,
+        "equalAccess": 16,
+        "qualweb": 0,
+        "accesslint": 15
+      }
     }
   ],
   "latestDiff": {
     "from": {
-      "scannedAt": "2026-12-29T19:06:05.503Z",
-      "totals": {
-        "alfa": 312,
-        "axe": 125,
-        "equalAccess": 110,
-        "qualweb": 0,
-        "accesslint": 85,
-        "combined": 632,
-        "scannedAt": "2026-12-29T19:06:05.503Z",
-        "scannedCount": 11
-      }
-    },
-    "to": {
       "scannedAt": "2026-12-29T21:38:43.149Z",
       "totals": {
         "alfa": 312,
@@ -178,37 +165,50 @@
         "scannedCount": 11
       }
     },
-    "change": 0,
-    "trend": "stable",
+    "to": {
+      "scannedAt": "2026-12-30T00:46:57.149Z",
+      "totals": {
+        "alfa": 406,
+        "axe": 173,
+        "equalAccess": 126,
+        "qualweb": 0,
+        "accesslint": 100,
+        "combined": 805,
+        "scannedAt": "2026-12-30T00:46:57.149Z",
+        "scannedCount": 11
+      }
+    },
+    "change": 173,
+    "trend": "worsening",
     "perScanner": {
-      "alfa": 0,
-      "axe": 0,
-      "equalAccess": 0,
+      "alfa": 94,
+      "axe": 48,
+      "equalAccess": 16,
       "qualweb": 0,
-      "accesslint": 0
+      "accesslint": 15
     }
   },
-  "overallTrend": "stable",
+  "overallTrend": "worsening",
   "improvingCount": 1,
   "worseningCount": 1,
   "latestTotals": {
-    "alfa": 312,
-    "axe": 125,
-    "equalAccess": 110,
+    "alfa": 406,
+    "axe": 173,
+    "equalAccess": 126,
     "qualweb": 0,
-    "accesslint": 85,
-    "combined": 632,
-    "scannedAt": "2026-12-29T21:38:43.149Z",
+    "accesslint": 100,
+    "combined": 805,
+    "scannedAt": "2026-12-30T00:46:57.149Z",
     "scannedCount": 11
   },
   "baselineTotals": {
-    "alfa": 309,
-    "axe": 125,
-    "equalAccess": 171,
+    "alfa": 403,
+    "axe": 173,
+    "equalAccess": 213,
     "qualweb": 0,
-    "accesslint": 86,
-    "combined": 691,
-    "scannedAt": "2026-12-22T19:48:34.512Z",
+    "accesslint": 101,
+    "combined": 890,
+    "scannedAt": "2026-12-22T22:04:15.550Z",
     "scannedCount": 11
   },
   "latestSystemicPatterns": [
@@ -224,6 +224,20 @@
         "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%202",
         "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%203",
         "https://openassessittoolkit.github.io/accessible_u/cheatsheet.html"
+      ]
+    },
+    {
+      "ruleId": "https://alfa.siteimprove.com/rules/sia-r73",
+      "pageCount": 8,
+      "pages": [
+        "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%1",
+        "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%2",
+        "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide3",
+        "https://openassessittoolkit.github.io/accessible_u/issues.html",
+        "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%201",
+        "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%202",
+        "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%203"
       ]
     },
     {
@@ -282,19 +296,6 @@
       ]
     },
     {
-      "ruleId": "https://alfa.siteimprove.com/rules/sia-r73",
-      "pageCount": 7,
-      "pages": [
-        "https://openassessittoolkit.github.io/accessible_u/before_u.html",
-        "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%1",
-        "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%2",
-        "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide3",
-        "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%201",
-        "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%202",
-        "https://openassessittoolkit.github.io/accessible_u/somepage.html?ref=Slide%203"
-      ]
-    },
-    {
       "ruleId": "axe:meta-viewport",
       "pageCount": 7,
       "pages": [
@@ -309,20 +310,22 @@
     },
     {
       "ruleId": "https://alfa.siteimprove.com/rules/sia-r66",
-      "pageCount": 4,
+      "pageCount": 5,
       "pages": [
         "https://openassessittoolkit.github.io/accessible_u/after_u.html",
         "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "https://openassessittoolkit.github.io/accessible_u/issues.html",
         "https://openassessittoolkit.github.io/accessible_u/after_u.html?submitted=yes",
         "https://openassessittoolkit.github.io/accessible_u/cheatsheet.html"
       ]
     },
     {
       "ruleId": "https://alfa.siteimprove.com/rules/sia-r111",
-      "pageCount": 3,
+      "pageCount": 4,
       "pages": [
         "https://openassessittoolkit.github.io/accessible_u/after_u.html",
         "https://openassessittoolkit.github.io/accessible_u/before_u.html",
+        "https://openassessittoolkit.github.io/accessible_u/issues.html",
         "https://openassessittoolkit.github.io/accessible_u/after_u.html?submitted=yes"
       ]
     },
