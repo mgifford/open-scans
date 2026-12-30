@@ -1,7 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-28
-**Current checkpoint:** `24d388a0` on `main` — P1l preference API and listener tokens
+**Current checkpoint:** `89ec0ffb` on `main` — P1m theme-attribute source tokens
+(#556, PR [#586](https://github.com/mgifford/open-scans/pull/586), merged).
+**Previous checkpoint:** `24d388a0` on `main` — P1l preference API and listener tokens
 (#556, PR [#585](https://github.com/mgifford/open-scans/pull/585), merged).
 **Previous checkpoint:** `55442c4a` on `main` — P1k inline JavaScript source tokens
 (#556, PR [#584](https://github.com/mgifford/open-scans/pull/584), merged).
@@ -32,9 +34,6 @@ coverage (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merg
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
-**Open PR:** [#586](https://github.com/mgifford/open-scans/pull/586) on
-`feat/user-preference-theme-source-tokens` — P1m theme-attribute source tokens
-(#556), not merged.
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
 **Previous checkpoint:** `0a868300` on `main` — user-preference evidence P0
@@ -106,8 +105,8 @@ schemas or tests. Process lessons from this workstream are in
 
 ## 2026-12-28 user-preference P1m theme-attribute source tokens (#556, PR #586)
 
-- **Open PR:** [#586](https://github.com/mgifford/open-scans/pull/586) on
-  `feat/user-preference-theme-source-tokens` at `2f9ab747`; not merged.
+- **Merged:** [#586](https://github.com/mgifford/open-scans/pull/586) as
+  `89ec0ffb` on 2026-12-29.
 - **What changed:** recognizes `dataset.theme` access, static `data-theme`
   attribute calls (`set`, `get`, `remove`, `has`, `toggleAttribute`) and
   static `data-theme` selectors in delivered or inline JavaScript. These become
@@ -127,8 +126,9 @@ schemas or tests. Process lessons from this workstream are in
   parser, no regex-literal handling, no script execution, computed-style check
   or effect proof. Storage associations, runtime signals, frames, shadow roots
   and #560 profiles remain later.
-- **Next safe step:** review PR #586; do not auto-merge. Do not treat a token
-  as executed or applied behaviour, and do not jump to #560 profiles.
+- **Next safe step:** add preference-associated storage tokens in the next
+  slice; do not treat a token as executed or applied behaviour, and do not jump
+  to #560 profiles.
 
 ## 2026-12-28 user-preference P1l preference API and listener tokens (#556, PR #585)
 

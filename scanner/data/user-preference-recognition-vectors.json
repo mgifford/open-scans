@@ -645,6 +645,108 @@
           }
         ]
       }
+    },
+    {
+      "id": "script-source-preference-storage-keys",
+      "purpose": "Recognizes direct local/session storage method calls or properties only when a static key name contains a known preference term; comments, quoted examples, unrelated keys, and storage without a preference-related key do not match.",
+      "input": {
+        "scriptSource": "// localStorage.getItem(\"theme\")\nconst quoted = 'sessionStorage.setItem(\"reduced-motion\", \"reduce\")';\nlocalStorage.getItem(\"theme\");\nsessionStorage.setItem(\"app:reduced-motion\", \"reduce\");\nwindow.localStorage?.removeItem(\"color-scheme\");\nlocalStorage.getItem(\"shopping-cart\");\nsessionStorage.getItem(\"consent\");\nlocalStorage.theme = \"dark\";\nsessionStorage.contrast = \"more\";\nlocalStorage.getItem(`transparency`);\nlocalStorage.setItem(\"contrast:theme\", \"x\");\nlocalStorage.getItem(\"save-data\");\nsessionStorage.getItem(\"monochrome\");"
+      },
+      "expected": {
+        "ok": true,
+        "matches": [
+          {
+            "input": "scriptSource",
+            "preferenceId": "colorScheme",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "localStorage.getItem",
+            "storageKey": "theme",
+            "sourceOffset": 102
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "reducedMotion",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "sessionStorage.setItem",
+            "storageKey": "app:reduced-motion",
+            "sourceOffset": 133
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "colorScheme",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "localStorage.removeItem",
+            "storageKey": "color-scheme",
+            "sourceOffset": 196
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "reducedTransparency",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "localStorage.getItem",
+            "storageKey": "transparency",
+            "sourceOffset": 375
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "colorScheme",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "localStorage.setItem",
+            "storageKey": "contrast:theme",
+            "sourceOffset": 413
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "contrast",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "localStorage.setItem",
+            "storageKey": "contrast:theme",
+            "sourceOffset": 413
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "reducedData",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "localStorage.getItem",
+            "storageKey": "save-data",
+            "sourceOffset": 458
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "monochrome",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "sessionStorage.getItem",
+            "storageKey": "monochrome",
+            "sourceOffset": 493
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "colorScheme",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "localStorage.theme",
+            "storageKey": "theme",
+            "sourceOffset": 312
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "contrast",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "sessionStorage.contrast",
+            "storageKey": "contrast",
+            "sourceOffset": 341
+          }
+        ]
+      }
     }
   ]
 }
