@@ -36,6 +36,9 @@ coverage (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merg
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
+**Open PR:** [#591](https://github.com/mgifford/open-scans/pull/591) on
+`feat/user-preference-motion-source-tokens` — P1o reduced-motion-gated
+animation-API weak signals (#556), not merged.
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
 **Previous checkpoint:** `0a868300` on `main` — user-preference evidence P0
@@ -84,6 +87,31 @@ schemas or tests. Process lessons from this workstream are in
 [LESSONS-LEARNED-2026-12-11.md](LESSONS-LEARNED-2026-12-11.md).
 
 ---
+
+## 2026-12-30 user-preference P1o gated animation API weak signals (#556, PR #591)
+
+- **Open PR:** [#591](https://github.com/mgifford/open-scans/pull/591) on
+  `feat/user-preference-motion-source-tokens` at `b0109b01`; not merged.
+- **What changed:** records `getAnimations()` and `requestAnimationFrame()` as
+  `reducedMotion`, `weak-signal` candidates only when the same script source
+  contains a literal reduced-motion `matchMedia()` query. Animation API usage
+  alone does not match. Comments and quoted examples are ignored. A limitation
+  states that the token does not show that motion is gated, necessary or
+  problematic. Collector is `1.12.0`; the sample and measurement were
+  regenerated.
+- **Verified:** `npm run lint` exited 0. `node --test
+  tests/unit/user-preference-recognition.test.mjs
+  tests/unit/user-preference-passive.test.mjs` — 35 passed, 0 failed; Chromium
+  browser tests executed. Full `node --test tests/unit/*.test.mjs` on local
+  Node v22.23.5 — 1,729 tests, 1,728 passed, 1 skipped, 0 failed, exit 0.
+  Measurement: 3.326 ms median (2.694–21.784 ms), 0 network requests, 23,650
+  bytes, 8 inspections and 16 observations.
+- **Not verified / open:** static lexical scanning only; not a JavaScript
+  parser, no regex-literal handling, no script execution, animation observation
+  or effect proof. Runtime signals, frames, shadow roots and #560 profiles
+  remain later.
+- **Next safe step:** review PR #591; do not auto-merge. Do not treat a token
+  as executed or applied behaviour, and do not jump to #560 profiles.
 
 ## 2026-12-30 user-preference P1n preference-associated storage tokens (#556, PR #590)
 

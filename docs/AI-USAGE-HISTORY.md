@@ -135,6 +135,21 @@ Residual browser/subresource and DNS-rebinding limits are documented in
 job and artifact boundary, not a claim of a complete network sandbox, are the
 primary containment for a browser process handling an untrusted page.
 
+### December 2026: user-preference P1o reduced-motion-gated animation API weak signals (#556, PR #591)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Gated motion tokens | Records `getAnimations()` and `requestAnimationFrame()` as reduced-motion weak signals only when the same script source has a literal reduced-motion `matchMedia()` query |
+| False-positive boundaries | Animation API usage alone, comments and quoted examples do not match; the token does not prove motion is gated, necessary or problematic |
+| Evidence honesty | Added an explicit limitation, collector 1.12.0 and regenerated sample/measurement |
+| Verification | Added golden-vector and passive-builder coverage plus the existing Chromium suite; full results are in the PR and handoff |
+
+This remains static source-token evidence only. It does not execute scripts,
+observe animations, or prove runtime or applied behaviour.
+
 ### December 2026: user-preference P1n preference-associated storage tokens (#556, PR #590)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
