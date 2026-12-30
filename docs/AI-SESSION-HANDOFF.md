@@ -1,7 +1,9 @@
 # AI session handoff and learnings
 
 **Last updated:** 2026-12-30
-**Current checkpoint:** `89ec0ffb` on `main` — P1m theme-attribute source tokens
+**Current checkpoint:** `16a04876` on `main` — P1n preference-associated storage tokens
+(#556, PR [#590](https://github.com/mgifford/open-scans/pull/590), merged).
+**Previous checkpoint:** `89ec0ffb` on `main` — P1m theme-attribute source tokens
 (#556, PR [#586](https://github.com/mgifford/open-scans/pull/586), merged).
 **Previous checkpoint:** `24d388a0` on `main` — P1l preference API and listener tokens
 (#556, PR [#585](https://github.com/mgifford/open-scans/pull/585), merged).
@@ -34,9 +36,6 @@ coverage (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merg
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
-**Open PR:** [#590](https://github.com/mgifford/open-scans/pull/590) on
-`feat/user-preference-storage-source-tokens` — P1n preference-associated
-storage tokens (#556), not merged.
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
 **Previous checkpoint:** `0a868300` on `main` — user-preference evidence P0
@@ -88,8 +87,8 @@ schemas or tests. Process lessons from this workstream are in
 
 ## 2026-12-30 user-preference P1n preference-associated storage tokens (#556, PR #590)
 
-- **Open PR:** [#590](https://github.com/mgifford/open-scans/pull/590) on
-  `feat/user-preference-storage-source-tokens` at `9c1f1e07`; not merged.
+- **Merged:** [#590](https://github.com/mgifford/open-scans/pull/590) as
+  `16a04876` on 2026-12-30.
 - **What changed:** recognizes direct `localStorage`/`sessionStorage`
   `getItem`, `setItem`, `removeItem` calls and dot-property access when a
   static key name contains a controlled preference term for `colorScheme`,
@@ -109,8 +108,9 @@ schemas or tests. Process lessons from this workstream are in
   parser, no regex-literal handling, no stored-value read, script execution or
   effect proof. Runtime signals, frames, shadow roots and #560 profiles remain
   later.
-- **Next safe step:** review PR #590; do not auto-merge. Do not treat a token
-  as executed or applied behaviour, and do not jump to #560 profiles.
+- **Next safe step:** add the reduced-motion-gated animation-API weak signal in
+  the next slice; do not treat a token as executed or applied behaviour, and do
+  not jump to #560 profiles.
 
 ## 2026-12-29 shared site check pilot
 

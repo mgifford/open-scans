@@ -506,6 +506,34 @@ test("preference-associated storage key tokens remain candidate evidence", () =>
   ));
 });
 
+test("motion API tokens are weak reduced-motion evidence only beside a query", () => {
+  const artifact = build(
+    baseRaw({
+      scriptSourceDocuments: [
+        {
+          url: "https://example.invalid/motion.js",
+          text: [
+            'window.matchMedia("(prefers-reduced-motion: reduce)");',
+            "requestAnimationFrame(render);"
+          ].join("\n")
+        }
+      ]
+    })
+  );
+
+  assert.deepEqual(validateUserPreferenceEvidence(artifact), { ok: true, errors: [] });
+  const weak = artifact.observations.find((entry) =>
+    entry.preferenceId === "reducedMotion"
+    && entry.signalKind === "weak-signal"
+    && entry.value.includes("requestAnimationFrame")
+  );
+  assert.ok(weak);
+  assert.equal(weak.confidence, "candidate");
+  assert.ok(weak.limitations.some((limitation) =>
+    /Animation API usage is only a weak candidate/.test(limitation)
+  ));
+});
+
 test("inline script source tokens keep the top-level page URL and selector provenance", () => {
   const artifact = build(
     baseRaw({
@@ -1026,7 +1054,7 @@ test("the committed passive example and measurement satisfy the same collection 
   assert.equal(PASSIVE_SAMPLE.pages.length, 1);
   assert.equal(PASSIVE_SAMPLE.pages[0].synthetic, true);
   assert.equal(PASSIVE_SAMPLE.pages[0].context.url, "https://example.invalid/passive-fixture");
-  assert.equal(PASSIVE_SAMPLE.collector.version, "1.11.0");
+  assert.equal(PASSIVE_SAMPLE.collector.version, "1.12.0");
   assert.equal(PASSIVE_SAMPLE.summary.observations, 16);
   assert.equal(PASSIVE_SAMPLE.summary.inspectionsByOutcome.observed, 7);
   assert.equal(PASSIVE_SAMPLE.summary.inspectionsByOutcome["not-observed"], 1);

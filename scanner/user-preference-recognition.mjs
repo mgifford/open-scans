@@ -690,7 +690,8 @@ function matchMediaChangeListener(scriptText, masked, literalEnd) {
  * Scan already-delivered JavaScript source for literal matchMedia() queries,
  * direct matchMedia change listeners, navigator.connection.saveData references,
  * User Preferences API property/override tokens, theme-attribute access and
- * preference-associated storage keys. Comments and quoted code examples are
+ * preference-associated storage keys, plus motion-API usage only when the same
+ * source also has a reduced-motion query. Comments and quoted code examples are
  * ignored. This is deliberately lexical, not a JS parser or runtime proof;
  * results are candidates only.
  *
@@ -839,6 +840,19 @@ export function recognizeUserPreferenceScriptSource(scriptText, { limits = {} } 
         confidence: "candidate",
         token: `${match[1]}.${match[2]}`,
         storageKey: match[2],
+        sourceOffset: match.index
+      });
+    }
+  }
+  if (matches.some((match) => match.preferenceId === "reducedMotion" && match.signalKind === "implementation")) {
+    const motionApiPattern = /\b(getAnimations|requestAnimationFrame)\s*\(/g;
+    for (const match of masked.matchAll(motionApiPattern)) {
+      matches.push({
+        input: "scriptSource",
+        preferenceId: "reducedMotion",
+        signalKind: "weak-signal",
+        confidence: "candidate",
+        token: match[1],
         sourceOffset: match.index
       });
     }
