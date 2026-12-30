@@ -1,0 +1,1372 @@
+Simulated screen reader transcript
+
+Method: Guidepup Virtual Screen Reader in chromium, reading each page from top to bottom.
+This is a simulation, not NVDA, JAWS or VoiceOver. It is not a list of accessibility
+findings or a WCAG result, and does not replace testing with screen reader users.
+It can read content inside closed <details> elements that people would not hear.
+
+Open Scans adds these notes, which are not announced. Check each one by hand:
+[no name]           a control or image with no name
+[placeholder only]  a field whose only name is its placeholder text
+[... field: not read by the simulator]
+                    a field on the page that the simulator skips; real screen readers
+                    may announce it
+
+While reading, check: do names make sense out of context? Is the order logical?
+Is anything repeated, missing or announced only as "link", "button" or "image"?
+
+========================================================================
+https://canadians.ailiteracyforall.ca/modules/what-is-ai/inside-the-ai-engine-logic-compute-and-data-centres
+Title: Inside the AI Engine | AI for All: Essentials for Canadians
+Controls and images with no name: none found
+Fields named only by a placeholder: none found
+Fields the simulator cannot read: none found
+
+document
+banner
+switch, High Contrast, not checked
+navigation, Language
+link, English, current item
+link, Français
+end of navigation, Language
+link, AI for All: Essentials for Canadians
+AI for All:
+Essentials for Canadians
+end of link, AI for All: Essentials for Canadians
+link, Amii
+graphics-document
+end of link, Amii
+navigation, Main
+list
+listitem, level 1, position 1, set size 3
+link, The Course
+end of listitem, level 1, position 1, set size 3
+listitem, level 1, position 2, set size 3
+link, Community Partners
+end of listitem, level 1, position 2, set size 3
+listitem, level 1, position 3, set size 3
+link, Our Homegrown AI Story
+end of listitem, level 1, position 3, set size 3
+end of list
+end of navigation, Main
+end of banner
+main
+paragraph
+What is AI?
+end of paragraph
+heading, Inside the AI Engine, level 1
+navigation, Module contents
+link, What is AI?
+list
+listitem, level 1, position 1, set size 3
+link, Defining the Core Concepts
+Defining the Core Concepts
+end of link, Defining the Core Concepts
+end of listitem, level 1, position 1, set size 3
+listitem, level 1, position 2, set size 3
+current page
+Inside the AI Engine
+0 / 6 tasks complete
+end, current page
+list
+listitem, level 2, position 1, set size 5
+link, Inside the AI Engine
+Inside the AI Engine
+end of link, Inside the AI Engine
+end of listitem, level 2, position 1, set size 5
+listitem, level 2, position 2, set size 5
+link, It All Starts With Data
+It All Starts With Data
+end of link, It All Starts With Data
+end of listitem, level 2, position 2, set size 5
+listitem, level 2, position 3, set size 5
+link, The Power Behind AI
+The Power Behind AI
+end of link, The Power Behind AI
+end of listitem, level 2, position 3, set size 5
+listitem, level 2, position 4, set size 5
+link, The Cloud is a Real Place
+The Cloud is a Real Place
+end of link, The Cloud is a Real Place
+end of listitem, level 2, position 4, set size 5
+listitem, level 2, position 5, set size 5
+link, The Real-World Cost of AI
+The Real-World Cost of AI
+end of link, The Real-World Cost of AI
+end of listitem, level 2, position 5, set size 5
+end of list
+end of listitem, level 1, position 2, set size 3
+listitem, level 1, position 3, set size 3
+link, Generative AI vs. Agentic Systems
+Generative AI vs. Agentic Systems
+end of link, Generative AI vs. Agentic Systems
+end of listitem, level 1, position 3, set size 3
+end of list
+end of navigation, Module contents
+paragraph
+Guiding question
+end of paragraph
+paragraph
+What powers AI systems, and why should everyone understand the data, computing, and infrastructure behind them?
+end of paragraph
+heading, Inside the AI Engine, level 2
+paragraph
+Using AI today can feel as simple as picking fruit from a tree. You type a request, tap a screen, or use an everyday app with AI running quietly behind the scenes. But behind these simple steps is a large connected system involving data, computer models, computing power, and physical equipment we ca…
+end of paragraph
+heading, If AI Were an Ecosystem, level 3
+paragraph
+A forest depends on many connected parts, from soil and sunlight to trees, water, and the surrounding environment. We can use this familiar ecosystem as a simple way to picture some of the parts that make AI possible.
+end of paragraph
+Click below to explore
+figure
+image, Illustrated landscape that compares what AI needs to work with a natural ecosystem. A beaver in glasses works at a laptop beside a lake. The labels read: 01 Soil & Seeds (the ground), 02 Trees & Branches (the forest), 03 Sunlight (the sun) and 04 Landscape & Water (the lake and mountains).
+button, Show definition: Soil & Seeds → Data, not expanded, has popup dialog
+button, Show definition: Tree & Branches → AI Model, not expanded, has popup dialog
+button, Show definition: Sunlight → Compute, not expanded, has popup dialog
+button, Show definition: Landscape & Water → Infrastructure, not expanded, has popup dialog
+caption
+Like any analogy, this is a simplified way of understanding a more complex system.
+end of caption
+end of figure
+paragraph
+The natural ecosystem gives us an easy way to picture how these pieces work together. Now, let’s take a closer look at each part, including what it is, what it does, and how it contributes to the whole.
+end of paragraph
+heading, Try It: How Do the Pieces Work Together?, level 3
+paragraph
+Imagine an AI-powered service that helps reunite lost pets with their families. Someone uploads a photo of their missing dog. The AI compares it with photos of animals found by local shelters and other people, then suggests possible matches.
+end of paragraph
+paragraph
+strong
+Match each AI component to its role in helping to find the missing pet.
+end of strong
+end of paragraph
+Tap a card on each side to pair them. When every card is paired, reveal the feedback.
+button, Data, not pressed
+button, Computer processing power used to compare photos, not pressed
+button, AI Model, not pressed
+button, Equipment, storage, and networks that keep the service running, not pressed
+button, Compute, not pressed
+button, Learned patterns used to suggest possible matches, not pressed
+button, Infrastructure, not pressed
+button, Photos and details that provide information for the system, not pressed
+heading, The Bigger Picture, level 3
+paragraph
+In this example, we looked at how the four AI components helped find possible matches for a missing dog. These aren’t four steps that happen one after another. They’re connected parts of the same system, each playing a different role. Together, they help narrow the search for a missing dog. But find…
+end of paragraph
+heading, It All Starts With Data, level 2
+paragraph
+AI systems can use large amounts of data.
+emphasis
+But what kind of data does AI use, and what does it do with it?
+end of emphasis
+end of paragraph
+paragraph
+Data is much more than numbers in a spreadsheet. It can include text, images, audio, video, measurements, sensor readings, and records of what people have done before.
+end of paragraph
+paragraph
+Data plays two important roles in AI:
+strong
+helping a model learn and giving a trained model information to work with when you use it.
+end of strong
+end of paragraph
+Click on each step (1–6) to explore.
+list
+listitem, level 1, position 1, set size 2
+heading, Steps 1–3: Training a Model Using Learning Data, level 3
+figure
+image, Training a model: 01 Learning Data leads to 02 Learning Algorithm, which leads to 03 Trained Model.
+button, Show definition: Step 1: Learning Data, not expanded, has popup dialog
+button, Show definition: Step 2: Learning Algorithm, not expanded, has popup dialog
+button, Show definition: Step 3: Trained Model, not expanded, has popup dialog
+end of figure
+end of listitem, level 1, position 1, set size 2
+listitem, level 1, position 2, set size 2
+heading, Steps 4–6: Using a Trained Model with Your Data, level 3
+figure
+image, Using a trained model: 04 Your Data goes into 05 Trained Model, which produces 06 Result / Answer.
+button, Show definition: Step 4: Your Data, not expanded, has popup dialog
+button, Show definition: Step 5: Trained Model, not expanded, has popup dialog
+button, Show definition: Step 6: Result or Answer, not expanded, has popup dialog
+end of figure
+end of listitem, level 1, position 2, set size 2
+end of list
+heading, In a Nutshell: Why Data Quality Matters, level 3
+paragraph
+More training data does not automatically mean a better AI model. The quality of the data, how useful it is for the task, and the number of examples also affect what a model learns and how well it works.
+end of paragraph
+paragraph
+Training data can also lead to biased results when some people, groups, or situations are not represented well.
+end of paragraph
+paragraph
+For example, imagine an AI voice assistant that answers questions about homes for sale. If it wasn’t trained on enough examples of accents, it might have more trouble understanding people who speak with those accents.
+end of paragraph
+paragraph
+Later in this course, you’ll look more closely at what can happen when training data is incomplete, inaccurate, or biased, and how the patterns AI learns can lead to mistakes or unfair results.
+end of paragraph
+heading, The Power Behind AI, level 2
+paragraph
+Every time someone in Canada asks an AI to summarize a document, generate an image, or predict tomorrow’s snowstorm, a physical computing process kicks off. Long before an answer appears on your screen, powerful computers in data centres are hard at work.
+end of paragraph
+paragraph
+Computing power, or simply compute, is the sunlight in our AI ecosystem, helping AI models process information and produce results.
+end of paragraph
+paragraph
+Data gives AI something to learn from, but compute provides the power to crunch the numbers. Think of it like tackling a massive stack of math problems. One calculator working alone could take a long time, but many working at the same time can get through the stack much faster.
+end of paragraph
+paragraph
+strong
+Inside data centres, CPUs and GPUs are two important types of computer chips that help make this work possible:
+end of strong
+end of paragraph
+tablist, orientated horizontally
+tab, CPUs (Central Processing Units), selected, 1 control, position 1, set size 2
+tab, GPUs (Graphics Processing Units), not selected, position 2, set size 2
+end of tablist, orientated horizontally
+tabpanel, CPUs (Central Processing Units)
+paragraph
+CPUs are good at handling many different kinds of tasks, switching between them, and working through instructions step by step.
+end of paragraph
+end of tabpanel, CPUs (Central Processing Units)
+paragraph
+In simple terms: CPUs are good at handling a variety of jobs, while GPUs are especially good at doing lots of similar work at once.
+end of paragraph
+paragraph
+GPUs and other AI computing technologies have become much more powerful. This means we now have far more computing power to train and run AI systems. Today, Canada is working to build more of this infrastructure here at home.
+end of paragraph
+heading, Canada’s Growing AI Compute Capacity, level 3
+paragraph
+strong
+Select each item to reveal how Canada is building its own compute infrastructure.
+end of strong
+end of paragraph
+heading, Canada’s First Sovereign AI Factory, level 3
+button, Canada’s First Sovereign AI Factory, not expanded
+end of heading, Canada’s First Sovereign AI Factory, level 3
+heading, Expanding National Capacity, level 3
+button, Expanding National Capacity, not expanded
+end of heading, Expanding National Capacity, level 3
+heading, Why Canadian-Based AI Infrastructure Matters, level 3
+button, Why Canadian-Based AI Infrastructure Matters, not expanded
+end of heading, Why Canadian-Based AI Infrastructure Matters, level 3
+heading, The Cloud is a Real Place, level 2
+paragraph
+When you use an AI tool, it may feel like it lives inside your phone or laptop. In reality, it doesn’t. Your device is just the window. The real work happens far away from you, in large buildings full of computers. You may have heard people call this “
+emphasis
+the cloud.
+end of emphasis
+” While that name makes it sound like something floating in the sky, the cloud is actually made up of real computers in real places.
+end of paragraph
+heading, Data Centres, level 3
+button, Data Centres, not expanded
+end of heading, Data Centres, level 3
+heading, Servers, level 3
+button, Servers, not expanded
+end of heading, Servers, level 3
+heading, Chips, level 3
+button, Chips, not expanded
+end of heading, Chips, level 3
+heading, Networks, level 3
+button, Networks, not expanded
+end of heading, Networks, level 3
+heading, Why it Matters at Scale, level 3
+paragraph
+One quick prompt from your phone does not use a lot of resources. However, millions of people typing prompts all day means data centres must run around the clock. That takes land, electricity, water, equipment, and skilled workers to keep everything going.
+end of paragraph
+figure
+blockquote
+paragraph
+The cloud isn’t specific to AI. We already use it every day for things like email, saving files, and streaming videos. AI uses this exact same setup, but it needs much more power to work.
+end of paragraph
+end of blockquote
+end of figure
+heading, The Real-World Cost of AI, level 2
+paragraph
+When we use AI, there is a real-world impact on resources such as water, the environment, energy, and hardware.
+end of paragraph
+Click below to explore
+figure
+image, Illustrated landscape of AI’s physical footprint. A data centre building is labelled Hardware, power lines and a transmission tower are labelled Energy, a forest is labelled Environment, and a river is labelled Water.
+button, Show definition: Energy, not expanded, has popup dialog
+button, Show definition: Water, not expanded, has popup dialog
+button, Show definition: Environment, not expanded, has popup dialog
+button, Show definition: Hardware, not expanded, has popup dialog
+end of figure
+heading, Should We Be Worried?, level 3
+paragraph
+We don’t need to be afraid, but we do need to pay attention. The increase in data centres isn’t happening in secret. It’s out in the open, and Canada has published
+link, official principles for responsible data centre development
+. These guidelines can help local communities better understand and assess AI-related projects and how they are managed as the demand for data centres grows.
+end of paragraph
+paragraph
+With good planning, smart rules, and cleaner power sources, Canada can keep building technology like this without losing sight of our environmental goals.
+end of paragraph
+navigation, Topic navigation
+link, Previous topic Defining the Core Concepts
+Previous topic
+Defining the Core Concepts
+end of link, Previous topic Defining the Core Concepts
+button, Next topic Generative AI vs. Agentic Systems, Finish the sections and activities above to continue, disabled
+Next topic
+Generative AI vs. Agentic Systems
+end of button, Next topic Generative AI vs. Agentic Systems, Finish the sections and activities above to continue, disabled
+link, Finish the sections and activities above to continue
+status
+end of navigation, Topic navigation
+end of main
+contentinfo
+image, Funded by the Government of Canada
+heading, Grounded in Public Trust & Research Integrity, level 3
+paragraph
+AI for All: Essentials for Canadians is powered by Amii.
+end of paragraph
+paragraph
+The Essentials for Canadians course is provided under an open-access license:
+link, CC BY-NC-ND 4.0
+.
+end of paragraph
+navigation
+list
+listitem, level 1, position 1, set size 2
+link, Privacy Policy
+end of listitem, level 1, position 1, set size 2
+listitem, level 1, position 2, set size 2
+link, How Amii Uses AI
+end of listitem, level 1, position 2, set size 2
+end of list
+end of navigation
+paragraph
+Illustrations by
+link, Curio Studio
+. Site design by
+link, Lift Interactive
+.
+end of paragraph
+end of contentinfo
+region, Notifications alt+T
+<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1170726559031921&amp;ev=PageView&amp;noscript=1">
+<img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=10610548&amp;fmt=gif">
+end of document
+
+========================================================================
+https://canadians.ailiteracyforall.ca/modules/what-is-ai
+Title: What is AI? | AI for All: Essentials for Canadians
+Controls and images with no name: none found
+Fields named only by a placeholder: none found
+Fields the simulator cannot read: none found
+
+document
+banner
+switch, High Contrast, not checked
+navigation, Language
+link, English, current item
+link, Français
+end of navigation, Language
+link, AI for All: Essentials for Canadians
+AI for All:
+Essentials for Canadians
+end of link, AI for All: Essentials for Canadians
+link, Amii
+graphics-document
+end of link, Amii
+navigation, Main
+list
+listitem, level 1, position 1, set size 3
+link, The Course
+end of listitem, level 1, position 1, set size 3
+listitem, level 1, position 2, set size 3
+link, Community Partners
+end of listitem, level 1, position 2, set size 3
+listitem, level 1, position 3, set size 3
+link, Our Homegrown AI Story
+end of listitem, level 1, position 3, set size 3
+end of list
+end of navigation, Main
+end of banner
+main
+heading, What is AI?, level 1
+paragraph
+What is AI and why does it matter?
+end of paragraph
+image, An illustrated beaver in glasses works at a laptop on a small orange table beside a blue lake.
+heading, Topics, level 2
+list
+listitem, level 1, position 1, set size 3
+link, 01 Defining the Core Concepts
+01
+heading, Defining the Core Concepts, level 3
+end of link, 01 Defining the Core Concepts
+end of listitem, level 1, position 1, set size 3
+listitem, level 1, position 2, set size 3
+link, 02 Inside the AI Engine
+02
+heading, Inside the AI Engine, level 3
+end of link, 02 Inside the AI Engine
+end of listitem, level 1, position 2, set size 3
+listitem, level 1, position 3, set size 3
+link, 03 Generative AI vs. Agentic Systems
+03
+heading, Generative AI vs. Agentic Systems, level 3
+end of link, 03 Generative AI vs. Agentic Systems
+end of listitem, level 1, position 3, set size 3
+end of list
+end of main
+contentinfo
+image, Funded by the Government of Canada
+heading, Grounded in Public Trust & Research Integrity, level 3
+paragraph
+AI for All: Essentials for Canadians is powered by Amii.
+end of paragraph
+paragraph
+The Essentials for Canadians course is provided under an open-access license:
+link, CC BY-NC-ND 4.0
+.
+end of paragraph
+navigation
+list
+listitem, level 1, position 1, set size 2
+link, Privacy Policy
+end of listitem, level 1, position 1, set size 2
+listitem, level 1, position 2, set size 2
+link, How Amii Uses AI
+end of listitem, level 1, position 2, set size 2
+end of list
+end of navigation
+paragraph
+Illustrations by
+link, Curio Studio
+. Site design by
+link, Lift Interactive
+.
+end of paragraph
+end of contentinfo
+region, Notifications alt+T
+<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1170726559031921&amp;ev=PageView&amp;noscript=1">
+<img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=10610548&amp;fmt=gif">
+end of document
+
+========================================================================
+https://canadians.ailiteracyforall.ca/modules/what-is-ai/defining-the-core-concepts
+Title: Defining the Core Concepts | AI for All: Essentials for Canadians
+Controls and images with no name: none found
+Fields named only by a placeholder: none found
+Fields the simulator cannot read: none found
+
+document
+banner
+switch, High Contrast, not checked
+navigation, Language
+link, English, current item
+link, Français
+end of navigation, Language
+link, AI for All: Essentials for Canadians
+AI for All:
+Essentials for Canadians
+end of link, AI for All: Essentials for Canadians
+link, Amii
+graphics-document
+end of link, Amii
+navigation, Main
+list
+listitem, level 1, position 1, set size 3
+link, The Course
+end of listitem, level 1, position 1, set size 3
+listitem, level 1, position 2, set size 3
+link, Community Partners
+end of listitem, level 1, position 2, set size 3
+listitem, level 1, position 3, set size 3
+link, Our Homegrown AI Story
+end of listitem, level 1, position 3, set size 3
+end of list
+end of navigation, Main
+end of banner
+main
+paragraph
+What is AI?
+end of paragraph
+heading, Defining the Core Concepts, level 1
+navigation, Module contents
+link, What is AI?
+list
+listitem, level 1, position 1, set size 3
+current page
+Defining the Core Concepts
+0 / 8 tasks complete
+end, current page
+list
+listitem, level 2, position 1, set size 6
+link, Welcome to AI for All: Essentials for Canadians - powered by Amii
+Welcome to AI for All: Essentials for Canadians - powered by Amii
+end of link, Welcome to AI for All: Essentials for Canadians - powered by Amii
+end of listitem, level 2, position 1, set size 6
+listitem, level 2, position 2, set size 6
+link, The Importance of AI Literacy
+The Importance of AI Literacy
+end of link, The Importance of AI Literacy
+end of listitem, level 2, position 2, set size 6
+listitem, level 2, position 3, set size 6
+link, Understanding AI
+Understanding AI
+end of link, Understanding AI
+end of listitem, level 2, position 3, set size 6
+listitem, level 2, position 4, set size 6
+link, AI in Everyday Life
+AI in Everyday Life
+end of link, AI in Everyday Life
+end of listitem, level 2, position 4, set size 6
+listitem, level 2, position 5, set size 6
+link, What AI Does Well (And Not So Well)
+What AI Does Well (And Not So Well)
+end of link, What AI Does Well (And Not So Well)
+end of listitem, level 2, position 5, set size 6
+listitem, level 2, position 6, set size 6
+link, Humans Matter
+Humans Matter
+end of link, Humans Matter
+end of listitem, level 2, position 6, set size 6
+end of list
+end of listitem, level 1, position 1, set size 3
+listitem, level 1, position 2, set size 3
+link, Inside the AI Engine
+Inside the AI Engine
+end of link, Inside the AI Engine
+end of listitem, level 1, position 2, set size 3
+listitem, level 1, position 3, set size 3
+link, Generative AI vs. Agentic Systems
+Generative AI vs. Agentic Systems
+end of link, Generative AI vs. Agentic Systems
+end of listitem, level 1, position 3, set size 3
+end of list
+end of navigation, Module contents
+paragraph
+Guiding question
+end of paragraph
+paragraph
+What is AI and why does it matter?
+end of paragraph
+heading, Welcome to AI for All: Essentials for Canadians - powered by Amii, level 2
+paragraph
+Artificial Intelligence (AI) is reshaping how we work, communicate, create, and learn.
+end of paragraph
+paragraph
+AI is a technology that can do some of the things humans do, like solving problems, answering questions, and creating text, images, audio, or videos.
+end of paragraph
+paragraph
+AI is part of many things you use every day. It helps recommend videos to watch and products to buy online. It also helps maps give directions, email filters block spam, and phone systems respond to your voice. These are just a few ways you may use AI at work, in your community, and in everyday life…
+end of paragraph
+paragraph
+If AI feels confusing, overwhelming, or simply unfamiliar, you’re not alone. You may also be wondering what it could mean for your work, everyday life, or future.
+end of paragraph
+paragraph
+To better handle this changing landscape, this course will help you understand AI, think critically about its role and impacts, and make thoughtful, responsible, and creative choices about when and how to use it. Across six chapters, we’ll explore what AI is and how it works, how it can be used in e…
+end of paragraph
+paragraph
+Our goal is to help you move from “
+emphasis
+What even is this technology?
+end of emphasis
+” to “
+emphasis
+Okay, I get it. I can make informed choices about when and how to use AI in my personal and professional life.
+end of emphasis
+”
+end of paragraph
+paragraph
+By the end of this chapter, you’ll be able to:
+end of paragraph
+list
+listitem, level 1, position 1, set size 4
+Recognize how AI is becoming part of everyday life, work and society.
+end of listitem, level 1, position 1, set size 4
+listitem, level 1, position 2, set size 4
+Explain key AI terms, including machine learning, generative AI and agentic AI, building a clearer understanding of the AI you encounter.
+end of listitem, level 1, position 2, set size 4
+listitem, level 1, position 3, set size 4
+Describe how data, computing power and technology make modern AI possible, giving you a foundation for understanding how modern AI works.
+end of listitem, level 1, position 3, set size 4
+listitem, level 1, position 4, set size 4
+Tell the difference between AI that generates content and agentic AI that can take actions and work toward a goal, helping you make sense of different ways AI may show up in the tools and services you use.
+end of listitem, level 1, position 4, set size 4
+end of list
+heading, The Importance of AI Literacy, level 2
+paragraph
+AI literacy is all about gaining knowledge, skills, and confidence to understand AI, question what it does, and make informed choices about how and when to use it.
+end of paragraph
+paragraph
+In June 2026, Canada launched its national AI strategy,
+link, AI for All
+emphasis
+AI for All
+end of emphasis
+end of link, AI for All
+. The strategy builds on earlier investments in AI research and places greater focus on how AI can benefit Canadians and their communities.
+end of paragraph
+paragraph
+The strategy recognizes that to make the most of AI, Canadians need to understand what AI is, how it works, what it can help us do, and what its risks and limits are. Building basic AI literacy skills helps us use AI safely, responsibly, and confidently at school, at work, at home, and in our commun…
+end of paragraph
+paragraph
+Today, there are many ways to define AI literacy but Canadian and international sources give us a helpful place to start.
+end of paragraph
+tablist, orientated horizontally
+tab, Learning Together for Responsible AI, selected, 1 control, position 1, set size 2
+tab, OECD/EU AI Literacy Framework, not selected, position 2, set size 2
+end of tablist, orientated horizontally
+tabpanel, Learning Together for Responsible AI
+paragraph
+The Government of Canada’s
+emphasis
+Learning Together for Responsible Artificial Intelligence
+end of emphasis
+report sets a broad definition of AI literacy. It says AI literacy includes being able to think carefully about AI, communicate and work with AI, and use it at home, online, and at work. It also means understanding how AI can affect people, jobs, communities, fairness, privacy, and the decisions peo…
+end of paragraph
+paragraph
+strong
+Want to Learn More?
+end of strong
+end of paragraph
+paragraph
+strong
+Explore the Resource:
+end of strong
+link, Learning Together for Responsible Artificial Intelligence
+end of paragraph
+end of tabpanel, Learning Together for Responsible AI
+paragraph
+Together, these perspectives show that AI literacy helps you recognize where you may encounter AI. It also helps you understand what AI can and cannot do, and identify when AI may be helpful or not so you can make informed choices about when to trust it, question it, or avoid using it.
+end of paragraph
+heading, Why AI Literacy is Essential for Everyone, level 3
+paragraph
+AI is reshaping how we live, learn, work, and interact with the world around us. And like any major change, it can bring curiosity and excitement, but also uncertainty, or even fear.
+end of paragraph
+paragraph
+AI literacy can help make that change easier to navigate. It can help you recognize when AI is being used, understand what different kinds of AI can and cannot do, question the information it gives you, protect your information, and make informed choices about when and how to use it.
+end of paragraph
+paragraph
+That understanding matters in everyday life. You might use AI to help with a job search or make a complicated topic easier to understand. You might create something with your family or explore new ideas and possibilities. Understanding AI can help you recognize when it may influence the information …
+end of paragraph
+heading, Understanding AI, level 2
+paragraph
+Imagine you’re at a medical appointment. Instead of typing notes while you talk, your healthcare provider turns on an AI scribe on a clinic device. It listens to the conversation through a microphone and creates a draft of the medical note for your provider to review.
+end of paragraph
+paragraph
+emphasis
+How can a computer listen to a conversation, make sense of what was said, and turn it into a useful note? And just as importantly, what should your healthcare provider have done before turning on the AI scribe?
+end of emphasis
+end of paragraph
+paragraph
+The answer to the first question involves several related AI technologies. The visual below shows how these technologies relate to one another.
+end of paragraph
+Click below to explore
+figure
+button, Show definition: Artificial Intelligence (AI), not expanded, has popup dialog
+button, Show definition: Machine Learning (ML), not expanded, has popup dialog
+button, Show definition: Deep Learning, not expanded, has popup dialog
+button, Show definition: Generative AI, not expanded, has popup dialog
+button, Show definition: Generative AI → AI Agent, not expanded, has popup dialog
+button, Show definition: AI Agent, not expanded, has popup dialog
+button, Show definition: AI Agent → Agentic AI, not expanded, has popup dialog
+button, Show definition: Agentic AI, not expanded, has popup dialog
+end of figure
+heading, How Do Computers Know What to Do?, level 3
+paragraph
+Let’s explore how computers use traditional programming, machine learning, and automation differently to complete tasks.
+end of paragraph
+list
+listitem, level 1, position 1, set size 3
+heading, Traditional programming, level 3
+image, A raccoon in a chef’s hat holds up a recipe card and whisks ingredients in a bowl.
+paragraph
+A computer follows a set of rules and steps written by people.
+end of paragraph
+paragraph
+Think of following a cake recipe. Step 1: Add 2 cups of flour. Step 2: Add 1 cup of sugar. The robot follows these exact steps. If you run out of sugar, it can’t choose something else unless someone has programmed it to do so.
+end of paragraph
+end of listitem, level 1, position 1, set size 3
+listitem, level 1, position 2, set size 3
+heading, Machine learning, level 3
+image, A raccoon in a chef’s hat studies a laptop beside a stack of recipe books.
+paragraph
+A computer learns patterns from examples. It uses these patterns to make predictions about new information.
+end of paragraph
+paragraph
+Imagine showing a computer 10,000 cake recipes and how each cake turned out. It might learn that certain ingredients and baking times often lead to a dry or moist cake. It can then use what it learned to predict how a new cake recipe might turn out.
+end of paragraph
+end of listitem, level 1, position 2, set size 3
+listitem, level 1, position 3, set size 3
+heading, Automation, level 3
+image, An oven with its timer set to 30:00.
+paragraph
+A computer does a task without a person having to complete every step. Automation can use traditional programming, machine learning, or both!
+end of paragraph
+paragraph
+Think of a kitchen timer. You set it for 30 minutes, and it rings when the time is up. It follows a simple rule automatically, so you do not have to keep checking the clock.
+end of paragraph
+end of listitem, level 1, position 3, set size 3
+end of list
+heading, How Do They Differ?, level 3
+paragraph
+Traditional programming follows instructions written by people. Machine learning doesn’t rely on set instructions. Instead, it finds patterns in examples. Automation carries out tasks without a person having to do every step. These approaches can also work together.
+end of paragraph
+heading, How Can They Work Together?, level 3
+paragraph
+Think back to the AI scribe from your medical appointment. An AI scribe can use all three approaches:
+end of paragraph
+list
+listitem, level 1, position 1, set size 3
+Traditional programming follows rules for how medical notes are organized.
+end of listitem, level 1, position 1, set size 3
+listitem, level 1, position 2, set size 3
+Machine learning uses patterns learned from examples to recognize speech and create a draft medical note.
+end of listitem, level 1, position 2, set size 3
+listitem, level 1, position 3, set size 3
+Automation carries out steps such as creating a draft note without the healthcare provider having to type everything.
+end of listitem, level 1, position 3, set size 3
+end of list
+paragraph
+Even when these technologies work together, human oversight is still important. The healthcare provider is responsible for reviewing the medical note and making sure it is accurate.
+end of paragraph
+paragraph
+Now that you’ve explored what these technologies can do, let’s return to the second question from our medical appointment.
+end of paragraph
+Question 1 of 1
+paragraph
+What should your healthcare provider have done before turning on the AI scribe?
+end of paragraph
+group
+button, Turn on the AI scribe before the appointment begins because it helps create medical notes.
+Turn on the AI scribe before the appointment begins because it helps create medical notes.
+end of button, Turn on the AI scribe before the appointment begins because it helps create medical notes.
+button, Explain what the AI scribe does, ask for your permission before using it, and explain how the healthcare provider will review the draft note before approving it.
+Explain what the AI scribe does, ask for your permission before using it, and explain how the healthcare provider will review the draft note before approving it.
+end of button, Explain what the AI scribe does, ask for your permission before using it, and explain how the healthcare provider will review the draft note before approving it.
+button, Ask for your permission before using the AI scribe, then let the AI create the final medical note without the healthcare provider reviewing it.
+Ask for your permission before using the AI scribe, then let the AI create the final medical note without the healthcare provider reviewing it.
+end of button, Ask for your permission before using the AI scribe, then let the AI create the final medical note without the healthcare provider reviewing it.
+end of group
+figure
+blockquote
+paragraph
+AI can help people complete tasks, but that doesn’t remove the need for human judgment and responsibility.
+end of paragraph
+end of blockquote
+end of figure
+heading, AI in Everyday Life, level 2
+paragraph
+The reality of AI is quiet, practical, and already built right into daily life to make things a little easier.
+end of paragraph
+paragraph
+Think about the simple ways life flows around us from morning to night.
+end of paragraph
+Click below to explore
+figure
+image, Six illustrated scenes of animals using AI in everyday life: checking the weather, driving with navigation, verifying identity on a phone, managing email, finding a recipe and choosing what to watch.
+button, Show definition: Checking the Weather, not expanded, has popup dialog
+button, Show definition: Finding Your Way, not expanded, has popup dialog
+button, Show definition: Paying Securely, not expanded, has popup dialog
+button, Show definition: Filtering Spam, not expanded, has popup dialog
+button, Show definition: Making a Recipe, not expanded, has popup dialog
+button, Show definition: Picking a Movie, not expanded, has popup dialog
+end of figure
+paragraph
+Without buying fancy gadgets or learning complicated technology, these smart helpers are already working behind the scenes. They take care of the little details so you can focus on enjoying your day.
+end of paragraph
+heading, Reflect: Take a Moment to Think About Your Day, level 3
+paragraph
+emphasis
+When you look back on your own routine today, which of these quiet helpers made your day just a little bit easier without you even noticing?
+end of emphasis
+end of paragraph
+heading, What AI Does Well (And Not So Well), level 2
+paragraph
+AI is really good at spotting patterns. It doesn’t have a conscious mind, and it doesn’t “know” things quite in the same way humans do. It can find patterns and relationships in data and use those patterns to make predictions or respond to something new.
+end of paragraph
+paragraph
+Humans recognize patterns too. Here’s an example:
+end of paragraph
+paragraph
+strong
+January, February, March, __________
+end of strong
+end of paragraph
+paragraph
+Your brain quickly fills in the blank. You recognize what comes next.
+end of paragraph
+paragraph
+AI doesn’t learn, reason, or think the way a human brain does, but this example still gives us a good starting point. Depending on what it’s built to do, an AI system might study words, images, numbers, behaviour, weather, or other kinds of information. What it learns from these sources can then be …
+end of paragraph
+paragraph
+emphasis
+So what does that look like in practice?
+end of emphasis
+end of paragraph
+heading, What AI Does Well, level 3
+paragraph
+AI is really good at certain jobs, especially ones that involve spotting patterns in huge amounts of information.
+end of paragraph
+paragraph
+strong
+These are some examples:
+end of strong
+end of paragraph
+list
+listitem, level 1, position 1, set size 4
+AI can scan years of weather data and predict if it will rain tomorrow.
+end of listitem, level 1, position 1, set size 4
+listitem, level 1, position 2, set size 4
+AI can read through millions of emails and figure out which ones are spam.
+end of listitem, level 1, position 2, set size 4
+listitem, level 1, position 3, set size 4
+Apps like YouTube, Netflix, or Spotify use AI to guess what video or song you might like next, based on what you’ve watched or listened to before.
+end of listitem, level 1, position 3, set size 4
+listitem, level 1, position 4, set size 4
+AI also handles repetitive tasks well. It doesn’t get bored or tired. A tool like Google Maps can keep checking traffic and updating your route thousands of times a day without slowing down.
+end of listitem, level 1, position 4, set size 4
+end of list
+heading, Where AI Reaches Its Limits, level 3
+paragraph
+AI has real limits too. It doesn’t actually understand things the way people do. AI can be confidently wrong because it relies completely on the data it was trained on. If that data is incomplete or inaccurate, what the AI produces will be too.
+end of paragraph
+paragraph
+This is also why AI shouldn’t make important decisions on its own, especially ones about someone’s health, finances, or safety. It can offer helpful suggestions, but a human still needs to think it through and make the final call.
+end of paragraph
+paragraph
+A helpful question to keep in mind when you’re deciding whether or not to use AI:
+emphasis
+Is AI helping me, or am I relying on it so much that I’m missing chances to think for myself?
+end of emphasis
+end of paragraph
+heading, Humans Matter, level 2
+paragraph
+Even with smart computers working quietly behind the scenes, humans are still essential. After all, we designed, built, and programmed every piece of technology we use today.
+end of paragraph
+paragraph
+AI and humans can work together. We can think of AI as an assistant that gathers the pieces, while a human stays in charge to make the final decision. For example, a computer might flag a suspicious bank transaction, but a person confirms what really happened. An AI tool might write a quick email dr…
+end of paragraph
+paragraph
+emphasis
+Remember the AI scribe example?
+end of emphasis
+Imagine your healthcare provider reads back part of the draft medical note. It says your headache began yesterday, but you said three days ago. You point out the mistake, and your provider corrects it before approving the note.
+end of paragraph
+Flip each card to uncover the important roles humans still play in how technology is used.
+Flip card
+button, Responsibility, Flip card, not pressed
+image, Responsibility
+end of button, Responsibility, Flip card, not pressed
+button, Judgment, Flip card, not pressed
+image, Judgment
+end of button, Judgment, Flip card, not pressed
+button, Purpose and Creativity, Flip card, not pressed
+image, Purpose and Creativity
+end of button, Purpose and Creativity, Flip card, not pressed
+0 / 3 flipped
+navigation, Topic navigation
+button, Next topic Inside the AI Engine, Finish the sections and activities above to continue, disabled
+Next topic
+Inside the AI Engine
+end of button, Next topic Inside the AI Engine, Finish the sections and activities above to continue, disabled
+link, Finish the sections and activities above to continue
+status
+end of navigation, Topic navigation
+end of main
+contentinfo
+image, Funded by the Government of Canada
+heading, Grounded in Public Trust & Research Integrity, level 3
+paragraph
+AI for All: Essentials for Canadians is powered by Amii.
+end of paragraph
+paragraph
+The Essentials for Canadians course is provided under an open-access license:
+link, CC BY-NC-ND 4.0
+.
+end of paragraph
+navigation
+list
+listitem, level 1, position 1, set size 2
+link, Privacy Policy
+end of listitem, level 1, position 1, set size 2
+listitem, level 1, position 2, set size 2
+link, How Amii Uses AI
+end of listitem, level 1, position 2, set size 2
+end of list
+end of navigation
+paragraph
+Illustrations by
+link, Curio Studio
+. Site design by
+link, Lift Interactive
+.
+end of paragraph
+end of contentinfo
+region, Notifications alt+T
+<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1170726559031921&amp;ev=PageView&amp;noscript=1">
+<img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=10610548&amp;fmt=gif">
+end of document
+
+========================================================================
+https://canadians.ailiteracyforall.ca/modules/what-is-ai/generative-vs-agentic-systems
+Title: Generative AI vs. Agentic Systems | AI for All: Essentials for Canadians
+Controls and images with no name: none found
+Fields named only by a placeholder: none found
+Fields the simulator cannot read: none found
+
+document
+banner
+switch, High Contrast, not checked
+navigation, Language
+link, English, current item
+link, Français
+end of navigation, Language
+link, AI for All: Essentials for Canadians
+AI for All:
+Essentials for Canadians
+end of link, AI for All: Essentials for Canadians
+link, Amii
+graphics-document
+end of link, Amii
+navigation, Main
+list
+listitem, level 1, position 1, set size 3
+link, The Course
+end of listitem, level 1, position 1, set size 3
+listitem, level 1, position 2, set size 3
+link, Community Partners
+end of listitem, level 1, position 2, set size 3
+listitem, level 1, position 3, set size 3
+link, Our Homegrown AI Story
+end of listitem, level 1, position 3, set size 3
+end of list
+end of navigation, Main
+end of banner
+main
+paragraph
+What is AI?
+end of paragraph
+heading, Generative AI vs. Agentic Systems, level 1
+navigation, Module contents
+link, What is AI?
+list
+listitem, level 1, position 1, set size 3
+link, Defining the Core Concepts
+Defining the Core Concepts
+end of link, Defining the Core Concepts
+end of listitem, level 1, position 1, set size 3
+listitem, level 1, position 2, set size 3
+link, Inside the AI Engine
+Inside the AI Engine
+end of link, Inside the AI Engine
+end of listitem, level 1, position 2, set size 3
+listitem, level 1, position 3, set size 3
+current page
+Generative AI vs. Agentic Systems
+0 / 8 tasks complete
+end, current page
+list
+listitem, level 2, position 1, set size 6
+link, Generative AI vs. Agentic Systems
+Generative AI vs. Agentic Systems
+end of link, Generative AI vs. Agentic Systems
+end of listitem, level 2, position 1, set size 6
+listitem, level 2, position 2, set size 6
+link, AI That Generates
+AI That Generates
+end of link, AI That Generates
+end of listitem, level 2, position 2, set size 6
+listitem, level 2, position 3, set size 6
+link, Beyond Text Generation
+Beyond Text Generation
+end of link, Beyond Text Generation
+end of listitem, level 2, position 3, set size 6
+listitem, level 2, position 4, set size 6
+link, From Prompts to Possibilities
+From Prompts to Possibilities
+end of link, From Prompts to Possibilities
+end of listitem, level 2, position 4, set size 6
+listitem, level 2, position 5, set size 6
+link, AI That Can Take Action
+AI That Can Take Action
+end of link, AI That Can Take Action
+end of listitem, level 2, position 5, set size 6
+listitem, level 2, position 6, set size 6
+link, Let’s See What You Learned!
+Let’s See What You Learned!
+end of link, Let’s See What You Learned!
+end of listitem, level 2, position 6, set size 6
+end of list
+end of listitem, level 1, position 3, set size 3
+end of list
+end of navigation, Module contents
+paragraph
+Guiding question
+end of paragraph
+paragraph
+What changes when AI moves from answering our questions to taking action on our behalf?
+end of paragraph
+heading, Generative AI vs. Agentic Systems, level 2
+paragraph
+Long before AI tools could answer questions, generate stories, or help us come up with ideas, AI was already part of everyday life. Millions of Canadians were using AI without even realizing it. From finding the fastest route home to getting recommendations for what to watch next, AI was already wor…
+end of paragraph
+paragraph
+We are living through an incredible leap in technology. AI has expanded from tools built to spot patterns to partners that help us generate new ideas. Now, AI assistants can handle multi-step tasks so we can focus on what makes us uniquely human.
+end of paragraph
+paragraph
+To see where this technology is heading, let’s explore the three waves of AI.
+end of paragraph
+tablist, orientated horizontally
+tab, Wave 1, selected, 1 control, position 1, set size 3
+tab, Wave 2, not selected, position 2, set size 3
+tab, Wave 3, not selected, position 3, set size 3
+end of tablist, orientated horizontally
+tabpanel, Wave 1
+heading, Systems That Classify & Predict, level 3
+paragraph
+emphasis
+Working With What Exists
+end of emphasis
+end of paragraph
+paragraph
+These systems look at existing information to recognize patterns, sort data, and make predictions. You feed the system information, and it uses learned patterns to give you an instant result. Think of an email filter identifying spam, a banking tool detecting fraudulent card charges, or a navigation…
+end of paragraph
+end of tabpanel, Wave 1
+heading, AI That Generates, level 2
+paragraph
+You’ve already seen that generative AI can create new content, including text, images, audio, video, and code.
+end of paragraph
+paragraph
+One type of model behind many generative AI tools is a Large Language Model (LLM). An LLM works with language.
+end of paragraph
+paragraph
+As you saw in the previous section, the model has already been trained before you use it. When you enter a prompt, the trained model uses patterns learned during training to generate a response.
+end of paragraph
+heading, How Does an LLM Generate Text?, level 3
+paragraph
+When you enter a prompt, an LLM does not pull a ready-made answer from a database. It generates the response one small piece at a time.
+end of paragraph
+paragraph
+For each new piece, the model uses patterns learned during training to work out which small pieces of text would fit next. It selects one and adds it to the response.
+end of paragraph
+paragraph
+Then it considers your prompt and everything it has generated so far and does the same thing again: works out what could fit next, selects a piece, and adds it.
+end of paragraph
+paragraph
+It repeats this process again and again until the response is complete. For a longer response, the model may repeat this process hundreds or even thousands of times, building the response piece by piece.
+end of paragraph
+paragraph
+Because there can be more than one possible way to continue a response, the same prompt can sometimes produce different responses.
+end of paragraph
+paragraph
+All of these calculations need computing power, which uses electricity. Data centres also need to manage the heat produced by their computers, and some use water as part of their cooling systems. The amount of energy and water used varies, but the important idea is that generating AI content uses ph…
+end of paragraph
+paragraph
+This is one reason why thoughtful use of generative AI matters.
+end of paragraph
+heading, The Model Is Not the Tool, level 3
+paragraph
+We often use names like ChatGPT, Gemini, or Microsoft Copilot when talking about generative AI. But an LLM and an AI tool are not the same thing.
+end of paragraph
+paragraph
+strong
+It can help to think of the model as the engine and the tool as what you actually use:
+end of strong
+end of paragraph
+list
+listitem, level 1, position 1, set size 2
+strong
+The
+emphasis
+Model
+end of emphasis
+is the
+emphasis
+Engine
+end of emphasis
+:
+end of strong
+An LLM uses patterns learned during training to generate language.
+end of listitem, level 1, position 1, set size 2
+listitem, level 1, position 2, set size 2
+strong
+The
+emphasis
+Tool
+end of emphasis
+is What You
+emphasis
+Use
+end of emphasis
+:
+end of strong
+An AI tool combines one or more models with other software and features, such as file uploads, web search, voice, or chat history.
+end of listitem, level 1, position 2, set size 2
+end of list
+paragraph
+So when you use ChatGPT, Gemini, or Microsoft Copilot, you are using a complete software tool powered by one or more AI models underneath.
+end of paragraph
+heading, Recognizing “AI Slop”, level 3
+paragraph
+Generative AI can produce large amounts of well-written content very quickly and with little effort. This is what is sometimes called “
+link, AI slop
+.” This term describes large amounts of low-quality, repetitive, inaccurate, or unhelpful AI-generated content that can fill search results, social media, and websites.
+end of paragraph
+paragraph
+Generative AI can produce content that sounds convincing without checking whether it is accurate. Fast generation does not always mean good quality.
+end of paragraph
+paragraph
+Understanding this can help you review AI-generated content more carefully before relying on or sharing it.
+end of paragraph
+heading, Beyond Text Generation, level 2
+paragraph
+Generative AI can do more than just work with text. Just like humans learn by reading, looking at pictures, listening to sounds, and watching videos, AI can also work with different types of information at the same time.
+end of paragraph
+paragraph
+We call this
+strong
+Multimodal AI
+end of strong
+. It works in both directions: you can give it text, pictures, audio, or video, and it can answer you back with text, pictures, audio, or video - all in the same conversation!
+end of paragraph
+paragraph
+To see how this works, imagine you are doing laundry on a Saturday afternoon and the washing machine starts acting up.
+end of paragraph
+Flip each card to see how an AI might interpret each different form of information.
+Flip card
+button, Text, Flip card, not pressed
+image, Text
+end of button, Text, Flip card, not pressed
+button, Image, Flip card, not pressed
+image, Image
+end of button, Image, Flip card, not pressed
+button, Audio, Flip card, not pressed
+image, Audio
+end of button, Audio, Flip card, not pressed
+button, Video, Flip card, not pressed
+image, Video
+end of button, Video, Flip card, not pressed
+0 / 4 flipped
+heading, Working Across Different Types of Information, level 3
+paragraph
+Multimodal AI can also work across all these different types of information at the same time.
+end of paragraph
+paragraph
+Instead of asking four separate questions, you can just pull out your phone, point your camera at the spinning drum (
+strong
+Video
+end of strong
+) while it makes that terrible thumping sound (
+strong
+Audio
+end of strong
+). You show the “E3” on the screen (
+strong
+Image
+end of strong
+) and ask,
+emphasis
+“How can I fix this?”
+end of emphasis
+(
+strong
+Text
+end of strong
+).
+end of paragraph
+paragraph
+Because the AI can listen, read, watch, and see all at once, it instantly understands the whole problem and shares a potential solution with you.
+end of paragraph
+heading, From Prompts to Possibilities, level 2
+paragraph
+In the laundry example, if you had asked the AI, “
+emphasis
+My washing machine is making a sound, how do I fix it?
+end of emphasis
+” without sharing anything else, do you think it would be able to help you?
+end of paragraph
+paragraph
+The question is too simple to pinpoint your specific problem, so the AI’s solution would be very simple, too. If you asked a human mechanic that same question without sharing more information, they wouldn’t be able to help much either.
+end of paragraph
+paragraph
+In that same way, when working with generative AI, how you ask a question matters. How well you explain your scenario matters, too. To get an answer that is actually helpful, you have to clearly communicate your problem to the AI. This question and the background details you share are called a promp…
+end of paragraph
+paragraph
+emphasis
+So, how do we write a good prompt?
+end of emphasis
+end of paragraph
+heading, Building a Clear Prompt, level 3
+paragraph
+strong
+You can use four simple building blocks to write a good prompt.
+end of strong
+end of paragraph
+heading, Role, level 3
+button, Role, not expanded
+end of heading, Role, level 3
+heading, Task, level 3
+button, Task, not expanded
+end of heading, Task, level 3
+heading, Context, level 3
+button, Context, not expanded
+end of heading, Context, level 3
+heading, Constraints, level 3
+button, Constraints, not expanded
+end of heading, Constraints, level 3
+paragraph
+strong
+So, putting all four blocks together, a good prompt looks like this:
+end of strong
+end of paragraph
+paragraph
+emphasis
+“Act as an expert appliance mechanic
+strong
+(Role)
+end of strong
+. Tell me how to troubleshoot my washing machine
+strong
+(Task)
+end of strong
+. I was washing heavy winter clothes when it suddenly started making a loud thumping sound, and the screen is showing an ‘E3’ error code
+strong
+(Context)
+end of strong
+. Please only give me simple solutions because I do not have any tools and I can’t take the machine apart
+strong
+(Constraints)
+end of strong
+.”
+end of emphasis
+end of paragraph
+paragraph
+Everyday Tip: Prompting with Examples
+end of paragraph
+paragraph
+You can guide AI by giving it a quick example. If you want your output formatted as a simple checklist, just type out or copy and paste a similar checklist in your prompt. Giving the AI a clear example helps it deliver a response much more useful for you.
+end of paragraph
+heading, AI That Can Take Action, level 2
+paragraph
+In the laundry example, the AI can help by explaining the ‘E3’ error and sharing a list of troubleshooting steps for you to follow and act on.
+emphasis
+But what happens next? What if the AI could take care of some of those steps for you? What if the AI could not only respond, but act?
+end of emphasis
+end of paragraph
+paragraph
+When AI can take action like this, we call it Agentic AI. Agentic AI changes the simple question-and-answer interaction. Instead of just giving you suggestions, an AI agent is a system designed to work toward a goal with some level of independence. It can decide what steps to take and use available …
+end of paragraph
+heading, AI Agency Is Not the Same as Human Agency, level 3
+paragraph
+When we say an AI agent can act independently, we don’t mean it has feelings, thoughts, or free will. An AI agent can follow steps to reach a goal, but it does not make choices the way a person does. Being human means knowing right from wrong, thinking about what might happen next, and taking respon…
+end of paragraph
+heading, Using an AI Agent, level 3
+paragraph
+emphasis
+So, how can an AI agent actually help you in your daily life?
+end of emphasis
+end of paragraph
+paragraph
+strong
+Here are examples where an agent could step in to help:
+end of strong
+end of paragraph
+list
+listitem, level 1, position 1, set size 2
+strong
+The Winter Gear Search:
+end of strong
+You need new winter boots before the first big snowstorm hits. You tell the agent,
+emphasis
+“Find me size 7 waterproof boots for under $80 at a store near me.”
+end of emphasis
+The agent searches local store websites, finds a pair in stock, and informs the store to set them aside for you to pick up.
+end of listitem, level 1, position 1, set size 2
+listitem, level 1, position 2, set size 2
+strong
+Planning a Weekend Trip:
+end of strong
+Your family is planning a camping trip to Jasper. You say,
+emphasis
+“Find a campsite for the long weekend and make a grocery list for a three-day trip.”
+end of emphasis
+The agent checks the Parks Canada website for open spots, books the site, and builds a shopping list based on what you normally eat.
+end of listitem, level 1, position 2, set size 2
+end of list
+heading, How Much Can an Agent Do on Its Own?, level 3
+paragraph
+Not all AI agents can work on their own in the same way. Some might complete a step and wait for you to review or approve it before moving forward. Others may be able to complete several steps on their own within the boundary they’ve been trained to follow. For decisions like buying winter boots or …
+end of paragraph
+paragraph
+Behind the scenes, an agentic AI system works within a set of instructions, digital tools, safety limits, and rules for when a person must step in. Because the controls available to users depend on how the system is designed, your options will vary. Many tools let you set your own limits, decide whi…
+end of paragraph
+heading, Let’s See What You Learned!, level 2
+paragraph
+In Chapter 1, you learned what artificial intelligence is and how it copies some human thinking skills, like making decisions and creating content. You spotted AI in everyday life, from weather forecasts to email filters, and learned key terms such as machine learning, generative AI, and agentic AI.…
+end of paragraph
+paragraph
+This knowledge check invites you to apply what you’ve learned about what AI is and where you see it.
+end of paragraph
+Question 1 of 10
+paragraph
+Which statement best describes artificial intelligence (AI)?
+end of paragraph
+group
+button, An automated internet search engine that indexes pages and links websites
+An automated internet search engine that indexes pages and links websites
+end of button, An automated internet search engine that indexes pages and links websites
+button, A field of technology where machines handle tasks needing human reasoning
+A field of technology where machines handle tasks needing human reasoning
+end of button, A field of technology where machines handle tasks needing human reasoning
+button, A strict computer tool that can only follow pre-set, unchangeable rules
+A strict computer tool that can only follow pre-set, unchangeable rules
+end of button, A strict computer tool that can only follow pre-set, unchangeable rules
+button, A specific type of software application built solely to generate written text
+A specific type of software application built solely to generate written text
+end of button, A specific type of software application built solely to generate written text
+end of group
+heading, What’s Next in Your Learning Journey?, level 3
+paragraph
+In Chapter 2, we will build on this foundation by looking a little closer at how smart tools learn behind the scenes. We will explore how computer systems spot subtle patterns in data, how those patterns shape the recommendations we see, and how we can use that knowledge to stay confident and in con…
+end of paragraph
+navigation, Topic navigation
+link, Previous topic Inside the AI Engine
+Previous topic
+Inside the AI Engine
+end of link, Previous topic Inside the AI Engine
+button, Next chapter How AI Learns & Makes Decisions, Finish the sections and activities above to continue, disabled
+Next chapter
+How AI Learns & Makes Decisions
+end of button, Next chapter How AI Learns & Makes Decisions, Finish the sections and activities above to continue, disabled
+link, Finish the sections and activities above to continue
+status
+end of navigation, Topic navigation
+end of main
+contentinfo
+image, Funded by the Government of Canada
+heading, Grounded in Public Trust & Research Integrity, level 3
+paragraph
+AI for All: Essentials for Canadians is powered by Amii.
+end of paragraph
+paragraph
+The Essentials for Canadians course is provided under an open-access license:
+link, CC BY-NC-ND 4.0
+.
+end of paragraph
+navigation
+list
+listitem, level 1, position 1, set size 2
+link, Privacy Policy
+end of listitem, level 1, position 1, set size 2
+listitem, level 1, position 2, set size 2
+link, How Amii Uses AI
+end of listitem, level 1, position 2, set size 2
+end of list
+end of navigation
+paragraph
+Illustrations by
+link, Curio Studio
+. Site design by
+link, Lift Interactive
+.
+end of paragraph
+end of contentinfo
+region, Notifications alt+T
+<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1170726559031921&amp;ev=PageView&amp;noscript=1">
+<img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=10610548&amp;fmt=gif">
+end of document
