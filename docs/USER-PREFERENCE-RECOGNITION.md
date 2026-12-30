@@ -146,8 +146,9 @@ contains a controlled English-first preference term for `colorScheme`,
 `contrast`, `reducedMotion`, `reducedTransparency`, `reducedData` or
 `monochrome`. Separators are normalized for matching. Comments, quoted
 examples, unrelated storage keys and all storage use without a matching key are
-ignored; stored values are never read. A matching key name is a candidate
-mechanism, not proof of a stored value, user choice or applied preference.
+ignored; static key strings longer than 200 characters are skipped and stored
+values are never read. A matching key name is a candidate mechanism, not proof
+of a stored value, user choice or applied preference.
 
 This is lexical scanning only: it is not a JS parser, does not understand
 regex literals, does not instrument or execute scripts and does not prove a
