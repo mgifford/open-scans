@@ -58,6 +58,13 @@ test("the recognition module is dependency-free and all golden vectors match", (
   }
 });
 
+test("animation API tokens require a reduced-motion query in the same script", () => {
+  const withoutQuery = recognizeUserPreferenceRecord({
+    scriptSource: "requestAnimationFrame(render); document.body.getAnimations();"
+  });
+  assert.deepEqual(withoutQuery, { ok: true, errors: [], matches: [] });
+});
+
 test("recognition rejects malformed and oversized inputs instead of silently dropping them", () => {
   assert.equal(recognizeUserPreferenceRecord(null).ok, false);
   assert.equal(recognizeUserPreferenceRecord({ id: "not-allowed" }).ok, false);

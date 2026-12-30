@@ -747,6 +747,51 @@
           }
         ]
       }
+    },
+    {
+      "id": "script-source-motion-apis-with-reduced-motion-query",
+      "purpose": "Records getAnimations/requestAnimationFrame as reduced-motion weak signals only when the same source has a literal reduced-motion matchMedia query; comments and string examples are ignored and animation APIs alone do not match.",
+      "input": {
+        "scriptSource": "// window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches; requestAnimationFrame(render);\nconst example = 'requestAnimationFrame(render)';\nrequestAnimationFrame(render);\nwindow.matchMedia(\"(prefers-reduced-motion: reduce)\");\ndocument.body.getAnimations();\ngetAnimations();"
+      },
+      "expected": {
+        "ok": true,
+        "matches": [
+          {
+            "input": "scriptSource",
+            "preferenceId": "reducedMotion",
+            "signalKind": "implementation",
+            "confidence": "candidate",
+            "token": "matchMedia",
+            "query": "(prefers-reduced-motion: reduce)",
+            "sourceOffset": 184
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "reducedMotion",
+            "signalKind": "weak-signal",
+            "confidence": "candidate",
+            "token": "requestAnimationFrame",
+            "sourceOffset": 146
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "reducedMotion",
+            "signalKind": "weak-signal",
+            "confidence": "candidate",
+            "token": "getAnimations",
+            "sourceOffset": 246
+          },
+          {
+            "input": "scriptSource",
+            "preferenceId": "reducedMotion",
+            "signalKind": "weak-signal",
+            "confidence": "candidate",
+            "token": "getAnimations",
+            "sourceOffset": 263
+          }
+        ]
+      }
     }
   ]
 }

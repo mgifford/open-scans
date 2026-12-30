@@ -50,7 +50,7 @@ import {
 
 export const USER_PREFERENCE_PASSIVE_COLLECTOR = Object.freeze({
   id: "open-scans-user-preference-passive/1",
-  version: "1.11.0"
+  version: "1.12.0"
 });
 export const USER_PREFERENCE_EVIDENCE_COLLECTION_SCHEMA_VERSION =
   "user-preference-evidence-collection/1";
@@ -381,6 +381,9 @@ export function buildUserPreferenceEvidenceArtifact(raw, options = {}) {
       }
       if (match.storageKey !== undefined) {
         limitations.push("Storage-key tokens use an English-first key-name heuristic; no stored value, user choice or applied preference was verified, and unrelated storage is not reported.");
+      }
+      if (match.token === "getAnimations" || match.token === "requestAnimationFrame") {
+        limitations.push("Animation API usage is only a weak candidate because this source also contains a reduced-motion query; it does not show that the animation is gated, necessary or problematic.");
       }
       candidates.push(
         createUserPreferenceObservation({

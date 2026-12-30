@@ -1,4 +1,4 @@
-# P1c–P1n: dependency-free preference recognition and bounded JSONL
+# P1c–P1o: dependency-free preference recognition and bounded JSONL
 
 **Status:** P1c merged in [#573](https://github.com/mgifford/open-scans/pull/573); the P1d CSS-source extension merged in
 [#576](https://github.com/mgifford/open-scans/pull/576). The P1e header extension merged in
@@ -10,7 +10,8 @@ script source tokens merged in [#581](https://github.com/mgifford/open-scans/pul
 P1j (#583) and P1k (#584) wire it into the passive collector for delivered and
 inline script text. P1l adds static User Preferences API property/override and
 direct `matchMedia()` change-listener tokens. P1m adds static theme-attribute
-access tokens. P1n adds preference-associated storage-key tokens. This is the shared-consumer slice requested by
+access tokens. P1n adds preference-associated storage-key tokens. P1o adds a
+reduced-motion-gated animation-API weak signal. This is the shared-consumer slice requested by
 the downstream note on [#556](https://github.com/mgifford/open-scans/issues/556#issuecomment-8109425623).
 It did not add a report field and does not make Playwright a requirement for
 consumers. P3a now adds an optional report summary and supporting section from
@@ -22,7 +23,8 @@ stylesheets, P1g classifies preference-control label candidates, and P1i
 recognizes literal matchMedia/saveData script tokens. P1l adds User Preferences
 API and direct `matchMedia()` change-listener token candidates. P1m adds
 `data-theme` and `dataset.theme` candidates. P1n adds storage-key candidates
-for selected preference terms.
+for selected preference terms. P1o adds `getAnimations`/`requestAnimationFrame`
+weak signals only when the same source has a reduced-motion query.
 
 ## Pure module
 
@@ -54,7 +56,8 @@ Exports:
   `matchMedia()` queries, direct `matchMedia()` change listeners,
   `navigator.connection.saveData` references, and static
   `navigator.preferences` property/override, theme-attribute and storage-key
-  tokens in already-delivered JavaScript source.
+  tokens, plus reduced-motion-gated animation API weak signals, in
+  already-delivered JavaScript source.
 - The boundary-aware source patterns and recognition version constants.
 
 The original input remains **already-extracted CSSOM-style data**:
@@ -150,6 +153,11 @@ ignored; static key strings longer than 200 characters are skipped and stored
 values are never read. A matching key name is a candidate mechanism, not proof
 of a stored value, user choice or applied preference.
 
+P1o records `getAnimations()` and `requestAnimationFrame()` calls as
+`weak-signal` candidates only when the same source has a literal reduced-motion
+`matchMedia()` query. Animation API usage alone does not match. This is a
+contextual candidate, not proof that the animation is gated or problematic.
+
 This is lexical scanning only: it is not a JS parser, does not understand
 regex literals, does not instrument or execute scripts and does not prove a
 listener was registered or that an effect exists. A User Preferences API token
@@ -168,6 +176,8 @@ User Preferences API properties and overrides, and direct change listeners.
 They also cover theme-attribute access and its lookalike negatives.
 Storage-key vectors cover matching calls/properties, multi-preference keys and
 unrelated storage/code-example negatives.
+The motion-API vector covers the required reduced-motion query, comment/string
+negatives and the no-query negative.
 Override-only `forced-color-adjust: none` produces an `override-candidate`, not
 an `implementation` signal.
 

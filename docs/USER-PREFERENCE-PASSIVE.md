@@ -1,4 +1,4 @@
-# P1a–P1n: opt-in passive user-preference evidence
+# P1a–P1o: opt-in passive user-preference evidence
 
 **Status:** implemented in the opt-in scanner path. P1a merged in
 [#569](https://github.com/mgifford/open-scans/pull/569), P1b merged in
@@ -14,9 +14,9 @@ delivered by the existing navigation. This slice adds bounded inline
 JavaScript text from the top-level document. P1l adds static User Preferences
 API and direct `matchMedia()` change-listener tokens. P1m adds static
 theme-attribute access tokens. P1n adds preference-associated storage-key
-tokens. The full
+tokens. P1o adds a reduced-motion-gated animation-API weak signal. The full
 [#556](https://github.com/mgifford/open-scans/issues/556) remains broader.
-The passive collector is version `1.11.0`.
+The passive collector is version `1.12.0`.
 
 **Contract:** [P0 registry and evidence model](USER-PREFERENCE-EVIDENCE.md) · [ADR-001](adr/ADR-001-user-preference-evidence-contract.md)
 **Shared consumer interface:** [P1c recognition and JSONL](USER-PREFERENCE-RECOGNITION.md)
@@ -186,7 +186,10 @@ transparency, save data or monochrome. Unrelated storage keys do not match and
 stored values are never read. Matches become
 `script-token` observations with `confidence: candidate`, a source offset and
 source provenance. External scripts retain their response URL; inline scripts
-use the page URL and script selector. Comments and quoted examples are ignored.
+use the page URL and script selector. P1o records `getAnimations()` and
+`requestAnimationFrame()` as `reducedMotion` weak signals only when the same
+source contains a literal reduced-motion query. Comments and quoted examples
+are ignored.
 
 This is a lexical scan, not a JavaScript parser, and it does not execute
 scripts, observe listener registration or callbacks, or prove that a preference
@@ -195,7 +198,9 @@ matched. The User Preferences API is experimental; a token does not prove it
 is available or successful. A theme-attribute token does not show that a user
 preference chose the theme or that presentation changed. A storage key match
 is an English-first name heuristic and does not prove a stored value, user
-choice or applied preference. Inline event-handler attributes are not inspected.
+choice or applied preference. Animation API usage is only a weak candidate when
+paired with a reduced-motion query and does not show that motion is gated,
+necessary or problematic. Inline event-handler attributes are not inspected.
 
 Capture caps are 32 script responses, 60,000 bytes per script, 480,000 bytes
 total and 5 seconds; timeouts, oversized bodies and unreadable responses are
@@ -264,8 +269,8 @@ ran the real collector five times against the
 [local fixture](../scanner/data/user-preference-passive-fixture.html) in Chromium
 161.0.8219.4 on Node v22.23.5:
 
-- capture plus contract normalization: **3.263 ms median**
-  (2.65–20.859 ms across the five runs);
+- capture plus contract normalization: **3.326 ms median**
+  (2.694–21.784 ms across the five runs);
 - **zero network requests during capture**;
 - 23,650-byte collection, one page, eight inspections (7 observed, 1 not
   observed) and 16 observations.
@@ -296,8 +301,8 @@ explicit skip message.
 - Review the [P1a calibration](evaluations/2026-12-27/user-preference-p1a/README.md):
   five pages from one site produced complete coverage and two implementation
   signals per page. It is not a general accuracy claim.
-- P1n adds preference-associated storage-key tokens. A later slice can add
-  JS/runtime signals and richer response capture while preserving this
+- P1o adds a reduced-motion-gated animation-API weak signal. A later slice can
+  add JS/runtime signals and richer response capture while preserving this
   contract's coverage and review boundaries.
 - P3a now adds the compact additive report reference/summary and accessible
   rendering, derived from this shared structured evidence. Old reports with no
