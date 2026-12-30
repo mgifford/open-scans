@@ -50,7 +50,7 @@ import {
 
 export const USER_PREFERENCE_PASSIVE_COLLECTOR = Object.freeze({
   id: "open-scans-user-preference-passive/1",
-  version: "1.10.0"
+  version: "1.11.0"
 });
 export const USER_PREFERENCE_EVIDENCE_COLLECTION_SCHEMA_VERSION =
   "user-preference-evidence-collection/1";
@@ -378,6 +378,9 @@ export function buildUserPreferenceEvidenceArtifact(raw, options = {}) {
       }
       if (match.token === "data-theme" || match.token === "dataset.theme") {
         limitations.push("This theme-state attribute token is a candidate site mechanism; it does not show that a user preference caused or controls it, or that presentation changed.");
+      }
+      if (match.storageKey !== undefined) {
+        limitations.push("Storage-key tokens use an English-first key-name heuristic; no stored value, user choice or applied preference was verified, and unrelated storage is not reported.");
       }
       candidates.push(
         createUserPreferenceObservation({

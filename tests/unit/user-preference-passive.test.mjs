@@ -478,6 +478,34 @@ test("theme-attribute script tokens are candidate color-scheme evidence", () => 
   assert.ok(observations.some((entry) => entry.value.includes("(data-theme)")));
 });
 
+test("preference-associated storage key tokens remain candidate evidence", () => {
+  const artifact = build(
+    baseRaw({
+      scriptSourceDocuments: [
+        {
+          url: "https://example.invalid/preferences.js",
+          text: [
+            'localStorage.getItem("theme");',
+            'sessionStorage.getItem("consent");'
+          ].join("\n")
+        }
+      ]
+    })
+  );
+
+  assert.deepEqual(validateUserPreferenceEvidence(artifact), { ok: true, errors: [] });
+  const observations = artifact.observations.filter((entry) => entry.mechanism === "script-token");
+  assert.equal(observations.length, 1);
+  assert.equal(observations[0].preferenceId, "colorScheme");
+  assert.equal(observations[0].signalKind, "implementation");
+  assert.equal(observations[0].confidence, "candidate");
+  assert.match(observations[0].value, /localStorage\.getItem/);
+  assert.match(observations[0].value, /getItem\("theme"\)/);
+  assert.ok(observations[0].limitations.some((limitation) =>
+    /English-first key-name heuristic/.test(limitation)
+  ));
+});
+
 test("inline script source tokens keep the top-level page URL and selector provenance", () => {
   const artifact = build(
     baseRaw({
@@ -998,7 +1026,7 @@ test("the committed passive example and measurement satisfy the same collection 
   assert.equal(PASSIVE_SAMPLE.pages.length, 1);
   assert.equal(PASSIVE_SAMPLE.pages[0].synthetic, true);
   assert.equal(PASSIVE_SAMPLE.pages[0].context.url, "https://example.invalid/passive-fixture");
-  assert.equal(PASSIVE_SAMPLE.collector.version, "1.10.0");
+  assert.equal(PASSIVE_SAMPLE.collector.version, "1.11.0");
   assert.equal(PASSIVE_SAMPLE.summary.observations, 16);
   assert.equal(PASSIVE_SAMPLE.summary.inspectionsByOutcome.observed, 7);
   assert.equal(PASSIVE_SAMPLE.summary.inspectionsByOutcome["not-observed"], 1);

@@ -40,6 +40,22 @@ export const PASSIVE_MEDIA_TARGETS = Object.freeze([
   { feature: "monochrome", preferenceId: "monochrome" }
 ]);
 
+const STORAGE_PREFERENCE_TERMS = Object.freeze({
+  colorScheme: ["theme", "colorscheme", "colormode", "darkmode", "lightmode", "appearance"],
+  contrast: ["contrast"],
+  reducedMotion: ["reducedmotion", "reducemotion", "motion"],
+  reducedTransparency: ["transparency"],
+  reducedData: ["savedata", "reduceddata", "datasaver"],
+  monochrome: ["monochrome"]
+});
+
+function storagePreferencesForKey(key) {
+  const normalized = String(key).toLowerCase().replace(/[^a-z0-9]+/g, "");
+  return Object.entries(STORAGE_PREFERENCE_TERMS)
+    .filter(([, terms]) => terms.some((term) => normalized.includes(term)))
+    .map(([preferenceId]) => preferenceId);
+}
+
 // The browser wrapper consumes this source string so the boundary semantics are
 // owned here rather than copied into the page evaluation.
 export const PASSIVE_MEDIA_PATTERN_SOURCE =
@@ -673,9 +689,10 @@ function matchMediaChangeListener(scriptText, masked, literalEnd) {
 /**
  * Scan already-delivered JavaScript source for literal matchMedia() queries,
  * direct matchMedia change listeners, navigator.connection.saveData references,
- * User Preferences API property/override tokens and theme-attribute access.
- * Comments and quoted code examples are ignored. This is deliberately lexical,
- * not a JS parser or runtime proof; results are candidates only.
+ * User Preferences API property/override tokens, theme-attribute access and
+ * preference-associated storage keys. Comments and quoted code examples are
+ * ignored. This is deliberately lexical, not a JS parser or runtime proof;
+ * results are candidates only.
  *
  * @param {unknown} scriptText
  * @param {{limits?: Partial<typeof USER_PREFERENCE_RECOGNITION_LIMITS>}} [options]
@@ -794,6 +811,37 @@ export function recognizeUserPreferenceScriptSource(scriptText, { limits = {} } 
       token: "data-theme",
       sourceOffset: match.index
     });
+  }
+  const storageMethodPattern = /\b(localStorage|sessionStorage)\s*(?:\?\.|\.)\s*(getItem|setItem|removeItem)\s*\(/g;
+  for (const match of masked.matchAll(storageMethodPattern)) {
+    const literal = readStaticJavaScriptString(scriptText, match.index + match[0].length);
+    if (!literal || literal.value.length > 200) continue;
+    for (const preferenceId of storagePreferencesForKey(literal.value)) {
+      matches.push({
+        input: "scriptSource",
+        preferenceId,
+        signalKind: "implementation",
+        confidence: "candidate",
+        token: `${match[1]}.${match[2]}`,
+        storageKey: literal.value,
+        sourceOffset: match.index
+      });
+    }
+  }
+  const storagePropertyPattern = /\b(localStorage|sessionStorage)\s*(?:\?\.|\.)\s*([A-Za-z_$][\w$]*)\b/g;
+  for (const match of masked.matchAll(storagePropertyPattern)) {
+    if (["getItem", "setItem", "removeItem", "clear", "key", "length"].includes(match[2])) continue;
+    for (const preferenceId of storagePreferencesForKey(match[2])) {
+      matches.push({
+        input: "scriptSource",
+        preferenceId,
+        signalKind: "implementation",
+        confidence: "candidate",
+        token: `${match[1]}.${match[2]}`,
+        storageKey: match[2],
+        sourceOffset: match.index
+      });
+    }
   }
   return { ok: true, errors: [], matches };
 }

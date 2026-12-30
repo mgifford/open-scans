@@ -135,6 +135,21 @@ Residual browser/subresource and DNS-rebinding limits are documented in
 job and artifact boundary, not a claim of a complete network sandbox, are the
 primary containment for a browser process handling an untrusted page.
 
+### December 2026: user-preference P1n preference-associated storage tokens (#556, PR #590)
+
+Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
+maintainer review.
+
+| Work | Contribution |
+|---|---|
+| Storage-key tokens | Added candidate tokens for direct `localStorage`/`sessionStorage` `getItem`, `setItem`, `removeItem` calls and dot-property access with static preference-related key names |
+| Preference mapping | Maps a small English-first term list to `colorScheme`, `contrast`, `reducedMotion`, `reducedTransparency`, `reducedData` or `monochrome`; unrelated storage keys do not match and stored values are never read |
+| Evidence honesty | Records that key-name matching is a heuristic and does not prove a stored value, user choice or applied preference; collector 1.11.0 and regenerated sample/measurement |
+| Verification | Added golden-vector and passive-builder coverage plus the existing Chromium suite; full results are in the PR and handoff |
+
+This remains static source-token evidence only. It does not execute scripts,
+read storage values, or prove runtime or applied behaviour.
+
 ### December 2026: user-preference P1m theme-attribute source tokens (#556, PR #586)
 
 Development was assisted by DeepSeek Harness (`deepseek-flash`) under human
