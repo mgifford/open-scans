@@ -10,7 +10,7 @@
       --bg: #f6f8fa;
       --surface: #ffffff;
       --text: #24292f;
-      --muted: #57606a;
+      --muted: #424a53;
       --border: #d0d7de;
       --link: #0550ae;
       --accent: #0969da;
@@ -18,9 +18,10 @@
       --warning-text: #4d2d00;
     }
     @media (prefers-color-scheme: dark) {
-      :root { --bg: #0d1117; --surface: #161b22; --text: #e6edf3; --muted: #8b949e; --border: #30363d; --link: #79c0ff; --accent: #58a6ff; --warning-bg: #3b2300; --warning-text: #f0d58c; }
+      :root { --bg: #0d1117; --surface: #161b22; --text: #e6edf3; --muted: #b1bac4; --border: #30363d; --link: #79c0ff; --accent: #58a6ff; --warning-bg: #3b2300; --warning-text: #f0d58c; }
     }
-    @media (prefers-contrast: more) { :root { --border: #57606a; --muted: #24292f; } }
+    @media (prefers-contrast: more) { :root { --border: #57606a; --text: #000000; --muted: #24292f; --link: #033d8b; } }
+    @media (prefers-contrast: more) and (prefers-color-scheme: dark) { :root { --border: #b1bac4; --text: #ffffff; --muted: #e6edf3; --link: #a5d6ff; } }
     @media (prefers-contrast: custom) { :root { --bg: Canvas; --surface: Canvas; --text: CanvasText; --muted: CanvasText; --border: CanvasText; --link: LinkText; --accent: LinkText; --warning-bg: Canvas; --warning-text: CanvasText; } }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
