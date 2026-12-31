@@ -1,0 +1,32 @@
+{
+  "error": "Insufficient history",
+  "message": "At least 2 scans are required for trend analysis",
+  "latestTotals": {
+    "alfa": 0,
+    "axe": 57,
+    "equalAccess": 112,
+    "qualweb": 0,
+    "accesslint": 0,
+    "combined": 169,
+    "scannedAt": "2026-12-31T15:23:35.802Z",
+    "scannedCount": 27
+  },
+  "latestSystemicPatterns": [
+    {
+      "ruleId": "axe:meta-refresh",
+      "pageCount": 26,
+      "pages": [
+        "https://paidleave.maryland.gov/",
+        "https://paidleave.maryland.gov/search/",
+        "https://paidleave.maryland.gov/employees/find-your-ein/",
+        "https://paidleave.maryland.gov/register/",
+        "https://paidleave.maryland.gov/employers/submit-quarterly-reports/",
+        "https://paidleave.maryland.gov/about-the-program/",
+        "https://paidleave.maryland.gov/awareness-toolkit/",
+        "https://paidleave.maryland.gov/connect-with-us/",
+        "https://paidleave.maryland.gov/employees/",
+        "https://paidleave.maryland.gov/employers/"
+      ]
+    }
+  ]
+}

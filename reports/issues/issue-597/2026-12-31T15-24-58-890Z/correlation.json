@@ -1,0 +1,1910 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2026-12-31T15:23:35.892Z",
+  "issueNumber": 597,
+  "scanTitle": "https://paidleave.maryland.gov/",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 169,
+    "repeatedObservations": 0,
+    "correlatedObservations": 0,
+    "singleEngineObservations": 52,
+    "insufficientEvidenceObservations": 117,
+    "notComparableObservations": 0,
+    "correlatedIssues": 0,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 0,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 52,
+    "relatedFindings": 0,
+    "targetDisagreements": 0
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 169,
+    "rawObservations": 169,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [],
+  "singles": [
+    {
+      "url": "https://paidleave.maryland.gov/about-the-program/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:772138200357992c6ce182460e7111bd63e17cc56afdc723c684a464eed214ec:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "038b603c3b2cbee2b384a8396fd2e54144e305b5bad3df2ad490c9377791d600"
+      ],
+      "observations": [
+        {
+          "observationId": "038b603c3b2cbee2b384a8396fd2e54144e305b5bad3df2ad490c9377791d600",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/manage-famli-for-clients/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:3189e1e85e0e95111d97300ac6b2df72390b2060cd300b873e9ee171f1674ed3:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "081eb6af99278811b56e4618945cb707aa3414a633d98f6748985742ebe6e802"
+      ],
+      "observations": [
+        {
+          "observationId": "081eb6af99278811b56e4618945cb707aa3414a633d98f6748985742ebe6e802",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/14/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employees/find-your-ein/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:264ab296140c1025724eee3558d00e2b2c6c336fb9f252e33bb5d7a9a81d3418:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "09f3932bb881629dff1578eff6e7fd2f479693eaf5f47b59aeea51a52f7f5e2f"
+      ],
+      "observations": [
+        {
+          "observationId": "09f3932bb881629dff1578eff6e7fd2f479693eaf5f47b59aeea51a52f7f5e2f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/understand-your-plan/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:6561f12bec4ac35bdb619fce552a2df64d0ee099d67bb52128bc2c8c0a093e3c:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0d1f60129f97ec22074dabe5cb672f5d4fef2eed5d60acde43dcbc73df0a535b"
+      ],
+      "observations": [
+        {
+          "observationId": "0d1f60129f97ec22074dabe5cb672f5d4fef2eed5d60acde43dcbc73df0a535b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/understand-employer-registration/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:803c3fb94a117663b0c699dd697ff9b58ec04b2c3d09153ec1e8b85a92287a20:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0e6c9906e7f9760f735b7a59340d498b98f657a93a70bc74ba40580dbe6af14c"
+      ],
+      "observations": [
+        {
+          "observationId": "0e6c9906e7f9760f735b7a59340d498b98f657a93a70bc74ba40580dbe6af14c",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/17/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/submit-quarterly-reports/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ff671a8e574377c1b3e1ba15baed9d94b08d730e0d2b525a7cfaeb04fc296b32:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "124aed510aa249a571abf61e2e3ce3358c1d5ba45106dfd8148b31b0a7271cc4"
+      ],
+      "observations": [
+        {
+          "observationId": "124aed510aa249a571abf61e2e3ce3358c1d5ba45106dfd8148b31b0a7271cc4",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/4/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/events/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:7abc507c14c8836fb42d743fb37768429e2757911a26ab42757f8872cca2487e:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "124eff8ad979ecd4160b5c0e822bf91613cdba8cdbaa4277a2fb1cb9be88f21f"
+      ],
+      "observations": [
+        {
+          "observationId": "124eff8ad979ecd4160b5c0e822bf91613cdba8cdbaa4277a2fb1cb9be88f21f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/10/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/awareness-toolkit/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:dcb6eeb0d590c6ce0533463ed8008d43327c6fdca83540bd955c8767656c503f:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "14abfcd2346cf52dc79d5308d63ef17b2475567ff2513cce9d53e063e50edcbc"
+      ],
+      "observations": [
+        {
+          "observationId": "14abfcd2346cf52dc79d5308d63ef17b2475567ff2513cce9d53e063e50edcbc",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/6/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/understand-your-plan/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:6561f12bec4ac35bdb619fce552a2df64d0ee099d67bb52128bc2c8c0a093e3c:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "16cc4ea5d80dcf2881d8b8ba7abb1800c1675624880414106e3ab772efd0ae61"
+      ],
+      "observations": [
+        {
+          "observationId": "16cc4ea5d80dcf2881d8b8ba7abb1800c1675624880414106e3ab772efd0ae61",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/registration-guide/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:97818d77494a83cb8faa8aaea017ad68da8757b1762ed403fa4b99c4324192e1:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1aee7ba67e5ed2069c7377b20d634f87886ec15bbc54c16f6d36ea55573d3d94"
+      ],
+      "observations": [
+        {
+          "observationId": "1aee7ba67e5ed2069c7377b20d634f87886ec15bbc54c16f6d36ea55573d3d94",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/claims/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:02663150e8da2b23964dd5cfeda7e14b0458cca856e9af85bae9e0657747c557:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1d580307ed86ec80a7b78c01c3fe61aef76bcbf75088361cc8e9933b05ff532f"
+      ],
+      "observations": [
+        {
+          "observationId": "1d580307ed86ec80a7b78c01c3fe61aef76bcbf75088361cc8e9933b05ff532f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/19/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/about-the-program/law-and-regulations/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:8107e871888e5c042128cbc043c0b4220702b16fc423e02eac0a31f44ddefe9d:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2575e4b9a5780e9c301c35c2434f3c0dca4ee94e5054c0919bd89236749b53e0"
+      ],
+      "observations": [
+        {
+          "observationId": "2575e4b9a5780e9c301c35c2434f3c0dca4ee94e5054c0919bd89236749b53e0",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/11/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/private-plans/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:7cc2f228c4c35096d96baf1bef02698a30460ac4b1be34510d67ca195b8468fd:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2f6968ff83e39e83babd018d4a5e2567c769bc389393ece939b9639259ac9163"
+      ],
+      "observations": [
+        {
+          "observationId": "2f6968ff83e39e83babd018d4a5e2567c769bc389393ece939b9639259ac9163",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/23/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/connect-with-us/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:a8273bbc22bcb8fa5e9d8458aeb882b4e665e32774ba8a9e3eb395205602eb0d:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3a50438d7359fa47a37de54294b16dcfd2390fb961398ea7407be5507b222ab3"
+      ],
+      "observations": [
+        {
+          "observationId": "3a50438d7359fa47a37de54294b16dcfd2390fb961398ea7407be5507b222ab3",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/register/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:2818e6585a9af88722dd189eae7a68d991c44a5ec149895083ceaf6fff43dd28:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3b38e9eb3751b63a43482dbaa855252e59d8e0a5fb9cfce8ce55f1d6690d4eb5"
+      ],
+      "observations": [
+        {
+          "observationId": "3b38e9eb3751b63a43482dbaa855252e59d8e0a5fb9cfce8ce55f1d6690d4eb5",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:2e10cc96344b5492a7d69ab60bc41168e7a545e042b115ee28e7a441fa6569e3:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3d94b554c91aa97c66ce9a08af32e27d360cdf3466e047ce597f97be1180acfa"
+      ],
+      "observations": [
+        {
+          "observationId": "3d94b554c91aa97c66ce9a08af32e27d360cdf3466e047ce597f97be1180acfa",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:cef3e2e64f335fa8508730775e32f3e1fdb3f3aa43f7c08e8dcf46ea40aa6d75:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "407bc2ad61a20f0e4c804d73d72ef77ebd32ac92bfba28955f35cfc190ff92af"
+      ],
+      "observations": [
+        {
+          "observationId": "407bc2ad61a20f0e4c804d73d72ef77ebd32ac92bfba28955f35cfc190ff92af",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/24/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:2e10cc96344b5492a7d69ab60bc41168e7a545e042b115ee28e7a441fa6569e3:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "41135cf2e59abbe91ab1d4c1644da7471672438bfa735395dc30251a7704c7bf"
+      ],
+      "observations": [
+        {
+          "observationId": "41135cf2e59abbe91ab1d4c1644da7471672438bfa735395dc30251a7704c7bf",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/awareness-toolkit/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:dcb6eeb0d590c6ce0533463ed8008d43327c6fdca83540bd955c8767656c503f:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "49c2f2aabc77b951e3b568f6490d1edfce8a9ca8e4148ca31929b42c56c56172"
+      ],
+      "observations": [
+        {
+          "observationId": "49c2f2aabc77b951e3b568f6490d1edfce8a9ca8e4148ca31929b42c56c56172",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/6/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/make-contributions/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:e04a25042ef79f87b53f1222b95e97e3f77d3ff0a7107de26c069b5eab6c658b:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "49e012aed403f581ad1fdc5c028f7e096e365387d1d7da4367b255cd2b77a51a"
+      ],
+      "observations": [
+        {
+          "observationId": "49e012aed403f581ad1fdc5c028f7e096e365387d1d7da4367b255cd2b77a51a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/13/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/tpa-registration-guide/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:e6169340e02c9f0b3f994522d842907bcfc3df8e405f3194e1c257c7898676e9:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4cb12a279e9c9e02662ced624b185a4b63dede6b36218be0f6ae6ffe849ea01b"
+      ],
+      "observations": [
+        {
+          "observationId": "4cb12a279e9c9e02662ced624b185a4b63dede6b36218be0f6ae6ffe849ea01b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/16/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/employer-registration/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:5ad971b1bca2da75a5a27e60ec367d1269649319a9a6fd0755e834c20151c589:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4cbdb93d40d47db82cb4bd6433899bc571fa88df6bf1b17c381c502d666a070a"
+      ],
+      "observations": [
+        {
+          "observationId": "4cbdb93d40d47db82cb4bd6433899bc571fa88df6bf1b17c381c502d666a070a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/21/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/search/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ac4c849c566ce9cb9d7e56077194fc3150e3e6823559c1faa1cf42d119dcb2e0:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4e6b2a4aaa671337fd8fad97326f50166b2d205b54b69380a11fad9c7f2c2898"
+      ],
+      "observations": [
+        {
+          "observationId": "4e6b2a4aaa671337fd8fad97326f50166b2d205b54b69380a11fad9c7f2c2898",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/make-contributions/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:e04a25042ef79f87b53f1222b95e97e3f77d3ff0a7107de26c069b5eab6c658b:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "514f36838e7b0a9e45d91c44c1a69cc09242f4509b0cab3ee8a42ebfb1853844"
+      ],
+      "observations": [
+        {
+          "observationId": "514f36838e7b0a9e45d91c44c1a69cc09242f4509b0cab3ee8a42ebfb1853844",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/13/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/submit-quarterly-reports/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ff671a8e574377c1b3e1ba15baed9d94b08d730e0d2b525a7cfaeb04fc296b32:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "5467afd8e98006f753694f49b236c962485e92edc3d56e021c030b6188cf0faf"
+      ],
+      "observations": [
+        {
+          "observationId": "5467afd8e98006f753694f49b236c962485e92edc3d56e021c030b6188cf0faf",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/4/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/private-plans/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:7cc2f228c4c35096d96baf1bef02698a30460ac4b1be34510d67ca195b8468fd:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "5485811a9e88eef46af7a1bed409cb1ab8469632037e70d6c972b6463d62814f"
+      ],
+      "observations": [
+        {
+          "observationId": "5485811a9e88eef46af7a1bed409cb1ab8469632037e70d6c972b6463d62814f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/23/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/understand-employer-registration/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:803c3fb94a117663b0c699dd697ff9b58ec04b2c3d09153ec1e8b85a92287a20:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "566d6134e1a3d0969139cbd1df7d88e5fa4c5f31901d8219a6da254d19737f29"
+      ],
+      "observations": [
+        {
+          "observationId": "566d6134e1a3d0969139cbd1df7d88e5fa4c5f31901d8219a6da254d19737f29",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/17/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/contributions/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:b9ccf73017b1e8531644408a668d4b87064c453420ed973b0f9fbcb537478eb3:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "576e0ff6dc07a831435d5caf1acf3a4297dcf135a53e49555471c57ca9675e2e"
+      ],
+      "observations": [
+        {
+          "observationId": "576e0ff6dc07a831435d5caf1acf3a4297dcf135a53e49555471c57ca9675e2e",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/20/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/employer-registration/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:5ad971b1bca2da75a5a27e60ec367d1269649319a9a6fd0755e834c20151c589:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "59a8e64153d57b7022c2bfebfb74d18cb0aa82ef2101d15127bc8189beb6a15c"
+      ],
+      "observations": [
+        {
+          "observationId": "59a8e64153d57b7022c2bfebfb74d18cb0aa82ef2101d15127bc8189beb6a15c",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/21/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employees/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:8a75dea74057ea40bb489cc257abfb9c4a49d5e5db0b8c1be031060c9971eb11:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "61cec5198a35eec93e0013e74ea4c8f0760be73b532a1be80a3be9f20c2b4d7d"
+      ],
+      "observations": [
+        {
+          "observationId": "61cec5198a35eec93e0013e74ea4c8f0760be73b532a1be80a3be9f20c2b4d7d",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/leave-management/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:5cbe2fb11aa9b944b40a0c8869640cfb4738c12cfb6bdc9383afa7b4176ff9d6:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "667cb7aca21256048ed0d2e38ccbb5b99b67a2b85ba4a82b614a1fd69bf2458b"
+      ],
+      "observations": [
+        {
+          "observationId": "667cb7aca21256048ed0d2e38ccbb5b99b67a2b85ba4a82b614a1fd69bf2458b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/12/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/register/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:2818e6585a9af88722dd189eae7a68d991c44a5ec149895083ceaf6fff43dd28:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "705a3e8a23cdcce12eb26ef203fcb14f2a15602107a3694c7a804c9db9b464f5"
+      ],
+      "observations": [
+        {
+          "observationId": "705a3e8a23cdcce12eb26ef203fcb14f2a15602107a3694c7a804c9db9b464f5",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/claims/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:02663150e8da2b23964dd5cfeda7e14b0458cca856e9af85bae9e0657747c557:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "74e8aa77f50e3dd84962f637cb1408297554df7c30e783ca22dd055513311dd3"
+      ],
+      "observations": [
+        {
+          "observationId": "74e8aa77f50e3dd84962f637cb1408297554df7c30e783ca22dd055513311dd3",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/19/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/leave-management/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:5cbe2fb11aa9b944b40a0c8869640cfb4738c12cfb6bdc9383afa7b4176ff9d6:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "940cbaabf9534d9c9b1cec361f31745d64c936d8b8f6000dcdf40c7091e189a6"
+      ],
+      "observations": [
+        {
+          "observationId": "940cbaabf9534d9c9b1cec361f31745d64c936d8b8f6000dcdf40c7091e189a6",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/12/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/registration-guide/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:97818d77494a83cb8faa8aaea017ad68da8757b1762ed403fa4b99c4324192e1:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "94dbd1233a75f2130024a0fe8ecbd352f92efc2cdc4259e62d1ed1b4552c79de"
+      ],
+      "observations": [
+        {
+          "observationId": "94dbd1233a75f2130024a0fe8ecbd352f92efc2cdc4259e62d1ed1b4552c79de",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/connect-with-us/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:a8273bbc22bcb8fa5e9d8458aeb882b4e665e32774ba8a9e3eb395205602eb0d:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "9f7f2998222716abea9c6146862d5bb7363bb2c98110cf27933eb2773d68144c"
+      ],
+      "observations": [
+        {
+          "observationId": "9f7f2998222716abea9c6146862d5bb7363bb2c98110cf27933eb2773d68144c",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/general-information/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:413cccf024912931729b02d73c8d8d3c8ba85d273e4923551ec3aca963a99d0e:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a083d14e23e37420b413b0dee0c4d878ed306cebab1693e4ab2db9528ae32bed"
+      ],
+      "observations": [
+        {
+          "observationId": "a083d14e23e37420b413b0dee0c4d878ed306cebab1693e4ab2db9528ae32bed",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/22/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/contributions/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:d7ac05e6ff6d3e90b03d4e40d8a2fb907f863def63db210be6998f8450f59644:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a2cecc13b6ca7cd390775647263544be1b69e41e962e433a125015628481dc07"
+      ],
+      "observations": [
+        {
+          "observationId": "a2cecc13b6ca7cd390775647263544be1b69e41e962e433a125015628481dc07",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/25/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/tpa-registration-guide/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:e6169340e02c9f0b3f994522d842907bcfc3df8e405f3194e1c257c7898676e9:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "aba8724c0638e81cf360aa8aa3a7e20725b0ba6d44086e4f61f7c27633411c4a"
+      ],
+      "observations": [
+        {
+          "observationId": "aba8724c0638e81cf360aa8aa3a7e20725b0ba6d44086e4f61f7c27633411c4a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/16/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/about-the-program/law-and-regulations/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:8107e871888e5c042128cbc043c0b4220702b16fc423e02eac0a31f44ddefe9d:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ba22aa388d45023c57797ed8c52e02dc807811c516967c89bd1a98b06b64e154"
+      ],
+      "observations": [
+        {
+          "observationId": "ba22aa388d45023c57797ed8c52e02dc807811c516967c89bd1a98b06b64e154",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/11/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/contributions/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:b9ccf73017b1e8531644408a668d4b87064c453420ed973b0f9fbcb537478eb3:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "bbc8db13aaa19ab93f0373858d068f5290923d3e23f583a55e6f2cdfad615ec6"
+      ],
+      "observations": [
+        {
+          "observationId": "bbc8db13aaa19ab93f0373858d068f5290923d3e23f583a55e6f2cdfad615ec6",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/20/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:cef3e2e64f335fa8508730775e32f3e1fdb3f3aa43f7c08e8dcf46ea40aa6d75:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c018533f6696dee2afdd874f8521e2471768e47802ba5ef52f64d54bbe6ad3b4"
+      ],
+      "observations": [
+        {
+          "observationId": "c018533f6696dee2afdd874f8521e2471768e47802ba5ef52f64d54bbe6ad3b4",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/24/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:685fbe985ca41d88c8ee8394efc92f4728b46299ab96b4e06b5183b77a43ffee:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "cf7a186fb1a8f79bf681419af70a894c16f5cbb27f7963b3c58418a3245a867b"
+      ],
+      "observations": [
+        {
+          "observationId": "cf7a186fb1a8f79bf681419af70a894c16f5cbb27f7963b3c58418a3245a867b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/contributions/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:d7ac05e6ff6d3e90b03d4e40d8a2fb907f863def63db210be6998f8450f59644:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d501ba626373d3fc7ea497a2d507e50473e726963455ecc9883875ca744f7bb4"
+      ],
+      "observations": [
+        {
+          "observationId": "d501ba626373d3fc7ea497a2d507e50473e726963455ecc9883875ca744f7bb4",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/25/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employees/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:8a75dea74057ea40bb489cc257abfb9c4a49d5e5db0b8c1be031060c9971eb11:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d5a056e67eade35b695907fc79b7e53e42b10ed1855f27eb9dd06a882a57d25f"
+      ],
+      "observations": [
+        {
+          "observationId": "d5a056e67eade35b695907fc79b7e53e42b10ed1855f27eb9dd06a882a57d25f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/search/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ac4c849c566ce9cb9d7e56077194fc3150e3e6823559c1faa1cf42d119dcb2e0:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "dcb1be4fee083bd7994bea7cf9e6b05802fe2ff35da6b88240a1815251d69cb8"
+      ],
+      "observations": [
+        {
+          "observationId": "dcb1be4fee083bd7994bea7cf9e6b05802fe2ff35da6b88240a1815251d69cb8",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:685fbe985ca41d88c8ee8394efc92f4728b46299ab96b4e06b5183b77a43ffee:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "e13bb288517db97b42042acc17dc2b11fc7bcf2bc180d6620c80b21e83d3b3ef"
+      ],
+      "observations": [
+        {
+          "observationId": "e13bb288517db97b42042acc17dc2b11fc7bcf2bc180d6620c80b21e83d3b3ef",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employers/manage-famli-for-clients/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:3189e1e85e0e95111d97300ac6b2df72390b2060cd300b873e9ee171f1674ed3:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "f4c94bf6040a3571fbc3b1dce71ad346bd128a2020b62e367cbefd061e706898"
+      ],
+      "observations": [
+        {
+          "observationId": "f4c94bf6040a3571fbc3b1dce71ad346bd128a2020b62e367cbefd061e706898",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/14/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/events/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:7abc507c14c8836fb42d743fb37768429e2757911a26ab42757f8872cca2487e:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "f55470c0133cfa78b293a41061baabe3c0094be438d17ae63ca87ff7f1e500f5"
+      ],
+      "observations": [
+        {
+          "observationId": "f55470c0133cfa78b293a41061baabe3c0094be438d17ae63ca87ff7f1e500f5",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/10/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/general-information/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:413cccf024912931729b02d73c8d8d3c8ba85d273e4923551ec3aca963a99d0e:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "f6d47cc04d0ae4cea240656bd57a29b47acbbcf3450b535a91dfad1bfbbe2c3b"
+      ],
+      "observations": [
+        {
+          "observationId": "f6d47cc04d0ae4cea240656bd57a29b47acbbcf3450b535a91dfad1bfbbe2c3b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/22/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/employees/find-your-ein/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:264ab296140c1025724eee3558d00e2b2c6c336fb9f252e33bb5d7a9a81d3418:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "f70055bbba98e85ec5a899292f37e1cb4144ea1b26707d05a36734b90171efca"
+      ],
+      "observations": [
+        {
+          "observationId": "f70055bbba98e85ec5a899292f37e1cb4144ea1b26707d05a36734b90171efca",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://paidleave.maryland.gov/about-the-program/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:772138200357992c6ce182460e7111bd63e17cc56afdc723c684a464eed214ec:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "f9ff9a2a09f77bd003a157d1bfe603e53386c4a512511f13b06caf8e09798b8c"
+      ],
+      "observations": [
+        {
+          "observationId": "f9ff9a2a09f77bd003a157d1bfe603e53386c4a512511f13b06caf8e09798b8c",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    }
+  ],
+  "related": [],
+  "disagreements": [],
+  "notComparable": []
+}

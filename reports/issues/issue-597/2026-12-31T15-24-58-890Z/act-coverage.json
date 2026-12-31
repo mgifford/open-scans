@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "act-coverage/1",
+  "generatedAt": "2026-12-31T15:23:35.894Z",
+  "issueNumber": 597,
+  "scanTitle": "https://paidleave.maryland.gov/",
+  "engineExecution": {
+    "axe": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 27,
+      "failedRuns": 0
+    },
+    "equalAccess": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 27,
+      "failedRuns": 0
+    }
+  },
+  "summary": {
+    "actRulesObserved": 2,
+    "multipleEngines": 0,
+    "multipleEnginesWithSilence": 0,
+    "singleEngine": 2,
+    "reviewSuggested": 2
+  },
+  "rules": [
+    {
+      "actRuleId": "bc659a",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/bc659a/",
+      "title": null,
+      "ruleType": null,
+      "ruleStatus": null,
+      "wcag": [],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "meta-refresh",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r9",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "meta_refresh_delay",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "enough-time/meta-refresh",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "META_REFRESH",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint",
+        "sa11y"
+      ],
+      "enginesReporting": [
+        "axe"
+      ],
+      "enginesSilentButExecuted": [
+        "equalAccess"
+      ],
+      "observations": {
+        "axe": 52
+      },
+      "findings": 52,
+      "distinctTargets": 26,
+      "coverage": "single-engine",
+      "reviewSuggested": true
+    },
+    {
+      "actRuleId": "bisz58",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/bisz58/",
+      "title": null,
+      "ruleType": null,
+      "ruleStatus": null,
+      "wcag": [],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "meta-refresh",
+          "status": "verified"
+        },
+        {
+          "engine": "axe",
+          "ruleId": "meta-refresh-no-exceptions",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r96",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "enough-time/meta-refresh-no-exception",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "META_REFRESH",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "accesslint",
+        "sa11y"
+      ],
+      "enginesReporting": [
+        "axe"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "axe": 52
+      },
+      "findings": 52,
+      "distinctTargets": 26,
+      "coverage": "single-engine",
+      "reviewSuggested": true
+    }
+  ]
+}
