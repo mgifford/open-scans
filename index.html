@@ -35,21 +35,22 @@
     :root {
       color-scheme: light dark;
       --color-text: #24292f;
-      --color-text-muted: #57606a;
+      --color-text-muted: #424a53;
       --color-bg-outer: #f6f8fa;
       --color-bg-container: #ffffff;
       --color-border: #d0d7de;
-      --color-primary: #0969da;
-      --color-success: #1a7f37;
+      --color-primary: #0349b4;
+      --color-on-primary: #ffffff;
+      --color-success: #044f1e;
       --color-success-bg: #dafbe1;
       --color-success-border: #4ac26b;
-      --color-danger: #cf222e;
+      --color-danger: #8e0f1c;
       --color-danger-bg: #ffebe9;
       --color-danger-border: #ff8182;
       --color-focus-ring: rgba(9, 105, 218, 0.3);
       --color-spinner-track: rgba(0, 0, 0, 0.1);
-      --color-btn-primary-bg: #1f883d;
-      --color-btn-primary-hover-bg: #1a7f37;
+      --color-btn-primary-bg: #116329;
+      --color-btn-primary-hover-bg: #044f1e;
       --color-btn-primary-disabled-bg: #94d3a2;
       --color-surface: #f6f8fa;
     }
@@ -58,21 +59,22 @@
     @media (prefers-color-scheme: dark) {
       :root {
         --color-text: #e6edf3;
-        --color-text-muted: #8b949e;
+        --color-text-muted: #b1bac4;
         --color-bg-outer: #010409;
         --color-bg-container: #0d1117;
         --color-border: #30363d;
-        --color-primary: #58a6ff;
-        --color-success: #3fb950;
+        --color-primary: #79c0ff;
+      --color-on-primary: #0d1117;
+        --color-success: #7ee787;
         --color-success-bg: rgba(63, 185, 80, 0.12);
         --color-success-border: #238636;
-        --color-danger: #ff7b72;
+        --color-danger: #ffb3ac;
         --color-danger-bg: rgba(255, 123, 114, 0.12);
         --color-danger-border: #da3633;
         --color-focus-ring: rgba(88, 166, 255, 0.3);
         --color-spinner-track: rgba(255, 255, 255, 0.1);
-        --color-btn-primary-bg: #238636;
-        --color-btn-primary-hover-bg: #2ea043;
+        --color-btn-primary-bg: #116329;
+        --color-btn-primary-hover-bg: #0f5323;
         --color-btn-primary-disabled-bg: rgba(46, 160, 67, 0.5);
         --color-surface: #161b22;
       }
@@ -81,42 +83,44 @@
     /* Explicit user overrides (stored in localStorage) */
     [data-theme="light"] {
       --color-text: #24292f;
-      --color-text-muted: #57606a;
+      --color-text-muted: #424a53;
       --color-bg-outer: #f6f8fa;
       --color-bg-container: #ffffff;
       --color-border: #d0d7de;
-      --color-primary: #0969da;
-      --color-success: #1a7f37;
+      --color-primary: #0349b4;
+      --color-on-primary: #ffffff;
+      --color-success: #044f1e;
       --color-success-bg: #dafbe1;
       --color-success-border: #4ac26b;
-      --color-danger: #cf222e;
+      --color-danger: #8e0f1c;
       --color-danger-bg: #ffebe9;
       --color-danger-border: #ff8182;
       --color-focus-ring: rgba(9, 105, 218, 0.3);
       --color-spinner-track: rgba(0, 0, 0, 0.1);
-      --color-btn-primary-bg: #1f883d;
-      --color-btn-primary-hover-bg: #1a7f37;
+      --color-btn-primary-bg: #116329;
+      --color-btn-primary-hover-bg: #044f1e;
       --color-btn-primary-disabled-bg: #94d3a2;
       --color-surface: #f6f8fa;
     }
 
     [data-theme="dark"] {
       --color-text: #e6edf3;
-      --color-text-muted: #8b949e;
+      --color-text-muted: #b1bac4;
       --color-bg-outer: #010409;
       --color-bg-container: #0d1117;
       --color-border: #30363d;
-      --color-primary: #58a6ff;
-      --color-success: #3fb950;
+      --color-primary: #79c0ff;
+      --color-on-primary: #0d1117;
+      --color-success: #7ee787;
       --color-success-bg: rgba(63, 185, 80, 0.12);
       --color-success-border: #238636;
-      --color-danger: #ff7b72;
+      --color-danger: #ffb3ac;
       --color-danger-bg: rgba(255, 123, 114, 0.12);
       --color-danger-border: #da3633;
       --color-focus-ring: rgba(88, 166, 255, 0.3);
       --color-spinner-track: rgba(255, 255, 255, 0.1);
-      --color-btn-primary-bg: #238636;
-      --color-btn-primary-hover-bg: #2ea043;
+      --color-btn-primary-bg: #116329;
+      --color-btn-primary-hover-bg: #0f5323;
       --color-btn-primary-disabled-bg: rgba(46, 160, 67, 0.5);
       --color-surface: #161b22;
     }
@@ -126,14 +130,32 @@
 
     /* ── Contrast preferences ─────────────────────────────────────────── */
     @media (prefers-contrast: more) {
-      :root { --color-border: #57606a; --color-text-muted: #24292f; }
+      :root,
+      [data-theme="light"] {
+        --color-text: #000000;
+        --color-text-muted: #24292f;
+        --color-primary: #033d8b;
+        --color-border: #57606a;
+        --color-focus-ring: #033d8b;
+      }
     }
     @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
-      :root:not([data-theme]) { --color-border: #8b949e; --color-text-muted: #e6edf3; }
+      :root:not([data-theme]) {
+        --color-text: #ffffff;
+        --color-text-muted: #e6edf3;
+        --color-primary: #a5d6ff;
+        --color-border: #b1bac4;
+        --color-focus-ring: #a5d6ff;
+      }
     }
     @media (prefers-contrast: more) {
-      [data-theme="light"] { --color-border: #57606a; --color-text-muted: #24292f; }
-      [data-theme="dark"] { --color-border: #8b949e; --color-text-muted: #e6edf3; }
+      [data-theme="dark"] {
+        --color-text: #ffffff;
+        --color-text-muted: #e6edf3;
+        --color-primary: #a5d6ff;
+        --color-border: #b1bac4;
+        --color-focus-ring: #a5d6ff;
+      }
     }
     @media (prefers-contrast: less) {
       .container { box-shadow: none; }
@@ -149,6 +171,7 @@
         --color-bg-container: Canvas;
         --color-border: CanvasText;
         --color-primary: LinkText;
+        --color-on-primary: Canvas;
         --color-surface: Canvas;
         --color-success: CanvasText;
         --color-success-bg: Canvas;
@@ -295,7 +318,7 @@
       width: 1.5rem;
       height: 1.5rem;
       background: var(--color-primary);
-      color: #fff;
+      color: var(--color-on-primary);
       border-radius: 50%;
       text-align: center;
       line-height: 1.5rem;
@@ -418,6 +441,11 @@
       color: var(--color-text);
     }
 
+    ::placeholder {
+      color: var(--color-text-muted);
+      opacity: 1;
+    }
+
     textarea {
       min-height: 200px;
       resize: vertical;
@@ -500,7 +528,6 @@
     .url-item .reason {
       font-size: 0.75rem;
       margin-top: 0.25rem;
-      opacity: 0.8;
     }
 
     button {
@@ -614,7 +641,7 @@
       top: -3rem;
       left: 0;
       background: var(--color-primary);
-      color: white;
+      color: var(--color-on-primary);
       padding: 0.5rem 1rem;
       text-decoration: none;
       font-weight: 600;
@@ -662,6 +689,10 @@
       outline-offset: 2px;
     }
 
+    .intro-note a {
+      color: var(--color-primary);
+    }
+
     .intro-note {
       border-left: 4px solid var(--color-primary);
       background: var(--color-surface);
@@ -676,7 +707,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background-color: #0a66c2;
+      background-color: #004182;
       color: white;
       padding: 0.5rem 1rem;
       border-radius: 4px;
@@ -687,9 +718,22 @@
     }
 
     .linkedin-share:hover {
-      background-color: #004182;
+      background-color: #00305f;
       text-decoration: none;
       color: white;
+    }
+
+    /* More contrast: overrides that must follow the component rules above. */
+    @media (prefers-contrast: more) {
+      a:not(.btn-link):not(.linkedin-share):not(.skip-link) { text-decoration: underline; }
+      button { border: 2px solid currentColor; }
+      button:disabled { background: transparent; color: var(--color-text); border-style: dashed; }
+      .suite-nav a[aria-current="page"],
+      .btn-link:hover {
+        background: var(--color-text);
+        color: var(--color-bg-container);
+      }
+      .chart-bar { opacity: 1; }
     }
   </style>
 </head>

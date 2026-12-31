@@ -4,7 +4,8 @@ name: Site check
 # mgifford/tune-my-repos. scan-github-pages.yml scans the site only after it is
 # deployed.
 #
-# Blocks on new axe failures for WCAG 2.2 A and AA rules (light and dark mode),
+# Blocks on new axe failures for WCAG 2.2 A and AA rules and axe best practices
+# (light and dark mode),
 # JavaScript errors, missing files and broken internal links. Problems already
 # on the live site do not block. Incomplete axe results and sideways scrolling at
 # 320 CSS pixels are listed in the job summary for a person to review.
@@ -46,3 +47,4 @@ jobs:
         with:
           pages: /  /reports.html  /trends.html  /methodology.html  /act-lab/
           ignore-paths: /reports/
+          axe-tags: wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa,best-practice

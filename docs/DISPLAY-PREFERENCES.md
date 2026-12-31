@@ -80,7 +80,7 @@ the theme.
 | Preference | Response |
 | --- | --- |
 | `prefers-color-scheme` | Every token set has a dark block; with no `data-theme`, OS changes apply live |
-| `prefers-contrast: more` | Stronger borders and muted text in both themes |
+| `prefers-contrast: more` | Stronger borders, text and links in both themes, underlined links, and a dashed border for disabled buttons |
 | `prefers-contrast: less` | Removes the container shadow, keeps AA text |
 | `prefers-contrast: custom` | Falls back to `Canvas`, `CanvasText` and `LinkText` system colours |
 | `forced-colors` | No `forced-color-adjust: none`; chart bars/labels/lines and the select use system colours |
@@ -90,9 +90,15 @@ the theme.
 
 Dark tokens are chosen for contrast, not just inversion. The trends sparkline
 "No data" text and the weekly chart labels used a hard-coded `#57606a`; they now
-use the themed muted token (`#8b949e` in dark, 5.62:1 on `#161b22`). The weekly
+use the themed muted token (`#b1bac4` in dark, 8.81:1 on `#161b22`). The weekly
 charts are drawn with theme classes rather than fixed fills, so they also adapt
 inside forced-colours mode.
+
+Text on the site's own pages aims for WCAG AAA contrast (7:1, or 4.5:1 for large
+text), with AA as the minimum. `tests/unit/contrast-preferences.test.mjs` checks
+light and dark, with and without `prefers-contrast: more`. It fails below AA and
+reports anything below AAA. Generated scan reports still use the earlier palette
+and are not covered.
 
 ## Verification
 

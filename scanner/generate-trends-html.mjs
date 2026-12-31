@@ -214,46 +214,46 @@ export function generateTrendsHtml(trendItems) {
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       color-scheme: light dark;
-      --primary: #0969da;
+      --primary: #0349b4; --on-primary: #ffffff;
       --bg: #f6f8fa;
       --container-bg: #fff;
       --text: #24292f;
-      --muted: #57606a;
+      --muted: #424a53;
       --border: #d0d7de;
-      --success: #1a7f37;
-      --danger: #cf222e;
-      --warning: #9a6700;
+      --success: #044f1e;
+      --danger: #8e0f1c;
+      --warning: #633c01;
       --surface: #f6f8fa;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --primary: #58a6ff;
+        --primary: #79c0ff; --on-primary: #0d1117;
         --bg: #0d1117;
         --container-bg: #161b22;
         --text: #e6edf3;
-        --muted: #8b949e;
+        --muted: #b1bac4;
         --border: #30363d;
-        --success: #3fb950;
-        --danger: #ff7b72;
-        --warning: #e3b341;
+        --success: #7ee787;
+        --danger: #ffb3ac;
+        --warning: #eac54f;
         --surface: #21262d;
       }
     }
     [data-theme="dark"] {
       color-scheme: dark;
-      --primary: #58a6ff; --bg: #0d1117; --container-bg: #161b22; --text: #e6edf3;
-      --muted: #8b949e; --border: #30363d; --success: #3fb950; --danger: #ff7b72;
-      --warning: #e3b341; --surface: #21262d;
+      --primary: #79c0ff; --on-primary: #0d1117; --bg: #0d1117; --container-bg: #161b22; --text: #e6edf3;
+      --muted: #b1bac4; --border: #30363d; --success: #7ee787; --danger: #ffb3ac;
+      --warning: #eac54f; --surface: #21262d;
     }
     [data-theme="light"] {
       color-scheme: light;
-      --primary: #0969da; --bg: #f6f8fa; --container-bg: #fff; --text: #24292f;
-      --muted: #57606a; --border: #d0d7de; --success: #1a7f37; --danger: #cf222e;
-      --warning: #9a6700; --surface: #f6f8fa;
+      --primary: #0349b4; --on-primary: #ffffff; --bg: #f6f8fa; --container-bg: #fff; --text: #24292f;
+      --muted: #424a53; --border: #d0d7de; --success: #044f1e; --danger: #8e0f1c;
+      --warning: #633c01; --surface: #f6f8fa;
     }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); padding: 2rem; }
     .container { max-width: 1200px; margin: 0 auto; background: var(--container-bg); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); padding: 2rem; }
-    .skip-link { position: absolute; top: -3rem; left: 0; background: var(--primary); color: #fff; padding: 0.5rem 1rem; text-decoration: none; font-weight: 600; z-index: 100; border-radius: 0 0 4px 4px; }
+    .skip-link { position: absolute; top: -3rem; left: 0; background: var(--primary); color: var(--on-primary); padding: 0.5rem 1rem; text-decoration: none; font-weight: 600; z-index: 100; border-radius: 0 0 4px 4px; }
     .skip-link:focus { top: 0; }
     .site-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
     nav.site-nav { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; font-size: 0.9rem; }
@@ -269,11 +269,15 @@ export function generateTrendsHtml(trendItems) {
     .theme-status:empty { display: none; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     @media (prefers-contrast: more) {
-      :root { --border: #57606a; --muted: #24292f; }
-      [data-theme="dark"] { --border: #8b949e; --muted: #e6edf3; }
+      :root,
+      [data-theme="light"] { --text: #000000; --muted: #24292f; --primary: #033d8b; --border: #57606a; }
+      a { text-decoration: underline; }
     }
     @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
-      :root:not([data-theme]) { --border: #8b949e; --muted: #e6edf3; }
+      :root:not([data-theme]) { --text: #ffffff; --muted: #e6edf3; --primary: #a5d6ff; --border: #b1bac4; }
+    }
+    @media (prefers-contrast: more) {
+      [data-theme="dark"] { --text: #ffffff; --muted: #e6edf3; --primary: #a5d6ff; --border: #b1bac4; }
     }
     @media (prefers-contrast: less) {
       .container { box-shadow: none; }
@@ -281,7 +285,7 @@ export function generateTrendsHtml(trendItems) {
     @media (prefers-contrast: custom) {
       :root, [data-theme="light"], [data-theme="dark"] {
         --bg: Canvas; --container-bg: Canvas; --text: CanvasText; --muted: CanvasText;
-        --primary: LinkText; --border: CanvasText; --surface: Canvas;
+        --primary: LinkText; --on-primary: Canvas; --border: CanvasText; --surface: Canvas;
       }
     }
     @media print { .theme-preference, .skip-link { display: none; } }
