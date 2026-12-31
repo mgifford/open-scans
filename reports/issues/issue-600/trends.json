@@ -1,0 +1,125 @@
+{
+  "error": "Insufficient history",
+  "message": "At least 2 scans are required for trend analysis",
+  "latestTotals": {
+    "alfa": 0,
+    "axe": 621,
+    "equalAccess": 0,
+    "qualweb": 0,
+    "accesslint": 456,
+    "combined": 1077,
+    "scannedAt": "2026-12-31T15:39:59.199Z",
+    "scannedCount": 27
+  },
+  "latestSystemicPatterns": [
+    {
+      "ruleId": "axe:landmark-one-main",
+      "pageCount": 23,
+      "pages": [
+        "https://mce.md.gov/",
+        "https://mce.md.gov/About-MCE/Accessibility-Request",
+        "https://store.mce.md.gov/signin.aspx?returnUrl=https%3a%2f%2fmce.md.gov%2fhttps%3a%2f%2fmce.md.gov%2f",
+        "https://mce.md.gov/Services",
+        "https://mce.md.gov/About-MCE/Company-Reports",
+        "https://mce.md.gov/Clearance",
+        "https://mce.md.gov/Environment",
+        "https://mce.md.gov/FAQs",
+        "https://mce.md.gov/About-MCE",
+        "https://mce.md.gov/Products/-Fabrics-Finishes"
+      ]
+    },
+    {
+      "ruleId": "axe:region",
+      "pageCount": 23,
+      "pages": [
+        "https://mce.md.gov/",
+        "https://mce.md.gov/About-MCE/Accessibility-Request",
+        "https://store.mce.md.gov/signin.aspx?returnUrl=https%3a%2f%2fmce.md.gov%2fhttps%3a%2f%2fmce.md.gov%2f",
+        "https://mce.md.gov/Services",
+        "https://mce.md.gov/About-MCE/Company-Reports",
+        "https://mce.md.gov/Clearance",
+        "https://mce.md.gov/Environment",
+        "https://mce.md.gov/FAQs",
+        "https://mce.md.gov/About-MCE",
+        "https://mce.md.gov/Products/-Fabrics-Finishes"
+      ]
+    },
+    {
+      "ruleId": "axe:color-contrast",
+      "pageCount": 22,
+      "pages": [
+        "https://mce.md.gov/",
+        "https://mce.md.gov/About-MCE/Accessibility-Request",
+        "https://store.mce.md.gov/signin.aspx?returnUrl=https%3a%2f%2fmce.md.gov%2fhttps%3a%2f%2fmce.md.gov%2f",
+        "https://mce.md.gov/Services",
+        "https://mce.md.gov/About-MCE/Company-Reports",
+        "https://mce.md.gov/Clearance",
+        "https://mce.md.gov/Environment",
+        "https://mce.md.gov/FAQs",
+        "https://mce.md.gov/About-MCE",
+        "https://mce.md.gov/Products/-Fabrics-Finishes"
+      ]
+    },
+    {
+      "ruleId": "axe:link-name",
+      "pageCount": 21,
+      "pages": [
+        "https://mce.md.gov/",
+        "https://mce.md.gov/About-MCE/Accessibility-Request",
+        "https://mce.md.gov/Services",
+        "https://mce.md.gov/About-MCE/Company-Reports",
+        "https://mce.md.gov/Clearance",
+        "https://mce.md.gov/Environment",
+        "https://mce.md.gov/FAQs",
+        "https://mce.md.gov/About-MCE",
+        "https://mce.md.gov/Products/-Fabrics-Finishes",
+        "https://mce.md.gov/MCE-Blog"
+      ]
+    },
+    {
+      "ruleId": "axe:page-has-heading-one",
+      "pageCount": 13,
+      "pages": [
+        "https://mce.md.gov/About-MCE/Company-Reports",
+        "https://mce.md.gov/Clearance",
+        "https://mce.md.gov/Environment",
+        "https://mce.md.gov/FAQs",
+        "https://mce.md.gov/About-MCE",
+        "https://mce.md.gov/Products/-Fabrics-Finishes",
+        "https://mce.md.gov/MCE-Blog",
+        "https://mce.md.gov/Privacy",
+        "https://mce.md.gov/Terms",
+        "https://mce.md.gov/About-MCE/Employment"
+      ]
+    },
+    {
+      "ruleId": "axe:heading-order",
+      "pageCount": 4,
+      "pages": [
+        "https://mce.md.gov/",
+        "https://mce.md.gov/About-MCE/Accessibility-Request",
+        "https://mce.md.gov/Quick-Ship",
+        "https://mce.md.gov/About-MCE/Prison-Industry-Enhancement-Program-PIECP"
+      ]
+    },
+    {
+      "ruleId": "axe:empty-heading",
+      "pageCount": 4,
+      "pages": [
+        "https://mce.md.gov/Services",
+        "https://mce.md.gov/Ordering-Info",
+        "https://mce.md.gov/Products",
+        "https://mce.md.gov/Quick-Ship"
+      ]
+    },
+    {
+      "ruleId": "axe:label",
+      "pageCount": 3,
+      "pages": [
+        "https://store.mce.md.gov/signin.aspx?returnUrl=https%3a%2f%2fmce.md.gov%2fhttps%3a%2f%2fmce.md.gov%2f",
+        "https://store.mce.md.gov/signin.aspx?returnUrl=https%3a%2f%2fmce.md.gov%2f",
+        "https://mce.md.gov/Ordering-Info/E-Newsletter-Sign-Up"
+      ]
+    }
+  ]
+}
