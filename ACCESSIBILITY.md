@@ -61,7 +61,7 @@ All scans run in GitHub Actions workflows:
 - **scheduled-scan-queue.yml**: Timed issues (WEEKLY:, MONTHLY:, etc.)
 
 This project's own pages are checked too:
-- **site-check.yml**: Every pull request. Fails on new axe failures for WCAG 2.2 A and AA rules and axe best practices in light or dark mode, JavaScript errors, missing files and broken internal links. Incomplete axe results and sideways scrolling at 320 CSS pixels are listed for human review. Generated scan reports, keyboard use, focus and assistive technology are not covered.
+- **site-check.yml**: Every pull request. Fails on new axe failures for WCAG 2.2 A and AA rules and axe best practices in light or dark mode, with or without `prefers-contrast: more`, JavaScript errors, missing files and broken internal links. Incomplete axe results, text below AAA contrast and sideways scrolling at 320 CSS pixels are listed for human review. Generated scan reports, keyboard use, focus and assistive technology are not covered.
 - **scan-github-pages.yml**: After each deployment and monthly.
 
 **Where the site check lives:** [`.github/workflows/site-check.yml`](.github/workflows/site-check.yml) sets which pages are checked. The code is a [shared action in tune-my-repos](https://github.com/mgifford/tune-my-repos/tree/main/.github/actions/site-check), used at a fixed commit. To see results, open a pull request's **Checks** tab, select **Site check** and read the job summary. They do not appear in this site's scan reports. The [tune-my-repos accessibility page](https://github.com/mgifford/tune-my-repos/blob/main/ACCESSIBILITY.md) lists the other repositories that use the check.
