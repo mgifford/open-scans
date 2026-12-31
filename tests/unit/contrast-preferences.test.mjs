@@ -2,8 +2,9 @@
  * Text contrast on the project's own pages, in light and dark, with and without
  * `prefers-contrast: more`.
  *
- * The shared site check covers light and dark only. This adds the two "more
- * contrast" combinations, where dark mode once had unreadable text.
+ * The shared site check covers the same modes, but passes problems that the live
+ * site already has. This test fails on them, and also runs locally. Dark mode
+ * with more contrast once had unreadable text.
  *
  * WCAG 2.2 AA (4.5:1, or 3:1 for large text) must pass. Text below AAA (7:1, or
  * 4.5:1 for large text) is reported as a diagnostic and does not fail.
