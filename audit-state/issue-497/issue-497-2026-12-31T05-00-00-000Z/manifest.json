@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "auditId": "issue-497-2026-12-31T05:00:00.000Z",
+  "issueNumber": 497,
+  "issueTitle": "THURSDAY: ALL Complete audit - Atomic Accessibility Inaccessible",
+  "issueUrl": "https://github.com/mgifford/open-scans/issues/497",
+  "trigger": "schedule",
+  "scheduledFor": "2026-12-31T05:00:00.000Z",
+  "scheduledForLocalDate": "2026-12-31",
+  "timeZone": "America/Toronto",
+  "deadlineAt": "2027-01-01T05:00:00.000Z",
+  "createdAt": "2026-12-31T07:24:08.529Z",
+  "status": "running",
+  "recovered": true,
+  "recoveredAt": "2026-12-31T07:24:08.529Z",
+  "scope": {
+    "seedUrl": "https://www.atomica11y.com/demos/basic-inaccessible-webpage/",
+    "allowedOrigins": [
+      "https://www.atomica11y.com"
+    ],
+    "allowedPathPrefixes": [
+      "/demos/basic-inaccessible-webpage/"
+    ]
+  },
+  "configuration": {
+    "engines": [
+      "all"
+    ],
+    "browser": "chromium",
+    "resolvedBrowser": "chromium",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "colorScheme": "both",
+    "requestedUrls": [
+      "https://www.atomica11y.com/demos/basic-inaccessible-webpage/"
+    ],
+    "needsCrawl": false,
+    "crawlBaseUrl": null,
+    "crawlPageCount": null
+  },
+  "execution": {
+    "unit": "url-evaluation",
+    "plannedEvaluations": 0,
+    "completedEvaluations": 0,
+    "failedEvaluations": 0,
+    "pendingEvaluations": 0,
+    "reusedEvaluations": 0,
+    "attempts": 1,
+    "failures": 0,
+    "maxAttempts": 3,
+    "lastAttemptAt": "2026-12-31T07:24:08.529Z",
+    "notBefore": "2026-12-31T07:24:08.529Z",
+    "coverage": "none"
+  },
+  "publication": {
+    "status": "none",
+    "reportPath": null,
+    "publishedAt": null
+  },
+  "lease": {
+    "attemptId": "52923070595-issue-497-2026-12-31T05-00-00-000Z",
+    "workerId": "github-run-52923070595",
+    "acquiredAt": "2026-12-31T07:24:08.529Z",
+    "expiresAt": "2026-12-31T10:24:08.529Z"
+  },
+  "terminalReason": null,
+  "revision": 1,
+  "updatedAt": "2026-12-31T07:24:08.529Z",
+  "completedAt": null
+}
