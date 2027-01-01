@@ -1,0 +1,598 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2027-01-01T06:00:03.390Z",
+  "issueNumber": 599,
+  "scanTitle": "https://mgs.md.gov/",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 282,
+    "repeatedObservations": 0,
+    "correlatedObservations": 0,
+    "singleEngineObservations": 15,
+    "insufficientEvidenceObservations": 267,
+    "notComparableObservations": 0,
+    "correlatedIssues": 0,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 0,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 15,
+    "relatedFindings": 0,
+    "targetDisagreements": 0
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 282,
+    "rawObservations": 282,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [],
+  "singles": [
+    {
+      "url": "https://mgs.md.gov/publications/report_pages/RI_82.html",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:d24dce13e37e234ae13cb10b91e711b5539c9509c7715d863dcd5826f1363647:/html[1]/body[1]/div[1]/section[1]/div[1]/img[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "18363c4fbf741ae9c1430ec2696404104265c918514efa50a2d8181cd55cbff0"
+      ],
+      "observations": [
+        {
+          "observationId": "18363c4fbf741ae9c1430ec2696404104265c918514efa50a2d8181cd55cbff0",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": ".pdf-icon",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://mgs.md.gov/index.html",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:6aa37e3880651e4aab41beb36ad5513dc3f060c0d6b406c80aeac609e93a3c5e:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1a7b5a3c272a6fc24911c0166ce420f1caea6e8b485fbe9515f2efaf1f12db22"
+      ],
+      "observations": [
+        {
+          "observationId": "1a7b5a3c272a6fc24911c0166ce420f1caea6e8b485fbe9515f2efaf1f12db22",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://mgs.md.gov/publications/report_pages/RI_88.html",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:d4222d8ab4e4d3d3d6b0199bfd9872d6e456bb251362dafac433f1f04209a956:/html[1]/body[1]/div[1]/section[1]/div[1]/img[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "256ea369e853d6fcf9f430120fbd5f469ed5df08e4d17868cc0fdf659b3fb52a"
+      ],
+      "observations": [
+        {
+          "observationId": "256ea369e853d6fcf9f430120fbd5f469ed5df08e4d17868cc0fdf659b3fb52a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": ".pdf-icon",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/10/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://mgs.md.gov/news/earthquakes_feedback.html",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:ac72afad5cdab9804ed5a9def698bc82aa88bb8c7a0ad3b23394773eb0f49780:/html[1]/body[1]/div[1]/section[1]/img[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "34611f7791b985fd5b2a710e6e6435e56671bcb4dec3447606cc84d89537bee7"
+      ],
+      "observations": [
+        {
+          "observationId": "34611f7791b985fd5b2a710e6e6435e56671bcb4dec3447606cc84d89537bee7",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": "img[src$=\"earthquakes_11_30.png\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/23/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://mgs.md.gov/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:f3ea1cf55934154b22a1772043da6556c251e3264610afd98bb30890843c79b0:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "417b6a45cccab2dd110719b6a76439a35af993574e6b65c25566e96f80b664e1"
+      ],
+      "observations": [
+        {
+          "observationId": "417b6a45cccab2dd110719b6a76439a35af993574e6b65c25566e96f80b664e1",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://mgs.md.gov/publications/report_pages/OFR_21-02-01.html",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:1c4fe9e8ade33f791e2e840cc8b1323ed52be93be495c990a729cdbcbe311135:/html[1]/body[1]/div[1]/section[1]/div[1]/img[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "56d425c0bfdee4e11023be583e40d50faf01fa01981fcd5a63a89c50b6aff499"
+      ],
+      "observations": [
+        {
+          "observationId": "56d425c0bfdee4e11023be583e40d50faf01fa01981fcd5a63a89c50b6aff499",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": ".pdf-icon",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://mgs.md.gov/publications/report_pages/OFR_20-02-01.html",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:f0dc7ce5101c16b7bf9d3e08c53f94328ddf776bebbe7f893563b06c02a23f16:/html[1]/body[1]/div[1]/section[1]/div[1]/img[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6f774a22c4a1c08263d244e5a7edb086653f6dacd30a18dd702cb11e8f81d1dc"
+      ],
+      "observations": [
+        {
+          "observationId": "6f774a22c4a1c08263d244e5a7edb086653f6dacd30a18dd702cb11e8f81d1dc",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": ".pdf-icon",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://mgs.md.gov/about/contact.html",
+      "family": "act:cae760",
+      "familyLabel": "ACT cae760",
+      "targetId": "dom:v1:bb28461397d7e3eb21cd5b89cf0444bfdd5e90693e407879eca49fe6099a4ff7:/html[1]/body[1]/div[1]/main[1]/section[2]/div[1]/iframe[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "cae760"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "792a6a4b269d28fd8b95c6fd7c93a19a2a6d7befacbc6a5486f7619d74852458"
+      ],
+      "observations": [
+        {
+          "observationId": "792a6a4b269d28fd8b95c6fd7c93a19a2a6d7befacbc6a5486f7619d74852458",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "frame-title",
+          "nativeLocator": ".content > .directions > iframe",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/12/axe/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://mgs.md.gov/publications/report_pages/OFR_26-02-01.html",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:fd6c415104adcd047b411928ceea90416ea75d7c0661911110226d8756d601fc:/html[1]/body[1]/div[1]/section[1]/div[1]/img[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "92e883a2a9893f33dc2a35c90ab800af49e2f6b510d9b885e3d1cc1c1f3ddd76"
+      ],
+      "observations": [
+        {
+          "observationId": "92e883a2a9893f33dc2a35c90ab800af49e2f6b510d9b885e3d1cc1c1f3ddd76",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": ".pdf-icon",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/4/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://mgs.md.gov/publications/report_pages/RI_86.html",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:f21d1f9da4c6fa420bcbeef84ed3b8ab13f3195c99fa38bbb9d0db7048836400:/html[1]/body[1]/div[1]/section[1]/div[1]/img[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a18d5fa26afe649ce93df560b4f49777e27bec7183030b88046b5f9cbe2b2fbd"
+      ],
+      "observations": [
+        {
+          "observationId": "a18d5fa26afe649ce93df560b4f49777e27bec7183030b88046b5f9cbe2b2fbd",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": ".pdf-icon",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://mgs.md.gov/publications/report_pages/ADMIN_20-02-01.html",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:5596a631005b9d868adea85acae2689ec6a4dce3c9bef75ccf5edd9f8d2e3b14:/html[1]/body[1]/div[1]/section[1]/div[1]/img[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a3da93e189f048515394d149ea7765260c95ab1ff0bddecd3cddfa868232e4db"
+      ],
+      "observations": [
+        {
+          "observationId": "a3da93e189f048515394d149ea7765260c95ab1ff0bddecd3cddfa868232e4db",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": ".pdf-icon",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://mgs.md.gov/publications/report_pages/RI_87.html",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:afb3ea8111a4fc822a78cf688383969702cea8eb3dbbcbd92fcbf58b434a55a2:/html[1]/body[1]/div[1]/section[1]/div[1]/img[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b74553d8259c632f00575b07f8c3b3314485bff92162acabc94c795466fe8d4f"
+      ],
+      "observations": [
+        {
+          "observationId": "b74553d8259c632f00575b07f8c3b3314485bff92162acabc94c795466fe8d4f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": ".pdf-icon",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://mgs.md.gov/publications/report_pages/RI_89.html",
+      "family": "text-alternative",
+      "familyLabel": "Non-text content lacks a text alternative",
+      "targetId": "dom:v1:35c1ed70a66abaf33f14c36e0df5dd4d350fe49d328b76f0de07560cc7b660c9:/html[1]/body[1]/div[1]/section[1]/div[1]/img[1]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "23a2a8"
+      ],
+      "wcagSc": [
+        "1.1.1"
+      ],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b89da6d9a391f77256c2a1caf78a5efe04e810c86ba8c00eeb1fa83f20f655b6"
+      ],
+      "observations": [
+        {
+          "observationId": "b89da6d9a391f77256c2a1caf78a5efe04e810c86ba8c00eeb1fa83f20f655b6",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "image-alt",
+          "nativeLocator": ".pdf-icon",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/27/axe/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://mgs.md.gov/",
+      "family": "act:bisz58",
+      "familyLabel": "ACT bisz58",
+      "targetId": "dom:v1:f3ea1cf55934154b22a1772043da6556c251e3264610afd98bb30890843c79b0:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bisz58"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "db998395a7cf18bd32fa9484c8ab76e3b87bf94b26226d1eb38831b56ae6db37"
+      ],
+      "observations": [
+        {
+          "observationId": "db998395a7cf18bd32fa9484c8ab76e3b87bf94b26226d1eb38831b56ae6db37",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r96",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/alfa/failures/1"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    },
+    {
+      "url": "https://mgs.md.gov/index.html",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:6aa37e3880651e4aab41beb36ad5513dc3f060c0d6b406c80aeac609e93a3c5e:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "alfa"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "de730d9c2e8e5a8736ecf842d75f33d15bbbe466a9d098e1af7023fbfb5b221d"
+      ],
+      "observations": [
+        {
+          "observationId": "de730d9c2e8e5a8736ecf842d75f33d15bbbe466a9d098e1af7023fbfb5b221d",
+          "engine": "alfa",
+          "engineLabel": "ALFA",
+          "ruleId": "https://alfa.siteimprove.com/rules/sia-r9",
+          "nativeLocator": "/html[1]/head[1]/meta[6]",
+          "locatorType": "xpath",
+          "resolutionMethod": "xpath-absolute",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/alfa/failures/0"
+        }
+      ],
+      "classification": "detection-asymmetry",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure on this target. Other engines produced no target-level outcome for this rule; silence is not a pass."
+    }
+  ],
+  "related": [],
+  "disagreements": [],
+  "notComparable": []
+}
