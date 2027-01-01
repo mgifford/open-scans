@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "act-coverage/1",
+  "generatedAt": "2027-01-01T08:02:42.224Z",
+  "issueNumber": 218,
+  "scanTitle": "https://www.maryland.gov/",
+  "engineExecution": {
+    "axe": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 50,
+      "failedRuns": 0
+    },
+    "alfa": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 50,
+      "failedRuns": 0
+    },
+    "equalAccess": {
+      "status": "executed",
+      "error": null,
+      "executedRuns": 50,
+      "failedRuns": 0
+    },
+    "accesslint": {
+      "status": "failed",
+      "error": "page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'script-src 'nonce-Vpq67FBfA4CfErUvWoCwtr' 'unsafe-eval' https://challenges.cloudflare.com'. Either the 'unsafe-inline' keyword, a hash ('sha256-BVuFNlUvEKHJ82N1G6b4yUbTodGLhiPw4yI4OeDh/gc='), or a no",
+      "executedRuns": 0,
+      "failedRuns": 50
+    },
+    "sa11y": {
+      "status": "failed",
+      "error": "Sa11y bundle could not be loaded: page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'script-src 'nonce-OolQYUKQ1x8Glcn8dklTmV' 'unsafe-eval' https://challenges.cloudflare.com'. Either the 'unsafe-inline' keyword, a hash ('sha256-xKWGDa8HqlYF2eanZHLzq",
+      "executedRuns": 0,
+      "failedRuns": 50
+    }
+  },
+  "summary": {
+    "actRulesObserved": 2,
+    "multipleEngines": 1,
+    "multipleEnginesWithSilence": 1,
+    "singleEngine": 0,
+    "reviewSuggested": 1
+  },
+  "rules": [
+    {
+      "actRuleId": "bc659a",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/bc659a/",
+      "title": null,
+      "ruleType": null,
+      "ruleStatus": null,
+      "wcag": [],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "meta-refresh",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r9",
+          "status": "verified"
+        },
+        {
+          "engine": "equalAccess",
+          "ruleId": "meta_refresh_delay",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "enough-time/meta-refresh",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "META_REFRESH",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "equalAccess",
+        "accesslint",
+        "sa11y"
+      ],
+      "enginesReporting": [
+        "axe",
+        "alfa"
+      ],
+      "enginesSilentButExecuted": [
+        "equalAccess"
+      ],
+      "observations": {
+        "axe": 100,
+        "alfa": 50
+      },
+      "findings": 150,
+      "distinctTargets": 50,
+      "coverage": "multiple-engines-with-silence",
+      "reviewSuggested": true
+    },
+    {
+      "actRuleId": "bisz58",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/bisz58/",
+      "title": null,
+      "ruleType": null,
+      "ruleStatus": null,
+      "wcag": [],
+      "mappings": [
+        {
+          "engine": "axe",
+          "ruleId": "meta-refresh",
+          "status": "verified"
+        },
+        {
+          "engine": "axe",
+          "ruleId": "meta-refresh-no-exceptions",
+          "status": "verified"
+        },
+        {
+          "engine": "alfa",
+          "ruleId": "sia-r96",
+          "status": "verified"
+        },
+        {
+          "engine": "accesslint",
+          "ruleId": "enough-time/meta-refresh-no-exception",
+          "status": "verified"
+        },
+        {
+          "engine": "sa11y",
+          "ruleId": "META_REFRESH",
+          "status": "verified"
+        }
+      ],
+      "enginesMapped": [
+        "axe",
+        "alfa",
+        "accesslint",
+        "sa11y"
+      ],
+      "enginesReporting": [
+        "axe",
+        "alfa"
+      ],
+      "enginesSilentButExecuted": [],
+      "observations": {
+        "axe": 100,
+        "alfa": 50
+      },
+      "findings": 150,
+      "distinctTargets": 50,
+      "coverage": "multiple-engines",
+      "reviewSuggested": false
+    }
+  ]
+}
