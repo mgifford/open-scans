@@ -83,6 +83,18 @@ test("generateInteractiveHtml produces a valid HTML document", () => {
   assert.ok(html.includes("</html>"), "Should close html tag");
 });
 
+test("generateInteractiveHtml links to the more-contrast recommendation", () => {
+  const html = generateInteractiveHtml(makeSummary({
+    contrastPreference: {
+      pages: { supported: 0, missing: 2, review: 0, unknown: 0 }, notChecked: 0,
+      modes: [{ mode: "light", measured: 10, belowAaa: 0 }], pairs: [], topPages: []
+    }
+  }));
+  assert.match(html, /More contrast<\/a>:<\/strong> support is missing/);
+  assert.match(html, /href="#more-contrast"[\s\S]*id="more-contrast"/);
+  assert.ok(!generateInteractiveHtml(makeSummary()).includes('id="more-contrast"'), "older reports have no claim");
+});
+
 test("getPriorityTableUniqueTotal dedupes ACT-aligned axe and ALFA findings", () => {
   const total = getPriorityTableUniqueTotal(
     {

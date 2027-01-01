@@ -12,7 +12,15 @@ import { installTargetNavigationGuard } from "./browser-target-guard.mjs";
 import { formatAlfaRule } from "./alfa-rule-metadata.mjs";
 import { parseAlfaEarl } from "./alfa-earl.mjs";
 import { getRuleMetadata, ROLES, SEVERITY, formatWcagFromTags, wcagScUrl } from "./rule-metadata.mjs";
-import { generateInteractiveHtml } from "./interactive-report.mjs";
+import { generateInteractiveHtml, isReliableResult } from "./interactive-report.mjs";
+import {
+  describeContrastPreference,
+  detectContrastPreference,
+  measureTextBelowAaa,
+  renderContrastPreferenceMarkdown,
+  summarizeContrastPreference,
+  watchContrastPreference
+} from "./contrast-preference.mjs";
 import { applyScanUrlCap, resolveScanPolicy } from "./scan-policy.mjs";
 import { collectActConsensusOverlaps, SUPPORTED_ENGINES, getEngineVersionInfo, computeActOutcomes, getActRuleConsistency } from "./act-mapping.mjs";
 import { crawlSiteForUrls } from "./crawl-urls.mjs";
@@ -1208,6 +1216,7 @@ export async function runAxeAudit(
       });
       const page = await context.newPage();
       await installTargetNavigationGuard(page, { initialUrl: url });
+      const contrastStyleResponses = await watchContrastPreference(page);
       const styleSourceCapture = captureUserPreferences
         ? startUserPreferenceStyleSourceCapture(page)
         : null;
@@ -1313,6 +1322,10 @@ export async function runAxeAudit(
       }
 
       const mediaQuerySupport = await detectMediaQuerySupport(page);
+      const contrastPreference = {
+        ...(await detectContrastPreference(page, contrastStyleResponses)),
+        text: []
+      };
       const darkSupported = mediaQuerySupport.darkMode;
       const modesToRun = getModesToRun(scanContext, darkSupported);
 
@@ -1375,6 +1388,8 @@ export async function runAxeAudit(
             });
           }
         }
+
+        contrastPreference.text.push(measureTextBelowAaa(results.passes, mode));
 
         // Process passes
         for (const pass of results.passes || []) {
@@ -1459,6 +1474,7 @@ export async function runAxeAudit(
         requestedColorScheme: scanContext.colorScheme,
         scanContext,
         mediaQuerySupport,
+        contrastPreference,
         snapshotFallbackUsed: loadedFromSnapshot,
         timings
       };
@@ -3062,7 +3078,10 @@ export function toMarkdownReport(summary, axeVersion = "4.11") {
     } else {
       lines.push(`  - ⚡ Reduced motion: None of the scanned URLs support \`prefers-reduced-motion: reduce\``);
     }
-    if (contrastCount > 0) {
+    const contrastSupport = describeContrastPreference(summary.contrastPreference);
+    if (contrastSupport) {
+      lines.push(`  - 🔍 **More contrast (\`prefers-contrast: more\`):** ${contrastSupport.counts}`);
+    } else if (contrastCount > 0) {
       lines.push(`  - 🔍 **High contrast:** ${pct(contrastCount)} support \`prefers-contrast: more\``);
     } else {
       lines.push(`  - 🔍 High contrast: None of the scanned URLs support \`prefers-contrast: more\``);
@@ -3143,6 +3162,9 @@ export function toMarkdownReport(summary, axeVersion = "4.11") {
     lines.push(`- Related but distinct: ${corr.relatedFindings}; not comparable: ${corr.notComparableObservations}`);
   }
   lines.push("");
+
+  const contrastPreferenceMarkdown = renderContrastPreferenceMarkdown(summary.contrastPreference, escapeMarkdown);
+  if (contrastPreferenceMarkdown) lines.push(contrastPreferenceMarkdown);
 
   // ── Change tracking summary ────────────────────────────────────────────────
   if (summary.changeTracking) {
@@ -4966,6 +4988,7 @@ async function main() {
     highContrastUrlCount,
     forcedColorsUrlCount,
     reducedTransparencyUrlCount,
+    contrastPreference: summarizeContrastPreference(results.filter(isReliableResult)),
     duplicateTitles,
     results,
     enhanced: enhancedData,

@@ -42,6 +42,7 @@ import { buildTechnologyContextMap, getTechnologyContextForPages } from "./techn
 import { loadRepairKnowledge, resolveRepairGuidance } from "./repair-guidance.mjs";
 import { readFileSync } from "node:fs";
 import { renderThemePreferenceHtml } from "./preferences.mjs";
+import { describeContrastPreference, renderContrastPreferenceHtml } from "./contrast-preference.mjs";
 import { summarizeEvidence } from "./evidence-model.mjs";
 import { renderHistoryHtml } from "./history-compare.mjs";
 import { renderUserPreferenceEvidenceHtml } from "./user-preference-report.mjs";
@@ -97,7 +98,7 @@ function stripReportHtmlWhitespace(html) {
         protectedTag = line.match(/<(textarea|pre)\b/i)[1].toLowerCase();
       }
       const output = protectedTag ? line : line.replace(/[ \t]+$/, "");
-      if (protectedTag && new RegExp(`</${protectedTag}>`, "i").test(line)) {
+      if (protectedTag && line.toLowerCase().includes(`</${protectedTag}>`)) {
         protectedTag = null;
       }
       return output;
@@ -436,7 +437,7 @@ function renderPatternInventorySection(inventory, esc) {
  * page-level error was recorded. This is deliberately conservative; it is not
  * a conformance judgement.
  */
-function isReliableResult(result) {
+export function isReliableResult(result) {
   if (!result || typeof result !== "object") return false;
   if (result.error) return false;
   if (result.ok === false) return false;
@@ -598,6 +599,59 @@ function buildManualPriorities(groups, results) {
   }).filter((category) => category.rules.length > 0);
 }
 
+/**
+ * Report colors for `prefers-contrast`. The defaults meet WCAG 2.2 AA. `more`
+ * brings text to AAA. `less` avoids pure black and white, and text stays at AA.
+ */
+const CONTRAST_TOKENS = {
+  more: {
+    light: {
+      primary: '#033d8b', link: '#033d8b', 'link-visited': '#4b1f8f', text: '#000000', muted: '#24292f', border: '#57606a',
+      critical: '#8e0f1c', serious: '#6f2b00', moderate: '#5c3d00', minor: '#24292f', success: '#044f1e',
+      'code-color': '#033d8b', 'xpath-color': '#4b1f8f', 'anchor-icon': '#24292f'
+    },
+    dark: {
+      primary: '#a5d6ff', link: '#a5d6ff', 'link-visited': '#e2c5ff', text: '#ffffff', muted: '#e6edf3', border: '#b1bac4',
+      critical: '#ffb3ac', serious: '#ffc48a', moderate: '#f0cd6a', minor: '#e6edf3', success: '#7ee787',
+      'code-color': '#a5d6ff', 'xpath-color': '#e2c5ff', 'anchor-icon': '#e6edf3'
+    }
+  },
+  less: {
+    light: {
+      primary: '#1f5fae', link: '#1f5fae', 'link-visited': '#6b4694', text: '#3b3a38', muted: '#5c5a55', border: '#ddd6c8',
+      bg: '#f4efe3', 'container-bg': '#faf6ec', surface: '#f4efe3', 'hover-bg': '#ebe5d6', 'code-bg': '#f4efe3', 'bar-bg': '#e6dfcf',
+      critical: '#b0232d', serious: '#97460f', moderate: '#7d5a0c', minor: '#5c5a55', success: '#19692f',
+      'code-color': '#1f5fae', 'xpath-color': '#6b4694', 'anchor-icon': '#5c5a55',
+      'badge-count-text': '#faf6ec', 'badge-dark-bg': '#3b3a38', 'badge-dark-text': '#faf6ec',
+      'filter-banner-bg': '#e6ecf2', 'filter-banner-border': '#c9d6e2'
+    },
+    dark: {
+      primary: '#7ab0e8', link: '#7ab0e8', 'link-visited': '#c0a5e0', text: '#cfd2d5', muted: '#aeb3b9', border: '#434950',
+      bg: '#1f2226', 'container-bg': '#272b30', surface: '#2e3338', 'hover-bg': '#363b41', 'code-bg': '#2e3338', 'bar-bg': '#3a4047',
+      critical: '#f09a93', serious: '#e0a872', moderate: '#d3b366', minor: '#aeb3b9', success: '#6fc47c',
+      'code-color': '#7ab0e8', 'xpath-color': '#c0a5e0', 'anchor-icon': '#aeb3b9',
+      'badge-count-text': '#1f2226', 'badge-dark-bg': '#cfd2d5', 'badge-dark-text': '#272b30',
+      'filter-banner-bg': '#2a3642', 'filter-banner-border': '#3d5063'
+    }
+  }
+};
+
+// These have fixed tints, so they drop to plain colors when a contrast preference is set.
+const TINTED_BADGES = `:is(.badge-engine, .badge-act, .badge-wcag, .badge-level-a, .badge-level-aa, .badge-level-aaa,
+        .badge-best-practice, .badge-reflow-failed, .badge-reflow-potential, .disability-badge, .trend-delta, .change-badge)[class]`;
+
+function contrastTokenCss(contrast) {
+  const block = (tokens) => `{ ${Object.entries(tokens).map(([name, value]) => `--${name}: ${value};`).join(' ')} }`;
+  const { light, dark } = CONTRAST_TOKENS[contrast];
+  return `@media (prefers-contrast: ${contrast}) {
+      :root, [data-theme="light"] ${block(light)}
+      [data-theme="dark"] ${block(dark)}
+    }
+    @media (prefers-contrast: ${contrast}) and (prefers-color-scheme: dark) {
+      :root:not([data-theme]) ${block(dark)}
+    }`;
+}
+
 export function generateInteractiveHtml(summary, remediationResult = null, trendData = null, correlationReport = null, collectors = null, options = {}) {
   const { enhanced, scanTitle, issueNumber, issueUrl, scannedAt, totalElapsedMs, totalSubmitted, acceptedCount, scannedCount, darkModeUrlCount, reducedMotionUrlCount, highContrastUrlCount, forcedColorsUrlCount, reducedTransparencyUrlCount, results } = summary;
   const scanContext = buildScanContext(summary.scanContext);
@@ -732,10 +786,13 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
       : `No tracked change was detected in the comparable scan. <a href="#changes">Review changes</a>.`;
   }
 
+  const contrastPreference = describeContrastPreference(summary.contrastPreference);
   const modeItems = [];
   if ((darkModeUrlCount ?? 0) > 0) modeItems.push(`<span title="prefers-color-scheme: dark"><strong>🌙 Dark Mode:</strong> ${darkModeUrlCount} / ${scannedCount} URLs</span>`);
   if ((reducedMotionUrlCount ?? 0) > 0) modeItems.push(`<span title="prefers-reduced-motion: reduce"><strong>⚡ Reduced Motion:</strong> ${reducedMotionUrlCount} / ${scannedCount} URLs</span>`);
-  if ((highContrastUrlCount ?? 0) > 0) modeItems.push(`<span title="prefers-contrast: more"><strong>🔍 High Contrast:</strong> ${highContrastUrlCount} / ${scannedCount} URLs</span>`);
+  if (contrastPreference) {
+    modeItems.push(`<span><strong>🔍 <a href="#more-contrast">More contrast</a>:</strong> ${contrastPreference.needsWork ? "support is missing" : `${summary.contrastPreference.pages.supported} / ${scannedCount} URLs`}</span>`);
+  } else if ((highContrastUrlCount ?? 0) > 0) modeItems.push(`<span title="prefers-contrast: more"><strong>🔍 High Contrast:</strong> ${highContrastUrlCount} / ${scannedCount} URLs</span>`);
   if ((forcedColorsUrlCount ?? 0) > 0) modeItems.push(`<span title="forced-colors: active"><strong>🖥️ Forced Colors:</strong> ${forcedColorsUrlCount} / ${scannedCount} URLs</span>`);
   if ((reducedTransparencyUrlCount ?? 0) > 0) modeItems.push(`<span title="prefers-reduced-transparency: reduce"><strong>🪟 Reduced Transparency:</strong> ${reducedTransparencyUrlCount} / ${scannedCount} URLs</span>`);
   const modeSummaryHtml = modeItems.length > 0
@@ -776,6 +833,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     ["#issues", "Native findings"],
     ["#remediation-backlog", "Remediation backlog"],
     ["#improvements", "Beyond AA"],
+    ...(contrastPreference ? [["#more-contrast", "Support for more contrast"]] : []),
     ...(hasAdvisories ? [["#advisories", "Advisories"]] : []),
     ["#changes", "Changes and progress"],
     ["#finding-volume", "Finding volume"],
@@ -1669,13 +1727,8 @@ ${reflowFlagged.map((r) => {
     }
 
     /* ── Contrast preferences ── */
-    @media (prefers-contrast: more) {
-      :root { --border: #57606a; --muted: #24292f; }
-      [data-theme="dark"] { --border: #8b949e; --muted: #e6edf3; }
-    }
-    @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
-      :root:not([data-theme]) { --border: #8b949e; --muted: #e6edf3; }
-    }
+    ${contrastTokenCss('more')}
+    ${contrastTokenCss('less')}
     @media (prefers-contrast: less) {
       .container { box-shadow: none; }
     }
@@ -2185,7 +2238,7 @@ ${reflowFlagged.map((r) => {
     .btn:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
     .btn-clear { background: var(--container-bg); color: var(--text); border-color: var(--border); }
     .btn-clear:hover { background: var(--hover-bg); }
-    .btn-copy { background: var(--success); color: white; border-color: var(--success); }
+    .btn-copy { background: var(--success); color: var(--badge-count-text); border-color: var(--success); }
     .btn-copy:hover { background: #156b31; }
     .btn-copy.copied { background: var(--muted); border-color: var(--muted); }
 
@@ -2526,6 +2579,12 @@ ${reflowFlagged.map((r) => {
 
     .remediation-workspace { margin: 2rem 0; }
     .action-summary { margin: 1.75rem 0; }
+    #more-contrast p, #more-contrast ul, #more-contrast pre, #more-contrast .table-wrapper { margin: 0.75rem 0; }
+    #more-contrast h3 { margin: 1.5rem 0 0.5rem; }
+    #more-contrast ul { padding-left: 1.5rem; }
+    #more-contrast pre { overflow-x: auto; padding: 0.75rem; background: var(--code-bg); border: 1px solid var(--border); }
+    #more-contrast code { overflow-wrap: anywhere; }
+    #more-contrast pre code { overflow-wrap: normal; }
     .common-issues-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     .common-issues-table caption { text-align: left; padding-bottom: 0.35rem; font-weight: 600; }
     .common-issues-table th, .common-issues-table td { border-bottom: 1px solid var(--border); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
@@ -2686,6 +2745,18 @@ ${reflowFlagged.map((r) => {
     }
 ${REPORT_EVIDENCE_CSS}
 ${ASSESSMENT_CSS}
+
+    /* ── Contrast preferences: components with their own colors ── */
+    @media (prefers-contrast: more), (prefers-contrast: less) {
+      ${TINTED_BADGES} { background: var(--container-bg); color: var(--text); border: 1px solid var(--border); }
+      .btn:not(.btn-copy) { background: var(--container-bg); color: var(--text); border-color: var(--border); }
+      .btn:not(.btn-copy):hover { background: var(--hover-bg); }
+      .btn-copy:hover { background: var(--success); text-decoration: underline; }
+    }
+    @media (prefers-contrast: more) {
+      a { text-decoration: underline; }
+      .priority-sort-btn .sort-icon { opacity: 1; }
+    }
   </style>
 </head>
 <body>
@@ -2720,6 +2791,7 @@ ${engineAccordionHtml}
 
     ${remediationBacklogHtml}
     ${beyondAaHtml}
+    ${renderContrastPreferenceHtml(summary.contrastPreference, escapeHtml)}
     ${advisoriesHtml}
 
     <section id="changes" aria-labelledby="changes-heading">

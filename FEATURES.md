@@ -322,6 +322,15 @@ The heart of the platform. Orchestrates multi-engine scanning, report generation
 | `forcedColors` | `(forced-colors: active)` |
 | `reducedTransparency` | `(prefers-reduced-transparency: reduce)` |
 
+**Support for more contrast** ([`contrast-preference.mjs`](./scanner/contrast-preference.mjs)):
+`highContrast` above only sees top-level rules in readable stylesheets, so reports use this
+check instead. It also looks at nested rules, imports, shadow roots and stylesheets
+from other sites that the page already loaded. Each page is `supported`, `missing`,
+`review` (a script asks, but no styles respond) or `unknown` (a stylesheet could not
+be read). When support is missing, the report recommends adding it and lists the
+colour pairs that meet AA but not AAA, from axe's existing results. This is never
+counted as a WCAG failure, and it needs no extra page load or axe run.
+
 ---
 
 ### 5.2 `parse-issue.mjs` – GitHub Issue Parser (~370 lines)
