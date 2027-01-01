@@ -210,9 +210,12 @@ These prompt files encode accessibility expertise — WCAG criteria, ARIA patter
 
 ## Session wrap-up
 
-When a session is ending — an agreed checkpoint time arrives, the user says
-"wrap up", context is nearly exhausted, or a meaningful unit of work is
-finished — follow [`docs/SESSION-WRAP-UP.md`](./docs/SESSION-WRAP-UP.md).
+Wrap-up runs on demand: when the user says "wrap up" / "wrap-up", context is
+nearly exhausted, or a meaningful unit of work is finished — follow
+[`docs/SESSION-WRAP-UP.md`](./docs/SESSION-WRAP-UP.md). Do not add a scheduled
+or recurring LLM wrap-up checker. Routine remote checks belong in GitHub
+Actions, and `npm run wrap-up:preflight` is the deterministic local gate that
+stays silent when there is no dirty, stashed or unpushed work.
 
 At a minimum: run `npm run wrap-up`, record the real test result, commit and
 push on a branch, open or update a pull request, update

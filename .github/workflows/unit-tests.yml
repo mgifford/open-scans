@@ -1,16 +1,19 @@
 name: Unit Tests
 
-# Quality gate for every pull request and for pushes to main.
+# Quality gate for every pull request and every pushed branch (including main).
 #
 # This is the gate that was missing while the assessment work landed: the unit
 # suite only ran locally, so a regression could merge without any CI evidence.
 # It runs the same commands a reviewer runs locally (`npm run lint`, `npm test`).
+# A same-repository pull request is already tested by the push run for its
+# branch; the pull_request trigger remains for forks and branches pushed
+# elsewhere. Draft PRs opened by the draft-pr workflow get the push run too.
 
 on:
   pull_request:
   push:
     branches:
-      - main
+      - "**"
   workflow_dispatch:
 
 permissions:
@@ -23,6 +26,7 @@ concurrency:
 jobs:
   unit-tests:
     name: Lint and unit tests
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

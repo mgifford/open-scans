@@ -1,0 +1,88 @@
+# Open a draft pull request for a pushed branch that does not have one.
+#
+# This is the GitHub half of the on-demand session wrap-up: work pushed to any
+# branch other than main is tested by unit-tests.yml and gets a draft pull
+# request for review. Existing pull requests (draft or ready) are left alone;
+# later pushes update them automatically. Dependabot opens its own PRs and is
+# skipped. Nothing here merges, pushes to main, or rewrites history.
+#
+# Note: GitHub may hold pull_request workflows for a PR created with
+# GITHUB_TOKEN as action_required (or not run them). unit-tests.yml covers this
+# PR through its push trigger. Checks that listen only to pull_request (for
+# example bdd-acceptance-tests and site-check) run after maintainer approval,
+# on the next human/agent push to the branch, or on manual dispatch.
+name: Draft PR for pushed branches
+
+on:
+  push:
+    branches-ignore:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: draft-pr-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  open-draft-pr:
+    name: Open draft pull request
+    if: ${{ github.ref_name != github.event.repository.default_branch }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open a draft pull request if none exists
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const branch = context.ref.replace(/^refs\/heads\//, "");
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+
+            if (branch.startsWith("dependabot/")) {
+              core.info(`Skipping ${branch}: Dependabot opens its own pull requests.`);
+              return;
+            }
+
+            const { data: open } = await github.rest.pulls.list({
+              owner,
+              repo,
+              head: `${owner}:${branch}`,
+              state: "open",
+              per_page: 1
+            });
+            if (open.length > 0) {
+              core.info(`Open pull request already exists for ${branch}: #${open[0].number}`);
+              return;
+            }
+
+            const body = [
+              "Draft pull request opened automatically when this branch was pushed.",
+              "",
+              "## Summary",
+              "- TODO: describe what changed and why.",
+              "",
+              "## Verification",
+              "- TODO: record the commands run and their exact results, and anything unverified.",
+              "",
+              "## AI disclosure",
+              "- TODO if AI helped: tool/model, purpose and limitations.",
+              "",
+              "This is a draft. A human reviewer marks it ready; it is never merged automatically."
+            ].join("\n");
+
+            const { data: pr } = await github.rest.pulls.create({
+              owner,
+              repo,
+              base: "main",
+              head: branch,
+              draft: true,
+              title: `WIP: ${branch}`,
+              body
+            });
+            core.info(`Opened draft pull request #${pr.number}: ${pr.html_url}`);
+            core.summary.addRaw(`Opened draft pull request [#${pr.number}](${pr.html_url}).`);
+            await core.summary.write();
