@@ -94,10 +94,11 @@ use the themed muted token (`#8b949e` in dark, 5.62:1 on `#161b22`). The weekly
 charts are drawn with theme classes rather than fixed fills, so they also adapt
 inside forced-colours mode.
 
-Text on the site's own pages meets WCAG AA. With `prefers-contrast: more` it
+Text on the site's own pages and in generated scan reports meets WCAG AA. With `prefers-contrast: more` it
 reaches AAA (7:1, or 4.5:1 for large text). `tests/unit/contrast-preferences.test.mjs`
 checks light and dark, each with the default, more and less contrast, and fails
-below those levels. Generated scan reports are not covered.
+below those levels. For reports it renders one saved scan with the current
+generator. Reports generated before this change keep their old colours.
 
 ## Verification
 
