@@ -155,7 +155,7 @@ test("scan-request separates the read-only scan job from the write-capable publi
   assert.match(blocks.publish, /issues: write/);
   assert.match(blocks.publish, /actions: write/);
   assert.match(blocks.publish, /name: Download scan output/);
-  assert.match(blocks.publish, /actions\/download-artifact@[0-9a-f]{40} # v7\./);
+  assert.match(blocks.publish, /actions\/download-artifact@[0-9a-f]{40} # v8\./);
   assert.match(blocks.publish, /git push origin HEAD:main/);
 });
 
@@ -179,7 +179,7 @@ test("performance-scan separates the read-only scan job from the write-capable p
   assert.match(blocks.publish, /issues: write/);
   assert.match(blocks.publish, /actions: write/);
   assert.match(blocks.publish, /name: Download performance result files/);
-  assert.match(blocks.publish, /actions\/download-artifact@[0-9a-f]{40} # v7\./);
+  assert.match(blocks.publish, /actions\/download-artifact@[0-9a-f]{40} # v8\./);
 });
 
 test("QualWeb and Lighthouse browser launches no longer disable the Chromium sandbox", () => {

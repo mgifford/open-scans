@@ -48,12 +48,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - name: Setup Node
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
 
@@ -296,7 +296,7 @@ jobs:
         id: a11y-scanner
         if: ${{ steps.setup.outputs.has_token == 'true' }}
         continue-on-error: true
-        uses: github/accessibility-scanner@7866232dda98e447fed8ec0d7798b322d888fd27 # v2.12.0
+        uses: github/accessibility-scanner@c942aed645edd8ab9bae5eed8615d3d8353c9dbe # v3.5.2
         with:
           urls: ${{ steps.setup.outputs.url }}
           repository: ${{ github.repository }}
