@@ -34,6 +34,9 @@ unavailable, and VoiceOver sometimes fails to start. Read the log before acting:
 "VoiceOver cannot be started" is a tool failure, while an `AssertionError` shows
 what was spoken instead.
 
+To limit those failures, VoiceOver starts once and stays on for all the tasks.
+It restarts only when a task fails and is tried again. NVDA restarts for each task.
+
 ## Run it locally
 
 ```bash
