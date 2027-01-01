@@ -6,11 +6,11 @@
 # later pushes update them automatically. Dependabot opens its own PRs and is
 # skipped. Nothing here merges, pushes to main, or rewrites history.
 #
-# Note: GitHub does not run pull_request workflows for a PR created with
-# GITHUB_TOKEN. unit-tests.yml covers this PR through its push trigger. Checks
-# that listen only to pull_request (for example bdd-acceptance-tests and
-# site-check) run on the next human/agent push to the branch or on manual
-# dispatch.
+# Note: GitHub may hold pull_request workflows for a PR created with
+# GITHUB_TOKEN as action_required (or not run them). unit-tests.yml covers this
+# PR through its push trigger. Checks that listen only to pull_request (for
+# example bdd-acceptance-tests and site-check) run after maintainer approval,
+# on the next human/agent push to the branch, or on manual dispatch.
 name: Draft PR for pushed branches
 
 on:

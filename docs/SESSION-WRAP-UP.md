@@ -24,10 +24,11 @@ handled by GitHub Actions:
 - `.github/workflows/draft-pr.yml` opens a draft pull request when a non-main
   branch is pushed and has no open pull request. It leaves existing pull
   requests untouched, never pushes to `main`, and never merges.
-- A draft PR opened with `GITHUB_TOKEN` does not trigger `pull_request`
-  workflows. `unit-tests.yml` still covers it through the push trigger; checks
-  that listen only to `pull_request` (for example `bdd-acceptance-tests` and
-  `site-check`) run on the next push to the branch or on manual dispatch.
+- GitHub may hold `pull_request` workflows for a PR opened with `GITHUB_TOKEN`
+  as `action_required` (or not run them). `unit-tests.yml` still covers the
+  commit through the push trigger; checks that listen only to `pull_request`
+  (for example `bdd-acceptance-tests` and `site-check`) run after maintainer
+  approval, on the next push to the branch, or on manual dispatch.
 
 ## Cheap local preflight
 

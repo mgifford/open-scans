@@ -1,6 +1,6 @@
 # AI session handoff and learnings
 
-**Last updated:** 2026-12-30
+**Last updated:** 2027-01-01
 **Current checkpoint:** `16a04876` on `main` — P1n preference-associated storage tokens
 (#556, PR [#590](https://github.com/mgifford/open-scans/pull/590), merged).
 **Previous checkpoint:** `89ec0ffb` on `main` — P1m theme-attribute source tokens
@@ -36,9 +36,8 @@ coverage (#556, PR [#571](https://github.com/mgifford/open-scans/pull/571), merg
 **Open evaluation issue:** [#533](https://github.com/mgifford/open-scans/issues/533)
 — the blind Record a Goose Sighting comparison and the default-size decision
 remain open; the export stays opt-in.
-**Open PR:** [#591](https://github.com/mgifford/open-scans/pull/591) on
-`feat/user-preference-motion-source-tokens` — P1o reduced-motion-gated
-animation-API weak signals (#556), not merged.
+**Merged:** [#591](https://github.com/mgifford/open-scans/pull/591) as
+`d406eb87` — P1o reduced-motion-gated animation-API weak signals (#556).
 **Previous checkpoint:** `f9fc2c8` on `main` — P1a opt-in passive user-preference
 evidence (#556, PR [#569](https://github.com/mgifford/open-scans/pull/569), merged).
 **Previous checkpoint:** `0a868300` on `main` — user-preference evidence P0
@@ -87,6 +86,41 @@ schemas or tests. Process lessons from this workstream are in
 [LESSONS-LEARNED-2026-12-11.md](LESSONS-LEARNED-2026-12-11.md).
 
 ---
+
+## 2027-01-01 on-demand wrap-up hybrid (draft PR #607)
+
+- **Branch / PR:** `chore/wrap-up-hybrid` — draft
+  [#607](https://github.com/mgifford/open-scans/pull/607), not merged. Commits
+  `c0c07815` (preflight gate), `1caf9d68` (branch CI and draft PRs) and
+  `5ca29100` (docs), plus this handoff commit.
+- **What changed:** deleted the scheduled weekday DeepSeek wrap-up task; no
+  scheduled LLM checker remains. Added `npm run wrap-up:preflight`
+  (`scripts/session-wrap-up.mjs --preflight`): silent with exit 0 when local
+  work is pushed or already merged (including squash merges), exit 1 with
+  reasons for uncommitted files, stashes or unpushed commits. `unit-tests.yml`
+  now runs lint and tests for pushes to every branch.
+  `.github/workflows/draft-pr.yml` opens a draft PR for a pushed non-main
+  branch without an open PR (skips Dependabot, never overwrites, never merges).
+  Enabled the repository Actions setting allowing `GITHUB_TOKEN` to create pull
+  requests. Updated `docs/SESSION-WRAP-UP.md` and `AGENTS.md`: wrap-up is
+  on-demand only, pushed work gets CI and a draft PR, and `pull_request`
+  workflows on a token-created PR may be `action_required`.
+- **Verified:** local Node v22.23.5 — `npm run lint` exit 0; `node --test
+  tests/unit/session-wrap-up.test.mjs tests/unit/wrap-up-workflows.test.mjs`
+  14 passed, 0 failed; `node --test tests/unit/*.test.mjs` 1,746 tests, 1,745
+  passed, 1 skipped, 0 failed, exit 0. Both workflow YAML files parse. On
+  GitHub, push run `53207159433` (`Draft PR for pushed branches`) succeeded and
+  opened draft PR #607. The push Unit Tests run for `5ca29100` was in progress
+  at handoff; `pull_request` runs for the token-created PR were
+  `action_required`.
+- **Not verified / open:** final GitHub Actions result for the last commit on
+  this branch; no live dirty/stashed session was exercised through the
+  preflight wrapper. The Actions setting change is outside git
+  (`can_approve_pull_request_reviews=true`, default workflow permissions still
+  `read`).
+- **Next safe step:** review draft PR #607 and confirm its push-triggered Unit
+  Tests result. After merge, use `npm run wrap-up:preflight` only as a gate and
+  request "wrap up" on demand; do not re-add a scheduled LLM checker.
 
 ## 2026-12-30 user-preference P1o gated animation API weak signals (#556, PR #591)
 
