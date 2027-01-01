@@ -7,17 +7,25 @@
  * skeleton, so the human or agent can make an informed decision.
  *
  * Usage:
- *   node scripts/session-wrap-up.mjs            # human-readable
- *   node scripts/session-wrap-up.mjs --json     # machine-readable
+ *   node scripts/session-wrap-up.mjs                      # human-readable
+ *   node scripts/session-wrap-up.mjs --json               # machine-readable
+ *   node scripts/session-wrap-up.mjs --preflight          # silent when clean, exit 1 when local work remains
+ *   node scripts/session-wrap-up.mjs --preflight --json   # machine-readable preflight
  */
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
+
+function runResult(command, args = []) {
+  const result = spawnSync(command, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  return {
+    ok: result.status === 0,
+    stdout: (result.stdout ?? "").trim(),
+    stderr: (result.stderr ?? "").trim(),
+    status: result.status
+  };
+}
 
 function run(command, args = []) {
-  try {
-    return execFileSync(command, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
-  } catch (error) {
-    return error?.stdout?.trim?.() ?? "";
-  }
+  return runResult(command, args).stdout;
 }
 
 function hasCommand(command) {
@@ -124,12 +132,115 @@ export function formatWrapUp(state) {
   return lines.join("\n");
 }
 
+function gitRefExists(ref) {
+  return runResult("git", ["rev-parse", "--verify", "--quiet", ref]).ok;
+}
+
+/**
+ * True when every path changed on this branch has the same content on
+ * origin/main. A squash-merged branch (different commit, same files) is
+ * therefore finished, not unpushed work.
+ */
+function branchContentMatchesMain() {
+  const head = run("git", ["rev-parse", "HEAD"]);
+  const mergeBase = head ? run("git", ["merge-base", "origin/main", head]) : "";
+  if (!head || !mergeBase) return false;
+  if (mergeBase === head) return true;
+  const paths = run("git", ["diff", "--name-only", mergeBase, head]).split("\n").filter(Boolean);
+  if (paths.length === 0) return true;
+  const main = run("git", ["rev-parse", "origin/main"]);
+  for (const path of paths) {
+    const headBlob = run("git", ["rev-parse", "--verify", "--quiet", `${head}:${path}`]);
+    const mainBlob = run("git", ["rev-parse", "--verify", "--quiet", `${main}:${path}`]);
+    if (headBlob !== mainBlob) return false;
+  }
+  return true;
+}
+
+/**
+ * Cheap, deterministic local gate for starting an on-demand wrap-up session.
+ * It performs no network or pull-request calls and only reports local work
+ * that has not reached a remote: uncommitted files, stashes, or unpushed
+ * commits. Pushed branches with an open pull request are already on GitHub.
+ */
+export function collectWrapUpPreflight({ now = new Date() } = {}) {
+  const generatedAt = now.toISOString();
+  const inside = runResult("git", ["rev-parse", "--is-inside-work-tree"]);
+  if (!inside.ok || inside.stdout !== "true") {
+    return {
+      generatedAt,
+      branch: "(unknown)",
+      needsAttention: true,
+      reasons: ["not inside a git working tree"],
+      uncommittedFiles: [],
+      stashes: []
+    };
+  }
+
+  const branch = run("git", ["branch", "--show-current"]) || "(detached)";
+  const status = run("git", ["status", "--porcelain"]);
+  const uncommittedFiles = status ? status.split("\n").filter(Boolean) : [];
+  const stashes = run("git", ["stash", "list"]).split("\n").filter(Boolean);
+  const reasons = [];
+  if (uncommittedFiles.length > 0) reasons.push(`${uncommittedFiles.length} uncommitted file(s)`);
+  if (stashes.length > 0) reasons.push(`${stashes.length} stash(es)`);
+
+  if (!gitRefExists("origin/main")) {
+    reasons.push("origin/main is unavailable; fetch before relying on this check");
+  } else if (branch === "main") {
+    const ahead = Number(run("git", ["rev-list", "--count", "origin/main..HEAD"]) || 0);
+    if (ahead > 0) reasons.push(`${ahead} local commit(s) ahead of origin/main`);
+  } else {
+    const upstream = run("git", ["rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}"]);
+    if (upstream && gitRefExists(upstream)) {
+      const unpushed = Number(run("git", ["rev-list", "--count", `${upstream}..HEAD`]) || 0);
+      if (unpushed > 0) reasons.push(`${unpushed} local commit(s) not pushed to ${upstream}`);
+    } else if (!branchContentMatchesMain()) {
+      const local = Number(run("git", ["rev-list", "--count", "origin/main..HEAD"]) || 0);
+      reasons.push(local > 0
+        ? `${local} local commit(s) are not on origin/main or a pushed branch`
+        : "branch changes are not on origin/main or a pushed branch");
+    }
+  }
+
+  return {
+    generatedAt,
+    branch,
+    needsAttention: reasons.length > 0,
+    reasons,
+    uncommittedFiles,
+    stashes
+  };
+}
+
+export function formatWrapUpPreflight(state) {
+  const lines = [];
+  lines.push(`# Session wrap-up preflight — ${state.generatedAt}`);
+  lines.push("");
+  lines.push(`Branch: ${state.branch}`);
+  lines.push("Local work needs wrap-up:");
+  for (const reason of state.reasons) lines.push(`- ${reason}`);
+  lines.push("");
+  lines.push("Run `npm run wrap-up`, then follow docs/SESSION-WRAP-UP.md.");
+  return lines.join("\n");
+}
+
 const isMain = import.meta.url === `file://${process.argv[1]}`;
 if (isMain) {
-  const state = collectWrapUpState();
-  if (process.argv.includes("--json")) {
-    process.stdout.write(JSON.stringify(state, null, 2) + "\n");
+  if (process.argv.includes("--preflight")) {
+    const state = collectWrapUpPreflight();
+    if (process.argv.includes("--json")) {
+      process.stdout.write(JSON.stringify(state, null, 2) + "\n");
+    } else if (state.needsAttention) {
+      process.stdout.write(formatWrapUpPreflight(state) + "\n");
+    }
+    process.exitCode = state.needsAttention ? 1 : 0;
   } else {
-    process.stdout.write(formatWrapUp(state) + "\n");
+    const state = collectWrapUpState();
+    if (process.argv.includes("--json")) {
+      process.stdout.write(JSON.stringify(state, null, 2) + "\n");
+    } else {
+      process.stdout.write(formatWrapUp(state) + "\n");
+    }
   }
 }
