@@ -98,7 +98,7 @@ function stripReportHtmlWhitespace(html) {
         protectedTag = line.match(/<(textarea|pre)\b/i)[1].toLowerCase();
       }
       const output = protectedTag ? line : line.replace(/[ \t]+$/, "");
-      if (protectedTag && new RegExp(`</${protectedTag}>`, "i").test(line)) {
+      if (protectedTag && line.toLowerCase().includes(`</${protectedTag}>`)) {
         protectedTag = null;
       }
       return output;
