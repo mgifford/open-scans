@@ -214,42 +214,42 @@ export function generateTrendsHtml(trendItems) {
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       color-scheme: light dark;
-      --primary: #0349b4; --on-primary: #ffffff;
+      --primary: #0969da; --on-primary: #ffffff;
       --bg: #f6f8fa;
       --container-bg: #fff;
       --text: #24292f;
-      --muted: #424a53;
+      --muted: #57606a;
       --border: #d0d7de;
-      --success: #044f1e;
-      --danger: #8e0f1c;
-      --warning: #633c01;
+      --success: #1a7f37;
+      --danger: #cf222e;
+      --warning: #9a6700;
       --surface: #f6f8fa;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --primary: #79c0ff; --on-primary: #0d1117;
+        --primary: #58a6ff; --on-primary: #0d1117;
         --bg: #0d1117;
         --container-bg: #161b22;
         --text: #e6edf3;
-        --muted: #b1bac4;
+        --muted: #8b949e;
         --border: #30363d;
-        --success: #7ee787;
-        --danger: #ffb3ac;
-        --warning: #eac54f;
+        --success: #3fb950;
+        --danger: #ff7b72;
+        --warning: #e3b341;
         --surface: #21262d;
       }
     }
     [data-theme="dark"] {
       color-scheme: dark;
-      --primary: #79c0ff; --on-primary: #0d1117; --bg: #0d1117; --container-bg: #161b22; --text: #e6edf3;
-      --muted: #b1bac4; --border: #30363d; --success: #7ee787; --danger: #ffb3ac;
-      --warning: #eac54f; --surface: #21262d;
+      --primary: #58a6ff; --on-primary: #0d1117; --bg: #0d1117; --container-bg: #161b22; --text: #e6edf3;
+      --muted: #8b949e; --border: #30363d; --success: #3fb950; --danger: #ff7b72;
+      --warning: #e3b341; --surface: #21262d;
     }
     [data-theme="light"] {
       color-scheme: light;
-      --primary: #0349b4; --on-primary: #ffffff; --bg: #f6f8fa; --container-bg: #fff; --text: #24292f;
-      --muted: #424a53; --border: #d0d7de; --success: #044f1e; --danger: #8e0f1c;
-      --warning: #633c01; --surface: #f6f8fa;
+      --primary: #0969da; --on-primary: #ffffff; --bg: #f6f8fa; --container-bg: #fff; --text: #24292f;
+      --muted: #57606a; --border: #d0d7de; --success: #1a7f37; --danger: #cf222e;
+      --warning: #9a6700; --surface: #f6f8fa;
     }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); padding: 2rem; }
     .container { max-width: 1200px; margin: 0 auto; background: var(--container-bg); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); padding: 2rem; }
@@ -270,17 +270,24 @@ export function generateTrendsHtml(trendItems) {
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     @media (prefers-contrast: more) {
       :root,
-      [data-theme="light"] { --text: #000000; --muted: #24292f; --primary: #033d8b; --border: #57606a; }
+      [data-theme="light"] { --text: #000000; --muted: #24292f; --primary: #033d8b; --success: #044f1e; --danger: #8e0f1c; --warning: #633c01; --border: #57606a; }
       a { text-decoration: underline; }
     }
     @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
-      :root:not([data-theme]) { --text: #ffffff; --muted: #e6edf3; --primary: #a5d6ff; --border: #b1bac4; }
+      :root:not([data-theme]) { --text: #ffffff; --muted: #e6edf3; --primary: #a5d6ff; --success: #7ee787; --danger: #ffb3ac; --warning: #eac54f; --border: #b1bac4; }
     }
     @media (prefers-contrast: more) {
-      [data-theme="dark"] { --text: #ffffff; --muted: #e6edf3; --primary: #a5d6ff; --border: #b1bac4; }
+      [data-theme="dark"] { --text: #ffffff; --muted: #e6edf3; --primary: #a5d6ff; --success: #7ee787; --danger: #ffb3ac; --warning: #eac54f; --border: #b1bac4; }
     }
+    /* Less contrast: softer paper and ink. Text still meets WCAG AA. */
     @media (prefers-contrast: less) {
+      :root,
+      [data-theme="light"] { --primary: #1f5fae; --on-primary: #faf6ec; --bg: #f4efe3; --container-bg: #faf6ec; --text: #3b3a38; --muted: #5c5a55; --border: #ddd6c8; --success: #19692f; --danger: #b0232d; --warning: #7d5300; --surface: #f4efe3; }
+      [data-theme="dark"] { --primary: #7ab0e8; --on-primary: #1f2226; --bg: #1f2226; --container-bg: #272b30; --text: #cfd2d5; --muted: #aeb3b9; --border: #434950; --success: #6fc47c; --danger: #f09a93; --warning: #d9b45c; --surface: #2e3338; }
       .container { box-shadow: none; }
+    }
+    @media (prefers-contrast: less) and (prefers-color-scheme: dark) {
+      :root:not([data-theme]) { --primary: #7ab0e8; --on-primary: #1f2226; --bg: #1f2226; --container-bg: #272b30; --text: #cfd2d5; --muted: #aeb3b9; --border: #434950; --success: #6fc47c; --danger: #f09a93; --warning: #d9b45c; --surface: #2e3338; }
     }
     @media (prefers-contrast: custom) {
       :root, [data-theme="light"], [data-theme="dark"] {

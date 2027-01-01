@@ -25,9 +25,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  issues: write
-  actions: write
+  contents: read
 
 concurrency:
   group: scan-github-pages
@@ -35,6 +33,10 @@ concurrency:
 
 jobs:
   scan-pages:
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      actions: write
     runs-on: ubuntu-latest
     # For workflow_run events, only proceed when the deployment succeeded.
     # Other conclusions (failure, cancelled, skipped, timed_out) are intentionally
@@ -46,12 +48,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 26
 
@@ -255,6 +257,7 @@ jobs:
   #
   # Reference: https://github.com/github/accessibility-scanner
   github-a11y-scanner:
+    timeout-minutes: 45
     runs-on: ubuntu-latest
     # For workflow_run events, only proceed when the deployment succeeded.
     # Other conclusions (failure, cancelled, skipped, timed_out) are intentionally
@@ -293,7 +296,7 @@ jobs:
         id: a11y-scanner
         if: ${{ steps.setup.outputs.has_token == 'true' }}
         continue-on-error: true
-        uses: github/accessibility-scanner@v2
+        uses: github/accessibility-scanner@7866232dda98e447fed8ec0d7798b322d888fd27 # v2.12.0
         with:
           urls: ${{ steps.setup.outputs.url }}
           repository: ${{ github.repository }}

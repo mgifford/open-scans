@@ -24,11 +24,14 @@ on:
 
 permissions:
   contents: read
-  issues: write
-  models: read
 
 jobs:
   analyse-trends:
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+      models: read
     runs-on: ubuntu-latest
     # Only run after a successful or manually triggered event; skip failed scan runs
     if: >
@@ -40,7 +43,7 @@ jobs:
       # so look before spending time on the checkout and install.
       - name: Determine issues to analyse
         id: select-issues
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         with:
           script: |
             const manualIssueNumber = Number(process.env.MANUAL_ISSUE_NUMBER) || null;
@@ -74,11 +77,11 @@ jobs:
 
       - name: Checkout repository
         if: steps.select-issues.outputs.issue_numbers != '[]'
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Setup Node
         if: steps.select-issues.outputs.issue_numbers != '[]'
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 26
 
@@ -88,7 +91,7 @@ jobs:
 
       - name: Analyse trends and post comments
         if: steps.select-issues.outputs.issue_numbers != '[]'
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         with:
           script: |
             const { spawnSync } = require('child_process');
