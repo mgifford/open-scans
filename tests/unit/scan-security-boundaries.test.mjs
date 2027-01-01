@@ -147,7 +147,7 @@ test("scan-request separates the read-only scan job from the write-capable publi
   assert.doesNotMatch(blocks.scan, /^\s+\w+: write$/m);
   assert.match(blocks.scan, /persist-credentials: false/);
   assert.match(blocks.scan, /name: Upload scan output/);
-  assert.match(blocks.scan, /actions\/upload-artifact@v7/);
+  assert.match(blocks.scan, /actions\/upload-artifact@[0-9a-f]{40} # v7\./);
   assert.doesNotMatch(blocks.scan, /git push|issues\.createComment|gh workflow run|Commit and push report artifacts/);
 
   assert.match(blocks.publish, /needs: scan/);
@@ -155,7 +155,7 @@ test("scan-request separates the read-only scan job from the write-capable publi
   assert.match(blocks.publish, /issues: write/);
   assert.match(blocks.publish, /actions: write/);
   assert.match(blocks.publish, /name: Download scan output/);
-  assert.match(blocks.publish, /actions\/download-artifact@v7/);
+  assert.match(blocks.publish, /actions\/download-artifact@[0-9a-f]{40} # v7\./);
   assert.match(blocks.publish, /git push origin HEAD:main/);
 });
 
@@ -179,7 +179,7 @@ test("performance-scan separates the read-only scan job from the write-capable p
   assert.match(blocks.publish, /issues: write/);
   assert.match(blocks.publish, /actions: write/);
   assert.match(blocks.publish, /name: Download performance result files/);
-  assert.match(blocks.publish, /actions\/download-artifact@v7/);
+  assert.match(blocks.publish, /actions\/download-artifact@[0-9a-f]{40} # v7\./);
 });
 
 test("QualWeb and Lighthouse browser launches no longer disable the Chromium sandbox", () => {
