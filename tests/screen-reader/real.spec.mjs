@@ -24,16 +24,18 @@ test.beforeEach(({ page }) => serveWorkingTree(page));
 /**
  * Perform an action and return what was spoken because of it. VoiceOver only
  * exposes its latest phrase, so sample often or a later usage hint replaces
- * the phrase that matters.
+ * the phrase that matters. NVDA is silenced at the start of every capture, so
+ * its first one must stay open until the announcement comes: by default it ends
+ * after 1 second, just when the submit form announces its URL check.
  */
 async function listen(page, screenReader, label, action) {
   await screenReader.clearSpokenPhraseLog();
   const phrases = [];
-  const sample = async (step) => {
-    const { spokenPhrase } = await screenReader.capture(step);
+  const sample = async (step, options) => {
+    const { spokenPhrase } = await screenReader.capture(step, options);
     if (spokenPhrase && spokenPhrase !== phrases.at(-1)) phrases.push(spokenPhrase);
   };
-  await sample(action);
+  await sample(action, NAME === "nvda" ? { captureOptions: { initialTimeout: SPEECH_MS } } : undefined);
   const end = Date.now() + SPEECH_MS;
   while (Date.now() < end) await sample(() => page.waitForTimeout(250));
   saveTranscript(`${NAME}-${label}`, METHOD, phrases);
