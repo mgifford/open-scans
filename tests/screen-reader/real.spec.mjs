@@ -8,8 +8,9 @@
  * Run with: npm run test:screen-reader:real (after `npx guidepup setup` and `npx guidepup install`)
  */
 import assert from "node:assert/strict";
-import { screenReaderTest as test } from "@guidepup/playwright";
+import { screenReaderTest } from "@guidepup/playwright";
 import { REPORT_URL, SUBMIT_URL, renderReport, saveTranscript, serveWorkingTree } from "./pages.mjs";
+import { voiceOverOnceTest } from "./voiceover.mjs";
 
 const NAME = process.platform === "darwin" ? "voiceover" : "nvda";
 const METHOD = NAME === "voiceover" ? "Guidepup driving VoiceOver with Playwright WebKit" : "Guidepup driving NVDA with Playwright Chromium";
@@ -17,7 +18,10 @@ const METHOD = NAME === "voiceover" ? "Guidepup driving VoiceOver with Playwrigh
 // Polite announcements wait for current speech to finish, which can take seconds.
 const SPEECH_MS = 8000;
 
-test.use({ screenReaderStartOptions: { capture: true } });
+const test = NAME === "voiceover"
+  ? voiceOverOnceTest
+  : screenReaderTest.extend({ screenReaderStartOptions: { capture: true } });
+
 test.beforeAll(() => renderReport());
 test.beforeEach(({ page }) => serveWorkingTree(page));
 
