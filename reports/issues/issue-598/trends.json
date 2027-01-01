@@ -1,0 +1,32 @@
+{
+  "error": "Insufficient history",
+  "message": "At least 2 scans are required for trend analysis",
+  "latestTotals": {
+    "alfa": 0,
+    "axe": 106,
+    "equalAccess": 0,
+    "qualweb": 0,
+    "accesslint": 0,
+    "combined": 106,
+    "scannedAt": "2027-01-01T06:51:22.297Z",
+    "scannedCount": 53
+  },
+  "latestSystemicPatterns": [
+    {
+      "ruleId": "axe:meta-refresh",
+      "pageCount": 52,
+      "pages": [
+        "https://www.maryland.gov/",
+        "https://www.maryland.gov/accessibility-policy",
+        "https://www.maryland.gov/services",
+        "https://www.maryland.gov/business-and-work/service-and-volunteerism",
+        "https://www.maryland.gov/services/certificates-and-public-records",
+        "https://www.maryland.gov/services/driving-and-transportation",
+        "https://www.maryland.gov/services/education",
+        "https://www.maryland.gov/services/public-safety",
+        "https://www.maryland.gov/services/recreational-permits-and-licenses",
+        "https://www.maryland.gov/services/taxes"
+      ]
+    }
+  ]
+}

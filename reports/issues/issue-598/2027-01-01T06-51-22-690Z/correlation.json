@@ -1,0 +1,3877 @@
+{
+  "schemaVersion": "a11y-correlation/1",
+  "generatedAt": "2027-01-01T06:51:22.433Z",
+  "issueNumber": 598,
+  "scanTitle": "https://maryland.gov/",
+  "algorithm": {
+    "correlationVersion": "correlation/1",
+    "semanticsVersion": "rule-semantics/1",
+    "mappingRegistryVersion": "2026-11-23T14:04:19.263Z"
+  },
+  "counts": {
+    "rawObservations": 106,
+    "repeatedObservations": 0,
+    "correlatedObservations": 0,
+    "singleEngineObservations": 106,
+    "insufficientEvidenceObservations": 0,
+    "notComparableObservations": 0,
+    "correlatedIssues": 0,
+    "verifiedEquivalentFindings": 0,
+    "versionMismatchedFindings": 0,
+    "inferredEquivalentFindings": 0,
+    "singleEngineFindings": 106,
+    "relatedFindings": 0,
+    "targetDisagreements": 1
+  },
+  "reconciliation": {
+    "observationsAccountedFor": 106,
+    "rawObservations": 106,
+    "complete": true,
+    "note": "Each observation has exactly one disposition. Correlation never removes evidence, and explicit pass evidence is not inferred from engine silence."
+  },
+  "issues": [],
+  "singles": [
+    {
+      "url": "https://www.maryland.gov/services",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:0da7cd2aefe72f56abc85c4dd501c3f87523f5432b979090edbd63ca0447ef89:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "01bbba06d27af43f78d5bcd56d57082b474bb1a68af90da0c3602714295472ee"
+      ],
+      "observations": [
+        {
+          "observationId": "01bbba06d27af43f78d5bcd56d57082b474bb1a68af90da0c3602714295472ee",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:6ec92e698ef76b2f72b5cbe764cf36de1bbe7dd005b48ae2e99b201e23ba99cf:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "051a729d4c39859b4065c68f4ee2e758d2c606416f5c98a7cbb14922faed2459"
+      ],
+      "observations": [
+        {
+          "observationId": "051a729d4c39859b4065c68f4ee2e758d2c606416f5c98a7cbb14922faed2459",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/your-government/elections-and-voting",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:a9d21e4fee962c98b4153f2f2af65fe5db8a5f83abfd686f501a82abe73b3afa:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "06e881fb0e4d0d42209ed7e6edd571b5f5b252a11706d431eb781c03c426768d"
+      ],
+      "observations": [
+        {
+          "observationId": "06e881fb0e4d0d42209ed7e6edd571b5f5b252a11706d431eb781c03c426768d",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/39/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/driving-and-transportation",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:451da3cf4bf846da91eb70a0e604e03b4666deeef1350713c95f6fc7d4a8feaf:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "0b3c1ae07d4b0a9abc016e4e6bbfd2a3ebd852ddf77f072481a3d56ccf3e814c"
+      ],
+      "observations": [
+        {
+          "observationId": "0b3c1ae07d4b0a9abc016e4e6bbfd2a3ebd852ddf77f072481a3d56ccf3e814c",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/business-and-work",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:60084656dae60fab791e7de148dd328a81044d102bd46a066187b8bc5110f538:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1091d1b47d75c06e11611d328c815bce225ae8f0f534b126bbd7ab8e388a2a98"
+      ],
+      "observations": [
+        {
+          "observationId": "1091d1b47d75c06e11611d328c815bce225ae8f0f534b126bbd7ab8e388a2a98",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/17/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/families-and-children",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:14c3a7b5c861c250b57bd9cf800011da46bca8fb8751bf38362f29af8c3058df:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "112287c36a7859b1cfd9bc9f7fabf3ff76f7d759f34b539c9da281cdfcfed009"
+      ],
+      "observations": [
+        {
+          "observationId": "112287c36a7859b1cfd9bc9f7fabf3ff76f7d759f34b539c9da281cdfcfed009",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/23/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/visit-and-explore",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:6436f2642fa64c000fb24ba0e198604715e152290c78356014d8a159fa45c664:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "128978be9033a85f8e024715455552c4d9d7d09de2925b26cd20300a5640abab"
+      ],
+      "observations": [
+        {
+          "observationId": "128978be9033a85f8e024715455552c4d9d7d09de2925b26cd20300a5640abab",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/20/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/food-and-nutrition",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:619bd9482d3a9696d434b4a366410c35fa5d27b279d29e5244b595fd9164bbf1:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "13b82250ef32cdd9e99d5a4bde6bc42c98cf1f544fed789c48851344b5f75862"
+      ],
+      "observations": [
+        {
+          "observationId": "13b82250ef32cdd9e99d5a4bde6bc42c98cf1f544fed789c48851344b5f75862",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/25/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/business-and-work/doing-business-maryland",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:558c41b5c056664e9782766d739b4b57fdf11649685b47fa728174a810309d8d:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "16ec96928ed32cd63b378838652599c45fc41a4113c998db2a1f86bbe38b7730"
+      ],
+      "observations": [
+        {
+          "observationId": "16ec96928ed32cd63b378838652599c45fc41a4113c998db2a1f86bbe38b7730",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/taxes/property-taxes-and-ground-rent",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:739fdc54949ecc70f91d395b104fa0545c3c0dfe561c3c1dc5366c6f111fd8e1:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "17ed19b7a624da7d0cc2053b2a69448d3ebe31ddf7d580ab27c546107ffd5c1f"
+      ],
+      "observations": [
+        {
+          "observationId": "17ed19b7a624da7d0cc2053b2a69448d3ebe31ddf7d580ab27c546107ffd5c1f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/45/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/your-government/public-records",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:38ef6169a1eddd51fe15f85d9be7af6588eae1e983c92c6b594bf15737f24510:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1962600f5fe3dbd944f828a2a7638bcc113c96755a559c5c8aadb931fa0c42d2"
+      ],
+      "observations": [
+        {
+          "observationId": "1962600f5fe3dbd944f828a2a7638bcc113c96755a559c5c8aadb931fa0c42d2",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/42/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/business-and-work/job-and-career-support",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:50f9fbbbf77c2d86df1e67512dfe796ee41ba37538137d3f5ec5a9e2eeefdfd2:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1aca070c42e7443766edec7ae5472e911aad3760472b68d42c6fa99d3625a33c"
+      ],
+      "observations": [
+        {
+          "observationId": "1aca070c42e7443766edec7ae5472e911aad3760472b68d42c6fa99d3625a33c",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/13/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/driving-and-transportation/public-transportation",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:79fc675ef39d38be4eb795cad7378a145ff21c987bff9a621344317d46a16be1:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1b4785fdac884000e4fbe73f2256c9a4fb602398594273d7d334354c56dc4daf"
+      ],
+      "observations": [
+        {
+          "observationId": "1b4785fdac884000e4fbe73f2256c9a4fb602398594273d7d334354c56dc4daf",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/50/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/accessibility-policy",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:1c94b3d2725c100cc628bcf88a7b66ba3c6cbaaad3b1cd5b6dfad26ecd58a6e4:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "1d1e3001d53dca27b5cbef9292b1629cd71399d484d0948dfd722c7002170c90"
+      ],
+      "observations": [
+        {
+          "observationId": "1d1e3001d53dca27b5cbef9292b1629cd71399d484d0948dfd722c7002170c90",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/visit-and-explore/explore-maryland",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ce940932903cb8b089cfddfffa65479c45307a54581689f794b4194faf3071a8:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "21b80419c792a9c878c03693328847b2e744a0d65f42467153bf9b30528ebc48"
+      ],
+      "observations": [
+        {
+          "observationId": "21b80419c792a9c878c03693328847b2e744a0d65f42467153bf9b30528ebc48",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/37/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/driving-and-transportation/commuting",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:815ed17252743f1db3247bcd7c1b2994f6680daab1fb2f52ae27cc65c2d970be:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2575f65ef20a75ece8528268d9f972bf548ddb8285ab3ab1d03dfd66ed496b45"
+      ],
+      "observations": [
+        {
+          "observationId": "2575f65ef20a75ece8528268d9f972bf548ddb8285ab3ab1d03dfd66ed496b45",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/11/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/financial-assistance",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ea58dac0b615afdb3f6f5b844649b359b80da9f84610183e377dc3b0b6a16066:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "272faaaa308ca032981aece6b090e21abffc1dafdd8ac554d7cd37f430656e8f"
+      ],
+      "observations": [
+        {
+          "observationId": "272faaaa308ca032981aece6b090e21abffc1dafdd8ac554d7cd37f430656e8f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/24/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/driving-and-transportation/public-transportation",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:79fc675ef39d38be4eb795cad7378a145ff21c987bff9a621344317d46a16be1:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "29ba081b5823dd6403f5624c95b6bd3a2aa977b01ee6bb2a96611c5950d13fe1"
+      ],
+      "observations": [
+        {
+          "observationId": "29ba081b5823dd6403f5624c95b6bd3a2aa977b01ee6bb2a96611c5950d13fe1",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/50/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/visit-and-explore/explore-maryland",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ce940932903cb8b089cfddfffa65479c45307a54581689f794b4194faf3071a8:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "2c25a6c0182cd78303e3005777a90a052aec364a21c9b9630782a8530a71465f"
+      ],
+      "observations": [
+        {
+          "observationId": "2c25a6c0182cd78303e3005777a90a052aec364a21c9b9630782a8530a71465f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/37/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/taxes/business-taxes",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:7061d196ab1290a9231bb63b37511a94de5e8828ad9f57b3dc6f06a929a88bf6:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3291c80e81bca1ae7847f0c62eb94c34d75c6188e69d198733551d849819498d"
+      ],
+      "observations": [
+        {
+          "observationId": "3291c80e81bca1ae7847f0c62eb94c34d75c6188e69d198733551d849819498d",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/52/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/business-and-work",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:60084656dae60fab791e7de148dd328a81044d102bd46a066187b8bc5110f538:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "32c8e263b84e400904b4b1147d9a375b64dd922ab809e2704593bb3791fa1e54"
+      ],
+      "observations": [
+        {
+          "observationId": "32c8e263b84e400904b4b1147d9a375b64dd922ab809e2704593bb3791fa1e54",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/17/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/your-government/government-documents",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:9c165fdb046ed4e442aab1edce8e4d22662eaf878ab664b5bf1f9826a4aeab24:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "33ccd37978e4a699a43945906142e08be13a1a2be64ad34d037e5e532c0d2426"
+      ],
+      "observations": [
+        {
+          "observationId": "33ccd37978e4a699a43945906142e08be13a1a2be64ad34d037e5e532c0d2426",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/41/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/partners",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:22c7c5254ec7bcf4293e2408b86f5a9953690fa1259eb62d341c6217c70dca44:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "347a91838b4b957d6c23d3e31f444e292299edc2df5ec7a9da26847f0753670e"
+      ],
+      "observations": [
+        {
+          "observationId": "347a91838b4b957d6c23d3e31f444e292299edc2df5ec7a9da26847f0753670e",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/29/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/terms-use",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:4da23948eed0a985815988f26fefcdb0ed66a699d56881ac8bcc528e1fe15ffa:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "374980d8c6a79196c2919d024614fcd5dea7e6a80f652d5d6f0c4f7a7c69e0a5"
+      ],
+      "observations": [
+        {
+          "observationId": "374980d8c6a79196c2919d024614fcd5dea7e6a80f652d5d6f0c4f7a7c69e0a5",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/19/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/your-government",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:d855a9808bdc9fe5eac0c484c8bbddd63f406e18e25308d58840a4a6116b9821:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3a292be224c7bbf3b5bb4605f9c3b7af4059674e565fa641b1a19a6daa19fa5c"
+      ],
+      "observations": [
+        {
+          "observationId": "3a292be224c7bbf3b5bb4605f9c3b7af4059674e565fa641b1a19a6daa19fa5c",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/22/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:eee4a081dc0ae84c8cb0d09d2924f30727eb21ba52422302d1c28a91e416b2e7:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3a8b2a89b580e816d9b940bb69472f98c585a4eeb103c4d6ffa2d2f15c7150a1"
+      ],
+      "observations": [
+        {
+          "observationId": "3a8b2a89b580e816d9b940bb69472f98c585a4eeb103c4d6ffa2d2f15c7150a1",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/16/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/driving-and-transportation/commuting",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:815ed17252743f1db3247bcd7c1b2994f6680daab1fb2f52ae27cc65c2d970be:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3c37d04be0ff828ad7b8adfd60dbd29d1c1afc98cf3f876bd268fa785569b441"
+      ],
+      "observations": [
+        {
+          "observationId": "3c37d04be0ff828ad7b8adfd60dbd29d1c1afc98cf3f876bd268fa785569b441",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/11/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/health-and-medical",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:fc7657d9ef6b72a448c34aba67f168991337737ba2816971b6af70979ef363a9:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "3c6fb9a50f0277d758d5308d5ba0e66c87c8f8639756d346eb21353ca42b8bca"
+      ],
+      "observations": [
+        {
+          "observationId": "3c6fb9a50f0277d758d5308d5ba0e66c87c8f8639756d346eb21353ca42b8bca",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/26/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/taxes/individual-taxes",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:2669569b7cb005d6525ab04a20f5f9fe24a4dee4c8e0a1d889335dcbb1b2cb99:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4081af980604ac6bf3afdafa5265e7ca88408d00c94c70e28bf8ac4db6bda0c4"
+      ],
+      "observations": [
+        {
+          "observationId": "4081af980604ac6bf3afdafa5265e7ca88408d00c94c70e28bf8ac4db6bda0c4",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/48/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/education",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:33754bd9da2304b4d73eecabf32b5a1c870dbf0f6d01f87fa3401548629d55e1:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "418b4af3dba8158e7054c9554146fd37072833554b61c30ebeb7b589b2f9fa05"
+      ],
+      "observations": [
+        {
+          "observationId": "418b4af3dba8158e7054c9554146fd37072833554b61c30ebeb7b589b2f9fa05",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/6/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/visit-and-explore/move-maryland",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:21db771bb93056154b7a7b5317a48d803e1a1ff01051621e1ce8153266d6d3fb:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "422785f9e60173acd146b3b072dd5320cbc7c92bbfd02ed229b611e8c15070ee"
+      ],
+      "observations": [
+        {
+          "observationId": "422785f9e60173acd146b3b072dd5320cbc7c92bbfd02ed229b611e8c15070ee",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/38/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/taxes",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:a6e8f592ea2bf1e6a39a34e03b30802cf351b98eec55768cb8479bb02076f726:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4240104c584881aa15fb0804f4c1b7788419b21f224a02d660986deaffdc2104"
+      ],
+      "observations": [
+        {
+          "observationId": "4240104c584881aa15fb0804f4c1b7788419b21f224a02d660986deaffdc2104",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/recreational-permits-and-licenses",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:c50431f436c277efdaa1bca74997e7ce88686d303e104ce9d966ac7b1d996fcb:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "46855d3fca359fba0541a93dc8df24bf9350932c52c641fba4e09f9938544636"
+      ],
+      "observations": [
+        {
+          "observationId": "46855d3fca359fba0541a93dc8df24bf9350932c52c641fba4e09f9938544636",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/recreational-permits-and-licenses",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:c50431f436c277efdaa1bca74997e7ce88686d303e104ce9d966ac7b1d996fcb:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "49e3b999225af371e5633daee8f54e60c69e14cd5ce20028052fbb395ae2512a"
+      ],
+      "observations": [
+        {
+          "observationId": "49e3b999225af371e5633daee8f54e60c69e14cd5ce20028052fbb395ae2512a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/8/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/your-government/federal-representatives",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:82918ec17c6f414107e8a49e1cb248df39be61745fc812bc5ba7a710de27fd17:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4c4c28ef2d3bc262fd143922e574504dd62ba0f7b6fc28293524085780a7041e"
+      ],
+      "observations": [
+        {
+          "observationId": "4c4c28ef2d3bc262fd143922e574504dd62ba0f7b6fc28293524085780a7041e",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/40/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/housing-and-property",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:db470f4058b4c3fdcd06e72c70990e43fbcb44c41ddafb6482cd3deb1172b466:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "4cd4464af6c0a643dcd9d377a4c0698070b4bbb3f25de418030cc952e2defbf6"
+      ],
+      "observations": [
+        {
+          "observationId": "4cd4464af6c0a643dcd9d377a4c0698070b4bbb3f25de418030cc952e2defbf6",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/27/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/food-and-nutrition",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:619bd9482d3a9696d434b4a366410c35fa5d27b279d29e5244b595fd9164bbf1:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "50fd4b20d2307ad66f7ec491349614a98e50aa0b96fed839fa3e73a0e99b790c"
+      ],
+      "observations": [
+        {
+          "observationId": "50fd4b20d2307ad66f7ec491349614a98e50aa0b96fed839fa3e73a0e99b790c",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/25/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/taxes/business-taxes",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:7061d196ab1290a9231bb63b37511a94de5e8828ad9f57b3dc6f06a929a88bf6:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "53d3d286678ed327ed1d0cbc61032250b10def123add3fece153ef7ab8a4b4fa"
+      ],
+      "observations": [
+        {
+          "observationId": "53d3d286678ed327ed1d0cbc61032250b10def123add3fece153ef7ab8a4b4fa",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/52/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:6b03dd1ee25a294918ec5e4b724743441fefd81df8840de6c0c7dc82ab33bda7:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "563e90f9ff0ecccd0439d7f7c5678a20195ac257dfa86251de461180b009ada7"
+      ],
+      "observations": [
+        {
+          "observationId": "563e90f9ff0ecccd0439d7f7c5678a20195ac257dfa86251de461180b009ada7",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/21/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/your-government/state-government",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:7b94cee144b62798b185d159fe000d668e5303e9555b480025b0a8de9c65dc43:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "580df0f15ca90c25e619abd9b815b2219ba185506ac077528a4ad55cbfbc1090"
+      ],
+      "observations": [
+        {
+          "observationId": "580df0f15ca90c25e619abd9b815b2219ba185506ac077528a4ad55cbfbc1090",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/44/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/your-government/government-documents",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:9c165fdb046ed4e442aab1edce8e4d22662eaf878ab664b5bf1f9826a4aeab24:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "59e072048a87cd581000e61547ce95b1da439f3ee1bccc698eac5b493a17d30a"
+      ],
+      "observations": [
+        {
+          "observationId": "59e072048a87cd581000e61547ce95b1da439f3ee1bccc698eac5b493a17d30a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/41/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/your-government/elections-and-voting",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:a9d21e4fee962c98b4153f2f2af65fe5db8a5f83abfd686f501a82abe73b3afa:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "5cff2505550df29917598c2bf64e3371e3314d066a81165f076512b38efa7288"
+      ],
+      "observations": [
+        {
+          "observationId": "5cff2505550df29917598c2bf64e3371e3314d066a81165f076512b38efa7288",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/39/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/people-disabilities",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ab44469ee2d6567995357ad4e10a83015530c4719f5228ae52ce4307f00b60dd:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "5eb5ba5d5439815cfb85a73897654ac9d7c3b994220c8cf6ba71bd5ee6590a95"
+      ],
+      "observations": [
+        {
+          "observationId": "5eb5ba5d5439815cfb85a73897654ac9d7c3b994220c8cf6ba71bd5ee6590a95",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/30/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/business-and-work/doing-business-maryland-government",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:b9cb1776dbf07adcd6866bd3a572b138f9a71d987d5ec70121da8ecc88c32870:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "6194b01b41d57f53bb6bd104444d4bd5e491b4858fabc59f1fa333b075b3bd59"
+      ],
+      "observations": [
+        {
+          "observationId": "6194b01b41d57f53bb6bd104444d4bd5e491b4858fabc59f1fa333b075b3bd59",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/33/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/financial-assistance",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ea58dac0b615afdb3f6f5b844649b359b80da9f84610183e377dc3b0b6a16066:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "61e557a0961bbf9d75b8e416aafec775de4b62076c4931f7666d6c2278e32202"
+      ],
+      "observations": [
+        {
+          "observationId": "61e557a0961bbf9d75b8e416aafec775de4b62076c4931f7666d6c2278e32202",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/24/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/business-and-work/doing-business-maryland-government",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:b9cb1776dbf07adcd6866bd3a572b138f9a71d987d5ec70121da8ecc88c32870:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "65f87e2b2effee4b5cd8ba208967fed2d7781f831f01333ff68300f3aedefc53"
+      ],
+      "observations": [
+        {
+          "observationId": "65f87e2b2effee4b5cd8ba208967fed2d7781f831f01333ff68300f3aedefc53",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/33/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/visit-and-explore",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:6436f2642fa64c000fb24ba0e198604715e152290c78356014d8a159fa45c664:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "711e1c4bb5e44886873102fbe23381db1ab22af9867ecee9cd836748357b923b"
+      ],
+      "observations": [
+        {
+          "observationId": "711e1c4bb5e44886873102fbe23381db1ab22af9867ecee9cd836748357b923b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/20/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/unemployment",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ec9e842cb2108de1f9ea25c43b9446ea9116d5d2634715098c8bb30cf0da88f2:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "71375690f6d144c69824a260bebab4ae59b370048491b6465c14a642780fcd4f"
+      ],
+      "observations": [
+        {
+          "observationId": "71375690f6d144c69824a260bebab4ae59b370048491b6465c14a642780fcd4f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/31/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:eee4a081dc0ae84c8cb0d09d2924f30727eb21ba52422302d1c28a91e416b2e7:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "759673a5db2933cbf585233a437c857c382e1ca4b3193e4c33a5a150f32b789b"
+      ],
+      "observations": [
+        {
+          "observationId": "759673a5db2933cbf585233a437c857c382e1ca4b3193e4c33a5a150f32b789b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/16/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/certificates-and-public-records",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:4895831487cdd9e88dd439867ad11b2f6470caffba6754202350e69d4b1da380:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "763c2ec5341ab37b1ba6a68e5a4be8e9c37e50d0212a168aca60ee8b3e056233"
+      ],
+      "observations": [
+        {
+          "observationId": "763c2ec5341ab37b1ba6a68e5a4be8e9c37e50d0212a168aca60ee8b3e056233",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/4/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/certificates-and-public-records",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:4895831487cdd9e88dd439867ad11b2f6470caffba6754202350e69d4b1da380:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "76e13f3d981bd84d920acffc327571a24c0fb40d733a02ee9773be28293678a7"
+      ],
+      "observations": [
+        {
+          "observationId": "76e13f3d981bd84d920acffc327571a24c0fb40d733a02ee9773be28293678a7",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/4/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/business-and-work/service-and-volunteerism",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:f1cf6b40d8acb8041b91bc6237bdbb4cddd75bd942d02e9368557c46a6676b05:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "79bcaa5cf8b5b3a0915aa73e4e7528fafdd43fb8c4a1a6bb70699bf4b107b38a"
+      ],
+      "observations": [
+        {
+          "observationId": "79bcaa5cf8b5b3a0915aa73e4e7528fafdd43fb8c4a1a6bb70699bf4b107b38a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/taxes",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:a6e8f592ea2bf1e6a39a34e03b30802cf351b98eec55768cb8479bb02076f726:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "7a17cc6bd91ed6516dfc25ff9ad0b7a8c007f5b07958b51e94367280fc757918"
+      ],
+      "observations": [
+        {
+          "observationId": "7a17cc6bd91ed6516dfc25ff9ad0b7a8c007f5b07958b51e94367280fc757918",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/9/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/public-safety",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:e499df8413bb8336ed75ef9f85085645eaa0fed004f0a71cf8069f7047a3daee:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "82eed08d229f5dfc159c6611650f68905eaaa6b6442cf526d3ebb23fd6c0f209"
+      ],
+      "observations": [
+        {
+          "observationId": "82eed08d229f5dfc159c6611650f68905eaaa6b6442cf526d3ebb23fd6c0f209",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:6b03dd1ee25a294918ec5e4b724743441fefd81df8840de6c0c7dc82ab33bda7:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "859595424e2ad483ff366d00dbd6e8b89edd62b691763b6f4a07034ee6cd1364"
+      ],
+      "observations": [
+        {
+          "observationId": "859595424e2ad483ff366d00dbd6e8b89edd62b691763b6f4a07034ee6cd1364",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/21/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/taxes/individual-taxes",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:2669569b7cb005d6525ab04a20f5f9fe24a4dee4c8e0a1d889335dcbb1b2cb99:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "87bf4d68e0966c94daf7c7d16cc9986872ae3e805139ce895194b057513d2178"
+      ],
+      "observations": [
+        {
+          "observationId": "87bf4d68e0966c94daf7c7d16cc9986872ae3e805139ce895194b057513d2178",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/48/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/business-and-work/state-employees",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:69e04b3c2474614c4fbdb5a65845393bf25e416efcfb717d657150a5500fccdf:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "87f60eab51f81ba255c987f1d038a4bfb634734f05d89233f61648a2d95cac60"
+      ],
+      "observations": [
+        {
+          "observationId": "87f60eab51f81ba255c987f1d038a4bfb634734f05d89233f61648a2d95cac60",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/35/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/older-adults",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ad8b688e249f0696e8543b9ad9728552f88177ee25bc5ff63ec75560ef835b10:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8a756a31d960bdfa4217748f2ff0eb5fcb18aac8efea3b4fc897fdd2365605a7"
+      ],
+      "observations": [
+        {
+          "observationId": "8a756a31d960bdfa4217748f2ff0eb5fcb18aac8efea3b4fc897fdd2365605a7",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/28/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/public-safety/environment",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:b31e7c515122a5d5e4a1864974eeed49cac6d2336fd600b69065d13dcf0dcdec:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8b36a545482ac9558b1a00517e796d75c2edda49248d4567fc3b2676ada45dcd"
+      ],
+      "observations": [
+        {
+          "observationId": "8b36a545482ac9558b1a00517e796d75c2edda49248d4567fc3b2676ada45dcd",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/47/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/business-and-work/service-and-volunteerism",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:f1cf6b40d8acb8041b91bc6237bdbb4cddd75bd942d02e9368557c46a6676b05:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8c663d3c6479c0081c78a240cc82808f3ba685c3bbff50cfb7e9521968e72804"
+      ],
+      "observations": [
+        {
+          "observationId": "8c663d3c6479c0081c78a240cc82808f3ba685c3bbff50cfb7e9521968e72804",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/3/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/education",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:33754bd9da2304b4d73eecabf32b5a1c870dbf0f6d01f87fa3401548629d55e1:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8f95881205ed58ff0dc5f7ab9c34a53b2200d03b794442a49e4f202521290d3f"
+      ],
+      "observations": [
+        {
+          "observationId": "8f95881205ed58ff0dc5f7ab9c34a53b2200d03b794442a49e4f202521290d3f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/6/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/your-government/state-agencies-and-departments",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ff13893de98eee19dbd0ee7d947b706920d1c26769bfb6f35af4c02bad89df2a:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "8ff3db1d78e153ce538c075c1f4263e4d78bb0ff3781baeaeb52168d5853db7b"
+      ],
+      "observations": [
+        {
+          "observationId": "8ff3db1d78e153ce538c075c1f4263e4d78bb0ff3781baeaeb52168d5853db7b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/driving-and-transportation/drivers-and-motor-vehicles",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:14b9f7c6d6ab43fe535c023c22d394313fb0c882346e449cfbb79e5251cb671b:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "912d74e830dee6770868869250a2a893e68de2dca0bc67e0137770bb750ee287"
+      ],
+      "observations": [
+        {
+          "observationId": "912d74e830dee6770868869250a2a893e68de2dca0bc67e0137770bb750ee287",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/12/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/your-government/federal-representatives",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:82918ec17c6f414107e8a49e1cb248df39be61745fc812bc5ba7a710de27fd17:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "9239a3abdf5403f4f78042e27696106cc5fa09bc26da62a52d256f23a6491bea"
+      ],
+      "observations": [
+        {
+          "observationId": "9239a3abdf5403f4f78042e27696106cc5fa09bc26da62a52d256f23a6491bea",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/40/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/terms-use",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:4da23948eed0a985815988f26fefcdb0ed66a699d56881ac8bcc528e1fe15ffa:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "943bab3e6f89676d0677cc87a09a6eeb56accabfb61d3ebe668a2fd7db042b9b"
+      ],
+      "observations": [
+        {
+          "observationId": "943bab3e6f89676d0677cc87a09a6eeb56accabfb61d3ebe668a2fd7db042b9b",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/19/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/404",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:2635ce93570dd1129837230d90d3a94d063b47351ca49100042fbc0c12e256ad:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "95bd8a8185dde6abfdc5169fd8cc3b430d6a4cf3574d3404e1dbfbd640a79add"
+      ],
+      "observations": [
+        {
+          "observationId": "95bd8a8185dde6abfdc5169fd8cc3b430d6a4cf3574d3404e1dbfbd640a79add",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/your-government/state-government",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:7b94cee144b62798b185d159fe000d668e5303e9555b480025b0a8de9c65dc43:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "966611e47e9acd7c2933104f5e2c8dbefe12f0f718abb1f5af5a68f8adc34831"
+      ],
+      "observations": [
+        {
+          "observationId": "966611e47e9acd7c2933104f5e2c8dbefe12f0f718abb1f5af5a68f8adc34831",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/44/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/business-and-work/doing-business-maryland",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:558c41b5c056664e9782766d739b4b57fdf11649685b47fa728174a810309d8d:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "98c6f33e7c1375c8fc42a9f095995e5ba3a2cbd08695376562213cfbe0bc25b4"
+      ],
+      "observations": [
+        {
+          "observationId": "98c6f33e7c1375c8fc42a9f095995e5ba3a2cbd08695376562213cfbe0bc25b4",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/32/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/business-and-work/unemployment-employers-and-businesses",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:4dabcb46685b7206d58fac77139d47718742b19b855e9a4379ab2719682d8e0d:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "9f5566be4b3c2ddbb85a55653bf2b646d687de33ba95140502b3f8619518ad02"
+      ],
+      "observations": [
+        {
+          "observationId": "9f5566be4b3c2ddbb85a55653bf2b646d687de33ba95140502b3f8619518ad02",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/36/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/public-safety/safety-and-crime-prevention",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:efba76fd346d7d8342b768418cea060b9727171ecadc5ecf1b203dd560d8eb02:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a1642ca6584b60951d4095a41c810b86fca95ec341f5ab1d1cd21161035f8968"
+      ],
+      "observations": [
+        {
+          "observationId": "a1642ca6584b60951d4095a41c810b86fca95ec341f5ab1d1cd21161035f8968",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/51/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/driving-and-transportation",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:451da3cf4bf846da91eb70a0e604e03b4666deeef1350713c95f6fc7d4a8feaf:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a3dda6541eb739d74e2ea9b19dfccaebe191e3b45c089d051c83e7932bf91050"
+      ],
+      "observations": [
+        {
+          "observationId": "a3dda6541eb739d74e2ea9b19dfccaebe191e3b45c089d051c83e7932bf91050",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/5/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:0da7cd2aefe72f56abc85c4dd501c3f87523f5432b979090edbd63ca0447ef89:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a475718475dae3cb0f20eeaec21b92f0ce33b58c6baa6a62fb2118ea21aab289"
+      ],
+      "observations": [
+        {
+          "observationId": "a475718475dae3cb0f20eeaec21b92f0ce33b58c6baa6a62fb2118ea21aab289",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/2/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/public-safety/safety-and-crime-prevention",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:efba76fd346d7d8342b768418cea060b9727171ecadc5ecf1b203dd560d8eb02:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "a7a74dc5ac66a2a8d37887dddbfe5d9a9cf92c8af25cc6627a7111d06d18c32a"
+      ],
+      "observations": [
+        {
+          "observationId": "a7a74dc5ac66a2a8d37887dddbfe5d9a9cf92c8af25cc6627a7111d06d18c32a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/51/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:6ec92e698ef76b2f72b5cbe764cf36de1bbe7dd005b48ae2e99b201e23ba99cf:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "abb458e2ac08946c25bf814b7c97a03dfda47c4d53c95073053d9321bebdbb54"
+      ],
+      "observations": [
+        {
+          "observationId": "abb458e2ac08946c25bf814b7c97a03dfda47c4d53c95073053d9321bebdbb54",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/0/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/public-safety/emergency-preparedness",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:0a836db442336641c7e807a5931b1a996e7786eb3688e56707a5e147c8a0647e:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ae6a6b22ff699b54cc6c9fe3811c0f0fbb4565dfb3ebbbf9ff57260c0d57c925"
+      ],
+      "observations": [
+        {
+          "observationId": "ae6a6b22ff699b54cc6c9fe3811c0f0fbb4565dfb3ebbbf9ff57260c0d57c925",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/46/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/visit-and-explore/move-maryland",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:21db771bb93056154b7a7b5317a48d803e1a1ff01051621e1ce8153266d6d3fb:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "af2f1bced9437a16f442cca498633d601b9e414e6c3d2cadca20f6c7d0dc240c"
+      ],
+      "observations": [
+        {
+          "observationId": "af2f1bced9437a16f442cca498633d601b9e414e6c3d2cadca20f6c7d0dc240c",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/38/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/business-and-work/state-employees",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:69e04b3c2474614c4fbdb5a65845393bf25e416efcfb717d657150a5500fccdf:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b3f47f551ec66a8586e821238c3edfc0332487b4a43b4a081fae19aa2fdd4f0d"
+      ],
+      "observations": [
+        {
+          "observationId": "b3f47f551ec66a8586e821238c3edfc0332487b4a43b4a081fae19aa2fdd4f0d",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/35/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/veterans",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:7ed6cc620380a16d15689fc9f0d96978eace94ec90531b86301bdf9faaaef9a2:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b7a358e5e1f89ece3852d44b9beaef797b8423f0a5a875f93c7dd707e0199749"
+      ],
+      "observations": [
+        {
+          "observationId": "b7a358e5e1f89ece3852d44b9beaef797b8423f0a5a875f93c7dd707e0199749",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/49/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/your-government/public-records",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:38ef6169a1eddd51fe15f85d9be7af6588eae1e983c92c6b594bf15737f24510:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "b9f8847048e51ecb5921ca0d86956f8206b412b69b2bf91773cdfc930c9d52a0"
+      ],
+      "observations": [
+        {
+          "observationId": "b9f8847048e51ecb5921ca0d86956f8206b412b69b2bf91773cdfc930c9d52a0",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/42/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/older-adults",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ad8b688e249f0696e8543b9ad9728552f88177ee25bc5ff63ec75560ef835b10:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "bb7b0d66076657050e583d48cd25aa2f1d31c00bc4c3c246b9062a9f80562fc2"
+      ],
+      "observations": [
+        {
+          "observationId": "bb7b0d66076657050e583d48cd25aa2f1d31c00bc4c3c246b9062a9f80562fc2",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/28/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/families-and-children",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:14c3a7b5c861c250b57bd9cf800011da46bca8fb8751bf38362f29af8c3058df:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c157329f6f38657d43c8ea4e035888bb8750a9033549ceae7af9a9cb9be07dfb"
+      ],
+      "observations": [
+        {
+          "observationId": "c157329f6f38657d43c8ea4e035888bb8750a9033549ceae7af9a9cb9be07dfb",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/23/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/your-government/state-agencies-and-departments",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ff13893de98eee19dbd0ee7d947b706920d1c26769bfb6f35af4c02bad89df2a:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c1747bd855efa1f8e31ad3e32474ec248e2584cc1d7b58ef42b86a0e4a81be86"
+      ],
+      "observations": [
+        {
+          "observationId": "c1747bd855efa1f8e31ad3e32474ec248e2584cc1d7b58ef42b86a0e4a81be86",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/43/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/your-government",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:d855a9808bdc9fe5eac0c484c8bbddd63f406e18e25308d58840a4a6116b9821:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c286bb9d1e22a0af4bbb3595d54ed7a60b4319fea75198debd16ef2ea453a3e6"
+      ],
+      "observations": [
+        {
+          "observationId": "c286bb9d1e22a0af4bbb3595d54ed7a60b4319fea75198debd16ef2ea453a3e6",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/22/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/driving-and-transportation/drivers-and-motor-vehicles",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:14b9f7c6d6ab43fe535c023c22d394313fb0c882346e449cfbb79e5251cb671b:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c2906469bae7f7534d368f09697045a051ec898834a4462b156110b89169ab02"
+      ],
+      "observations": [
+        {
+          "observationId": "c2906469bae7f7534d368f09697045a051ec898834a4462b156110b89169ab02",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/12/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/accessibility-policy",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:1c94b3d2725c100cc628bcf88a7b66ba3c6cbaaad3b1cd5b6dfad26ecd58a6e4:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c327e55844df16ab93ec3e752ea070f023d690218bbc9e9c78b0ccc6908f56e1"
+      ],
+      "observations": [
+        {
+          "observationId": "c327e55844df16ab93ec3e752ea070f023d690218bbc9e9c78b0ccc6908f56e1",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/1/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/business-and-work/professional-licenses-and-permits",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:275e4ca659942c6b35444c26c4c75505eb493a69f2e3f2448fd069caeced16c9:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c694a62cfc4dee17f422e7b2c7bfb8e1d4ee47392c405e5627ad735e19f0afba"
+      ],
+      "observations": [
+        {
+          "observationId": "c694a62cfc4dee17f422e7b2c7bfb8e1d4ee47392c405e5627ad735e19f0afba",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/34/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/privacy-and-security-policy",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:96007f87533fbee04788e13ecf9e6f664b2623a8d201c181f25ad2041a0fd010:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c71fe088cd883ce92df92c67eb888584c5476e7a206bacee62eca8b36df7d395"
+      ],
+      "observations": [
+        {
+          "observationId": "c71fe088cd883ce92df92c67eb888584c5476e7a206bacee62eca8b36df7d395",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/health-and-medical",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:fc7657d9ef6b72a448c34aba67f168991337737ba2816971b6af70979ef363a9:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "c9b156e4bf0ab225fe6a4105c99e0f1c768e36d6aaeabed4e077b6457ec69da4"
+      ],
+      "observations": [
+        {
+          "observationId": "c9b156e4bf0ab225fe6a4105c99e0f1c768e36d6aaeabed4e077b6457ec69da4",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/26/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/unemployment",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ec9e842cb2108de1f9ea25c43b9446ea9116d5d2634715098c8bb30cf0da88f2:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "cb5086404c9fce1a87c267e780e68b94a750bbe5ba9f3f4178d8bbc3a1a5df4a"
+      ],
+      "observations": [
+        {
+          "observationId": "cb5086404c9fce1a87c267e780e68b94a750bbe5ba9f3f4178d8bbc3a1a5df4a",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/31/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/privacy-and-security-policy",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:96007f87533fbee04788e13ecf9e6f664b2623a8d201c181f25ad2041a0fd010:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "cfe7b7c8b80f11d2c07c9094caac72e37d534d6967355976ebb3617b8d5cd257"
+      ],
+      "observations": [
+        {
+          "observationId": "cfe7b7c8b80f11d2c07c9094caac72e37d534d6967355976ebb3617b8d5cd257",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/18/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/403",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:bc259c3625aff3056edbe5d021856b24e32824813102b47691ecb43fe0fc263b:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d362155ceccccf394f715bb672396125eef7211060a68e9642561248648671a0"
+      ],
+      "observations": [
+        {
+          "observationId": "d362155ceccccf394f715bb672396125eef7211060a68e9642561248648671a0",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/14/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/business-and-work/unemployment-employers-and-businesses",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:4dabcb46685b7206d58fac77139d47718742b19b855e9a4379ab2719682d8e0d:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d8a833a2a9c7122e708845ec6a400a59dd5bc4b40f9d0ef9eee60595908da297"
+      ],
+      "observations": [
+        {
+          "observationId": "d8a833a2a9c7122e708845ec6a400a59dd5bc4b40f9d0ef9eee60595908da297",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/36/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/public-safety/environment",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:b31e7c515122a5d5e4a1864974eeed49cac6d2336fd600b69065d13dcf0dcdec:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "d9259bf98d46add100cfd07cf7c130d9a20cdd80811f11d8926a79ae5b9bd405"
+      ],
+      "observations": [
+        {
+          "observationId": "d9259bf98d46add100cfd07cf7c130d9a20cdd80811f11d8926a79ae5b9bd405",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/47/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/403",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:bc259c3625aff3056edbe5d021856b24e32824813102b47691ecb43fe0fc263b:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "db5d7d08d4d2b36590799520607ca371267faa88dcb44fb074250c76adbe3597"
+      ],
+      "observations": [
+        {
+          "observationId": "db5d7d08d4d2b36590799520607ca371267faa88dcb44fb074250c76adbe3597",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/14/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/housing-and-property",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:db470f4058b4c3fdcd06e72c70990e43fbcb44c41ddafb6482cd3deb1172b466:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "e6f5eb7d9c6b7c4d0a718efad2ad3921565019b0e3f6879a2de8c79498002579"
+      ],
+      "observations": [
+        {
+          "observationId": "e6f5eb7d9c6b7c4d0a718efad2ad3921565019b0e3f6879a2de8c79498002579",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/27/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/veterans",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:7ed6cc620380a16d15689fc9f0d96978eace94ec90531b86301bdf9faaaef9a2:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "e95d5a3948d48068749fc874f38fa3ed5b1dad5db92803e9afa1e91b43350a5f"
+      ],
+      "observations": [
+        {
+          "observationId": "e95d5a3948d48068749fc874f38fa3ed5b1dad5db92803e9afa1e91b43350a5f",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/49/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/public-safety/emergency-preparedness",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:0a836db442336641c7e807a5931b1a996e7786eb3688e56707a5e147c8a0647e:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "eb17d9620e1674adc4bc55821e64c7d3b88a56ef81e56f6dce3979c85fb8a838"
+      ],
+      "observations": [
+        {
+          "observationId": "eb17d9620e1674adc4bc55821e64c7d3b88a56ef81e56f6dce3979c85fb8a838",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/46/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/404",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:2635ce93570dd1129837230d90d3a94d063b47351ca49100042fbc0c12e256ad:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "eb746874f6064af54da887842e777960e5fd1fb98c522226a034a9aec3d3b8d8"
+      ],
+      "observations": [
+        {
+          "observationId": "eb746874f6064af54da887842e777960e5fd1fb98c522226a034a9aec3d3b8d8",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/15/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/driving-and-transportation/boating",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:5057cfe92a42b2431ec15f9a224f274cb1d735f9aac2fe4624783b2cb22c8313:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ec09c4ec148831e88824cddb34d8b21e46c794734a16c5420a64d1ab55035a86"
+      ],
+      "observations": [
+        {
+          "observationId": "ec09c4ec148831e88824cddb34d8b21e46c794734a16c5420a64d1ab55035a86",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/10/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/taxes/property-taxes-and-ground-rent",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:739fdc54949ecc70f91d395b104fa0545c3c0dfe561c3c1dc5366c6f111fd8e1:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ecf38037704ca38dd2f4b268ce5f7a9f49598458d0d282b96403de5e4fd048fa"
+      ],
+      "observations": [
+        {
+          "observationId": "ecf38037704ca38dd2f4b268ce5f7a9f49598458d0d282b96403de5e4fd048fa",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/45/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/driving-and-transportation/boating",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:5057cfe92a42b2431ec15f9a224f274cb1d735f9aac2fe4624783b2cb22c8313:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "ef48371eea4b562093cb9881b55b1390ce5d5dd1c17a18db2cf2b0e9f40c43a3"
+      ],
+      "observations": [
+        {
+          "observationId": "ef48371eea4b562093cb9881b55b1390ce5d5dd1c17a18db2cf2b0e9f40c43a3",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/10/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/business-and-work/professional-licenses-and-permits",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:275e4ca659942c6b35444c26c4c75505eb493a69f2e3f2448fd069caeced16c9:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "f5eed815f5b893ab1a9f6d10fe2ed6356ee6f270a59e978ceddf12af08663281"
+      ],
+      "observations": [
+        {
+          "observationId": "f5eed815f5b893ab1a9f6d10fe2ed6356ee6f270a59e978ceddf12af08663281",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/34/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/business-and-work/job-and-career-support",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:50f9fbbbf77c2d86df1e67512dfe796ee41ba37538137d3f5ec5a9e2eeefdfd2:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "f7ab64a331e5f209d6a44c4bff201105e019b1db08a4c38ef17b6870a6cdb0ba"
+      ],
+      "observations": [
+        {
+          "observationId": "f7ab64a331e5f209d6a44c4bff201105e019b1db08a4c38ef17b6870a6cdb0ba",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/13/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/services/public-safety",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:e499df8413bb8336ed75ef9f85085645eaa0fed004f0a71cf8069f7047a3daee:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "f80506a0fd285314c5d338b7c4df129d4ad68ba0808e541c2bc5ef1d61403282"
+      ],
+      "observations": [
+        {
+          "observationId": "f80506a0fd285314c5d338b7c4df129d4ad68ba0808e541c2bc5ef1d61403282",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/7/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/partners",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:22c7c5254ec7bcf4293e2408b86f5a9953690fa1259eb62d341c6217c70dca44:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "f8898c9235f1a406e21a1821c07f5651800fddc463b91e76622b2212fc5de3ec"
+      ],
+      "observations": [
+        {
+          "observationId": "f8898c9235f1a406e21a1821c07f5651800fddc463b91e76622b2212fc5de3ec",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/29/axe/failures/0"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    },
+    {
+      "url": "https://www.maryland.gov/benefits/people-disabilities",
+      "family": "act:bc659a",
+      "familyLabel": "ACT bc659a",
+      "targetId": "dom:v1:ab44469ee2d6567995357ad4e10a83015530c4719f5228ae52ce4307f00b60dd:/html[1]/head[1]/meta[6]",
+      "engines": [
+        "axe"
+      ],
+      "actRuleIds": [
+        "bc659a"
+      ],
+      "wcagSc": [],
+      "actVerified": false,
+      "versionAligned": false,
+      "mappingStatus": "act-verified-different-version",
+      "observationIds": [
+        "fe166162c0ebb4de784d78f1394e6c3202235fdd7ecc79177409f463e4d5b3f9"
+      ],
+      "observations": [
+        {
+          "observationId": "fe166162c0ebb4de784d78f1394e6c3202235fdd7ecc79177409f463e4d5b3f9",
+          "engine": "axe",
+          "engineLabel": "axe",
+          "ruleId": "meta-refresh",
+          "nativeLocator": "meta[http-equiv=\"refresh\"]",
+          "locatorType": "css",
+          "resolutionMethod": "css",
+          "framePath": null,
+          "semanticsProvenance": "act-verified",
+          "rawEvidenceRef": "report.json#/results/30/axe/failures/1"
+        }
+      ],
+      "classification": "single-engine",
+      "confidence": "medium",
+      "rationale": "Only one engine reported this failure and no other engine executed for comparison."
+    }
+  ],
+  "related": [],
+  "disagreements": [
+    {
+      "classification": "target-disagreement",
+      "url": "https://www.maryland.gov/",
+      "family": "act:bc659a",
+      "targets": [
+        {
+          "targetId": "dom:v1:6b03dd1ee25a294918ec5e4b724743441fefd81df8840de6c0c7dc82ab33bda7:/html[1]/head[1]/meta[6]",
+          "observationIds": [
+            "563e90f9ff0ecccd0439d7f7c5678a20195ac257dfa86251de461180b009ada7",
+            "859595424e2ad483ff366d00dbd6e8b89edd62b691763b6f4a07034ee6cd1364"
+          ]
+        },
+        {
+          "targetId": "dom:v1:6ec92e698ef76b2f72b5cbe764cf36de1bbe7dd005b48ae2e99b201e23ba99cf:/html[1]/head[1]/meta[6]",
+          "observationIds": [
+            "051a729d4c39859b4065c68f4ee2e758d2c606416f5c98a7cbb14922faed2459",
+            "abb458e2ac08946c25bf814b7c97a03dfda47c4d53c95073053d9321bebdbb54"
+          ]
+        }
+      ],
+      "note": "Engines reported the same failure mechanism on different elements; equivalence is not claimed."
+    }
+  ],
+  "notComparable": []
+}
