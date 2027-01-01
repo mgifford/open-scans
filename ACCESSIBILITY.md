@@ -26,7 +26,7 @@ better testing. See [the methodology](https://mgifford.github.io/open-scans/meth
 
 ### Target Standard
 - **WCAG 2.2 Level AA** - This project strives to meet WCAG 2.2 Level AA standards for all user-facing interfaces.
-- **Text contrast** - Aims for Level AAA (7:1) on the site's own pages, in light and dark, with and without `prefers-contrast: more`. See [Display preferences](docs/DISPLAY-PREFERENCES.md).
+- **Text contrast** - Meets Level AA by default. The site's own pages reach Level AAA (7:1) with `prefers-contrast: more`, and use softer colours with `prefers-contrast: less`, still at AA. See [Display preferences](docs/DISPLAY-PREFERENCES.md).
 
 ### Current Status
 - **Frontend (index.html, reports.html)**: Tested with automated tools, keyboard navigation verified

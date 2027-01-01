@@ -80,8 +80,8 @@ the theme.
 | Preference | Response |
 | --- | --- |
 | `prefers-color-scheme` | Every token set has a dark block; with no `data-theme`, OS changes apply live |
-| `prefers-contrast: more` | Stronger borders, text and links in both themes, underlined links, and a dashed border for disabled buttons |
-| `prefers-contrast: less` | Removes the container shadow, keeps AA text |
+| `prefers-contrast: more` | Text at AAA contrast, stronger borders, text and links in both themes, underlined links, and a dashed border for disabled buttons |
+| `prefers-contrast: less` | Softer surfaces and text, without pure black or white, and no container shadow. Text stays at AA |
 | `prefers-contrast: custom` | Falls back to `Canvas`, `CanvasText` and `LinkText` system colours |
 | `forced-colors` | No `forced-color-adjust: none`; chart bars/labels/lines and the select use system colours |
 | `prefers-reduced-motion: reduce` | The loading spinner stops; the report's smooth scrolling is gated on `no-preference` |
@@ -90,15 +90,14 @@ the theme.
 
 Dark tokens are chosen for contrast, not just inversion. The trends sparkline
 "No data" text and the weekly chart labels used a hard-coded `#57606a`; they now
-use the themed muted token (`#b1bac4` in dark, 8.81:1 on `#161b22`). The weekly
+use the themed muted token (`#8b949e` in dark, 5.62:1 on `#161b22`). The weekly
 charts are drawn with theme classes rather than fixed fills, so they also adapt
 inside forced-colours mode.
 
-Text on the site's own pages aims for WCAG AAA contrast (7:1, or 4.5:1 for large
-text), with AA as the minimum. `tests/unit/contrast-preferences.test.mjs` checks
-light and dark, with and without `prefers-contrast: more`. It fails below AA and
-reports anything below AAA. Generated scan reports still use the earlier palette
-and are not covered.
+Text on the site's own pages meets WCAG AA. With `prefers-contrast: more` it
+reaches AAA (7:1, or 4.5:1 for large text). `tests/unit/contrast-preferences.test.mjs`
+checks light and dark, each with the default, more and less contrast, and fails
+below those levels. Generated scan reports are not covered.
 
 ## Verification
 
@@ -123,8 +122,8 @@ no-JS fallback, print, 320 px, forced colours, axe light/dark).
 
 - Chromium emulation only; Firefox and WebKit are not covered by the committed
   validator.
-- `prefers-contrast: less` cannot be emulated in Playwright's Chromium; the rule
-  is present but its effect was only checked by CSS inspection.
+- Playwright does not accept `prefers-contrast: less`. The contrast test sets it
+  through the Chrome DevTools Protocol instead.
 - No screen reader, speech input, or real OS theme testing is claimed.
 - The theme preference is an enhancement. Automated scanning, the report's
   findings and the manual-assessment record do not depend on it.

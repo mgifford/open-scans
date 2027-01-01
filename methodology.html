@@ -17,17 +17,20 @@
   --text: #24292f;
   --border: #d0d7de;
   --surface: #f6f8fa;
-  --muted: #424a53;
+  --muted: #57606a;
   --focus-ring: #0969da;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --primary: #58a6ff; --link: #79c0ff; --bg: #0d1117; --container-bg: #161b22; --text: #e6edf3; --border: #30363d; --surface: #21262d; --muted: #b1bac4; --focus-ring: #58a6ff; }
+  :root { --primary: #58a6ff; --link: #79c0ff; --bg: #0d1117; --container-bg: #161b22; --text: #e6edf3; --border: #30363d; --surface: #21262d; --muted: #8b949e; --focus-ring: #58a6ff; }
 }
-[data-theme="light"] { color-scheme: light; --primary: #0969da; --link: #0550ae; --bg: #f6f8fa; --container-bg: #ffffff; --text: #24292f; --border: #d0d7de; --surface: #f6f8fa; --muted: #424a53; }
-[data-theme="dark"] { color-scheme: dark; --primary: #58a6ff; --link: #79c0ff; --bg: #0d1117; --container-bg: #161b22; --text: #e6edf3; --border: #30363d; --surface: #21262d; --muted: #b1bac4; }
+[data-theme="light"] { color-scheme: light; --primary: #0969da; --link: #0550ae; --bg: #f6f8fa; --container-bg: #ffffff; --text: #24292f; --border: #d0d7de; --surface: #f6f8fa; --muted: #57606a; }
+[data-theme="dark"] { color-scheme: dark; --primary: #58a6ff; --link: #79c0ff; --bg: #0d1117; --container-bg: #161b22; --text: #e6edf3; --border: #30363d; --surface: #21262d; --muted: #8b949e; }
 @media (prefers-contrast: more) { :root, [data-theme="light"] { --border: #57606a; --text: #000000; --muted: #24292f; --link: #033d8b; } }
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) { :root:not([data-theme]) { --border: #b1bac4; --text: #ffffff; --muted: #e6edf3; --link: #a5d6ff; } }
 @media (prefers-contrast: more) { [data-theme="dark"] { --border: #b1bac4; --text: #ffffff; --muted: #e6edf3; --link: #a5d6ff; } }
+/* Less contrast: softer paper and ink. Text still meets WCAG AA. */
+@media (prefers-contrast: less) { :root, [data-theme="light"] { --primary: #1f5fae; --link: #1f5fae; --bg: #f4efe3; --container-bg: #faf6ec; --text: #3b3a38; --border: #ddd6c8; --surface: #f4efe3; --muted: #5c5a55; } [data-theme="dark"] { --primary: #7ab0e8; --link: #8ab9ea; --bg: #1f2226; --container-bg: #272b30; --text: #cfd2d5; --border: #434950; --surface: #2e3338; --muted: #aeb3b9; } }
+@media (prefers-contrast: less) and (prefers-color-scheme: dark) { :root:not([data-theme]) { --primary: #7ab0e8; --link: #8ab9ea; --bg: #1f2226; --container-bg: #272b30; --text: #cfd2d5; --border: #434950; --surface: #2e3338; --muted: #aeb3b9; } }
 @media (prefers-contrast: custom) { :root { --bg: Canvas; --container-bg: Canvas; --text: CanvasText; --border: CanvasText; --surface: Canvas; --muted: CanvasText; --link: LinkText; --primary: LinkText; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
