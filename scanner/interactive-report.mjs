@@ -42,6 +42,7 @@ import { buildTechnologyContextMap, getTechnologyContextForPages } from "./techn
 import { loadRepairKnowledge, resolveRepairGuidance } from "./repair-guidance.mjs";
 import { readFileSync } from "node:fs";
 import { renderThemePreferenceHtml } from "./preferences.mjs";
+import { describeContrastPreference, renderContrastPreferenceHtml } from "./contrast-preference.mjs";
 import { summarizeEvidence } from "./evidence-model.mjs";
 import { renderHistoryHtml } from "./history-compare.mjs";
 import { renderUserPreferenceEvidenceHtml } from "./user-preference-report.mjs";
@@ -97,7 +98,7 @@ function stripReportHtmlWhitespace(html) {
         protectedTag = line.match(/<(textarea|pre)\b/i)[1].toLowerCase();
       }
       const output = protectedTag ? line : line.replace(/[ \t]+$/, "");
-      if (protectedTag && new RegExp(`</${protectedTag}>`, "i").test(line)) {
+      if (protectedTag && line.toLowerCase().includes(`</${protectedTag}>`)) {
         protectedTag = null;
       }
       return output;
@@ -436,7 +437,7 @@ function renderPatternInventorySection(inventory, esc) {
  * page-level error was recorded. This is deliberately conservative; it is not
  * a conformance judgement.
  */
-function isReliableResult(result) {
+export function isReliableResult(result) {
   if (!result || typeof result !== "object") return false;
   if (result.error) return false;
   if (result.ok === false) return false;
@@ -785,10 +786,13 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
       : `No tracked change was detected in the comparable scan. <a href="#changes">Review changes</a>.`;
   }
 
+  const contrastPreference = describeContrastPreference(summary.contrastPreference);
   const modeItems = [];
   if ((darkModeUrlCount ?? 0) > 0) modeItems.push(`<span title="prefers-color-scheme: dark"><strong>🌙 Dark Mode:</strong> ${darkModeUrlCount} / ${scannedCount} URLs</span>`);
   if ((reducedMotionUrlCount ?? 0) > 0) modeItems.push(`<span title="prefers-reduced-motion: reduce"><strong>⚡ Reduced Motion:</strong> ${reducedMotionUrlCount} / ${scannedCount} URLs</span>`);
-  if ((highContrastUrlCount ?? 0) > 0) modeItems.push(`<span title="prefers-contrast: more"><strong>🔍 High Contrast:</strong> ${highContrastUrlCount} / ${scannedCount} URLs</span>`);
+  if (contrastPreference) {
+    modeItems.push(`<span><strong>🔍 <a href="#more-contrast">More contrast</a>:</strong> ${contrastPreference.needsWork ? "support is missing" : `${summary.contrastPreference.pages.supported} / ${scannedCount} URLs`}</span>`);
+  } else if ((highContrastUrlCount ?? 0) > 0) modeItems.push(`<span title="prefers-contrast: more"><strong>🔍 High Contrast:</strong> ${highContrastUrlCount} / ${scannedCount} URLs</span>`);
   if ((forcedColorsUrlCount ?? 0) > 0) modeItems.push(`<span title="forced-colors: active"><strong>🖥️ Forced Colors:</strong> ${forcedColorsUrlCount} / ${scannedCount} URLs</span>`);
   if ((reducedTransparencyUrlCount ?? 0) > 0) modeItems.push(`<span title="prefers-reduced-transparency: reduce"><strong>🪟 Reduced Transparency:</strong> ${reducedTransparencyUrlCount} / ${scannedCount} URLs</span>`);
   const modeSummaryHtml = modeItems.length > 0
@@ -829,6 +833,7 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     ["#issues", "Native findings"],
     ["#remediation-backlog", "Remediation backlog"],
     ["#improvements", "Beyond AA"],
+    ...(contrastPreference ? [["#more-contrast", "Support for more contrast"]] : []),
     ...(hasAdvisories ? [["#advisories", "Advisories"]] : []),
     ["#changes", "Changes and progress"],
     ["#finding-volume", "Finding volume"],
@@ -2574,6 +2579,12 @@ ${reflowFlagged.map((r) => {
 
     .remediation-workspace { margin: 2rem 0; }
     .action-summary { margin: 1.75rem 0; }
+    #more-contrast p, #more-contrast ul, #more-contrast pre, #more-contrast .table-wrapper { margin: 0.75rem 0; }
+    #more-contrast h3 { margin: 1.5rem 0 0.5rem; }
+    #more-contrast ul { padding-left: 1.5rem; }
+    #more-contrast pre { overflow-x: auto; padding: 0.75rem; background: var(--code-bg); border: 1px solid var(--border); }
+    #more-contrast code { overflow-wrap: anywhere; }
+    #more-contrast pre code { overflow-wrap: normal; }
     .common-issues-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     .common-issues-table caption { text-align: left; padding-bottom: 0.35rem; font-weight: 600; }
     .common-issues-table th, .common-issues-table td { border-bottom: 1px solid var(--border); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
@@ -2780,6 +2791,7 @@ ${engineAccordionHtml}
 
     ${remediationBacklogHtml}
     ${beyondAaHtml}
+    ${renderContrastPreferenceHtml(summary.contrastPreference, escapeHtml)}
     ${advisoriesHtml}
 
     <section id="changes" aria-labelledby="changes-heading">
