@@ -3,43 +3,6 @@
   "diffs": [
     {
       "from": {
-        "scannedAt": "2026-12-19T06:52:02.654Z",
-        "totals": {
-          "alfa": 1637,
-          "axe": 4,
-          "equalAccess": 893,
-          "qualweb": 0,
-          "accesslint": 38,
-          "combined": 2572,
-          "scannedAt": "2026-12-19T06:52:02.654Z",
-          "scannedCount": 50
-        }
-      },
-      "to": {
-        "scannedAt": "2026-12-19T13:20:33.525Z",
-        "totals": {
-          "alfa": 1637,
-          "axe": 4,
-          "equalAccess": 893,
-          "qualweb": 0,
-          "accesslint": 38,
-          "combined": 2572,
-          "scannedAt": "2026-12-19T13:20:33.525Z",
-          "scannedCount": 50
-        }
-      },
-      "change": 0,
-      "trend": "stable",
-      "perScanner": {
-        "alfa": 0,
-        "axe": 0,
-        "equalAccess": 0,
-        "qualweb": 0,
-        "accesslint": 0
-      }
-    },
-    {
-      "from": {
         "scannedAt": "2026-12-19T13:20:33.525Z",
         "totals": {
           "alfa": 1637,
@@ -149,23 +112,47 @@
         "qualweb": 0,
         "accesslint": 0
       }
+    },
+    {
+      "from": {
+        "scannedAt": "2026-12-26T10:44:23.840Z",
+        "totals": {
+          "alfa": 2038,
+          "axe": 4,
+          "equalAccess": 372,
+          "qualweb": 0,
+          "accesslint": 38,
+          "combined": 2452,
+          "scannedAt": "2026-12-26T10:44:23.840Z",
+          "scannedCount": 50
+        }
+      },
+      "to": {
+        "scannedAt": "2027-01-02T07:01:08.825Z",
+        "totals": {
+          "alfa": 1660,
+          "axe": 4,
+          "equalAccess": 206,
+          "qualweb": 0,
+          "accesslint": 38,
+          "combined": 1908,
+          "scannedAt": "2027-01-02T07:01:08.825Z",
+          "scannedCount": 50
+        }
+      },
+      "change": -544,
+      "trend": "improving",
+      "perScanner": {
+        "alfa": -378,
+        "axe": 0,
+        "equalAccess": -166,
+        "qualweb": 0,
+        "accesslint": 0
+      }
     }
   ],
   "latestDiff": {
     "from": {
-      "scannedAt": "2026-12-26T06:32:18.129Z",
-      "totals": {
-        "alfa": 1653,
-        "axe": 4,
-        "equalAccess": 204,
-        "qualweb": 0,
-        "accesslint": 38,
-        "combined": 1899,
-        "scannedAt": "2026-12-26T06:32:18.129Z",
-        "scannedCount": 50
-      }
-    },
-    "to": {
       "scannedAt": "2026-12-26T10:44:23.840Z",
       "totals": {
         "alfa": 2038,
@@ -178,27 +165,40 @@
         "scannedCount": 50
       }
     },
-    "change": 553,
-    "trend": "worsening",
+    "to": {
+      "scannedAt": "2027-01-02T07:01:08.825Z",
+      "totals": {
+        "alfa": 1660,
+        "axe": 4,
+        "equalAccess": 206,
+        "qualweb": 0,
+        "accesslint": 38,
+        "combined": 1908,
+        "scannedAt": "2027-01-02T07:01:08.825Z",
+        "scannedCount": 50
+      }
+    },
+    "change": -544,
+    "trend": "improving",
     "perScanner": {
-      "alfa": 385,
+      "alfa": -378,
       "axe": 0,
-      "equalAccess": 168,
+      "equalAccess": -166,
       "qualweb": 0,
       "accesslint": 0
     }
   },
-  "overallTrend": "worsening",
-  "improvingCount": 0,
+  "overallTrend": "improving",
+  "improvingCount": 1,
   "worseningCount": 2,
   "latestTotals": {
-    "alfa": 2038,
+    "alfa": 1660,
     "axe": 4,
-    "equalAccess": 372,
+    "equalAccess": 206,
     "qualweb": 0,
     "accesslint": 38,
-    "combined": 2452,
-    "scannedAt": "2026-12-26T10:44:23.840Z",
+    "combined": 1908,
+    "scannedAt": "2027-01-02T07:01:08.825Z",
     "scannedCount": 50
   },
   "baselineTotals": {
@@ -208,13 +208,13 @@
     "qualweb": 0,
     "accesslint": 38,
     "combined": 2572,
-    "scannedAt": "2026-12-19T06:52:02.654Z",
+    "scannedAt": "2026-12-19T13:20:33.525Z",
     "scannedCount": 50
   },
   "latestSystemicPatterns": [
     {
       "ruleId": "https://alfa.siteimprove.com/rules/sia-r111",
-      "pageCount": 50,
+      "pageCount": 49,
       "pages": [
         "https://mgifford.github.io/record-a-goose-sighting/",
         "https://mgifford.github.io/record-a-goose-sighting/search/",
@@ -230,7 +230,7 @@
     },
     {
       "ruleId": "https://alfa.siteimprove.com/rules/sia-r66",
-      "pageCount": 16,
+      "pageCount": 15,
       "pages": [
         "https://mgifford.github.io/record-a-goose-sighting/lab/",
         "https://mgifford.github.io/record-a-goose-sighting/steps/start/",
@@ -241,7 +241,7 @@
         "https://mgifford.github.io/record-a-goose-sighting/wombat/",
         "https://mgifford.github.io/record-a-goose-sighting/paca/",
         "https://mgifford.github.io/record-a-goose-sighting/steps/keyboard-practice/",
-        "https://mgifford.github.io/record-a-goose-sighting/defects/"
+        "https://mgifford.github.io/record-a-goose-sighting/controls/"
       ]
     },
     {
