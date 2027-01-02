@@ -11,7 +11,8 @@ scan, filtering a report and opening a finding.
 | Orca with Chromium (trial) | Real screen reader on Linux, driven by a script | On demand, and when the pilot changes; not scheduled |
 
 Run the [Screen reader pilot workflow](../.github/workflows/screen-reader-pilot.yml)
-by hand before a significant release.
+by hand before a significant release. Choose `orca` to run Orca alone, without using
+Windows or macOS runners.
 
 This page is about testing Open Scans itself. To hear what other sites announce, see the
 optional [screen reader transcript](SCREEN-READER-TRANSCRIPT.md). For other places

@@ -28,17 +28,27 @@ on:
   schedule:
     - cron: '23 10 3 * *'
   workflow_dispatch:
+    inputs:
+      reader:
+        description: Screen readers to run
+        type: choice
+        default: all
+        options:
+          - all
+          - orca
 
 permissions:
   contents: read
 
 concurrency:
-  group: screen-reader-pilot-${{ github.event_name }}-${{ github.ref }}
+  # Runs started by hand get their own group, so several can be compared.
+  group: screen-reader-pilot-${{ github.event_name }}-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || 'latest' }}
   cancel-in-progress: true
 
 jobs:
   virtual:
     name: Virtual Screen Reader (simulation)
+    if: inputs.reader != 'orca'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -81,7 +91,7 @@ jobs:
 
   real:
     name: ${{ matrix.reader }} (automated)
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && inputs.reader != 'orca'
     strategy:
       fail-fast: false
       matrix:
