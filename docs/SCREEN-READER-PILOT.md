@@ -17,7 +17,8 @@ Playwright's WebKit is close to Safari but is not Safari.
 
 This page is about testing Open Scans itself. To hear what other sites announce, see the
 optional [screen reader transcript](SCREEN-READER-TRANSCRIPT.md). For other places
-to use Guidepup, see the [handover](GUIDEPUP-HANDOVER.md).
+to use Guidepup, see the [handover](GUIDEPUP-HANDOVER.md). To repeat this on another
+project, see [gathering evidence with several screen readers](MULTI-SCREEN-READER-EVIDENCE.md).
 
 ## What a result means
 
