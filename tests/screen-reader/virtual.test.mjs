@@ -54,7 +54,7 @@ test("submit a scan: headings and fields are announced by name", async (t) => {
   const phrases = await reader.log();
   saveTranscript("submit-fields", METHOD, phrases);
   heard(phrases, /^textbox, Scan Title,.*required/s);
-  heard(phrases, /^textbox, URLs to Scan,.*required/s);
+  heard(phrases, /^textbox, URLs to Scan,.*one per line.*Maximum 500 URLs.*required/s);
   heard(phrases, /^combobox, Viewport,/);
   heard(phrases, /^combobox, Color scheme,/);
   heard(phrases, /^combobox, Browser,/);
@@ -132,6 +132,7 @@ test("open a finding: it is reachable by heading and its evidence opens", async 
 
   const headings = await reader.walk("moveToNextHeading", 8);
   saveTranscript("report-headings", METHOD, headings);
+  assert.ok(headings.includes("heading, Start here: priority fixes, level 2"), JSON.stringify(headings));
   assert.ok(headings.includes(`heading, ${title}, level 3`), JSON.stringify(headings));
 
   const link = finding.getByRole("link", { name: "Open evidence and affected pages" });

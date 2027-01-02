@@ -306,6 +306,13 @@ test("generateInteractiveHtml anchor links have visually-hidden fallback text", 
   );
 });
 
+test("generateInteractiveHtml keeps anchor links out of heading names", () => {
+  const html = generateInteractiveHtml(makeSummary());
+  const headings = html.match(/<h[1-6][\s>][\s\S]*?<\/h[1-6]>/g) ?? [];
+  assert.ok(headings.length > 0, "the report has headings");
+  assert.deepEqual(headings.filter((heading) => heading.includes('class="anchor-link"')), []);
+});
+
 // ── Light / dark mode ─────────────────────────────────────────────────────────
 
 test("generateInteractiveHtml includes CSS custom properties for both light and dark", () => {

@@ -320,12 +320,10 @@ export function renderAssessmentCoverage(coverage, { headingLevel = "h2" } = {})
   const categories = [...new Set(listProcedures().map((procedure) => procedure.category))].sort();
   const roles = [...new Set(listProcedures().flatMap((procedure) => procedure.roles))].sort();
   return `<section id="assessment-coverage" aria-labelledby="assessment-coverage-heading">
-      <${headingLevel} id="assessment-coverage-heading" class="section-heading" tabindex="-1">
-        Accessibility assessment coverage
-        <a href="#assessment-coverage" class="anchor-link" aria-label="Link to Accessibility assessment coverage section">
-          <span aria-hidden="true">#</span>
-        </a>
-      </${headingLevel}>
+      <div class="section-heading">
+        <${headingLevel} id="assessment-coverage-heading" tabindex="-1">Accessibility assessment coverage</${headingLevel}>
+        <a href="#assessment-coverage" class="anchor-link" aria-label="Link to Accessibility assessment coverage section"><span aria-hidden="true">#</span></a>
+      </div>
       <p class="assessment-intro">
         Automated rules evaluate defined conditions under specific circumstances. A rule mapped to a
         WCAG success criterion has not evaluated the whole criterion, and the absence of automated
@@ -773,12 +771,10 @@ export function renderAssessmentWorkspace({ coverage, report, pages = [], collec
   const criteria = coverage?.criteria ?? [];
 
   return `<section id="manual-assessment" aria-labelledby="manual-assessment-heading">
-      <${headingLevel} id="manual-assessment-heading" class="section-heading" tabindex="-1">
-        Manual assessment
-        <a href="#manual-assessment" class="anchor-link" aria-label="Link to Manual assessment section">
-          <span aria-hidden="true">#</span>
-        </a>
-      </${headingLevel}>
+      <div class="section-heading">
+        <${headingLevel} id="manual-assessment-heading" tabindex="-1">Manual assessment</${headingLevel}>
+        <a href="#manual-assessment" class="anchor-link" aria-label="Link to Manual assessment section"><span aria-hidden="true">#</span></a>
+      </div>
       <p class="assessment-intro">
         Manual assessment records are kept in this downloaded report, in your browser, or in a JSON
         file you export. Nothing is uploaded, and the automated evidence in this report is never

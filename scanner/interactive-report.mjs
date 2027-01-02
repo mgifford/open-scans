@@ -378,12 +378,10 @@ function renderReplicationBlock(scanContext) {
   const context = buildScanContext(scanContext);
   const viewportToken = formatViewportToken(context);
   return `<section class="replication-section" aria-labelledby="section-replication">
-      <h2 id="section-replication" class="section-heading" tabindex="-1">
-        Replicate this scan
-        <a href="#section-replication" class="anchor-link" aria-label="Link to Replicate this scan section">
-          <span aria-hidden="true">#</span>
-        </a>
-      </h2>
+      <div class="section-heading">
+        <h2 id="section-replication" tabindex="-1">Replicate this scan</h2>
+        <a href="#section-replication" class="anchor-link" aria-label="Link to Replicate this scan section"><span aria-hidden="true">#</span></a>
+      </div>
       <p>Reuse this scan context to reproduce the same viewport, color mode, and browser selection.</p>
       <div class="replication-grid">
         <div>
@@ -960,9 +958,10 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
       .slice(0, 6);
     if (failures.length === 0) return "";
     return `<section id="most-common-issues" class="action-summary" aria-labelledby="most-common-issues-heading">
-      <h2 id="most-common-issues-heading" class="section-heading" tabindex="-1">Most common issues (axe)
+      <div class="section-heading">
+        <h2 id="most-common-issues-heading" tabindex="-1">Most common issues (axe)</h2>
         <a href="#most-common-issues" class="anchor-link" aria-label="Link to Most common issues section"><span aria-hidden="true">#</span></a>
-      </h2>
+      </div>
       <p class="section-intro">Start with the axe rules that affect the most pages. Each link opens the evidence, page list and copyable details.</p>
       <div class="table-wrapper" role="region" aria-label="Most common axe issues" tabindex="0">
         <table class="common-issues-table">
@@ -1127,9 +1126,10 @@ export function generateInteractiveHtml(summary, remediationResult = null, trend
     const topPages = pagesByErrorCount.slice(0, 5);
     if (topPages.length === 0) return "";
     return `<section id="top-pages" class="action-summary" aria-labelledby="top-pages-heading">
-      <h2 id="top-pages-heading" class="section-heading" tabindex="-1">Pages to check first
+      <div class="section-heading">
+        <h2 id="top-pages-heading" tabindex="-1">Pages to check first</h2>
         <a href="#top-pages" class="anchor-link" aria-label="Link to Pages to check section"><span aria-hidden="true">#</span></a>
-      </h2>
+      </div>
       <p class="section-intro">Pages carrying the most axe findings. Open the page and validate the evidence with your own tool or assistive technology.</p>
       <div class="table-wrapper" role="region" aria-label="Pages with the most axe findings" tabindex="0">
         <table class="common-issues-table">
@@ -1873,6 +1873,9 @@ ${reflowFlagged.map((r) => {
       align-items: center;
       gap: 0.25rem;
     }
+    /* The anchor link sits beside the heading, so it is not part of its name. */
+    div.section-heading > h2, div.section-heading > h3 { font-size: inherit; margin: 0; }
+    .section-heading-minor { font-size: 1.17em; margin-bottom: 0; }
 
     /* ── Anchor link icons ── */
     .anchor-link {
@@ -2773,12 +2776,10 @@ ${ASSESSMENT_CSS}
     ${sharedFixesHtml}
 
     <section id="issues" aria-labelledby="section-issues">
-      <h2 id="section-issues" class="section-heading" tabindex="-1">
-        All findings
-        <a href="#section-issues" class="anchor-link" aria-label="Link to All findings section">
-          <span aria-hidden="true">#</span>
-        </a>
-      </h2>
+      <div class="section-heading">
+        <h2 id="section-issues" tabindex="-1">All findings</h2>
+        <a href="#section-issues" class="anchor-link" aria-label="Link to All findings section"><span aria-hidden="true">#</span></a>
+      </div>
       <p class="section-intro">
         Native findings remain grouped by the engine that reported them in this phase. Use the
         priority fixes above to decide what to investigate first; the engine view is for locating
@@ -2795,12 +2796,10 @@ ${engineAccordionHtml}
     ${advisoriesHtml}
 
     <section id="changes" aria-labelledby="changes-heading">
-      <h2 id="changes-heading" class="section-heading" tabindex="-1">
-        Changes and progress
-        <a href="#changes" class="anchor-link" aria-label="Link to Changes and progress section">
-          <span aria-hidden="true">#</span>
-        </a>
-      </h2>
+      <div class="section-heading">
+        <h2 id="changes-heading" tabindex="-1">Changes and progress</h2>
+        <a href="#changes" class="anchor-link" aria-label="Link to Changes and progress section"><span aria-hidden="true">#</span></a>
+      </div>
       <p class="section-intro">
         A newly detected finding is not necessarily a new problem, and a finding that was not
         observed is not necessarily fixed. Comparisons are only meaningful when the scan evidence,
@@ -2820,12 +2819,10 @@ ${engineAccordionHtml}
     ${findingVolumeHtml}
 
     <section id="human-assessment" aria-label="Human assessment">
-      <h2 id="human-assessment-heading" class="section-heading" tabindex="-1">
-        Human assessment
-        <a href="#human-assessment" class="anchor-link" aria-label="Link to Human assessment section">
-          <span aria-hidden="true">#</span>
-        </a>
-      </h2>
+      <div class="section-heading">
+        <h2 id="human-assessment-heading" tabindex="-1">Human assessment</h2>
+        <a href="#human-assessment" class="anchor-link" aria-label="Link to Human assessment section"><span aria-hidden="true">#</span></a>
+      </div>
       <p class="section-intro">
         Automated coverage is not conformance coverage. Use the observed patterns below to choose
         where to test first, then record what you verified. An available procedure is not evidence
@@ -2838,12 +2835,10 @@ ${engineAccordionHtml}
     </section>
 
     <section id="supporting-evidence" aria-labelledby="supporting-evidence-heading">
-      <h2 id="supporting-evidence-heading" class="section-heading" tabindex="-1">
-        Supporting technical evidence
-        <a href="#supporting-evidence" class="anchor-link" aria-label="Link to Supporting technical evidence section">
-          <span aria-hidden="true">#</span>
-        </a>
-      </h2>
+      <div class="section-heading">
+        <h2 id="supporting-evidence-heading" tabindex="-1">Supporting technical evidence</h2>
+        <a href="#supporting-evidence" class="anchor-link" aria-label="Link to Supporting technical evidence section"><span aria-hidden="true">#</span></a>
+      </div>
       <p class="section-intro">
         Native engine results, correlation, ACT mappings, pattern inventory, assessment methodology
         and reproduction details are retained here. They are evidence, not conclusions.
@@ -2854,12 +2849,10 @@ ${engineAccordionHtml}
       ${userPreferenceEvidenceHtml}
       ${equalAccessReviewHtml}
     <section aria-labelledby="section-summary">
-      <h2 id="section-summary" class="section-heading" tabindex="-1">
-        Assessment summary
-        <a href="#section-summary" class="anchor-link" aria-label="Link to Assessment summary section">
-          <span aria-hidden="true">#</span>
-        </a>
-      </h2>
+      <div class="section-heading">
+        <h2 id="section-summary" tabindex="-1">Assessment summary</h2>
+        <a href="#section-summary" class="anchor-link" aria-label="Link to Assessment summary section"><span aria-hidden="true">#</span></a>
+      </div>
       <div class="dashboard">
         <div class="card card-issues-overview">
           <h3>Issues</h3>

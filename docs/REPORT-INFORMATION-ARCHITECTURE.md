@@ -686,3 +686,23 @@ report: 25 remediation cards, no axe violations in light/dark (two
 forced-colours checks. This was Chromium only; no screen-reader or
 cross-browser claim is made. The table is a named, keyboard-scrollable region
 with caption, column headers and row headers.
+
+## Anchor links beside headings (2027-01-02)
+
+Screen reader transcripts showed section names such as "Start here: priority fixes
+Link to Priority fixes section". The "#" anchor links now sit beside the headings
+instead of inside them. Every anchor still works and the layout is unchanged.
+
+Measured on the issue #401 fixture:
+
+| Measure | Before | After |
+|---|---:|---:|
+| HTML bytes | 2,657,410 | 2,657,629 |
+| HTML gzip bytes | 201,949 | 202,017 |
+| DOM elements | 14,239 | 14,250 |
+| Inline JavaScript bytes | 112,821 | 112,821 |
+| Render script, 3-run median (ms) | 265 | 229 |
+
+`scripts/validate-remediation-report.mjs` passed in Chromium. Orca announced the
+section as "Start here: priority fixes region" in an automated local run. That is not a
+session with a screen reader user.
