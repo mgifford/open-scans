@@ -14,11 +14,7 @@ import { REPORT_URL, SUBMIT_URL, renderReport, saveTranscript, serveWorkingTree 
 import { voiceOverOnceTest } from "./voiceover.mjs";
 
 const NAME = { darwin: "voiceover", linux: "orca" }[process.platform] ?? "nvda";
-const METHOD = {
-  voiceover: "Guidepup driving VoiceOver with Playwright WebKit",
-  nvda: "Guidepup driving NVDA with Playwright Chromium",
-  orca: "Guidepup driving Orca with Playwright Chromium"
-}[NAME];
+const READER = { voiceover: "VoiceOver", nvda: "NVDA", orca: "Orca" }[NAME];
 
 // Polite announcements wait for current speech to finish, which can take seconds.
 const SPEECH_MS = 8000;
@@ -59,7 +55,9 @@ async function listen(page, screenReader, label, action) {
   await sample(action, NAME === "nvda" ? { captureOptions: { initialTimeout: SPEECH_MS } } : undefined);
   const end = Date.now() + SPEECH_MS;
   while (Date.now() < end) await sample(() => page.waitForTimeout(250));
-  saveTranscript(`${NAME}-${label}`, METHOD, phrases);
+  const browser = page.context().browser();
+  const project = test.info().project.name;
+  saveTranscript(`${project}-${label}`, `Guidepup driving ${READER} with Playwright ${project.slice(NAME.length + 1)} ${browser.version()}`, phrases);
   return phrases.join(" | ");
 }
 
