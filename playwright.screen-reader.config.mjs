@@ -1,15 +1,32 @@
-/** Real screen reader runs: VoiceOver with WebKit on macOS, NVDA with Chromium on Windows, Orca with Chromium on Linux. */
+/**
+ * Real screen reader runs: VoiceOver on macOS, NVDA on Windows, Orca on Linux.
+ * WebKit is the default browser for VoiceOver and Chromium for the others. Set
+ * SCREEN_READER_BROWSER to chromium, firefox, webkit or msedge to use another.
+ */
 import { devices } from "@playwright/test";
 import { withGuidepup } from "@guidepup/playwright";
 
+// Screen readers behave differently in each browser, so the browser can be chosen.
+const BROWSERS = {
+  chromium: devices["Desktop Chrome"],
+  firefox: devices["Desktop Firefox"],
+  webkit: devices["Desktop Safari"],
+  msedge: { ...devices["Desktop Edge"], channel: "msedge" }
+};
+const reader = { darwin: "voiceover", linux: "orca" }[process.platform] ?? "nvda";
+const browser = process.env.SCREEN_READER_BROWSER || (reader === "voiceover" ? "webkit" : "chromium");
+if (!BROWSERS[browser]) throw new Error(`SCREEN_READER_BROWSER must be one of: ${Object.keys(BROWSERS).join(", ")}`);
+
 const project = {
-  darwin: { name: "voiceover-webkit", use: { ...devices["Desktop Safari"] } },
-  linux: {
-    name: "orca-chromium",
+  name: `${reader}-${browser}`,
+  use: {
+    ...BROWSERS[browser],
     // Chromium on Linux does not always notice Orca, so turn its accessibility tree on.
-    use: { ...devices["Desktop Chrome"], launchOptions: { args: ["--force-renderer-accessibility"] } }
+    ...(reader === "orca" && browser === "chromium" && { launchOptions: { args: ["--force-renderer-accessibility"] } }),
+    // Firefox on Linux needs the same push.
+    ...(reader === "orca" && browser === "firefox" && { launchOptions: { env: { ...process.env, GNOME_ACCESSIBILITY: "1" } } })
   }
-}[process.platform] ?? { name: "nvda-chromium", use: { ...devices["Desktop Chrome"] } };
+};
 
 export default withGuidepup({
   testDir: "./tests/screen-reader",

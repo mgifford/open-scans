@@ -965,7 +965,8 @@
           </div>
 
           <!-- The live regions stay rendered; only the messages inside are shown and hidden. -->
-          <div role="alert"><div class="error-message" id="error-message"></div></div>
+          <!-- Not role="alert": Orca did not speak that in Firefox, and adding aria-live to it made NVDA repeat it. -->
+          <div aria-live="assertive"><div class="error-message" id="error-message"></div></div>
           <div role="status"><div class="success-message" id="success-message"></div></div>
         </form>
       </section>
