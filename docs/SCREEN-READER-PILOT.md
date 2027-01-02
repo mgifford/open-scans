@@ -8,9 +8,11 @@ scan, filtering a report and opening a finding.
 |---|---|---|
 | Virtual Screen Reader | A simulation in Chromium | Pull requests that change the site or report interface |
 | VoiceOver with WebKit, NVDA with Chromium | Real screen readers, driven by a script | Monthly, on demand, and when the pilot changes |
+| Orca with Chromium (trial) | Real screen reader on Linux, driven by a script | On demand, and when the pilot changes; not scheduled |
 
 Run the [Screen reader pilot workflow](../.github/workflows/screen-reader-pilot.yml)
-by hand before a significant release.
+by hand before a significant release. Choose `orca` to run Orca alone, without using
+Windows or macOS runners.
 
 This page is about testing Open Scans itself. To hear what other sites announce, see the
 optional [screen reader transcript](SCREEN-READER-TRANSCRIPT.md). For other places
@@ -22,7 +24,7 @@ to use Guidepup, see the [handover](GUIDEPUP-HANDOVER.md).
   WCAG conformance result.
 - It does not show that a person can complete the task. Testing with screen
   reader users is still needed.
-- The simulation does not predict what NVDA, JAWS or VoiceOver will say. It also
+- The simulation does not predict what NVDA, JAWS, VoiceOver or Orca will say. It also
   reads content inside closed `<details>` elements.
 - JAWS, Firefox, TalkBack and VoiceOver on iOS are not covered.
 
@@ -44,7 +46,8 @@ npm run test:screen-reader
 ```
 
 The real screen reader tests change operating system settings and take over the
-screen reader, so prefer the workflow. To run them on macOS or Windows:
+screen reader, so prefer the workflow. To run them on macOS, Windows, or
+Linux (Ubuntu 26.04 or Debian 13 with kernel 7):
 
 ```bash
 npx guidepup setup
@@ -57,6 +60,8 @@ npx guidepup install
 ```bash
 npm run test:screen-reader:real
 ```
+
+On Linux, put `xvfb-run dbus-run-session --` in front of the last command.
 
 The tests use local files at the published address and block all other requests.
 They submit nothing to GitHub.

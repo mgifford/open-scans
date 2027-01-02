@@ -2,7 +2,8 @@ name: Screen reader pilot
 
 # Pull requests that can change what is announced get the Virtual Screen Reader,
 # a simulation. VoiceOver and NVDA run monthly, on demand (use before a release)
-# and when the pilot itself changes. See docs/SCREEN-READER-PILOT.md.
+# and when the pilot itself changes. Orca is on trial: on demand and when the
+# pilot changes, never on the schedule. See docs/SCREEN-READER-PILOT.md.
 
 on:
   pull_request:
@@ -27,17 +28,27 @@ on:
   schedule:
     - cron: '23 10 3 * *'
   workflow_dispatch:
+    inputs:
+      reader:
+        description: Screen readers to run
+        type: choice
+        default: all
+        options:
+          - all
+          - orca
 
 permissions:
   contents: read
 
 concurrency:
-  group: screen-reader-pilot-${{ github.event_name }}-${{ github.ref }}
+  # Runs started by hand get their own group, so several can be compared.
+  group: screen-reader-pilot-${{ github.event_name }}-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || 'latest' }}
   cancel-in-progress: true
 
 jobs:
   virtual:
     name: Virtual Screen Reader (simulation)
+    if: inputs.reader != 'orca'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -80,7 +91,7 @@ jobs:
 
   real:
     name: ${{ matrix.reader }} (automated)
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && inputs.reader != 'orca'
     strategy:
       fail-fast: false
       matrix:
@@ -129,6 +140,52 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.asset }}-transcripts
+          path: .tmp/screen-reader/*.json
+          include-hidden-files: true
+          retention-days: 90
+
+  orca:
+    name: Orca (automated, trial)
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    # Guidepup's Orca needs Linux kernel 7 with Ubuntu 26.04 or Debian 13.
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: *checkout
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install browser
+        timeout-minutes: 10
+        env:
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "120000"
+        run: npx playwright install --with-deps chromium
+
+      - name: Set up Orca
+        timeout-minutes: 10
+        run: npx guidepup setup --ci
+
+      - name: Install Orca assets
+        timeout-minutes: 10
+        run: npx guidepup install orca
+
+      - name: Run key tasks
+        run: xvfb-run dbus-run-session -- npm run test:screen-reader:real
+
+      - name: Upload transcripts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: orca-transcripts
           path: .tmp/screen-reader/*.json
           include-hidden-files: true
           retention-days: 90
