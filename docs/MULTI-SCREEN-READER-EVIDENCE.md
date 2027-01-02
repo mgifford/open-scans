@@ -75,7 +75,9 @@ Put the transcripts for one task side by side and ask:
 
 To check a patch, run the same journey before and after it, with the same versions.
 Report what was lost as well as what improved. A fix for one pairing can harm
-another, so rerun them all.
+another, so rerun them all. Adding `aria-live` to the silent alert made Orca speak it in
+Firefox, but NVDA then said it twice there. Using `aria-live="assertive"` without the alert
+role worked in all eight pairings.
 
 ## 5. Report
 
