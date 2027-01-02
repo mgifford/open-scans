@@ -474,12 +474,9 @@ function initForm() {
       const githubUrl = await createGitHubIssue(scanTitle, accepted, getScanOptions());
       
       // Show success message with redirect info
-      successDiv.innerHTML = `
-        <p>Redirecting to GitHub to create your scan request...</p>
-        <p>You will be able to review and submit the issue with title: <strong>SCAN: ${escapeHtml(scanTitle)}</strong></p>
-        <p>If you are not redirected, <a href="${githubUrl}" target="_blank">click here</a>.</p>
-      `;
+      // One short paragraph, added once the region is visible, so that it is announced once.
       successDiv.classList.add("visible");
+      successDiv.innerHTML = `<p>Redirecting to GitHub, where you can review and submit <strong>SCAN: ${escapeHtml(scanTitle)}</strong>. <a href="${githubUrl}" target="_blank">Continue to GitHub</a></p>`;
       
       // Redirect to GitHub after a short delay
       setTimeout(() => {

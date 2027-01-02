@@ -11,7 +11,7 @@ testing with screen reader users and does not replace it.
 | Use | Where | When it runs |
 |---|---|---|
 | Check the Open Scans interface with the simulator | [Pilot](SCREEN-READER-PILOT.md) | Pull requests that change the interface |
-| The same tasks with VoiceOver and NVDA | [Pilot](SCREEN-READER-PILOT.md) | Monthly and on demand |
+| The same tasks with VoiceOver, NVDA and Orca | [Pilot](SCREEN-READER-PILOT.md) | Monthly and on demand |
 | Transcript of any scanned site, simulator only | [Transcript](SCREEN-READER-TRANSCRIPT.md) | Only when a scan asks for it |
 
 ## Which tool to choose
@@ -21,16 +21,13 @@ testing with screen reader users and does not replace it.
 | Virtual Screen Reader | Any runner with a browser | Every pull request; names, order and live messages | In use |
 | NVDA | Windows runner | Key tasks, monthly or before a release | In use |
 | VoiceOver | macOS runner | Key tasks, monthly or before a release | In use; sometimes fails to start |
-| Orca | Linux, in Guidepup's container | A real screen reader without Windows or macOS | **Not tried** |
+| Orca | Linux runner (`ubuntu-26.04`) | A real screen reader without Windows or macOS | In use; failed to start once in 73 attempts |
 
-**Try Orca first.** It is open source, and a Linux container could make real screen
-reader checks practical more often. The
-[support matrix](https://www.guidepup.dev/docs/reference/support-matrix) asks for Linux
-kernel 7 with Ubuntu 26.04 or Debian 13. A container uses its host's kernel, so
-first check whether GitHub's Linux runner meets that. The
-[Orca container](https://www.guidepup.dev/docs/guides/orca-docker) has no browser; install
-one. Its tag must match the installed `@guidepup/guidepup` version, and commands need
-`xvfb-run dbus-run-session --` in front.
+**Orca runs on GitHub's `ubuntu-26.04` runner**, which has the kernel 7 that the
+[support matrix](https://www.guidepup.dev/docs/reference/support-matrix) asks for, so
+Guidepup's container is not needed. Commands need `xvfb-run dbus-run-session --` in front.
+After `navigateToWebContent()`, send one real key press, or Orca ignores the next focus
+change. See `enterPage` in `tests/screen-reader/real.spec.mjs`.
 
 ## Where else it might help
 
@@ -87,9 +84,3 @@ line-ending and start-up problems.
 - Confirm the unnamed menus on hamilton.ca with a real screen reader before reporting
   them to the city. Evidence is in
   [#568](https://github.com/mgifford/open-scans/issues/568).
-
-## Prompt for the next session
-
-> Read `docs/GUIDEPUP-HANDOVER.md` in mgifford/open-scans. Find out whether Orca runs
-> through Guidepup's container on a GitHub Linux runner, using the existing pilot tasks.
-> Keep it on demand only, and report what works before changing any schedule.

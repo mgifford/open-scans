@@ -7,8 +7,7 @@ scan, filtering a report and opening a finding.
 | Layer | What it is | When it runs |
 |---|---|---|
 | Virtual Screen Reader | A simulation in Chromium | Pull requests that change the site or report interface |
-| VoiceOver with WebKit, NVDA with Chromium | Real screen readers, driven by a script | Monthly, on demand, and when the pilot changes |
-| Orca with Chromium (trial) | Real screen reader on Linux, driven by a script | On demand, and when the pilot changes; not scheduled |
+| VoiceOver with WebKit, NVDA and Orca with Chromium | Real screen readers, driven by a script | Monthly, on demand, and when the pilot changes |
 
 Run the [Screen reader pilot workflow](../.github/workflows/screen-reader-pilot.yml)
 by hand before a significant release. Choose `orca` to run Orca alone, without using

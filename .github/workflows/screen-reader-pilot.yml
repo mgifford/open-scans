@@ -1,9 +1,8 @@
 name: Screen reader pilot
 
 # Pull requests that can change what is announced get the Virtual Screen Reader,
-# a simulation. VoiceOver and NVDA run monthly, on demand (use before a release)
-# and when the pilot itself changes. Orca is on trial: on demand and when the
-# pilot changes, never on the schedule. See docs/SCREEN-READER-PILOT.md.
+# a simulation. VoiceOver, NVDA and Orca run monthly, on demand (use before a
+# release) and when the pilot itself changes. See docs/SCREEN-READER-PILOT.md.
 
 on:
   pull_request:
@@ -145,8 +144,8 @@ jobs:
           retention-days: 90
 
   orca:
-    name: Orca (automated, trial)
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    name: Orca (automated)
+    if: github.event_name != 'pull_request'
     # Guidepup's Orca needs Linux kernel 7 with Ubuntu 26.04 or Debian 13.
     runs-on: ubuntu-26.04
     timeout-minutes: 20

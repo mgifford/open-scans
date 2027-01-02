@@ -880,21 +880,21 @@
         <form id="scan-form">
           <div class="form-group">
             <label for="scan-title">Scan Title</label>
-            <p class="help-text">A descriptive name for this scan batch (e.g., "GSA.gov Homepage and Key Pages")</p>
-            <input type="text" id="scan-title" name="scan-title" required placeholder="My Accessibility Scan">
+            <p class="help-text" id="scan-title-help">A descriptive name for this scan batch (e.g., "GSA.gov Homepage and Key Pages")</p>
+            <input type="text" id="scan-title" name="scan-title" required aria-describedby="scan-title-help" placeholder="My Accessibility Scan">
           </div>
 
           <div class="form-group">
             <label for="urls">URLs to Scan</label>
-            <p class="help-text">
-              Enter URLs one per line or comma-separated. Maximum 100 URLs.<br>
+            <p class="help-text" id="urls-help">
+              Enter URLs one per line or comma-separated, for example https://example.com/about. Maximum 500 URLs.<br>
               Only public HTTPS/HTTP URLs are accepted. Local, private, and internal URLs will be rejected.
             </p>
             <textarea 
               id="urls" 
               name="urls" 
               required 
-              placeholder="https://example.com&#10;https://example.com/about&#10;https://example.com/contact"
+              aria-describedby="urls-help"
             ></textarea>
           </div>
 

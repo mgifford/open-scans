@@ -210,10 +210,10 @@ export function renderUserPreferenceEvidenceHtml(status) {
   const coverage = status.coverage;
   const rows = reportRows(status.preferences ?? []);
   return `<section id="user-preference-evidence" aria-labelledby="user-preference-evidence-heading">
-        <h3 id="user-preference-evidence-heading" tabindex="-1">
-          User-preference implementation evidence
+        <div class="section-heading section-heading-minor">
+          <h3 id="user-preference-evidence-heading" tabindex="-1">User-preference implementation evidence</h3>
           <a href="#user-preference-evidence" class="anchor-link" aria-label="Link to User-preference implementation evidence section"><span aria-hidden="true">#</span></a>
-        </h3>
+        </div>
         <p class="section-intro">
           Optional source evidence about preference-related implementation signals in the existing page inspection.
           It is research evidence, not a conformance assessment or a statement that people can use a preference successfully.

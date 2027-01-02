@@ -299,10 +299,10 @@ ${renderRepairGuidance(group, esc)}
   }).join("\n");
 
   return `<section id="priority-fixes" class="remediation-workspace" aria-labelledby="priority-fixes-heading">
-    <h2 id="priority-fixes-heading" class="section-heading" tabindex="-1">
-      Start here: priority fixes
+    <div class="section-heading">
+      <h2 id="priority-fixes-heading" tabindex="-1">Start here: priority fixes</h2>
       <a href="#priority-fixes" class="anchor-link" aria-label="Link to Priority fixes section"><span aria-hidden="true">#</span></a>
-    </h2>
+    </div>
     <p class="section-intro">
       The first ${groups.length} of ${totalCount} actionable groups. Start with the evidence link
       for each; details are available but not required to begin.
@@ -423,9 +423,10 @@ export function renderAdvisories({ patterns = [], change = null, hasNativeWarnin
     ? `Advisory instances ${change > 0 ? "increased" : "decreased"} by ${Math.abs(change).toLocaleString("en-US")} since the previous comparable assessment.`
     : "";
   return `<section id="advisories" class="remediation-workspace" aria-labelledby="advisories-heading">
-    <h2 id="advisories-heading" class="section-heading" tabindex="-1">Editorial, semantic and usability advisories
+    <div class="section-heading">
+      <h2 id="advisories-heading" tabindex="-1">Editorial, semantic and usability advisories</h2>
       <a href="#advisories" class="anchor-link" aria-label="Link to Advisories section"><span aria-hidden="true">#</span></a>
-    </h2>
+    </div>
     <p class="section-intro">
       Native engine warnings and suggestions that need human judgment. They are not counted as
       WCAG failures or remediation opportunities, and an unchanged pattern is not repeated as a
