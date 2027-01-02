@@ -965,7 +965,8 @@
           </div>
 
           <!-- The live regions stay rendered; only the messages inside are shown and hidden. -->
-          <div role="alert"><div class="error-message" id="error-message"></div></div>
+          <!-- Firefox does not pass on the implied aria-live of an alert, and Orca needs it. -->
+          <div role="alert" aria-live="assertive"><div class="error-message" id="error-message"></div></div>
           <div role="status"><div class="success-message" id="success-message"></div></div>
         </form>
       </section>

@@ -15,7 +15,6 @@ const MAX_GITHUB_URL_LENGTH = 8000;
 
 // Wait for a pause in typing before announcing the URL count to screen readers
 const URL_STATUS_DELAY_MS = 1000;
-const ALERT_TEXT_DELAY_MS = 100;
 
 // File extensions that indicate non-web documents which cannot be accessibility-scanned
 const NON_WEB_EXTENSIONS = new Set([
@@ -290,13 +289,6 @@ function initForm() {
   let resolvedBrowser = null;
   let urlStatusTimer;
 
-  // Show the alert first and add its text a moment later: a region that appears with
-  // its text already inside was silent in Orca with Firefox.
-  function showError(message) {
-    errorDiv.classList.add("visible");
-    setTimeout(() => { errorDiv.textContent = message; }, ALERT_TEXT_DELAY_MS);
-  }
-
   function announceUrlStatus(message) {
     clearTimeout(urlStatusTimer);
     if (!message) {
@@ -447,7 +439,6 @@ function initForm() {
 
     // Hide previous messages
     errorDiv.classList.remove("visible");
-    errorDiv.textContent = "";
     successDiv.classList.remove("visible");
 
     const scanTitle = document.getElementById("scan-title").value.trim();
@@ -463,12 +454,14 @@ function initForm() {
 
     // Validate
     if (accepted.length === 0) {
-      showError("No valid URLs to scan. Please enter at least one public HTTP/HTTPS URL.");
+      errorDiv.textContent = "No valid URLs to scan. Please enter at least one public HTTP/HTTPS URL.";
+      errorDiv.classList.add("visible");
       return;
     }
 
     if (accepted.length > 500) {
-      showError(`Too many URLs. Maximum 500 URLs allowed, but ${accepted.length} were provided.`);
+      errorDiv.textContent = `Too many URLs. Maximum 500 URLs allowed, but ${accepted.length} were provided.`;
+      errorDiv.classList.add("visible");
       return;
     }
 
@@ -492,7 +485,8 @@ function initForm() {
       
     } catch (error) {
       console.error("Error creating scan request:", error);
-      showError(`Error: ${error.message}`);
+      errorDiv.textContent = `Error: ${error.message}`;
+      errorDiv.classList.add("visible");
       submitButton.disabled = false;
       loadingDiv.classList.remove("visible");
     }
